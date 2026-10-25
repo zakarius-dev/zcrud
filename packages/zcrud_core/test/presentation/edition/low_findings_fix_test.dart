@@ -217,7 +217,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Ouvre le menu et choisit une option.
-    await tester.tap(find.byType(DropdownButtonFormField<Object?>));
+    await tester.tap(find.byType(DropdownButton<Object?>));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Option C').last);
     await tester.pumpAndSettle();

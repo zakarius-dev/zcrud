@@ -2,6 +2,12 @@
 
 All notable changes to `zcrud_generator` are documented in this file.
 
+## 3.61.0 — 2026-10-25
+
+### Adaptation
+
+- Le générateur accepte analyzer 12 à 14 (`>=12.0.0 <15.0.0`), build 4 et 5, source_gen 4. Il compile sur analyzer 14.6.0, build 5.0.0 et source_gen 4.3.1. Le workspace reste sur analyzer 13.
+
 ## 3.59.0 — 2026-10-02
 
 ### Adaptation

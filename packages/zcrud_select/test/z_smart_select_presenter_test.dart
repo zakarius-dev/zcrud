@@ -200,7 +200,7 @@ void main() {
       // Rendu riche présent…
       expect(find.byType(SmartSelect), findsOneWidget);
       // …ET le natif est bien SUPPLANTÉ (presence≠association : prouvé par ABSENCE).
-      expect(find.byType(DropdownButtonFormField<Object?>), findsNothing);
+      expect(find.byType(DropdownButton<Object?>), findsNothing);
     });
 
     testWidgets('SANS présentateur → dropdown natif (non-régression AD-48)',
@@ -209,7 +209,7 @@ void main() {
         presenter: null,
         child: _selectField(EditionFieldType.select, onChanged: (_) {}),
       ));
-      expect(find.byType(DropdownButtonFormField<Object?>), findsOneWidget);
+      expect(find.byType(DropdownButton<Object?>), findsOneWidget);
       expect(find.byType(SmartSelect), findsNothing);
     });
 

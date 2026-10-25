@@ -29,7 +29,7 @@ void main() {
 
   /// Sélectionne un navire SANS laisser le chargement se terminer.
   Future<void> pickShip(WidgetTester tester, String label) async {
-    await tester.tap(find.byType(DropdownButtonFormField<Object?>).first);
+    await tester.tap(find.byType(DropdownButton<Object?>).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text(label).last);
     // Fermeture du menu seulement — on reste DANS la fenêtre de chargement.

@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_chat_firestore` sont documentées
 dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.61.0 — 2026-10-25
+
+### Adaptation
+
+- `cloud_firestore` accepte la 6 et la 7, comme `zcrud_firestore`. Le paquet ne nomme que `FirebaseFirestore` et le délègue à l'adaptateur.
+
 ## 3.8.0 — 2026-08-23
 
 ### Ajouté

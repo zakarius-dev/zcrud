@@ -55,7 +55,7 @@ part 'z_searchable_app_bar.dart';
 /// **la même** config fraîche.
 class _ZSearchController {
   _ZSearchController(this._configOf)
-    : _isSearching = ValueNotifier<bool>(false),
+    : _isSearching = ValueNotifier<bool>(_configOf()?.persistent ?? false),
       query = ValueNotifier<String>(_configOf()?.initialQuery ?? ''),
       textController = TextEditingController(
         text: _configOf()?.initialQuery ?? '',
@@ -89,12 +89,20 @@ class _ZSearchController {
     _configOf()?.onQueryChanged(text);
   }
 
+  /// La touche recherche. N'est pas appelée par [onChanged].
+  void onSubmitted(String text) {
+    query.value = text;
+    _configOf()?.onSubmitted?.call(text);
+  }
+
   /// Ferme la recherche: **vide** le champ, remet `query = ''`, émet `''` et
   /// restaure le titre.
   void close() {
     textController.clear();
     query.value = '';
-    _isSearching.value = false;
+    if (_configOf()?.persistent != true) {
+      _isSearching.value = false;
+    }
     _configOf()?.onQueryChanged('');
   }
 
@@ -222,7 +230,8 @@ PreferredSizeWidget _zTabBar(
     tabAlignment: tabAlignment,
     isScrollable: true,
     labelStyle: selected,
-    unselectedLabelStyle: unselected ??
+    unselectedLabelStyle:
+        unselected ??
         (selected == null
             ? null
             : TabBarTheme.of(context).unselectedLabelStyle ??
@@ -394,7 +403,7 @@ Widget? _zBuildLeading(
   ZAppBarSearchConfig? search,
   bool searching,
 ) {
-  if (search != null && searching) {
+  if (search != null && searching && !search.persistent) {
     return IconButton(
       icon: Icon(Icons.arrow_back, semanticLabel: _resolveCloseLabel(context)),
       tooltip: _resolveCloseLabel(context),
@@ -415,20 +424,27 @@ Widget _zBuildTitle(
 ) {
   if (search != null && searching) {
     final String hint = search.hintLabel ?? _resolveSearchLabel(context);
+    final Widget field = TextField(
+      controller: controller.textController,
+      focusNode: controller.focusNode,
+      autofocus: !search.persistent,
+      textInputAction: TextInputAction.search,
+      textAlign: TextAlign.start,
+      onChanged: controller.onChanged,
+      onSubmitted: controller.onSubmitted,
+      style: Theme.of(context).textTheme.titleLarge,
+      decoration: InputDecoration(
+        hintText: hint,
+        border: InputBorder.none,
+        suffixIcon: search.trailing,
+      ),
+    );
+    if (search.persistent) return field;
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
         const SingleActivator(LogicalKeyboardKey.escape): controller.close,
       },
-      child: TextField(
-        controller: controller.textController,
-        focusNode: controller.focusNode,
-        autofocus: true,
-        textInputAction: TextInputAction.search,
-        textAlign: TextAlign.start,
-        onChanged: controller.onChanged,
-        style: Theme.of(context).textTheme.titleLarge,
-        decoration: InputDecoration(hintText: hint, border: InputBorder.none),
-      ),
+      child: field,
     );
   }
   return _resolveTitleWidget(title);
@@ -496,10 +512,7 @@ Widget _zBuildTitleBlock(
       _zSubtitleSlice(
         context,
         subtitle,
-        _zResolveHeaderStyle(
-          subtitleTextStyle,
-          tokens.pageHeaderSubtitleStyle,
-        ),
+        _zResolveHeaderStyle(subtitleTextStyle, tokens.pageHeaderSubtitleStyle),
       ),
     ],
   );
@@ -574,7 +587,11 @@ Color? _zBaseStop(Gradient gradient) =>
 /// renseigné : l'arbre est celui d'avant, au widget près.
 @immutable
 class _ZAppBarChrome {
-  const _ZAppBarChrome({this.flexibleSpace, this.foregroundColor, this.elevation});
+  const _ZAppBarChrome({
+    this.flexibleSpace,
+    this.foregroundColor,
+    this.elevation,
+  });
 
   static const _ZAppBarChrome none = _ZAppBarChrome();
 
@@ -609,8 +626,12 @@ String? _zDerivedIdentity(Object title, String? signatureKey) {
 Color? _zWashForeground(BuildContext context, Color base, double topAlpha) {
   final ThemeData theme = Theme.of(context);
   final AppBarThemeData appBarTheme = AppBarTheme.of(context);
-  final Color surface = appBarTheme.backgroundColor ?? theme.colorScheme.surface;
-  final Color band = Color.alphaBlend(base.withValues(alpha: topAlpha), surface);
+  final Color surface =
+      appBarTheme.backgroundColor ?? theme.colorScheme.surface;
+  final Color band = Color.alphaBlend(
+    base.withValues(alpha: topAlpha),
+    surface,
+  );
   final Color ambient =
       appBarTheme.foregroundColor ?? theme.colorScheme.onSurface;
   if (zContrastRatio(ambient, band) >= kZTextMinContrast) return null;
@@ -678,7 +699,10 @@ _ZAppBarChrome _zAppBarChrome(
   // Dernier maillon: `zResolveGradient` consulte le seam de l'hôte, puis le
   // jeton `signaturePalette`, puis la référence — et seulement sous le profil
   // `legacy`. Sous `neutral` il rend `null`, donc `none` ci-dessous.
-  final ZGradientSpec? spec = zResolveGradient(context, zSignatureKey(identity));
+  final ZGradientSpec? spec = zResolveGradient(
+    context,
+    zSignatureKey(identity),
+  );
   if (spec == null) return _ZAppBarChrome.none;
   final Color? base = _zBaseStop(spec.gradient);
   if (base == null) return _ZAppBarChrome.none;
@@ -784,3 +808,117 @@ Widget _zActionChild(ZAppBarAction action) => Semantics(
   label: action.semanticLabel,
   child: ExcludeSemantics(child: action.child ?? Icon(action.icon)),
 );
+
+/// Champ de recherche persistant, hors de l'app-bar.
+///
+/// L'app-bar ne peut pas s'épingler sous une autre app-bar en sliver : la
+/// bande se pose avec [ZSearchHeader.sliver].
+class ZSearchHeader extends StatefulWidget {
+  /// Crée le champ. [onQueryChanged] reçoit chaque frappe.
+  const ZSearchHeader({
+    required this.onQueryChanged,
+    this.onSubmitted,
+    this.hintLabel,
+    this.initialQuery = '',
+    this.trailing,
+    super.key,
+  });
+
+  /// Bande épinglée.
+  static Widget sliver({
+    required ValueChanged<String> onQueryChanged,
+    ValueChanged<String>? onSubmitted,
+    String? hintLabel,
+    String initialQuery = '',
+    Widget? trailing,
+  }) {
+    return SliverPersistentHeader(
+      pinned: true,
+      delegate: _ZSearchHeaderDelegate(
+        child: ZSearchHeader(
+          onQueryChanged: onQueryChanged,
+          onSubmitted: onSubmitted,
+          hintLabel: hintLabel,
+          initialQuery: initialQuery,
+          trailing: trailing,
+        ),
+      ),
+    );
+  }
+
+  /// Émis à chaque frappe.
+  final ValueChanged<String> onQueryChanged;
+
+  /// Émis par la touche recherche.
+  final ValueChanged<String>? onSubmitted;
+
+  /// Placeholder. `null` : le libellé de recherche résolu.
+  final String? hintLabel;
+
+  /// Texte initial.
+  final String initialQuery;
+
+  /// Action en bout de champ.
+  final Widget? trailing;
+
+  @override
+  State<ZSearchHeader> createState() => _ZSearchHeaderState();
+}
+
+class _ZSearchHeaderState extends State<ZSearchHeader> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialQuery,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String hint = widget.hintLabel ?? _resolveSearchLabel(context);
+    return Material(
+      color: Theme.of(context).colorScheme.surface,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 4),
+        child: TextField(
+          controller: _controller,
+          textInputAction: TextInputAction.search,
+          textAlign: TextAlign.start,
+          onChanged: widget.onQueryChanged,
+          onSubmitted: widget.onSubmitted,
+          decoration: InputDecoration(
+            hintText: hint,
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: widget.trailing,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ZSearchHeaderDelegate extends SliverPersistentHeaderDelegate {
+  _ZSearchHeaderDelegate({required this.child});
+
+  final Widget child;
+
+  @override
+  double get minExtent => 56;
+
+  @override
+  double get maxExtent => 56;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) => child;
+
+  @override
+  bool shouldRebuild(covariant _ZSearchHeaderDelegate oldDelegate) =>
+      oldDelegate.child != child;
+}

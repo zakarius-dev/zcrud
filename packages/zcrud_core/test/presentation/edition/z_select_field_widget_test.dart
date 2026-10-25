@@ -123,7 +123,7 @@ void main() {
           _mount(controller: controller, fields: const <ZFieldSpec>[field]));
       await tester.pump();
       // Sans config → dropdown natif (rétro-compat AC3).
-      expect(find.byType(DropdownButtonFormField<Object?>), findsOneWidget);
+      expect(find.byType(DropdownButton<Object?>), findsOneWidget);
     });
   });
 
@@ -151,7 +151,7 @@ void main() {
       await tester.pump();
 
       // Pas de dropdown natif : un déclencheur modal.
-      expect(find.byType(DropdownButtonFormField<Object?>), findsNothing);
+      expect(find.byType(DropdownButton<Object?>), findsNothing);
       await tester.tap(find.text('Select'));
       await tester.pumpAndSettle();
 
@@ -187,7 +187,7 @@ void main() {
       await tester.pumpWidget(
           _mount(controller: controller, fields: const <ZFieldSpec>[field]));
       await tester.pump();
-      expect(find.byType(DropdownButtonFormField<Object?>), findsOneWidget);
+      expect(find.byType(DropdownButton<Object?>), findsOneWidget);
     });
 
     testWidgets('seuil atteint → bascule en modal', (tester) async {
@@ -209,7 +209,7 @@ void main() {
       await tester.pumpWidget(
           _mount(controller: controller, fields: const <ZFieldSpec>[field]));
       await tester.pump();
-      expect(find.byType(DropdownButtonFormField<Object?>), findsNothing);
+      expect(find.byType(DropdownButton<Object?>), findsNothing);
     });
   });
 
@@ -436,5 +436,39 @@ void main() {
       await tester.pump();
       expect(find.text('DepuisTranche'), findsOneWidget);
     });
+  });
+
+  testWidgets('un refus dans la même trame restaure la valeur affichée',
+      (tester) async {
+    var value = 'etudiant';
+    const choices = <ZFieldChoice>[
+      ZFieldChoice(value: 'etudiant', label: 'Étudiant'),
+      ZFieldChoice(value: 'juriste', label: 'Juriste'),
+    ];
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: StatefulBuilder(
+          builder: (BuildContext context, StateSetter setState) {
+            return ZSelectFieldWidget(
+              field: const ZFieldSpec(
+                name: 'role',
+                type: EditionFieldType.select,
+                label: 'Rôle',
+                choices: choices,
+              ),
+              value: value,
+              choices: choices,
+              onChanged: (_) => setState(() => value = 'etudiant'),
+            );
+          },
+        ),
+      ),
+    ));
+    await tester.tap(find.byType(DropdownButton<Object?>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Juriste').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Étudiant'), findsWidgets);
+    expect(find.text('Juriste'), findsNothing);
   });
 }

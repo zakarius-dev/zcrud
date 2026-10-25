@@ -516,7 +516,7 @@ void main() {
       // 🔴 Compter les `DropdownMenuItem` sur un dropdown FERMÉ ne mesure rien
       // (Flutter n'en monte qu'un : l'item sélectionné). Le menu est donc
       // OUVERT avant de compter — sinon la garde serait vacante.
-      await tester.tap(find.byType(DropdownButtonFormField<Object?>));
+      await tester.tap(find.byType(DropdownButton<Object?>));
       await tester.pumpAndSettle();
       expect(find.text('Delta'), findsWidgets,
           reason: 'pré-contrôle : le menu est bien ouvert');

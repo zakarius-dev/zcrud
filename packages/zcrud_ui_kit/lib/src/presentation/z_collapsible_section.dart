@@ -89,10 +89,10 @@ class ZCollapsibleSection extends StatefulWidget {
     this.headerColor,
     super.key,
   }) : assert(
-          title != null || titleWidget != null,
-          'ZCollapsibleSection exige un titre : fournissez `title` (un '
-          'libellé déjà localisé) ou `titleWidget`.',
-        );
+         title != null || titleWidget != null,
+         'ZCollapsibleSection exige un titre : fournissez `title` (un '
+         'libellé déjà localisé) ou `titleWidget`.',
+       );
 
   /// Clé du `Material` **conteneur** — celui qui porte l'ombre quand la
   /// section est repliée. Utile pour cibler la surface en test.
@@ -275,16 +275,20 @@ class _ZCollapsibleSectionState extends State<ZCollapsibleSection> {
     final ZCollapsibleSectionSpec? spec = widget.spec;
 
     // Chaîne `paramètre > jeton > référence`, appliquée valeur par valeur.
-    final double cornerRadius = spec?.cornerRadius ??
+    final double cornerRadius =
+        spec?.cornerRadius ??
         tokens.collapsibleSectionCornerRadius ??
         ZCollapsibleSectionReference.cornerRadius;
-    final double borderAlpha = spec?.borderAlpha ??
+    final double borderAlpha =
+        spec?.borderAlpha ??
         tokens.collapsibleSectionBorderAlpha ??
         ZCollapsibleSectionReference.borderAlpha;
-    final double expandedElevation = spec?.expandedElevation ??
+    final double expandedElevation =
+        spec?.expandedElevation ??
         tokens.collapsibleSectionExpandedElevation ??
         ZCollapsibleSectionReference.expandedElevation;
-    final double collapsedElevation = spec?.collapsedElevation ??
+    final double collapsedElevation =
+        spec?.collapsedElevation ??
         tokens.collapsibleSectionCollapsedElevation ??
         ZCollapsibleSectionReference.collapsedElevation;
 
@@ -314,8 +318,16 @@ class _ZCollapsibleSectionState extends State<ZCollapsibleSection> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            _buildHeader(context, theme, tokens, spec, expanded, shape,
-                expandedElevation, collapsedElevation),
+            _buildHeader(
+              context,
+              theme,
+              tokens,
+              spec,
+              expanded,
+              shape,
+              expandedElevation,
+              collapsedElevation,
+            ),
             if (expanded) _buildBody(context, theme, tokens, spec, surface),
           ],
         ),
@@ -339,7 +351,8 @@ class _ZCollapsibleSectionState extends State<ZCollapsibleSection> {
     final Widget? trailing = widget.trailing;
     final String? label = _semanticsLabel();
 
-    Widget titleSlot = widget.titleWidget ??
+    Widget titleSlot =
+        widget.titleWidget ??
         Text(
           widget.title!,
           maxLines: ZCollapsibleSectionReference.titleMaxLines,
@@ -432,10 +445,12 @@ class _ZCollapsibleSectionState extends State<ZCollapsibleSection> {
             slotIndex: widget.leadingColorSlotIndex,
           );
     final Color tint = pair?.color ?? theme.colorScheme.primary;
-    final double backgroundAlpha = spec?.leadingBackgroundAlpha ??
+    final double backgroundAlpha =
+        spec?.leadingBackgroundAlpha ??
         tokens.collapsibleSectionLeadingBackgroundAlpha ??
         ZCollapsibleSectionReference.leadingBackgroundAlpha;
-    final double size = spec?.leadingIconSize ??
+    final double size =
+        spec?.leadingIconSize ??
         tokens.collapsibleSectionLeadingIconSize ??
         ZCollapsibleSectionReference.leadingIconSize;
 
@@ -465,7 +480,8 @@ class _ZCollapsibleSectionState extends State<ZCollapsibleSection> {
     if (count == null || count <= 0) return null;
 
     final ColorScheme scheme = theme.colorScheme;
-    final double radius = spec?.countCornerRadius ??
+    final double radius =
+        spec?.countCornerRadius ??
         tokens.collapsibleSectionCountCornerRadius ??
         ZCollapsibleSectionReference.countCornerRadius;
     return Container(
@@ -493,13 +509,15 @@ class _ZCollapsibleSectionState extends State<ZCollapsibleSection> {
     ZCollapsibleSectionSpec? spec,
     bool expanded,
   ) {
-    final Duration declared = spec?.chevronDuration ??
+    final Duration declared =
+        spec?.chevronDuration ??
         tokens.collapsibleSectionChevronDuration ??
         ZCollapsibleSectionReference.chevronDuration;
     // Réduction des animations demandée : la rotation est INSTANTANÉE, la
     // durée déclarée n'est pas lue (invariant AD-13).
-    final Duration duration =
-        MediaQuery.disableAnimationsOf(context) ? Duration.zero : declared;
+    final Duration duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : declared;
     return AnimatedRotation(
       key: ZCollapsibleSection.chevronKey,
       turns: expanded
@@ -520,10 +538,12 @@ class _ZCollapsibleSectionState extends State<ZCollapsibleSection> {
     ZCollapsibleSectionSpec? spec,
     Color surface,
   ) {
-    final double borderAlpha = spec?.bodyBorderAlpha ??
+    final double borderAlpha =
+        spec?.bodyBorderAlpha ??
         tokens.collapsibleSectionBodyBorderAlpha ??
         ZCollapsibleSectionReference.bodyBorderAlpha;
-    final double radius = spec?.bodyCornerRadius ??
+    final double radius =
+        spec?.bodyCornerRadius ??
         tokens.collapsibleSectionBodyCornerRadius ??
         ZCollapsibleSectionReference.bodyCornerRadius;
     return Container(
@@ -535,11 +555,162 @@ class _ZCollapsibleSectionState extends State<ZCollapsibleSection> {
             color: theme.dividerColor.withValues(alpha: borderAlpha),
           ),
         ),
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(radius),
-        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(radius)),
       ),
       child: widget.child,
+    );
+  }
+}
+
+/// Section repliable **paresseuse** dans un [CustomScrollView].
+///
+/// L'en-tête reste épinglé pendant que les éléments défilent. Repliée, aucun
+/// élément n'est construit. L'état partagé passe par [expandController].
+class ZCollapsibleSliverSection extends StatefulWidget {
+  /// Crée une section en sliver. L'un de [title] et [titleWidget] est requis.
+  const ZCollapsibleSliverSection({
+    required this.itemCount,
+    required this.itemBuilder,
+    this.title,
+    this.titleWidget,
+    this.count,
+    this.initiallyExpanded = true,
+    this.expandController,
+    this.onExpansionChanged,
+    this.pinned = true,
+    super.key,
+  }) : assert(
+         title != null || titleWidget != null,
+         'ZCollapsibleSliverSection exige un titre.',
+       );
+
+  /// Clé de l'en-tête.
+  static const Key headerKey = ValueKey<String>(
+    'zCollapsibleSliverSection:header',
+  );
+
+  /// Nombre d'éléments, lu seulement quand la section est dépliée.
+  final int itemCount;
+
+  /// Construit l'élément [index]. Jamais appelé quand la section est repliée.
+  final Widget Function(BuildContext context, int index) itemBuilder;
+
+  /// Libellé déjà localisé.
+  final String? title;
+
+  /// Titre libre.
+  final Widget? titleWidget;
+
+  /// Effectif annoncé à côté du titre.
+  final int? count;
+
+  /// État initial quand aucun [expandController] n'est fourni.
+  final bool initiallyExpanded;
+
+  /// État partagé. Non disposé par la section.
+  final ZToggleController? expandController;
+
+  /// Notifié après chaque bascule, avec l'état déplié.
+  final ValueChanged<bool>? onExpansionChanged;
+
+  /// L'en-tête reste visible en tête du groupe pendant le défilement.
+  final bool pinned;
+
+  @override
+  State<ZCollapsibleSliverSection> createState() =>
+      _ZCollapsibleSliverSectionState();
+}
+
+class _ZCollapsibleSliverSectionState extends State<ZCollapsibleSliverSection> {
+  late final ZDisplayStateBinding<bool> _expanded;
+  bool _rebinding = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _expanded = ZDisplayStateBinding<bool>(
+      consumer: this,
+      initialValue: widget.initiallyExpanded,
+    )..bind(widget.expandController);
+    _expanded.listenable.addListener(_rebuild);
+  }
+
+  @override
+  void didUpdateWidget(covariant ZCollapsibleSliverSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _rebinding = true;
+    _expanded.bind(widget.expandController);
+    _rebinding = false;
+  }
+
+  void _rebuild() {
+    if (!mounted || _rebinding) return;
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _expanded.listenable.removeListener(_rebuild);
+    _expanded.dispose();
+    super.dispose();
+  }
+
+  void _toggle() {
+    final bool next = !_expanded.value;
+    _expanded.value = next;
+    widget.onExpansionChanged?.call(next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool expanded = _expanded.value;
+    final ThemeData theme = Theme.of(context);
+    final Widget header = Material(
+      key: ZCollapsibleSliverSection.headerKey,
+      color: theme.colorScheme.surface,
+      child: Semantics(
+        header: true,
+        button: true,
+        expanded: expanded,
+        child: InkWell(
+          onTap: _toggle,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: ZCollapsibleSectionReference.headerContentPadding,
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child:
+                        widget.titleWidget ??
+                        Text(
+                          widget.title!,
+                          textAlign: TextAlign.start,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                  ),
+                  if (widget.count != null)
+                    Text('${widget.count}', textAlign: TextAlign.start),
+                  Icon(expanded ? Icons.expand_less : Icons.expand_more),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final Widget pinned = widget.pinned
+        ? PinnedHeaderSliver(child: header)
+        : SliverToBoxAdapter(child: header);
+    return SliverMainAxisGroup(
+      slivers: <Widget>[
+        pinned,
+        if (expanded)
+          SliverList.builder(
+            itemCount: widget.itemCount,
+            itemBuilder: widget.itemBuilder,
+          ),
+      ],
     );
   }
 }

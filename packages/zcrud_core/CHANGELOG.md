@@ -3,6 +3,21 @@
 Toutes les modifications notables de `zcrud_core` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.61.0 — 2026-10-25
+
+### Corrigé
+
+- Le select simple affiche la valeur de la tranche à chaque reconstruction. Un refus qui revient à la même valeur dans la même trame ne laisse plus le choix touché à l'écran.
+
+### Ajouté
+
+- `showZChoiceSheet` ouvre la feuille de choix hors d'un formulaire et rend la valeur choisie, ou `null` si elle est fermée sans choix.
+- La feuille accepte un filtre (`matcher`), des sections, des options épinglées, une tuile et une grille fournies par l'hôte, une barre de saut, et des groupes repliables. Sans ces paramètres, la liste et le filtre sur le libellé restent ceux d'avant.
+
+### Adaptation
+
+- Le select simple est un `DropdownButton`. Le champ relation reste un `DropdownButtonFormField`. Voir `docs/handoff-v3.61.0.md`.
+
 ## 3.54.0 — 2026-09-09
 
 ### Ajouté

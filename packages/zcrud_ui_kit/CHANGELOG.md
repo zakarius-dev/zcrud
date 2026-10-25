@@ -4,6 +4,15 @@ Format « Keep a Changelog » (sections Ajouté / Modifié / Corrigé, versions
 antéchronologiques). Toutes les modifications notables de `zcrud_ui_kit`
 sont documentées ici.
 
+## 3.61.0 — 2026-10-25
+
+### Ajouté
+
+- `ZCollapsibleSliverSection` : section repliable dans un `CustomScrollView`. L'en-tête peut rester épinglé. Repliée, aucun élément n'est construit. L'état partagé passe par `expandController`.
+- `ZAppBarSearchConfig.persistent` laisse le champ affiché. `onSubmitted` est émis par la touche recherche, pas par la frappe. `trailing` pose une action en bout de champ.
+- `ZSearchHeader` et `ZSearchHeader.sliver` : bande de recherche épinglée, hors de l'app-bar.
+- `ZEmptyState` peut se rendre en carte (`card`), avec un ton (`ZEmptyStateTone`), une action secondaire, un alignement au début, un titre annoncé comme en-tête, une région live, un pied et une annexe. Sans ces paramètres, le rendu centré reste celui d'avant.
+
 ## 3.54.0 — 2026-09-09
 
 ### Ajouté

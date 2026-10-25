@@ -2,6 +2,12 @@
 
 All notable changes to `zcrud_firestore` are documented in this file.
 
+## 3.61.0 — 2026-10-25
+
+### Adaptation
+
+- `cloud_firestore` accepte la 6 et la 7 (`>=6.0.0 <8.0.0`). `firebase_core` accepte la 4 et la 5 (`>=4.0.0 <6.0.0`). L'adaptateur compile sur `cloud_firestore` 7.1.0 et `firebase_core` 5.1.0. `fake_cloud_firestore` 4 reste sur la 6 : le workspace aussi.
+
 ## 3.59.0 — 2026-10-02
 
 ### Ajouté

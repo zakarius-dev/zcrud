@@ -21,11 +21,13 @@
 ///   thème injecté (repli `Theme.of`), zéro couleur codée en dur.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../data/delta_neutral_ops.dart';
@@ -80,6 +82,7 @@ class ZMarkdownReader extends StatefulWidget {
     this.emptyIcon,
     this.emptySubtitle,
     this.extraEmbedRenderers = const <ZEmbedRenderer>[],
+    this.onLinkTap,
     super.key,
   });
 
@@ -89,6 +92,14 @@ class ZMarkdownReader extends StatefulWidget {
   /// sur celui du socle pour le même type d'op — voir [ZEmbedRenderer] pour la
   /// règle de collision.
   final List<ZEmbedRenderer> extraEmbedRenderers;
+
+  /// Reçoit un lien avant l'ouverture par défaut.
+  ///
+  /// Retourner `true` indique que l'appelant a traité le lien. `false` laisse
+  /// le lecteur l'ouvrir. [text] est l'URL telle que l'éditeur la fournit :
+  /// le libellé visible n'accompagne pas le geste. Un schéma personnalisé
+  /// arrive tel quel.
+  final bool Function(String url, String text)? onLinkTap;
 
   /// Texte du placeholder par défaut de l'état vide.
   static const String defaultPlaceholder = 'Aucun contenu';
@@ -264,6 +275,14 @@ class _ZMarkdownReaderState extends State<ZMarkdownReader> {
     super.dispose();
   }
 
+  void _openLink(String url) {
+    final bool handled = widget.onLinkTap?.call(url, url) ?? false;
+    if (handled) return;
+    final Uri? uri = Uri.tryParse(url);
+    if (uri == null) return;
+    unawaited(launchUrl(uri));
+  }
+
   bool get _isEmpty {
     // Document « vide » = uniquement le `\n` terminal Delta (longueur 1).
     final plain = _quill.document.toPlainText().trim();
@@ -275,15 +294,17 @@ class _ZMarkdownReaderState extends State<ZMarkdownReader> {
   /// qu'un `ScaffoldMessenger` est monté ; sinon copie silencieuse (AD-10 :
   /// jamais de crash faute de canal de notification).
   Future<void> _copyAll() async {
-    final Object? encoded =
-        _codec.encode(DeltaNeutralOps.encodeNeutral(_quill.document));
+    final Object? encoded = _codec.encode(
+      DeltaNeutralOps.encodeNeutral(_quill.document),
+    );
     final String payload = encoded is String ? encoded : jsonEncode(encoded);
     await Clipboard.setData(ClipboardData(text: payload));
     if (!mounted) return;
     final String? feedback = widget.copiedFeedbackText;
     if (feedback == null) return;
-    ScaffoldMessenger.maybeOf(context)
-        ?.showSnackBar(SnackBar(content: Text(feedback)));
+    ScaffoldMessenger.maybeOf(
+      context,
+    )?.showSnackBar(SnackBar(content: Text(feedback)));
   }
 
   /// dispatch du geste de copie : SANS format déclaré, copie directe
@@ -308,7 +329,8 @@ class _ZMarkdownReaderState extends State<ZMarkdownReader> {
     final RenderBox overlay =
         Overlay.of(context).context.findRenderObject()! as RenderBox;
     final RenderBox self = context.findRenderObject()! as RenderBox;
-    final Offset anchor = globalPosition ??
+    final Offset anchor =
+        globalPosition ??
         self.localToGlobal(self.size.center(Offset.zero), ancestor: overlay);
     // Ancrage au POINT physique de l'appui (position pointeur, indépendante de
     // la direction de lecture) ; le menu se replace seul près des bords.
@@ -340,8 +362,9 @@ class _ZMarkdownReaderState extends State<ZMarkdownReader> {
   /// Défensif : une transformation d'hôte qui lève n'écrit rien et ne casse
   /// jamais le lecteur.
   Future<void> _copyWithFormat(ZMarkdownCopyFormat format) async {
-    final List<Map<String, dynamic>> delta =
-        DeltaNeutralOps.encodeNeutral(_quill.document);
+    final List<Map<String, dynamic>> delta = DeltaNeutralOps.encodeNeutral(
+      _quill.document,
+    );
     final String payload;
     try {
       payload = format.transform(delta);
@@ -352,8 +375,9 @@ class _ZMarkdownReaderState extends State<ZMarkdownReader> {
     if (!mounted) return;
     final String? feedback = widget.copiedFeedbackText;
     if (feedback == null) return;
-    ScaffoldMessenger.maybeOf(context)
-        ?.showSnackBar(SnackBar(content: Text(feedback)));
+    ScaffoldMessenger.maybeOf(
+      context,
+    )?.showSnackBar(SnackBar(content: Text(feedback)));
   }
 
   /// état vide — historique STRICT quand aucun paramètre d'état vide
@@ -402,10 +426,9 @@ class _ZMarkdownReaderState extends State<ZMarkdownReader> {
               Text(
                 widget.emptySubtitle!,
                 textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: muted),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: muted),
               ),
             ],
           ],
@@ -437,27 +460,31 @@ class _ZMarkdownReaderState extends State<ZMarkdownReader> {
               textScaleFactor: widget.textScaleFactor,
               formulaSpec: widget.formulaSpec,
               QuillEditor(
-              controller: _quill,
-              focusNode: _focus,
-              scrollController: _scroll,
-              config: QuillEditorConfig(
-                // Non-scrollable : hauteur intrinsèque, l'hôte défile.
-                scrollable: false,
-                padding: EdgeInsetsDirectional.zero,
-                // Autorise la sélection/copie (lecture) mais AUCUNE saisie
-                // (controller readOnly). MÊMES embed builders qu'en édition.
-                // l'opt-in `copyOnLongPress` DÉSACTIVE la sélection
-                // interactive — mesuré, le recognizer long-press de sélection
-                // (enfant) gagnerait sinon l'arène sur le geste de copie.
-                enableInteractiveSelection: !widget.copyOnLongPress,
-                showCursor: false,
-                embedBuilders: _embedBuilders,
-                // (AD-10) : repli TOTAL. Sans lui, un type
-                // d'embed inconnu — d'un hôte, d'une version future, ou né
-                // d'une op corrompue — lève un `UnimplementedError` EN PLEIN
-                // BUILD, donc irrattrapable : écran rouge, puis cascade de
-                // `RenderErrorBox`. Mesuré sur `divider`.
-                unknownEmbedBuilder: kZUnknownEmbedBuilder,
+                controller: _quill,
+                focusNode: _focus,
+                scrollController: _scroll,
+                config: QuillEditorConfig(
+                  // Non-scrollable : hauteur intrinsèque, l'hôte défile.
+                  scrollable: false,
+                  padding: EdgeInsetsDirectional.zero,
+                  // Autorise la sélection/copie (lecture) mais AUCUNE saisie
+                  // (controller readOnly). MÊMES embed builders qu'en édition.
+                  // l'opt-in `copyOnLongPress` DÉSACTIVE la sélection
+                  // interactive — mesuré, le recognizer long-press de sélection
+                  // (enfant) gagnerait sinon l'arène sur le geste de copie.
+                  enableInteractiveSelection: !widget.copyOnLongPress,
+                  showCursor: false,
+                  embedBuilders: _embedBuilders,
+                  // (AD-10) : repli TOTAL. Sans lui, un type
+                  // d'embed inconnu — d'un hôte, d'une version future, ou né
+                  // d'une op corrompue — lève un `UnimplementedError` EN PLEIN
+                  // BUILD, donc irrattrapable : écran rouge, puis cascade de
+                  // `RenderErrorBox`. Mesuré sur `divider`.
+                  unknownEmbedBuilder: kZUnknownEmbedBuilder,
+                  onLaunchUrl: widget.onLinkTap == null ? null : _openLink,
+                  transformLink: widget.onLinkTap == null
+                      ? null
+                      : (String link) => link,
                   // styles de titres dérivés du thème.
                   // jeu de styles par champ fusionné par-dessus.
                   customStyles: zQuillThemedStyles(

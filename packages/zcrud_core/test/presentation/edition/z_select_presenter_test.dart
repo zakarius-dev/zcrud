@@ -70,7 +70,7 @@ void main() {
     expect(captured, hasLength(greaterThanOrEqualTo(1)));
     expect(find.text('PRESENTER:s'), findsOneWidget);
     // Rendu natif ÉVINCÉ (aucun dropdown Material).
-    expect(find.byType(DropdownButtonFormField<Object?>), findsNothing);
+    expect(find.byType(DropdownButton<Object?>), findsNothing);
 
     // DTO NEUTRE : options/selected/label présents, controller JAMAIS exposé.
     final p = captured.first;
@@ -154,7 +154,7 @@ void main() {
     ));
     await tester.pump();
     // Sans présentateur → dropdown natif présent, aucun marqueur.
-    expect(find.byType(DropdownButtonFormField<Object?>), findsOneWidget);
+    expect(find.byType(DropdownButton<Object?>), findsOneWidget);
     expect(find.textContaining('PRESENTER:'), findsNothing);
   });
 }

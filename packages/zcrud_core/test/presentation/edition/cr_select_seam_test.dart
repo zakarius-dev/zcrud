@@ -252,8 +252,8 @@ void main() {
             ),
           ),
         ));
-        // Le rendu natif reste le `DropdownButtonFormField` d'avant.
-        expect(find.byType(DropdownButtonFormField<Object?>), findsOneWidget);
+        // Le rendu natif reste le menu déroulant.
+        expect(find.byType(DropdownButton<Object?>), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

@@ -3,7 +3,7 @@
 /// Alimenté par des `ZFieldChoice{value,label,subtitle,disabled}` — soit
 /// `field.choices` (statique), soit les **choix effectifs** résolus par le
 /// dispatcher ([choices], choix dynamiques cross-champ) :
-/// - `select` mono → `DropdownButtonFormField` (défaut) **OU** modal de recherche
+/// - `select` mono → `DropdownButton` (défaut) **OU** modal de recherche
 ///   ([searchable] ou seuil [modalThreshold] atteint) ;
 /// - `select` multi ([multiple], via `ZFieldSpec.multiple`) → **chips**
 ///   supprimables + modal multi ;
@@ -17,7 +17,7 @@
 /// identique (rétro-compat stricte).
 ///
 /// **Rétro-compat** : sans mode modal ([searchable]/[modalThreshold]) ni
-/// [multiple], le `select` reste un `DropdownButtonFormField` natif inchangé.
+/// [multiple], le `select` reste un `DropdownButton` natif.
 ///
 /// Aucun `TextEditingController` (invariant AD-2) : lecture de `value`,
 /// écriture via `onChanged`. a11y/RTL (invariant AD-13) :
@@ -63,6 +63,12 @@ class ZSelectFieldWidget extends StatelessWidget {
     this.choiceSecondaryBuilder,
     this.optionsLoader,
     this.valueOf,
+    this.matcher,
+    this.sectionOf,
+    this.pinnedChoices = const <ZFieldChoice>[],
+    this.optionBuilder,
+    this.gridDelegate,
+    this.sectionJumpBar = false,
     super.key,
   });
 
@@ -131,6 +137,25 @@ class ZSelectFieldWidget extends StatelessWidget {
   /// rendu natif, `null` par défaut.
   final ZSelectOptionsLoader? optionsLoader;
 
+  /// Filtre de la feuille cherchable. `null` : le libellé contient la saisie,
+  /// sans accent ni autre langue.
+  final bool Function(ZFieldChoice choice, String query)? matcher;
+
+  /// Section d'une option, pour des en-têtes collants. `null` : liste plate.
+  final String? Function(ZFieldChoice choice)? sectionOf;
+
+  /// Options rendues en tête tant que la recherche est vide.
+  final List<ZFieldChoice> pinnedChoices;
+
+  /// Tuile d'une option de la feuille native. `null` : la tuile par défaut.
+  final ZChoiceOptionBuilder? optionBuilder;
+
+  /// Grille de la feuille. `null` : liste.
+  final SliverGridDelegate? gridDelegate;
+
+  /// Puces de saut vers les sections, et suivi de la section visible.
+  final bool sectionJumpBar;
+
   /// Choix effectifs (dynamique cross-champ) ou repli statique `field.choices`.
   List<ZFieldChoice> get _choices => choices ?? field.choices;
 
@@ -147,21 +172,28 @@ class ZSelectFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final resolvedLabel = label(context, field.label ?? field.name,
-        fallback: field.label ?? field.name);
+    final resolvedLabel = label(
+      context,
+      field.label ?? field.name,
+      fallback: field.label ?? field.name,
+    );
 
     // Si un présentateur riche est injecté au scope, on lui DÉLÈGUE la
     // présentation via un DTO NEUTRE (jamais le controller — invariant AD-2).
     // Défaut `null` ⇒ rendu natif ci-dessous strictement conservé.
     final scope = ZcrudScope.maybeOf(context);
-    final config = field.config is ZSelectConfig ? field.config as ZSelectConfig : null;
+    final config = field.config is ZSelectConfig
+        ? field.config as ZSelectConfig
+        : null;
     final registeredBuilders = config?.choiceBuilderKey == null
         ? null
-        : scope?.selectChoiceBuilderRegistry
-            ?.tryBuildersFor(config!.choiceBuilderKey!);
+        : scope?.selectChoiceBuilderRegistry?.tryBuildersFor(
+            config!.choiceBuilderKey!,
+          );
     // Résolution ICI, et non au dispatcher : comme les seams de sous-listes,
     // le widget consommateur possède la liste exhaustive de ses slots.
-    final effectiveChoiceBuilder = choiceBuilder ?? registeredBuilders?.choiceBuilder;
+    final effectiveChoiceBuilder =
+        choiceBuilder ?? registeredBuilders?.choiceBuilder;
     final effectiveChoiceSecondaryBuilder =
         choiceSecondaryBuilder ?? registeredBuilders?.choiceSecondaryBuilder;
     final presenter = scope?.selectPresenter;
@@ -205,7 +237,11 @@ class ZSelectFieldWidget extends StatelessWidget {
   /// Enveloppe un contrôle **mono** dans une `Row` ajoutant un bouton
   /// **reset** (→ `null`) accessible quand [onCleared] est fourni et qu'une valeur
   /// est présente. Sinon retourne [child] tel quel (rétro-compat pixel stricte).
-  Widget _withReset(BuildContext context, Widget child, {required bool hasValue}) {
+  Widget _withReset(
+    BuildContext context,
+    Widget child, {
+    required bool hasValue,
+  }) {
     if (onCleared == null || !hasValue || field.readOnly) return child;
     return Row(
       children: <Widget>[
@@ -220,7 +256,7 @@ class ZSelectFieldWidget extends StatelessWidget {
   }
 
   Widget _buildDropdown(BuildContext context) {
-    // `DropdownButtonFormField` EXIGE que `value` figure dans `items`
+    // `DropdownButton` EXIGE que `value` figure dans `items`
     // (assertion Flutter) : un `values.contains(value) ? value : null` naïf
     // effacerait donc la valeur de l'écran alors qu'elle reste dans la
     // tranche et serait SOUMISE. On lève la contrainte au lieu de la subir,
@@ -237,51 +273,55 @@ class ZSelectFieldWidget extends StatelessWidget {
   }
 
   Widget _buildDropdownField(
-      BuildContext context, List<ZFieldChoice> choices, Object? current) {
-    return DropdownButtonFormField<Object?>(
-      // Un `FormField` ne relit `initialValue` qu'à l'`initState`. Clé sur
-      // la valeur COURANTE de la tranche pour que le contrôle recrée son état et
-      // reflète un changement EXTERNE/programmatique. Reste DANS la tranche du
-      // champ (invariant AD-2 : le rebuild est borné par
-      // `ZFieldListenableBuilder`).
-      key: ValueKey<Object?>(current),
-      // Sans `isExpanded`, `DropdownButton` se dimensionne sur l'option la
-      // PLUS LARGE et déborde (`RenderFlex overflowed`) dès qu'un libellé
-      // long + les ornements de l'`InputDecoration` dépassent la largeur
-      // disponible. `true` contraint le bouton à la largeur du champ ; le
-      // libellé s'ellipse au lieu de déborder — c'est déjà le comportement
-      // attendu d'un champ de formulaire.
-      isExpanded: true,
-      initialValue: current,
-      // Label enrichi + hint/helper + ornements leading/prefix/suffix.
-      decoration:
-          zFieldDecoration(context, field, bare: bare, valueOf: valueOf),
-      items: <DropdownMenuItem<Object?>>[
-        for (final choice in choices)
-          DropdownMenuItem<Object?>(
-            value: choice.value,
-            // `disabled` désactive l'option (visible mais non
-            // sélectionnable) ; `subtitle` ajoute une ligne secondaire.
-            enabled: !choice.disabled,
-            child: _dropdownItemChild(context, choice),
-          ),
-      ],
-      onChanged: field.readOnly ? null : onChanged,
+    BuildContext context,
+    List<ZFieldChoice> choices,
+    Object? current,
+  ) {
+    // `DropdownButton` lit `value` à chaque reconstruction. Un `FormField`
+    // garderait le choix touché quand l'hôte refuse et que la donnée revient
+    // à la même valeur dans la même trame.
+    return InputDecorator(
+      decoration: zFieldDecoration(
+        context,
+        field,
+        bare: bare,
+        valueOf: valueOf,
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<Object?>(
+          isExpanded: true,
+          value: current,
+          items: <DropdownMenuItem<Object?>>[
+            for (final choice in choices)
+              DropdownMenuItem<Object?>(
+                value: choice.value,
+                enabled: !choice.disabled,
+                child: _dropdownItemChild(context, choice),
+              ),
+          ],
+          onChanged: field.readOnly ? null : onChanged,
+        ),
+      ),
     );
   }
 
   Widget _dropdownItemChild(BuildContext context, ZFieldChoice choice) {
     final sub = _subtitle(context, choice.subtitle);
-    final title = Text(_label(context, choice.label), textAlign: TextAlign.start);
+    final title = Text(
+      _label(context, choice.label),
+      textAlign: TextAlign.start,
+    );
     if (sub == null) return title;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         title,
-        Text(sub,
-            textAlign: TextAlign.start,
-            style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          sub,
+          textAlign: TextAlign.start,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       ],
     );
   }
@@ -298,8 +338,10 @@ class ZSelectFieldWidget extends StatelessWidget {
           children: <Widget>[
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
-              child: Text(resolvedLabel,
-                  style: Theme.of(context).textTheme.bodySmall),
+              child: Text(
+                resolvedLabel,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
             // Sans option synthétique, `RadioGroup` ne trouverait AUCUNE
             // tuile portant `groupValue` : le champ paraîtrait « rien de
@@ -334,8 +376,10 @@ class ZSelectFieldWidget extends StatelessWidget {
         children: <Widget>[
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
-            child: Text(resolvedLabel,
-                style: Theme.of(context).textTheme.bodySmall),
+            child: Text(
+              resolvedLabel,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ),
           // Une valeur cochée absente des options ne rendrait AUCUNE tuile
           // sans l'option synthétique. Elle la montre cochée et désactivée
@@ -405,8 +449,11 @@ class ZSelectFieldWidget extends StatelessWidget {
         children: <Widget>[
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 4),
-            child: Text(resolvedLabel,
-                textAlign: TextAlign.start, style: theme.textTheme.labelLarge),
+            child: Text(
+              resolvedLabel,
+              textAlign: TextAlign.start,
+              style: theme.textTheme.labelLarge,
+            ),
           ),
           if (selected.isEmpty)
             Padding(
@@ -414,8 +461,9 @@ class ZSelectFieldWidget extends StatelessWidget {
               child: Text(
                 label(context, 'select'),
                 textAlign: TextAlign.start,
-                style:
-                    theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.hintColor,
+                ),
               ),
             )
           else
@@ -425,13 +473,15 @@ class ZSelectFieldWidget extends StatelessWidget {
               children: <Widget>[
                 for (final v in selected)
                   Semantics(
-                    label: _labelForValue(context, choices, v) ??
+                    label:
+                        _labelForValue(context, choices, v) ??
                         zOrphanChoiceLabel(context),
                     child: InputChip(
                       label: Text(
-                          _labelForValue(context, choices, v) ??
-                              zOrphanChoiceLabel(context),
-                          textAlign: TextAlign.start),
+                        _labelForValue(context, choices, v) ??
+                            zOrphanChoiceLabel(context),
+                        textAlign: TextAlign.start,
+                      ),
                       onDeleted: field.readOnly ? null : () => _removeValue(v),
                       deleteButtonTooltipMessage: label(context, 'remove'),
                       // Cible ≥ 48 dp (AD-13).
@@ -447,8 +497,12 @@ class ZSelectFieldWidget extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: field.readOnly
                     ? null
-                    : () => _openModal(context, resolvedLabel, choices,
-                        multiple: true),
+                    : () => _openModal(
+                        context,
+                        resolvedLabel,
+                        choices,
+                        multiple: true,
+                      ),
                 icon: const Icon(Icons.add),
                 label: Text(label(context, 'add')),
               ),
@@ -475,7 +529,10 @@ class ZSelectFieldWidget extends StatelessWidget {
   /// Libellé d'affichage d'une [value] (résolu depuis [choices] ; `null` si
   /// absente des options — valeur affichée brute, jamais un crash).
   String? _labelForValue(
-      BuildContext context, List<ZFieldChoice> choices, Object? value) {
+    BuildContext context,
+    List<ZFieldChoice> choices,
+    Object? value,
+  ) {
     for (final c in choices) {
       if (c.value == value) return label(context, c.label, fallback: c.label);
     }
@@ -510,6 +567,12 @@ class ZSelectFieldWidget extends StatelessWidget {
         initialSelection: initial,
         labelOf: (c) => label(sheetContext, c.label, fallback: c.label),
         subtitleOf: (c) => _subtitle(sheetContext, c.subtitle),
+        matcher: matcher,
+        sectionOf: sectionOf,
+        pinnedChoices: pinnedChoices,
+        optionBuilder: optionBuilder,
+        gridDelegate: gridDelegate,
+        sectionJumpBar: sectionJumpBar,
       ),
     );
     if (result == null) return; // annulé/fermé → aucune écriture.
@@ -569,6 +632,85 @@ class _ChoiceSelectionTrigger extends StatelessWidget {
   }
 }
 
+/// Groupe d'options d'une feuille de choix.
+class ZChoiceGroup {
+  /// Crée un groupe. [title] nul : les options sont rendues sans en-tête.
+  /// [collapsible] replie le groupe. [initiallyExpanded] ne s'applique qu'alors.
+  const ZChoiceGroup({
+    this.title,
+    required this.choices,
+    this.collapsible = false,
+    this.initiallyExpanded = true,
+  });
+
+  /// Titre déjà localisé, ou `null`.
+  final String? title;
+
+  /// Options du groupe.
+  final List<ZFieldChoice> choices;
+
+  /// Le groupe se replie.
+  final bool collapsible;
+
+  /// État initial d'un groupe repliable.
+  final bool initiallyExpanded;
+}
+
+/// Tuile d'option fournie par l'hôte.
+typedef ZChoiceOptionBuilder =
+    Widget Function(
+      BuildContext context,
+      ZFieldChoice choice, {
+      required bool selected,
+      required VoidCallback onTap,
+    });
+
+/// Ouvre la feuille de choix hors d'un formulaire.
+///
+/// Rend la valeur choisie, ou `null` si la feuille est fermée sans choix.
+/// La sélection simple se confirme au toucher.
+Future<Object?> showZChoiceSheet(
+  BuildContext context, {
+  required List<ZFieldChoice> choices,
+  required String Function(ZFieldChoice choice) labelOf,
+  String? Function(ZFieldChoice choice)? subtitleOf,
+  Object? selected,
+  String title = '',
+  bool searchable = false,
+  bool Function(ZFieldChoice choice, String query)? matcher,
+  String? Function(ZFieldChoice choice)? sectionOf,
+  List<ZFieldChoice> pinnedChoices = const <ZFieldChoice>[],
+  ZChoiceOptionBuilder? optionBuilder,
+  SliverGridDelegate? gridDelegate,
+  bool sectionJumpBar = false,
+  List<ZChoiceGroup>? groups,
+}) async {
+  final List<Object?>? result = await showModalBottomSheet<List<Object?>>(
+    context: context,
+    isScrollControlled: true,
+    builder: (BuildContext sheetContext) => _ZChoiceSelectSheet(
+      title: title,
+      choices: choices,
+      multiple: false,
+      searchable: searchable,
+      initialSelection: selected == null
+          ? const <Object?>{}
+          : <Object?>{selected},
+      labelOf: labelOf,
+      subtitleOf: subtitleOf ?? (_) => null,
+      matcher: matcher,
+      sectionOf: sectionOf,
+      pinnedChoices: pinnedChoices,
+      optionBuilder: optionBuilder,
+      gridDelegate: gridDelegate,
+      sectionJumpBar: sectionJumpBar,
+      groups: groups,
+    ),
+  );
+  if (result == null || result.isEmpty) return null;
+  return result.first;
+}
+
 /// Feuille de sélection (modal) du `select` : recherche client sur les
 /// libellés + sélection mono/multi, **sous-titre + option désactivée** par tuile,
 /// boutons Confirmer/Fermer l10n. Pop avec `List<Object?>` (vide si « aucune
@@ -585,6 +727,13 @@ class _ZChoiceSelectSheet extends StatefulWidget {
     required this.initialSelection,
     required this.labelOf,
     required this.subtitleOf,
+    this.matcher,
+    this.sectionOf,
+    this.pinnedChoices = const <ZFieldChoice>[],
+    this.optionBuilder,
+    this.gridDelegate,
+    this.sectionJumpBar = false,
+    this.groups,
   });
 
   final String title;
@@ -594,6 +743,13 @@ class _ZChoiceSelectSheet extends StatefulWidget {
   final Set<Object?> initialSelection;
   final String Function(ZFieldChoice) labelOf;
   final String? Function(ZFieldChoice) subtitleOf;
+  final bool Function(ZFieldChoice choice, String query)? matcher;
+  final String? Function(ZFieldChoice choice)? sectionOf;
+  final List<ZFieldChoice> pinnedChoices;
+  final ZChoiceOptionBuilder? optionBuilder;
+  final SliverGridDelegate? gridDelegate;
+  final bool sectionJumpBar;
+  final List<ZChoiceGroup>? groups;
 
   @override
   State<_ZChoiceSelectSheet> createState() => _ZChoiceSelectSheetState();
@@ -603,13 +759,92 @@ class _ZChoiceSelectSheetState extends State<_ZChoiceSelectSheet> {
   late final Set<Object?> _selection = <Object?>{...widget.initialSelection}
     ..removeWhere((e) => e == null);
   String _query = '';
+  final ScrollController _scroll = ScrollController();
+  final Map<String, GlobalKey> _sectionKeys = <String, GlobalKey>{};
+  String? _activeSection;
+  final Set<String> _collapsed = <String>{};
+
+  bool get _advanced =>
+      widget.matcher != null ||
+      widget.sectionOf != null ||
+      widget.pinnedChoices.isNotEmpty ||
+      widget.optionBuilder != null ||
+      widget.gridDelegate != null ||
+      widget.sectionJumpBar ||
+      widget.groups != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final List<ZChoiceGroup>? groups = widget.groups;
+    if (groups != null) {
+      for (final ZChoiceGroup group in groups) {
+        if (group.collapsible &&
+            !group.initiallyExpanded &&
+            group.title != null) {
+          _collapsed.add(group.title!);
+        }
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  bool _matches(ZFieldChoice choice) {
+    if (_query.isEmpty) return true;
+    final bool Function(ZFieldChoice choice, String query)? matcher =
+        widget.matcher;
+    if (matcher != null) return matcher(choice, _query);
+    return widget.labelOf(choice).toLowerCase().contains(_query.toLowerCase());
+  }
 
   List<ZFieldChoice> get _filtered {
     if (_query.isEmpty) return widget.choices;
-    final q = _query.toLowerCase();
-    return widget.choices
-        .where((c) => widget.labelOf(c).toLowerCase().contains(q))
-        .toList(growable: false);
+    return widget.choices.where(_matches).toList(growable: false);
+  }
+
+  GlobalKey _keyFor(String section) =>
+      _sectionKeys.putIfAbsent(section, GlobalKey.new);
+
+  void _jumpTo(String section) {
+    final BuildContext? target = _keyFor(section).currentContext;
+    if (target == null) return;
+    final bool reduce = MediaQuery.disableAnimationsOf(context);
+    Scrollable.ensureVisible(
+      target,
+      alignment: 0,
+      duration: reduce ? Duration.zero : const Duration(milliseconds: 200),
+    );
+    setState(() => _activeSection = section);
+  }
+
+  bool _onScroll(ScrollNotification notification) {
+    String? visible;
+    double best = double.negativeInfinity;
+    final RenderObject? scrollObject = notification.context?.findRenderObject();
+    final double origin = scrollObject is RenderBox
+        ? scrollObject.localToGlobal(Offset.zero).dy
+        : 0;
+    for (final MapEntry<String, GlobalKey> entry in _sectionKeys.entries) {
+      final RenderObject? object = entry.value.currentContext
+          ?.findRenderObject();
+      if (object is! RenderBox || !object.hasSize || !object.attached) {
+        continue;
+      }
+      final double dy = object.localToGlobal(Offset.zero).dy - origin;
+      if (dy <= 8 && dy > best) {
+        best = dy;
+        visible = entry.key;
+      }
+    }
+    if (visible != null && visible != _activeSection) {
+      setState(() => _activeSection = visible);
+    }
+    return false;
   }
 
   void _toggle(Object? value) {
@@ -634,7 +869,6 @@ class _ZChoiceSelectSheetState extends State<_ZChoiceSelectSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _filtered;
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.only(
@@ -646,9 +880,11 @@ class _ZChoiceSelectSheetState extends State<_ZChoiceSelectSheet> {
           children: <Widget>[
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 8),
-              child: Text(widget.title,
-                  textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.titleMedium),
+              child: Text(
+                widget.title,
+                textAlign: TextAlign.start,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
             if (widget.searchable)
               Padding(
@@ -663,41 +899,7 @@ class _ZChoiceSelectSheetState extends State<_ZChoiceSelectSheet> {
                   onChanged: (v) => setState(() => _query = v),
                 ),
               ),
-            Flexible(
-              child: Semantics(
-                liveRegion: true,
-                container: true,
-                child: filtered.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                            16, 16, 16, 16),
-                        child: Text(label(context, 'empty'),
-                            textAlign: TextAlign.start),
-                      )
-                    : ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: filtered.length,
-                        itemBuilder: (context, i) {
-                          final choice = filtered[i];
-                          final selected = _selection.contains(choice.value);
-                          final sub = widget.subtitleOf(choice);
-                          return CheckboxListTile(
-                            value: selected,
-                            controlAffinity: ListTileControlAffinity.leading,
-                            title: Text(widget.labelOf(choice),
-                                textAlign: TextAlign.start),
-                            subtitle: sub == null
-                                ? null
-                                : Text(sub, textAlign: TextAlign.start),
-                            // Option désactivée non cochable (a11y).
-                            onChanged: choice.disabled
-                                ? null
-                                : (_) => _toggle(choice.value),
-                          );
-                        },
-                      ),
-              ),
-            ),
+            Flexible(child: _advanced ? _richBody() : _plainList()),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 16),
               child: Row(
@@ -718,6 +920,217 @@ class _ZChoiceSelectSheetState extends State<_ZChoiceSelectSheet> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _plainList() {
+    final List<ZFieldChoice> filtered = _filtered;
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: filtered.isEmpty
+          ? Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 16),
+              child: Text(label(context, 'empty'), textAlign: TextAlign.start),
+            )
+          : ListView.builder(
+              shrinkWrap: true,
+              itemCount: filtered.length,
+              itemBuilder: (BuildContext context, int i) =>
+                  _option(filtered[i]),
+            ),
+    );
+  }
+
+  Widget _option(ZFieldChoice choice) {
+    final bool selected = _selection.contains(choice.value);
+    void tap() => _toggle(choice.value);
+    final ZChoiceOptionBuilder? builder = widget.optionBuilder;
+    if (builder != null) {
+      return builder(context, choice, selected: selected, onTap: tap);
+    }
+    final String? sub = widget.subtitleOf(choice);
+    return CheckboxListTile(
+      value: selected,
+      controlAffinity: ListTileControlAffinity.leading,
+      title: Text(widget.labelOf(choice), textAlign: TextAlign.start),
+      subtitle: sub == null ? null : Text(sub, textAlign: TextAlign.start),
+      onChanged: choice.disabled ? null : (_) => tap(),
+    );
+  }
+
+  Widget _richBody() {
+    final double height = MediaQuery.sizeOf(context).height * 0.6;
+    return SizedBox(
+      height: height,
+      child: NotificationListener<ScrollNotification>(
+        onNotification: _onScroll,
+        child: CustomScrollView(
+          controller: _scroll,
+          slivers: <Widget>[
+            if (_query.isEmpty && widget.pinnedChoices.isNotEmpty)
+              SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (BuildContext context, int i) =>
+                      _option(widget.pinnedChoices[i]),
+                  childCount: widget.pinnedChoices.length,
+                ),
+              ),
+            if (widget.sectionJumpBar) SliverToBoxAdapter(child: _jumpBar()),
+            ..._sectionSlivers(),
+            SliverToBoxAdapter(child: SizedBox(height: height)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _jumpBar() {
+    final List<String> sections = _sectionNames();
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+      child: Row(
+        children: <Widget>[
+          for (final String section in sections)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: ChoiceChip(
+                label: Text(section),
+                selected: section == _activeSection,
+                onSelected: (_) => _jumpTo(section),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  List<String> _sectionNames() {
+    final List<ZChoiceGroup>? groups = widget.groups;
+    if (groups != null) {
+      return <String>[
+        for (final ZChoiceGroup group in groups)
+          if (group.title != null) group.title!,
+      ];
+    }
+    final String? Function(ZFieldChoice choice)? sectionOf = widget.sectionOf;
+    if (sectionOf == null) return const <String>[];
+    final List<String> names = <String>[];
+    for (final ZFieldChoice choice in _filtered) {
+      final String? name = sectionOf(choice);
+      if (name != null && !names.contains(name)) names.add(name);
+    }
+    return names;
+  }
+
+  List<Widget> _sectionSlivers() {
+    final List<ZChoiceGroup>? groups = widget.groups;
+    if (groups != null) {
+      return <Widget>[
+        for (final ZChoiceGroup group in groups)
+          if (group.choices.any(_matches)) _groupSliver(group),
+      ];
+    }
+    final String? Function(ZFieldChoice choice)? sectionOf = widget.sectionOf;
+    if (sectionOf == null) {
+      return <Widget>[_choiceSliver(_visibleChoices(widget.choices))];
+    }
+    final Map<String, List<ZFieldChoice>> buckets =
+        <String, List<ZFieldChoice>>{};
+    final List<ZFieldChoice> loose = <ZFieldChoice>[];
+    for (final ZFieldChoice choice in _visibleChoices(widget.choices)) {
+      final String? name = sectionOf(choice);
+      if (name == null) {
+        loose.add(choice);
+      } else {
+        (buckets[name] ??= <ZFieldChoice>[]).add(choice);
+      }
+    }
+    return <Widget>[
+      if (loose.isNotEmpty) _choiceSliver(loose),
+      for (final MapEntry<String, List<ZFieldChoice>> entry
+          in buckets.entries) ...<Widget>[
+        PinnedHeaderSliver(child: _sectionHeader(entry.key)),
+        _choiceSliver(entry.value),
+      ],
+    ];
+  }
+
+  List<ZFieldChoice> _visibleChoices(List<ZFieldChoice> source) {
+    final Set<Object?> pinned = <Object?>{
+      for (final ZFieldChoice choice in widget.pinnedChoices) choice.value,
+    };
+    return <ZFieldChoice>[
+      for (final ZFieldChoice choice in source)
+        if (_matches(choice) &&
+            !(_query.isEmpty && pinned.contains(choice.value)))
+          choice,
+    ];
+  }
+
+  Widget _groupSliver(ZChoiceGroup group) {
+    final List<ZFieldChoice> choices = _visibleChoices(group.choices);
+    final String? title = group.title;
+    final bool collapsed =
+        title != null && group.collapsible && _collapsed.contains(title);
+    return SliverMainAxisGroup(
+      slivers: <Widget>[
+        if (title != null)
+          PinnedHeaderSliver(
+            child: _sectionHeader(
+              title,
+              collapsible: group.collapsible,
+              collapsed: collapsed,
+            ),
+          ),
+        if (!collapsed) _choiceSliver(choices),
+      ],
+    );
+  }
+
+  Widget _sectionHeader(
+    String title, {
+    bool collapsible = false,
+    bool collapsed = false,
+  }) {
+    return Material(
+      key: _keyFor(title),
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      child: ListTile(
+        title: Text(title, textAlign: TextAlign.start),
+        trailing: collapsible
+            ? Icon(collapsed ? Icons.expand_more : Icons.expand_less)
+            : null,
+        onTap: collapsible
+            ? () => setState(() {
+                if (collapsed) {
+                  _collapsed.remove(title);
+                } else {
+                  _collapsed.add(title);
+                }
+              })
+            : null,
+      ),
+    );
+  }
+
+  Widget _choiceSliver(List<ZFieldChoice> choices) {
+    final SliverGridDelegate? grid = widget.gridDelegate;
+    if (grid != null) {
+      return SliverGrid(
+        gridDelegate: grid,
+        delegate: SliverChildBuilderDelegate(
+          (BuildContext context, int i) => _option(choices[i]),
+          childCount: choices.length,
+        ),
+      );
+    }
+    return SliverList(
+      delegate: SliverChildBuilderDelegate(
+        (BuildContext context, int i) => _option(choices[i]),
+        childCount: choices.length,
       ),
     );
   }

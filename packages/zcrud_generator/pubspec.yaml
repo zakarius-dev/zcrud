@@ -8,7 +8,7 @@
 # émet `toMap`/`fromMap`/`copyWith` + `ZFieldSpec[]` + `register(ZcrudRegistry)`.
 name: zcrud_generator
 description: "build_runner code generator for zcrud: (de)serialization, ZFieldSpec[] and registry from @ZcrudModel-annotated models."
-version: 3.60.0
+version: 3.61.0
 publish_to: none
 resolution: workspace
 
@@ -30,15 +30,13 @@ environment:
 # `ZcrudRegistry` référencés par le code émis).
 # Toolchain codegen (autorisée ICI SEULEMENT — AD-1) : analyzer/build/source_gen.
 dependencies:
-  zcrud_core: ^3.60.0
-  zcrud_annotations: ^3.60.0
-  # Borne LARGE >=12 <14 : chez un hôte git, analyzer 13 est la fenêtre commune
-  # avec reflectable_builder 1.2.3 et riverpod_generator ^4 — la borne ^12 seule
-  # rendait la résolution insoluble, et analyzer 14 tire source_gen 4.3.
-  # Le workspace résout 13.3.0.
-  analyzer: ">=12.0.0 <14.0.0"
-  build: ^4.0.0
-  source_gen: ^4.0.0
+  zcrud_core: ^3.61.0
+  zcrud_annotations: ^3.61.0
+  # Fenêtre >=12 <15 : analyzer 13 reste la résolution du workspace, et
+  # analyzer 14 (avec build 5 et source_gen 4.3) compile le générateur.
+  analyzer: ">=12.0.0 <15.0.0"
+  build: ">=4.0.0 <6.0.0"
+  source_gen: ">=4.0.0 <5.0.0"
 
 dev_dependencies:
   build_runner: ^2.15.0

@@ -9,7 +9,7 @@
 /// recherche possible.
 library;
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 /// Configuration immuable de la recherche d'app-bar.
 @immutable
@@ -23,6 +23,9 @@ class ZAppBarSearchConfig {
     this.hintLabel,
     this.initialQuery = '',
     this.hidesHostActions = false,
+    this.onSubmitted,
+    this.persistent = false,
+    this.trailing,
   });
 
   /// Émis à chaque frappe (texte brut) et à la fermeture (chaîne vide).
@@ -39,4 +42,14 @@ class ZAppBarSearchConfig {
   /// Par défaut `false`: le rendu historique est strictement conservé.
   /// La loupe/fermeture propre au shell reste toujours disponible.
   final bool hidesHostActions;
+
+  /// Appelé quand la touche recherche est pressée. La frappe continue
+  /// d'émettre [onQueryChanged] sans lancer cette recherche.
+  final ValueChanged<String>? onSubmitted;
+
+  /// Le champ reste affiché. La fermeture vide la saisie sans le masquer.
+  final bool persistent;
+
+  /// Action en bout de champ.
+  final Widget? trailing;
 }

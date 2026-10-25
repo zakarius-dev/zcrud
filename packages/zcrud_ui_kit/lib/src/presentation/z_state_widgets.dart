@@ -73,6 +73,33 @@ final ButtonStyle _kA11yButtonStyle = TextButton.styleFrom(
 /// (dossiers, cartes, notes…) à sa spec appartient à l'hôte ou au module
 /// d'étude qui connaît ces natures : ce paquet est transverse et n'en nomme
 /// aucune.
+enum ZEmptyStateTone {
+  /// Surface neutre.
+  neutral,
+
+  /// Surface d'information.
+  info,
+
+  /// Surface d'erreur.
+  error,
+
+  /// Surface hors ligne.
+  offline,
+}
+
+/// Action secondaire d'un état vide.
+class ZEmptyStateAction {
+  /// Crée l'action. [onPressed] nul : le bouton est inactif.
+  const ZEmptyStateAction({required this.label, required this.onPressed});
+
+  /// Libellé déjà localisé.
+  final String label;
+
+  /// Callback.
+  final VoidCallback? onPressed;
+}
+
+/// État vide : message requis, icône et action optionnelles.
 class ZEmptyState extends StatelessWidget {
   /// Construit un état vide. [message] est requis (canal texte garanti).
   const ZEmptyState({
@@ -84,6 +111,14 @@ class ZEmptyState extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.compact = false,
+    this.tone = ZEmptyStateTone.neutral,
+    this.card = false,
+    this.alignStart = false,
+    this.secondaryAction,
+    this.announce = false,
+    this.footer,
+    this.appendix,
+    this.scrollable = false,
     super.key,
   });
 
@@ -150,8 +185,43 @@ class ZEmptyState extends StatelessWidget {
   /// thème.
   final bool compact;
 
+  /// Ton de la variante en carte.
+  final ZEmptyStateTone tone;
+
+  /// Rend une carte. `false` : l'ossature centrée historique.
+  final bool card;
+
+  /// Aligne le contenu au début de la ligne.
+  final bool alignStart;
+
+  /// Action texte, à côté de l'action principale.
+  final ZEmptyStateAction? secondaryAction;
+
+  /// Annonce le message dans une région live.
+  final bool announce;
+
+  /// Contenu sous les actions.
+  final Widget? footer;
+
+  /// Contenu après le pied.
+  final Widget? appendix;
+
+  /// Fait défiler le contenu quand la hauteur manque.
+  final bool scrollable;
+
+  bool get _usesCardLayout =>
+      card ||
+      alignStart ||
+      tone != ZEmptyStateTone.neutral ||
+      secondaryAction != null ||
+      announce ||
+      footer != null ||
+      appendix != null ||
+      scrollable;
+
   @override
   Widget build(BuildContext context) {
+    if (_usesCardLayout) return _ZEmptyStateCard(state: this);
     final ZEmptyStateStyle style = ZEmptyStateStyle.resolve(context);
     return _ZStateScaffold(
       icon: icon,
@@ -169,6 +239,107 @@ class ZEmptyState extends StatelessWidget {
       actionLabel: actionLabel,
       onAction: onAction,
     );
+  }
+}
+
+class _ZEmptyStateCard extends StatelessWidget {
+  const _ZEmptyStateCard({required this.state});
+
+  final ZEmptyState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final (Color well, Color onWell) = switch (state.tone) {
+      ZEmptyStateTone.neutral => (
+        scheme.surfaceContainerHighest,
+        scheme.onSurfaceVariant,
+      ),
+      ZEmptyStateTone.info => (
+        scheme.secondaryContainer,
+        scheme.onSecondaryContainer,
+      ),
+      ZEmptyStateTone.error => (scheme.errorContainer, scheme.onErrorContainer),
+      ZEmptyStateTone.offline => (
+        scheme.tertiaryContainer,
+        scheme.onTertiaryContainer,
+      ),
+    };
+    final CrossAxisAlignment align = state.alignStart
+        ? CrossAxisAlignment.start
+        : CrossAxisAlignment.center;
+    final TextAlign textAlign = state.alignStart
+        ? TextAlign.start
+        : TextAlign.center;
+    final Widget? glyph =
+        state.illustration ??
+        (state.icon == null
+            ? null
+            : Icon(state.icon, color: onWell, size: state.iconSize ?? 48));
+    final bool showPrimary =
+        state.actionLabel != null && state.onAction != null;
+    final ZEmptyStateAction? secondary = state.secondaryAction;
+    Widget body = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: align,
+      children: <Widget>[
+        if (glyph != null)
+          DecoratedBox(
+            decoration: BoxDecoration(color: well, shape: BoxShape.circle),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(12),
+              child: glyph,
+            ),
+          ),
+        if (state.title != null)
+          Semantics(
+            header: true,
+            child: Text(
+              state.title!,
+              textAlign: textAlign,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+        Semantics(
+          liveRegion: state.announce,
+          child: Text(state.message, textAlign: textAlign),
+        ),
+        if (showPrimary || secondary != null)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              if (showPrimary)
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                  ),
+                  onPressed: state.onAction,
+                  child: Text(state.actionLabel!),
+                ),
+              if (secondary != null)
+                TextButton(
+                  style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                  onPressed: secondary.onPressed,
+                  child: Text(secondary.label),
+                ),
+            ],
+          ),
+        ?state.footer,
+        ?state.appendix,
+      ],
+    );
+    if (state.card) {
+      body = Material(
+        color: scheme.surface,
+        shape: Theme.of(context).cardTheme.shape,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(16),
+          child: body,
+        ),
+      );
+    }
+    if (state.scrollable) body = SingleChildScrollView(child: body);
+    return body;
   }
 }
 

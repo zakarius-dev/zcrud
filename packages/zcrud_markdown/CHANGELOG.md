@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_markdown` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.61.0 — 2026-10-25
+
+### Ajouté
+
+- `ZMarkdownReader.onLinkTap` reçoit un lien avant l'ouverture. `true` indique que l'appelant l'a traité. `false` laisse le lecteur l'ouvrir. Le texte reçu est l'URL fournie par l'éditeur. Un schéma personnalisé arrive tel quel quand le callback est posé.
+
 ## 3.35.0 — 2026-08-29
 
 ### Ajouté
