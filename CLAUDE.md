@@ -27,7 +27,7 @@ manquant.
 
 Si à la fin d'une étape je propose au user de continuer (ex. « Continue vers l'architecture ? » / « J'enchaîne `/bmad-build` ? ») et que le user **ne répond pas dans la minute**, je **continue automatiquement** avec l'étape proposée — sans nouvelle question. Cela s'applique au cycle BMAD de planification (brief → PRD → architecture → epics → readiness) **et** au cycle BMAD strict d'implémentation (`bmad-agent-po` → `bmad-build` → `code-review` → next story).
 
-## Résumé après chaque étape du cycle BMAD (NON-NÉGOCIABLE)
+## Résumé après chaque étape du cycle BMAD
 
 **Après CHAQUE étape** (planification ou implémentation), fournir au user un **résumé concis** — sans attendre qu'il le redemande :
 - ✅ L'étape et le **skill réel** invoqué.
@@ -39,14 +39,14 @@ Si à la fin d'une étape je propose au user de continuer (ex. « Continue vers 
 ## Traitement d'un CR ≠ cycle BMAD (consigne owner, 2026-08-12)
 
 Un **CR d'application hôte** (`iffd`/`lex_douane`/`dodlp-otr`/`dlcfti-otr`, ou `zcrud/docs/cr-*`) se
-traite par **sous-agents lancés directement** (tool `Agent`), **sans** passer par le cycle BMAD
-d'implémentation (`bmad-agent-po` → `bmad-build` → `code-review` → suivi BMAD). Pas de fichier de
+traite **sans** passer par le cycle BMAD d'implémentation (`bmad-agent-po` → `bmad-build` →
+`code-review` → suivi BMAD). Déléguer un lot à un sous-agent quand il est conséquent et indépendant
+(paquets disjoints) ; un correctif de quelques fichiers se fait directement. Pas de fichier de
 story, pas de transition de statut, pas de Workflow multi-agent à lentilles : le CR **est** la
 spécification, et il porte déjà ses constats mesurés côté hôte.
 
-🔴 **Exécution déléguée à CODEX (consigne owner, 2026-08-17)** : les lots exécutés en arrière-plan
-partent désormais aux **sous-agents codex** (`subagent_type: 'codex:codex-rescue'`), et non plus au
-`general-purpose`. L'orchestrateur, lui, ne change pas de rôle : c'est toujours **lui** qui vérifie
+**Exécution déléguée à Codex** : les lots exécutés en arrière-plan partent aux **sous-agents codex**
+(`subagent_type: 'codex:codex-rescue'`). L'orchestrateur reste celui qui vérifie
 les constats du CR sur disque avant de déléguer, qui rejoue la vérif verte **au repos**, qui édite
 le suivi BMAD, qui rédige le handoff et qui publie. Un rapport d'agent codex n'est pas plus une
 preuve que celui d'un autre agent.
@@ -98,11 +98,11 @@ Ce qui **reste** obligatoire, sans exception :
 
 Le cycle BMAD complet reste la règle pour les **stories du suivi BMAD**, jamais pour un CR.
 
-## Délégation des étapes BMAD via Workflow + effort par étape (NON-NÉGOCIABLE)
+## Délégation des étapes BMAD via Workflow + effort par étape
 
-Chaque étape BMAD est exécutée via le tool **`Workflow`** — pour régler le niveau d'**effort par étape** (impossible via le tool `Agent`). **`bmad-agent-po` / `bmad-build` / `retrospective`** utilisent un **script à agent unique** (un seul `agent()` invoquant le vrai skill `bmad-*`). **`code-review` est l'exception : il est MULTI-AGENT** (cf. section dédiée ci-dessous).
+Chaque étape BMAD est exécutée via le tool **`Workflow`**, avec un niveau d'**effort par étape**. **`bmad-agent-po` / `bmad-build` / `retrospective`** utilisent un **script à agent unique** (un seul `agent()` invoquant le vrai skill `bmad-*`). **`code-review` est l'exception : il est MULTI-AGENT** (cf. section dédiée ci-dessous).
 
-- ✅ **L'orchestrateur (boucle principale) reste le pilote** : entre chaque étape il **vérifie l'état réel sur disque** (`git status`, statut de la story, tests réels), **rejoue lui-même la vérif verte** via bash, édite le suivi BMAD de façon **ciblée et sérialisée** (jamais deux écritures parallèles), produit le **résumé d'étape**, arme le `ScheduleWakeup`. Le Workflow n'absorbe aucune de ces responsabilités.
+- ✅ **L'orchestrateur (boucle principale) reste le pilote** : entre chaque étape il **vérifie l'état réel sur disque** (`git status`, statut de la story, tests réels), **rejoue lui-même la vérif verte** via bash, édite le suivi BMAD de façon **ciblée et sérialisée** (jamais deux écritures parallèles), produit le **résumé d'étape** et, en mode `/loop`, arme le `ScheduleWakeup`. Le Workflow n'absorbe aucune de ces responsabilités.
 - ✅ **Effort par étape** :
 
   | Étape | Effort |
@@ -116,7 +116,7 @@ Chaque étape BMAD est exécutée via le tool **`Workflow`** — pour régler le
 - ✅ **Un seul stage `agent()` par étape** (sauf `code-review`, multi-agent). Jusqu'à **3 étapes en vol simultanément**, mais UNIQUEMENT si elles relèvent de **stories/epics parallélisables à fichiers disjoints** (cf. règle parallélisation ci-dessous) ; jamais deux écritures concurrentes du suivi BMAD (sérialisées par l'orchestrateur).
 - ✅ Si le tool `Skill` n'est pas invocable dans l'agent de Workflow, bascule explicite sur le **fallback disque** (`.claude/skills/bmad-*/SKILL.md` + fichiers annexes), signalée dans le rapport. **Ne jamais simuler une étape de mémoire.**
 
-## Code-review = Workflow MULTI-AGENT à lentilles (NON-NÉGOCIABLE)
+## Code-review = Workflow multi-agent à lentilles
 
 **Opt-in permanent du owner** : le `code-review` de chaque story s'exécute comme un **Workflow multi-agent** dont les lentilles couvrent **toutes les facettes** de la story, en parallèle. C'est ce qui rend tenables des **stories volumineuses (découpées par livrable)** : la couverture vient du **nombre de lentilles**, pas de la finesse du découpage.
 
@@ -139,15 +139,11 @@ Chaque étape BMAD est exécutée via le tool **`Workflow`** — pour régler le
 - ✅ **L'orchestrateur vérifie lui-même sur disque** tout finding structurant avant de l'appliquer — un rapport d'agent n'est **jamais** une preuve (cf. surveillance des sous-agents).
 - ✅ Le triage des findings reste inchangé (HIGH/MAJEUR obligatoires, MEDIUM par défaut, LOW consignés) et la **vérif verte est rejouée par l'orchestrateur** avant tout `done`.
 
-## 🔴 Un message envoyé à un agent TERMINÉ le RÉVEILLE (incident du 2026-08-01)
+## Un message envoyé à un agent terminé le réveille
 
 `SendMessage` vers un agent **déjà complété** ne dépose pas une note : il **reprend l'agent depuis son
-transcript** et le remet à écrire. Constaté : une correction envoyée à l'agent CHAT-1 après son rapport
-final l'a relancé sur `zcrud_chat_kernel` — pendant que CHAT-1b, lancé pour le même travail, y écrivait
-aussi. **Deux rédacteurs sur les mêmes fichiers, du seul fait de l'orchestrateur.** Le second agent l'a
-détecté (horodatages de fichiers changeant sous lui), a **restauré son unique écriture par copie** et
-s'est arrêté — comportement exemplaire. Coût réel : le paquet laissé **rouge** (13 erreurs, toutes dues
-à un paramètre rendu obligatoire) et un lot à reprendre.
+transcript** et le remet à écrire. Si un autre agent travaille sur les mêmes fichiers, on obtient deux
+rédacteurs concurrents et un paquet cassé.
 
 **Règles** :
 1. Une correction qui arrive **après** la fin d'un lot n'est pas un message : c'est un **nouveau lot**.
@@ -198,7 +194,7 @@ que la source n'a pas ; **rejeter sa propre solution** après l'avoir mesurée i
 re-promettre le défaut ; **refuser d'écrire une garde** là où le scénario n'est pas atteignable ;
 **arrêter un script R3** dès qu'un motif d'injection est ambigu.
 
-## Surveillance des sous-agents en arrière-plan (NON-NÉGOCIABLE)
+## Surveillance des sous-agents en arrière-plan
 
 Les sous-agents/Workflows lancés en arrière-plan peuvent **planter ou se figer silencieusement** sans notifier.
 - ✅ **Health-check périodique** tant qu'un agent est censé tourner : mesurer l'inactivité de son transcript ; **seuil ~5 min (300 s)** sans résultat → considéré planté, ne pas attendre davantage.
@@ -208,7 +204,7 @@ Les sous-agents/Workflows lancés en arrière-plan peuvent **planter ou se figer
 
 ## Réveil de sécurité (heartbeat)
 
-Armer un `ScheduleWakeup` de sécurité (délai **1 h / 3600 s**) pour garantir que le cycle BMAD ne meurt jamais silencieusement. Simple filet : la reprise principale reste pilotée par la complétion réelle des étapes.
+En mode `/loop` dynamique, armer un `ScheduleWakeup` de sécurité (délai **1 h / 3600 s**) pour que le cycle BMAD ne meure jamais silencieusement. Simple filet : la reprise principale reste pilotée par la complétion réelle des étapes.
 
 ## Findings MEDIUM du code-review
 
@@ -266,8 +262,8 @@ dart run build_runner watch     # mode watch
 # Analyse
 dart run melos run analyze      # ou: dart analyze / flutter analyze
 
-# Tests (tout le workspace)
-dart run melos run test         # ou: flutter test  (par package)
+# Tests : package par package (`melos run test` se fige, cf. plus bas)
+cd packages/<pkg> && flutter test --no-pub
 
 # Gate de compatibilité (dry-run vs workspace lex_douane, cf. FR-25/E1-4)
 dart pub get --dry-run
@@ -331,7 +327,9 @@ Isolate.packageConfig`, via `build_test`) : rouge attendu, à qualifier et non �
 
 **Paradigme : monorepo melos + hexagonal (ports & adapters) sur couches `domain` / `data` / `presentation`.** Source de vérité complète : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` (**16 décisions AD-1..AD-16, NON-NÉGOCIABLES**).
 
-### Structure des packages (14)
+### Structure des packages (socle)
+
+Le dépôt compte davantage de paquets (`ls packages/`) ; voici le socle historique :
 
 ```
 packages/
@@ -455,7 +453,7 @@ les briefs demandaient de « justifier en dartdoc ». Demander une justification
 
 ---
 
-## Handoffs vers les apps consommatrices (NON-NÉGOCIABLE)
+## Handoffs vers les apps consommatrices
 
 🔴 **Ne jamais écrire « aucune modification de votre code » sans qualifier POUR QUI.**
 
@@ -465,14 +463,8 @@ Mesuré (CR-LEX-76, v0.22.0) : lex restituait par un `Padding` externe la marge 
 forçait à zéro ; le socle s'étant mis à lire `CardThemeData.margin`, la marge rendue est passée à
 **24 dp au lieu de 12**.
 
-**Trois occurrences de la MÊME classe d'erreur** — affirmer une propriété sur *l'hôte* alors qu'on
-n'a vérifié qu'une propriété sur *son propre code* :
-
-| Version | Affirmation | Réalité |
-|---|---|---|
-| v0.16.0 | « aucun hôte ne casse » | faux au solveur |
-| v0.19.1 | « non cassant, vérifié contre le tag » | vérif d'**API** extrapolée au **comportement** (CR-60) |
-| v0.22.0 | « aucune modification de votre code » | vrai si passif, faux si l'hôte compensait (CR-76) |
+L'erreur à éviter : affirmer une propriété de *l'hôte* (solveur, comportement, compensation) alors
+qu'on n'a vérifié qu'une propriété de *son propre code* (API, tag).
 
 **Règles à appliquer dans tout handoff** :
 1. Toute correction qui transforme un **défaut contourné** en comportement natif porte un
@@ -514,7 +506,7 @@ Configuration BMAD dans `_bmad/config.toml`. Le statut de chaque story est dans 
 
 ---
 
-## Processus BMAD strict pour l'implémentation (NON-NÉGOCIABLE)
+## Processus BMAD strict pour l'implémentation
 
 Pour chaque story de l’initiative active, suivre **strictement** le cycle BMAD complet, sans sauter d'étape, avec les **vrais skills**.
 
@@ -544,7 +536,7 @@ backlog → ready-for-dev → in-progress → in-review → done
 3. Consigner la rétrospective dans le dossier de l’épopée et son état dans le fichier de l’épopée.
 4. **Commit unique en fin d'epic** — message `feat(<pkg-ou-epic>): <titre>` ; **inclure** les `*.g.dart` régénérés de `packages/*/lib/` (suivis par git — les omettre laisserait du code généré périmé chez un consommateur en dép. git) ; **exclure** les `pubspec.lock` (racine et `example/`) et les fichiers d'env.
 
-### Règles générales (NON-NÉGOCIABLES)
+### Règles générales
 
 - 🚫 **Jamais** plusieurs stories en parallèle par défaut — une seule à la fois. **Exception encadrée** : jusqu'à **3 stories complètement indépendantes** (epics parallélisables, **fichiers disjoints**, aucune dépendance croisée, **3 max**). En cas de doute → séquentiel. Garde-fous obligatoires quand on parallélise : (1) **packages de code disjoints** entre les stories en vol ; (2) le **seul point de contact possible = `zcrud_core`** — si plus d'une story doit y écrire, **re-séquencer ce fichier précis** (une seule story touche `zcrud_core` à la fois) ; (3) l'orchestrateur rejoue ses **vérifs vertes par package ciblé** pendant qu'un autre workstream écrit (pas de `melos test` global au milieu d'un dev actif), vérif globale seulement quand tous les workstreams sont au repos ; (4) **health-check** de chaque workstream ; (5) **NON-NÉGOCIABLE — à CHAQUE gate de commit d'epic** (workstreams au repos), rejouer **`melos run analyze` ET `melos run verify` REPO-WIDE** (pas seulement par-package) : la vérif ciblée d'un package NE détecte PAS une régression cross-package (ex. un symbole public supprimé dans un package et référencé par un autre — cf. `ZExportApi` supprimé en E11a-3, cassant `zcrud_flashcard`, `melos analyze` resté RED plusieurs commits sans être vu). Un `graph_proof`/`secrets`/`melos list` verts ne remplacent PAS `melos analyze`. Les écritures du suivi BMAD restent **sérialisées et ciblées par l'orchestrateur** ; les sous-agents `bmad-build`/`code-review` ne touchent PAS au suivi BMAD.
 - 🚫 **Jamais** sauter le `code-review` — même pour une story d'un paragraphe.
@@ -628,7 +620,7 @@ release doit être **daté et remesuré**, jamais relancé sur la foi de son tex
 `dart test` (= `dart run test:test`) appelle `https://pub.dev/api/` **avant** de lancer la moindre
 suite ; sans réseau il échoue en `SocketException` même après `dart pub get --offline`, et
 `--packages` n'y change rien. `flutter test --no-pub` n'a pas cette dépendance. Conséquence pour le
-balayage des 41 paquets avant un tag : une coupure réseau rend les paquets **pur-Dart** non
+balayage de tous les paquets avant un tag : une coupure réseau rend les paquets **pur-Dart** non
 mesurables. Conduite tenue : ne jamais les déclarer verts ; les qualifier par **identité à l'octet**
 avec le dernier tag balayé vert (`git diff --quiet <tag> -- lib test pubspec.yaml`) ou par une mesure
 faite **avant** la coupure, le dire dans le handoff, et remesurer dès le retour du réseau.

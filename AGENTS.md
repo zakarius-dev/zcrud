@@ -16,6 +16,7 @@ Objectif produit prioritaire : éliminer le rafraîchissement global du formulai
 
 Architecture hexagonale : `domain` / `data` / `presentation`, avec une dépendance acyclique.
 
+Socle historique ci-dessous ; le dépôt compte davantage de paquets (`ls packages/`).
 ```text
 zcrud_core         domaine, édition, ports, ZFieldSpec, l10n, ZcrudScope
 zcrud_annotations  annotations du générateur
