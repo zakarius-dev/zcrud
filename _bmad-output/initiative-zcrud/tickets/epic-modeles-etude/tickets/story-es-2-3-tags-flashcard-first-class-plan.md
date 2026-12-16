@@ -458,9 +458,9 @@ Aucune annotation, aucun `.g.dart`, aucun `kind` — pures, totales, déterminis
 ## Dev Agent Record
 
 ### Context Reference
-- Epic : `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md` (FR-S6, l. 379-401)
+- Epic : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md` (FR-S6, l. 379-401)
 - Canonique : `docs/canonical-schema.md` (§2.1 flashcard/`tagIds`, §138 `colorKey`)
-- Rétro ES-1 : `_bmad-output/implementation-artifacts/stories/epic-es-1-retrospective.md` (R1–R9, R-A/R-C/R-G)
+- Rétro ES-1 : `_bmad-output/initiative-zcrud/tickets/epic-noyau-etude/epic-noyau-etude-retrospective.md` (R1–R9, R-A/R-C/R-G)
 - Code-review ES-2.2b : `stories/code-review-es-2-2b.md` (patron `extra` systémique, HIGH-1/HIGH-2, règles (i.1)/(i.3)/(j)/(k))
 
 ### Completion Notes

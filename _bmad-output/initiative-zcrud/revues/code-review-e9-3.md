@@ -1,7 +1,7 @@
 # Code Review — E9-3 : Dossiers & sessions d'étude (`zcrud_flashcard`)
 
 - **Skill** : `bmad-code-review` (invoqué réellement via le tool `Skill`, workflow step-file). Couches adversariales (Blind Hunter / Edge Case Hunter / Acceptance Auditor) exécutées par le reviewer (sous-agents parallèles indisponibles dans ce contexte d'orchestration — mono-reviewer, signalé).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e9-3-dossiers-sessions-etude.md` (11 ACs, baseline `04aaaf0`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-flashcards/tickets/story-e9-3-dossiers-sessions-etude-plan.md` (11 ACs, baseline `04aaaf0`).
 - **Périmètre** : E9-3 uniquement (`z_review_mode.dart`, `z_study_folder.dart`, `z_study_session_config.dart`, `z_study_session_selector.dart`, `z_study_folder_hierarchy.dart`, barrel, 4 tests). E9-1/E9-2 (done) et workstreams E5/E10/E11b hors périmètre.
 - **Date** : 2026-07-10.
 

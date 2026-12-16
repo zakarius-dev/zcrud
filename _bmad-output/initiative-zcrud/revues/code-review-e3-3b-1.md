@@ -1,6 +1,6 @@
 # Code Review — Sous-story E3-3b-1 : `ZWidgetRegistry` + feuilles simples + relâchement L-2
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e3-3b-familles-avancees-sous-listes.md` (périmètre **-1** uniquement ; ACs `[→ -1]` : 1,2,3,4,5,6,7,12,13-harnais,14-base,15-préservé,16)
+- **Story** : `_bmad-output/initiative-zcrud/revues/e3-3b-familles-avancees-sous-listes.md` (périmètre **-1** uniquement ; ACs `[→ -1]` : 1,2,3,4,5,6,7,12,13-harnais,14-base,15-préservé,16)
 - **Reviewer** : BMAD code-review adversarial (skill `bmad-code-review`, chemin pris : **tool `Skill` OK** — étapes step-01/02/03 suivies ; revue exécutée en un seul agent, layers Blind Hunter / Edge Case Hunter / Acceptance Auditor joués en interne)
 - **Baseline** : `acc6a2138a437fd3d1c53886246fa3340c0b540f` (== HEAD ; travail E3-1/E3-2/E3-3a/E3-3b-1 en arbre non commité — répertoire `edition/` non suivi). Diff isolé au **périmètre -1** (registre + 5 feuilles + L-2 + configs/l10n/barrel/tests).
 - **Date** : 2026-07-10

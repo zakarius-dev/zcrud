@@ -132,11 +132,11 @@ SM-5 (PRD §, ancrage `prd.md:384`) : « importer `zcrud_markdown` seul n'ajoute
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-1 : « `zcrud_core` n'expose que l'abstraction ; rendu Syncfusion dans `zcrud_list` ; sans `zcrud_list` → pas de Syncfusion (AD-8, SM-5) » ; frontière E4-2..E4-5)
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-8] (Rule : `zcrud_core` n'expose que l'abstraction `ZListRenderer` + modèles Material-free ; `SfDataGrid` par défaut dans `zcrud_list` ; consommateur sans `zcrud_list` ne tire pas Syncfusion ; backend Material `DataTable` implémentable sur le même port)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-1 : « `zcrud_core` n'expose que l'abstraction ; rendu Syncfusion dans `zcrud_list` ; sans `zcrud_list` → pas de Syncfusion (AD-8, SM-5) » ; frontière E4-2..E4-5)
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-8] (Rule : `zcrud_core` n'expose que l'abstraction `ZListRenderer` + modèles Material-free ; `SfDataGrid` par défaut dans `zcrud_list` ; consommateur sans `zcrud_list` ne tire pas Syncfusion ; backend Material `DataTable` implémentable sur le même port)
 - [Source: architecture.md#AD-1] (graphe acyclique ; `zcrud_core` puits sans dépendance Syncfusion ; toute arête satellite→core, jamais l'inverse)
 - [Source: architecture.md#Stack] (`syncfusion_flutter_datagrid / _pdf / _xlsio` → `^32.1.x`, portée `zcrud_list`/`zcrud_export`)
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#SM-5] (Isolation des dépendances : `zcrud_markdown` seul n'ajoute ni Firebase, ni Syncfusion, ni Google Maps — test de résolution ; valide FR-24)
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#SM-5] (Isolation des dépendances : `zcrud_markdown` seul n'ajoute ni Firebase, ni Syncfusion, ni Google Maps — test de résolution ; valide FR-24)
 - [Source: packages/zcrud_core/lib/src/presentation/zcrud_scope.dart] (patron de seam nullable + défaut + `updateShouldNotify` à réutiliser pour `listRenderer`)
 - [Source: packages/zcrud_core/test/purity/presentation_purity_test.dart] (garde existante : `package:syncfusion` déjà banni textuellement dans tout `zcrud_core/lib/` — pilier statique de SM-5)
 - [Source: packages/zcrud_core/test/purity/no_heavy_file_dep_test.dart] (patron de garde pubspec/lib à répliquer pour `syncfusion`)

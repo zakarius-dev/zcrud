@@ -156,11 +156,11 @@ E4-2 **élargit** la surface neutre du cœur (dérivation + états + vues builde
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-2 : « colonnes issues du `ZFieldSpec[]` ; `itemBuilder`/`customView` ; états accessibles : `loading`, `empty`, `no-results-après-filtre`, `error` » ; frontière E4-3/E4-4/E4-5)
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-8] (liste dérivée du schéma ; `zcrud_core` n'expose que l'abstraction `ZListRenderer` + modèles Material-free ; Syncfusion isolé dans `zcrud_list` ; backend Material `DataTable` implémentable sur le même port)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-2 : « colonnes issues du `ZFieldSpec[]` ; `itemBuilder`/`customView` ; états accessibles : `loading`, `empty`, `no-results-après-filtre`, `error` » ; frontière E4-3/E4-4/E4-5)
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-8] (liste dérivée du schéma ; `zcrud_core` n'expose que l'abstraction `ZListRenderer` + modèles Material-free ; Syncfusion isolé dans `zcrud_list` ; backend Material `DataTable` implémentable sur le même port)
 - [Source: architecture.md#AD-11] (`Either<ZFailure,T>` sur les contrats, flux nus, hiérarchie `ZFailure` ; les états UI dérivés portent la `ZFailure` — état `error` annoncé)
 - [Source: architecture.md#AD-13] (RTL/a11y : `EdgeInsetsDirectional`/`AlignmentDirectional`/`TextAlign.start` ; `Semantics` explicites, cibles ≥ 48 dp ; la vue liste sémantique est la surface a11y de référence ; l10n via delegate + registre)
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#SM-5] (isolation des dépendances : `zcrud_markdown` seul ne tire ni Firebase ni Syncfusion ni Maps ; renforcé ici par le rendu liste/états dans le cœur)
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#SM-5] (isolation des dépendances : `zcrud_markdown` seul ne tire ni Firebase ni Syncfusion ni Maps ; renforcé ici par le rendu liste/états dans le cœur)
 - [Source: packages/zcrud_core/lib/src/presentation/list/z_list_render_request.dart] (contrat E4-1 à enrichir : `columns`/`rows`, égalité de valeur profonde, helpers pur-Dart)
 - [Source: packages/zcrud_core/lib/src/presentation/list/dynamic_list.dart] (hôte mince E4-1 à recâbler : résolution `maybeOf` + `ZScopeError` list-spécifique conservée sur le chemin dataGrid)
 - [Source: packages/zcrud_list/lib/src/presentation/z_sf_data_grid_renderer.dart] (backend E4-1 à migrer vers `ZListColumn` ; L2 = `DataGridSource` recréée par build, déféré E4-3/E4-4)
@@ -169,7 +169,7 @@ E4-2 **élargit** la surface neutre du cœur (dérivation + états + vues builde
 - [Source: packages/zcrud_core/lib/src/domain/edition/edition_field_type.dart] (catalogue des `EditionFieldType` : base des règles de visibilité et de format)
 - [Source: packages/zcrud_core/lib/src/presentation/l10n/z_localizations.dart#label] (résolution composée `label(context,key,{fallback})` + `_enLabels` à étendre — aucune chaîne codée en dur)
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_submit_button.dart] (patron `Semantics(liveRegion: true)` pour états annoncés, à réutiliser pour `loading`/`error`)
-- [Source: _bmad-output/implementation-artifacts/stories/code-review-e4-1.md#L2] (finding L2 : `_ZListDataGridSource` recréé à chaque build → statefulness grille, pertinent E4-2+/E4-3)
+- [Source: _bmad-output/initiative-zcrud/revues/code-review-e4-1.md#L2] (finding L2 : `_ZListDataGridSource` recréé à chaque build → statefulness grille, pertinent E4-2+/E4-3)
 - [Source: CLAUDE.md#Critical Patterns AD-8/AD-13] (liste dérivée du schéma derrière `ZListRenderer` ; directionnalité RTL ; `ListView.builder` obligatoire ; thème injecté, aucun style codé en dur)
 
 ## Dev Agent Record

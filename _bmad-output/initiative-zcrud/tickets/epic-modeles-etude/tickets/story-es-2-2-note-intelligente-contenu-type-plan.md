@@ -26,7 +26,7 @@ Status (historique v6) — review
 - **Couvre** : **FR-S5** · AD-3, AD-4, AD-7, AD-10, AD-17, AD-19 (+19.1/.a/.b/.c), AD-26, AD-27, **AD-28** · NFR-S3, NFR-S4, NFR-S8, NFR-S10 · SM-S5, SM-S6, SM-S7.
 - **Dépend de** : **ES-1** (complet) + **ES-2.0** (`done`) + **ES-2.1** (`review` — ses règles de gate **(f)/(g1)/(g2)/(h)** s'appliquent **intégralement** ici).
 
-> ✅ **Périmètre VÉRIFIÉ dans le PRD** (`prd-zcrud-study-2026-07-12/prd.md` l. 155-159 + table de traçabilité l. 477) : **FR-S5 = « Note intelligente à contenu typé » = `ZSmartNote` = ES-2.2**. C'est bien cette story qui la couvre (ES-2.1 l'avait explicitement rendue). **Aucune ligne de `ZStudyDocument`/`ZExam` ne doit être écrite ici.**
+> ✅ **Périmètre VÉRIFIÉ dans le PRD** (`prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md` l. 155-159 + table de traçabilité l. 477) : **FR-S5 = « Note intelligente à contenu typé » = `ZSmartNote` = ES-2.2**. C'est bien cette story qui la couvre (ES-2.1 l'avait explicitement rendue). **Aucune ligne de `ZStudyDocument`/`ZExam` ne doit être écrite ici.**
 
 ---
 
@@ -446,13 +446,13 @@ Un canal hors-codegen ne produit **aucun** `ZFieldSpec` ⇒ `content` **n'appara
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-2.2`] *(dont la prescription « dépend de `zcrud_markdown` » — **INVALIDÉE**, cf. **D4**)*
-- [Source: `_bmad-output/planning-artifacts/prds/prd-zcrud-study-2026-07-12/prd.md#FR-S5`] (l. 155-159) + table de traçabilité (l. 477) · [NFR-S3, NFR-S4, NFR-S8, NFR-S10 / SM-S5, SM-S6, SM-S7]
-- [Source: `.../architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-17, AD-19, AD-19.1, AD-19.1.a, AD-19.1.b, AD-19.1.c (règles (f)/(g1)/(g2)/(h)), AD-26, AD-27, AD-28`]
-- [Source: `.../architecture/architecture-zcrud-2026-07-09/architecture.md#AD-1, AD-3, AD-4, AD-5, AD-7, AD-10, AD-16`]
-- [Source: `_bmad-output/implementation-artifacts/stories/es-2-1-document-etat-lecture.md`] + [`code-review-es-2-1.md#H1, H2, H3, M1, M2, L2`] — **le précédent direct**
-- [Source: `_bmad-output/implementation-artifacts/stories/es-2-0-registry-decode-preserve-extra.md`] + [`code-review-es-2-0.md#H1, H2`]
-- [Source: `_bmad-output/implementation-artifacts/stories/epic-es-1-retrospective.md#§3 R1..R9, §6 R-A..R-H`]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-2.2`] *(dont la prescription « dépend de `zcrud_markdown` » — **INVALIDÉE**, cf. **D4**)*
+- [Source: `_bmad-output/initiative-zcrud/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md#FR-S5`] (l. 155-159) + table de traçabilité (l. 477) · [NFR-S3, NFR-S4, NFR-S8, NFR-S10 / SM-S5, SM-S6, SM-S7]
+- [Source: `.../../../architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-17, AD-19, AD-19.1, AD-19.1.a, AD-19.1.b, AD-19.1.c (règles (f)/(g1)/(g2)/(h)), AD-26, AD-27, AD-28`]
+- [Source: `.../../../architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1, AD-3, AD-4, AD-5, AD-7, AD-10, AD-16`]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/tickets/story-es-2-1-document-etat-lecture-plan.md`] + [`code-review-es-2-1.md#H1, H2, H3, M1, M2, L2`] — **le précédent direct**
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/tickets/story-es-2-0-registry-decode-preserve-extra-plan.md`] + [`code-review-es-2-0.md#H1, H2`]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-noyau-etude/epic-noyau-etude-retrospective.md#§3 R1..R9, §6 R-A..R-H`]
 - [Source: `docs/study-integration-inventory.md` l. 101 (schéma de note), l. 191 (heuristique `content`), l. 211, l. 271]
 - [Source (READ-ONLY)] `lex_douane/packages/lex_core/lib/domain/entities/education/smart_note.dart` ; `.../domain/repositories/smart_notes_repository.dart`
 - [Source (READ-ONLY)] `iffd/lib/src/domain/models/smart_note_model.dart` ; `iffd/lib/data_crud/rich_text_editor_screen.dart` (l. 206, 607) ; `iffd/lib/data_crud/rich_text_editor/delta_to_markdown_helper.dart` (l. 39) ; `.../editors/markdown_edition_field.dart` (l. 68)

@@ -209,7 +209,7 @@ claude-opus-4-8 (bmad-dev-story, mode accéléré lot groupé DP-14 ∥ DP-16, l
 
 ## Project Context Reference
 
-- Architecture : `_bmad-output/planning-artifacts/architecture/.../architecture.md` — **AD-3** (catalogue fermé, `reflectable` banni, pur-données `ConstantReader`), **AD-10** (désérialisation/validation défensive, jamais de throw), **AD-2** (compiler statique/pur, validateur mémoïsable), **AD-1** (cœur out-degree 0).
+- Architecture : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` — **AD-3** (catalogue fermé, `reflectable` banni, pur-données `ConstantReader`), **AD-10** (désérialisation/validation défensive, jamais de throw), **AD-2** (compiler statique/pur, validateur mémoïsable), **AD-1** (cœur out-degree 0).
 - Parité : `docs/dodlp-edition-parity-gap.md` — M10 (`:160`, `:209`), M11 (`:161`, `:210`).
 - Référence DODLP (LECTURE SEULE) : `dodlp-otr/.../edition_screen.dart:712-742` (address/percentage/password).
 - Précédents : DP-10 (dates — même discipline additive/const-safe sur la config) ; famille validation E2-4/E3-2 (`z_validator_spec.dart`, `z_validator_compiler.dart`).

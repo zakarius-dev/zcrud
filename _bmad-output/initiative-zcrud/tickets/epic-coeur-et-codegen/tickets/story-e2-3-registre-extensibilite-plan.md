@@ -219,7 +219,7 @@ packages/zcrud_core/
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E2] — Story E2-3 (register/throw/`ZExtension`/`extra`) ; consommateurs E2-5, E3-3b, E7-2, E9-1.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E2] — Story E2-3 (register/throw/`ZExtension`/`extra`) ; consommateurs E2-5, E3-3b, E7-2, E9-1.
 - [Source: architecture.md#AD-4] — extension : composition + `ZExtension` versionné (`formatVersion`, `fromJsonSafe → null`, `@JsonKey(defaultValue)`) + `extra` Map + `ZTypeRegistry`/`ZSourceRegistry.register(kind, fromJson, toJson)` + enums ouverts ; **rejetés** : héritage de classes sérialisées, `sealed` inter-package, generics de sérialisation.
 - [Source: architecture.md#AD-3] — codegen → enregistrement au `ZcrudRegistry` ; type non enregistré **échoue explicitement (throw)**, jamais cast null silencieux ; `reflectable` banni.
 - [Source: architecture.md#AD-10] — désérialisation défensive (`fromJsonSafe → null`, `unknownEnumValue`, `defaultValue`) ; chaque `ZExtension` porte son `formatVersion` ; évolution additive.
@@ -231,7 +231,7 @@ packages/zcrud_core/
 - [Source: docs/canonical-schema.md#flashcard_source.dart:13] — `FlashcardSource` (union `sealed` interne + variant `custom` + registre → origine de `ZSourceRegistry`).
 - [Source: packages/zcrud_core/lib/src/domain/failures/z_failure.dart] — `ZFailure` (métier, `Either.Left`) : à NE PAS confondre avec les `Error` de config de cette story.
 - [Source: packages/zcrud_core/lib/zcrud_core.dart] — barrel actuel (à étendre, ordre alphabétique) ; [Source: packages/zcrud_core/test/purity/domain_purity_test.dart] — garde de pureté récursive.
-- [Source: _bmad-output/implementation-artifacts/stories/e2-1-contrats-de-base.md] — décision `abstract` vs `sealed` (précédent `ZFailure`), conventions de test pur-Dart.
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-1-contrats-de-base-plan.md] — décision `abstract` vs `sealed` (précédent `ZFailure`), conventions de test pur-Dart.
 
 ## Stratégie de tests
 

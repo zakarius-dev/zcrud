@@ -219,11 +219,11 @@ dart run melos run verify;  echo "melos verify  RC=$?"
 - `ZSessionReviewer` = seam d'injection (typedef ou interface mince) : en prod, `(f) => repo.reviewCard(flashcardId: f.flashcardId, folderId: f.folderId, quality: q, now: now)`. Le binding (ES-9) fournit le repo concret ; le moteur reste ignorant de Firestore/Hive.
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-4.2 — ACs : queue + réinsertion +2/+4, voie unique reviewCard]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-23 — L239-242 : runtimes purs, offset +2/+4, zéro écriture SM-2 par construction, aucun import Riverpod/GetX]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-22 — L228-237 : ZSm2Scheduler source unique (verrouillé ES-4.1)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-2 / AD-1 — Flutter-native ; CORE OUT=0, acyclique]
-- [Source: _bmad-output/implementation-artifacts/stories/es-4-1-convergence-sm2-tests-contrat.md — ordonnanceur verrouillé (dép. de tête)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-4.2 — ACs : queue + réinsertion +2/+4, voie unique reviewCard]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-23 — L239-242 : runtimes purs, offset +2/+4, zéro écriture SM-2 par construction, aucun import Riverpod/GetX]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-22 — L228-237 : ZSm2Scheduler source unique (verrouillé ES-4.1)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-2 / AD-1 — Flutter-native ; CORE OUT=0, acyclique]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-session-et-srs/tickets/story-es-4-1-convergence-sm2-tests-contrat-plan.md — ordonnanceur verrouillé (dép. de tête)]
 - [Source: packages/zcrud_flashcard/lib/src/data/z_flashcard_repository.dart#L262-L289 — reviewCard, voie d'écriture unique à composer]
 - [Source: packages/zcrud_flashcard/lib/src/data/z_repetition_store.dart#L42-L66 — port ZRepetitionStore (que le moteur NE référence PAS)]
 - [Source: packages/zcrud_flashcard/lib/src/domain/z_sm2_scheduler.dart#L44-L78 — lapse = q<passThreshold=3 (seuil réutilisé, D3)]

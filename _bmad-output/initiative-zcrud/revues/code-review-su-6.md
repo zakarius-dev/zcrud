@@ -1,6 +1,6 @@
 # Code-review — su-6 « sélecteur, streak, filtres »
 
-**Story** : `_bmad-output/implementation-artifacts/stories/su-6-selecteur-streak-filtres.md` (16 ACs)
+**Story** : `_bmad-output/initiative-zcrud/tickets/epic-interface-etude/tickets/story-su-6-selecteur-streak-filtres-plan.md` (16 ACs)
 **Spine** : AD-46 · AD-14 · AD-10 · AD-13 · AD-34 · hérités AD-1..32 · `CLAUDE.md`
 **Revue** : Workflow multi-agent à **7 lentilles** (prose-vs-code · AC5/AC12 · streak/temps · perf/aléa ·
 a11y/l10n · adversariale · tests porteurs) + application des dispositions arbitrées par l'orchestrateur.

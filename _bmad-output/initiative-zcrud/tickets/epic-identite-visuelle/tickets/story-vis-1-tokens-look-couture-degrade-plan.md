@@ -193,14 +193,14 @@ Documenter les résultats rouge→vert réels dans le Dev Agent Record, sans les
 
 ### Références
 
-- [Source: _bmad-output/implementation-artifacts/sprint-status.yaml:515-529] — décision hybride VIS, séquencement et invariant golden.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml:515-529] — décision hybride VIS, séquencement et invariant golden.
 - [Source: packages/zcrud_core/lib/src/presentation/theme/z_theme.dart:27-73,115-117,316-414] — quatre raccords et précédent `badgeRadius`.
 - [Source: packages/zcrud_core/lib/src/presentation/theme/z_color_key_resolver.dart:52-80,138-203] — motif exact seam/fallback/chaîne totale à reproduire.
 - [Source: packages/zcrud_core/lib/src/presentation/zcrud_scope.dart:55-75,137-156,182-199,222-237] — constructeur, seams et omissions vérifiées.
 - [Source: packages/zcrud_core/lib/zcrud_core.dart:185-191] — barrel public.
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_color_palette.dart:16-79,163-188] — FNV-1a et `indexOf`, à réutiliser côté bridge sans dépendance core→kernel.
 - [Source: /home/zakarius/DEV/iffd/lib/src/presentation/features/folders/pages/folders_page.dart:461-478] — anti-modèle index de liste, LECTURE SEULE.
-- [Source: _bmad-output/implementation-artifacts/stories/suf-1-page-shell-searchable-appbar.md, suf-2-carte-dossier.md, suf-3-page-detail-dossier-sous-dossiers-adaptatifs.md] — structure enrichie, décisions vérifiées et discipline R3.
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-dossiers/tickets/story-suf-1-page-shell-searchable-appbar-plan.md, suf-2-carte-dossier.md, suf-3-page-detail-dossier-sous-dossiers-adaptatifs.md] — structure enrichie, décisions vérifiées et discipline R3.
 
 ## Dev Agent Record
 

@@ -1,6 +1,6 @@
 # Code Review — Story E3-3a : Dispatcher de champs + familles de base
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e3-3a-dispatcher-familles-base.md` (11 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-edition-granulaire/tickets/story-e3-3a-dispatcher-familles-base-plan.md` (11 ACs, statut `review`)
 - **Reviewer** : BMAD code-review adversarial (skill `bmad-code-review`, effort high)
 - **Baseline** : `acc6a2138a437fd3d1c53886246fa3340c0b540f` (== HEAD ; travail E3-1/E3-2/E3-3a en arbre non commité — répertoire `edition/` non suivi)
 - **Date** : 2026-07-09

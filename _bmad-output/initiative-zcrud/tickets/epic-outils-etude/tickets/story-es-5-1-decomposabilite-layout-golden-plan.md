@@ -241,8 +241,8 @@ OUT=$(dart run scripts/ci/gate_melos_divergence.dart 2>&1); RC=$?; echo "$OUT" |
 - **BLOQUE** : **ES-5.2** (`ZStudyToolsPage` + non-régression SM-1 — consomme `ZStudyToolsSectionSpec`/`ZSectionedStudyLayout`) et **ES-5.3** (sections réordonnables — réutilise l'échafaudage + `ZFolderContentsOrder`/`applyOrder<T>`). La décision de décomposabilité (AC6) est le pré-requis contractuel de ces deux stories.
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-5.1] — ACs canoniques, métadonnées (M, SÉQ, tête d'ES-5).
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-25] (ligne 243) — sections paramétriques + scoping isolé.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-5.1] — ACs canoniques, métadonnées (M, SÉQ, tête d'ES-5).
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-25] (ligne 243) — sections paramétriques + scoping isolé.
 - [Source: architecture.md#Inherited-Invariants] — AD-1/AD-2/AD-13/AD-15/AD-17 hérités.
 - [Source: architecture.md#Structural-Seed] (ligne 293) — rôle orchestration de `zcrud_study`, réactivité page study-tools (ligne 335).
 - [Source: ~/DEV/iffd/lib/src/presentation/features/folders/pages/folder_study_tools_page.dart] — monolithe mesuré 1753 l. : `build` 350→~1739, `buildContentTitle`:89, `_buildGridItemCard`:129, `ReorderableGridView.count`:1009/1369/1685, `SubjectStudyToolsPage`:1740.

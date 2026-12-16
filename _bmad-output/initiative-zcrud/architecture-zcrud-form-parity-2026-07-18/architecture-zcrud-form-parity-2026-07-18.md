@@ -11,13 +11,13 @@ created: '2026-07-18'
 updated: '2026-07-18'
 binds: [AD-1, AD-2, AD-3, AD-4, AD-6, AD-7, AD-8, AD-10, AD-12, AD-13, AD-14, AD-15, AD-40, AD-42, AD-47, AD-48, AD-49, AD-50, AD-51, AD-52, AD-53, AD-54, AD-55, AD-56]
 sources:
-  - _bmad-output/planning-artifacts/prds/prd-zcrud-form-parity-2026-07-18/prd.md
-  - _bmad-output/planning-artifacts/briefs/brief-zcrud-form-parity-2026-07-18/brief.md
+  - _bmad-output/initiative-zcrud/prd-zcrud-form-parity-2026-07-18/prd-zcrud-form-parity-2026-07-18.md
+  - _bmad-output/initiative-zcrud/brief-zcrud-form-parity-2026-07-18/brief-zcrud-form-parity-2026-07-18.md
   - docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md
   - docs/dodlp-form-integration-study-2026-07-17/01-recon-seam-zcrud.md
   - docs/dodlp-form-integration-study-2026-07-17/06-aeration-layout.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md
 companions: []
 ---
 

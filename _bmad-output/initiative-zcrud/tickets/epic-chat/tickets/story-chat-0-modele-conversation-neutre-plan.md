@@ -572,9 +572,9 @@ d'IFFD/lex (lecture seule), ni un `*.g.dart`.
 
 ### Références
 
-- [Source: _bmad-output/implementation-artifacts/sprint-status.yaml:560-583] — décision RÉVISÉE, pièges vérifiés, cadence (code-review unique en fin d'epic).
+- [Source: _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml:560-583] — décision RÉVISÉE, pièges vérifiés, cadence (code-review unique en fin d'epic).
 - [Source: docs/plan-portage-assistant-ia.md:63-113,120-165] — architecture, lots, risques, gardes R3 attendues.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md] — AD-1, AD-3, AD-4, AD-5, AD-10, AD-11, AD-13, AD-16.
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md] — AD-1, AD-3, AD-4, AD-5, AD-10, AD-11, AD-13, AD-16.
 - [Source: packages/zcrud_flashcard/lib/src/domain/z_flashcard_source.dart] — patron sealed+registre+défensif à décalquer.
 - [Source: packages/zcrud_core/lib/src/domain/extension/z_extensible.dart:36-130] — pourquoi eager **et** lazy, et le dommage mesuré si l'une manque.
 - [Source: packages/zcrud_core/lib/src/domain/registry/z_open_registry.dart:53-85] — `tryCodecFor` vs `codecFor`.
@@ -588,7 +588,7 @@ d'IFFD/lex (lecture seule), ni un `*.g.dart`.
 - [Source: /home/zakarius/DEV/lex_douane/packages/lex_core/lib/domain/enums/chat_enums.dart:20-62] — LECTURE SEULE, `WorkflowEffort` = LONGUEUR.
 - [Source: /home/zakarius/DEV/iffd/lib/src/presentation/.../ai_routers_page.dart:24-28] — LECTURE SEULE, `WorkflowEffort` = EFFORT DE CALCUL (le faux-ami).
 - [Source: /tmp/zcrud-explore/lex-ia-domaine.md, SYNTHESE-LEX-IA.md, iffd-modele-ia.md, zcrud-invariants.md] — rapports d'exploration.
-- [Source: _bmad-output/implementation-artifacts/stories/vis-1-tokens-look-couture-degrade.md] — structure de story, discipline R3, précédents mesurés.
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-identite-visuelle/tickets/story-vis-1-tokens-look-couture-degrade-plan.md] — structure de story, discipline R3, précédents mesurés.
 
 ## Dev Agent Record
 

@@ -191,9 +191,9 @@ Le générateur est modifié → **régénérer (`melos run generate`) ET commit
 - **D4 — Header de section** : rendu sobre existant **conservé** (OQ-1 non implémentée).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-1.1]
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-form-parity-2026-07-18/prd.md#FR-5 · #FR-38]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md#AD-47 · #AD-48 · #AD-52 · #AD-54 · #Direction-de-dépendance]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-1.1]
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-form-parity-2026-07-18/prd-zcrud-form-parity-2026-07-18.md#FR-5 · #FR-38]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md#AD-47 · #AD-48 · #AD-52 · #AD-54 · #Direction-de-dépendance]
 - [Source: docs/dodlp-form-integration-study-2026-07-17/06-aeration-layout.md#4.1 · #4.3]
 - [Source: docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/families/z_date_field_widget.dart]

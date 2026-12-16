@@ -260,15 +260,15 @@ Nouveaux fichiers strictement conformes à la structure : domaine du kernel sous
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-1.2`]
-- [Source: `_bmad-output/planning-artifacts/prds/prd-zcrud-study-2026-07-12/prd.md#FR-S2` (l.129-134), #FR-S6 (l.164-165), #FR-S7 (l.171), #NFR-S7 (l.402), #NFR-S10 (l.405), #SM-S5 (l.439)]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md` — AD-17 (l.89), AD-25 (l.132), tableau invariants (l.47, l.156), squelette packages (l.187)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-1.2`]
+- [Source: `_bmad-output/initiative-zcrud/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md#FR-S2` (l.129-134), #FR-S6 (l.164-165), #FR-S7 (l.171), #NFR-S7 (l.402), #NFR-S10 (l.405), #SM-S5 (l.439)]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` — AD-17 (l.89), AD-25 (l.132), tableau invariants (l.47, l.156), squelette packages (l.187)]
 - [Source: `packages/zcrud_core/lib/src/presentation/edition/z_field_adornment_view.dart:38-53` — précédent `ZAdornmentIconResolver` + table bornée par défaut]
 - [Source: `packages/zcrud_core/lib/src/presentation/zcrud_scope.dart:129-134, 166-180` — motif d'injection + `updateShouldNotify`]
 - [Source: `packages/zcrud_core/lib/src/presentation/theme/z_theme.dart:74-82` — dérivation `ColorScheme` sans littéral hex]
 - [Source: `packages/zcrud_flashcard/lib/zcrud_flashcard.dart:36` — réexport en bloc à narrower]
 - [Source: `packages/zcrud_study_kernel/test/z_kernel_resolution_test.dart` — fermeture transitive figée]
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-es-1-1.md#LOW-1` + § Disposition orchestrateur]
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-es-1-1.md#LOW-1` + § Disposition orchestrateur]
 - [Source: `CLAUDE.md` — Key Don'ts, vérif verte, gates CI]
 
 ## Dev Agent Record

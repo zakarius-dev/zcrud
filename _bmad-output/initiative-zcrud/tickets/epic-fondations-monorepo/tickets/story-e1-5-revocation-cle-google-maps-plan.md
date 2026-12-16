@@ -137,8 +137,8 @@ Check-list console Google Cloud (documentée par `dev-story`, **exécutée par Z
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E1] — Objectif E1 (traitement immédiat du secret fuité) et Story E1-5 (l.57), Story E11a-1 (l.114, dépend de E1-5), E11a-3 (l.116, retrait `badCertificateCallback`).
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-12] — Zéro secret dans les packages ; interdits TLS/endpoints en dur (l.112-115).
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E1] — Objectif E1 (traitement immédiat du secret fuité) et Story E1-5 (l.57), Story E11a-1 (l.114, dépend de E1-5), E11a-3 (l.116, retrait `badCertificateCallback`).
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-12] — Zéro secret dans les packages ; interdits TLS/endpoints en dur (l.112-115).
 - [Source: scripts/ci/gate_secret_scan.dart] — motifs `AIza…`/AWS/PEM/`badCertificateCallback`/Slack, périmètre M-2, auto-exclusions.
 - [Source: scripts/ci/prove_gates.dart#87-107] — preuve par fixture (clé factice par concaténation, affectation `badCertificateCallback`).
 - [Source: melos.yaml#gate:secrets / verify] — `dart run melos run gate:secrets`, `melos run verify` (l.42-67).
@@ -181,7 +181,7 @@ Vérif verte rejouée réellement sur disque (post-implémentation), au `baselin
 ### File List
 
 - `docs/security/api-keys-injection-runbook.md` (créé) — runbook d'injection sécurisée + check-list de révocation/rotation Owner + garanties by-design zcrud.
-- `_bmad-output/implementation-artifacts/stories/e1-5-revocation-cle-google-maps.md` (modifié) — sections permises : Status, Tasks/Subtasks, Dev Agent Record, File List.
+- `_bmad-output/initiative-zcrud/tickets/epic-fondations-monorepo/tickets/story-e1-5-revocation-cle-google-maps-plan.md` (modifié) — sections permises : Status, Tasks/Subtasks, Dev Agent Record, File List.
 
 ## Critères issus du découpage initial
 

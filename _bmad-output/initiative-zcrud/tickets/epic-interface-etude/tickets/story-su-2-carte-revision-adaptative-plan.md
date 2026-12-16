@@ -641,14 +641,14 @@ Contraintes inter-packages en **`^0.2.1`** : les nouveaux symboles sont **additi
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.2: Carte de révision adaptative`] — **spécification source des ACs** · [`#FR Coverage Map`] — frontière su-2 (aperçu) / su-8 (duplication)
-- [Source: `.../architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-40`] · [`#AD-45`] · [`#Invariants hérités`] · [`#Conventions`] (enums > booléens ; Reduce Motion) · [`#Placement des paquets`]
-- [Source: `.../prds/prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU1`] · [`#FR-SU21`] · [`#NFR-SU2/3/4/5/6/7`] · [`#6. Critères de succès`] (contre-métrique : aucune dépendance au-delà des trois décidées)
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.2: Carte de révision adaptative`] — **spécification source des ACs** · [`#FR Coverage Map`] — frontière su-2 (aperçu) / su-8 (duplication)
+- [Source: `.../../../architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-40`] · [`#AD-45`] · [`#Invariants hérités`] · [`#Conventions`] (enums > booléens ; Reduce Motion) · [`#Placement des paquets`]
+- [Source: `.../../../prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU1`] · [`#FR-SU21`] · [`#NFR-SU2/3/4/5/6/7`] · [`#6. Critères de succès`] (contre-métrique : aucune dépendance au-delà des trois décidées)
 - [Source: `docs/parity-study-ui-2026-07-16/rapport.md#2. Matrice de parité — FLASHCARDS`] — ❌ **PERTE** « Carte de révision FLIP interactive » ; source canonique `lex_ui/.../session_flashcard_view.dart` (**fade 250 ms**, adaptée par type) · [`#5. Sources best-of-breed`] · [`#6.1`]
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-su-1.md#D5`] · [`#LOW L1`] — **dettes léguées à su-2** · [`#D4`] · [`#D6`] · [`#D7`] — patrons de garde à ne pas rejouer
-- [Source: `_bmad-output/implementation-artifacts/stories/su-1-socle-types-partages-gardes-slots.md#AC4`] — contrat + défaut du slot AD-40 livrés, **adaptateur explicitement déféré à su-2**
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-su-1.md#D5`] · [`#LOW L1`] — **dettes léguées à su-2** · [`#D4`] · [`#D6`] · [`#D7`] — patrons de garde à ne pas rejouer
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-interface-etude/tickets/story-su-1-socle-types-partages-gardes-slots-plan.md#AC4`] — contrat + défaut du slot AD-40 livrés, **adaptateur explicitement déféré à su-2**
 - [Source: `CLAUDE.md#Critical Patterns`] · [`#Key Don'ts (zcrud)`] · [`#Processus BMAD strict`] — vérif verte `analyze`/`verify` **repo-wide** avant `done`
-- [Source: `_bmad-output/implementation-artifacts/sprint-status.yaml:447-454`] — workstreams (A)/(B)/(C) à **packages disjoints**
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml:447-454`] — workstreams (A)/(B)/(C) à **packages disjoints**
 
 ## Dev Agent Record
 

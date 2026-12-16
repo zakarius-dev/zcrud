@@ -19,7 +19,7 @@ Status (historique v6) — review
 - **Couvre** : **FR-S4** · AD-3, AD-4, AD-10, AD-17, AD-19 (+19.1/.a/.b/.c), AD-26, AD-27 · NFR-S3, NFR-S4, NFR-S8, NFR-S10 · SM-S5, SM-S6.
 - **Dépend de** : **ES-1** (complet) + **ES-2.0** (`done` — le contrat `fromMap` de domaine est **le patron** de cette story).
 
-> ⚠️ **CORRECTION DE PÉRIMÈTRE (vérifiée dans le PRD).** Le périmètre annoncé « FR-S4/FR-S5 » est **faux** : le PRD (`prd-zcrud-study-2026-07-12/prd.md` l. 155-159) mappe **FR-S5 = « Note intelligente à contenu typé » = `ZSmartNote`**, qui est le périmètre d'**ES-2.2** (`zcrud_note`, AD-28). **ES-2.1 couvre FR-S4 SEUL.** Aucune ligne de `ZSmartNote`/`ZCodec` ne doit être écrite ici.
+> ⚠️ **CORRECTION DE PÉRIMÈTRE (vérifiée dans le PRD).** Le périmètre annoncé « FR-S4/FR-S5 » est **faux** : le PRD (`prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md` l. 155-159) mappe **FR-S5 = « Note intelligente à contenu typé » = `ZSmartNote`**, qui est le périmètre d'**ES-2.2** (`zcrud_note`, AD-28). **ES-2.1 couvre FR-S4 SEUL.** Aucune ligne de `ZSmartNote`/`ZCodec` ne doit être écrite ici.
 
 ---
 
@@ -428,12 +428,12 @@ Le périmètre d'ES-2.1 ne requiert **aucun** symbole de `zcrud_study_kernel` : 
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-2.1`]
-- [Source: `_bmad-output/planning-artifacts/prds/prd-zcrud-study-2026-07-12/prd.md#FR-S4`] · [NFR-S3, NFR-S4, NFR-S8, NFR-S10 / SM-S5, SM-S6]
-- [Source: `.../architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-17, AD-19, AD-19.1, AD-19.1.a, AD-19.1.b, AD-19.1.c, AD-26, AD-27`]
-- [Source: `.../architecture/architecture-zcrud-2026-07-09/architecture.md#AD-1, AD-3, AD-4, AD-5, AD-10, AD-16`]
-- [Source: `_bmad-output/implementation-artifacts/stories/epic-es-1-retrospective.md#§3 R1..R9, §6 R-A..R-H`]
-- [Source: `_bmad-output/implementation-artifacts/stories/es-2-0-registry-decode-preserve-extra.md`] + [`code-review-es-2-0.md#H1, H2`]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-2.1`]
+- [Source: `_bmad-output/initiative-zcrud/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md#FR-S4`] · [NFR-S3, NFR-S4, NFR-S8, NFR-S10 / SM-S5, SM-S6]
+- [Source: `.../../../architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-17, AD-19, AD-19.1, AD-19.1.a, AD-19.1.b, AD-19.1.c, AD-26, AD-27`]
+- [Source: `.../../../architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1, AD-3, AD-4, AD-5, AD-10, AD-16`]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-noyau-etude/epic-noyau-etude-retrospective.md#§3 R1..R9, §6 R-A..R-H`]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/tickets/story-es-2-0-registry-decode-preserve-extra-plan.md`] + [`code-review-es-2-0.md#H1, H2`]
 - [Source: `docs/study-integration-inventory.md` l. 96, 106-108, 316]
 - [Source (READ-ONLY)] `lex_douane/packages/lex_core/lib/domain/entities/education/{study_document,document_reading_state,document_learning_info}.dart` ; `.../enums/{document_status,education/document_viewer_prefs,education/doc_page_quality}.dart`
 - [Source (READ-ONLY)] `iffd/lib/src/domain/models/{folder_document,folder_document_reading,folder_document_learning_info}.dart`

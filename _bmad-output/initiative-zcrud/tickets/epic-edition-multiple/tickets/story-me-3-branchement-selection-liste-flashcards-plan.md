@@ -174,12 +174,12 @@ so that je les supprime (ou déplace / retague) par paquets sans ouvrir un édit
 4. **Borne ≤ 450 non réimplémentée par me-3** : `batchDelete` await par racine, chaque cascade (≈ 2 écritures) est ≪ 450 ; la composition d'un lot volumineux reste bornée côté seam/batcher app-side (AD-21, arbitrage T7 « rapport à l'élément racine »). AC7 le spécifie et le teste par délégation.
 
 ### References
-- [Source: epics.md#Story 2.3] `_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md` (l. 693-720)
+- [Source: epics.md#Story 2.3] `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md` (l. 693-720)
 - [Source: ARCHITECTURE-SPINE.md#AD-44] sélection possédée par la liste, actions déclarées, lot dérivé du `ZFieldSpec`
 - [Source: ARCHITECTURE-SPINE.md#AD-39] suppression persistée : cascade AD-21 awaited + rapport par élément racine
 - [Source: ARCHITECTURE-SPINE.md#AD-43] frontière brouillon/persistance (liste = **directe**, persiste immédiatement)
 - [Source: ARCHITECTURE-SPINE.md#Invariants hérités] AD-1, AD-2/AD-15, AD-10, AD-13, AD-21
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#l.226] `ZFirestoreCascadeBatcher` borne ≤ 450/lot (app-side)
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#l.226] `ZFirestoreCascadeBatcher` borne ≤ 450/lot (app-side)
 - [Source: z_list_selection.dart] `batchDelete`/`batchMove`/`ZBatchDeletionReport` (me-1, `zcrud_core`)
 - [Source: z_flashcard_list_view.dart] su-8 (`zcrud_study`, 984 l.) — fichier UPDATE
 - [Source: z_repetition_store.dart] `ZRepetitionStore` (zcrud_flashcard) — **sans** suppression avant me-3
@@ -201,7 +201,7 @@ Opus 4.8 (1M context) — `claude-opus-4-8[1m]`
 - `python3 scripts/dev/graph_proof.py` → **ACYCLIQUE OK**, **CORE OUT=0 OK** (57 arêtes ; aucune nouvelle).
 
 #### Code-review me-3 — remédiation (post-review)
-- Rapport détaillé : `_bmad-output/implementation-artifacts/stories/code-review-me-3.md`.
+- Rapport détaillé : `_bmad-output/initiative-zcrud/revues/code-review-me-3.md`.
 - 0 HIGH/MAJEUR ; **5 MEDIUM corrigés** (MED-1..5, chacun avec un test porteur rouge→vert) ; **LOW-A/LOW-B** corrigés (éditorial « la prose ment ») ; **LOW-C/LOW-D** renforcés (assertions cheap ajoutées).
 - `flutter test` `zcrud_study` → **490** tests, RC=0 (+7 porteurs : MED-1 delete/move, MED-2, MED-3, MED-4, MED-5 ×2).
 - `flutter test` `zcrud_flashcard` → **545** tests, RC=0 (inchangé — aucune modif de ce package en remédiation).

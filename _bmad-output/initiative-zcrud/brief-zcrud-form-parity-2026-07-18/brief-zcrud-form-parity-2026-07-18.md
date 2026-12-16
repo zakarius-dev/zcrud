@@ -308,7 +308,7 @@ arbitrage owner au PRD/architecture — retenus ici en **option conservatrice pa
 - Étude d'intégration : `docs/dodlp-form-integration-study-2026-07-17/` (STUDY.md,
   FIELD-PACKAGE-MATRIX.md, NEXT-ITERATION-SCOPE.md, 13 rapports de lentille).
 - Architecture (16 AD) :
-  `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md`.
+  `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md`.
 - Enum des champs :
   `packages/zcrud_core/lib/src/domain/edition/edition_field_type.dart` (40 valeurs).
 - Référence DODLP (lecture seule) : `dodlp-otr/lib/modules/data_crud/`.

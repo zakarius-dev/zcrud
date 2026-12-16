@@ -1,7 +1,7 @@
 # Code Review — Story ES-1.4 : Gates CI d'extension + `gate:reserved-keys` (AD-19.1.c)
 
 - **Mode** : VRAI skill `bmad-code-review` (tool `Skill`), customization résolue via `_bmad/scripts/resolve_customization.py`. Contexte non interactif (sous-agent de Workflow) → cascade Tier 1 (story fournie), diff = arbre de travail + fichiers non suivis.
-- **Story** : `_bmad-output/implementation-artifacts/stories/es-1-4-gates-ci-extension.md`
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-noyau-etude/tickets/story-es-1-4-gates-ci-extension-plan.md`
 - **Spec normative** : `architecture.md` § AD-19.1.c (mise à jour par la story — relue).
 - **Date** : 2026-07-13
 - **Verdict** : ⛔ **CHANGES REQUESTED** — **1 HIGH** (le cinquième faux vert **est trouvé**), **3 MEDIUM**, **3 LOW**.

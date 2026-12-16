@@ -257,14 +257,14 @@ issue_tracker: https://github.com/zakarius-dev/zcrud/issues
 
 ### References
 
-- [Source: _bmad-output/implementation-artifacts/sprint-status.yaml#section REL] — périmètre, licence MIT, 0.1.0, publisher zakarius.com, publish réel = Owner.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml#section REL] — périmètre, licence MIT, 0.1.0, publisher zakarius.com, publish réel = Owner.
 - [Source: LICENSE] — MIT © 2026 Zakarius (zakarius.com), à copier par package.
 - [Source: pubspec.yaml#workspace / #melos] — 14 membres, `melos list`=14, gates (graph/melos/reflectable/secrets/codegen).
 - [Source: packages/*/pubspec.yaml] — état actuel (0.0.1, publish_to: none, resolution: workspace, deps `^0.0.1` hosted sans path:).
 - [Source: packages/zcrud_flashcard/lib ; packages/zcrud_mindmap/lib] — squelettes (~60 lignes), E9/E10 v1.x → différés.
 - [Source: CLAUDE.md#Structure des packages (14)] — rôles des packages, barrel `lib/<pkg>.dart`, zcrud_core = puits (out-degree 0).
 - [Source: `git remote -v`] — https://github.com/zakarius-dev/zcrud.git.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md] — AD-1 (acyclique), AD-3 (anti-reflectable), AD-12 (zéro secret).
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md] — AD-1 (acyclique), AD-3 (anti-reflectable), AD-12 (zéro secret).
 
 ## Dev Agent Record
 

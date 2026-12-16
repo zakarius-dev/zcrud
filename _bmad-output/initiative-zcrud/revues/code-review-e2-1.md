@@ -2,7 +2,7 @@
 
 - **Date** : 2026-07-09
 - **Skill invoqué** : `bmad-code-review` (chemin pris : **tool `Skill` réel** — `Skill({skill:"bmad-code-review", args:"review E2-1"})`, workflow step-file `.claude/skills/bmad-code-review/steps/step-01..04`).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e2-1-contrats-de-base.md` (10 ACs, statut `review`, baseline `8f28755`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-1-contrats-de-base-plan.md` (10 ACs, statut `review`, baseline `8f28755`).
 - **Reviewer** : agent adversarial (3 lentilles fusionnées : Blind Hunter / Edge Case Hunter / Acceptance Auditor).
 - **Périmètre revu** :
   - `packages/zcrud_core/lib/src/domain/contracts/{z_entity,z_node,z_syncable}.dart`

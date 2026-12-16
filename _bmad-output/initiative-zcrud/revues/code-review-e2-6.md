@@ -1,6 +1,6 @@
 # Code Review — E2-6 : Adaptateurs de schéma existant (`ZModelAdapter` / `JsonSerializableAdapter` / `ReflectableCodec`)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e2-6-adaptateurs-schema-existant.md` (9 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-6-adaptateurs-schema-existant-plan.md` (9 ACs, statut `review`)
 - **Baseline** : `8f2875559aee498774eca8590744e816f8a5c93f`
 - **Reviewer** : bmad-code-review (skill réel, chemin pris : tool `Skill{bmad-code-review}` → step-01/02 chargés)
 - **Date** : 2026-07-09

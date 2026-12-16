@@ -1,6 +1,6 @@
 # Code Review — E4-3 : Recherche (sans accents), filtres, tri & pagination curseur
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e4-3-recherche-filtres-tri-pagination.md` (10 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-3-recherche-filtres-tri-pagination-plan.md` (10 ACs, statut `review`)
 - **Skill** : `bmad-code-review` (invoqué via le tool `Skill` ; chemin pris = skill réel, PAS le fallback disque). Étapes exécutées : step-01 (contexte, baseline = `868438a` = HEAD, diff = working tree non suivi/modifié E4-3) → step-02 (revue adversariale : couches Blind Hunter / Edge Case Hunter / Acceptance Auditor exécutées inline, sous-agents non disponibles dans ce contexte d'agent unique) → step-03 (triage).
 - **Périmètre diffé** : `z_search_text.dart` (`zFoldDiacritics`), `z_list_query.dart` (`ZListPage`/`zMatchesSearch`/`zApplyListRequest`/`zDeriveCursor`), `z_list_controller.dart` (`ZListController`/`ZListPaginationMode`), barrel `zcrud_core.dart`, + 3 fichiers de tests.
 - **Date** : 2026-07-10

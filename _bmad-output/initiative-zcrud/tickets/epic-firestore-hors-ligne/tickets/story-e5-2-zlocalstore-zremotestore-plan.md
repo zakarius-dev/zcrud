@@ -277,7 +277,7 @@ claude-opus-4-8 (bmad-dev-story)
 - `packages/zcrud_firestore/test/hive_z_local_store_test.dart` (tests MEDIUM-1 anti-fuite + MEDIUM-2 close/reopen disque + LOW-2 attente déterministe)
 
 **Modifiés — story**
-- `_bmad-output/implementation-artifacts/stories/e5-2-zlocalstore-zremotestore.md` (frontmatter baseline_commit, Status, tâches, Dev Agent Record)
+- `_bmad-output/initiative-zcrud/tickets/epic-firestore-hors-ligne/tickets/story-e5-2-zlocalstore-zremotestore-plan.md` (frontmatter baseline_commit, Status, tâches, Dev Agent Record)
 
 ## Questions / Ambiguïtés détectées (pour dev-story / code-review)
 

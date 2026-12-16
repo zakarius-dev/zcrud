@@ -174,8 +174,8 @@ packages/zcrud_core/
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E2] — objectif E2, ordre intra-épic E2-1→E2-2→E2-7→E2-9, AC Story E2-1.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-11] — `Either<ZFailure,T>` dartz, `Unit`, `Stream` nu, hiérarchie `ZFailure` avec `==`/`hashCode`.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E2] — objectif E2, ordre intra-épic E2-1→E2-2→E2-7→E2-9, AC Story E2-1.
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-11] — `Either<ZFailure,T>` dartz, `Unit`, `Stream` nu, hiérarchie `ZFailure` avec `==`/`hashCode`.
 - [Source: architecture.md#AD-5] — domaine backend-agnostique, ports neutres.
 - [Source: architecture.md#AD-16] — `ZSyncMeta` hors-entité (`updated_at`/`is_deleted`), tranche OQ-3.
 - [Source: architecture.md#AD-4] — extension par composition ; **`sealed` rejeté pour l'extension inter-package** (fonde la décision `ZFailure` non-`sealed`).

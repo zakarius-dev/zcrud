@@ -784,8 +784,8 @@ Présent en pub-cache (`7.0.2` **et** `7.2.0`) — **épingler `^7.2.0`**. `sdk:
 **Zéro `Semantics` dans tout le paquet** (RC=1) ⇒ AC9.
 
 ### References
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.4`]
-- [Source: `.../architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-33`, `#AD-34`, `#AD-46`, `#Placement des paquets`, `#Conventions`]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.4`]
+- [Source: `.../../../architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-33`, `#AD-34`, `#AD-46`, `#Placement des paquets`, `#Conventions`]
 - [Source: `epics.md#Requirements Inventory` — FR-SU6, FR-SU7, NFR-SU2/3/4/5/6/7]
 - [Source: `packages/zcrud_session/lib/src/domain/z_study_session_engine.dart:137-149` — garde AD-34 (su-1)]
 - [Source: `packages/zcrud_session/lib/src/domain/z_linear_session_state.dart:147-153` — garde symétrique]
@@ -794,7 +794,7 @@ Présent en pub-cache (`7.0.2` **et** `7.2.0`) — **épingler `^7.2.0`**. `sdk:
 - [Source: `packages/zcrud_session/lib/src/presentation/z_flashcard_answer_input.dart:280,520` — `_generation`]
 - [Source: `packages/zcrud_export/test/isolation_gates_test.dart` — patron de confinement dérivé]
 - [Source: `~/.pub-cache/hosted/pub.dev/flutter_card_swiper-7.2.0/lib/src/widget/card_swiper_state.dart:110-170,216-300`]
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-su-3.md` — D1/D2/D8/D11, 16/16 R3]
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-su-3.md` — D1/D2/D8/D11, 16/16 R3]
 - [Source: `CLAUDE.md` — cycle BMAD, Key Don'ts, vérif verte]
 
 ---
@@ -903,7 +903,7 @@ Claude Opus 4.8 (1M) — skill `bmad-dev-story` (mode non interactif).
 - `packages/zcrud_session/lib/zcrud_session.dart` — exports (aucun type tiers)
 - `packages/zcrud_session/lib/src/domain/z_study_session_engine.dart` — `clampQuality` (AD-46/AC5), **la garde AD-34 de su-1 est INTACTE** (consommée, jamais réécrite)
 - `packages/zcrud_session/test/presentation/z_flashcard_gesture_arena_test.dart` — **ÉTENDU** (acte III : 5 tests ; aucune garde parallèle)
-- `_bmad-output/implementation-artifacts/stories/su-4-pile-swipeable-modes.md` — Dev Agent Record
+- `_bmad-output/initiative-zcrud/tickets/epic-interface-etude/tickets/story-su-4-pile-swipeable-modes-plan.md` — Dev Agent Record
 
 **Non committés / signalés** : `pubspec.lock` (racine) — contient désormais `flutter_card_swiper 7.2.0`,
 **imposé par la résolution** ; il était **déjà modifié vs HEAD avant su-4** (dérive préexistante :

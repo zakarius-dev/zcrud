@@ -1,7 +1,7 @@
 # Code Review — Story E2-4 : Annotations (@ZcrudModel / @ZcrudField / @ZcrudId) + `EditionFieldType`
 
 - **Skill** : `bmad-code-review` (chemin pris : tool `Skill` → skill chargé ; step-files `steps/step-01..03` suivis).
-- **Cible** : story `_bmad-output/implementation-artifacts/stories/e2-4-annotations.md` (11 ACs, statut `review`).
+- **Cible** : story `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-4-annotations-plan.md` (11 ACs, statut `review`).
 - **Baseline** : `baseline_commit: 8f28755` (fichiers de la story tous *untracked* — revue du contenu complet des nouveaux fichiers).
 - **Mode** : `full` (Acceptance Auditor actif — spec fournie).
 - **Reviewer** : Opus 4.8 (mono-session, 3 couches internalisées : Blind Hunter / Edge Case Hunter / Acceptance Auditor).

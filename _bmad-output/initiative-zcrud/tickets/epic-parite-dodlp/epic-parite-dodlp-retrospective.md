@@ -8,7 +8,7 @@ epic: "epic-parite-dodlp"
 - **Epic** : E-DP — Parité du moteur d'édition DODLP → zcrud (14 gaps BLOQUANTS B1→B14)
 - **Skill** : `bmad-retrospective` (VRAI skill invoqué via le tool `Skill` ; workflow résolu par `resolve_customization.py` → OK, aucun override team/user)
 - **Mode** : rétrospective factuelle non-interactive (sous-agent orchestré ; format party-mode allégé, contenu ancré sur la lecture réelle des stories, code-reviews et sprint-status sur disque)
-- **Source de vérité** : `docs/dodlp-edition-parity-gap.md` · `_bmad-output/implementation-artifacts/sprint-status.yaml` (section `epic-dp`)
+- **Source de vérité** : `docs/dodlp-edition-parity-gap.md` · `_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml` (section `epic-dp`)
 - **Stories** : DP-1 … DP-11 — **toutes `done`** (11 stories couvrant 14 bloquants B1→B14 + M2)
 
 ---

@@ -119,7 +119,7 @@ Le champ `color` du cœur ouvre le picker ainsi (`z_color_field_widget.dart:97-1
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story 5.3] (AC epic, FR-28, AD-8/AD-52, NFR-2)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story 5.3] (AC epic, FR-28, AD-8/AD-52, NFR-2)
 - [Source: packages/zcrud_geo/lib/src/domain/z_geo_shape_style.dart] (modèle fill/stroke/strokeWidth, copyWith, fromMapSafe défensif)
 - [Source: packages/zcrud_geo/lib/src/presentation/adapters/z_osm_map_adapter.dart#shapeStyle] (consommation du style, repli thème FR-26)
 - [Source: packages/zcrud_core/lib/src/presentation/edition/families/z_color_field_widget.dart:41-46,97-129,280-306] (seam `ZColorPicker`, `ZColorPickerDialog`, chemin d'ouverture)

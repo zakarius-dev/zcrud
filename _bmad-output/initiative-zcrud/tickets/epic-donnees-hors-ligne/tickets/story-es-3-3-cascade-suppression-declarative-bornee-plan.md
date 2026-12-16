@@ -289,7 +289,7 @@ _Injection R3 (topologie) :_ pointer la règle `nested` sur le chemin flat (ou i
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-3.3` (l.534-554), FR-S14 (l.118), objectif ES-3 (l.485-487)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-3.3` (l.534-554), FR-S14 (l.118), objectif ES-3 (l.485-487)]
 - [Source: `architecture.md#AD-21` (l.223-226) — cascade déclarative bornée, ownership anti two-owners, ≤ 450/lot ; `#AD-9/AD-16/AD-19` (l.48,99-149) — soft-delete hors-entité universel ; `#AD-20` — aucun chemin en dur]
 - [Source: `es-3-2-helper-offline-first-path-resolver.md` + `packages/zcrud_firestore/lib/src/data/z_firestore_path_resolver.dart` — `resolveCollection`, topologies flat/nested/global, `Left` explicite ; `z_offline_first_box_repository.dart` — `softDelete` local autoritaire (arm local)]
 - [Source: `es-3-1-depot-etude-generique.md` — `ZStudyRepository<T>` ; test web-safe VM+node (patron du test kernel)]

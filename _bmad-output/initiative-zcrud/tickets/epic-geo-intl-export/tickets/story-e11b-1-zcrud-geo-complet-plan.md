@@ -191,7 +191,7 @@ Story E11b-1 = **`zcrud_geo` complet** : d'après l'épopée (l. 153) « polygon
 
 ### References
 
-- [Source: epics.md#E11b] (`_bmad-output/planning-artifacts/epics/…/epics.md` l. 150-153) — E11b-1 : polygone/cercle + 2ᵉ adaptateur (Google **et** OSM), `GeoFieldConfig` ; aucun défaut national codé en dur non surchargeable.
+- [Source: epics.md#E11b] (`_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md` l. 150-153) — E11b-1 : polygone/cercle + 2ᵉ adaptateur (Google **et** OSM), `GeoFieldConfig` ; aucun défaut national codé en dur non surchargeable.
 - [Source: prd.md#FR-20] l. 283-287 — champ géo point/polygone/cercle ; `ZGeoShape` agnostique SDK ; adaptateurs Google/OSM optionnels ; **aucune clé API dans le package**.
 - [Source: architecture.md#AD-12] l. 112-115 — zéro secret ; pas de `badCertificateCallback` ; endpoints surchargeables.
 - [Source: architecture.md#AD-1] l. 49 — arête `zcrud_geo → zcrud_core` ; l. 171 — `google_maps_flutter`/`flutter_osm_plugin` optionnels confinés à `zcrud_geo`.

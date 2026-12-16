@@ -245,8 +245,8 @@ Les deux résolutions (`width → ZWindowSizeClass` et `ZBreakpointValue.resolve
 - [Source: `packages/zcrud_core/lib/zcrud_core.dart:81-83` (export `z_responsive_grid.dart`) ; `packages/zcrud_core/lib/src/presentation/edition/z_responsive_grid.dart:44-163` (`ZBreakpoint` enum, `ZResponsiveBreakpoints.of` l.79-85, `ZResponsiveSpan.spanAt` l.131-148 — PATRON de cascade)]
 - [Source: `packages/zcrud_core/pubspec.yaml:10` (`version: 0.2.0`), `:24-25` (`sdk: ^3.12.2`), `:14-22` (homepage/topics — patron)]
 - [Source: `pubspec.yaml` racine (bloc `workspace:` = seul point de déclaration, l.20+) ; `melos.yaml` (glob `packages/**`, miroir `scripts:` — `gate:melos`)]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-ui-2026-07-16/architecture.md` § AD-29 (amendé), AD-31 ; § Open questions (réconciliation d'échelle — tranchée D2/D3)]
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.1 (périmètre v2) ; § Séquencement]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-ui-2026-07-16/architecture-zcrud-ui-2026-07-16.md` § AD-29 (amendé), AD-31 ; § Open questions (réconciliation d'échelle — tranchée D2/D3)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.1 (périmètre v2) ; § Séquencement]
 - [Source: `CLAUDE.md` — Key Don'ts (AD-1/AD-2/AD-13), naming préfixe `Z`, gates CI]
 
 ---

@@ -244,7 +244,7 @@ List<T> applyTo<T>(
 - **`tool/reserved_keys_gate/lib/src/registrars.dart`** — les 3 lignes de câblage par entité (`kRegistrars`/`kProbeBodies`/`kExtraWriters`) + `_ctorXxx`/`_copyWithXxx`.
 - **`packages/zcrud_flashcard/lib/zcrud_flashcard.dart`** (liste `hide`) + **`packages/zcrud_flashcard/test/z_kernel_surface_guard_test.dart`** (garde de classement).
 - **`scripts/ci/gate_reserved_keys.dart`** — règles (h)/(j)/(k) (AST, jamais regex — R5).
-- **`_bmad-output/implementation-artifacts/stories/epic-es-1-retrospective.md`** — R1–R9, R-A/R-C/R-G/R-H.
+- **`_bmad-output/initiative-zcrud/tickets/epic-noyau-etude/epic-noyau-etude-retrospective.md`** — R1–R9, R-A/R-C/R-G/R-H.
 
 ### Imports (vérifiés sur disque — ne pas improviser)
 ```
@@ -314,12 +314,12 @@ Depuis `zcrud_core/domain.dart` : `ZExtensible`, `ZExtension`, `zNormalizeExtra`
 ## Dev Agent Record
 
 ### Context Reference
-- Epic ES-2.4 : `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md` (l.401-414, traçabilité FR-S7 l.111).
+- Epic ES-2.4 : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md` (l.401-414, traçabilité FR-S7 l.111).
 - Jumeau structurel : `packages/zcrud_document/lib/src/domain/z_document_reading_state.dart` (+ `z_document_learning_info.dart`).
 - Patron ES-2.2b : `packages/zcrud_study_kernel/lib/src/domain/{z_flashcard_tag.dart, z_study_session_config.dart}`.
 - `applyOrder` : `packages/zcrud_study_kernel/lib/src/domain/apply_order.dart`.
 - Gate : `tool/reserved_keys_gate/lib/src/registrars.dart` ; `scripts/ci/gate_reserved_keys.dart`.
-- Rétro ES-1 (R1–R9) : `_bmad-output/implementation-artifacts/stories/epic-es-1-retrospective.md`.
+- Rétro ES-1 (R1–R9) : `_bmad-output/initiative-zcrud/tickets/epic-noyau-etude/epic-noyau-etude-retrospective.md`.
 - Code-reviews de référence : `code-review-es-2-1.md` (canal `learning`), `code-review-es-2-3.md` (patron kernel + faux-vert golden).
 
 ### Completion Notes

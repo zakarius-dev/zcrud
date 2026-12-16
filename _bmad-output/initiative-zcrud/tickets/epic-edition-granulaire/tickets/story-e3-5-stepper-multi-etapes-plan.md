@@ -182,9 +182,9 @@ Stratégie (widget + unit + a11y/RTL) :
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md — Story E3-5 (ligne 83), E3-4 (82), E3-6 (84), E3-3b (80)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-2 (lignes 62-65, en particulier ligne 65 « Stepper »), #AD-13 (117-121), #AD-15 (128-130)]
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#FR-2, FR-4, SM-1 (378)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md — Story E3-5 (ligne 83), E3-4 (82), E3-6 (84), E3-3b (80)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-2 (lignes 62-65, en particulier ligne 65 « Stepper »), #AD-13 (117-121), #AD-15 (128-130)]
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#FR-2, FR-4, SM-1 (378)]
 - [Source: packages/zcrud_core/lib/src/presentation/z_form_controller.dart — controller unique, tranches mémoïsées jamais détruites, canal structurel visibleFields]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/dynamic_edition.dart — montage réutilisable par étape, canal structurel, place stable, ZEditionSection (modèle de ZEditionStep)]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_validator_compiler.dart — compile() réutilisé pour la validation par étape ; frontière inter-champs déférée E3-5/E3-6]

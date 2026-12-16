@@ -201,11 +201,11 @@ Chaque injection doit **RC=1** sur l'AC ciblé, puis restauration → vert (preu
 
 ### References
 
-- Story & ACs source : `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-9.2` (l. 954-970) ; FR-S30 (l. 63, 134), FR-S9 (l. 42, 113), FR-S10.
+- Story & ACs source : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-9.2` (l. 954-970) ; FR-S30 (l. 63, 134), FR-S9 (l. 42, 113), FR-S10.
 - Entités CONSOMMÉES : `packages/zcrud_exam/lib/src/domain/z_exam.dart` (`ZExam`, `daysUntil`/`isPast`/`isApproaching`, `kReminderTimeKey`, canal hors-codegen `reminderTime` l.186-200), `z_reminder_time.dart` (`ZReminderTime.parse`/`toHhmm`), barrel `packages/zcrud_exam/lib/zcrud_exam.dart`.
 - Agrégation quotidienne + port : `packages/zcrud_study_kernel/lib/src/domain/aggregate_daily_study_tasks.dart` (signature l.54), `z_daily_study_task.dart` (`ZApproachingExam` l.113+, `ZExamTask`, câblage DÉFÉRÉ à ES-9.2 l.30).
 - Précédents adaptateur/éditeur de présentation : `packages/zcrud_study/lib/src/presentation/z_study_mindmap_section.dart` (ES-7.1, owned/injected), `z_tag_editor.dart` (ES-8.1, controller owned/injected + émission `id==null`), `z_study_tools_section_spec.dart` (fabrique/injection FR-26).
-- Invariants : `…/architecture-zcrud-study-2026-07-12/architecture.md` — AD-1/AD-17 (graphe acyclique CORE OUT=0), AD-2/AD-15 (réactivité Flutter-native, SM-1), AD-4 (String opaque, registre/port), AD-10 (défensif), AD-12/AD-26 (seam app, zéro secret/SDK), AD-13 (directionnel/Semantics/≥48dp), AD-14 (`id` au repository), AD-28 (heure TYPÉE), FR-26 (thème injecté).
+- Invariants : `…/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` — AD-1/AD-17 (graphe acyclique CORE OUT=0), AD-2/AD-15 (réactivité Flutter-native, SM-1), AD-4 (String opaque, registre/port), AD-10 (défensif), AD-12/AD-26 (seam app, zéro secret/SDK), AD-13 (directionnel/Semantics/≥48dp), AD-14 (`id` au repository), AD-28 (heure TYPÉE), FR-26 (thème injecté).
 - Tooling gate : `scripts/dev/graph_proof.py` (44 arêtes attendues), `melos.yaml` (`flutter test` R14 ; `gate:web` pur-Dart préservé pour `zcrud_exam`).
 - Leçons rétro : R20/R24 (`epic-es-6/7-retrospective.md` — ancrage sur la ligne de prod propre, jamais artefact adjacent/code consommé), R25 (`epic-es-8-retrospective.md:91` — fenêtre pub-get sérialisée), R26 (`…:92` — préservation exacte, pas absence d'anomalie), leçon méta M-1/M-2 ES-9.1 (`code-review-es-9-1.md:157` — garde solide seulement une fois verrouillée par un test à rouge provoqué ; jamais masquer un défaut derrière un faux diagnostic).
 

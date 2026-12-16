@@ -154,7 +154,7 @@ Pour l'a11y ajoutée : **énumérer** les nœuds `Semantics` (via `tester.getSem
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md` — AD-2, AD-10, AD-13, AD-15, AD-33, AD-45, AD-46]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` — AD-2, AD-10, AD-13, AD-15, AD-33, AD-45, AD-46]
 - [Source: Plan approuvé `/home/zakarius/.claude/plans/tingly-brewing-cake.md` — story SUF-4, §« Hors périmètre » (bridges app-side), §« Vérification »]
 - [Source: `packages/zcrud_session/lib/src/presentation/z_srs_quality_buttons.dart:102`, `z_session_summary_view.dart:129`, `z_session_mode_selector.dart:58`, `z_session_progress_indicator.dart:59`]
 - [Source (LECTURE SEULE) : `/home/zakarius/DEV/lex_douane/packages/lex_ui/lib/presentation/widgets/study/srs_quality_buttons.dart:55`, `session_summary_view.dart:41`, `screens/study_mode_selector_screen.dart:40`, `screens/study_session_screen.dart:472` (`_SessionHeader`, `LinearProgressIndicator minHeight:6`)]
@@ -283,11 +283,11 @@ persiste à l'identique (1 erreur avant comme après). Aucun lien avec cette sto
 - `packages/zcrud_session/lib/src/presentation/z_srs_quality_buttons.dart`
 - `packages/zcrud_session/lib/src/presentation/z_session_quality_breakdown.dart`
 - `packages/zcrud_session/lib/src/presentation/z_session_summary_view.dart`
-- `_bmad-output/implementation-artifacts/stories/suf-4-audit-session-demo-assemblee.md` (sections autorisées)
+- `_bmad-output/initiative-zcrud/tickets/epic-dossiers/tickets/story-suf-4-audit-session-demo-assemblee-plan.md` (sections autorisées)
 
 **Non modifiés (invariants préservés — vérifié)** : `example/pubspec.yaml`, `example/pubspec.lock`,
 `example/test/boundary_deps_test.dart`, tous les `packages/*/pubspec.yaml`,
-`_bmad-output/implementation-artifacts/sprint-status.yaml`, et l'intégralité de
+`_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml`, et l'intégralité de
 `/home/zakarius/DEV/lex_douane` (lecture seule absolue).
 
 ### Change Log

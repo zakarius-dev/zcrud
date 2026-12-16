@@ -181,7 +181,7 @@ Conforme à la structure `zcrud_geo` (`lib/src/{domain,presentation}` + barrel `
 ### References
 
 - [Source: docs/dodlp-edition-parity-gap.md#2.5 (l.127), #B9 (l.189), #résumé (l.30)]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E-DP DP-7 (l.169)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E-DP DP-7 (l.169)]
 - [Source (LECTURE SEULE DODLP): lib/modules/data_crud/models/geo_editor_config.dart:7-465 (config 7-273, mapState 275-331, items 333-465)]
 - [Source (LECTURE SEULE DODLP): lib/modules/data_crud/models/geo_field_config.dart:8-53 (branchement `toolbarConfig`)]
 - [Source: packages/zcrud_geo/lib/src/domain/z_geo_field_config.dart (config additive existante)]

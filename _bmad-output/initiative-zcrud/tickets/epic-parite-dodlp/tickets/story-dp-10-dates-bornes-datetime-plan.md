@@ -22,7 +22,7 @@ so that la parité DODLP soit rétablie (bornes de sélection honorées, heure r
 
 - **Gap B12** (`docs/dodlp-edition-parity-gap.md:33`, `:131`, `:192`) — **bloquant** : `ZDateFieldWidget` hardcode `firstDate: DateTime(1900)` / `lastDate: DateTime(2100)` (`z_date_field_widget.dart:94-95`) et **ne lit ni** `ZDateConfig.firstDateKey/lastDateKey` **ni** une borne littérale (inexistante à ce jour). Toute borne DODLP est perdue.
 - **Gap B13** (`docs/dodlp-edition-parity-gap.md:34`, `:132`, `:193`) — **bloquant** : pour `dateTime`, `ZDateFieldWidget` n'ouvre qu'un `showDatePicker` (`z_date_field_widget.dart:91-97`) → heure figée à minuit. DODLP ouvre un picker **combiné** date + heure.
-- **DP-10 (epics)** : `_bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md:172` — « Câbler `firstDateKey/lastDateKey` + `minDate/maxDate` ; picker combiné date+heure pour `dateTime`. [B12+B13, zcrud_core] ».
+- **DP-10 (epics)** : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md:172` — « Câbler `firstDateKey/lastDateKey` + `minDate/maxDate` ; picker combiné date+heure pour `dateTime`. [B12+B13, zcrud_core] ».
 
 ### Comportement DODLP exact (lecture réelle — `dodlp-otr`, LECTURE SEULE)
 
@@ -168,7 +168,7 @@ Cas obligatoires :
 
 ## Project Context Reference
 
-- Architecture : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md` — AD-1 (cœur out-degree 0), AD-2 (réactivité Flutter-native, rebuilds granulaires), AD-4 (extension additive), AD-10 (désérialisation défensive), AD-13 (RTL/a11y ≥ 48 dp).
+- Architecture : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` — AD-1 (cœur out-degree 0), AD-2 (réactivité Flutter-native, rebuilds granulaires), AD-4 (extension additive), AD-10 (désérialisation défensive), AD-13 (RTL/a11y ≥ 48 dp).
 - Parité : `docs/dodlp-edition-parity-gap.md` (B12 `:33/:131/:192`, B13 `:34/:132/:193`).
 - Epics : `epics-zcrud-2026-07-09/epics.md:172` (DP-10).
 - Précédent : DP-11 (`timestamp` persistance) — axe **persistance** séparé du présent axe **picker/bornes** ; ne pas recouper.

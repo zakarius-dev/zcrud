@@ -258,7 +258,7 @@ AD-1 (acyclique, CORE OUT=0, fan-in SORTANT, baseline 45→49) · AD-2/AD-15/NFR
 - [Source: packages/zcrud_firestore/lib/src/data/z_offline_first_box_repository.dart] — `ZOfflineFirstBoxRepository<T> extends ZStudyRepository<T>` (constructeur, offline-first, backend confiné).
 - [Source: packages/zcrud_firestore/lib/src/data/z_firestore_path_resolver.dart] — `ZFirestorePathRule.nestedUnderParent`, `resolveCollection` → chemin `String`/`Left`, garde `parentId` manquant, anti-réflexion.
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_study_repository.dart] — port `ZStudyRepository<T>` (Template Method `save = validate→persist`, flux nus).
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-15/AD-24] · [architecture-zcrud-2026-07-09/architecture.md#AD-1/AD-5/AD-6/AD-10/AD-14] — bindings confinés ; graphe acyclique CORE OUT=0 ; flux nus + `Either` ; seams throw ; défensif.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-15/AD-24] · [architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1/AD-5/AD-6/AD-10/AD-14] — bindings confinés ; graphe acyclique CORE OUT=0 ; flux nus + `Either` ; seams throw ; défensif.
 - [Source: stories/epic-es-9-retrospective.md#R27/§5] — garde co-livrée avec test à rouge provoqué ; frontière R20 déclarée honnêtement (composition sur code déjà testé) ; runner R14/R15 ; rapport gate RÉEL.
 
 ---

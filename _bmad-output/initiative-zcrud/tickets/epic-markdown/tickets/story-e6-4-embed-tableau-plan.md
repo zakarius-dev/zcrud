@@ -167,7 +167,7 @@ so that **mes contenus riches (articles, cartes) affichent des tableaux correcte
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E6] — Story E6-4 (insertion/édition/rendu de tableaux ; `flutter_tex`/`html_editor_enhanced` optionnels derrière drapeau ; embed table corrompu → repli sûr, AD-10) ; **dernière story d'E6**.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E6] — Story E6-4 (insertion/édition/rendu de tableaux ; `flutter_tex`/`html_editor_enhanced` optionnels derrière drapeau ; embed table corrompu → repli sûr, AD-10) ; **dernière story d'E6**.
 - [Source: architecture.md#AD-7] — Delta interne (Quill) + embeds ; round-trip testé (**tables**) ; controller isolé (AD-2).
 - [Source: architecture.md#AD-1] — rendu au seul pubspec `zcrud_markdown` ; ne fuit jamais dans `zcrud_core` ; satellite → core uniquement ; acyclicité ; pas de lib lourde dans le graphe.
 - [Source: architecture.md#AD-10] — désérialisation/rendu défensif ; embed corrompu → parent jamais cassé ; additif.
@@ -175,7 +175,7 @@ so that **mes contenus riches (articles, cartes) affichent des tableaux correcte
 - [Source: packages/zcrud_markdown/lib/src/presentation/z_latex_embed.dart] — **PATRON EXACT à imiter** (E6-3) : embed custom `Embeddable`, `EmbedBuilder` défensif, dialogue, label a11y, placeholder thémé.
 - [Source: packages/zcrud_markdown/lib/src/presentation/z_markdown_field.dart] — point d'intégration (`_kLatexEmbedBuilders` const stable, `_toolbarConfig` late final, `_promptAndInsertLatex`/`_latexEmbedAtSelection`/`_LatexEmbedHit`, chemin chaud `_onQuillChanged`).
 - [Source: packages/zcrud_markdown/lib/src/data/delta_neutral_ops.dart] — traitement embed OPAQUE d'E6-2 (`toDeltaForMarkdown`/`_embedPlaceholder` → `[embed:<type>]`, perte bornée ; cite déjà `z-table`) ; le type `table` y est capté génériquement.
-- [Source: _bmad-output/implementation-artifacts/stories/e6-3-embed-latex.md] — story sœur (embed LaTeX) : structure, ACs, gates isolation/signature, SM-1, décision inline/block, dialogue.
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-markdown/tickets/story-e6-3-embed-latex-plan.md] — story sœur (embed LaTeX) : structure, ACs, gates isolation/signature, SM-1, décision inline/block, dialogue.
 - [Source: packages/zcrud_markdown/test/z_latex_embed_test.dart] — harnais de test à cloner (rendu/insertion/édition/défensif/SM-1/a11y-RTL, `QuillController` réel, `onInit`/`onBuild`).
 - [Source: packages/zcrud_markdown/test/quill_signature_isolation_test.dart, flutter_quill_isolation_graph_test.dart] — patrons de gate signature/isolation à réutiliser.
 - [Source: CLAUDE.md] — `zcrud_markdown` = Quill + `ZCodec` + embeds LaTeX/**tables** ; Key Don'ts (pas de lib lourde dans le cœur, pas de fuite de type, barrel, directionnel, `ListView.builder`, `const` widgets).

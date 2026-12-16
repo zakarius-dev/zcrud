@@ -1,7 +1,7 @@
 # PRD Quality Review — PRD E-STUDY-UI + E-MULTI-EDIT (parité UI d'étude zcrud)
 
 > Rubrique : `.claude/skills/bmad-prd/assets/prd-validation-checklist.md` ·
-> PRD : `_bmad-output/planning-artifacts/prds/prd-zcrud-study-ui-2026-07-16/prd.md` ·
+> PRD : `_bmad-output/initiative-zcrud/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md` ·
 > Calibration : PRD interne **tête de chaîne** (architecture → epics → implémentation stricte),
 > produit = bibliothèque Flutter bi-consommateur (IFFD + lex_douane) ; périmètre tranché dans le
 > brief amont `briefs/brief-zcrud-study-ui-2026-07-16/` — le marché n'a pas à être re-justifié ici.

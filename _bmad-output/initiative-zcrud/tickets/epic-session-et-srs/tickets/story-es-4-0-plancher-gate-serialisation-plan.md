@@ -221,12 +221,12 @@ La sortie silencieuse d'un socle de la population self-déclarée devient un **R
 - `scripts/ci/prove_gates.dart` : harnais « échoue sur violation, passe sinon » ; fixtures ÉPHÉMÈRES nettoyées inconditionnellement (`finally`), `exit(rc)` HORS du `try` (patron déjà en place, ne pas régresser).
 
 ### References
-- [Source: _bmad-output/implementation-artifacts/stories/epic-es-3-retrospective.md#5 — DÉCISION DW-ES35-1 (OUI plancher) + micro-changement]
-- [Source: _bmad-output/implementation-artifacts/stories/epic-es-3-retrospective.md#4 — R14, R15, R16]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-donnees-hors-ligne/epic-donnees-hors-ligne-retrospective.md#5 — DÉCISION DW-ES35-1 (OUI plancher) + micro-changement]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-donnees-hors-ligne/epic-donnees-hors-ligne-retrospective.md#4 — R14, R15, R16]
 - [Source: scripts/ci/verify_serialization.dart#L78-L95 — `_declaresCompatTag` (opt-in D7)]
 - [Source: scripts/ci/verify_serialization.dart#L140-L211 — squelette main : population, early-return `withTests.isEmpty`, boucle, interrupteur, bannière]
 - [Source: scripts/ci/prove_gates.dart#L196-L828 — patron fixtures éphémères + `finally` + `exit(rc)` hors try]
-- [Source: _bmad-output/implementation-artifacts/sprint-status.yaml#L327-L333 — note DW-ES35-1]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml#L327-L333 — note DW-ES35-1]
 - [Source: CLAUDE.md — AD-10 (désérialisation défensive), gates CI, R12 (pouvoir discriminant)]
 
 ## Dev Agent Record

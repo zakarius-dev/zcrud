@@ -143,7 +143,7 @@ const togoNationalPhoneFormatted = ZNationalPhoneValidator(
 - [Source: packages/zcrud_intl/lib/src/domain/z_intl_field_config.dart (slot config additif AD-4)]
 - [Source: packages/zcrud_intl/lib/src/presentation/z_phone_field_widget.dart (patron AD-2)]
 - [Source: packages/zcrud_core/lib/src/presentation/l10n/z_localizations.dart (helper `label(context, key, fallback:)`)]
-- [Source: _bmad-output/planning-artifacts/architecture/.../architecture.md (AD-1/2/4/10/12/13/14)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md (AD-1/2/4/10/12/13/14)]
 
 ## Dev Agent Record
 

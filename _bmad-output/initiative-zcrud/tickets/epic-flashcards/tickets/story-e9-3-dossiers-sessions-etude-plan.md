@@ -194,7 +194,7 @@ Tout le nécessaire existe déjà. **Ne pas** réimplémenter, **ne pas** modifi
 - [Source: packages/zcrud_flashcard/lib/zcrud_flashcard.dart] — barrel + stratégie `hide` des extensions générées.
 - [Source: packages/zcrud_core/lib/src/domain/failures/z_failure.dart:44,93] — DomainFailure, ZResult.
 - [Source: packages/zcrud_core/lib/zcrud_core.dart:11] — réexport curaté Either/Left/Right/Unit/unit.
-- [Source: _bmad-output/implementation-artifacts/stories/e9-1-zflashcard-zchoice-type-provenance.md, e9-2-srs-pluggable-zsrsscheduler.md] — patrons établis (câblage hors-codegen, tests défensifs, isolation zcrud_core).
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-flashcards/tickets/story-e9-1-zflashcard-zchoice-type-provenance-plan.md, e9-2-srs-pluggable-zsrsscheduler.md] — patrons établis (câblage hors-codegen, tests défensifs, isolation zcrud_core).
 - [Source: CLAUDE.md] — Key Don'ts (ne pas éditer/committer `*.g.dart` ; désérialisation défensive ; pas de gestionnaire d'état dans le domaine ; enums camelCase).
 
 ## Dev Agent Record

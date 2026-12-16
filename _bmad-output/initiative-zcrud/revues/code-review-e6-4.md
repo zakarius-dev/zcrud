@@ -1,6 +1,6 @@
 # Code Review — E6-4 « Embed tableau » (`zcrud_markdown`)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e6-4-embed-tableau.md` (10 ACs)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-markdown/tickets/story-e6-4-embed-tableau-plan.md` (10 ACs)
 - **Skill** : `bmad-code-review` (tool `Skill`, exécution nominale ; step-01 chargé)
 - **Mode** : revue adversariale, lecture seule. Baseline `3dfcb4f`.
 - **Vérifs rejouées par le reviewer** : `flutter analyze` (zcrud_markdown) → **0 issue** ; `flutter test` (z_table_embed + z_delta_codec + z_markdown_codec + quill_signature_isolation) → **92/92 PASS**. (Suite complète 155 tests confirmée verte par l'orchestrateur.)

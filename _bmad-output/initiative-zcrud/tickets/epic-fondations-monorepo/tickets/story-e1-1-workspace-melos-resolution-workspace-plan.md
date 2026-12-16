@@ -177,12 +177,12 @@ Exécuter depuis la racine du dépôt et consigner chaque RC/sortie :
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E1] — Story E1-1, AC melos.yaml + pubspec workspace, 14 packages, Dart ^3.12.2.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-1] — direction de dépendance acyclique.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E1] — Story E1-1, AC melos.yaml + pubspec workspace, 14 packages, Dart ^3.12.2.
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1] — direction de dépendance acyclique.
 - [Source: architecture.md#AD-12] — zéro secret. [Source: architecture.md#AD-15] — multi-gestionnaire, cœur sans manager d'état.
 - [Source: architecture.md#Stack] — Dart `^3.12.2`, melos `^7.0.0`.
 - [Source: architecture.md#Structural-Seed] — arborescence workspace, `resolution: workspace`, liste des 14 packages.
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#FR-24] — importation sélective / graphe acyclique documenté.
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#FR-24] — importation sélective / graphe acyclique documenté.
 - [Source: prd.md#FR-25] — gate de compat, cibles SDK alignées lex_douane `^3.12.2`.
 - [Source: CLAUDE.md#Build-&-Development-Commands] — commandes melos (`dart pub get`, `melos bootstrap`, `melos run generate/analyze/test`, `dart pub get --dry-run`).
 

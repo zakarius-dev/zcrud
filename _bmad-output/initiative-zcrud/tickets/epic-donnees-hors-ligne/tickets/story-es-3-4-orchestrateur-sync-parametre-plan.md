@@ -246,8 +246,8 @@ _Test :_ inspection statique (le barrel n'exporte aucun type backend ; la signat
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-3.4` (l.556-572), FR-S15 (l.119), objectif ES-3 (l.485-487)]
-- [Source: architecture `architecture-zcrud-study-2026-07-12/architecture.md#AD-20` (l.218-221 : « `ZSyncOrchestrator` (E5) paramétré par une liste injectée… best-effort… débounce ~400 ms »), AD-9 (l.48)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-3.4` (l.556-572), FR-S15 (l.119), objectif ES-3 (l.485-487)]
+- [Source: architecture `architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-20` (l.218-221 : « `ZSyncOrchestrator` (E5) paramétré par une liste injectée… best-effort… débounce ~400 ms »), AD-9 (l.48)]
 - [Source: `packages/zcrud_core/lib/src/domain/sync/z_sync_orchestrator.dart` — E5-4 : registre (l.167-186), débounce/coalescence (l.108-110, 218-232), best-effort `_runCycle` (l.283-340), `syncNow` (l.243-246), `dispose` non-propriétaire (l.349-354), coutures timer (l.78-106)]
 - [Source: `packages/zcrud_core/lib/src/domain/ports/z_syncable_repository.dart` — sur-port `sync(): Future<ZResult<Unit>>`, best-effort `Right(unit)` offline]
 - [Source: `packages/zcrud_core/test/domain/sync/z_sync_orchestrator_test.dart` — `_SpyRepo` (l.55-85), `_FakeTimer`/`_FakeTimerFactory` (l.19-46), `_LogSink` (l.89+)]

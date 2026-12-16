@@ -222,10 +222,10 @@ Aucune story EX-UI n'a `ZResponsiveLayout` en dépendance dure. La story est **f
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.2 (3 builders, cascade, `ConsumerWidget` mort retiré) ; § Séquencement (parallélisable intra-P1 après EX-UI.1)]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-ui-2026-07-16/architecture.md` § Amendement de réconciliation E3-4 (l.86-87 — `ZResponsiveLayout` liste des types neufs de `zcrud_responsive`) ; § AD-29 amendé (l.89-92) ; § AD-13 (l.58) ; § Consistency (l.115-116) ; § À neutraliser (l.199 — `MediaQuery.sizeOf`/`LayoutBuilder` au lieu de `Get.width`/écran) ; § Stack interdits (l.133)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.2 (3 builders, cascade, `ConsumerWidget` mort retiré) ; § Séquencement (parallélisable intra-P1 après EX-UI.1)]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-ui-2026-07-16/architecture-zcrud-ui-2026-07-16.md` § Amendement de réconciliation E3-4 (l.86-87 — `ZResponsiveLayout` liste des types neufs de `zcrud_responsive`) ; § AD-29 amendé (l.89-92) ; § AD-13 (l.58) ; § Consistency (l.115-116) ; § À neutraliser (l.199 — `MediaQuery.sizeOf`/`LayoutBuilder` au lieu de `Get.width`/écran) ; § Stack interdits (l.133)]
 - [Source: `packages/zcrud_responsive/lib/src/domain/z_window_size_class.dart` (EX-UI.1 — `ZWindowSizeClass.fromWidth`/`of`, seuils 600/840) ; `packages/zcrud_responsive/lib/zcrud_responsive.dart` (barrel à mettre à jour)]
-- [Source: `_bmad-output/implementation-artifacts/stories/ex-ui-1-scaffolding-responsive-breakpoints.md` (modèle de format ; primitives livrées)]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-infrastructure-ui/tickets/story-ex-ui-1-scaffolding-responsive-breakpoints-plan.md` (modèle de format ; primitives livrées)]
 - [Source: `CLAUDE.md` — Key Don'ts (AD-1/AD-2/AD-13 : `ListView.builder`, variantes directionnelles, pas de gestionnaire d'état dans les packages purs), naming préfixe `Z`, gates CI, vérif verte]
 
 ---

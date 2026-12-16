@@ -287,7 +287,7 @@ Exécuter depuis la racine du dépôt et consigner chaque RC/sortie.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E1] — Story E1-2 : chaque package compile ; impl sous `src/` ; graphe déclaré acyclique (AD-1) ; `zcrud_core` sans Firebase/Syncfusion/Maps ni gestionnaire d'état. Couvre FR-24.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E1] — Story E1-2 : chaque package compile ; impl sous `src/` ; graphe déclaré acyclique (AD-1) ; `zcrud_core` sans Firebase/Syncfusion/Maps ni gestionnaire d'état. Couvre FR-24.
 - [Source: architecture.md#AD-1] — direction de dépendance acyclique ; cœur puits ; barrel `lib/<pkg>.dart` + impl `lib/src/`.
 - [Source: architecture.md#Invariants-&-Rules] — graphe mermaid des arêtes autorisées (ANN→CORE, GEN→ANN/CORE, MM→MD, FC→MD/EXP, …).
 - [Source: architecture.md#AD-14] — pureté des couches (`domain/` pur-Dart), Flutter autorisé hors domaine dans le cœur.
@@ -381,7 +381,7 @@ Chaque package expose un marqueur `Z<Pkg>Api` (classe `abstract final` avec `sta
 - `scripts/dev/graph_proof.py` — extracteur de graphe AD-1 + preuve d'acyclicité (Kahn) + assertion `out-degree(zcrud_core)==0`.
 
 **Fichier story :**
-- `_bmad-output/implementation-artifacts/stories/e1-2-squelettes-packages-api-barrel.md` (frontmatter `baseline_commit`, tasks cochées, Status, Dev Agent Record, File List).
+- `_bmad-output/initiative-zcrud/tickets/epic-fondations-monorepo/tickets/story-e1-2-squelettes-packages-api-barrel-plan.md` (frontmatter `baseline_commit`, tasks cochées, Status, Dev Agent Record, File List).
 
 ## Critères issus du découpage initial
 

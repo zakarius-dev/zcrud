@@ -1,6 +1,6 @@
 # Code Review — Story E2-7 : Réactivité Flutter-native (`ZFormController`) + seams
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e2-7-reactivite-flutter-native.md` (11 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-7-reactivite-flutter-native-plan.md` (11 ACs, statut `review`)
 - **Baseline** : `8f28755` (HEAD) — implémentation E2-7 non commitée (untracked par-dessus)
 - **Reviewer** : agent BMAD `bmad-code-review` (skill réel invoqué ; step-file architecture suivie)
 - **Chemin pris** : `Skill(bmad-code-review)` OK (step-01 gather-context → step-02 review → triage). Revue adversariale menée par l'orchestrateur selon les 3 lentilles du skill (Blind Hunter / Edge Case Hunter / Acceptance Auditor) — sous-agents non essaimés, revue conduite en direct avec rejouage réel sur disque.

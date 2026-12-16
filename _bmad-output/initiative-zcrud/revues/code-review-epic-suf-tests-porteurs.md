@@ -35,7 +35,7 @@ concurrent du workstream parallèle ; relancé, 60/60 verts. Non imputable à l'
 
 **Aveu confirmé, et plus grave que ce que la story reconnaît.**
 
-Source de l'aveu : `_bmad-output/implementation-artifacts/stories/suf-3-page-detail-dossier-sous-dossiers-adaptatifs.md:230`.
+Source de l'aveu : `_bmad-output/initiative-zcrud/tickets/epic-dossiers/tickets/story-suf-3-page-detail-dossier-sous-dossiers-adaptatifs-plan.md:230`.
 
 Ce que la story ne dit pas : **l'assertion tautologique est restée dans le fichier de test**,
 sous un titre et un commentaire qui affirment le contraire de la réalité.

@@ -136,8 +136,8 @@ La rétro E5 insiste : l'isolation doit être **prouvée** (E5 a re-vérifié `C
 - **Ne PAS** modifier `sprint-status.yaml` (géré par l'orchestrateur).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E6] — Story E6-1 (éditeur Quill + champ rich-text controller isolé ; toolbar presets) ; frontière E6-2/3/4.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-7] — Delta interne, controller isolé conforme AD-2, ZCodec = E6-2.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E6] — Story E6-1 (éditeur Quill + champ rich-text controller isolé ; toolbar presets) ; frontière E6-2/3/4.
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-7] — Delta interne, controller isolé conforme AD-2, ZCodec = E6-2.
 - [Source: architecture.md#AD-2] — rebuilds granulaires, controller stable, interdits/obligatoires, objectif produit n°1 / SM-1.
 - [Source: architecture.md#AD-1] — acyclicité + isolation Quill dans zcrud_markdown.
 - [Source: architecture.md#AD-10] — désérialisation défensive.
@@ -145,7 +145,7 @@ La rétro E5 insiste : l'isolation doit être **prouvée** (E5 a re-vérifié `C
 - [Source: architecture.md — Tech Stack] — `flutter_quill ^11.5.x`.
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_edition_field.dart] — patron de champ AD-2 à miroiter.
 - [Source: packages/zcrud_core/lib/src/presentation/z_form_controller.dart / z_field_listenable_builder.dart] — API tranche/slice.
-- [Source: _bmad-output/implementation-artifacts/stories/epic-5-retrospective.md#4] — AI-E5-3 (défensif réel), AI-E5-4 (fuite cycle de vie par parité).
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-firestore-hors-ligne/epic-firestore-hors-ligne-retrospective.md#4] — AI-E5-3 (défensif réel), AI-E5-4 (fuite cycle de vie par parité).
 - [Source: CLAUDE.md] — Key Don'ts : jamais Quill dans zcrud_core ; controller rich-text isolé ; jamais style codé en dur ; RTL directionnel.
 
 ## Dev Agent Record

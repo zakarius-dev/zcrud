@@ -220,9 +220,9 @@ Depuis `EF=2.5`, `EF' = 2.5 + (0.1 - (5-q)*(0.08 + (5-q)*0.02))` puis clamp `[1.
 - La note AD-22 est un artefact de **planification** partagé ; édition **ciblée** de la seule sous-section AD-22 (l.228-231) + entrée memlog — jamais de réécriture globale (contention cross-workstream évitée).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-4.1 — ACs, F3 portée documentaire vs contrat exécutable]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-22 — L228-231 : ZSm2Scheduler canonique, overdue non porté, clamp 0..5]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-9 — état SRS séparé, voie d'écriture unique]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-4.1 — ACs, F3 portée documentaire vs contrat exécutable]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-22 — L228-231 : ZSm2Scheduler canonique, overdue non porté, clamp 0..5]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-9 — état SRS séparé, voie d'écriture unique]
 - [Source: packages/zcrud_flashcard/lib/src/domain/z_sm2_scheduler.dart#L44-L106 — apply/simulate/initial, formule EF, paliers, lapse]
 - [Source: packages/zcrud_flashcard/lib/src/domain/z_srs_config.dart#L20-L58 — constantes injectables]
 - [Source: packages/zcrud_flashcard/lib/src/domain/z_repetition_info.dart#L63-L205 — contenant pur, voie unique, withFolder]

@@ -199,12 +199,12 @@ dart run melos run verify                        # RC=0 : gate:secrets OK, [gate
 
 ### References
 
-- Epic ES-9.4 : `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-9.4` (l. 986-1014), métadonnées l. 992.
-- AD-26 (partage extension optionnelle, état personnel jamais partagé) : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md:254-257`.
+- Epic ES-9.4 : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-9.4` (l. 986-1014), métadonnées l. 992.
+- AD-26 (partage extension optionnelle, état personnel jamais partagé) : `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md:254-257`.
 - AD-20 (`study_share_links` collection globale, `ZShareLink` révocable, résolution de chemin hors domaine) : `architecture.md:218-226`.
 - AD-19.1 (`extra` protégé + verrouillé, `ZSyncMeta.reservedKeys`, entités de partage nommées) : `architecture.md:99-157`, pt. entités de partage l. 108.
 - AD-4 / AD-5 / AD-9 / AD-10 / AD-11 / AD-12 : `architecture.md` (tableau AD l. 46-52) ; DETTES OUVERTES DW-ES14-2 l. 384-388.
-- NFR-S11 / SM-SC2 : `_bmad-output/planning-artifacts/prds/prd-zcrud-study-2026-07-12/prd.md:368,406,444-445` ; epics l. 81, 928.
+- NFR-S11 / SM-SC2 : `_bmad-output/initiative-zcrud/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md:368,406,444-445` ; epics l. 81, 928.
 - Précédents de code (RÉUTILISER) : `packages/zcrud_study_kernel/lib/src/domain/z_study_folder.dart` (slot `extension` + `ZFolderExtensionParser`, bloc V2c inerte, patron `extra`) ; `packages/zcrud_note/lib/src/domain/z_note_audio.dart` (`ZExtension` concret) ; `packages/zcrud_study/lib/src/domain/z_podcast_generation_port.dart` (port + request-VO `extra`) ; `packages/zcrud_study/lib/src/domain/z_education_quota_info.dart` (VO défensif) ; `packages/zcrud_study_kernel/lib/src/domain/z_study_repository.dart` (contrat AD-5, flux nus).
 - Leçons verrouillées : code-review ES-9.1 (M-1 `powerless guard`) `code-review-es-9-1.md` ; code-review ES-9.3 (MEDIUM-1 égalité par champ) `code-review-es-9-3.md` ; verrou reserved-keys `packages/zcrud_study/test/z_ai_ports_reserved_keys_test.dart` ; scan anti-secret `packages/zcrud_study/test/z_ai_ports_no_secret_test.dart`.
 

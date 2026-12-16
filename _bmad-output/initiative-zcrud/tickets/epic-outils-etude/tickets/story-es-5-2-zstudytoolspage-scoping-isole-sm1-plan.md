@@ -263,7 +263,7 @@ grep -rnE "EdgeInsets\.only\(|centerLeft|centerRight|Positioned\(|TextAlign\.(le
 
 ### References
 - [Source: epics-zcrud-study-2026-07-12/epics.md#Story-ES-5.2] (l.735-756) — ACs canoniques (liste de sections, SM-1 100 caractères, injection couleurs/labels, RTL/48dp/Semantics/ListView.builder).
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-25] (l.243-246) — sections paramétriques à scoping isolé, `null` = action absente, couleurs/labels injectés.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-25] (l.243-246) — sections paramétriques à scoping isolé, `null` = action absente, couleurs/labels injectés.
 - [Source: architecture.md] (l.335-343) — diagramme de réactivité study-tools (frappe → tranche → ListenableBuilder isolé → rebuild ciblé).
 - [Source: architecture.md] (l.44,51) — AD-2/AD-15 (aucun gestionnaire d'état), AD-13 (RTL/a11y/thème injecté).
 - [Source: es-5-1-decomposabilite-layout-golden.md] — socle ES-5.1 (spec + layout + golden), §« Écarts résiduels » (rail vs grille, scoping ES-5.2).

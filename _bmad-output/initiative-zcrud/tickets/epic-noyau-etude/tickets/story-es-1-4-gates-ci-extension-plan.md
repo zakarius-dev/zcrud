@@ -336,10 +336,10 @@ Les 2 findings **HIGH** (`ZRepetitionInfo`, `ZStudySessionConfig` fuyant `is_del
 - Nouveau membre workspace `tool/reserved_keys_gate` : **hors** `packages/**` (invariant `melos list` = 15), **hors** graphe AD-1.
 
 ### References
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-19.1.c`] — **spécification FIGÉE** du gate (volets A et B), allowlist legacy, inventaire de départ.
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-19.1.c`] — **spécification FIGÉE** du gate (volets A et B), allowlist legacy, inventaire de départ.
 - [Source: idem #AD-19.1.a / #AD-19.1.b / #AD-19.2] — clés réservées, hint `timestamp` interdit, divergences résiduelles.
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-1.4`] — ACs d'origine (reflectable/secrets/codegen/compat, repo-wide, codegen avant analyze/test).
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-es-1-3.md`] — finding **M5** (report explicite vers ES-1.4).
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-1.4`] — ACs d'origine (reflectable/secrets/codegen/compat, repo-wide, codegen avant analyze/test).
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-es-1-3.md`] — finding **M5** (report explicite vers ES-1.4).
 - [Source: `packages/zcrud_core/lib/src/domain/sync/z_sync_meta.dart`] — `kUpdatedAt`/`kIsDeleted`/`reservedKeys`/`stripReserved`.
 - [Source: `scripts/ci/gate_web_determinism.dart`, `scripts/ci/verify_serialization.dart`, `scripts/ci/prove_gates.dart`, `scripts/dev/graph_proof.py`, `melos.yaml`, `pubspec.yaml`, `.github/workflows/ci.yml`] — conventions à imiter.
 - [Source: `tool/binding_conformance/pubspec.yaml`] — **patron** du harnais hors-`packages/**` (E2-9).
@@ -449,7 +449,7 @@ Oracles de non-régression **tous atteints ou dépassés**.
 - `pubspec.yaml` (workspace, `melos.ignore`, `gate:reserved-keys`, `verify`, compteurs 14→15)
 - `melos.yaml` (miroir M-1)
 - `packages/zcrud_annotations/test/no_runtime_dep_test.dart` (`@TestOn('vm')`)
-- `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md` (AD-19.1.c corrigé, AD-19.2 pt.8 soldé)
+- `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` (AD-19.1.c corrigé, AD-19.2 pt.8 soldé)
 
 ### Change Log
 

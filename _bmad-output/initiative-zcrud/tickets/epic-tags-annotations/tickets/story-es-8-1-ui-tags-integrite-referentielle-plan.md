@@ -385,11 +385,11 @@ Pour chaque AC load-bearing, l'injection **fidèle** de la panne + preuve de rou
   simple à vérifier (graph_proof à delta nul).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Epic-ES-8 (l.884-905), #FR-S27, #FR-S6]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-1, #AD-2, #AD-4, #AD-13, #AD-14, #AD-19, #AD-25]
-- [Source: _bmad-output/implementation-artifacts/stories/epic-es-6-retrospective.md#R20, #R21, #R22]
-- [Source: _bmad-output/implementation-artifacts/stories/epic-es-7-retrospective.md#R23, #R24, §9 (séquencement ES-8+)]
-- [Source: _bmad-output/implementation-artifacts/stories/es-7-1-integration-mindmap-study-tools.md (patron adaptateur mince + owned/injected + injections R3)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Epic-ES-8 (l.884-905), #FR-S27, #FR-S6]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-1, #AD-2, #AD-4, #AD-13, #AD-14, #AD-19, #AD-25]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-notes-markdown/epic-notes-markdown-retrospective.md#R20, #R21, #R22]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-integration-mindmap/epic-integration-mindmap-retrospective.md#R23, #R24, §9 (séquencement ES-8+)]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-integration-mindmap/tickets/story-es-7-1-integration-mindmap-study-tools-plan.md (patron adaptateur mince + owned/injected + injections R3)]
 - [Source: packages/zcrud_study_kernel/lib/src/domain/{z_flashcard_tag.dart, z_suggested_tag.dart, normalize_tag_title.dart, remap_color_key.dart, z_color_palette.dart, tag_referential_integrity.dart}]
 - [Source: packages/zcrud_core/lib/src/presentation/theme/{z_color_key_resolver.dart, z_theme.dart}]
 - [Source: packages/zcrud_study/lib/src/presentation/z_study_mindmap_section.dart ; z_study_tools_section_spec.dart ; packages/zcrud_study/pubspec.yaml]

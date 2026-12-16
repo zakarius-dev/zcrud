@@ -1,7 +1,7 @@
 # Code Review — Story E10-1 : ZMindmapNode/ZMindmap + ZMindmapTreeOps
 
 - **Skill** : `bmad-code-review` (invoqué via le tool Skill, mode Skill — pas de fallback disque).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e10-1-zmindmapnode-treeops.md` (status `review`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-mindmaps/tickets/story-e10-1-zmindmapnode-treeops-plan.md` (status `review`).
 - **Baseline** : `04aaaf09` (frontmatter). Périmètre = fichiers `packages/zcrud_mindmap/` uniquement (aucune revue des workstreams en vol zcrud_core/zcrud_firestore/zcrud_flashcard).
 - **Reviewer** : agent adversarial (Blind Hunter + Edge Case Hunter + Acceptance Auditor).
 - **Date** : 2026-07-10.

@@ -138,10 +138,10 @@ afin de **visualiser une carte mentale de façon lisible, accessible (a11y/RTL A
   - **Réactivité (AC6)** : un tap sur un nœud déclenche `onNodeTap`/sélection **sans reconstruire toute la vue** (le notifier local ne rebuild que la tranche concernée) ; aucun import de gestionnaire d'état (grep de garde).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E10 / Story E10-2]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E10 / Story E10-2]
 - [Source: docs/canonical-schema.md#2.2 ZMindmapView (auto-layout, InteractiveViewer zoom/pan, aucun drag libre, vue liste sémantique a11y, nodeContentBuilder) ; #262 (RTL/a11y : directionnel, ExcludeSemantics, vue liste = surface a11y de référence)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-1, #AD-2, #AD-13, #AD-15 ; Stack `graphite ^1.2.1` ; note « graphview superseded → graphite »]
-- [Source: _bmad-output/implementation-artifacts/stories/e10-1-zmindmapnode-treeops.md (modèles consommés) ; packages/zcrud_mindmap/lib/src/domain/*.dart]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1, #AD-2, #AD-13, #AD-15 ; Stack `graphite ^1.2.1` ; note « graphview superseded → graphite »]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-mindmaps/tickets/story-e10-1-zmindmapnode-treeops-plan.md (modèles consommés) ; packages/zcrud_mindmap/lib/src/domain/*.dart]
 - [Source: packages/zcrud_core/lib/src/presentation/theme/z_theme.dart ; zcrud_scope.dart ; z_color_field_widget.dart (patron a11y/thème de référence)]
 - [Source: CLAUDE.md#Critical-Patterns, #Key-Don'ts (directionnel RTL AD-13, ListView.builder, const, Semantics ≥48 dp, thème injecté, jamais de gestionnaire d'état dans un package UI hors binding)]
 

@@ -7,9 +7,9 @@ created: 2026-07-16
 # Réconciliation PRD ↔ rapport de parité
 
 > Sources comparées :
-> - PRD : `_bmad-output/planning-artifacts/prds/prd-zcrud-study-ui-2026-07-16/prd.md`
+> - PRD : `_bmad-output/initiative-zcrud/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md`
 > - Rapport : `docs/parity-study-ui-2026-07-16/rapport.md` (+ annexe `annexes/iffd_flashcards.md`)
-> - Brief + addendum : `_bmad-output/planning-artifacts/briefs/brief-zcrud-study-ui-2026-07-16/`
+> - Brief + addendum : `_bmad-output/initiative-zcrud/brief-zcrud-study-ui-2026-07-16/`
 >
 > Question : chaque ligne ❌ / ⚠️ / 🟡-portable des matrices §2 (flashcards) et §3 (mindmaps)
 > est-elle couverte par au moins un FR du PRD ? Hors périmètre déclaré (brief §Hors périmètre) :

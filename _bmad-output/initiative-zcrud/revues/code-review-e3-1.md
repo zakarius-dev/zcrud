@@ -1,6 +1,6 @@
 # Code Review — E3-1 : Rendu d'un champ = widget écoutant sa tranche
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e3-1-rendu-champ-tranche.md` (8 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-edition-granulaire/tickets/story-e3-1-rendu-champ-tranche-plan.md` (8 ACs, statut `review`)
 - **Skill** : `bmad-code-review` (VRAI skill invoqué ; step-file architecture suivie — step-01 gather-context, step-02 review, triage). Chemin pris : **skill réel** (`.claude/skills/bmad-code-review/SKILL.md` + `steps/`), workflow résolu via `resolve_customization.py` (RC=0).
 - **Baseline** : `acc6a213` (frontmatter story). **Diff** : barrel `zcrud_core.dart` (modifié, +2 exports) + 6 fichiers non suivis (`presentation/edition/{z_edition_field,dynamic_edition}.dart` ; `test/presentation/edition/{_reference_form,sm1_full_form,uj2_external_rebuild,dynamic_edition}`).
 - **Couches de revue** : Blind Hunter (adversarial général) + Edge Case Hunter + Acceptance Auditor (mode `full`, spec présente) — exécutées inline.

@@ -2,7 +2,7 @@
 
 - **Skill** : `bmad-code-review` (**réellement invoqué** via le tool `Skill` — aucun fallback disque).
 - **Date** : 2026-07-13 · **Reviewer** : Claude Opus 4.8 (revue adversariale)
-- **Story** : `_bmad-output/implementation-artifacts/stories/es-2-0-registry-decode-preserve-extra.md` (10 ACs, D1..D5)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/tickets/story-es-2-0-registry-decode-preserve-extra-plan.md` (10 ACs, D1..D5)
 - **Diff revu** : non committé — `git diff HEAD` (18 fichiers, +730/-142), périmètre `zcrud_generator`, `zcrud_firestore`, `tool/reserved_keys_gate`, `scripts/ci`, 5 `*.g.dart`, architecture.
 - **Vérifs vertes** : rejouées par l'orchestrateur (`melos analyze` RC=0, `melos verify` RC=0 / 10 gates, `prove_gates` 35 OK / 0 FAIL, `graph_proof` ACYCLIQUE + CORE OUT=0, `melos list` = 15). **Non rejouées ici** — exploitées comme acquis.
 - **Verdict initial** : ⛔ **NON DONE EN L'ÉTAT** — **1 HIGH + 1 MAJEUR** à traiter (correction ou justification écrite) avant `done`.

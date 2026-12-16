@@ -282,11 +282,11 @@ Fichier `lib/src/presentation/z_toaster_scope.dart`. Permet à une app de **subs
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.8 (l.330-352), § Séquencement P3∥P2 (l.94-99), § NFR-U2/U7/U9/U11 (l.47-56), § Traçabilité AD-32 (l.69), § EX-UI.11 binding (l.408-434)]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-ui-2026-07-16/architecture.md` § AD-32 (l.104-107 : **toast = port** `ZToaster`, impls concrètes dans bindings/app via seam), § AD-4/AD-6/AD-15 (l.56-57), § AD-29 (l.89-92), § Enums>booléens + `ZToastSeverity` (l.118), § Consistency `ZToaster` (l.115), § Structural Seed `domain/ : port ZToaster` (l.154), § Capability Map toast (l.193), § Notes migration dodlp `ToastService` (l.202)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.8 (l.330-352), § Séquencement P3∥P2 (l.94-99), § NFR-U2/U7/U9/U11 (l.47-56), § Traçabilité AD-32 (l.69), § EX-UI.11 binding (l.408-434)]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-ui-2026-07-16/architecture-zcrud-ui-2026-07-16.md` § AD-32 (l.104-107 : **toast = port** `ZToaster`, impls concrètes dans bindings/app via seam), § AD-4/AD-6/AD-15 (l.56-57), § AD-29 (l.89-92), § Enums>booléens + `ZToastSeverity` (l.118), § Consistency `ZToaster` (l.115), § Structural Seed `domain/ : port ZToaster` (l.154), § Capability Map toast (l.193), § Notes migration dodlp `ToastService` (l.202)]
 - [Source: `packages/zcrud_core/lib/src/presentation/theme/z_theme.dart:90,295` (`ZcrudTheme.of` / `errorColor` dérivé du `ColorScheme`) ; barrel `packages/zcrud_core/lib/zcrud_core.dart` (`ZcrudTheme`/`ZcrudScope`/`ZcrudLocalizations`)]
 - [Source: `packages/zcrud_ui_kit/{pubspec.yaml,lib/zcrud_ui_kit.dart}` (état livré EX-UI.7) ; `lib/src/presentation/z_state_widgets.dart:17,89-92,156` + `z_confirm_dialog.dart:15` (idiomes couleur/a11y/≥48dp) ; `lib/src/domain/z_confirm_tone.dart` (patron enum UI-pur)]
-- [Source: `_bmad-output/implementation-artifacts/stories/ex-ui-7-content-state-confirm-dialog.md` (story modèle : scaffolding, no-op codegen, `graph_proof`, barrel séquentiel)]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-infrastructure-ui/tickets/story-ex-ui-7-content-state-confirm-dialog-plan.md` (story modèle : scaffolding, no-op codegen, `graph_proof`, barrel séquentiel)]
 - [Source: best-of-breed LECTURE SEULE — dodlp `lib/src/utils/services/toast_service.dart` (GetX `showError/Success/Info` → port + impl neutre) (`explore/dodlp.md` §4)]
 - [Source: `CLAUDE.md` — Key Don'ts (AD-2/AD-13 : jamais de manager dans un paquet pur, primitives directionnelles, `const`, `Semantics` ≥48dp, couleur injectée), naming préfixe `Z`, gates CI (secrets/anti-reflectable/codegen)]
 

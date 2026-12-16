@@ -4,7 +4,7 @@ status: draft
 created: 2026-07-09
 updated: 2026-07-09
 parent: brief.md
-grounding: ../../../../docs/technical-inventory.md
+grounding: ../../../docs/technical-inventory.md
 language: fr
 ---
 

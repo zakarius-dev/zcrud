@@ -3,8 +3,8 @@ title: "Réconciliation PRD ↔ brief — E-STUDY-UI / E-MULTI-EDIT"
 status: final
 created: 2026-07-16
 sources:
-  prd: prds/prd-zcrud-study-ui-2026-07-16/prd.md
-  brief: briefs/brief-zcrud-study-ui-2026-07-16/brief.md
+  prd: prds/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md
+  brief: briefs/brief-zcrud-study-ui-2026-07-16/brief-zcrud-study-ui-2026-07-16.md
   addendum: briefs/brief-zcrud-study-ui-2026-07-16/addendum.md
   memlog_brief: briefs/brief-zcrud-study-ui-2026-07-16/.memlog.md
   memlog_prd: prds/prd-zcrud-study-ui-2026-07-16/.memlog.md

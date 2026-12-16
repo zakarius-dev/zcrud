@@ -171,7 +171,7 @@ Retourner `Uint8List` (`dart:typed_data`) — **jamais** un `Workbook`/`PdfDocum
 
 ### References
 
-- [Source: epics.md#E11a — Story E11a-3] (`_bmad-output/planning-artifacts/epics/.../epics.md` l. 111-117) — export DataGrid Excel/PDF Syncfusion ; retrait de tout `badCertificateCallback=>true` (AD-12).
+- [Source: epics.md#E11a — Story E11a-3] (`_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md` l. 111-117) — export DataGrid Excel/PDF Syncfusion ; retrait de tout `badCertificateCallback=>true` (AD-12).
 - [Source: epics.md#E7 — Story E7-4] l. 125 — « export préservé (E11a-3) » : E11a-3 est la dépendance de parité d'E7.
 - [Source: architecture.md#AD-1] l. 57-60 — direction acyclique ; Syncfusion jamais dans le cœur.
 - [Source: architecture.md#AD-8] l. 92-95 — Syncfusion isolé derrière l'abstraction ; un consommateur sans le satellite ne tire pas Syncfusion.

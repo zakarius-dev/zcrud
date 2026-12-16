@@ -1,6 +1,6 @@
 # Code Review — ES-2.2b : Gardes systémiques du slot `extra` (DW-ES22-3 / DW-ES22-4)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/es-2-2b-gardes-extra-systemiques.md` (16 ACs, D1..D9)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/tickets/story-es-2-2b-gardes-extra-systemiques-plan.md` (16 ACs, D1..D9)
 - **Skill** : `bmad-code-review` (tool `Skill`, effort high) — workflow réel, step-01 → step-04.
 - **Diff** : non committé, baseline `709406d`, périmètre ES-2.2b (File List de la story).
 - **Date** : 2026-07-14

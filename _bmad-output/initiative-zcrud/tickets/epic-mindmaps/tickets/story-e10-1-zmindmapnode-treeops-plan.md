@@ -127,9 +127,9 @@ afin de **manipuler l'arborescence d'une carte de façon immuable, prévisible e
   - **AD-10 défensif** : `fromJson` sur maps corrompues/partielles (children absent, level non-int, extension `formatVersion` inconnue, clés extra inconnues) → jamais de throw, valeurs de repli correctes, `extra` préservé au round-trip.
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E10 / Story E10-1]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E10 / Story E10-1]
 - [Source: docs/canonical-schema.md#2.2 ZMindmap / ZMindmapNode (+ tree ops) ; #5 (dette n°5, OQ-5/OQ-10/OQ-11/OQ-12) ; #note d'invariant sync hors-entité]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-1, #AD-3, #AD-4, #AD-10, #AD-13, #AD-16]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1, #AD-3, #AD-4, #AD-10, #AD-13, #AD-16]
 - [Source: packages/zcrud_core/lib/src/domain/contracts/z_node.dart]
 - [Source: packages/zcrud_core/lib/src/domain/extension/z_extensible.dart ; z_extension.dart]
 - [Source: packages/zcrud_core/lib/src/domain/sync/z_sync_meta.dart]

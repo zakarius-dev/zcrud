@@ -1,7 +1,7 @@
 # Code Review — E9-4 : Dépôt offline-first `ZFlashcard` + invariant SRS top-level (`zcrud_flashcard`)
 
 - **Mode** : skill BMAD réel `bmad-code-review` (tool `Skill`, PAS de fallback disque). Workflow step-file (`step-01-gather-context`). Diff source = changements non-committés/untracked vs baseline `04aaaf0` (= HEAD), **scopé aux fichiers E9-4 uniquement**.
-- **Story** : `_bmad-output/implementation-artifacts/stories/e9-4-depot-offline-first-invariant-srs.md` (11 ACs, décision archi, Dev Agent Record).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-flashcards/tickets/story-e9-4-depot-offline-first-invariant-srs-plan.md` (11 ACs, décision archi, Dev Agent Record).
 - **Périmètre revu** : `lib/src/data/z_repetition_store.dart`, `lib/src/data/z_flashcard_repository.dart`, `lib/zcrud_flashcard.dart` (exports data/), `pubspec.yaml`, `test/support/fakes.dart`, `test/z_flashcard_repository_test.dart`. Modèles E9-1/2/3 lus en **référence** (non revus). E11b / autres packages : hors périmètre.
 - **Reviewer** : agent adversarial (Blind Hunter + Edge-Case Hunter + Acceptance Auditor).
 

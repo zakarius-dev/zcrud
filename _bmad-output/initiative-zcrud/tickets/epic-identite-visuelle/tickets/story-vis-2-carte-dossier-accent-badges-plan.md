@@ -178,7 +178,7 @@ Ces replis conservent exactement le rendu de `ZSubfolderCountPill` actuel quand 
 
 - Production : modifier `packages/zcrud_study/lib/src/presentation/z_folder_card.dart`; factoriser le chrome dans `z_subfolder_item_chrome.dart`; créer au besoin un unique voisin `z_folder_card_chrome.dart` pour la barre et les surfaces publiques; exporter ces surfaces depuis `packages/zcrud_study/lib/zcrud_study.dart`.
 - Tests : compléter `packages/zcrud_study/test/presentation/z_folder_card_test.dart` et/ou ajouter des fichiers ciblés sous le même dossier; compléter `test/golden/z_folder_card_golden_test.dart` et ajouter seulement le PNG de preset nécessaire dans `test/golden/goldens/`.
-- Ne pas modifier de `pubspec.yaml`, de code généré, du core, d'IFFD, de lex_douane, ni `_bmad-output/implementation-artifacts/sprint-status.yaml`. Aucune dépendance nouvelle n'est justifiée.
+- Ne pas modifier de `pubspec.yaml`, de code généré, du core, d'IFFD, de lex_douane, ni `_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml`. Aucune dépendance nouvelle n'est justifiée.
 - Le resolver de gradient est une seam d'identité : le preset de test/hôte doit employer une fonction top-level/stable ou mémoïsée hors `build`, jamais une closure recréée au build.
 
 ### Risques et points d'attention
@@ -193,8 +193,8 @@ Ces replis conservent exactement le rendu de `ZSubfolderCountPill` actuel quand 
 ### References
 
 - [Source: `.claude/skills/bmad-create-story/template.md` — structure obligatoire de story]
-- [Source: `_bmad-output/implementation-artifacts/stories/vis-1-tokens-look-couture-degrade.md` — D3/G8 reportée, couture `zResolveGradient`, tokens nullables et invariant pixel-identique]
-- [Source: `_bmad-output/implementation-artifacts/sprint-status.yaml:522-530` — séquencement VIS-1 → VIS-2 et périmètre zcrud_study]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-identite-visuelle/tickets/story-vis-1-tokens-look-couture-degrade-plan.md` — D3/G8 reportée, couture `zResolveGradient`, tokens nullables et invariant pixel-identique]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml:522-530` — séquencement VIS-1 → VIS-2 et périmètre zcrud_study]
 - [Source: `packages/zcrud_study/lib/src/presentation/z_folder_card.dart:56-67, 86-121, 166-180, 216-246, 261-307` — structure, slots, pastille, footer et a11y actuels]
 - [Source: `packages/zcrud_study/lib/src/presentation/z_subfolder_item_chrome.dart:47-74` — style existant de `ZSubfolderCountPill` à réutiliser]
 - [Source: `packages/zcrud_study/test/presentation/z_folder_card_test.dart:17-50, 134-174, 208-304` — harnais et gardes R3 existants]
@@ -203,7 +203,7 @@ Ces replis conservent exactement le rendu de `ZSubfolderCountPill` actuel quand 
 - [Source (LECTURE SEULE) : `/home/zakarius/DEV/iffd/lib/src/presentation/features/folders/pages/folders_page.dart:461-478` — anti-modèle index de liste]
 - [Source (LECTURE SEULE) : `/home/zakarius/DEV/iffd/lib/src/presentation/features/folders/pages/folders_page.dart:953-965` — barre 4 dp de référence, à adapter directionnellement]
 - [Source (LECTURE SEULE) : `/home/zakarius/DEV/iffd/lib/src/presentation/features/folders/pages/folders_page.dart:1064-1102` — cinq badges conditionnels, zéro/absence structurelle]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md` — AD-1, AD-2, AD-4, AD-13, AD-15, AD-45, FR-26/NFR-S7]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` — AD-1, AD-2, AD-4, AD-13, AD-15, AD-45, FR-26/NFR-S7]
 
 ## Dev Agent Record
 

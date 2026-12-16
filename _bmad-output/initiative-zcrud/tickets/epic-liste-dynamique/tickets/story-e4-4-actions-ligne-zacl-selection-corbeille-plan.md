@@ -171,14 +171,14 @@ afin que **la liste devienne réellement ACTIONNABLE de bout en bout tout en res
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-4 : « actions filtrées par `ZAcl` (AD-16) ; sélection multiple fonctionnelle (**bug corrigé**) ; corbeille soft-delete » ; frontière E4-5 sous-listes/onglets)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-4 : « actions filtrées par `ZAcl` (AD-16) ; sélection multiple fonctionnelle (**bug corrigé**) ; corbeille soft-delete » ; frontière E4-5 sous-listes/onglets)
 - [Source: architecture.md#AD-16] (le contrôle d'accès passe par un port **`ZAcl` fourni par l'app** — **aucune règle métier dans le cœur** ; soft-delete `is_deleted` hors-entité dans le contrat neutre ; impl backend en `zcrud_firestore`)
 - [Source: architecture.md#AD-9] (offline-first : store local source de vérité, **soft-delete `is_deleted` hors-entité standardisé `ZSyncMeta`**, LWW sur `updatedAt`, cascade bornée)
 - [Source: architecture.md#AD-8] (liste dérivée du schéma derrière `ZListRenderer` ; **Syncfusion isolé dans `zcrud_list`** ; le cœur n'expose que l'abstraction — actions/sélection/ACL restent **neutres** dans le cœur)
 - [Source: architecture.md#AD-11] (`Either<ZFailure,Unit>` sur les mutations `softDelete`/`restore` ; jamais de `try-catch` nu ; `Left` déplié, non fatal)
 - [Source: architecture.md#AD-2 / AD-15] (réactivité **Flutter-native** `ChangeNotifier`/`ValueListenable` pour la sélection ; **aucun** gestionnaire d'état dans le cœur)
 - [Source: architecture.md#AD-13] (a11y/RTL : `Semantics` boutons d'action, cibles ≥ 48 dp, primitives directionnelles ; état sélectionné annoncé)
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#SM-5] (isolation des dépendances : logique actions/ACL/sélection/corbeille **neutre** dans le cœur ; **statefulness Syncfusion cantonnée à `zcrud_list`**)
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#SM-5] (isolation des dépendances : logique actions/ACL/sélection/corbeille **neutre** dans le cœur ; **statefulness Syncfusion cantonnée à `zcrud_list`**)
 - [Source: packages/zcrud_core/lib/src/domain/ports/z_acl.dart] (`ZAcl.can(action, {target, collectionId})` synchrone ; `ZCrudAction{view,create,update,delete,restore}` ; `ZAllowAllAcl` défaut — **consommés, non modifiés**)
 - [Source: packages/zcrud_core/lib/src/domain/ports/z_repository.dart:58,61] (`softDelete(id)`/`restore(id)` → `ZResult<Unit>` ; bascule `is_deleted` hors-entité ; lectures excluent les soft-deleted)
 - [Source: packages/zcrud_core/lib/src/domain/sync/z_sync_meta.dart] (`ZSyncMeta.isDeleted` hors-entité, `is_deleted` snake_case, désérialisation défensive — source du soft-delete)
@@ -188,11 +188,11 @@ afin que **la liste devienne réellement ACTIONNABLE de bout en bout tout en res
 - [Source: packages/zcrud_core/lib/src/presentation/list/z_list_render_request.dart] (`ZListRow{id,cells}` — `id` = clé stable de la sélection ; `ZListRenderRequest` égalité de valeur à **préserver**)
 - [Source: packages/zcrud_core/lib/src/presentation/list/z_list_controller.dart] (E4-3 : détient `T` + `refresh()` — branchement `entityFor`/soft-delete+refresh)
 - [Source: packages/zcrud_list/lib/src/presentation/z_sf_data_grid_renderer.dart] (**cible L2** : `_ZListDataGridSource` recréée par `build` → à mémoïser dans un `State` + `DataGridController` persistant ; seule arête Syncfusion)
-- [Source: _bmad-output/implementation-artifacts/stories/code-review-e4-1.md#L2] (« `_ZListDataGridSource` recréé à chaque `build()` → perte d'état grille (scroll/sélection) sur rebuild ; à traiter en E4-2/E4-3 » → **E4-4**)
+- [Source: _bmad-output/initiative-zcrud/revues/code-review-e4-1.md#L2] (« `_ZListDataGridSource` recréé à chaque `build()` → perte d'état grille (scroll/sélection) sur rebuild ; à traiter en E4-2/E4-3 » → **E4-4**)
 - [Source: docs/technical-inventory.md:58,60,63] (bug sélection IFFD `_dataGridController` commenté `dynamic_list_screen.dart:1094,1100` **buggy** ; actions CRUD+ACL `CrudActionsButons`+`RessourceACL` `:73-342` mature ; corbeille `trashOnly` `:1272` mature)
 - [Source: packages/zcrud_core/lib/src/presentation/z_form_controller.dart] (patron `ChangeNotifier`/`ValueNotifier`/`dispose` — modèle du `ZListSelectionController`)
-- [Source: _bmad-output/implementation-artifacts/stories/e4-3-recherche-filtres-tri-pagination.md] (E4-3 : `ZListController` + refresh ; frontière déférant explicitement actions/`ZAcl`/sélection/corbeille + **statefulness L2** à E4-4)
-- [Source: _bmad-output/implementation-artifacts/stories/e2-2-ports-donnees.md] (E2-2 : `ZAcl`/`ZCrudAction`/`ZAllowAllAcl` + `ZRepository.softDelete`/`restore` posés)
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-3-recherche-filtres-tri-pagination-plan.md] (E4-3 : `ZListController` + refresh ; frontière déférant explicitement actions/`ZAcl`/sélection/corbeille + **statefulness L2** à E4-4)
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-2-ports-donnees-plan.md] (E2-2 : `ZAcl`/`ZCrudAction`/`ZAllowAllAcl` + `ZRepository.softDelete`/`restore` posés)
 - [Source: CLAUDE.md#Key Don'ts] (jamais de règle métier ACL dans le cœur ; jamais de `try-catch` nu — `Either` ; jamais Syncfusion dans le cœur ; directionnels ≥ 48 dp)
 
 ## Dev Agent Record

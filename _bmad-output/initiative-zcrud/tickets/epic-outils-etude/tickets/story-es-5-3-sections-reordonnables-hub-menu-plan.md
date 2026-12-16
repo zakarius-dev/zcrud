@@ -266,7 +266,7 @@ grep -rnE "EdgeInsets\.only\(|centerLeft|centerRight|Positioned\(left|Positioned
 ### References
 - [Source: epics-zcrud-study-2026-07-12/epics.md#Story-ES-5.3] (l.758-778) — ACs canoniques (ordre persiste via `ZFolderContentsOrder`+`applyOrder`, `ZContentHubSheet` par entrées icon/label/enabled/hint/onTap, `ZItemActionsMenu` enum kind + callbacks `null`=absente).
 - [Source: epics.md#Story-ES-5.3-métadonnées] (l.764) — fichiers cibles `{z_study_tools_section.dart, z_content_hub_sheet.dart, z_item_actions_menu.dart}` (utilise `ZFolderContentsOrder` d'ES-2.4).
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-25] (l.243-246) — grilles réordonnables, ordre persiste via `ZFolderContentsOrder`/`applyOrder<T>`, `ZItemActionsMenu`/`ZContentHubSheet` paramétrés (`null`=absente), a11y/directionnel/thème injectés.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-25] (l.243-246) — grilles réordonnables, ordre persiste via `ZFolderContentsOrder`/`applyOrder<T>`, `ZItemActionsMenu`/`ZContentHubSheet` paramétrés (`null`=absente), a11y/directionnel/thème injectés.
 - [Source: architecture.md#AD-26] — `ZFolderContentsOrder` = état PERSONNEL séparé du sous-arbre partageable, jamais emporté par le partage.
 - [Source: architecture.md] (l.44,51) — AD-2/AD-15 (aucun gestionnaire d'état), AD-13 (RTL/a11y/thème injecté).
 - [Source: es-5-2-zstudytoolspage-scoping-isole-sm1.md] — socle ES-5.2 (`ZStudyToolsPage`, `_ZStudyFormScope`, SM-1 prouvé, `axis`), §NON-périmètre (réordonnabilité déférée ici).

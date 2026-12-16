@@ -285,11 +285,11 @@ Fichier `lib/src/presentation/z_confirm_dialog.dart`.
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.7 (l.304-328), § Séquencement P3∥P2 (l.94-99), § NFR-U2/U7/U11 (l.47-56), § Traçabilité AD-32 (l.68), § Deferred/Assumptions (l.446-461)]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-ui-2026-07-16/architecture.md` § AD-32 (l.104-107 : états + `ZConfirmDialog` dark-mode/thème injecté, toast=port), § AD-29 (l.89-92), § AD-1/AD-2/AD-13 (l.55-58), § Amendement E3-4/CORE OUT=0 (l.83-87), § Enums>booléens (l.118), § Interdits (l.133), § Traçabilité ui-kit (l.190-193, l.202)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.7 (l.304-328), § Séquencement P3∥P2 (l.94-99), § NFR-U2/U7/U11 (l.47-56), § Traçabilité AD-32 (l.68), § Deferred/Assumptions (l.446-461)]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-ui-2026-07-16/architecture-zcrud-ui-2026-07-16.md` § AD-32 (l.104-107 : états + `ZConfirmDialog` dark-mode/thème injecté, toast=port), § AD-29 (l.89-92), § AD-1/AD-2/AD-13 (l.55-58), § Amendement E3-4/CORE OUT=0 (l.83-87), § Enums>booléens (l.118), § Interdits (l.133), § Traçabilité ui-kit (l.190-193, l.202)]
 - [Source: `packages/zcrud_core/lib/zcrud_core.dart:109,156,160,161` (exports `ZcrudScope`/`ZcrudTheme`/`ZcrudLocalizations`) ; `packages/zcrud_core/lib/src/presentation/theme/z_theme.dart:74-96` (`ZcrudTheme.fallback` dérive du `ColorScheme`, aucun hex) ; `packages/zcrud_core/lib/src/presentation/zcrud_scope.dart:48,81,168` (`ZcrudScope`/`theme`/`of`)]
 - [Source: `packages/zcrud_responsive/{pubspec.yaml,analysis_options.yaml,lib/zcrud_responsive.dart}` (patron de scaffolding, EX-UI.1)]
-- [Source: `_bmad-output/implementation-artifacts/stories/ex-ui-1-scaffolding-responsive-breakpoints.md` (modèle de story de scaffolding : point de déclaration `workspace:`, `graph_proof`, no-op codegen)]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-infrastructure-ui/tickets/story-ex-ui-1-scaffolding-responsive-breakpoints-plan.md` (modèle de story de scaffolding : point de déclaration `workspace:`, `graph_proof`, no-op codegen)]
 - [Source: best-of-breed LECTURE SEULE — dodlp `state_widgets.dart` / `forms_utils.dart:271` `buildConfirmDialog` ; iffd `forms_utils.dart:455` `buildConfirmDialog` + empty-states dupliqués (`explore/dodlp.md`, `explore/iffd.md`)]
 - [Source: `CLAUDE.md` — Key Don'ts (AD-1/AD-2/AD-13 : jamais de manager dans un paquet pur, primitives directionnelles, `const`, `Semantics` ≥48dp), naming préfixe `Z`, gates CI (secrets/anti-reflectable/codegen)]
 

@@ -151,9 +151,9 @@ Marquage : `[Média-rich]` · **parallélisable** (satellite `zcrud_html`, fichi
 - Variance assumée : `html_editor_enhanced` porte ses transitives (WebView/JS) — non importées directement dans notre `lib/**` (le confinement volet 2 ne voit que les imports directs, licite).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-4.3] (ACs source, Binds FR-22/23, AD-50, AR-5)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-4.3] (ACs source, Binds FR-22/23, AD-50, AR-5)
 - [Source: …/epics.md#Epic-4] (satellites disjoints parallélisables, 4.4 seule écrit le cœur) · [#NFR-1] (SM-1/WebView isolée) · [#AR-5] (exclusivité md/html)
-- [Source: …/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md#AD-50] (WYSIWYG isolé, controller unique, commit débouncé, format HTML, exclusivité throw, `html_editor_enhanced ^2.7.1`)
+- [Source: …/architecture/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md#AD-50] (WYSIWYG isolé, controller unique, commit débouncé, format HTML, exclusivité throw, `html_editor_enhanced ^2.7.1`)
 - [Source: …/ARCHITECTURE-SPINE.md#AD-7] (rich-text controller isolé, `ZCodec`) · [#AD-55] (binding = point de composition unique, `registerZ<Pkg>Fields`, throw sur double registration) · [#AD-1] (acyclique, CORE OUT=0) · [#AD-40] (pas de type tiers en signature) · [#Versions] (`html_editor_enhanced ^2.7.1`, `flutter_html ^3.0.0`)
 - [Source: docs/dodlp-form-integration-study-2026-07-17/10-field-richtext-html-markdown.md#3] (usages DODLP réels `html_editor_wrapper.dart`/`Html(data:)` — LECTURE SEULE ; MathJax CDN à ne pas reproduire ; pertes round-trip bornées)
 - [Source: docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md#lignes-32/32b/34] (html WYSIWYG + rendu → satellite `zcrud_html`, jamais `zcrud_markdown`)

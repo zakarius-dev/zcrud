@@ -186,7 +186,7 @@ Un rendu visuel ne se prouve que par **golden** : `z_latex_rasterizer_golden_tes
 
 - [Source: epics-zcrud-study-ui-2026-07-16/epics.md#Story-1.11 (lignes 531-566)]
 - [Source: ARCHITECTURE-SPINE.md#AD-42 (lignes 171-186), #AD-8 (45), #Placement-des-paquets (241-272), #Écarts-PRD (283)]
-- [Source: prds/prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU16 (ligne 111), #OA-6 (232)]
+- [Source: prds/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU16 (ligne 111), #OA-6 (232)]
 - [Source: packages/zcrud_export/lib/src/data/z_pdf_exporter.dart, z_pdf_document_builder.dart, z_export_api.dart, lib/zcrud_export.dart, pubspec.yaml]
 - [Source: packages/zcrud_flashcard/lib/src/domain/z_flashcard.dart, z_flashcard_type.dart, z_choice.dart]
 - [Source: packages/zcrud_session/test/z_third_party_confinement_test.dart (patron garde tierce, leçons su-4/su-5 D2/R12)]

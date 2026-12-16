@@ -168,8 +168,8 @@ Le `_BindingSeamForwarder` (`binding_selector.dart:67-90`) re-propage `root.list
 
 ### References
 
-- [Source: _bmad-output/implementation-artifacts/sprint-status.yaml#176-184 (section EX)]
-- [Source: _bmad-output/implementation-artifacts/stories/ex-1-scaffold-edition-demo.md (scaffold, isolation, parité, MAJEUR-1/MEDIUM-1)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml#176-184 (section EX)]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-demonstration/tickets/story-ex-1-scaffold-edition-demo-plan.md (scaffold, isolation, parité, MAJEUR-1/MEDIUM-1)]
 - [Source: example/lib/app.dart ; example/lib/home_screen.dart ; example/lib/binding/binding_selector.dart ; example/lib/demos/edition_demo_screen.dart ; example/lib/demos/reference_form.dart ; example/pubspec.yaml]
 - [Source: packages/zcrud_core/lib/src/presentation/list/*.dart (dynamic_list, z_list_controller, z_list_renderer, z_list_column, z_list_layout, z_list_view_state, z_list_selection, z_row_action, z_tabbed_list, z_list_tab, z_sub_list_screen, z_list_render_request)]
 - [Source: packages/zcrud_core/lib/src/domain/ports/z_repository.dart ; domain/contracts/z_entity.dart ; domain/data/z_data_request.dart]

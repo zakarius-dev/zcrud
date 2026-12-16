@@ -252,8 +252,8 @@ Framework : `flutter_test` (widget/présentation) + `package:test` (domaine pur)
 ## Project Context Reference
 
 - Gap source : `docs/dodlp-edition-parity-gap.md` §2.2 (ligne 67 `select — choix dynamiques`), §2.4 (lignes 110-115 `select` dropdown/multi/CRUD inline), §3 M8 (ligne 207) + M22 (ligne 221).
-- Épics : `_bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md` (E-DP · DP-15).
-- Architecture (AD-1/2/3/4/5/10/13, FR-26) : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md`.
+- Épics : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md` (E-DP · DP-15).
+- Architecture (AD-1/2/3/4/5/10/13, FR-26) : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md`.
 - DODLP (lecture seule) : `/home/zakarius/DEV/dodlp-otr/lib/modules/data_crud/presentation/views/edition_screen.dart:2489-2668` (SmartSelect S2 : `stateChoiceItems`, `listToS2Choice` subtitle, multi, modal), `:3223-3311` (`showCrudButton`/`_onCrud` create/update/copy + auto-sélection) ; `models.dart:597` (`stateChoiceItems`), `:601` (`choiceSubTitleBuilder`), `:632-637` (`s2ChoiceDisabled`).
 - Patterns cœur réutilisés : `z_relation_source.dart` (port+registre neutre AD-4, DP-5) ; `z_field_widget.dart:129-159` (abonnement ciblé `refKeys`/`filterKeys`) ; `z_relation_field_widget.dart` (modal/chips/recherche DP-5, gabarit direct) ; `z_field_config.dart` (`ZRelationConfig`/`ZDateConfig` const).
 - Story précédente de l'épic : `dp-5-relation-dynamique-cruddataselect.md` (même épic ; même discipline additive/rétro-compat sur le cœur partagé ; CRUD inline explicitement déféré à cette story).

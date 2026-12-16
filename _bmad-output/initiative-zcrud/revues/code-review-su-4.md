@@ -1,6 +1,6 @@
 # Code-review — `su-4-pile-swipeable-modes`
 
-**Story** : `_bmad-output/implementation-artifacts/stories/su-4-pile-swipeable-modes.md` (12 ACs, arbitrages A1..A7)
+**Story** : `_bmad-output/initiative-zcrud/tickets/epic-interface-etude/tickets/story-su-4-pile-swipeable-modes-plan.md` (12 ACs, arbitrages A1..A7)
 **Package en écriture** : `zcrud_session` (seul) · **Spine** : AD-34 · AD-33 · AD-46 · AD-10 · AD-13 · AD-8 · hérités AD-1..32
 **Dispositif de revue** : Workflow **multi-agent, 7 lentilles** (conformité AD · dépendance tierce · arène des gestes · a11y/SM-1 · adversariale · robustesse · tests porteurs R3)
 **Rapports complets** : `/home/zakarius/.claude/jobs/39909dce/tmp/review-su4-*.md`

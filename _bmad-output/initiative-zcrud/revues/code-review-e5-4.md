@@ -2,7 +2,7 @@
 
 - **Mode d'exécution** : skill BMAD réel `bmad-code-review` invoqué via le tool `Skill` (step-file architecture, step-01-gather-context). Revue non-interactive (subagent d'orchestration) sur cible figée E5-4.
 - **Périmètre** : fichiers E5-4 uniquement — `z_sync_orchestrator.dart`, `z_sync_run_report.dart`, barrel `zcrud_core.dart` (2 exports additifs), tests `z_sync_orchestrator_test.dart` / `z_sync_run_report_test.dart`. Modifs zcrud_firestore/flashcard/mindmap et fichiers sync/ E5-3 NON revus.
-- **Story** : `_bmad-output/implementation-artifacts/stories/e5-4-zsyncorchestrator.md` (13 ACs).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-firestore-hors-ligne/tickets/story-e5-4-zsyncorchestrator-plan.md` (13 ACs).
 
 ## Vérif rejouée réellement sur disque
 

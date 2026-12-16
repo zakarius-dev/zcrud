@@ -234,7 +234,7 @@ ES-3.0 (done) a soldé DW-ES14-2 : `ZcrudRegistry` + `ZDecodeContext` (`extensio
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-3.1` (l.489-505), FR-S12 (l.45), traçabilité (l.116)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-3.1` (l.489-505), FR-S12 (l.45), traçabilité (l.116)]
 - [Source: `packages/zcrud_core/lib/src/domain/ports/z_repository.dart` — surface héritée, `watchAll`=`dataChanges`]
 - [Source: `packages/zcrud_core/lib/src/domain/ports/z_syncable_repository.dart` — `sync()` best-effort AD-9]
 - [Source: `packages/zcrud_core/lib/src/domain/failures/z_failure.dart` — `ZResult`/`ZFailure`, « jamais `sealed` » AD-4]

@@ -247,7 +247,7 @@ Le test SM-1 doit rougir si un rebuild global était réintroduit. Mesurer via `
 prendre la baseline, taper N caractères dans le champ A, exiger `countOf(A)` augmente **et**
 `countOf(B)`/`countOf(C)` **inchangés** (voisins). Vérifier le focus conservé (même `EditableText` focus)
 et `find.byType(Form) == findsNothing`. Un test qui n'exigerait que « countOf(A) > 0 » serait tautologique
-— exiger l'invariance des voisins. [Source: architecture-zcrud-2026-07-09/architecture.md AD-2 ; example/test/sm1_granular_rebuild_test.dart]
+— exiger l'invariance des voisins. [Source: architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md AD-2 ; example/test/sm1_granular_rebuild_test.dart]
 
 ### États de champ — leviers disponibles (`ZFieldSpec`)
 
@@ -302,7 +302,7 @@ et `find.byType(Form) == findsNothing`. Un test qui n'exigerait que « countOf(A
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Epic 3 / Story 3.1]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Epic 3 / Story 3.1]
 - [Source: packages/zcrud_get/lib/src/presentation/z_form_fields_composer.dart] (composeur fp-2-2, AD-55)
 - [Source: example/lib/support/rebuild_indicator.dart] (banc SM-1 granulaire)
 - [Source: example/lib/demos/reference_form.dart] (patron schéma) ; [Source: example/lib/demos/edition_demo_screen.dart] (patron écran)
@@ -310,7 +310,7 @@ et `find.byType(Form) == findsNothing`. Un test qui n'exigerait que « countOf(A
 - [Source: example/lib/demos/demo_registry.dart] (registre manuel actuel + écart markdown)
 - [Source: docs/dodlp-form-integration-study-2026-07-17/NEXT-ITERATION-SCOPE.md] (matrice de couverture showcase + shortlist 6 formulaires)
 - [Source: docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md] (couverture par type × parité)
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md] (AD-2, AD-4, AD-12, AD-13, AD-55, AD-56)
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md] (AD-2, AD-4, AD-12, AD-13, AD-55, AD-56)
 
 ## Dev Agent Record
 

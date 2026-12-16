@@ -2,7 +2,7 @@
 
 - **Skill invoqué** : `bmad-code-review` (tool `Skill`, chargé avec succès ; step-files suivis
   depuis `.claude/skills/bmad-code-review/steps/`).
-- **Spec partagée** : `_bmad-output/implementation-artifacts/stories/e3-3b-familles-avancees-sous-listes.md` (ACs `[→ -2]` : 8, 9, 13-enrichi, 14-subList/dynamicItem, 15-SM-1 imbriqué, 16).
+- **Spec partagée** : `_bmad-output/initiative-zcrud/revues/e3-3b-familles-avancees-sous-listes.md` (ACs `[→ -2]` : 8, 9, 13-enrichi, 14-subList/dynamicItem, 15-SM-1 imbriqué, 16).
 - **Mode** : full (spec + diff). Baseline `acc6a21` (HEAD = E1+E2) ; tout E3 en working tree.
 - **Périmètre STRICT -2** : `subItems`/`dynamicItem`. Registre + feuilles simples (-1) et
   signature/widget libre (-3) **hors périmètre** (non revus ici).

@@ -198,15 +198,15 @@ Toute nouvelle assertion machine (gate `reserved-keys`/`prove_gates`, ou test un
 
 ### Références
 
-- [Source: `_bmad-output/implementation-artifacts/stories/epic-es-2-retrospective.md` §2.3, §4 (DW-ES14-2 / DW-ES24-1), §6 (R10-R13), §7 (verdict)]
-- [Source: `_bmad-output/implementation-artifacts/sprint-status.yaml` — entrée `es-3-0-registre-preserve-extension-immuabilite` + blocs « Dettes ouvertes » DW-ES14-2/DW-ES24-1]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/epic-modeles-etude-retrospective.md` §2.3, §4 (DW-ES14-2 / DW-ES24-1), §6 (R10-R13), §7 (verdict)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml` — entrée `es-3-0-registre-preserve-extension-immuabilite` + blocs « Dettes ouvertes » DW-ES14-2/DW-ES24-1]
 - [Source: `packages/zcrud_core/lib/src/domain/registry/zcrud_registry.dart` (registre gelé, extension additive du slot `fieldSpecs` = précédent)]
 - [Source: `packages/zcrud_generator/lib/src/zcrud_model_generator.dart:692` (`_emitRegister`, tear-off nu à threader)]
 - [Source: `packages/zcrud_firestore/lib/src/data/firebase_z_repository_impl.dart:201-280` (clause mensongère + `fromRegistry`)]
 - [Source: `packages/zcrud_note/lib/src/domain/{z_note_audio,z_opaque_note_extension,z_smart_note}.dart` (1ʳᵉ `ZExtension` concrète + mitigation)]
 - [Source: `packages/zcrud_core/lib/src/domain/extension/z_extensible.dart:77-130` (patron `extra` = modèle DW-ES24-1)]
 - [Source: `tool/reserved_keys_gate/test/reserved_keys_test.dart:1368-1447` (verrou DW-ES14-2 à inverser)]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md:43,46,50,180,189-197,273` (AD-1/4/10, gate reserved-keys AST)]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md:43,46,50,180,189-197,273` (AD-1/4/10, gate reserved-keys AST)]
 - [Source: `CLAUDE.md` — AD invariants, gate codegen-distribution, cycle BMAD strict]
 
 ### Project Structure Notes

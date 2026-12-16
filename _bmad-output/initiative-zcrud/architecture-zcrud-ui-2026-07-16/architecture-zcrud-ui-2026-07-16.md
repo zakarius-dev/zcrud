@@ -16,11 +16,11 @@ sources:
   - scratchpad/explore/iffd.md
   - scratchpad/explore/lex.md
   - scratchpad/explore/dlcfti.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md
 companions:
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md
 ---
 
 # Architecture Spine — zcrud EX-UI (infrastructure UI transverse)

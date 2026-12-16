@@ -2,7 +2,7 @@
 
 - **Skill** : `bmad-code-review` (VRAI skill invoqué ; step-file architecture, step-01 gather-context).
 - **Mode** : revue adversariale, périmètre DP-11 STRICT (3 packages : `zcrud_annotations`, `zcrud_generator`, `zcrud_firestore`). Autres stories DP en vol (DP-1/3/7/8) **exclues**.
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-11-timestamp-persistance-hint.md` (9 ACs), status `review`.
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-11-timestamp-persistance-hint-plan.md` (9 ACs), status `review`.
 - **Date** : 2026-07-11.
 
 ## Fichiers revus (périmètre DP-11 uniquement)

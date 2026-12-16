@@ -1,7 +1,7 @@
 # Revue de spine — rubric walker + réconciliation des entrées
 
-- **Cible** : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md`
-- **Entrées confrontées** : PRD `prd-zcrud-study-ui-2026-07-16/prd.md` (FR-SU1..21, NFR-SU1..10, OA-1..6) · `.memlog.md` (36 entrées) · rubrique `bmad-architecture/references/reviewer-gate.md`
+- **Cible** : `_bmad-output/initiative-zcrud/architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md`
+- **Entrées confrontées** : PRD `prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md` (FR-SU1..21, NFR-SU1..10, OA-1..6) · `.memlog.md` (36 entrées) · rubrique `bmad-architecture/references/reviewer-gate.md`
 - **Calibration appliquée** : altitude **epic**, héritage AD-1..32 non re-décidé, détail par story hors périmètre. Ne sont retenus que les points où **deux stories pourraient trancher incompatiblement**.
 - **Date** : 2026-07-16
 

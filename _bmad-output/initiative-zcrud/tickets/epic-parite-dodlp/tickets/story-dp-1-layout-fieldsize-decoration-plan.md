@@ -164,7 +164,7 @@ Périmètre : **`zcrud_core` uniquement** (+ ses tests). Gaps couverts : **B1** 
 
 - [Source: docs/dodlp-edition-parity-gap.md#2.3 Affichage / taille / layout] (B1 `FieldSize.large`, `minLines/maxLines` morts, décor `kFormInputDecorationTheme`)
 - [Source: docs/dodlp-edition-parity-gap.md#3 Liste priorisée — 🔴 BLOCKING B1/B2 + 🟠 MAJOR M2]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E-DP DP-1]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E-DP DP-1]
 - [Source: dodlp-otr/lib/themes.dart:17-46] (kFormInputDecorationTheme — valeurs non-couleur)
 - [Source: dodlp-otr/lib/modules/data_crud/models.dart:87-94] (enum FieldSize)
 - [Source: dodlp-otr/lib/modules/data_crud/presentation/views/edition_screen.dart:893-971] (_buildLargeCard)

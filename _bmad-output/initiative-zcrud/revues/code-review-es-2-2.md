@@ -1,6 +1,6 @@
 # Code Review — ES-2.2 : Note intelligente à contenu typé (`ZSmartNote`, `zcrud_note`)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/es-2-2-note-intelligente-contenu-type.md` (14 ACs, D1..D11)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/tickets/story-es-2-2-note-intelligente-contenu-type-plan.md` (14 ACs, D1..D11)
 - **Skill** : `bmad-code-review` (invoqué via le tool `Skill` — **pas** de fallback disque)
 - **Date** : 2026-07-13 · **Reviewer** : revue adversariale (Blind Hunter / Edge Case Hunter / Acceptance Auditor)
 - **Diff** : working tree non committé, cadré sur le périmètre ES-2.2

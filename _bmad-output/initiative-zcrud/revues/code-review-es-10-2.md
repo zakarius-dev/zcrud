@@ -69,7 +69,7 @@ Le test **strippe les commentaires** (`_stripDartComment` / `_stripYamlComment`)
 - **Correctif suggéré (faible coût, sans régression)** : ajouter un cas où la **fabrique** `buildFolderScopedStudyRepository` est exercée jusqu'à une résolution de chemin observable (p.ex. via un `ZLocalStore`/écriture pilotée sur `FakeFirebaseFirestore`, ou en asservant la lecture du resolver effectif du dépôt). À défaut, **justifier par écrit** le report (R20 : pass-through trivial, le nœud de composition réel est `buildFolderScopedResolver`, déjà couvert). Décision laissée à l'orchestrateur (règle MEDIUM).
 
 ### 🟡 LOW-1 — Le corps de la story (ACs/Tasks) contredit la réalité implémentée (hygiène doc)
-- **Fichier** : `_bmad-output/implementation-artifacts/stories/es-10-2-integration-lex-douane-repo-par-repo.md`.
+- **Fichier** : `_bmad-output/initiative-zcrud/tickets/epic-binding-riverpod/tickets/story-es-10-2-integration-lex-douane-repo-par-repo-plan.md`.
 - **Constat** : seule la section finale « DÉCISION D'ARCHITECTURE — RÉVISION » reflète l'implémenté. Le reste décrit encore l'ancien design : AC1/AC5 (providers TYPÉS par entité), **AC7 « total arêtes = 49 » / « delta = +4 »** (réel = **45 / delta 0**), AC2 « gagne exactement les 4 dépendances … », T1 « Ajouter `zcrud_document`…`zcrud_flashcard` », T2/T6 `z_study_entity_providers(.dart/_test.dart)` (fichiers inexistants). Un lecteur (rétro, session lex, futur mainteneur) peut se fier à un AC caduc.
 - **Correctif suggéré** : annoter les ACs/Tasks obsolètes d'un renvoi explicite « SUPERSEDED par la RÉVISION Option B (45 arêtes, binding générique) », ou aligner AC7 sur 45. Non bloquant (la section RÉVISION est marquée PRIME).
 

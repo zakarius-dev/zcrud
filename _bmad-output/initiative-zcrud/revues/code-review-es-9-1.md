@@ -74,7 +74,7 @@ différant que par une clé réservée sont **égales** (== cohérent). Sonde ex
 
 ### M-2 (MEDIUM) — Dev Agent Record inexact : défaut réel mal-attribué à une cause « pré-existante hors périmètre » (traçabilité/honnêteté)
 
-**Fichier** : `_bmad-output/implementation-artifacts/stories/es-9-1-seams-ia-neutres.md:207` (Debug Log).
+**Fichier** : `_bmad-output/initiative-zcrud/tickets/epic-ia-communaute-examens/tickets/story-es-9-1-seams-ia-neutres-plan.md:207` (Debug Log).
 
 **Scénario** : le Debug Log affirme que `melos run verify` « se termine RED sur `gate:reserved-keys`
 (3 violations `uses-material-design` sur zcrud_markdown/flutter_quill/zcrud_export)… **failure

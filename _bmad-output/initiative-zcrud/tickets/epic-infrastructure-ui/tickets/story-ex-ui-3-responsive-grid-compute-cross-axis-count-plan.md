@@ -293,10 +293,10 @@ Aucune story EX-UI n'a `ZAdaptiveGrid`/`computeCrossAxisCount` en dépendance du
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.3 (l.176-206 — signature `computeCrossAxisCount`, 5 ACs, garde vide, clamp, bug iffd) ; § CAP-3 (l.41) ; § Séquencement (l.98, parallélisable intra-P1)]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-ui-2026-07-16/architecture.md` § AD-31 (l.99-102 — formule EXACTE, clamp ≥ 1, `ZAdaptiveGrid` jamais `ZResponsiveGrid`, largeur locale) ; § Amendement de réconciliation E3-4 (l.86-87 — grille d'items `ZAdaptiveGrid` distincte de la grille 12-col core) ; § Consistency (l.115-116) ; § À neutraliser (l.200) ; § Stack interdits (l.133)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-ui-2026-07-16/epics.md` § Story EX-UI.3 (l.176-206 — signature `computeCrossAxisCount`, 5 ACs, garde vide, clamp, bug iffd) ; § CAP-3 (l.41) ; § Séquencement (l.98, parallélisable intra-P1)]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-ui-2026-07-16/architecture-zcrud-ui-2026-07-16.md` § AD-31 (l.99-102 — formule EXACTE, clamp ≥ 1, `ZAdaptiveGrid` jamais `ZResponsiveGrid`, largeur locale) ; § Amendement de réconciliation E3-4 (l.86-87 — grille d'items `ZAdaptiveGrid` distincte de la grille 12-col core) ; § Consistency (l.115-116) ; § À neutraliser (l.200) ; § Stack interdits (l.133)]
 - [Source: `packages/zcrud_responsive/lib/zcrud_responsive.dart` (barrel à étendre) ; `packages/zcrud_responsive/lib/src/presentation/z_responsive_layout.dart` (voisin EX-UI.2, ne pas toucher) ; `packages/zcrud_core/lib/src/presentation/edition/z_responsive_grid.dart` (`ZResponsiveGrid` existant — collision de nom à éviter)]
-- [Source: `_bmad-output/implementation-artifacts/stories/ex-ui-2-responsive-layout.md` (modèle de format + Debug Log harness `OverflowBox`)]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-infrastructure-ui/tickets/story-ex-ui-2-responsive-layout-plan.md` (modèle de format + Debug Log harness `OverflowBox`)]
 - [Source: exploration best-of-breed `scratchpad/explore/lex.md` (Capacité 1 — `ResponsiveGrid`, `floor()+clamp`+garde vide, `ConsumerWidget` mort) ; `scratchpad/explore/iffd.md` (Capacité 1 — bug `~/` sans clamp bas + `Get.width`)]
 - [Source: `CLAUDE.md` — Key Don'ts (AD-1/AD-2/AD-13 : `GridView.builder`, variantes directionnelles, pas de gestionnaire d'état dans les packages purs), naming préfixe `Z`, gates CI, vérif verte]
 

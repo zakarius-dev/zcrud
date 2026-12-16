@@ -184,7 +184,7 @@ so that **le contenu d'annotation (surlignage / sticky note) soit partageable, r
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-2.5 (l.416-429), #FR-S8 (l.41, l.112), #ES-8.2 (l.906-912), #AD-21-cascade (l.550)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-2.5 (l.416-429), #FR-S8 (l.41, l.112), #ES-8.2 (l.906-912), #AD-21-cascade (l.550)]
 - [Source: packages/zcrud_document/lib/src/domain/z_study_document.dart — patron `ZEntity`+`ZExtensible` INTÉGRAL, AD-19 D2]
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_flashcard_tag.dart — jumeau `extra` ES-2.2b, `colorKey` brut D4]
 - [Source: packages/zcrud_document/lib/src/domain/z_document_viewer_prefs.dart — VO NON-`ZExtensible` avec invariant de valeur clampé + `hide` M2]

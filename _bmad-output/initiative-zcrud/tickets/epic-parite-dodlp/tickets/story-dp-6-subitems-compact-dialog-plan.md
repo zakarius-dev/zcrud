@@ -200,7 +200,7 @@ UX réelle de `DynamicSubListScreen` (`dynamic_list_viewer.dart`) — ce que DP-
 - [Source: docs/dodlp-edition-parity-gap.md#1 — gap B8 (blocking)]
 - [Source: docs/dodlp-edition-parity-gap.md#2.4 — ligne `subItems (liste compacte + dialog)`]
 - [Source: docs/dodlp-edition-parity-gap.md#3 — action B8]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E-DP — DP-6]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E-DP — DP-6]
 - [Source: dodlp-otr/lib/modules/data_crud/presentation/views/dynamic_list_viewer.dart — `DynamicSubListScreen` (caption/table/actions/dialog)]
 - [Source: dodlp-otr/lib/modules/data_crud/presentation/views/edition_screen.dart#3770-3852 — câblage `subItems` (onCrud create/update/delete/copy)]
 - [Source: dodlp-otr/lib/modules/data_crud/models.dart#580-669 — props `subItems` (itemTitleBuilder/itemActionsBuilder/popUpMenuOptions/aclBuilder/acl)]
@@ -208,7 +208,7 @@ UX réelle de `DynamicSubListScreen` (`dynamic_list_viewer.dart`) — ce que DP-
 - [Source: packages/zcrud_core/lib/src/domain/edition/z_sub_list_config.dart — config additive]
 - [Source: packages/zcrud_core/lib/src/domain/ports/z_acl.dart — `ZCrudAction`/`ZAcl`/`ZAllowAllAcl`]
 - [Source: packages/zcrud_core/lib/src/presentation/list/z_sub_list_screen.dart — distinction E4-5 + précédent ACL E4-4]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md — AD-1/2/4/10/13/15/16]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md — AD-1/2/4/10/13/15/16]
 
 ## Dev Agent Record
 

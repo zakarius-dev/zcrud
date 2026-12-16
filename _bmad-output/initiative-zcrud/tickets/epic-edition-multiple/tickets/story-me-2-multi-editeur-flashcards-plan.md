@@ -288,8 +288,8 @@ l'**absence** (grep négatif, commande + RC) de chaque échappatoire :
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 2.2]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-43]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 2.2]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-43]
 - [Source: …/ARCHITECTURE-SPINE.md#AD-44] · [#AD-39] · [#AD-45] · [#AD-37] · [#AD-2] · [#AD-15] · [#AD-10] · [#AD-13]
 - [Source: packages/zcrud_ui_kit/lib/src/presentation/z_discard_changes_guard.dart] (contrat réel)
 - [Source: packages/zcrud_core/lib/src/presentation/list/z_list_selection.dart#applyCommonField] (`clearSucceededFromSelection` défaut `false`)
@@ -323,7 +323,7 @@ claude-opus-4-8[1m] (dev-story, effort high) — skill `bmad-dev-story`.
 
 ### Remédiation code-review (post-review)
 
-Skill : cycle `bmad-code-review` (dev remédiation, effort high). Rapport complet : `_bmad-output/implementation-artifacts/stories/code-review-me-2.md`.
+Skill : cycle `bmad-code-review` (dev remédiation, effort high). Rapport complet : `_bmad-output/initiative-zcrud/revues/code-review-me-2.md`.
 
 - **BUG-1 (MAJEUR, perte de données) corrigé** : `_ZCardForm._rebuild()` repartait de `widget.initialCard` (snapshot figé) ⇒ un champ commun appliqué à la carte focalisée était reverté à null à la frappe suivante. Correctif : base VIVANTE relue via `baseCardOf: () => _draft.cardOf(key)` (controllers NON recréés — AD-2 préservé). Test porteur `BUG-1` (rouge : folderId=null avant ; vert après).
 - **BUG-2 (MAJEUR, AD-10) corrigé** : `commit()` awaitait `onCommit` sans garde ⇒ un throw traversait la surface. Correctif : `try/catch` mappant le throw en `Left(ServerFailure)` (patron `batchApply`). Tests porteurs `BUG-2` (controller + widget).
@@ -346,7 +346,7 @@ Vérif verte rejouée : `flutter test` (packages/zcrud_study) = **462 tests, RC=
 - `packages/zcrud_study/test/presentation/z_multi_flashcard_editor_generation_test.dart` (nouveau ; +LOW#13)
 - `packages/zcrud_study/test/presentation/z_multi_flashcard_editor_ad43_structure_test.dart` (nouveau — 6 tests vm, greps de fuite durables)
 - `packages/zcrud_study/test/presentation/z_multi_flashcard_editor_a11y_test.dart` (nouveau ; +FIX-7 launcher/type, +FIX-8 nœuds distincts)
-- `_bmad-output/implementation-artifacts/stories/code-review-me-2.md` (nouveau — rapport de revue + remédiation)
+- `_bmad-output/initiative-zcrud/revues/code-review-me-2.md` (nouveau — rapport de revue + remédiation)
 
 ## Critères issus du découpage initial
 

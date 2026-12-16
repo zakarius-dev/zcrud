@@ -629,8 +629,8 @@ neuve. **Frontières** : 🚫 pas de liste de flashcards (**su-8**), 🚫 pas de
 🚫 pas de parcours `example/` (**su-10**), 🚫 pas de multi-édition (**epic ME**).
 
 ### References
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.7` (`:397-418`)]
-- [Source: `.../architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-33` (`:51`), `#AD-34` (`:59`), `#AD-35` (`:80`), `#AD-36` (`:91`), `#AD-43` (`:188`), `#AD-46` (`:225`)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.7` (`:397-418`)]
+- [Source: `.../../../architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-33` (`:51`), `#AD-34` (`:59`), `#AD-35` (`:80`), `#AD-36` (`:91`), `#AD-43` (`:188`), `#AD-46` (`:225`)]
 - [Source: `packages/zcrud_session/lib/src/domain/z_white_exam_session_engine.dart` — ctor `:249`, `scoreWhiteExam` `:215`/`:228`, `ZExamScoringPort` `:184`, `StateError` `:303`/`:318`/`:335`]
 - [Source: `packages/zcrud_session/lib/src/presentation/z_flashcard_answer_input.dart` — ctor `:103`, `_emit` `:454`, `_submitLocked` `:288`, `_generation` `:280`, `showCorrection` `:910`, `onTap` `:912`]
 - [Source: `packages/zcrud_session/test/z_white_exam_no_srs_test.dart:47` ; `test/z_no_srs_write_in_non_srs_modes_test.dart:110`/`:144`/`:187`]

@@ -2,7 +2,7 @@
 
 - **Skill** : `bmad-code-review` invoqué via le tool `Skill` (chargé normalement — **PAS** de fallback disque).
 - **Date** : 2026-07-15
-- **Story** : `_bmad-output/implementation-artifacts/stories/es-2-8-podcast-content-addressed.md` (16 ACs, DERNIÈRE story de l'epic ES-2)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/tickets/story-es-2-8-podcast-content-addressed-plan.md` (16 ACs, DERNIÈRE story de l'epic ES-2)
 - **Statut entrant** : `review`
 - **Mode** : revue adversariale, restauration par **édition ciblée** (jamais `git checkout` — working-tree non committé).
 - **Périmètre diff (LU, `git diff --stat`)** : kernel `zcrud_study_kernel` (5 fichiers domaine neufs + `z_study_podcast.g.dart` généré + 4 tests + barrel + `z_kernel_purity_test.dart`), `packages/zcrud_flashcard/lib/zcrud_flashcard.dart` (barrel : 7 symboles `hide`), `packages/zcrud_flashcard/test/z_kernel_surface_guard_test.dart` (classification), `tool/reserved_keys_gate/lib/src/registrars.dart` (câblage). **Aucun widget, aucun repository, aucune dép crypto.** ✅

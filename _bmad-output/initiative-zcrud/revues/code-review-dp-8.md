@@ -1,7 +1,7 @@
 # Code Review — DP-8 : Adresse String + Places (gap B10, `zcrud_intl`)
 
 - **Mode d'exécution** : VRAI skill `bmad-code-review` invoqué (step-file architecture, layers adversariales exécutées en session courante — pas de fallback disque).
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-8-adresse-string-places.md` (9 ACs, statut `review`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-8-adresse-string-places-plan.md` (9 ACs, statut `review`).
 - **Baseline** : `1bcae2a` (= HEAD ; diff = arbre de travail non commité).
 - **Périmètre revu (strict)** : `packages/zcrud_intl/` uniquement.
   - NEW `lib/src/domain/z_address_codec.dart`

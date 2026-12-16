@@ -1,7 +1,7 @@
 # Code Review — EX-UI.9 : `ZDiscardChangesGuard`
 
 - **Skill** : `bmad-code-review` invoqué via le tool `Skill` (chargé OK). Revue conduite en mode adversarial, **lecture seule** (aucun code ni sprint-status modifié).
-- **Story** : `_bmad-output/implementation-artifacts/stories/ex-ui-9-discard-changes-guard.md` (6 ACs).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-infrastructure-ui/tickets/story-ex-ui-9-discard-changes-guard-plan.md` (6 ACs).
 - **Cible** :
   - `packages/zcrud_ui_kit/lib/src/presentation/z_discard_changes_guard.dart` (NEW)
   - `packages/zcrud_ui_kit/lib/zcrud_ui_kit.dart` (barrel, +1 export)

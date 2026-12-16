@@ -1,7 +1,7 @@
 # Code Review — E10-2 : ZMindmapView (graphite auto-layout + vue liste a11y)
 
 - **Mode** : skill réel `bmad-code-review` (workflow step-file) — exécution autonome (subagent), diff construit depuis `baseline_commit` 04aaaf09, scope `packages/zcrud_mindmap/` uniquement.
-- **Story** : `_bmad-output/implementation-artifacts/stories/e10-2-zmindmapview-graphite.md` (7 ACs).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-mindmaps/tickets/story-e10-2-zmindmapview-graphite-plan.md` (7 ACs).
 - **Vérif rejouée réellement sur disque** :
   - `dart analyze packages/zcrud_mindmap` → **RC=0** (« No issues found! »).
   - `flutter test packages/zcrud_mindmap` → **RC=0**, **82 tests OK** (dont 26 nouveaux E10-2 : `z_mindmap_view_test.dart` 16 + `z_mindmap_conformance_test.dart` 10).

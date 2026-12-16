@@ -156,9 +156,9 @@ Le brief d'orchestration liste un 4ᵉ widget « tags riches (`flutter_tags` : t
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-5.2 (lignes 603-627) ; #FR-34/35/36/37 (84-87)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md#AD-53]
-- [Source: _bmad-output/implementation-artifacts/stories/fp-5-1-additions-coeur-finitions.md#AC-A2 · #AC-A3 (limite List<Map>) · #Bloc-B (itemsAreTags)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-5.2 (lignes 603-627) ; #FR-34/35/36/37 (84-87)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md#AD-53]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-finitions-formulaire/tickets/story-fp-5-1-additions-coeur-finitions-plan.md#AC-A2 · #AC-A3 (limite List<Map>) · #Bloc-B (itemsAreTags)]
 - [Source: packages/zcrud_core/lib/src/domain/edition/edition_field_type.dart:130-154 (pin/autocomplete/editableTable) ; :85-89 (tags/subItems)]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/edition_field_family.dart:153-154, 200-220 (routage) ; z_field_widget.dart:549-554 (tags natif) · :608-712 (registryOrFallback/_dispatchRegistry)]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_widget_registry.dart:71-108]
@@ -213,7 +213,7 @@ Opus 4.8 (1M context) — `claude-opus-4-8[1m]` (skill `bmad-dev-story`).
 - `packages/zcrud_field_extras/lib/src/presentation/z_field_extras_placeholder.dart` — DELETED (superseded, 0 référence).
 - `packages/zcrud_field_extras/test/z_field_extras_confinement_test.dart` — UPDATE (allowlist dérivée + intrus `flutter_tags`).
 - `packages/zcrud_field_extras/test/z_field_extras_field_widget_test.dart` — NEW · UPDATE code-review (+3 tests red-before MED-1/LOW/MED-3, MED-2 renforcé avec assertion « champ VIDE » / progression « 0 / 4 »).
-- `_bmad-output/implementation-artifacts/stories/code-review-fp-5-2.md` — NEW (rapport finding×statut×preuve).
+- `_bmad-output/initiative-zcrud/revues/code-review-fp-5-2.md` — NEW (rapport finding×statut×preuve).
 
 ## Critères issus du découpage initial
 

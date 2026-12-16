@@ -1,7 +1,7 @@
 # Code Review — ES-2.1 : Document d'étude + état de lecture personnel (`zcrud_document`)
 
 - **Skill** : `bmad-code-review` (**réellement invoqué** via le tool `Skill` — aucun fallback disque).
-- **Story** : `_bmad-output/implementation-artifacts/stories/es-2-1-document-etat-lecture.md` (statut `review`, 14 ACs, D1..D10).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-modeles-etude/tickets/story-es-2-1-document-etat-lecture-plan.md` (statut `review`, 14 ACs, D1..D10).
 - **Diff** : working tree non committé — **NOUVEAU** package `packages/zcrud_document/` (pubspec, barrel, 5 fichiers domaine, 3 `.g.dart`, 6 fichiers de test) + **3 seuls** fichiers hors package (`pubspec.yaml` racine, `tool/reserved_keys_gate/pubspec.yaml`, `tool/reserved_keys_gate/lib/src/registrars.dart`). **AC14 tenu** (vérifié : aucune ligne de `zcrud_core`/`zcrud_study_kernel`/`zcrud_flashcard`/`zcrud_mindmap`/`zcrud_firestore` ; les `M` visibles sur ces packages sont ceux d'**ES-2.0**, en vol).
 - **Vérifs vertes** : exploitées telles que rejouées par l'orchestrateur (`melos list`=16 · `analyze` RC=0 · `verify` RC=0 · `prove_gates` 37/0 · `graph_proof` ACYCLIQUE + CORE OUT=0 · 8 registrars disque = 8 câblés · `zcrud_document` **112** tests · harnais 35→**43** · zéro régression). **Non refaites.**
 - **Verdict** : **CHANGES REQUESTED** — 2 findings bloquants (1 HIGH systémique, 1 MAJEUR de perte silencieuse), 3 MEDIUM, 3 LOW.

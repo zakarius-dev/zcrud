@@ -218,7 +218,7 @@ dart analyze packages/zcrud_study_kernel/lib
 **When** on relit le dartdoc de `FirebaseZRepositoryImpl.fromRegistry` (l. ~130-195),
 **Then** le tableau « VOIE REGISTRE → `extra` = {} ⛔ PERDU » est **corrigé** (`extra` ✅ **PRÉSERVÉ**, `source` ✅ **PRÉSERVÉ** via `ZCustomSource`),
 **And** un avertissement **subsistant et explicite `DW-ES14-2`** signale que **`extension` est DÉTRUIT** sur cette voie (parser non injectable dans `ZcrudRegistry`) et **quand** l'utiliser malgré tout,
-**And** **DW-ES14-2** est inscrite dans la section **Deferred › DETTES OUVERTES** de `architecture-zcrud-study-2026-07-12/architecture.md`, avec sévérité, cause, **critère de clôture** et **« à traiter AVANT ES-3.2/ES-3.5 »**,
+**And** **DW-ES14-2** est inscrite dans la section **Deferred › DETTES OUVERTES** de `architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md`, avec sévérité, cause, **critère de clôture** et **« à traiter AVANT ES-3.2/ES-3.5 »**,
 **And** **DW-ES14-1** y est marquée **SOLDÉE** (avec la correction ratifiée du pt. 2 d'AD-19.1.c : la voie registre peuple désormais `extra` ⇒ la déviation `kDomainDecoders` est supprimée).
 
 ### AC8 — La perte résiduelle d'`extension` est **ÉPINGLÉE PAR UN TEST** (jamais implicite)
@@ -276,7 +276,7 @@ dart analyze packages/zcrud_study_kernel/lib
   - [x] T4.2 Vérifier qu'aucune autre dartdoc du repo n'affirme encore « `registry.decode` détruit `extra` » (grep `DW-ES14-1`).
 
 - [x] **T5 — Architecture & dettes** (AC7, AC9)
-  - [x] T5.1 `architecture-zcrud-study-2026-07-12/architecture.md` : **DW-ES14-1 → SOLDÉE** ; **DW-ES14-2 → OUVERTE** (§ Deferred) ; note sous AD-19.1.c (la correction ratifiée pt.2 est **levée** : le volet (A) décode désormais **par le registre**, comme le prescrivait la lettre).
+  - [x] T5.1 `architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` : **DW-ES14-1 → SOLDÉE** ; **DW-ES14-2 → OUVERTE** (§ Deferred) ; note sous AD-19.1.c (la correction ratifiée pt.2 est **levée** : le volet (A) décode désormais **par le registre**, comme le prescrivait la lettre).
   - [x] T5.2 Consigner la **falsification de L3** (D5) avec la mesure.
 
 - [x] **T6 — Injection de régression + vérif verte** (AC6, AC10)
@@ -301,7 +301,7 @@ dart analyze packages/zcrud_study_kernel/lib
 | `scripts/ci/gate_reserved_keys.dart` | UPDATE — message l. ~541 |
 | `scripts/ci/prove_gates.dart` | UPDATE (si fixtures) |
 | `packages/zcrud_firestore/lib/src/data/firebase_z_repository_impl.dart` | **UPDATE** — dartdoc `fromRegistry` (l. ~130-195) |
-| `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md` | UPDATE — dettes + AD-19.1.c |
+| `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` | UPDATE — dettes + AD-19.1.c |
 
 ⛔ **NE PAS TOUCHER** : `packages/zcrud_core/**`, `packages/zcrud_study_kernel/**` (hors `*.g.dart` **régénérés**, gitignorés) — condition de la parallélisation.
 
@@ -331,9 +331,9 @@ dart analyze packages/zcrud_study_kernel/lib
 
 ### References
 
-- [Source: `_bmad-output/implementation-artifacts/stories/epic-es-1-retrospective.md` §5 (DW-ES14-1), §6 (R-D, R-G), R1–R9]
-- [Source: `architecture-zcrud-study-2026-07-12/architecture.md` § AD-19.1.c (corrections ratifiées pt. 1 et 2), § Deferred › DW-ES14-1]
-- [Source: `architecture-zcrud-2026-07-09/architecture.md` § AD-3 (codegen), AD-4 (`extra`), AD-5, AD-10, AD-16]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-noyau-etude/epic-noyau-etude-retrospective.md` §5 (DW-ES14-1), §6 (R-D, R-G), R1–R9]
+- [Source: `architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` § AD-19.1.c (corrections ratifiées pt. 1 et 2), § Deferred › DW-ES14-1]
+- [Source: `architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` § AD-3 (codegen), AD-4 (`extra`), AD-5, AD-10, AD-16]
 - [Source: `packages/zcrud_generator/lib/src/zcrud_model_generator.dart:437-447` (`_emitRegister`), `:265`/`:306` (dépendance implicite à `T.fromMap`)]
 - [Source: `packages/zcrud_core/lib/src/domain/registry/zcrud_registry.dart:75-90, 125-131`]
 - [Source: `tool/reserved_keys_gate/lib/src/registrars.dart:92-98` (`kDomainDecoders`), `:116` (`kNonExtensibleKinds`)]
@@ -502,7 +502,7 @@ Restauration : `git diff --stat analysis_options.yaml` → **VIDE** ; `dart anal
 - `tool/reserved_keys_gate/lib/src/registrars.dart` — **suppression** de `kDomainDecoders` + `typedef ZDomainDecoder` ; contrat d'extension **2 lignes**
 - `tool/reserved_keys_gate/test/reserved_keys_test.dart` — fusion des 2 tests/kind en 1 (**voie registre**) ; `_ExtraDroppingEntity` (contre-exemple isolé de (e)) ; **verrou DW-ES14-2** ; défensivité `decode({})`
 - `scripts/ci/gate_reserved_keys.dart` — en-tête (volet A = voie registre + (e)) ; messages d'échec (référence morte purgée)
-- `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md` — DW-ES14-1 **SOLDÉE** ; **DW-ES14-2 OUVERTE** ; L3 **CLOSE (falsifiée)** ; correction ratifiée n° 2 d'AD-19.1.c **levée**
+- `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` — DW-ES14-1 **SOLDÉE** ; **DW-ES14-2 OUVERTE** ; L3 **CLOSE (falsifiée)** ; correction ratifiée n° 2 d'AD-19.1.c **levée**
 
 **Régénérés** (suivis par git, cf. § 3 pt. 4) : `z_study_folder.g.dart`, `z_study_session_config.g.dart`, `z_flashcard.g.dart`, `z_repetition_info.g.dart`, `z_choice.g.dart`, `packages/zcrud_generator/test/models/article.g.dart`
 </content>

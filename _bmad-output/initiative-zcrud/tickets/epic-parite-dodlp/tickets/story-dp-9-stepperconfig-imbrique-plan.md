@@ -182,7 +182,7 @@ Le comportement zcrud actuel = gate **strict** (`_next()` valide toujours). DODL
 - [Source: docs/dodlp-edition-parity-gap.md#2.5 — `StepperConfig` visuel + stepper métadonnées par champ]
 - [Source: docs/dodlp-edition-parity-gap.md#2.6 — Validation par étape stepper (navigation LIBRE DODLP)]
 - [Source: docs/dodlp-edition-parity-gap.md#3 — 🔴 B11 / 🟠 M12 / M16]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E-DP DP-9]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E-DP DP-9]
 - [Source: dodlp-otr/lib/modules/data_crud/models/stepper_config.dart:1-268] (StepperConfig + enums + presets + FormStepInfo)
 - [Source: dodlp-otr/lib/modules/data_crud/models.dart:692-704] (stepIndex/stepTitle/stepIcon/stepSubtitle/stepperConfig par champ)
 - [Source: dodlp-otr/lib/modules/data_crud/presentation/widgets/dynamic_stepper.dart:8-31,80-290] (récursivité + collecte d'étapes + gate/validation)

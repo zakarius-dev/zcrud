@@ -1,7 +1,7 @@
 # Code-review — DP-3 : Rich-text lecture seule + modes (B4+B6) — `zcrud_markdown`
 
 - **Mode d'exécution** : VRAI skill `bmad-code-review` invoqué (tool `Skill`) — workflow step-file suivi (step-01 gather-context, step-02 review). Revue exécutée en agent unique (subagent non-interactif), périmètre imposé par la tâche. **Aucune simulation.**
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-3-richtext-lecture-seule-modes.md` (7 ACs, `baseline_commit = 1bcae2a` == HEAD ⇒ revue du working-tree).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-3-richtext-lecture-seule-modes-plan.md` (7 ACs, `baseline_commit = 1bcae2a` == HEAD ⇒ revue du working-tree).
 - **Périmètre STRICT revu** (uniquement DP-3, `packages/zcrud_markdown/`) :
   - NEW : `lib/src/presentation/z_rich_text_core.dart`, `z_markdown_reader.dart`, `z_rich_text_fullscreen_dialog.dart`, `z_markdown_registration.dart`
   - MODIFIÉS : `lib/src/presentation/z_markdown_field.dart`, `lib/zcrud_markdown.dart`

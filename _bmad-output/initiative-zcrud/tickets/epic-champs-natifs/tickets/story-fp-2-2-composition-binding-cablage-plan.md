@@ -18,8 +18,8 @@ baseline_commit: ae3a6ad31c437e7c91350e7c69ba95aeabfa9cab
 Status (historique v6) — review
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
-<!-- Epic source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md → Epic 2, Story 2.2 -->
-<!-- Spine source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md → AD-55 (binds AD-1, AD-2, AD-4, AD-7, AD-12, AD-13) -->
+<!-- Epic source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md → Epic 2, Story 2.2 -->
+<!-- Spine source: _bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md → AD-55 (binds AD-1, AD-2, AD-4, AD-7, AD-12, AD-13) -->
 
 ## Story
 
@@ -170,8 +170,8 @@ Ces seams sont injectés par l'app/le `ZcrudGetScope` **à côté** du composeur
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story 2.2] (ACs Given/When/Then, FR-21/24/25/26/27)
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md#AD-55] (binding = point de composition unique)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story 2.2] (ACs Given/When/Then, FR-21/24/25/26/27)
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md#AD-55] (binding = point de composition unique)
 - [Source: ARCHITECTURE-SPINE.md#AD-50] (exclusivité html/markdown, collision = throw)
 - [Source: ARCHITECTURE-SPINE.md#AD-4] (registre injecté, jamais statique)
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_widget_registry.dart] (`ZWidgetRegistry.register` throw `ZDuplicateRegistrationError`, `tryBuilderFor`)

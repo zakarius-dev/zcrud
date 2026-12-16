@@ -203,8 +203,8 @@ Le `_BindingSeamForwarder` (`binding_selector.dart:67-90`) re-propage `root.widg
 
 ### References
 
-- [Source: _bmad-output/implementation-artifacts/sprint-status.yaml (section EX : ex-3-reste-features-demo)]
-- [Source: _bmad-output/implementation-artifacts/stories/ex-1-scaffold-edition-demo.md ; ex-2-list-demo.md (scaffold, isolation, parité, registre/renderer au scope racine, MAJEUR-1/MEDIUM-1)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml (section EX : ex-3-reste-features-demo)]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-demonstration/tickets/story-ex-1-scaffold-edition-demo-plan.md ; ex-2-list-demo.md (scaffold, isolation, parité, registre/renderer au scope racine, MAJEUR-1/MEDIUM-1)]
 - [Source: example/lib/app.dart ; home_screen.dart ; binding/binding_selector.dart:67-90 ; demos/edition_demo_screen.dart ; demos/list_demo_data.dart ; demos/reference_form.dart ; example/pubspec.yaml ; example/test/boundary_deps_test.dart]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_widget_registry.dart ; z_field_widget.dart:411-438 ; presentation/zcrud_scope.dart ; domain/edition/edition_field_type.dart ; domain/ports/z_local_store.dart ; presentation/list/z_list_render_request.dart]
 - [Source: packages/zcrud_markdown/lib/zcrud_markdown.dart + src/presentation/z_markdown_field.dart + src/domain/z_codec.dart + src/data/z_delta_codec.dart / z_markdown_codec.dart + src/presentation/z_markdown_codec_scope.dart]

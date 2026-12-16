@@ -1,6 +1,6 @@
 # Code Review — DP-10 : dates (bornes min/max + mode `dateTime` combiné, B12+B13)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-10-dates-bornes-datetime.md` (10 ACs)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-10-dates-bornes-datetime-plan.md` (10 ACs)
 - **Périmètre** : `zcrud_core` uniquement
 - **Mode skill** : `bmad-code-review` (skill réel invoqué ; resolver customization OK)
 - **Date** : 2026-07-11

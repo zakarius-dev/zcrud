@@ -11,10 +11,10 @@ language: fr
 verdict: READY
 stepsCompleted: [document-discovery, prd-analysis, epic-coverage-validation, ux-alignment, epic-quality-review, final-assessment]
 inputs:
-  - _bmad-output/planning-artifacts/prds/prd-zcrud-study-2026-07-12/prd.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md
-  - _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md
-  - _bmad-output/planning-artifacts/briefs/brief-zcrud-study-2026-07-12/brief.md
+  - _bmad-output/initiative-zcrud/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md
+  - _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md
+  - _bmad-output/initiative-zcrud/brief-zcrud-study-2026-07-12/brief-zcrud-study-2026-07-12.md
   - docs/study-integration-inventory.md
 counters:
   fr_s_couvertes: "34/34"
@@ -45,10 +45,10 @@ counters:
 
 | Type | Fichier retenu | État |
 |---|---|---|
-| PRD | `prds/prd-zcrud-study-2026-07-12/prd.md` (34 FR-S, 11 NFR-S, 6 OQ-S) | ✅ unique |
-| Architecture | `architecture/architecture-zcrud-study-2026-07-12/architecture.md` (AD-17..AD-28 + 16 AD hérités) | ✅ unique |
+| PRD | `prds/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md` (34 FR-S, 11 NFR-S, 6 OQ-S) | ✅ unique |
+| Architecture | `architecture/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` (AD-17..AD-28 + 16 AD hérités) | ✅ unique |
 | Epics & Stories | `epics/epics-zcrud-study-2026-07-12/epics.md` (11 epics, 41 stories) | ✅ unique |
-| Brief | `briefs/brief-zcrud-study-2026-07-12/brief.md` | ✅ grounding |
+| Brief | `briefs/brief-zcrud-study-2026-07-12/brief-zcrud-study-2026-07-12.md` | ✅ grounding |
 | Inventaire (source of truth factuelle) | `docs/study-integration-inventory.md` | ✅ grounding |
 | UX (bmad-ux dédié) | — | ⚠️ absent (attendu — voir §4) |
 

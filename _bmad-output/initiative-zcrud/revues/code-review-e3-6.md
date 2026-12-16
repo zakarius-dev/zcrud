@@ -1,6 +1,6 @@
 # Code Review — E3-6 : Soumission create/update + détection *dirty* + états UI
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e3-6-soumission-create-update-dirty.md` (14 ACs, statut `review`, DERNIÈRE story d'E3, absorbe reports a/b/c).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-edition-granulaire/tickets/story-e3-6-soumission-create-update-dirty-plan.md` (14 ACs, statut `review`, DERNIÈRE story d'E3, absorbe reports a/b/c).
 - **Baseline** : `acc6a213` (= HEAD ; tout E3 est **non commité** dans l'arbre de travail — le répertoire `presentation/edition/` est entièrement `untracked`).
 - **Reviewer** : `bmad-code-review` (skill réel invoqué ; étape adversariale exécutée par lecture directe des artefacts E3-6 + rejeu de la vérif verte).
 - **Date** : 2026-07-10.

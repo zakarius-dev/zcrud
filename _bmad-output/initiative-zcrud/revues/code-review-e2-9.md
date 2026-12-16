@@ -1,7 +1,7 @@
 # Code Review — E2-9 : Bindings multi-gestionnaire (`zcrud_get` / `zcrud_riverpod` / `zcrud_provider`) + gate de parité AD-15
 
 - **Skill** : `bmad-code-review` (chemin pris : tool `Skill` → `bmad-code-review`, workflow step-file `.claude/skills/bmad-code-review/steps/step-01-gather-context.md`).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e2-9-bindings-multi-gestionnaire.md` (statut `review`, 11 ACs).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-9-bindings-multi-gestionnaire-plan.md` (statut `review`, 11 ACs).
 - **Baseline** : `8f28755` (HEAD). Tout le code produit (`packages/**`, `tool/**`) est **non suivi** (E2 pas encore committée) → l'AC1 « `git diff zcrud_core/lib` vide » n'est **pas vérifiable par diff git** (pas de baseline committée) ; vérifié **autrement** (mtime + grep de pureté, voir ci-dessous).
 - **Date** : 2026-07-09.
 - **Reviewer** : agent adversarial (Opus 4.8).

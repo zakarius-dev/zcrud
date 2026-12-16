@@ -153,14 +153,14 @@ afin que **la liste devienne réellement interrogeable (recherche/filtre/tri/pag
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-3 : « recherche sans accents sur champs `searchable` ; filtres/tri via `DataRequest` ; pagination curseur (AD-16) ; cas d'erreur : curseur invalide ou backend sans curseur → repli in-memory documenté, pas de crash » ; frontière E4-4/E4-5)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-3 : « recherche sans accents sur champs `searchable` ; filtres/tri via `DataRequest` ; pagination curseur (AD-16) ; cas d'erreur : curseur invalide ou backend sans curseur → repli in-memory documenté, pas de crash » ; frontière E4-4/E4-5)
 - [Source: architecture.md#AD-16] (pagination par **curseur** — `startAfter`/curseur opaque — exprimée dans le contrat neutre `DataRequest`/`ZQuery`, **repli in-memory documenté** ; `ZAcl` app-supplied ; impl Firestore en `zcrud_firestore`, résout OQ-9)
 - [Source: architecture.md#AD-8] (liste dérivée du schéma derrière `ZListRenderer` ; Syncfusion isolé dans `zcrud_list` ; le cœur n'expose que l'abstraction — recherche/filtre/tri/curseur restent **neutres** dans le cœur)
 - [Source: architecture.md#AD-11] (`Either<ZFailure,T>` sur les opérations, **flux nus** ; `ZDataState`/`ZListViewState` **dérivés** par la présentation ; l'état `error` porte la `ZFailure`)
 - [Source: architecture.md#AD-2 / AD-15] (réactivité **Flutter-native** `ChangeNotifier`/`ValueListenable` ; **aucun** gestionnaire d'état dans le cœur ; code manager-spécifique dans les bindings)
 - [Source: architecture.md#AD-10] (désérialisation/évaluation **défensive** : une comparaison/valeur incompatible ne fait jamais planter)
 - [Source: architecture.md#AD-13] (a11y/RTL — les surfaces de rendu (états E4-2) sont réutilisées ; E4-3 headless n'ajoute pas de chrome)
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#SM-5] (isolation des dépendances ; recherche/filtre/tri/curseur = logique **neutre** dans le cœur, Syncfusion cantonné à `zcrud_list`)
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#SM-5] (isolation des dépendances ; recherche/filtre/tri/curseur = logique **neutre** dans le cœur, Syncfusion cantonné à `zcrud_list`)
 - [Source: packages/zcrud_core/lib/src/domain/data/z_data_request.dart] (`ZDataRequest`/`ZFilter`/`ZFilterOp`/`ZSort`/`ZSortDirection` — consommés, non modifiés)
 - [Source: packages/zcrud_core/lib/src/domain/data/z_cursor.dart] (`ZCursor` opaque : `values` alignées sur `sorts`, `id` départage, `id:null` légitime, ancre introuvable gracieuse — **double mapping** Firestore/repli in-memory documenté)
 - [Source: packages/zcrud_core/lib/src/domain/data/z_data_state.dart] (`ZDataState<T>` — pendant domaine ; ne pas y ajouter `noResults`)
@@ -171,8 +171,8 @@ afin que **la liste devienne réellement interrogeable (recherche/filtre/tri/pag
 - [Source: packages/zcrud_core/lib/src/domain/edition/z_field_spec.dart#searchable] (`searchable` : champs interrogés par la recherche — E2-4 gelé)
 - [Source: packages/zcrud_core/test/domain/z_repository_contract_test.dart] (`_InMemoryZRepository._applyRequest`/`_compareToAnchor` — **repli in-memory prouvé E2-2** à productioniser en `zApplyListRequest`)
 - [Source: packages/zcrud_core/lib/src/presentation/z_form_controller.dart] (patron `ChangeNotifier`/`ValueNotifier`/`ValueListenable` + `dispose` — modèle du `ZListController`)
-- [Source: _bmad-output/implementation-artifacts/stories/e4-2-colonnes-derivees-vues-etats.md] (E4-2 : DÉFÈRE à E4-3 le calcul du filtre + décision `empty`/`noResults` + formatage locale-aware ; états rendus prêts)
-- [Source: _bmad-output/implementation-artifacts/stories/e2-2-ports-donnees.md] (E2-2 : `ZDataRequest`/`ZCursor`/`ZRepository`/`ZDataState` + preuve du repli in-memory)
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-2-colonnes-derivees-vues-etats-plan.md] (E4-2 : DÉFÈRE à E4-3 le calcul du filtre + décision `empty`/`noResults` + formatage locale-aware ; états rendus prêts)
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-2-ports-donnees-plan.md] (E2-2 : `ZDataRequest`/`ZCursor`/`ZRepository`/`ZDataState` + preuve du repli in-memory)
 - [Source: CLAUDE.md#Critical Patterns] (recherche sans accents ; réactivité Flutter-native ; aucun style/état manager dans le cœur ; `ListView.builder`)
 
 ## Dev Agent Record

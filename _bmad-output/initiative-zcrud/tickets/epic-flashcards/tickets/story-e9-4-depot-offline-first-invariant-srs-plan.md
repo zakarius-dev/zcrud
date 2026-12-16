@@ -125,7 +125,7 @@ E9-1 (done) a posé `ZFlashcard` (entité `ZEntity` codegen, portant déjà `fol
 - Aucun conflit détecté avec la structure unifiée ; le port SRS **flashcard-local** est un ajout légitime (le cœur reste minimal, AD-1).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E9] — Story E9-4 : offline-first (E5) ; invariant SRS top-level (canonique §2.7/§7) ; carte éphémère sans dossier → `Left(DomainFailure)`.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E9] — Story E9-4 : offline-first (E5) ; invariant SRS top-level (canonique §2.7/§7) ; carte éphémère sans dossier → `Left(DomainFailure)`.
 - [Source: architecture.md#AD-9] — offline-first LWW + état SRS séparé + voie unique `reviewCard()→ZSrsScheduler.apply`.
 - [Source: architecture.md#AD-1] — acyclicité/isolation ; `zcrud_flashcard` ne tire pas Firebase.
 - [Source: architecture.md#AD-14] — matérialisation de l'éphémère par le repository.

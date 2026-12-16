@@ -517,8 +517,8 @@ n'est réservé à aucun epic.
 - [Source: ARCHITECTURE-SPINE.md#AD-40] — slot de rendu injectable, défaut texte brut
 - [Source: ARCHITECTURE-SPINE.md#AD-33] — sélection amont (pourquoi su-8 ne câble pas su-6)
 - [Source: ARCHITECTURE-SPINE.md#AD-43] — frontière brouillon/persistance (liste = **directe**)
-- [Source: architecture-zcrud-2026-07-09/architecture.md] — AD-1..32 hérités
-- [Source: prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU14, #FR-SU21, #NFR-SU9]
+- [Source: architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md] — AD-1..32 hérités
+- [Source: prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU14, #FR-SU21, #NFR-SU9]
 - [Source: docs/parity-study-ui-2026-07-16/annexes/iffd_flashcards.md#F9, #F10, #F5, #F6]
 - [Source: CLAUDE.md] — invariants, gates, cycle BMAD
 
@@ -675,7 +675,7 @@ casse la compilation rougit tout et ne prouve rien.
 - `packages/zcrud_study/test/presentation/z_widgets_purity_test.dart` — **NEW**
 - `packages/zcrud_study/test/presentation/z_widgets_hardcode_scan_test.dart` — **NEW**
 
-**Story** : `_bmad-output/implementation-artifacts/stories/su-8-liste-filtres-ordre-manuel.md`
+**Story** : `_bmad-output/initiative-zcrud/tickets/epic-interface-etude/tickets/story-su-8-liste-filtres-ordre-manuel-plan.md`
 (frontmatter `baseline_commit`, cases, Dev Agent Record, File List, Change Log, Status).
 
 ### Change Log

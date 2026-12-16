@@ -222,8 +222,8 @@ Framework : `flutter_test` (widget/présentation) + `package:test` (domaine pur)
 ## Project Context Reference
 
 - Gap source : `docs/dodlp-edition-parity-gap.md` §1 (bloquant #7), §2.2 (`crudDataSelect → relation`), §2.4 (source dynamique/filtre/multi/modal/CRUD inline), §3 (action B7).
-- Épics : `_bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md` (E-DP · DP-5).
-- Architecture (AD-1/2/4/5/10/13) : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md`.
+- Épics : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md` (E-DP · DP-5).
+- Architecture (AD-1/2/4/5/10/13) : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md`.
 - DODLP (lecture seule) : `/home/zakarius/DEV/dodlp-otr/lib/modules/data_crud/models.dart:596,632-637,1045-1055` (ressourceFilter/loadRessourcesStream), `.../presentation/views/edition_screen.dart:2489-2668` (StreamBuilder + SmartSelect S2 + multi + modal + showCrudButton).
 - Patterns cœur réutilisés : `z_widget_registry.dart` (registre AD-4), `z_field_widget.dart:129-151` (abonnement ciblé `refKeys`), `z_app_file_field_widget.dart`/`cloud_storage_repository.dart` (seam neutre injecté via scope).
 - Story précédente de l'épic : `dp-2-displaycondition-etendu.md` (même épic ; même discipline additive/rétro-compat sur le cœur partagé).

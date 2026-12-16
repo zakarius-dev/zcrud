@@ -431,8 +431,8 @@ choisi** dans les Completion Notes (ne PAS modifier le package pour « faciliter
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Epic 3 / Story 3.2]
-- [Source: _bmad-output/implementation-artifacts/stories/fp-3-1-preuve-mvp-showcase-harnais.md] (infra réutilisée)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Epic 3 / Story 3.2]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-preuve-de-parite/tickets/story-fp-3-1-preuve-mvp-showcase-harnais-plan.md] (infra réutilisée)
 - [Source: packages/zcrud_get/lib/src/presentation/z_form_fields_composer.dart] (composeur + additionalRegistrars, AD-55)
 - [Source: packages/zcrud_core/lib/src/presentation/zcrud_scope.dart] (seams selectPresenter/filePicker/colorPicker)
 - [Source: packages/zcrud_select/lib/src/presentation/z_smart_select_presenter.dart] (fp-4-1)
@@ -442,7 +442,7 @@ choisi** dans les Completion Notes (ne PAS modifier le package pour « faciliter
 - [Source: packages/zcrud_core/lib/src/domain/edition/edition_field_type.dart] (46 valeurs)
 - [Source: docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md] (§5 showcase + 6 formulaires)
 - [Source: docs/dodlp-form-integration-study-2026-07-17/NEXT-ITERATION-SCOPE.md] (matrice + shortlist)
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md] (AD-2/4/12/13/50/55/56)
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md] (AD-2/4/12/13/50/55/56)
 
 ## Dev Agent Record
 

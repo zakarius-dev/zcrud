@@ -243,8 +243,8 @@ Approche 100 % déclarative + **seams de données** injectés (aucune closure ru
 ## Project Context Reference
 
 - Gap source : `docs/dodlp-edition-parity-gap.md` §1 (bloquant #3), §2.6 (action B3).
-- Épics : `_bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md` (E-DP · DP-2).
-- Architecture (AD-1/2/3/10/13) : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md`.
+- Épics : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md` (E-DP · DP-2).
+- Architecture (AD-1/2/3/10/13) : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md`.
 - DODLP (lecture seule) : `/home/zakarius/DEV/dodlp-otr/lib/modules/data_crud/models.dart:631`, `.../presentation/views/edition_screen.dart:430-431,559-560`, + closures citées (§ Contexte).
 - Story précédente de l'épic : `dp-1-layout-fieldsize-decoration.md` (patterns `ZcrudTheme`/tokens, non liés mais même épic).
 

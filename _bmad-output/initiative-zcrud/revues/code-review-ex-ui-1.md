@@ -1,6 +1,6 @@
 # Code Review — EX-UI.1 : Scaffolding `zcrud_responsive` (`ZWindowSizeClass` M3 · `ZBreakpointValue<T>`)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/ex-ui-1-scaffolding-responsive-breakpoints.md` (6 ACs, D1..D6)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-infrastructure-ui/tickets/story-ex-ui-1-scaffolding-responsive-breakpoints-plan.md` (6 ACs, D1..D6)
 - **Skill** : `bmad-code-review` (invoqué via le tool `Skill` — **pas** de fallback disque)
 - **Date** : 2026-07-16 · **Reviewer** : revue adversariale (Blind Hunter / Edge Case Hunter / Acceptance Auditor)
 - **Diff** : working tree non committé, cadré sur le périmètre EX-UI.1

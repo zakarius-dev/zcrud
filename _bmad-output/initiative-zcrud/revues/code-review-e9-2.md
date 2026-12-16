@@ -1,6 +1,6 @@
 # Code Review — E9-2 : SRS pluggable (`ZRepetitionInfo` + `ZSrsScheduler`, SuperMemo-2)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e9-2-srs-pluggable-zsrsscheduler.md`
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-flashcards/tickets/story-e9-2-srs-pluggable-zsrsscheduler-plan.md`
 - **Package** : `zcrud_flashcard`
 - **Baseline** : `04aaaf0`
 - **Mode skill** : `bmad-code-review` invoqué via le tool `Skill` (step-file architecture), exécution adversariale inline (3 axes : Blind Hunter / Edge Case Hunter / Acceptance Auditor) par le sous-agent — pas de fallback disque nécessaire.

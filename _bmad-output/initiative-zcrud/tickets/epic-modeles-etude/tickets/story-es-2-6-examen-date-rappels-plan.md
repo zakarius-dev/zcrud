@@ -20,7 +20,7 @@ so that **la proximité d'examen soit déterministe et testable sans jamais appe
 
 ## Contexte & source de vérité
 
-- **FR couverte** : **FR-S9** — « Examen daté + rappels (`ZExam`/`ZReminderTime`), méthodes pures horloge injectée. » [Source: epics-zcrud-study-2026-07-12/epics.md#FR-S9, table de traçabilité l.113 ; prd-zcrud-study-2026-07-12/prd.md#FR-S9 l.179-183]
+- **FR couverte** : **FR-S9** — « Examen daté + rappels (`ZExam`/`ZReminderTime`), méthodes pures horloge injectée. » [Source: epics-zcrud-study-2026-07-12/epics.md#FR-S9, table de traçabilité l.113 ; prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md#FR-S9 l.179-183]
 - **Épic** : ES-2 (Modélisation du domaine éducatif). **Dépend de** : ES-1 (kernel + gate AD-19.1 + `gate:web` + `ZSyncMeta`), ES-2.2 (`zcrud_note` livré — **GABARIT** du package pur-Dart et du patron `extra`), ES-2.2b (gardes `extra` systémiques MESURÉES), ES-2.5 (leçons `DW-ES25-1`). [Source: epics.md l.169, l.338 ; sprint-status.yaml l.254-264]
 - **Package cible** : **NOUVEAU** `packages/zcrud_exam/` (pur-Dart, à la manière EXACTE de `zcrud_note`). Fichiers : `pubspec.yaml`, barrel `lib/zcrud_exam.dart`, `lib/src/domain/{z_exam.dart, z_exam.g.dart, z_reminder_time.dart}`, `test/*_test.dart`. [Source: epics.md l.437 ; sprint-status.yaml l.264 « [M][∥ — zcrud_exam] ZExam/ZReminderTime (horloge injectée) »]
 - **Parallélisation** : **PARALLÉLISABLE** — package `zcrud_exam` **disjoint** de `zcrud_document` (ES-2.1/2.5) et `zcrud_note` (ES-2.2/6.1). Le **seul** point de contact possible serait `zcrud_core` : cette story **n'y écrit PAS** (elle consomme uniquement la surface pur-Dart `package:zcrud_core/domain.dart`). Contact secondaire : `tool/reserved_keys_gate` (câblage du gate, R8) — écriture **ciblée additive**, sérialisée si une autre story y touche en même temps. [Source: epics.md l.169, l.338 ; CLAUDE.md « Règles générales »]
@@ -188,13 +188,13 @@ so that **la proximité d'examen soit déterministe et testable sans jamais appe
 - **Conflit potentiel** : `tool/reserved_keys_gate` (partagé) — écriture ADDITIVE ciblée (T5). Si une autre story en vol y écrit, sérialiser.
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-2.6 l.431-447 ; #FR-S9 l.113 ; parallélisation l.169, l.338]
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-study-2026-07-12/prd.md#FR-S9 l.179-183 ; entités l.96 ; hors-entité sync l.139]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-2.6 l.431-447 ; #FR-S9 l.113 ; parallélisation l.169, l.338]
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md#FR-S9 l.179-183 ; entités l.96 ; hors-entité sync l.139]
 - [Source: docs/canonical-schema.md l.230, l.255 (ScheduledReminder = Map ouverte)]
 - [Source: packages/zcrud_note/ (GABARIT) ; packages/zcrud_note/lib/src/domain/z_smart_note.dart (canal hors-codegen) ; packages/zcrud_study_kernel/lib/src/domain/z_flashcard_tag.dart (extra ES-2.2b)]
 - [Source: packages/zcrud_core/lib/src/domain/edition/z_time_codec.dart (HH:mm) ; packages/zcrud_core/lib/src/domain/extension/z_extensible.dart (zNormalizeExtra/zSanitizeExtra) ; z_json_equality.dart]
 - [Source: tool/reserved_keys_gate/lib/src/registrars.dart (contrat câblage) ; pubspec.yaml (deps) ; scripts/ci/gate_reserved_keys.dart l.500-588 (règle (g)) ; scripts/ci/gate_web_determinism.dart l.17-34, l.123-138 (default-ON)]
-- [Source: _bmad-output/implementation-artifacts/stories/epic-es-1-retrospective.md R1-R9 l.72-110 ; code-review-es-2-5.md (DW-ES25-1) ; CLAUDE.md (invariants AD, cycle BMAD, findings MEDIUM)]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-noyau-etude/epic-noyau-etude-retrospective.md R1-R9 l.72-110 ; code-review-es-2-5.md (DW-ES25-1) ; CLAUDE.md (invariants AD, cycle BMAD, findings MEDIUM)]
 
 ## Definition of Done
 - [x] AC1–AC14 satisfaits, chaque garde avec fixture d'échec R2 + injection R3 rejouée.

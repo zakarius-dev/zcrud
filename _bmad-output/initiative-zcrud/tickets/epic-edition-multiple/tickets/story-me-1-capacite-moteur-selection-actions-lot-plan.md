@@ -176,9 +176,9 @@ AD-1 (CORE OUT=0, acyclique) · AD-2/AD-15 (Listenable pur, rebuild ciblé, zér
 Alignement conforme : API publique via barrel `lib/zcrud_core.dart`, impl sous `lib/src/presentation/list/` ; types préfixés `Z` ; `*_test.dart`. Aucune nouvelle entité `@ZcrudModel` attendue (pas de codegen à régénérer sauf si un modèle est annoté — improbable ici). Variance assumée : le modèle d'actions de lot est **dupliqué** (pas partagé) avec `ZItemAction` de `zcrud_study` — c'est **voulu** (AD-1 interdit l'arête core→study) et non une redondance à factoriser.
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 2.1]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-44] (multi-édition), #AD-39 (suppression awaited/rapport racine), #AD-21 (cascade bornée), #AD-1/AD-2/AD-10/AD-13
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU19]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 2.1]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-44] (multi-édition), #AD-39 (suppression awaited/rapport racine), #AD-21 (cascade bornée), #AD-1/AD-2/AD-10/AD-13
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU19]
 - [Source: packages/zcrud_core/lib/src/presentation/list/z_list_selection.dart] (primitive E4-4 à étendre)
 - [Source: packages/zcrud_study/lib/src/presentation/z_item_actions_menu.dart] (patron actions déclarées, à répliquer en core)
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_validator_compiler.dart] (validation à réutiliser)

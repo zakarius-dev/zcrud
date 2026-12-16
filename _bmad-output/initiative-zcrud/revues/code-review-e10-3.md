@@ -2,7 +2,7 @@
 
 - **Mode** : VRAI skill `bmad-code-review` invoqué via le tool `Skill` (step-file architecture, step-01 gather-context). Pas de fallback disque.
 - **Date** : 2026-07-10
-- **Story** : `_bmad-output/implementation-artifacts/stories/e10-3-editeur-outline-corrige.md` (status `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-mindmaps/tickets/story-e10-3-editeur-outline-corrige-plan.md` (status `review`)
 - **Baseline** : `04aaaf0` (frontmatter). E10-1/E10-2/E10-3 non commités → tous les fichiers mindmap sont untracked par rapport à la baseline.
 - **Périmètre revu (E10-3 uniquement)** :
   - `lib/src/presentation/z_mindmap_outline_controller.dart`

@@ -732,12 +732,12 @@ rougit tout et ne prouve **RIEN**.
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.6`]
-- [Source: `.../architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-46, AD-33, AD-34, §Conventions, §Écarts assumés, §Placement des paquets`]
-- [Source: `.../prds/prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU10, FR-SU11, FR-SU12, §4 Glossaire`]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.6`]
+- [Source: `.../../../architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-46, AD-33, AD-34, §Conventions, §Écarts assumés, §Placement des paquets`]
+- [Source: `.../../../prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU10, FR-SU11, FR-SU12, §4 Glossaire`]
 - [Source: `docs/parity-study-ui-2026-07-16/annexes/iffd_flashcards.md` — best-of-breed : « Apprendre +N » lot 30, « À réviser » par urgence, « Test » + dialog, badge flamme, lookup sets O(1)]
-- [Source: `_bmad-output/implementation-artifacts/stories/su-5-ecran-fin-feedback-pedagogique.md#D9 — Handoff su-6`, `#D3`, `#File List`]
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-su-5.md`]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-interface-etude/tickets/story-su-5-ecran-fin-feedback-pedagogique-plan.md#D9 — Handoff su-6`, `#D3`, `#File List`]
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-su-5.md`]
 - [Source: `CLAUDE.md` — cycle BMAD strict, gates, Key Don'ts]
 - Code lu : `z_srs_config.dart:17-47` · `z_srs_quality_buttons.dart:40-68` · `z_session_summary_view.dart:80-122,361-365` ·
   `z_study_session_selector.dart:34-88` · `z_session_candidate.dart:26-39` · `z_repetition_info.dart:66-90` ·

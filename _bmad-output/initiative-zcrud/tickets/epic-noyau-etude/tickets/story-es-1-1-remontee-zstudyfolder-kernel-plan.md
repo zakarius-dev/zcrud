@@ -169,7 +169,7 @@ Déplacer `ZStudySessionConfig`/`Selector` **verbatim** créerait le cycle inter
 
 ### Contraintes d'architecture applicables (héritées + extension)
 
-- **AD-1 (acyclique, NON-NÉGOCIABLE)** : `zcrud_study_kernel` ne dépend **que** de `zcrud_core` (+ `zcrud_annotations`). Toute nouvelle arête préserve l'acyclicité ; gate `melos analyze`+`verify` **repo-wide** avant `done`. [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-17, ligne 43]
+- **AD-1 (acyclique, NON-NÉGOCIABLE)** : `zcrud_study_kernel` ne dépend **que** de `zcrud_core` (+ `zcrud_annotations`). Toute nouvelle arête préserve l'acyclicité ; gate `melos analyze`+`verify` **repo-wide** avant `done`. [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-17, ligne 43]
 - **AD-17 (décomposition fine)** : le kernel est bas-niveau, sa granularité doit être justifiée par réutilisation réelle — **ne pas** y remonter `ZFlashcardType`. [Source: #AD-17]
 - **AD-18 (remontée option A + refactor non-régressif)** : réexport transitoire toléré, kernel = source unique, `mindmap` référence par `folderId` neutre, preuve d'acyclicité + non-régression E9. [Source: #AD-18, ligne 94-97]
 - **AD-26** : **une seule** forme `ZStudySessionConfig` (`@ZcrudModel`, persistable, round-trip) vit dans le kernel ; l'égalité profonde pour une family Riverpod vit dans `zcrud_riverpod` (**pas ici**). [Source: architecture.md ligne 127]
@@ -209,9 +209,9 @@ Déplacer `ZStudySessionConfig`/`Selector` **verbatim** créerait le cycle inter
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-1.1 (lignes 226-260)]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Epic ES-1 (ligne 222-225) ; FR-S1 (ligne 34) ; NFR-S10 (ligne 80)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-17 (ligne 89-92)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-1.1 (lignes 226-260)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Epic ES-1 (ligne 222-225) ; FR-S1 (ligne 34) ; NFR-S10 (ligne 80)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-17 (ligne 89-92)]
 - [Source: architecture.md#AD-18 (ligne 94-97) ; note graphe mindmap `folderId` (ligne 87)]
 - [Source: architecture.md#AD-26 `ZStudySessionConfig` unique au kernel (ligne 127)]
 - [Source: architecture.md#AD-1 gate repo-wide (ligne 43) ; diagramme `KER[zcrud_study_kernel] --> CORE` (ligne 62)]

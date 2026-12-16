@@ -208,7 +208,7 @@ Nouveaux catalogues = **assets JSON locaux** (aucune nouvelle lib lourde ; **ne 
 
 ### References
 
-- [Source: epics.md#E11b — Story E11b-2] (`_bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md` l. 150-154) — `zcrud_intl` complet : **devise + états + surcharges** ; défauts nationaux **surchargeables**. Dépend de E11a, phase v1.x/v2.
+- [Source: epics.md#E11b — Story E11b-2] (`_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md` l. 150-154) — `zcrud_intl` complet : **devise + états + surcharges** ; défauts nationaux **surchargeables**. Dépend de E11a, phase v1.x/v2.
 - [Source: prd.md#FR-21] (l. 289-293) — champs téléphone/pays/**devise** ; constantes en **assets JSON paresseux** ; **aucun défaut national codé en dur non surchargeable**.
 - [Source: architecture.md#AD-1/AD-4/AD-10/AD-12/AD-13/AD-14/AD-15] — isolation (libs/assets hors cœur) ; extension par config additive `ZFieldConfig` ; désérialisation défensive ; zéro secret/offline ; RTL/a11y/thème injecté ; pureté des couches ; aucun gestionnaire d'état.
 - [Source: E11a-2 story] `e11a-2-zcrud-intl-telephone-pays-adresse.md` — sous-ensemble livré (frontière l. 24 : devise/états/surcharges = E11b-2) ; patron catalogue/widget/isolation/défensif ; findings MEDIUM-1/MEDIUM-2/LOW-1 à réappliquer.

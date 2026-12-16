@@ -1,7 +1,7 @@
 # Code Review — Story E1-2 : Squelettes de packages avec API/barrel
 
 - **Skill invoqué** : `bmad-code-review` (via le tool `Skill`, `args: "review E1-2"`) — step-file architecture (`steps/step-01…03`). Workflow résolu via `resolve_customization.py` (RC=0).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e1-2-squelettes-packages-api-barrel.md` (10 ACs, statut `review`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-fondations-monorepo/tickets/story-e1-2-squelettes-packages-api-barrel-plan.md` (10 ACs, statut `review`).
 - **Baseline** : `baseline_commit = 8f28755` (= HEAD). Le diff est constitué de fichiers **untracked** (`packages/`, `scripts/dev/graph_proof.py`, root `pubspec.yaml`/`melos.yaml` déjà posés en E1-1).
 - **Mode** : `full` (spec fournie ⇒ Acceptance Auditor actif).
 - **Grounding** : `architecture.md` (AD-1 graphe mermaid + règle du puits ; AD-14 ; AD-15), `CLAUDE.md` (Key Don'ts, conventions barrel/src).

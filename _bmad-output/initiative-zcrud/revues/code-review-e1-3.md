@@ -1,6 +1,6 @@
 # Code Review — E1-3 : Lint, analyse, build_runner & gates CI (SM-6)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e1-3-lint-analyse-build-runner-gates-ci.md` (11 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-fondations-monorepo/tickets/story-e1-3-lint-analyse-build-runner-gates-ci-plan.md` (11 ACs, statut `review`)
 - **Baseline** : `8f28755` (HEAD ; tout l'arbre est untracked par rapport à ce commit — diff = fichiers listés ci-dessous)
 - **Skill invoqué** : `bmad-code-review` (tool `Skill`, chemin réel `.claude/skills/bmad-code-review/`), workflow step-01/02 suivi ; revue conduite en session (Blind Hunter + Edge Case Hunter + Acceptance Auditor fusionnés, subagents indisponibles → exécutés en session au même niveau de modèle).
 - **Modèle** : claude-opus-4-8. **Date** : 2026-07-09.

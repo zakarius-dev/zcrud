@@ -1,7 +1,7 @@
 # Code Review — DP-6 : `subItems` mode compact + dialog d'édition par item (parité DODLP, gap B8)
 
 - **Skill** : `bmad-code-review` (skill BMAD réel, invoqué via le tool `Skill` ; PAS de fallback disque).
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-6-subitems-compact-dialog.md` (23 ACs, blocs A-F).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-6-subitems-compact-dialog-plan.md` (23 ACs, blocs A-F).
 - **Périmètre revu** (zcrud_core uniquement) :
   - `packages/zcrud_core/lib/src/domain/edition/z_sub_list_config.dart`
   - `packages/zcrud_core/lib/src/presentation/edition/families/z_sub_list_field_widget.dart`

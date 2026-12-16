@@ -1,6 +1,6 @@
 # Code Review — Story E1-5 : Révocation clé Google Maps (AD-12)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e1-5-revocation-cle-google-maps.md`
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-fondations-monorepo/tickets/story-e1-5-revocation-cle-google-maps-plan.md`
 - **Statut à la revue** : `review`
 - **Périmètre revu** : **GROUPE A uniquement** (livrables disque : runbook, découplage, gates). Le **GROUPE B** (AC7/AC8/AC9 — action console Google Cloud + dépôts externes DODLP/DLCFTI) est **hors compétence** de cette revue technique (non exécutable/non vérifiable par un agent). Il n'est pas jugé comme un défaut du code.
 - **Baseline** : `8f28755` (= HEAD)

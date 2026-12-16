@@ -140,7 +140,7 @@ DODLP et zcrud ont des **schémas de persistance incompatibles** pour le champ a
 
 - [Source: docs/dodlp-edition-parity-gap.md#2.5 Champs spécialisés — ligne `address` schéma (blocking) + §3 B10]
 - [Source: docs/dodlp-edition-parity-gap.md#2.2 `address`/`addressSearchField` (mapping n:1)]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E-DP — DP-8]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E-DP — DP-8]
 - [Source: dodlp-otr/lib/modules/data_crud/presentation/views/edition_screen.dart:1454-1595 (rendu address/addressSearchField, persistance String)]
 - [Source: dodlp-otr/lib/modules/data_crud/functions.dart:973-995 (googlePlaceDetalsToAddress)]
 - [Source: dodlp-otr/lib/modules/data_crud/google_maps.dart:9 (PROXY_BASE_URL — clé côté serveur)]

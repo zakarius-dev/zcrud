@@ -1,6 +1,6 @@
 # Code Review — E11b-3 : zcrud_export complet
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e11b-3-zcrud-export-complet.md`
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-geo-intl-export/tickets/story-e11b-3-zcrud-export-complet-plan.md`
 - **Baseline** : `04aaaf0` (frontmatter story) → working tree
 - **Périmètre** : `packages/zcrud_export/` UNIQUEMENT (8 fichiers créés + 6 modifiés + 4 tests créés)
 - **Mode skill** : `bmad-code-review` invoqué via le tool `Skill` (step-file architecture). Revue adversariale conduite en interne par l'orchestrateur de revue sur les 3 axes (Blind Hunter / Edge Case Hunter / Acceptance Auditor) — subagents parallèles non requis (diff 378 l. + 8 nouveaux fichiers, sous le seuil de chunking).

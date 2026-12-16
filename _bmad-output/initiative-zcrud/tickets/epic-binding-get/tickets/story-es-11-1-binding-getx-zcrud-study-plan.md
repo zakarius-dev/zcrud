@@ -61,7 +61,7 @@ So that **je peux consommer `zcrud_study` sous GetX sans que le kernel ni le cœ
 
 ## Décision d'architecture centrale — AD-24 + R28 (le double garde-fou de conception)
 
-> **[Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-24 ; stories/epic-es-10-retrospective.md#R28/R27.4]**
+> **[Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-24 ; stories/epic-es-10-retrospective.md#R28/R27.4]**
 
 ### AD-24 — égalité profonde AU BINDING (miroir GetX)
 
@@ -269,9 +269,9 @@ ES-11.1 est un **second fan-in binding**. Une arête vers une entité déférée
 - [Source: epics-zcrud-study-2026-07-12/epics.md#Epic-ES-11 / Story-ES-11.1] — FR-S34 (binding GetX + migration IFFD), dépend d'ES-10, package `zcrud_get`, `lib/src/study/*`, code manager-spécifique confiné au binding (AD-15).
 - [Source: stories/epic-es-10-retrospective.md#R28] — binding/agrégateur GÉNÉRIQUE, aucune dep d'entité ; spécialisation typée app-side ; arête de fan-in validée par `melos verify` REPO-WIDE avant merge. **ES-11.1 = miroir GetX, R28 dès create-story.**
 - [Source: stories/epic-es-10-retrospective.md#R27.4] — le verrou à rouge provoqué vise le SYMBOLE PUBLIC consommé (factory exportée), pas seulement le helper interne.
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-24] — une forme kernel unique ; égalité profonde AU binding ; prevents les deux formes.
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-15] — bindings multi-gestionnaire ; code manager-spécifique confiné au binding (`zcrud_get` pour GetX) ; cœur sans gestionnaire d'état.
-- [Source: architecture-zcrud-2026-07-09/architecture.md#AD-1/AD-2/AD-5/AD-6/AD-10] — graphe acyclique CORE OUT=0 ; réactivité Flutter-native ; flux nus + `Either` ; seams throw ; désérialisation défensive.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-24] — une forme kernel unique ; égalité profonde AU binding ; prevents les deux formes.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-15] — bindings multi-gestionnaire ; code manager-spécifique confiné au binding (`zcrud_get` pour GetX) ; cœur sans gestionnaire d'état.
+- [Source: architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1/AD-2/AD-5/AD-6/AD-10] — graphe acyclique CORE OUT=0 ; réactivité Flutter-native ; flux nus + `Either` ; seams throw ; désérialisation défensive.
 - [Source: packages/zcrud_riverpod/lib/src/study/{z_session_config_key.dart, z_study_providers.dart}] — patron ES-10.1 à miroiter (égalité profonde au binding + seam throw + dedup SM-1).
 - [Source: packages/zcrud_riverpod/test/study/*] — patron de tests (7 cas mono-champ, compteur de builds SM-1, seam/dispose, isolation backend).
 - [Source: packages/zcrud_get/lib/src/presentation/{zcrud_get_scope.dart, z_get_resolver.dart}] — `ZcrudGetScope` (lifecycle/dispose, gardes d'appartenance), `ZGetResolver` (seam get_it + `ZScopeError`) à réutiliser.

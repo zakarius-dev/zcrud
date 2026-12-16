@@ -233,7 +233,7 @@ grep -rnE "flutter_riverpod|package:get/|package:provider/|ConsumerWidget|Widget
 - [Source: epics-zcrud-study-2026-07-12/epics.md#Story-ES-5.4] (l.780-793) — ACs canoniques : `ZFeatureAvailability` interface INJECTABLE (jamais classe `const` compilée), chaque app fournit ses disponibilités sans modifier `zcrud_study` (SM-SC2).
 - [Source: epics.md#Story-ES-5.4-métadonnées] (l.786) — Taille S, SÉQ légère, fichier isolé `z_feature_availability.dart`, peut suivre ES-5.3.
 - [Source: epics.md] (l.128) — FR-S24 `ZFeatureAvailability` injectable ← ES-5.4.
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-25] (l.249-252) — `ZFeatureAvailability` INTERFACE injectable, deux apps roadmaps différentes, sans modifier `zcrud_study` ; paramétrage `null` = absente (AD-4).
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-25] (l.249-252) — `ZFeatureAvailability` INTERFACE injectable, deux apps roadmaps différentes, sans modifier `zcrud_study` ; paramétrage `null` = absente (AD-4).
 - [Source: architecture.md] (l.44,46,51,54) — AD-2/AD-15 (aucun gestionnaire d'état, injection Flutter-native), AD-4 (composition/slots additifs/`null`=absent), AD-13, AD-1 (acyclicité, CORE OUT=0).
 - [Source: packages/zcrud_study/lib/src/presentation/z_content_hub_sheet.dart:27-54] — `ZContentHubEntry.enabled`/`onTap`/`isActionable` (cible de composition ES-5.4).
 - [Source: packages/zcrud_study/lib/src/presentation/z_item_actions_menu.dart:52-72,101-102] — `ZItemAction.onSelected` + filtre `where(onSelected != null)` (`null` = action absente).

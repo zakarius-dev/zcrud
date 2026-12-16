@@ -976,15 +976,15 @@ l'arbre (`git status`) — **ne pas les inclure**, ne pas les « nettoyer ».
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.3: Saisie interactive notée, indices, minuteur et avance`] — **spécification source des ACs** · [`#FR Coverage Map`] (FR-SU2/3/4/5 | 1.3) · [`#Story 1.4`]/[`#Story 1.7`] — frontières su-4/su-7
-- [Source: `.../architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-35`] (advisory, QCM/VF locaux) · [`#AD-36`] (indices, plafond local en dernier) · [`#AD-33`] (seam `ZSessionReviewer`) · [`#AD-46`] (échelle possédée par `ZSrsConfig`) · [`#AD-34`] · [`#Invariants hérités`] (AD-2/10/13/15) · [`#Conventions`] (enums > booléens ; défauts d'avance **par mode** ; généricité au juste besoin) · [`#Placement des paquets`] · [`#Écarts assumés`]
-- [Source: `.../prds/prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU2`] · [`#FR-SU3`] · [`#FR-SU4`] · [`#FR-SU5`] · [`#NFR-SU2`] (SM-1) · [`#NFR-SU3/4/5/6/7/8`] · [`#4. Glossaire`] (qualité 0-5) · [`#6. Critères de succès`] (contre-métriques)
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.3: Saisie interactive notée, indices, minuteur et avance`] — **spécification source des ACs** · [`#FR Coverage Map`] (FR-SU2/3/4/5 | 1.3) · [`#Story 1.4`]/[`#Story 1.7`] — frontières su-4/su-7
+- [Source: `.../../../architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-35`] (advisory, QCM/VF locaux) · [`#AD-36`] (indices, plafond local en dernier) · [`#AD-33`] (seam `ZSessionReviewer`) · [`#AD-46`] (échelle possédée par `ZSrsConfig`) · [`#AD-34`] · [`#Invariants hérités`] (AD-2/10/13/15) · [`#Conventions`] (enums > booléens ; défauts d'avance **par mode** ; généricité au juste besoin) · [`#Placement des paquets`] · [`#Écarts assumés`]
+- [Source: `.../../../prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU2`] · [`#FR-SU3`] · [`#FR-SU4`] · [`#FR-SU5`] · [`#NFR-SU2`] (SM-1) · [`#NFR-SU3/4/5/6/7/8`] · [`#4. Glossaire`] (qualité 0-5) · [`#6. Critères de succès`] (contre-métriques)
 - [Source: `docs/parity-study-ui-2026-07-16/rapport.md#2. Matrice de parité — FLASHCARDS`] · [`#5. Sources best-of-breed`] · [`annexes/iffd_flashcards.md#F13`] — **source best-of-breed** `interactive_flashcard_repetition_card.dart` (~1050 l., **LECTURE SEULE**, `/home/zakarius/DEV/iffd`) : saisie par type, éval locale QCM/VF, indices, « Je ne sais pas » (q1), `Stopwatch`, **auto-passage 200 ms** · [`annexes/iffd_flashcards.md#F14`] (feedback pédagogique = **su-5**)
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-su-2.md#D1`] — **HIGH : l'arène des gestes** (contexte direct d'AC9) · [`#D2`] · [`#D3`] · [`#D5`] · [`#D12`] — patrons de garde à ne pas rejouer
-- [Source: `_bmad-output/implementation-artifacts/stories/su-2-carte-revision-adaptative.md#⚠️ Périmètre : su-2 AFFICHE, su-3 FAIT SAISIR (frontière dure)`] — **frontière héritée**
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-su-1.md#LOW`] — dette `z_srs_quality_buttons.dart:208,243` **léguée au ledger su-3/su-4**
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-su-2.md#D1`] — **HIGH : l'arène des gestes** (contexte direct d'AC9) · [`#D2`] · [`#D3`] · [`#D5`] · [`#D12`] — patrons de garde à ne pas rejouer
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-interface-etude/tickets/story-su-2-carte-revision-adaptative-plan.md#⚠️ Périmètre : su-2 AFFICHE, su-3 FAIT SAISIR (frontière dure)`] — **frontière héritée**
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-su-1.md#LOW`] — dette `z_srs_quality_buttons.dart:208,243` **léguée au ledger su-3/su-4**
 - [Source: `CLAUDE.md#Critical Patterns`] · [`#Key Don'ts (zcrud)`] · [`#Processus BMAD strict`] — vérif verte `analyze`/`verify` **repo-wide** avant `done`
-- [Source: `_bmad-output/implementation-artifacts/sprint-status.yaml:447-464`] — workstreams (A)/(B)/(C) à **packages disjoints**
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml:447-464`] — workstreams (A)/(B)/(C) à **packages disjoints**
 
 ## Dev Agent Record
 

@@ -1,6 +1,6 @@
 # Code Review — E2-10 : Gate de rétro-compatibilité de sérialisation (AD-10)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e2-10-gate-retro-compatibilite-serialisation.md` (8 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-10-gate-retro-compatibilite-serialisation-plan.md` (8 ACs, statut `review`)
 - **Baseline** : `8f2875559aee498774eca8590744e816f8a5c93f`
 - **Reviewer** : bmad-code-review (skill réel — **chemin pris : tool `Skill{bmad-code-review}`** ; `resolve_customization.py --key workflow` RC=0, step-01-gather-context.md chargé et suivi ; fallback disque non nécessaire)
 - **Date** : 2026-07-09

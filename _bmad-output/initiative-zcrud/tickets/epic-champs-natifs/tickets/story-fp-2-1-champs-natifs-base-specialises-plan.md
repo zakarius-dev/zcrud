@@ -128,7 +128,7 @@ so that mes formulaires MVP rendent à parité DODLP (aération, a11y, RTL, l10n
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-2.1 (l.282-328)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-2.1 (l.282-328)]
 - [Source: docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md#1-Matrice-maitresse (✅ NATIF lignes 1-16,25-27,37-40) + #3 (natif suffit)]
 - [Source: docs/dodlp-form-integration-study-2026-07-17/06-aeration-layout.md#3 (tokens déjà présents) + §4.3 (formPadding, livré par fp-1-1)]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/families/z_color_multi_field_widget.dart:169-179 (patron de correction fp-4-4)]

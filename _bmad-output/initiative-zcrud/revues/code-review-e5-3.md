@@ -2,7 +2,7 @@
 
 **Mode d'exécution** : skill réel `bmad-code-review` invoqué via le tool `Skill` (workflow step-file). Périmètre = fichiers de la story E5-3 **uniquement** (`zcrud_core` + `zcrud_firestore`). `zcrud_flashcard`/`zcrud_mindmap` (autres workstreams en vol) exclus.
 
-**Story** : `_bmad-output/implementation-artifacts/stories/e5-3-offline-first-lww-soft-delete.md` (15 ACs).
+**Story** : `_bmad-output/initiative-zcrud/tickets/epic-firestore-hors-ligne/tickets/story-e5-3-offline-first-lww-soft-delete-plan.md` (15 ACs).
 
 ## Vérif rejouée réellement sur disque
 

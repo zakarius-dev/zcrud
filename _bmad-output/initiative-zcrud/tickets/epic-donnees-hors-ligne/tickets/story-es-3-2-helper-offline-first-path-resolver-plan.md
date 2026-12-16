@@ -278,7 +278,7 @@ _Test :_ Firestore en panne → `sync()` == `Right(unit)`, l'état local inchang
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-3.2` (l.508-532), FR-S13 (l.117), objectif ES-3 (l.485-487)]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-3.2` (l.508-532), FR-S13 (l.117), objectif ES-3 (l.485-487)]
 - [Source: `es-3-1-depot-etude-generique.md` — port `ZStudyRepository<T>` (Template Method `save→validate→persist`), `persist` `@protected`, AC5 matérialisation admise]
 - [Source: `es-3-0-registre-preserve-extension-immuabilite.md` — `ZDecodeContext`, DW-ES14-2 soldée, voie registre du store]
 - [Source: `packages/zcrud_firestore/lib/src/data/firebase_z_repository_impl.dart` — confinement Firestore, `_guard`, `_normalizeIsoInPlace`, `.fromRegistry` (l.181-200), `kMaxBatchWrites=450`]

@@ -24,7 +24,7 @@ so that la migration DODLP → zcrud ne change **pas silencieusement** le format
 - **Comportement DODLP exact** (lecture réelle `dodlp-otr/lib/modules/data_crud/presentation/views/edition_screen.dart`) :
   - **Écriture** (`:3694`, cf. `onChanged`) : `value == null ? null : field.type == EditionFieldTypes.timestamp ? Timestamp.fromDate(value) : value`. Le type `timestamp` force l'écriture d'un `Timestamp` natif dans le corps de l'entité ; les autres types date restent des `DateTime` (convertis implicitement par le SDK).
   - **Lecture défensive** (`:3405`, `:851`) : `fieldValue is Timestamp ? fieldValue : Timestamp.fromDate(fieldValue as DateTime)` et `if (_value.runtimeType == Timestamp) value = (_value as Timestamp).toDate();`. DODLP lit **indifféremment** `Timestamp` **ou** `DateTime` (tolérant aux deux formats sur disque).
-- **DP-11 (epics)** : `_bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md:173` — « `@ZcrudField(persistAs: timestamp)` consommé par `zcrud_firestore` (AD-5 préservé). [B14, zcrud_annotations/generator + zcrud_firestore] ».
+- **DP-11 (epics)** : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md:173` — « `@ZcrudField(persistAs: timestamp)` consommé par `zcrud_firestore` (AD-5 préservé). [B14, zcrud_annotations/generator + zcrud_firestore] ».
 
 ## Périmètre (STRICT)
 
@@ -118,14 +118,14 @@ Décision clé : le hint transite par un **artefact généré séparé** (`Set<S
 - [Source: docs/dodlp-edition-parity-gap.md#B14] (lignes 35, 66, 145, 194) — gap `timestamp`, action proposée.
 - [Source: dodlp-otr/lib/modules/data_crud/presentation/views/edition_screen.dart:3694] — écriture `Timestamp.fromDate` conditionnée au type `timestamp`.
 - [Source: dodlp-otr/.../edition_screen.dart:3405,851] — lecture tolérante `Timestamp`/`DateTime`.
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md:173] — story DP-11.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md:173] — story DP-11.
 - [Source: packages/zcrud_annotations/lib/src/domain/annotations/zcrud_field.dart] — surface d'autorité `@ZcrudField`.
 - [Source: packages/zcrud_generator/lib/src/zcrud_model_generator.dart:335-357,363-399,405-415] — `_toMapExpr` (ISO), `_emitFieldSpecs`, `_emitRegister`.
 - [Source: packages/zcrud_generator/lib/src/zcrud_model_generator.dart:532-536] — `_$asDateTime` (String/DateTime seulement — motive la conversion lecture).
 - [Source: packages/zcrud_firestore/lib/src/data/firebase_z_repository_impl.dart:187-232] — `_typedCollection`/`_inject`/`_encode`/`_decode`.
 - [Source: packages/zcrud_firestore/lib/src/data/firestore_z_remote_store.dart:19-76] — délégation par composition, isolation AD-5.
 - [Source: packages/zcrud_core/lib/src/domain/registry/zcrud_registry.dart:75-107] — `register(..., fieldSpecs)` + `fieldSpecsFor`/`tryFieldSpecsFor` (voie alternative écartée).
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md] — AD-1 (graphe acyclique, `zcrud_firestore→zcrud_core`), AD-5 (domaine backend-agnostique), AD-9 (offline-first ISO local), AD-10 (désérialisation défensive).
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md] — AD-1 (graphe acyclique, `zcrud_firestore→zcrud_core`), AD-5 (domaine backend-agnostique), AD-9 (offline-first ISO local), AD-10 (désérialisation défensive).
 
 ## Dev Agent Record
 

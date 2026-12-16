@@ -301,9 +301,9 @@ multi-édition (epic ME / FR-SU20) · **PAS** de génération mindmap (su-12) ·
 - API publique via le **barrel** `lib/zcrud_study.dart` ; impl sous `lib/src/{domain,presentation}`.
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.9]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-37, #AD-43, #AD-35, #AD-4, #AD-10, #AD-13]
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU15, #NFR-SU6]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.9]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-37, #AD-43, #AD-35, #AD-4, #AD-10, #AD-13]
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU15, #NFR-SU6]
 - [Source: packages/zcrud_study/lib/src/domain/z_flashcard_generation_port.dart:33,89]
 - [Source: packages/zcrud_core/lib/src/domain/registry/z_source_registry.dart:23]
 - [Source: packages/zcrud_flashcard/lib/src/domain/z_flashcard_type.dart:20]

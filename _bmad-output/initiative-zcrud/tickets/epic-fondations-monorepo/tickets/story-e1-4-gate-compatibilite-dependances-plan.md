@@ -159,10 +159,10 @@ Le workspace lex_douane référencé par la Stack **n'est pas présent** dans ce
 - **Aucune** modification des 14 `packages/*/pubspec.yaml`. **Aucune** modification de `graph_proof.py` (hors ajout défensif documenté).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#FR-25 (l.337-341), #SM-3 (l.380), #SM-5 (l.384)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#Stack (l.145-171), #Capability→Architecture Map (l.242), #AD-1/#AD-15]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E1 Story E1-4 (l.56), #E8-3 (l.132)]
-- [Source: _bmad-output/implementation-artifacts/stories/e1-3-lint-analyse-build-runner-gates-ci.md (pattern gate + fixture + M-1)]
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#FR-25 (l.337-341), #SM-3 (l.380), #SM-5 (l.384)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#Stack (l.145-171), #Capability→Architecture Map (l.242), #AD-1/#AD-15]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E1 Story E1-4 (l.56), #E8-3 (l.132)]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-fondations-monorepo/tickets/story-e1-3-lint-analyse-build-runner-gates-ci-plan.md (pattern gate + fixture + M-1)]
 - [Source: pubspec.yaml (bloc workspace 14 membres + bloc melos scripts), melos.yaml, .github/workflows/ci.yml, scripts/dev/graph_proof.py, scripts/ci/*.dart]
 - [Source: /home/zakarius/DEV/lex_douane_core/pubspec.yaml — constat : CLI pur-Dart, sdk ^3.10.4, pas de Flutter/quill/select/analyzer]
 - [Source: CLAUDE.md — « Gate de compatibilité (dry-run vs workspace lex_douane, cf. FR-25/E1-4) », vérif verte, Key Don'ts]

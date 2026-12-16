@@ -2,7 +2,7 @@
 
 - **Date** : 2026-07-10
 - **Reviewer** : bmad-code-review (claude-opus-4-8) — chemin pris : **tool `Skill` → `bmad-code-review`** (step-file architecture, steps 01→02 ; step-02 exécuté en mode reviewer unique adversarial, subagents non disponibles dans ce contexte → les trois couches Blind Hunter / Edge Case Hunter / Acceptance Auditor ont été jouées inline par le reviewer).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e4-5-sous-listes-relations-onglets.md` (10 ACs, statut `review`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-5-sous-listes-relations-onglets-plan.md` (10 ACs, statut `review`).
 - **Baseline** : `868438a` (frontmatter story). Diff = arbre de travail (E4 non commité).
 - **Périmètre revu** :
   - `packages/zcrud_core/lib/src/presentation/list/z_list_controller.dart` (`baseFilters` additif)

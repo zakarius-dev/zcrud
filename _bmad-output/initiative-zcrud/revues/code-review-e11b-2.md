@@ -1,6 +1,6 @@
 # Code Review — E11b-2 : `zcrud_intl` complet (devise + états/provinces + `ZIntlFieldConfig`)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e11b-2-zcrud-intl-complet.md`
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-geo-intl-export/tickets/story-e11b-2-zcrud-intl-complet-plan.md`
 - **Baseline** : `04aaaf0` (HEAD)
 - **Périmètre** : `packages/zcrud_intl/` uniquement (11 fichiers lib créés, 6 modifiés, 1 support + 6 tests créés, 1 test modifié)
 - **Mode d'exécution** : skill BMAD `bmad-code-review` invoqué via le tool `Skill` (workflow step-file résolu ; customization `resolve_customization.py` OK). Revue adversariale conduite par l'agent (sous-agents parallèles non disponibles en contexte subagent → couches Blind/Edge/Auditor jouées en revue directe, comme prévu par le fallback du step-02).

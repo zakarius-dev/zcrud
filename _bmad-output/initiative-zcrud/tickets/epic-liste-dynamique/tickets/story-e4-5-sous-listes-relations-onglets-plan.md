@@ -182,14 +182,14 @@ afin que **le moteur de liste couvre enfin la capacité « sous-listes/relations
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-5 : « `ZSubListScreen` mini-CRUD imbriqué ; onglets de catégorisation. *(Capacité de §4.2 du PRD, rattachée à FR-6.)* » ; dernière story d'E4)
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#4.2 Moteur DynamicList] (« Recherche, filtres, tri, pagination …, actions par ligne avec ACL, export, **sous-listes/relations, onglets**, corbeille » ; FR-6 rendu dérivé du schéma ; FR-7 recherche/filtres/tri/pagination curseur ; FR-8 actions/ACL/sélection/corbeille)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E4 — Moteur DynamicList] (Story E4-5 : « `ZSubListScreen` mini-CRUD imbriqué ; onglets de catégorisation. *(Capacité de §4.2 du PRD, rattachée à FR-6.)* » ; dernière story d'E4)
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#4.2 Moteur DynamicList] (« Recherche, filtres, tri, pagination …, actions par ligne avec ACL, export, **sous-listes/relations, onglets**, corbeille » ; FR-6 rendu dérivé du schéma ; FR-7 recherche/filtres/tri/pagination curseur ; FR-8 actions/ACL/sélection/corbeille)
 - [Source: architecture.md#AD-8] (liste dérivée du schéma derrière `ZListRenderer` ; **Syncfusion isolé dans `zcrud_list`** ; le cœur n'expose que l'abstraction — la composition sous-liste/onglets reste **neutre** dans le cœur)
 - [Source: architecture.md#AD-16] (contrôle d'accès par port **`ZAcl` fourni par l'app** ; **pagination curseur** et filtres dans le contrat neutre `ZDataRequest`/`ZFilter` ; impl backend en `zcrud_firestore` — la **relation** parent→enfants est un `ZFilter` neutre honoré par l'adaptateur)
 - [Source: architecture.md#AD-2 / AD-15] (réactivité **Flutter-native** `ChangeNotifier`/`ValueListenable` ; contrôleurs à cycle create/dispose ; **aucun** gestionnaire d'état dans le cœur ; l'état préservé des onglets suit ce principe)
 - [Source: architecture.md#AD-11] (`Either<ZFailure,Unit>` sur mutations soft-delete/restore — héritées d'E4-4 ; jamais de `try-catch` nu)
 - [Source: architecture.md#AD-13] (a11y/RTL : `Semantics` onglets + actions, cibles ≥ 48 dp, primitives directionnelles)
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#SM-5] (isolation des dépendances : machinerie de liste **neutre** dans le cœur ; **Syncfusion cantonné à `zcrud_list`** — le chrome onglets est pur-Flutter, la seule arête Syncfusion reste `ZSfDataGridRenderer`)
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#SM-5] (isolation des dépendances : machinerie de liste **neutre** dans le cœur ; **Syncfusion cantonné à `zcrud_list`** — le chrome onglets est pur-Flutter, la seule arête Syncfusion reste `ZSfDataGridRenderer`)
 - [Source: packages/zcrud_core/lib/src/presentation/list/z_list_controller.dart:54,132,172] (`ZListController<T>` : `setSearch`/`setFilters` **REMPLACE**/`setSort`/`refresh`/`loadMore` ; `_buildRequest` — point d'ajout de `baseFilters` ANDés ; `_runInMemory` à vérifier)
 - [Source: packages/zcrud_core/lib/src/presentation/list/dynamic_list.dart:56,75] (`DynamicList<T extends ZEntity>({fields,state,layout,renderer,selection,rowActions,entityFor,actionAclMode,onSelectionChanged,collectionId})` — réutilisé tel quel)
 - [Source: packages/zcrud_core/lib/src/domain/data/z_data_request.dart:15,58,123] (`ZFilterOp{eq,neq,lt,…,isIn,isNull}` ; `ZFilter(field,op,[value])` ; `ZDataRequest{filters,sorts,search,limit,startAfter}` — égalité de valeur à préserver ; **gelé E2**)
@@ -199,12 +199,12 @@ afin que **le moteur de liste couvre enfin la capacité « sous-listes/relations
 - [Source: packages/zcrud_core/lib/src/presentation/zcrud_scope.dart] (seams `listRenderer` (défaut) & `acl` (`ZAllowAllAcl`) injectés ; `of`/`maybeOf`)
 - [Source: packages/zcrud_core/lib/src/presentation/edition/families/z_sub_list_field_widget.dart] (**E3-3b-2 — NE PAS dupliquer/modifier** : CHAMP d'édition inline `subItems`/`dynamicItem`, distinct de l'écran-liste relié E4-5)
 - [Source: packages/zcrud_core/lib/src/domain/edition/z_sub_list_config.dart] (E3-3b-2 : `ZSubListConfig{itemFields, reorderable}` — champ d'édition, hors périmètre E4-5)
-- [Source: _bmad-output/implementation-artifacts/stories/e4-4-actions-ligne-zacl-selection-corbeille.md] (E4-4 : actions/`ZAcl`/sélection/corbeille — réutilisés ; **LOW-3** à trancher au câblage E4-5)
-- [Source: _bmad-output/implementation-artifacts/stories/code-review-e4-4.md#LOW-3] (« la sélection n'est pas élaguée sur les lignes réellement visibles après filtre/refresh — à trancher : garder = sélection persistante par id ; ou élaguer » → **tranché E4-5** : persistance par id intra-relation + reset sur changement de relation/onglet)
-- [Source: _bmad-output/implementation-artifacts/stories/e4-3-recherche-filtres-tri-pagination.md] (E4-3 : `ZListController` + recherche sans accents + pagination — réutilisé, élargi `baseFilters`)
-- [Source: _bmad-output/implementation-artifacts/stories/e4-2-colonnes-derivees-vues-etats.md] (E4-2 : `DynamicList` + `ZListRenderRequest.fromSchema` + 4 vues d'état — réutilisé)
-- [Source: _bmad-output/implementation-artifacts/stories/e4-1-zlistrenderer-sfdatagrid.md] (E4-1 : port `ZListRenderer` + `ZSfDataGridRenderer` seule arête Syncfusion — renderer injecté)
-- [Source: _bmad-output/implementation-artifacts/stories/code-review-e3-3b-2.md] (E3-3b-2 : `z_sub_list_field_widget.dart`/`z_dynamic_item_field_widget.dart`/`ZSubListConfig` — CHAMP inline, **distinction** avec E4-5)
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-4-actions-ligne-zacl-selection-corbeille-plan.md] (E4-4 : actions/`ZAcl`/sélection/corbeille — réutilisés ; **LOW-3** à trancher au câblage E4-5)
+- [Source: _bmad-output/initiative-zcrud/revues/code-review-e4-4.md#LOW-3] (« la sélection n'est pas élaguée sur les lignes réellement visibles après filtre/refresh — à trancher : garder = sélection persistante par id ; ou élaguer » → **tranché E4-5** : persistance par id intra-relation + reset sur changement de relation/onglet)
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-3-recherche-filtres-tri-pagination-plan.md] (E4-3 : `ZListController` + recherche sans accents + pagination — réutilisé, élargi `baseFilters`)
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-2-colonnes-derivees-vues-etats-plan.md] (E4-2 : `DynamicList` + `ZListRenderRequest.fromSchema` + 4 vues d'état — réutilisé)
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-1-zlistrenderer-sfdatagrid-plan.md] (E4-1 : port `ZListRenderer` + `ZSfDataGridRenderer` seule arête Syncfusion — renderer injecté)
+- [Source: _bmad-output/initiative-zcrud/revues/code-review-e3-3b-2.md] (E3-3b-2 : `z_sub_list_field_widget.dart`/`z_dynamic_item_field_widget.dart`/`ZSubListConfig` — CHAMP inline, **distinction** avec E4-5)
 - [Source: CLAUDE.md#Key Don'ts] (jamais Syncfusion/backend dans le cœur ; jamais de gestionnaire d'état ; `ListView.builder` ; directionnels ≥ 48 dp ; barrel `lib/<pkg>.dart`)
 
 ## Dev Agent Record

@@ -397,12 +397,12 @@ Cette clause est **FACTUELLEMENT FAUSSE depuis ES-2.2** (`ZNoteAudio` la falsifi
 
 ### References
 
-- Findings mesurés : `_bmad-output/implementation-artifacts/stories/code-review-es-2-2.md` — **MAJEUR-3** (l. 213-244), **MEDIUM-1** (l. 247-277).
+- Findings mesurés : `_bmad-output/initiative-zcrud/revues/code-review-es-2-2.md` — **MAJEUR-3** (l. 213-244), **MEDIUM-1** (l. 247-277).
 - **Le modèle de la parade** : `packages/zcrud_note/lib/src/domain/z_smart_note.dart` — `_sanitizeExtra` (l. 422-439), appels (l. 164, 297, 356-358) ; `noteJsonEquals`/`noteJsonHash` (`.../z_note_content.dart` l. 259-306).
 - Garde partagée (origine) : `code-review-es-2-1.md` › **H2** ; règles de gate génériques (f)/(g1)/(g2)/(h) : `code-review-es-2-1.md` › **H1**.
 - Rétro : `epic-es-1-retrospective.md` › **R1** (règle sans gate = vœu), **R2** (fixture isolée par règle), **R3** (injection rejouée), **R5** (AST), **R6** (aucune dégradation silencieuse), **R8** (câblage du gate dans la même story), **R9** (vérif repo-wide).
-- Architecture study : `architecture/architecture-zcrud-study-2026-07-12/architecture.md` — **AD-19.1.c** (spec du gate, règles (a)…(f)), **AD-19.2** (miroirs legacy), § **Deferred** (DW-ES14-2, DW-ES22-1..4).
-- Architecture socle : `architecture/architecture-zcrud-2026-07-09/architecture.md` — **AD-1**, **AD-4**, **AD-9**, **AD-10**, **AD-16**.
+- Architecture study : `architecture/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` — **AD-19.1.c** (spec du gate, règles (a)…(f)), **AD-19.2** (miroirs legacy), § **Deferred** (DW-ES14-2, DW-ES22-1..4).
+- Architecture socle : `architecture/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` — **AD-1**, **AD-4**, **AD-9**, **AD-10**, **AD-16**.
 - Harnais : `tool/reserved_keys_gate/lib/src/{registrars,assertions,manual_probes}.dart` · `test/reserved_keys_test.dart` (contre-exemples isolés : l. 36-62, 68-109).
 - Piège actif : `packages/zcrud_firestore/lib/src/data/firebase_z_repository_impl.dart:202-212`.
 
@@ -563,7 +563,7 @@ melos list .................... 17
 - `tool/reserved_keys_gate/test/reserved_keys_test.dart` *(+ 32 tests, + 3 fixtures isolées)*
 
 **Architecture**
-- `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md`
+- `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md`
 
 ### Change Log
 

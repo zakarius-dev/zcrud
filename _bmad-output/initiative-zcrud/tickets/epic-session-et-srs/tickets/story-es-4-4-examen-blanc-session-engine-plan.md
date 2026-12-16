@@ -220,12 +220,12 @@ Voir section dédiée « Injections R3 » : INJ-1 (zéro-SM2 scan), INJ-2 (trans
 - Le binding (ES-9/ES-10) instancie `ZWhiteExamSessionEngine(queue: …)` — **aucun** reviewer à fournir (contraste voulu avec `ZStudySessionEngine`) ; le minuteur d'examen (le « minuté ») est piloté côté binding et appelle `submit()` à l'échéance (D6-gotcha).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-4.4 — L675-688 : `ZWhiteExamSessionEngine` setup→running→submitted (classe pure), scoring composable (seam `ZExamScoringPort` si besoin), aucune écriture SM-2 (AD-23)]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#FR-S20 — L53, L124 : Examen blanc (`ZWhiteExamSessionEngine`, setup/running/submitted)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-23 — L239-242 : runtimes purs, `ZWhiteExamSessionEngine` (setup→running→submitted) classe pure, ne référence PAS `ZRepetitionStore`, « zéro écriture SM-2 » garanti PAR CONSTRUCTION et testé]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-2 / AD-1 — Flutter-native ; CORE OUT=0, acyclique]
-- [Source: _bmad-output/implementation-artifacts/stories/es-4-3-runtimes-cramming-liste.md — socle zcrud_session ; patron « zéro-voie » (scan de source no-SRS), miroir de la garde par construction]
-- [Source: _bmad-output/implementation-artifacts/stories/es-4-2-runtime-session-srs-cycle.md — socle zcrud_session livré ; contraste voie-unique (cycle) vs zéro-voie (examen)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-4.4 — L675-688 : `ZWhiteExamSessionEngine` setup→running→submitted (classe pure), scoring composable (seam `ZExamScoringPort` si besoin), aucune écriture SM-2 (AD-23)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#FR-S20 — L53, L124 : Examen blanc (`ZWhiteExamSessionEngine`, setup/running/submitted)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-23 — L239-242 : runtimes purs, `ZWhiteExamSessionEngine` (setup→running→submitted) classe pure, ne référence PAS `ZRepetitionStore`, « zéro écriture SM-2 » garanti PAR CONSTRUCTION et testé]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-2 / AD-1 — Flutter-native ; CORE OUT=0, acyclique]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-session-et-srs/tickets/story-es-4-3-runtimes-cramming-liste-plan.md — socle zcrud_session ; patron « zéro-voie » (scan de source no-SRS), miroir de la garde par construction]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-session-et-srs/tickets/story-es-4-2-runtime-session-srs-cycle-plan.md — socle zcrud_session livré ; contraste voie-unique (cycle) vs zéro-voie (examen)]
 - [Source: packages/zcrud_session/lib/src/domain/z_session_item.dart#L16-L50 — ZSessionItem neutre (réutilisé)]
 - [Source: packages/zcrud_session/lib/src/domain/z_session_state.dart#L23-L135 — ZSessionState (NON réutilisé : sémantique queue/lapse ; ZWhiteExamState dédié, D8)]
 - [Source: packages/zcrud_session/lib/src/domain/z_study_session_engine.dart#L115+ — ZStudySessionEngine (NON modifié, détient un seam = contraste)]

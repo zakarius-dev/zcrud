@@ -303,9 +303,9 @@ n'écrit ni `zcrud_get` ni `example/`). Consigner cet écart en Completion Notes
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_select_presenter.dart] — contrat + DTO neutre (fp-1-1).
 - [Source: packages/zcrud_core/lib/src/presentation/edition/families/z_select_field_widget.dart#L120-138] — délégation `select`/`radio`/`checkbox` déjà câblée.
 - [Source: packages/zcrud_core/lib/src/presentation/edition/families/z_relation_field_widget.dart#L163-182] — délégation `relation` déjà câblée + CRUD inline/source neutre.
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story 4.1] — user story + Given/When/Then.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md#AD-48] — seam présentateur injecté, défaut natif ; [#AD-49] — vendoring workspace privé.
-- [Source: _bmad-output/implementation-artifacts/stories/code-review-fp-1-2.md] — dette 4 sites API + blanket à remplacer.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story 4.1] — user story + Given/When/Then.
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md#AD-48] — seam présentateur injecté, défaut natif ; [#AD-49] — vendoring workspace privé.
+- [Source: _bmad-output/initiative-zcrud/revues/code-review-fp-1-2.md] — dette 4 sites API + blanket à remplacer.
 - [Source: docs/dodlp-form-integration-study-2026-07-17/03-awesome-select.md] — usages DODLP réels, mapping S2, bugs à ne pas hériter, a11y/thème (§2.1, §5, §6.3, §7).
 - [Source: docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md#L44-47] — rows select/radio/checkbox/relation.
 - [Source: packages/zcrud_select/test/z_select_confinement_test.dart] — garde falsifiable existante (patron à étendre).
@@ -396,7 +396,7 @@ Opus 4.8 (1M context) — `claude-opus-4-8[1m]`, via Workflow `bmad-dev-story` (
 
 ### Code-review (fp-4-1) — remédiation
 
-Rapport : `_bmad-output/implementation-artifacts/stories/code-review-fp-4-1.md`.
+Rapport : `_bmad-output/initiative-zcrud/revues/code-review-fp-4-1.md`.
 Corrigés : **MED-1** (placeholder anglais du fork → l10n `select`), **MED-2** (README
 périmé → état livré), **LOW-3** (garde volet 4 : identifiant source avant `as`), plus
 **FIX-3** (test de non-régression AD-2 : reflet externe de la tranche). Le finding

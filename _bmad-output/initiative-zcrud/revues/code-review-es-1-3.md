@@ -2,8 +2,8 @@
 
 - **Date** : 2026-07-13
 - **Reviewer** : `bmad-code-review` (skill RÉEL invoqué via le tool `Skill` — pas de fallback disque), effort `high`, revue adversariale
-- **Story** : `_bmad-output/implementation-artifacts/stories/es-1-3-reconciliation-zsyncmeta.md` (statut `review`)
-- **Architecture de référence** : `architecture-zcrud-study-2026-07-12/architecture.md` — **AD-19 + AD-19.1 / AD-19.2** (écrites par cette story) ; AD-9 / AD-10 / AD-16 / AD-4 / AD-1 hérités
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-noyau-etude/tickets/story-es-1-3-reconciliation-zsyncmeta-plan.md` (statut `review`)
+- **Architecture de référence** : `architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` — **AD-19 + AD-19.1 / AD-19.2** (écrites par cette story) ; AD-9 / AD-10 / AD-16 / AD-4 / AD-1 hérités
 - **Méthode** : lecture du code RÉEL sur disque (aucune simulation) + **sondes empiriques exécutées** (tests jetables `zz_probe_review_test.dart` dans `zcrud_flashcard` et `zcrud_study_kernel`, supprimés après usage) + inspection des `*.g.dart` régénérés.
 - **Vérif verte** (rejouée par l'orchestrateur, NON re-vérifiée ici) : analyze repo-wide SUCCESS ; kernel 102 VM / 92 JS ; flashcard 180 ; core 911 ; `graph_proof` ACYCLIQUE + core OUT=0 ; `melos verify` RC=0.
 

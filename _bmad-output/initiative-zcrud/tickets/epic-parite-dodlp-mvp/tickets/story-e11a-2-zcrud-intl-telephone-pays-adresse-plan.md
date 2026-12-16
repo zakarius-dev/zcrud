@@ -192,7 +192,7 @@ E11a-1 (`done`, **52 tests verts**) est le **gabarit direct** : modèle neutre `
 
 ### References
 
-- [Source: epics.md#E11a — Story E11a-2] (`_bmad-output/planning-artifacts/epics/.../epics.md` l. 115) — champs téléphone international + pays + adresse à parité DODLP ; **constantes en assets JSON paresseux (FR-21)**.
+- [Source: epics.md#E11a — Story E11a-2] (`_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md` l. 115) — champs téléphone international + pays + adresse à parité DODLP ; **constantes en assets JSON paresseux (FR-21)**.
 - [Source: epics.md#E11b] l. 150-154 — devise/états/surcharges = E11b-2 (frontière : **hors** E11a-2).
 - [Source: epics.md — chemin critique] l. 34, 46, 161 — `E11a --> E7` / `E11a --> E9` ; E11a dans le MVP.
 - [Source: architecture.md#AD-1] l. 57-60 — direction de dépendance acyclique ; libs intl/assets confinées à `zcrud_intl` (`architecture.md` l. 50, 191, 239).

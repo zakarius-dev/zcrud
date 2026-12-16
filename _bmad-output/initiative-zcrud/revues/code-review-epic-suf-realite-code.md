@@ -290,7 +290,7 @@ convention (tout le dépôt utilise des chemins relatifs au package : `zcrud_fla
 
 ### F1 — MEDIUM — nombre de tests neufs de SUF-2 faux (14+1 annoncés, 17 réels)
 
-`_bmad-output/implementation-artifacts/stories/suf-2-carte-dossier.md:196` (et `:234`).
+`_bmad-output/initiative-zcrud/tickets/epic-dossiers/tickets/story-suf-2-carte-dossier-plan.md:196` (et `:234`).
 
 > « **557 tests verts** (dont **14 nouveaux** du fichier `z_folder_card_test.dart` + 1 golden) »
 
@@ -313,7 +313,7 @@ exactement le type d'affirmation à corriger. **Correction : éditer la story (2
 ### F2 — MEDIUM — « aucun pubspec.yaml n'a bougé … 69 arêtes » : le diff d'epic fait 68 → 69
 
 `docs/parity-session-widgets-2026-07-26.md` §5.2 (fin de section) et
-`_bmad-output/implementation-artifacts/stories/suf-4-audit-session-demo-assemblee.md:251` (« 69 arêtes
+`_bmad-output/initiative-zcrud/tickets/epic-dossiers/tickets/story-suf-4-audit-session-demo-assemblee-plan.md:251` (« 69 arêtes
 (inchangé) »).
 
 Preuve :
@@ -362,7 +362,7 @@ marqueur d'élision ou coller la sortie complète.**
 ### F4 — LOW — AC9 de SUF-4 coché alors que `flutter analyze` (example) est RC=1, dont **1 info introduite** par le correctif
 
 `example/test/offline_demo_test.dart:228` ; AC9 en
-`_bmad-output/implementation-artifacts/stories/suf-4-audit-session-demo-assemblee.md:77`.
+`_bmad-output/initiative-zcrud/tickets/epic-dossiers/tickets/story-suf-4-audit-session-demo-assemblee-plan.md:77`.
 
 Preuve :
 

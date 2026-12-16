@@ -1,7 +1,7 @@
 # Code-review — Story E2-8 : l10n, thème & RTL injectables
 
 - **Skill** : `bmad-code-review` (invoqué via le tool `Skill`, chemin normal — pas de fallback disque).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e2-8-l10n-theme-rtl-injectables.md` (11 ACs, statut `review`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-8-l10n-theme-rtl-injectables-plan.md` (11 ACs, statut `review`).
 - **Baseline** : `8f2875559aee498774eca8590744e816f8a5c93f`. NB : `packages/` est **untracked** vs baseline (le monorepo n'est pas encore committé) → revue sur le **contenu réel des fichiers sur disque** (File List de la story).
 - **Mode** : full (spec + diff). Couches lancées : Blind Hunter + Edge Case Hunter + Acceptance Auditor (analyse consolidée).
 - **Verdict** : ✅ **APPROVED** (0 HIGH, 0 MAJEUR, 0 MEDIUM ; 4 LOW de durcissement optionnel).

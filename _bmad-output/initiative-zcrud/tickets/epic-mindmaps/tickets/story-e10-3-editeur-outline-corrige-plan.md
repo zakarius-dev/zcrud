@@ -138,10 +138,10 @@ afin de **corriger par conception le bug historique du `MindmapView`/éditeur de
   - **Non-régression (AC6)** : les 82 tests existants (E10-1/E10-2) restent verts.
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E10 / Story E10-3 (« sauvegarde applique réellement les modifications, bug lex corrigé »)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E10 / Story E10-3 (« sauvegarde applique réellement les modifications, bug lex corrigé »)]
 - [Source: docs/canonical-schema.md#5 (dette n°5 : MindmapTreeOps annonçait move/indent/outdent non codés ; module Étude vivant → versionné + re-portage) ; #2.2 (ZMindmap/ZMindmapNode + tree ops, nesting + level, content texte brut) ; #194 (piège de nommage : nesting vs adjacency)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-1 (isolation acyclique), #AD-2 (réactivité Flutter-native, rebuild granulaire, objectif produit n°1), #AD-4 (extension), #AD-13 (a11y/RTL/directionnel, ≥48 dp, libellés externalisés), #AD-15 (bindings multi-gestionnaire, cœur sans state manager) ; FR-26 (thème injecté)]
-- [Source: _bmad-output/implementation-artifacts/stories/e10-1-zmindmapnode-treeops.md ; e10-2-zmindmapview-graphite.md]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1 (isolation acyclique), #AD-2 (réactivité Flutter-native, rebuild granulaire, objectif produit n°1), #AD-4 (extension), #AD-13 (a11y/RTL/directionnel, ≥48 dp, libellés externalisés), #AD-15 (bindings multi-gestionnaire, cœur sans state manager) ; FR-26 (thème injecté)]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-mindmaps/tickets/story-e10-1-zmindmapnode-treeops-plan.md ; e10-2-zmindmapview-graphite.md]
 - [Source: packages/zcrud_mindmap/lib/src/domain/z_mindmap_tree_ops.dart ; z_mindmap_node.dart ; packages/zcrud_mindmap/lib/src/presentation/z_mindmap_list_view.dart ; z_mindmap_node_card.dart ; z_mindmap_view_config.dart]
 - [Source: packages/zcrud_core/lib/src/presentation/theme/z_theme.dart ; zcrud_scope.dart]
 - [Source: CLAUDE.md#Critical-Patterns (AD-2 objectif produit n°1 : rebuild granulaire, TextEditingController stable, pas de setState global, pas de ré-injection de valeur), #Key-Don'ts (directionnel RTL, ListView.builder, const, Semantics ≥48 dp, thème injecté, jamais de gestionnaire d'état dans un package hors binding)]

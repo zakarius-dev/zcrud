@@ -155,13 +155,13 @@ E6-1 a livré `ZMarkdownField` (`zcrud_markdown`) : un éditeur Quill à control
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E6] — Story E6-2 (AC : Delta interne ; format persisté par défaut documenté, surchargeable par codec ; round-trip listes imbriquées/formules/tables/entités HTML) ; frontière E6-3 (LaTeX) / E6-4 (tableau).
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E6] — Story E6-2 (AC : Delta interne ; format persisté par défaut documenté, surchargeable par codec ; round-trip listes imbriquées/formules/tables/entités HTML) ; frontière E6-3 (LaTeX) / E6-4 (tableau).
 - [Source: architecture.md#AD-7] — Delta interne + `ZCodec` pluggable choisi par l'app ; round-trip testé ; controller isolé (AD-2). SM-4 = round-trip du format persisté.
 - [Source: architecture.md#AD-1] — `zcrud_core` sans lib lourde ; satellite → core uniquement ; acyclicité.
 - [Source: architecture.md#AD-10] — désérialisation défensive systématique ; format corrompu/legacy → parent jamais cassé.
 - [Source: architecture.md#AD-2] — chemin chaud granulaire, controller stable, sens unique.
 - [Source: packages/zcrud_markdown/lib/src/presentation/z_markdown_field.dart] — point d'intégration E6-1 (`_decodeDefensive`, `_asDeltaOps`, `_encodeNeutral`, `_onQuillChanged`, `_syncFromExternal`).
-- [Source: _bmad-output/implementation-artifacts/stories/code-review-e6-1.md] — learnings : round-trip réel, anti-fuite, gate de graphe + contrôle positif, MED-1 (pas de sérialisation sur sélection).
+- [Source: _bmad-output/initiative-zcrud/revues/code-review-e6-1.md] — learnings : round-trip réel, anti-fuite, gate de graphe + contrôle positif, MED-1 (pas de sérialisation sur sélection).
 - [Source: packages/zcrud_markdown/test/flutter_quill_isolation_graph_test.dart, quill_signature_isolation_test.dart] — patrons de gate à réutiliser/étendre.
 - [Source: CLAUDE.md] — `zcrud_markdown` = Quill + `ZCodec` + embeds ; Key Don'ts (pas de lib lourde dans le cœur, pas de fuite de type, barrel).
 

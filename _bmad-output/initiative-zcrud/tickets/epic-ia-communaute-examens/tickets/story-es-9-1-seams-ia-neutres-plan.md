@@ -158,8 +158,8 @@ Chaque injection doit **RC=1** sur l'AC ciblé, puis restauration → vert (preu
 
 ### References
 
-- Story & ACs source : `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-9.1` (l. 932-952) ; FR-S29 (l. 62, 133).
-- Invariants : `…/architecture-zcrud-study-2026-07-12/architecture.md` — AD-4 (l. 46, 280), AD-5/AD-11 (ports neutres `Either<ZFailure,·>`), AD-12 zéro secret (l. 52, 469), seams/registres/quota fail-open (l. 280), impl derrière seams côté app (l. 469).
+- Story & ACs source : `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-9.1` (l. 932-952) ; FR-S29 (l. 62, 133).
+- Invariants : `…/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` — AD-4 (l. 46, 280), AD-5/AD-11 (ports neutres `Either<ZFailure,·>`), AD-12 zéro secret (l. 52, 469), seams/registres/quota fail-open (l. 280), impl derrière seams côté app (l. 469).
 - Provenance existante (À RÉUTILISER) : `packages/zcrud_flashcard/lib/src/domain/z_flashcard_source.dart` ; registre `packages/zcrud_core/lib/src/domain/registry/z_source_registry.dart` + base `z_open_registry.dart`.
 - `ZFlashcard` (retour + source) : `packages/zcrud_flashcard/lib/src/domain/z_flashcard.dart:68,83,98,125,210,329`.
 - `ZResult`/`ZFailure` : `packages/zcrud_core/lib/src/domain/failures/z_failure.dart:22,44,93`.

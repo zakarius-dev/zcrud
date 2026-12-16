@@ -150,9 +150,9 @@ La valeur du champ (`List<int>` ARGB) transite par le `toMap/fromMap` du **modè
 - Emplacement conforme : famille sous `presentation/edition/families/`, config sous `domain/edition/`, barrel `lib/zcrud_core.dart`, l10n sous `presentation/l10n/`. Aucun conflit avec la structure hexagonale ; aucune arête sortante nouvelle (CORE OUT=0).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story 4.4]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md#AD-52]
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-form-parity-2026-07-18/prd.md#FR-20]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story 4.4]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md#AD-52]
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-form-parity-2026-07-18/prd-zcrud-form-parity-2026-07-18.md#FR-20]
 - [Source: docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md#28b] (P1 : natif Flutter pur, ne pas forker `color_picker_field`)
 - [Source: packages/zcrud_core/lib/src/presentation/edition/families/z_color_field_widget.dart] (patron simple : palette, `ZColorPickerDialog`, seam)
 - [Source: packages/zcrud_core/lib/src/domain/edition/z_field_config.dart#L111] (`ZColorConfig` à étendre)

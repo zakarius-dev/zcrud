@@ -373,11 +373,11 @@ types publics préfixés **`Z`**, fichiers `snake_case`, tests `*_test.dart`.
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.1: Socle — types partagés, gardes et slots] — **spécification source des ACs**
-- [Source: `.../architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-34] · [#AD-38] · [#AD-40] · [#AD-46] · [#Invariants hérités] · [#Placement des paquets]
-- [Source: `.../prds/prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU2/FR-SU12] — ⚠️ le PRD dit « 1-5 » ; **le spine tranche 0..5** (écart **assumé**, § *Écarts assumés vis-à-vis du PRD*) — **suivre le spine**
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.1: Socle — types partagés, gardes et slots] — **spécification source des ACs**
+- [Source: `.../../../architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-34] · [#AD-38] · [#AD-40] · [#AD-46] · [#Invariants hérités] · [#Placement des paquets]
+- [Source: `.../../../prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU2/FR-SU12] — ⚠️ le PRD dit « 1-5 » ; **le spine tranche 0..5** (écart **assumé**, § *Écarts assumés vis-à-vis du PRD*) — **suivre le spine**
 - [Source: `CLAUDE.md#Critical Patterns] · [#Key Don'ts (zcrud)] · [#Processus BMAD strict] — vérif verte, `analyze`/`verify` **repo-wide** avant `done`
-- [Source: `_bmad-output/implementation-artifacts/sprint-status.yaml:447-453] — séquencement : su-1 tête bloquante, puis workstreams A/B/C à packages disjoints
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml:447-453] — séquencement : su-1 tête bloquante, puis workstreams A/B/C à packages disjoints
 
 ## Dev Agent Record
 

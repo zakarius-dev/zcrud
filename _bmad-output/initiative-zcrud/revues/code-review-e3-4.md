@@ -1,7 +1,7 @@
 # Code-review — E3-4 · Sections repliables, champs conditionnels, mode lecture, grille responsive
 
 - **Skill** : `bmad-code-review` (invoqué via le tool `Skill`, chemin pris = **skill réel** ; step-files `.claude/skills/bmad-code-review/steps/`).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e3-4-sections-conditionnels-lecture-grille.md` (16 ACs, statut `review`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-edition-granulaire/tickets/story-e3-4-sections-conditionnels-lecture-grille-plan.md` (16 ACs, statut `review`).
 - **Diff revu** : changements non commités depuis `acc6a21` — `z_condition_evaluator.dart` (créé), `z_responsive_grid.dart` (créé), `dynamic_edition.dart` (StatefulWidget), `z_field_spec.dart` (`copyWith`), barrel `zcrud_core.dart`, + 6 tests E3-4.
 - **Grounding** : `architecture.md` (AD-2, AD-13, AD-15/AD-1), `prd.md` (FR-3, SM-1, UJ-2), `CLAUDE.md`.
 - **Date** : 2026-07-10.

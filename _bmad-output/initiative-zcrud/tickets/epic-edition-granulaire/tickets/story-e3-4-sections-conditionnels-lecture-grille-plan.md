@@ -178,9 +178,9 @@ Stratégie (widget + unit + layout/golden + a11y/RTL) :
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md — Story E3-4 (ligne 82), E3-5 (83), E3-6 (84)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-2 (lignes 62-65), #AD-13 (117-121), #AD-15 (128-130)]
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#FR-3 (lignes 125-131), climax UJ-2 (58-59, 114), SM-1 (378)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md — Story E3-4 (ligne 82), E3-5 (83), E3-6 (84)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-2 (lignes 62-65), #AD-13 (117-121), #AD-15 (128-130)]
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#FR-3 (lignes 125-131), climax UJ-2 (58-59, 114), SM-1 (378)]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/dynamic_edition.dart — canal structurel, place stable, sections visuelles E3-1]
 - [Source: packages/zcrud_core/lib/src/presentation/z_form_controller.dart — visibleFields/setVisibleFields/slices]
 - [Source: packages/zcrud_core/lib/src/domain/edition/z_condition.dart — ZCondition/ZConditionOp ; frontière statique/runtime AD-2]

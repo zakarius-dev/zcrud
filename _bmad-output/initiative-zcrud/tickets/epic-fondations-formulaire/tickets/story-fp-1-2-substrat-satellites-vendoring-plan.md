@@ -146,8 +146,8 @@ Un squelette n'a pas (encore) de dep tierce à confiner. La garde doit néanmoin
 - Conflit potentiel : `resolution: workspace` + SDK amont du vendor → aligner `environment.sdk`. Variance assumée : le vendor porte son propre `analysis_options.yaml` (code tiers), documenté.
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-1.2] (AC source, marquage AR-1/AR-3, Binds AD-49/50/51/53)
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md#AD-49] (vendoring workspace privé, MIT, dépendu du seul zcrud_select)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Story-1.2] (AC source, marquage AR-1/AR-3, Binds AD-49/50/51/53)
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md#AD-49] (vendoring workspace privé, MIT, dépendu du seul zcrud_select)
 - [Source: …/ARCHITECTURE-SPINE.md#AD-48] (zcrud_select + ZSelectPresenter) · [#AD-50] (zcrud_html WebView isolée) · [#AD-51] (zcrud_media, ZFilePicker) · [#AD-53] (zcrud_field_extras)
 - [Source: …/ARCHITECTURE-SPINE.md#Direction-de-dépendance] (graphe : vendor = feuille privée, satellites → core, CORE OUT=0) · [#Consistency-Conventions] (Distribution : membre workspace, gates repo)
 - [Source: …/ARCHITECTURE-SPINE.md#AD-1] (acyclique, CORE OUT=0) · [#AD-40] (pas de type tiers en signature) · [#AD-12] (zéro secret)

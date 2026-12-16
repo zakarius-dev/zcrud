@@ -162,8 +162,8 @@ Champs, types, nullabilité et sens : `docs/canonical-schema.md` §2.1 (`ZFlashc
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E9] — Story E9-1 (6 types ; SRS hors carte ; éphémère matérialisé par le dépôt ; variant article via ZSourceRegistry ; slots extra + ZExtension? AD-4).
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-3,#AD-4,#AD-9,#AD-10,#AD-14,#AD-1]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E9] — Story E9-1 (6 types ; SRS hors carte ; éphémère matérialisé par le dépôt ; variant article via ZSourceRegistry ; slots extra + ZExtension? AD-4).
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-3,#AD-4,#AD-9,#AD-10,#AD-14,#AD-1]
 - [Source: docs/canonical-schema.md#2.1] — ZFlashcard / ZChoice / ZFlashcardType / ZFlashcardSource / (ZRepetitionInfo séparé).
 - [Source: packages/zcrud_core/lib/src/domain/contracts/z_entity.dart:19]
 - [Source: packages/zcrud_core/lib/src/domain/extension/z_extensible.dart:18]

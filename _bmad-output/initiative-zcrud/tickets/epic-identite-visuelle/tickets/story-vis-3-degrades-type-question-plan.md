@@ -105,8 +105,8 @@ Le 2026-07-27, `flutter test` a été exécuté réellement dans `/home/zakarius
 
 ### References
 
-- [Source: _bmad-output/implementation-artifacts/sprint-status.yaml:515-532] — décision VIS, invariant et VIS-3.
-- [Source: _bmad-output/implementation-artifacts/stories/vis-1-tokens-look-couture-degrade.md:52-138] — contrat VIS-1 et R3.
+- [Source: _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml:515-532] — décision VIS, invariant et VIS-3.
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-identite-visuelle/tickets/story-vis-1-tokens-look-couture-degrade-plan.md:52-138] — contrat VIS-1 et R3.
 - [Source: packages/zcrud_flashcard/lib/src/presentation/z_flashcard_review_card.dart:61,65,68,76-104,198-216,501-552,625-701] — état réel de la carte.
 - [Source: packages/zcrud_core/lib/src/presentation/theme/z_gradient_resolver.dart:11-96] — couture de gradient.
 - [Source: packages/zcrud_core/lib/src/presentation/theme/z_theme.dart:73-88] — tokens.

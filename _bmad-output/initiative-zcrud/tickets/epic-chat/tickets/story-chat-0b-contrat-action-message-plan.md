@@ -613,7 +613,7 @@ Ce contrat **n'est PAS additif pour IFFD**, et il ne l'est pas de la même faço
 
 ### Références
 
-- [Source: _bmad-output/implementation-artifacts/sprint-status.yaml:584] — définition de la story, cadence (code-review **unique en fin d'epic**).
+- [Source: _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml:584] — définition de la story, cadence (code-review **unique en fin d'epic**).
 - [Source: ~/.claude/plans/tingly-brewing-cake.md:477-487, 488-493, 544-556] — discipline structurelle à poser avant C2/C7, 9 pièges de duplication, défauts IFFD à ne pas reproduire.
 - [Source: /tmp/zcrud-lexplus/DELTA-LEX.md:52-78, 127-138] — les 9 corrections de lex, leur cause racine unique, le risque n°1 (« porter la richesse sans porter la discipline »).
 - [Source: /tmp/zcrud-lexplus/lex-cycle-vie.md:13-128] — verdict par défaut IFFD, détail des 5 verbes chez lex, hard-delete divergent d'AD-9.
@@ -625,8 +625,8 @@ Ce contrat **n'est PAS additif pour IFFD**, et il ne l'est pas de la même faço
 - [Source: packages/zcrud_core/lib/src/presentation/list/z_batch_action.dart:38-114] — pendant cœur, et pourquoi une convention est « inspirée, jamais importée » (AD-1).
 - [Source: packages/zcrud_study/lib/src/domain/z_flashcard_generation_port.dart:153-164] — forme canonique d'un port `abstract interface class` + `Future<ZResult<…>>`.
 - [Source: packages/zcrud_core/test/domain/chat/z_chat_naming_guard_test.dart:8-64] — patron d'une garde par scan de source (anti-vacuité incluse).
-- [Source: _bmad-output/implementation-artifacts/stories/chat-0-modele-conversation-neutre.md] — story sœur : décisions D1-D9, discipline R3, 25 injections mordantes, baseline 1244 tests.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md] — AD-1, AD-2, AD-4, AD-5, AD-9, AD-10, AD-11, AD-13, AD-15, AD-16.
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-chat/tickets/story-chat-0-modele-conversation-neutre-plan.md] — story sœur : décisions D1-D9, discipline R3, 25 injections mordantes, baseline 1244 tests.
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md] — AD-1, AD-2, AD-4, AD-5, AD-9, AD-10, AD-11, AD-13, AD-15, AD-16.
 
 ## Dev Agent Record
 

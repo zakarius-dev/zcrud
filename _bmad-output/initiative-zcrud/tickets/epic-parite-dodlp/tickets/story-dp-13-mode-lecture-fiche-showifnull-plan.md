@@ -188,7 +188,7 @@ AD-1 (OUT=0, `flutter/services` admis), AD-2/SM-1 (fiche statique, tranche = fro
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_large_field_card.dart] (pattern décorateur Card statique + Semantics/ExcludeSemantics)
 - [Source: packages/zcrud_core/lib/src/presentation/theme/z_theme.dart#30-79] (tokens + fallback dérivé)
 - [Source: packages/zcrud_core/lib/src/presentation/l10n/z_localizations.dart#237] (helper `label()`)
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md] (AD-1/2/10/13/15, FR-26)
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md] (AD-1/2/10/13/15, FR-26)
 
 ## Dev Agent Record
 

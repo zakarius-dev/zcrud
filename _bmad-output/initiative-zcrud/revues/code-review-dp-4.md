@@ -1,6 +1,6 @@
 # Code Review — DP-4 : Champ HTML + `ZHtmlCodec` (parité DODLP, gap B5)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-4-champ-html-codec.md` (7 ACs)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-4-champ-html-codec-plan.md` (7 ACs)
 - **Périmètre revu** : `zcrud_markdown` uniquement
 - **Skill** : `bmad-code-review` (VRAI skill invoqué ; step-file architecture suivie)
 - **Date** : 2026-07-11

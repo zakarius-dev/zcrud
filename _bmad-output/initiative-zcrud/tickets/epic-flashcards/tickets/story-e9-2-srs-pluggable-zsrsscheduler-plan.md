@@ -178,9 +178,9 @@ Tout le nécessaire existe déjà. **Ne pas** réimplémenter, **ne pas** modifi
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E9] — Story E9-2 (`ZRepetitionInfo` séparé ; seule voie `reviewCard()→apply` ; `ZSrsConfig` ; interface remplaçable, FR-17).
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md#FR-17] — SuperMemo-2 par défaut derrière `ZSrsScheduler.apply/simulate` + `ZSrsConfig` ; voie unique `reviewCard()→apply` ; remplaçable sans toucher les modèles.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-9,#AD-10,#AD-4,#AD-14,#AD-3,#AD-1] — SRS séparé, voie unique ; défensif ; extension ; pureté ; codegen ; isolation. `zcrud_flashcard/ # … + ZSrsScheduler` (l.188). Interface FSRS/Leitner prévue (l.253).
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E9] — Story E9-2 (`ZRepetitionInfo` séparé ; seule voie `reviewCard()→apply` ; `ZSrsConfig` ; interface remplaçable, FR-17).
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md#FR-17] — SuperMemo-2 par défaut derrière `ZSrsScheduler.apply/simulate` + `ZSrsConfig` ; voie unique `reviewCard()→apply` ; remplaçable sans toucher les modèles.
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-9,#AD-10,#AD-4,#AD-14,#AD-3,#AD-1] — SRS séparé, voie unique ; défensif ; extension ; pureté ; codegen ; isolation. `zcrud_flashcard/ # … + ZSrsScheduler` (l.188). Interface FSRS/Leitner prévue (l.253).
 - [Source: docs/canonical-schema.md#2.1] — `ZRepetitionInfo` (champs l.62-73) ; `ZSrs`/`Sm2` + `ZSrsConfig` (l.75).
 - [Source: docs/canonical-schema.md#6,#7] — `reviewCard`/`initRepetition` voie unique (l.299) ; merge « map telle quelle », persistance top-level `study_repetitions` (l.305-306).
 - [Source: packages/zcrud_flashcard/lib/src/domain/z_flashcard.dart:93,200,281,293] — patron câblage `extra`/`extension` hors-codegen (E9-1).

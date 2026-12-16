@@ -46,7 +46,7 @@ So that **je peux consommer `zcrud_study` sous Riverpod sans que le kernel ni le
 
 ## Décision d'architecture centrale — AD-24 (égalité profonde AU BINDING)
 
-> **[Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-24]**
+> **[Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-24]**
 > **AD-24** — *une seule* forme `ZStudySessionConfig` (`@ZcrudModel`, persistable, round-trip) vit dans `zcrud_study_kernel`. **L'égalité profonde requise par une family Riverpod (clé de provider) vit DANS LE BINDING `zcrud_riverpod`, jamais dans le kernel/cœur** — le domaine ne connaît pas Riverpod. **Prevents** : les deux formes concurrentes de lex (config persistée simple *vs* value-object riche pour clé Riverpod) rentrant toutes deux dans le cœur.
 
 **Traduction non ambiguë pour le dev (le piège à éviter) :**
@@ -219,9 +219,9 @@ Le kernel a un `==` par valeur **légitime** (forme persistable, round-trip). Ri
 ### References
 
 - [Source: epics-zcrud-study-2026-07-12/epics.md#Epic-ES-10 / Story-ES-10.1] — user story, ACs, FR-S33, dépend d'ES-4..ES-9, package `zcrud_riverpod`, `lib/src/study/*`, égalité profonde au binding.
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-24] — une forme kernel unique ; égalité profonde AU binding ; prevents les deux formes lex.
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-15] — bindings multi-gestionnaire ; code manager-spécifique confiné au binding ; cœur sans gestionnaire d'état.
-- [Source: architecture-zcrud-2026-07-09/architecture.md#AD-1/AD-2/AD-5/AD-6/AD-10] — graphe acyclique CORE OUT=0 ; réactivité Flutter-native ; flux nus + `Either` ; seams throw ; désérialisation défensive.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-24] — une forme kernel unique ; égalité profonde AU binding ; prevents les deux formes lex.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-15] — bindings multi-gestionnaire ; code manager-spécifique confiné au binding ; cœur sans gestionnaire d'état.
+- [Source: architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1/AD-2/AD-5/AD-6/AD-10] — graphe acyclique CORE OUT=0 ; réactivité Flutter-native ; flux nus + `Either` ; seams throw ; désérialisation défensive.
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_study_session_config.dart] — `==`/`hashCode` par valeur existants (7 champs) ; forme persistable unique.
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_study_repository.dart] — port `ZStudyRepository<T>` (`watchAll`/`watch` `Stream<List<T>>`, `save`/`softDelete` `ZResult<T>`).
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_study_session_selector.dart] — primitive PURE de sélection (à réutiliser, ne pas ré-implémenter).

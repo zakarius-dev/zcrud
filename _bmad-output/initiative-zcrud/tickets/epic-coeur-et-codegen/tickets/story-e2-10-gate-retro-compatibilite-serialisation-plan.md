@@ -132,15 +132,15 @@ afin que **la garantie AD-10 « un champ absent/corrompu ne fait JAMAIS échouer
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md#AD-10 — Évolution de schéma additive & désérialisation défensive]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#Story E2-10] (rattachée à E1-3, gate de merge)
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#Story E1-3] (slot/gates CI)
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-10 — Évolution de schéma additive & désérialisation défensive]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#Story E2-10] (rattachée à E1-3, gate de merge)
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#Story E1-3] (slot/gates CI)
 - [Source: scripts/ci/verify_serialization.dart] (branchement stable par tag ; no-op → corpus)
 - [Source: packages/zcrud_generator/test/models/article.dart] + `article.g.dart` (helpers défensifs `_$asStringMap`/`_$decodeModel`/`_$enumFromName`)
 - [Source: packages/zcrud_generator/test/serialization_compat_test.dart] (amorce E2-5, à compléter sans dupliquer)
 - [Source: packages/zcrud_generator/dart_test.yaml] (tag `serialization-compat` déclaré)
 - [Source: packages/zcrud_core/lib/src/domain/registry/zcrud_registry.dart#decode] (voie registre, contrat gelé E2-3)
-- [Source: _bmad-output/implementation-artifacts/stories/code-review-e2-6.md#MEDIUM-1] (décision couvrir codegen / déférer adaptateur E5)
+- [Source: _bmad-output/initiative-zcrud/revues/code-review-e2-6.md#MEDIUM-1] (décision couvrir codegen / déférer adaptateur E5)
 - [Source: CLAUDE.md] (gates CI E2-10↔E1-3 ; désérialisation défensive ; Key Don'ts codegen)
 
 ## Dev Agent Record

@@ -20,7 +20,7 @@ so that **le moteur de merge LWW soit unique (jamais deux conventions in-entité
 
 Périmètre : **verrouiller une convention déjà partiellement en place**, pas en inventer une. `ZSyncMeta` **EXISTE DÉJÀ** dans `zcrud_core` (E5-3) et le merge LWW **s'y appuie déjà**. Cette story (1) **prouve** cette propriété par des tests qui **cassent** si quelqu'un rebranche le merge sur un `T.updatedAt` interne, (2) **corrige un défaut réel** de capture des clés de sync dans `extra`, (3) **déprécie** `ZStudyFolder.updatedAt` en miroir de compat, (4) **consigne** AD-19 + la divergence résiduelle dans la doc d'architecture + memlog.
 
-> **Métadonnées** — Taille : **M** · Statut initial : `backlog` · Parallélisation : **SÉQUENTIELLE** (écrit `zcrud_core` **et** `zcrud_study_kernel` **et** `zcrud_flashcard` → aucun autre workstream en vol). Packages : `zcrud_core` (1 fichier domaine), `zcrud_study_kernel` (1 entité + tests), `zcrud_flashcard` (1 entité + tests), doc `architecture-zcrud-study-2026-07-12/architecture.md` (AD-19) + `.memlog.md`. **Couvre :** FR-S3 · **AD :** **AD-19** (à matérialiser), AD-9, AD-16, AD-10, AD-1, AD-4, AD-5 · **NFR-S3, NFR-S4** · **SM-S6**.
+> **Métadonnées** — Taille : **M** · Statut initial : `backlog` · Parallélisation : **SÉQUENTIELLE** (écrit `zcrud_core` **et** `zcrud_study_kernel` **et** `zcrud_flashcard` → aucun autre workstream en vol). Packages : `zcrud_core` (1 fichier domaine), `zcrud_study_kernel` (1 entité + tests), `zcrud_flashcard` (1 entité + tests), doc `architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` (AD-19) + `.memlog.md`. **Couvre :** FR-S3 · **AD :** **AD-19** (à matérialiser), AD-9, AD-16, AD-10, AD-1, AD-4, AD-5 · **NFR-S3, NFR-S4** · **SM-S6**.
 
 ---
 
@@ -143,7 +143,7 @@ final DateTime? updatedAt;
 
 ### AC1 — Convention consignée : AD-19 matérialisé dans la doc d'architecture + memlog
 
-- `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md` § **AD-19** est **enrichi** d'une sous-section normative reprenant **textuellement** la règle :
+- `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` § **AD-19** est **enrichi** d'une sous-section normative reprenant **textuellement** la règle :
   > « Toute **nouvelle** entité study porte `updated_at` + `is_deleted` **hors-entité** via `ZSyncMeta`. Le merge LWW se fait **TOUJOURS** sur `ZSyncMeta.updated_at`, **JAMAIS** sur un `T.updatedAt` interne. »
 - La sous-section **liste nommément** les entités ES-2 concernées (`ZStudyDocument`, `ZSmartNote`, `ZExam`, `ZFlashcardTag`, `ZDocumentAnnotation`, `ZStudyPodcast`, entités de partage) et **désigne `ZRepetitionInfo` comme exemplaire de référence** (zéro `updatedAt` interne).
 - Elle **documente explicitement la divergence résiduelle** (cf. AC5).
@@ -239,7 +239,7 @@ final DateTime? updatedAt;
   - [x] Vérifier par `git diff` : **aucun** changement dans `packages/zcrud_study_kernel/lib/zcrud_study_kernel.dart` ni dans le bloc `export … hide …` de `packages/zcrud_flashcard/lib/zcrud_flashcard.dart`.
 
 - [x] **T7 — Documentation : AD-19 + memlog** (AC1, AC5)
-  - [x] `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md` § AD-19 (l. 99-102) : ajouter la sous-section normative + **les 4 divergences résiduelles** d'AC5 + le pointeur code (`ZSyncMeta.reservedKeys` = définition machine).
+  - [x] `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` § AD-19 (l. 99-102) : ajouter la sous-section normative + **les 4 divergences résiduelles** d'AC5 + le pointeur code (`ZSyncMeta.reservedKeys` = définition machine).
   - [x] `.memlog.md` du même dossier : entrée ES-1.3 (tranche **OQ #3 / OQ-S2**).
   - [x] Consigner la **dette DW-ES13-1** (cf. § Dette).
 
@@ -290,9 +290,9 @@ final DateTime? updatedAt;
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-19`] (l. 99-102) — règle à matérialiser ; § *Consistency Conventions* (l. 156) — « `ZSyncMeta` hors-entité **universel** ; merge LWW sur `ZSyncMeta.updated_at` ».
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-1.3`] — ACs d'origine, taille M, séquentielle.
-- [Source: `_bmad-output/planning-artifacts/prds/prd-zcrud-study-2026-07-12/prd.md#FR-S3`] (l. 136) — réconciliation OQ canonique #3.
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-19`] (l. 99-102) — règle à matérialiser ; § *Consistency Conventions* (l. 156) — « `ZSyncMeta` hors-entité **universel** ; merge LWW sur `ZSyncMeta.updated_at` ».
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story ES-1.3`] — ACs d'origine, taille M, séquentielle.
+- [Source: `_bmad-output/initiative-zcrud/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md#FR-S3`] (l. 136) — réconciliation OQ canonique #3.
 - [Source: `packages/zcrud_core/lib/src/domain/sync/z_sync_meta.dart:20-79`] — `ZSyncMeta` **existant** (à étendre, jamais à dupliquer).
 - [Source: `packages/zcrud_core/lib/src/domain/sync/z_lww_resolver.dart:86-125`] + [`z_sync_entry.dart:41`] — le merge lit **`meta.updatedAt`**, jamais `T.updatedAt`.
 - [Source: `packages/zcrud_mindmap/lib/src/domain/z_mindmap.dart:68-72`] — précédent hors-entité `_reservedSyncKeys` (patron à généraliser).
@@ -359,8 +359,8 @@ claude-opus-4-8 (skill `bmad-dev-story`).
 - `packages/zcrud_flashcard/test/z_flashcard_test.dart` — groupe « AD-19 : clés de sync hors-entité » (`ZFlashcard`).
 
 **Modifiés (doc)**
-- `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md` — AD-19.1 / AD-19.2.
-- `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/.memlog.md` — entrée ES-1.3.
+- `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` — AD-19.1 / AD-19.2.
+- `_bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/.memlog.md` — entrée ES-1.3.
 
 **NON touchés (invariants d'AC6, vérifié `git diff`)** : `packages/zcrud_study_kernel/lib/zcrud_study_kernel.dart`, la liste `hide` de `packages/zcrud_flashcard/lib/zcrud_flashcard.dart`, `packages/zcrud_flashcard/test/z_kernel_surface_guard_test.dart`, `packages/zcrud_flashcard/test/z_public_surface_test.dart`, `packages/zcrud_flashcard/test/support/fakes.dart`.
 
@@ -378,7 +378,7 @@ As a **développeur intégrateur**,
 I want **une convention unique de métadonnées de sync (`ZSyncMeta` hors-entité) pour toutes les entités study, et l'alignement documenté de `ZStudyFolder`**,
 So that **le moteur de merge LWW soit unique (jamais deux conventions in-entité vs hors-entité incompatibles) avant de figer le canonique**.
 
-> **Métadonnées** — Taille : **M** · Statut : `backlog` · Parallélisation : **SÉQUENTIELLE vis-à-vis d'ES-1.1** (écrit le kernel + doc archi) · Packages/fichiers : `packages/zcrud_study_kernel/lib/src/domain/z_sync_meta.dart` (réexport/alignement depuis `zcrud_core` si déjà présent), `packages/zcrud_study_kernel/lib/src/domain/z_study_folder.dart` (miroir de compat déprécié), section d'architecture `architecture-zcrud-study-2026-07-12/architecture.md` (AD-19) + memlog.
+> **Métadonnées** — Taille : **M** · Statut : `backlog` · Parallélisation : **SÉQUENTIELLE vis-à-vis d'ES-1.1** (écrit le kernel + doc archi) · Packages/fichiers : `packages/zcrud_study_kernel/lib/src/domain/z_sync_meta.dart` (réexport/alignement depuis `zcrud_core` si déjà présent), `packages/zcrud_study_kernel/lib/src/domain/z_study_folder.dart` (miroir de compat déprécié), section d'architecture `architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md` (AD-19) + memlog.
 
 **Acceptance Criteria :**
 

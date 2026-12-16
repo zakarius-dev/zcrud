@@ -180,8 +180,8 @@ Résultats attendus : tous RC=0; le test package affiche au moins 547 tests. `an
 - [Source lecture seule : `/home/zakarius/DEV/iffd/lib/src/presentation/features/flashcards/pages/flashcards_learning_celebration_page.dart:31-39,103-106`]
 - [Source lecture seule : `/home/zakarius/DEV/iffd/lib/src/presentation/features/folders/pages/folders_page.dart:51-66`]
 - [Source lecture seule : `/home/zakarius/DEV/iffd/lib/src/config/themes/app_colors.dart:5-18`]
-- [Source : `_bmad-output/implementation-artifacts/stories/vis-1-tokens-look-couture-degrade.md` — D1, D4, AC4/AC9 et Completion Notes]
-- [Source : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md` — AD-1, AD-2, AD-13, AD-15]
+- [Source : `_bmad-output/initiative-zcrud/tickets/epic-identite-visuelle/tickets/story-vis-1-tokens-look-couture-degrade-plan.md` — D1, D4, AC4/AC9 et Completion Notes]
+- [Source : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` — AD-1, AD-2, AD-13, AD-15]
 
 ## Dev Agent Record
 
@@ -220,14 +220,14 @@ GPT-5 Codex.
 - `example/lib/app.dart`
 - `example/lib/demos/study_session_demo_screen.dart`
 - `example/lib/binding/binding_selector.dart`
-- `_bmad-output/implementation-artifacts/stories/vis-4-celebration-preset-demo.md`
+- `_bmad-output/initiative-zcrud/tickets/epic-identite-visuelle/tickets/story-vis-4-celebration-preset-demo-plan.md`
 
 **À ne pas modifier**
 
 - `packages/zcrud_session/pubspec.yaml`
 - `packages/zcrud_session/lib/src/presentation/z_study_progress_rings.dart`
 - `packages/zcrud_study/lib/src/presentation/z_study_folder_detail.dart` (dette VIS-2)
-- `_bmad-output/implementation-artifacts/sprint-status.yaml`
+- `_bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml`
 - Tout fichier sous `/home/zakarius/DEV/iffd` ou `/home/zakarius/DEV/lex_douane`
 
 ### Change Log

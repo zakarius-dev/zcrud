@@ -1,7 +1,7 @@
 # Code Review — Story E4-2 : Colonnes dérivées du schéma + vues + états UI accessibles
 
 - **Skill** : `bmad-code-review` (invoqué via le tool `Skill`, chemin `/home/zakarius/DEV/zcrud/.claude/skills/bmad-code-review`).
-- **Story** : `_bmad-output/implementation-artifacts/stories/e4-2-colonnes-derivees-vues-etats.md` (10 ACs, statut `review`).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-liste-dynamique/tickets/story-e4-2-colonnes-derivees-vues-etats-plan.md` (10 ACs, statut `review`).
 - **Baseline** : `868438a` (= HEAD ; E4-1 + E4-2 sont dans l'arbre de travail non committé). Revue portée **sur les fichiers E4-2** listés dans le File List de la story.
 - **Mode** : full (Blind Hunter + Edge Case Hunter + Acceptance Auditor joués par le reviewer — subagents non imbriqués dans ce Workflow).
 - **Date** : 2026-07-10.

@@ -10,10 +10,10 @@ phase: "Extension — famille de packages éducatifs"
 language: fr
 grounding:
   - docs/study-integration-inventory.md
-  - _bmad-output/planning-artifacts/briefs/brief-zcrud-study-2026-07-12/brief.md
+  - _bmad-output/initiative-zcrud/brief-zcrud-study-2026-07-12/brief-zcrud-study-2026-07-12.md
 predecessors:
-  - _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md
+  - _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md
 numbering: "FR-S## / UJ-S## / SM-S## / OQ-S## — préfixe -S- pour ne PAS entrer en collision avec les 26 FR du PRD produit (FR-1..FR-26)"
 ---
 
@@ -26,7 +26,7 @@ Ce PRD **étend** le produit `zcrud` pour une nouvelle phase — la famille de p
 
 **Continuité de numérotation (non-négociable).** Le PRD produit occupe déjà `FR-1..FR-26`, `SM-1..SM-6/SM-C1-C2`, `UJ-1..UJ-4`, `OQ-1..OQ-12`. Pour éviter toute collision et rendre la provenance immédiatement lisible en aval, **cette extension utilise un préfixe distinct `-S-`** : exigences `FR-S1..FR-S34`, parcours `UJ-S1..UJ-S4`, métriques `SM-S1..SM-S7`, questions ouvertes `OQ-S1..OQ-S6`. Une référence `FR-S12` est donc sans ambiguïté une exigence de l'extension éducative.
 
-Ce PRD **s'appuie sur** et ne duplique pas : le **Product Brief `zcrud_study`** (`_bmad-output/planning-artifacts/briefs/brief-zcrud-study-2026-07-12/brief.md`), l'**inventaire d'intégration** (`docs/study-integration-inventory.md` — **source of truth factuelle**, Section 0 = décisions verrouillées, §2 modèle canonique, §3 ports, §4 data, §5 UI, §6 seams, §7 graphe, §9 découpage ES-1..ES-11), le **PRD produit** (26 FR) et l'**architecture** (**16 décisions AD-1..AD-16 NON-NÉGOCIABLES**). Les détails exhaustifs vivent dans ces documents ; les FR y renvoient.
+Ce PRD **s'appuie sur** et ne duplique pas : le **Product Brief `zcrud_study`** (`_bmad-output/initiative-zcrud/brief-zcrud-study-2026-07-12/brief-zcrud-study-2026-07-12.md`), l'**inventaire d'intégration** (`docs/study-integration-inventory.md` — **source of truth factuelle**, Section 0 = décisions verrouillées, §2 modèle canonique, §3 ports, §4 data, §5 UI, §6 seams, §7 graphe, §9 découpage ES-1..ES-11), le **PRD produit** (26 FR) et l'**architecture** (**16 décisions AD-1..AD-16 NON-NÉGOCIABLES**). Les détails exhaustifs vivent dans ces documents ; les FR y renvoient.
 
 ## 1. Vision
 

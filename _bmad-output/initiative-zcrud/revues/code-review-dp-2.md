@@ -1,6 +1,6 @@
 # Code Review — DP-2 : `displayCondition` étendu (parité DODLP, gap B3)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-2-displaycondition-etendu.md` (18 ACs)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-2-displaycondition-etendu-plan.md` (18 ACs)
 - **Périmètre revu** : `zcrud_core` uniquement (domaine `z_condition.dart` / `z_condition_evaluator.dart` ; présentation `z_form_controller.dart` / `dynamic_edition.dart` ; tests `z_condition_evaluator_test.dart` (M), `dp2_condition_context_test.dart` (A)).
 - **Mode** : skill réel `bmad-code-review` (workflow disque `.claude/skills/bmad-code-review/steps/*`). Revue adversariale manuelle ciblée (subagents non disponibles en contexte orchestré ; layers Blind Hunter / Edge Case Hunter / Acceptance Auditor exécutés en revue directe).
 - **Date** : 2026-07-11

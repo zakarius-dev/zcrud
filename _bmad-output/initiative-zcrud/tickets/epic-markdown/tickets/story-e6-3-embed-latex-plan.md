@@ -160,14 +160,14 @@ so that **mes contenus riches (articles, cartes) affichent des formules mathéma
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md#E6] — Story E6-3 (insertion/édition/rendu ; `flutter_math_fork` ; formule malformée → repli sûr placeholder, AD-10) ; frontière E6-4 (tableau).
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md#E6] — Story E6-3 (insertion/édition/rendu ; `flutter_math_fork` ; formule malformée → repli sûr placeholder, AD-10) ; frontière E6-4 (tableau).
 - [Source: architecture.md#AD-7] — Delta interne (Quill) + embeds ; round-trip testé (formules) ; controller isolé (AD-2). Stack : `flutter_math_fork (LaTeX)`.
 - [Source: architecture.md#AD-1] — lib de rendu au seul pubspec `zcrud_markdown` ; ne fuit jamais dans `zcrud_core` ; satellite → core uniquement ; acyclicité.
 - [Source: architecture.md#AD-10] — désérialisation/rendu défensif ; embed corrompu → parent jamais cassé ; additif.
 - [Source: architecture.md#AD-2, #AD-13] — chemin chaud granulaire, controller stable ; RTL/a11y (≥48 dp, `Semantics`, directionnel), thème injecté.
 - [Source: packages/zcrud_markdown/lib/src/data/delta_neutral_ops.dart] — traitement embed OPAQUE d'E6-2 (`toDeltaForMarkdown`/`_embedPlaceholder` → `[embed:<type>]`, perte bornée) ; le type `latex` y est capté génériquement.
 - [Source: packages/zcrud_markdown/lib/src/presentation/z_markdown_field.dart] — point d'intégration (config `QuillEditor`/toolbar, chemin chaud `_onQuillChanged`, sync guardée).
-- [Source: _bmad-output/implementation-artifacts/stories/e6-2-zcodec-pluggable.md] — embeds = ops opaques ; HIGH-1 (perte bornée) ; gates isolation/signature ; SM-1 avec codec.
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-markdown/tickets/story-e6-2-zcodec-pluggable-plan.md] — embeds = ops opaques ; HIGH-1 (perte bornée) ; gates isolation/signature ; SM-1 avec codec.
 - [Source: packages/zcrud_markdown/test/flutter_quill_isolation_graph_test.dart, conversion_libs_isolation_graph_test.dart, quill_signature_isolation_test.dart] — patrons de gate à réutiliser (cible `flutter_math_fork`).
 - [Source: packages/zcrud_markdown/test/z_markdown_field_test.dart] — harnais SM-1 (`group('AC2 / SM-1 …')`, 100 frappes, `onInit`/`onBuild`) à réutiliser.
 - [Source: CLAUDE.md] — `zcrud_markdown` = Quill + `ZCodec` + embeds LaTeX/tables ; Key Don'ts (pas de lib lourde dans le cœur, pas de fuite de type, barrel, directionnel).

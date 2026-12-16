@@ -220,11 +220,11 @@ dart run melos run verify;  echo "melos verify  RC=$?"
 - Le binding (ES-9/ES-10) instancie `ZLinearSessionState(queue: …, mode: ZReviewMode.list|cramming)` — **aucun** reviewer à fournir (contraste voulu avec `ZStudySessionEngine`).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-4.3 — L657-673 : `ZLinearSessionState`, ne référence PAS `ZRepetitionStore`, zéro `apply`, garanti par construction]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-23 — L239-242 : runtimes purs, linéaire/examen ne référencent PAS `ZRepetitionStore`, « zéro écriture SM-2 » garanti PAR CONSTRUCTION et testé (aucun `apply` durant une session linéaire)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-2 / AD-1 — Flutter-native ; CORE OUT=0, acyclique]
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#FR-S19 — L52, L123 : Runtimes cramming/liste (`ZLinearSessionState`), zéro écriture SM-2 par construction]
-- [Source: _bmad-output/implementation-artifacts/stories/es-4-2-runtime-session-srs-cycle.md — socle zcrud_session livré ; distinction voie-unique (cycle) vs zéro-voie (linéaire)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Story-ES-4.3 — L657-673 : `ZLinearSessionState`, ne référence PAS `ZRepetitionStore`, zéro `apply`, garanti par construction]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-23 — L239-242 : runtimes purs, linéaire/examen ne référencent PAS `ZRepetitionStore`, « zéro écriture SM-2 » garanti PAR CONSTRUCTION et testé (aucun `apply` durant une session linéaire)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-2 / AD-1 — Flutter-native ; CORE OUT=0, acyclique]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#FR-S19 — L52, L123 : Runtimes cramming/liste (`ZLinearSessionState`), zéro écriture SM-2 par construction]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-session-et-srs/tickets/story-es-4-2-runtime-session-srs-cycle-plan.md — socle zcrud_session livré ; distinction voie-unique (cycle) vs zéro-voie (linéaire)]
 - [Source: packages/zcrud_session/lib/src/domain/z_session_item.dart#L16-L50 — ZSessionItem neutre (réutilisé)]
 - [Source: packages/zcrud_session/lib/src/domain/z_session_state.dart#L23-L135 — ZSessionState immuable value-object (réutilisé comme snapshot)]
 - [Source: packages/zcrud_session/lib/src/domain/z_study_session_engine.dart#L40-L50 — kLapseOffsetSoft/Hard/SoftMaxQuality (réutilisés) ; L115-215 ZStudySessionEngine (NON modifié, détient un seam = contraste)]

@@ -66,4 +66,4 @@ Aucun finding HIGH / MAJEUR / MEDIUM. Aucune violation AD-1/AD-2/AD-3/AD-10/AD-1
 
 Les LOW sont optionnels (CLAUDE.md) : corrigeables si triviaux (LOW-C1 = ~5 lignes), sinon consignés. Aucun blocage vers `done`.
 
-**Rapport** : `_bmad-output/implementation-artifacts/stories/code-review-mineurs.md`
+**Rapport** : `_bmad-output/initiative-zcrud/revues/code-review-mineurs.md`

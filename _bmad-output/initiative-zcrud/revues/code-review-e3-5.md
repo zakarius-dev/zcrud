@@ -1,6 +1,6 @@
 # Code Review — E3-5 · Stepper multi-étapes (même `ZFormController`)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/e3-5-stepper-multi-etapes.md` (14 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-edition-granulaire/tickets/story-e3-5-stepper-multi-etapes-plan.md` (14 ACs, statut `review`)
 - **Baseline** : `acc6a213` (frontmatter story) · **Reviewé** : arbre de travail (fichiers E3-5 non suivis)
 - **Skill** : `bmad-code-review` (chemin pris : **skill Skill()** puis exécution disque `.claude/skills/bmad-code-review/steps/*` — architecture step-file). Revue autonome (sous-agent) : les 3 couches adversariales — **Blind Hunter**, **Edge Case Hunter**, **Acceptance Auditor** — exécutées inline (pas de HALT humain).
 - **Date** : 2026-07-10

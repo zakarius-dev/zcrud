@@ -355,10 +355,10 @@ compteurs sont la borne concrète** ; consigner la mesure (AC8).
 
 ### References
 
-- [Source: epics.md#Story 1.10] (`_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md` l.507-529)
-- [Source: brief.md#Critères de succès n°2] (`_bmad-output/planning-artifacts/briefs/brief-zcrud-study-ui-2026-07-16/brief.md` l.130-134)
-- [Source: ARCHITECTURE-SPINE.md#AD-34/AD-35/AD-36, AD-2/AD-15, AD-10, AD-13] (`.../architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md`)
-- [Source: prd.md#NFR-SU9] (`.../prd-zcrud-study-ui-2026-07-16/prd.md` l.202) + rubric (NFR-SU9 adjectival, borne = compteurs de rebuilds)
+- [Source: epics.md#Story 1.10] (`_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md` l.507-529)
+- [Source: brief.md#Critères de succès n°2] (`_bmad-output/initiative-zcrud/brief-zcrud-study-ui-2026-07-16/brief-zcrud-study-ui-2026-07-16.md` l.130-134)
+- [Source: ARCHITECTURE-SPINE.md#AD-34/AD-35/AD-36, AD-2/AD-15, AD-10, AD-13] (`.../../../architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md`)
+- [Source: prd.md#NFR-SU9] (`.../../../prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md` l.202) + rubric (NFR-SU9 adjectival, borne = compteurs de rebuilds)
 - [Source: code-review-su-4.md] D1 (`RangeError` file qui rétrécit / `key` d'identité), D2 (association par identité), D8 (`onStackEnd` atteignable)
 - [Source: code-review-su-7.md] deux listes parallèles (`ZSessionItem` IDs seuls), assérer le NOMBRE
 - [Source: code-review-su-8.md] `didUpdateWidget` resync (queue périmée), hôte-jouet ≠ hôte correct

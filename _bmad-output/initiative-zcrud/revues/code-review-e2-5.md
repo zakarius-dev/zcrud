@@ -1,6 +1,6 @@
 # Code-review adversariale — Story E2-5 (Générateur build_runner, cœur codegen AD-3 + défensif AD-10)
 
-- **Story :** `_bmad-output/implementation-artifacts/stories/e2-5-generateur-build-runner.md`
+- **Story :** `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-5-generateur-build-runner-plan.md`
 - **Statut à l'entrée :** `review` — 11 ACs, baseline `8f2875559aee498774eca8590744e816f8a5c93f`
 - **Chemin skill pris :** tool `Skill(bmad-code-review)` chargé OK (step-file architecture `.claude/skills/bmad-code-review/steps/step-01..02`). Mode subagent autonome : cible déjà spécifiée (story + baseline + spec), pas de HALT interactif. Couches jouées mentalement : Blind Hunter (correctness), Edge-Case Hunter (AD-10/corruption), Acceptance Auditor (11 ACs).
 - **Date :** 2026-07-09

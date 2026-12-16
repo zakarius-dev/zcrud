@@ -11,12 +11,12 @@ created: '2026-07-12'
 updated: '2026-07-12'
 binds: [FR-S1, FR-S2, FR-S3, FR-S4, FR-S5, FR-S6, FR-S7, FR-S8, FR-S9, FR-S10, FR-S11, FR-S12, FR-S13, FR-S14, FR-S15, FR-S16, FR-S17, FR-S18, FR-S19, FR-S20, FR-S21, FR-S22, FR-S23, FR-S24, FR-S25, FR-S26, FR-S27, FR-S28, FR-S29, FR-S30, FR-S31, FR-S32, FR-S33, FR-S34, AD-1, AD-2, AD-3, AD-4, AD-5, AD-6, AD-7, AD-8, AD-9, AD-10, AD-11, AD-12, AD-13, AD-14, AD-15, AD-16]
 sources:
-  - _bmad-output/planning-artifacts/prds/prd-zcrud-study-2026-07-12/prd.md
-  - _bmad-output/planning-artifacts/briefs/brief-zcrud-study-2026-07-12/brief.md
+  - _bmad-output/initiative-zcrud/prd-zcrud-study-2026-07-12/prd-zcrud-study-2026-07-12.md
+  - _bmad-output/initiative-zcrud/brief-zcrud-study-2026-07-12/brief-zcrud-study-2026-07-12.md
   - docs/study-integration-inventory.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md
 companions:
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md
 ---
 
 # Architecture Spine — zcrud_study (extension éducative)

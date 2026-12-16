@@ -17,7 +17,7 @@ satellites, mécanique du fork `awesome_select`) et à l'auteur des **epics/stor
 le comment** (les choix de packages/adaptateurs concrets relèvent de l'architecture et sont capturés
 en `addendum.md`). Il est **dérivé 1:1** de la matrice de reconnaissance
 `docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md` (LA base des FR de parité) et
-du brief `_bmad-output/planning-artifacts/briefs/brief-zcrud-form-parity-2026-07-18/brief.md`. Chaque
+du brief `_bmad-output/initiative-zcrud/brief-zcrud-form-parity-2026-07-18/brief-zcrud-form-parity-2026-07-18.md`. Chaque
 FR référence l'item de matrice qu'il couvre et porte un **marquage de phase** (MVP / Média-rich /
 Finitions). Les invariants d'architecture (16 AD, `CLAUDE.md`) sont traités en **NFR transverses**
 (§ Cross-Cutting NFRs), pas répétés par FR. Produit en mode **non-interactif** : chaque arbitrage non
@@ -672,12 +672,12 @@ théorique. Prouver la parité maintenant débloque la première adoption réell
 
 ## Références (source of truth)
 
-- Brief : `_bmad-output/planning-artifacts/briefs/brief-zcrud-form-parity-2026-07-18/brief.md`.
+- Brief : `_bmad-output/initiative-zcrud/brief-zcrud-form-parity-2026-07-18/brief-zcrud-form-parity-2026-07-18.md`.
 - Matrice champ×package (base des FR) :
   `docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md` (+ `STUDY.md`,
   `NEXT-ITERATION-SCOPE.md`, 13 rapports de lentille).
 - Architecture (16 AD) :
-  `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md`.
+  `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md`.
 - Enum des champs :
   `packages/zcrud_core/lib/src/domain/edition/edition_field_type.dart` (40 valeurs).
 - Référence DODLP (lecture seule) : `dodlp-otr/lib/modules/data_crud/`.

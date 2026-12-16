@@ -146,11 +146,11 @@ Si un `*.g.dart` de `packages/*/lib/` change (non attendu — cf. D1), il est **
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Epic-5 · #Story-5.1]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-form-parity-2026-07-18/ARCHITECTURE-SPINE.md#AD-52 · #AD-53 · #Direction-de-dépendance]
-- [Source: _bmad-output/planning-artifacts/prds/prd-zcrud-form-parity-2026-07-18/prd.md#FR-13 · #FR-34 · #FR-35 · #FR-36]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md#Epic-5 · #Story-5.1]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md#AD-52 · #AD-53 · #Direction-de-dépendance]
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-form-parity-2026-07-18/prd-zcrud-form-parity-2026-07-18.md#FR-13 · #FR-34 · #FR-35 · #FR-36]
 - [Source: docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md (rows 14 · 15 · 15b ; P4 ; §180)]
-- [Source: _bmad-output/implementation-artifacts/stories/fp-1-1-seams-types-coeur-mvp.md (patron d'ajout de type)]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-fondations-formulaire/tickets/story-fp-1-1-seams-types-coeur-mvp-plan.md (patron d'ajout de type)]
 - [Source: packages/zcrud_core/lib/src/domain/edition/edition_field_type.dart]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/edition_field_family.dart]
 - [Source: packages/zcrud_core/lib/src/presentation/edition/z_field_widget.dart]
@@ -208,8 +208,8 @@ Opus 4.8 (1M) — dev-story (skill `bmad-dev-story`, exécution disque).
 
 - `packages/zcrud_core/lib/src/presentation/edition/families/z_sub_list_field_widget.dart` (UPDATE — **MED-1** : retrait de `label:` sur les 3 `Semantics(container:)` inline/compact/tags — le `Text` visible porte déjà le nom de section, évite la double annonce du lecteur d'écran ; **MED-2** : `materialTapTargetSize: MaterialTapTargetSize.padded` épinglé sur l'`InputChip` du mode tags — cible ≥ 48 dp indépendante du thème)
 - `packages/zcrud_core/test/presentation/edition/fp_5_1_tags_mode_test.dart` (UPDATE — 2 tests porteurs : MED-1 canal sémantique `find.bySemanticsLabel('Items') == 1`, MED-2 `getSize(InputChip).height >= 48` sous `ThemeData(materialTapTargetSize: shrinkWrap)`)
-- `_bmad-output/implementation-artifacts/stories/fp-5-1-additions-coeur-finitions.md` (UPDATE prose — LOW-3 AC-A3 `editableTable`/`List<Map>` non supporté par le générateur ; LOW-4 diff générateur = dateRange/fp-1-1, non fp-4-x)
-- `_bmad-output/implementation-artifacts/stories/code-review-fp-5-1.md` (NEW — rapport de revue : finding × statut × preuve)
+- `_bmad-output/initiative-zcrud/tickets/epic-finitions-formulaire/tickets/story-fp-5-1-additions-coeur-finitions-plan.md` (UPDATE prose — LOW-3 AC-A3 `editableTable`/`List<Map>` non supporté par le générateur ; LOW-4 diff générateur = dateRange/fp-1-1, non fp-4-x)
+- `_bmad-output/initiative-zcrud/revues/code-review-fp-5-1.md` (NEW — rapport de revue : finding × statut × preuve)
 
 ### Code Review Record (fp-5-1)
 

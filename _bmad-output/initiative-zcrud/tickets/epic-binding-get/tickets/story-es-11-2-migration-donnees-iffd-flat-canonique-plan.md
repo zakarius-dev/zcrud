@@ -65,7 +65,7 @@ Une migration de corpus RÉEL est **ré-exécutée** (reprise après interruptio
 
 ## Décisions d'architecture centrales
 
-> **[Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-27, #AD-19, #AD-10 ; architecture-zcrud-2026-07-09#AD-1/AD-5 ; stories/epic-es-9-retrospective.md#R26 ; stories/epic-es-10-retrospective.md#R27.4/R28]**
+> **[Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-27, #AD-19, #AD-10 ; architecture-zcrud-2026-07-09#AD-1/AD-5 ; stories/epic-es-9-retrospective.md#R26 ; stories/epic-es-10-retrospective.md#R27.4/R28]**
 
 ### AD-27 — mapping legacy dans l'ADAPTER, jamais dans le domaine ; `ZSyncMeta` additif ; migration = CHANTIER prouvé sans perte
 Le mapping bidirectionnel snake↔camelCase et la restructuration flat→canonique vivent **EXCLUSIVEMENT** dans `zcrud_firestore` (jamais dans le kernel/entités). L'ajout de `ZSyncMeta` est **additif rétro-compatible** (un doc legacy sans méta se lit sur des défauts sûrs). La restructuration flat→canonique est un **chantier explicite** (pas un renommage), prouvé **sans perte** ; **gate CI** de désérialisation défensive sur corpus legacy. ⇒ `ZLegacyStudyMigrator` vit dans `zcrud_firestore`, signature **`Map<String,dynamic>` UNIQUEMENT** (AD-5 : aucun `Timestamp`/`Query`/`FirebaseException` dans une signature publique).
@@ -255,10 +255,10 @@ Un champ legacy absent/corrompu/mal typé ⇒ **défaut sûr**, jamais d'excepti
 ### References
 
 - [Source: epics-zcrud-study-2026-07-12/epics.md#Epic-ES-11 / Story-ES-11.2] — FR-S34 (migration IFFD flat→canonique + `ZSyncMeta` additif), dépend d'ES-10/ES-11.1, mapping camelCase↔snake **uniquement** dans le codec `zcrud_firestore` (AD-20/AD-27).
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-27] — migration flat→canonique = chantier explicite prouvé **sans perte** ; mapping dans l'adapter, jamais le domaine ; `ZSyncMeta` additif rétro-compatible ; gate CI corpus legacy défensif.
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#AD-19] — `ZSyncMeta` hors-entité universel ; merge LWW sur `updated_at` ; `is_deleted` extrait hors-corps.
-- [Source: architecture-zcrud-2026-07-09/architecture.md#AD-10/AD-5/AD-1] — désérialisation défensive (jamais de throw) ; domaine backend-agnostique (aucun type `cloud_firestore` en signature) ; graphe acyclique CORE OUT=0.
-- [Source: architecture-zcrud-study-2026-07-12/architecture.md#Dettes / DW-ES22-2] — mapping legacy IFFD (camelCase, `Timestamp`, `audioText`, `subjectId`/`creatorId`, `audioTextHash:int`) dû à l'adapter (ES-3.5/ES-11.2), jamais au domaine.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-27] — migration flat→canonique = chantier explicite prouvé **sans perte** ; mapping dans l'adapter, jamais le domaine ; `ZSyncMeta` additif rétro-compatible ; gate CI corpus legacy défensif.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-19] — `ZSyncMeta` hors-entité universel ; merge LWW sur `updated_at` ; `is_deleted` extrait hors-corps.
+- [Source: architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-10/AD-5/AD-1] — désérialisation défensive (jamais de throw) ; domaine backend-agnostique (aucun type `cloud_firestore` en signature) ; graphe acyclique CORE OUT=0.
+- [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#Dettes / DW-ES22-2] — mapping legacy IFFD (camelCase, `Timestamp`, `audioText`, `subjectId`/`creatorId`, `audioTextHash:int`) dû à l'adapter (ES-3.5/ES-11.2), jamais au domaine.
 - [Source: epic-es-9-retrospective.md#R26] — préservation exacte du contenu métier ; un mapping qui droppe un champ doit rougir (census discriminant, pas existence).
 - [Source: epic-es-10-retrospective.md#R27.4/R28] — le verrou vise le symbole public consommé ; l'adapter/migrateur reste générique (aucune entité).
 - [Source: packages/zcrud_firestore/lib/src/data/z_study_codec.dart] — `ZStudyLegacyCodec` (ES-3.5) : `toCanonical`/`toLegacy`/`mapDocumentStatus`/`camelToSnake`/`snakeToCamel` — brique par-document à COMPOSER (TRAP idempotence `status` documenté).

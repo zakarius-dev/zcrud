@@ -637,12 +637,12 @@ verte = le test est **décoratif** ⇒ corriger le **test**, jamais l'AC.
 
 ### References
 
-- [Source: `_bmad-output/planning-artifacts/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.5`]
-- [Source: `_bmad-output/planning-artifacts/prds/prd-zcrud-study-ui-2026-07-16/prd.md#FR-SU8, FR-SU9, §4 Glossaire, NFR-SU3/4/5/7`]
-- [Source: `_bmad-output/planning-artifacts/architecture/architecture-zcrud-study-ui-2026-07-16/ARCHITECTURE-SPINE.md#AD-46, AD-10, AD-13, AD-1/AD-8, Conventions`]
-- [Source: `_bmad-output/implementation-artifacts/stories/su-4-pile-swipeable-modes.md#AC10, AC12, arbitrages A6/A7`]
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-su-4.md#D1, D2, D3, D6`]
-- [Source: `_bmad-output/implementation-artifacts/stories/code-review-su-3.md#D8`]
+- [Source: `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.5`]
+- [Source: `_bmad-output/initiative-zcrud/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU8, FR-SU9, §4 Glossaire, NFR-SU3/4/5/7`]
+- [Source: `_bmad-output/initiative-zcrud/architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-46, AD-10, AD-13, AD-1/AD-8, Conventions`]
+- [Source: `_bmad-output/initiative-zcrud/tickets/epic-interface-etude/tickets/story-su-4-pile-swipeable-modes-plan.md#AC10, AC12, arbitrages A6/A7`]
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-su-4.md#D1, D2, D3, D6`]
+- [Source: `_bmad-output/initiative-zcrud/revues/code-review-su-3.md#D8`]
 - [Source: `~/.pub-cache/hosted/pub.dev/confetti-0.8.0/lib/src/confetti.dart`, `lib/src/particle.dart:153-180`, `lib/src/constants.dart`]
 - [Source: `docs/parity-study-ui-2026-07-16/annexes/iffd_flashcards.md` — best-of-breed : trophée animé, stats, confettis, cercles animés]
 - [Source: `CLAUDE.md` — cycle BMAD strict, vérif verte, Key Don'ts]

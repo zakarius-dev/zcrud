@@ -2,7 +2,7 @@
 
 - **Skill invoqué** : `bmad-code-review` (tool `Skill`, chargé — architecture step-file, steps 01→04 suivis pour la méthodologie de triage).
 - **Chemin pris** : Skill réel (pas de fallback disque).
-- **Story sous revue** : `_bmad-output/implementation-artifacts/stories/e1-1-workspace-melos-resolution-workspace.md` (9 ACs).
+- **Story sous revue** : `_bmad-output/initiative-zcrud/tickets/epic-fondations-monorepo/tickets/story-e1-1-workspace-melos-resolution-workspace-plan.md` (9 ACs).
 - **Statut courant** : `review`.
 - **Baseline diff** : `baseline_commit: 8f2875559aee498774eca8590744e816f8a5c93f` (fichiers non suivis créés par dev-story E1-1).
 - **Mode de revue** : `full` (spec fournie → couche Acceptance Auditor active).

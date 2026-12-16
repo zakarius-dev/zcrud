@@ -11,8 +11,8 @@ created: '2026-07-16'
 updated: '2026-07-16'
 binds: [AD-1, AD-2, AD-4, AD-6, AD-8, AD-9, AD-10, AD-13, AD-15, AD-19, AD-21, AD-22, AD-23, AD-24, AD-28, AD-29, AD-32]
 sources:
-  - _bmad-output/planning-artifacts/prds/prd-zcrud-study-ui-2026-07-16/prd.md
-  - _bmad-output/planning-artifacts/briefs/brief-zcrud-study-ui-2026-07-16/brief.md
+  - _bmad-output/initiative-zcrud/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md
+  - _bmad-output/initiative-zcrud/brief-zcrud-study-ui-2026-07-16/brief-zcrud-study-ui-2026-07-16.md
   - docs/parity-study-ui-2026-07-16/rapport.md
 companions: []
 ---

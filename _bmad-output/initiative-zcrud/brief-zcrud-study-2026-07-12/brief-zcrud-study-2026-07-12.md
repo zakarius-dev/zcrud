@@ -9,15 +9,15 @@ project: zcrud
 phase: "Extension — famille de packages éducatifs"
 grounding: docs/study-integration-inventory.md
 predecessors:
-  - _bmad-output/planning-artifacts/briefs/brief-zcrud-2026-07-09/brief.md
-  - _bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md
-  - _bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md
+  - _bmad-output/initiative-zcrud/brief-zcrud-2026-07-09/brief-zcrud-2026-07-09.md
+  - _bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md
+  - _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md
 language: fr
 ---
 
 # Product Brief : zcrud_study (famille de packages éducatifs)
 
-> **Nature de ce document.** Ce brief ouvre une **nouvelle phase** du produit `zcrud`, pas un nouveau produit. Il **étend** — sans le refaire — le socle planifié dans le [brief initial](../brief-zcrud-2026-07-09/brief.md), le [PRD (26 FR)](../../prds/prd-zcrud-2026-07-09/prd.md) et l'[architecture (16 AD non-négociables)](../../architecture/architecture-zcrud-2026-07-09/architecture.md). Sa source de vérité factuelle est [`docs/study-integration-inventory.md`](../../../../docs/study-integration-inventory.md), dont la **Section 0 (décisions verrouillées)** prime et structure ce qui suit.
+> **Nature de ce document.** Ce brief ouvre une **nouvelle phase** du produit `zcrud`, pas un nouveau produit. Il **étend** — sans le refaire — le socle planifié dans le [brief initial](../brief-zcrud-2026-07-09/brief-zcrud-2026-07-09.md), le [PRD (26 FR)](../prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md) et l'[architecture (16 AD non-négociables)](../architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md). Sa source de vérité factuelle est [`docs/study-integration-inventory.md`](../../../docs/study-integration-inventory.md), dont la **Section 0 (décisions verrouillées)** prime et structure ce qui suit.
 
 ## Résumé exécutif
 
@@ -123,7 +123,7 @@ Ce que la solution **réutilise sans reconstruire** (déjà livré et conforme A
 
 ## Séquencement (rappel)
 
-Le découpage BMAD détaillé (11 epics ES-1..ES-11, du kernel jusqu'aux bindings) est porté par [l'inventaire d'intégration, §9](../../../../docs/study-integration-inventory.md). Tête de file **non-négociable** : la story de remontée de `ZStudyFolder` (option A) avec preuve d'acyclicité et non-régression E9. Séquentiel par défaut sur le domaine (`zcrud_study` est le seul point de contact) ; parallélisation seulement à fichiers disjoints (3 max).
+Le découpage BMAD détaillé (11 epics ES-1..ES-11, du kernel jusqu'aux bindings) est porté par [l'inventaire d'intégration, §9](../../../docs/study-integration-inventory.md). Tête de file **non-négociable** : la story de remontée de `ZStudyFolder` (option A) avec preuve d'acyclicité et non-régression E9. Séquentiel par défaut sur le domaine (`zcrud_study` est le seul point de contact) ; parallélisation seulement à fichiers disjoints (3 max).
 
 ## Vision
 
@@ -133,7 +133,7 @@ Le découpage BMAD détaillé (11 epics ES-1..ES-11, du kernel jusqu'aux binding
 
 ## Décisions verrouillées (Zakarius, 2026-07-12)
 
-_Reprises de la Section 0 de [`docs/study-integration-inventory.md`](../../../../docs/study-integration-inventory.md) ; elles priment sur les recommandations « option B / v1.x » de la synthèse d'inventaire et gouvernent ce brief._
+_Reprises de la Section 0 de [`docs/study-integration-inventory.md`](../../../docs/study-integration-inventory.md) ; elles priment sur les recommandations « option B / v1.x » de la synthèse d'inventaire et gouvernent ce brief._
 
 1. **Décomposition FINE multi-packages** (kernel bas-niveau + note/document/session/exam + orchestration) plutôt qu'un `zcrud_study` monolithique.
 2. **`ZStudyFolder` — OPTION A** : remonté de `zcrud_flashcard` vers `zcrud_study_kernel` ; `zcrud_flashcard` (E9) refactoré pour en dépendre ; story de tête avec preuve d'acyclicité repo-wide et non-régression E9.
@@ -142,4 +142,4 @@ _Reprises de la Section 0 de [`docs/study-integration-inventory.md`](../../../..
 
 ## Contraintes gouvernantes
 
-Les **16 décisions d'architecture (AD-1..AD-16)** de l'[architecture zcrud](../../architecture/architecture-zcrud-2026-07-09/architecture.md) sont **non-négociables** et s'appliquent intégralement à chaque package et chaque story : direction de dépendance acyclique (AD-1), réactivité Flutter-native sans gestionnaire d'état dans le cœur (AD-2/AD-15), codegen sans `reflectable` ni `freezed` imposé (AD-3), extensibilité par `ZExtension`/`extra`/registres (AD-4), erreurs `Either<ZFailure, T>` et domaine backend-agnostique (AD-5/AD-11/AD-16), rich-text `ZCodec` et liste `ZListRenderer` (AD-7/AD-8), offline-first LWW + `ZSyncMeta` hors-entité (AD-9), désérialisation défensive additive (AD-10), a11y et RTL directionnels (AD-13).
+Les **16 décisions d'architecture (AD-1..AD-16)** de l'[architecture zcrud](../architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md) sont **non-négociables** et s'appliquent intégralement à chaque package et chaque story : direction de dépendance acyclique (AD-1), réactivité Flutter-native sans gestionnaire d'état dans le cœur (AD-2/AD-15), codegen sans `reflectable` ni `freezed` imposé (AD-3), extensibilité par `ZExtension`/`extra`/registres (AD-4), erreurs `Either<ZFailure, T>` et domaine backend-agnostique (AD-5/AD-11/AD-16), rich-text `ZCodec` et liste `ZListRenderer` (AD-7/AD-8), offline-first LWW + `ZSyncMeta` hors-entité (AD-9), désérialisation défensive additive (AD-10), a11y et RTL directionnels (AD-13).

@@ -3,7 +3,7 @@
 - **Skill** : `bmad-code-review` (invoqué via le tool `Skill`, chemin pris = **skill réel**, step-file architecture `.claude/skills/bmad-code-review/steps/step-01..04`).
 - **Date** : 2026-07-09
 - **Reviewer** : agent BMAD adversarial (effort high)
-- **Story** : `_bmad-output/implementation-artifacts/stories/e2-3-registre-extensibilite.md` (12 ACs, statut `review`)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-coeur-et-codegen/tickets/story-e2-3-registre-extensibilite-plan.md` (12 ACs, statut `review`)
 - **Baseline** : `8f2875559aee498774eca8590744e816f8a5c93f` — fichiers **tous nouveaux** (untracked) sous `packages/zcrud_core/`
 - **Mode** : `full` (spec fournie)
 - **Verdict** : **APPROVED** ✅ (0 HIGH, 0 MAJEUR, 0 MEDIUM ; 3 LOW/nits)

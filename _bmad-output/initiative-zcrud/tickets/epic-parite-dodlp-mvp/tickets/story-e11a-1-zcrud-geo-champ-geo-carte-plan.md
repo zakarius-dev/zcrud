@@ -157,7 +157,7 @@ Le cœur pose déjà `ValueKey(field.name)` (assembleur `DynamicEdition`) et sce
 
 ### References
 
-- [Source: epics.md#E11a — Story E11a-1] (`_bmad-output/planning-artifacts/epics/.../epics.md` l. 111-116) — `ZGeoShape` + champ géo/carte ; modèle agnostique SDK ; aucune clé dans le package ; adaptateur Google **ou** OSM.
+- [Source: epics.md#E11a — Story E11a-1] (`_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-2026-07-09/epics.md` l. 111-116) — `ZGeoShape` + champ géo/carte ; modèle agnostique SDK ; aucune clé dans le package ; adaptateur Google **ou** OSM.
 - [Source: architecture.md#AD-1] l. 57-60 — direction de dépendance acyclique ; SDK carte confiné.
 - [Source: architecture.md#AD-2] l. 62-65 — rebuilds granulaires, contrôleur stable.
 - [Source: architecture.md#AD-4] l. 71-75 — extension par registre injecté (jamais singleton statique).

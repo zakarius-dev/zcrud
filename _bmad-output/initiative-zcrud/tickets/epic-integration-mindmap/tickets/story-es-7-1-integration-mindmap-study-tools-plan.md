@@ -268,9 +268,9 @@ Pour chaque AC load-bearing, l'injection **fidèle** de la panne + preuve de rou
 - Variance : première arête `zcrud_study → zcrud_mindmap` (attendue par AD-17/AD-28 ; documentée au pubspec).
 
 ### References
-- [Source: _bmad-output/planning-artifacts/epics/epics-zcrud-study-2026-07-12/epics.md#Epic-ES-7 (l.841-880)]
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-zcrud-study-2026-07-12/architecture.md#AD-1, #AD-2, #AD-4, #AD-13, #AD-25, #AD-28, #DW-ES22-5]
-- [Source: _bmad-output/implementation-artifacts/stories/epic-es-6-retrospective.md#R20, #R21, #R22, §7 (décisions verrouillées ES-7+)]
+- [Source: _bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-study-2026-07-12/epics.md#Epic-ES-7 (l.841-880)]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-1, #AD-2, #AD-4, #AD-13, #AD-25, #AD-28, #DW-ES22-5]
+- [Source: _bmad-output/initiative-zcrud/tickets/epic-notes-markdown/epic-notes-markdown-retrospective.md#R20, #R21, #R22, §7 (décisions verrouillées ES-7+)]
 - [Source: packages/zcrud_mindmap/lib/zcrud_mindmap.dart ; z_mindmap_view.dart ; z_mindmap_outline_controller.dart ; z_mindmap_outline_editor.dart]
 - [Source: packages/zcrud_study/lib/src/presentation/z_study_tools_page.dart ; z_sectioned_study_layout.dart ; z_study_tools_section_spec.dart ; z_feature_availability.dart]
 

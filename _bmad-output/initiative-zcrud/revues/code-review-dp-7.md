@@ -1,7 +1,7 @@
 # Code Review — DP-7 : Barre d'outils éditeur geo (`ZGeoEditorToolbarConfig`, gap B9)
 
 - **Mode d'exécution** : skill réel `bmad-code-review` invoqué (step-file architecture) ; revue adversariale menée en session (sous-agents non disponibles dans ce contexte → couches Blind Hunter / Edge Case Hunter / Acceptance Auditor jouées en direct par le reviewer, comme prévu par le fallback du step-02).
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-7-geo-editor-toolbar.md` (11 ACs).
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-7-geo-editor-toolbar-plan.md` (11 ACs).
 - **Baseline** : `1bcae2a` (frontmatter story).
 - **Périmètre** : fichiers DP-7 sous `packages/zcrud_geo/` uniquement. Autres packages (DP-1/3/8/11 en vol) exclus. Aucun fichier DODLP modifié (lecture seule pour vérif parité).
 

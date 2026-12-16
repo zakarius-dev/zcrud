@@ -1,6 +1,6 @@
 # Code Review — DP-9 : `ZStepperConfig` + steppers imbriqués (parité DODLP, gap B11)
 
-- **Story** : `_bmad-output/implementation-artifacts/stories/dp-9-stepperconfig-imbrique.md` (18 ACs)
+- **Story** : `_bmad-output/initiative-zcrud/tickets/epic-parite-dodlp/tickets/story-dp-9-stepperconfig-imbrique-plan.md` (18 ACs)
 - **Périmètre revu** : `zcrud_core` uniquement.
 - **Mode** : revue adversariale ciblée (skill `bmad-code-review`, layers fusionnés en revue directe — subagents non lancés en contexte mono-agent non-interactif).
 - **Date** : 2026-07-11
