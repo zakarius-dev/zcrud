@@ -246,3 +246,7 @@ claude-opus-4-8 (skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e11a-1-zcrud-geo-champ-geo-carte
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e11a-1](../../../revues/code-review-e11a-1.md)

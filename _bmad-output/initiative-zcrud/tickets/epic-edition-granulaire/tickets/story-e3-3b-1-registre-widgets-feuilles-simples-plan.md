@@ -3,6 +3,7 @@ ticket: "3b1"
 status: "done"
 type: "feature"
 v6_key: "e3-3b-1-registre-widgets-feuilles-simples"
+baseline_revision: "acc6a2138a437fd3d1c53886246fa3340c0b540f"
 v6_status: "done"
 ---
 
@@ -10,7 +11,7 @@ v6_status: "done"
 
 Aucun dossier individuel v6. État repris du sprint archivé.
 
-Dossier commun — _bmad-output/initiative-zcrud/revues/e3-3b-familles-avancees-sous-listes.md
+[Dossier de réalisation commun aux trois sous-stories](../../../revues/e3-3b-familles-avancees-sous-listes.md). Révision initiale du lot `acc6a2138a437fd3d1c53886246fa3340c0b540f`.
 
 ## Critères issus du découpage initial
 
@@ -23,3 +24,7 @@ Dossier commun — _bmad-output/initiative-zcrud/revues/e3-3b-familles-avancees-
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e3-3b-1-registre-widgets-feuilles-simples
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e3-3b-1](../../../revues/code-review-e3-3b-1.md)

@@ -291,3 +291,7 @@ So that **afficher boutons qualité + intervalle prévisionnel et anneaux de pro
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-4-5-widgets-qualite-progression
 
 Exigences locales — R5.
+
+## Rapports de revue
+
+- [code-review-es-4-5](../../../revues/code-review-es-4-5.md)

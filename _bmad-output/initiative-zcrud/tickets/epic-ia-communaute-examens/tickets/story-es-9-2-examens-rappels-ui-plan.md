@@ -310,3 +310,7 @@ So that **préparer mes examens, les rappels approchants alimentant ma vue quoti
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-9-2-examens-rappels-ui
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-es-9-2](../../../revues/code-review-es-9-2.md)

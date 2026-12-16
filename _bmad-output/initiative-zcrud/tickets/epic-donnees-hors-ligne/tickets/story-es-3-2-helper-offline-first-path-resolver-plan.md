@@ -409,3 +409,7 @@ So that **brancher le même domaine sur les deux topologies sans dupliquer les r
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-3-2-helper-offline-first-path-resolver
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-es-3-2](../../../revues/code-review-es-3-2.md)

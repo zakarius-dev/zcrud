@@ -287,3 +287,7 @@ Rapport source : `code-review-e3-4.md` (verdict CHANGES REQUESTED). Correctifs a
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e3-4-sections-conditionnels-lecture-grille
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-e3-4](../../../revues/code-review-e3-4.md)

@@ -266,3 +266,7 @@ Approche 100 % déclarative + **seams de données** injectés (aucune closure ru
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-2-displaycondition-etendu
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-2](../../../revues/code-review-dp-2.md)

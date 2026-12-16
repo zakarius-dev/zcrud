@@ -243,3 +243,7 @@ claude-opus-4-8 (bmad-dev-story, sous-agent dev orchestré).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e9-2-srs-pluggable-zsrsscheduler
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e9-2](../../../revues/code-review-e9-2.md)

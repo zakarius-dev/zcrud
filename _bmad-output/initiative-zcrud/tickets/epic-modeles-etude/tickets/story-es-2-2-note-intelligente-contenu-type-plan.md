@@ -629,3 +629,7 @@ So that **l'ambiguïté markdown/Delta ne soit jamais résolue par heuristique r
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-2-note-intelligente-contenu-type
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-es-2-2](../../../revues/code-review-es-2-2.md)

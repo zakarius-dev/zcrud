@@ -776,3 +776,7 @@ So that je puisse réviser avec la même expérience que dans mon app actuelle.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-2-carte-revision-adaptative
 
 Exigences locales — R1, R17.
+
+## Rapports de revue
+
+- [code-review-su-2](../../../revues/code-review-su-2.md)

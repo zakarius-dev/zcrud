@@ -230,8 +230,8 @@ La limite `500` écritures/`WriteBatch` est **Firestore-spécifique** ; le canon
 - [Source: packages/zcrud_firestore/lib/src/data/firestore_z_remote_store.dart:41-64] composition à compléter (`syncEntries`/`applyMerged`/lot).
 - [Source: docs/canonical-schema.md#§4 offline-first (lignes 166, 205)] Hive source de vérité, LWW `updated_at`, soft-delete hors-entité, `StudySyncManager` quand/comment.
 - [Source: docs/canonical-schema.md#§7 (lignes 287-309)] contrat `sync() → Right(unit)` si déconnecté ; cascade `450 writes/batch` ; `ZLocalStore`/`ZRemoteStore` ; merge la map telle quelle (jamais `Sm2.apply` à la sync).
-- [Source: stories/e5-1-firebase-zrepository-impl.md] patron `_encode`/`_decode`/`_isVisible`, invariant corps `id`, `_ThrowingFirestore` (injection `ServerFailure`), isolation.
-- [Source: stories/e5-2-zlocalstore-zremotestore.md] ports/adaptateurs composés ; soft-delete par drapeau ; frontière explicite « merge LWW = E5-3 ».
+- [Source: story-e5-1-firebase-zrepository-impl-plan.md] patron `_encode`/`_decode`/`_isVisible`, invariant corps `id`, `_ThrowingFirestore` (injection `ServerFailure`), isolation.
+- [Source: story-e5-2-zlocalstore-zremotestore-plan.md] ports/adaptateurs composés ; soft-delete par drapeau ; frontière explicite « merge LWW = E5-3 ».
 
 ## Dev Agent Record
 
@@ -303,3 +303,7 @@ claude-opus-4-8 (bmad-dev-story, tool Skill)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e5-3-offline-first-lww-soft-delete
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e5-3](../../../revues/code-review-e5-3.md)

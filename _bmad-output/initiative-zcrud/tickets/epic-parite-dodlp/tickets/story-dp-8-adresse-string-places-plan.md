@@ -197,3 +197,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-8-adresse-string-places
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-8](../../../revues/code-review-dp-8.md)

@@ -515,3 +515,7 @@ Restauration : `git diff --stat analysis_options.yaml` → **VIDE** ; `dart anal
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-0-registry-decode-preserve-extra
 
 Exigences locales — R9.
+
+## Rapports de revue
+
+- [code-review-es-2-0](../../../revues/code-review-es-2-0.md)

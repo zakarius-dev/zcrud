@@ -267,3 +267,7 @@ l'état SRS associé est purgé, aucun orphelin (dette lex corrigée).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · me-3-branchement-selection-liste-flashcards
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-me-3](../../../revues/code-review-me-3.md)

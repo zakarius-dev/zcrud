@@ -310,3 +310,7 @@ existant (même mécanique que les validateurs inter-champs `refKeys` — SM-1).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-5-relation-dynamique-cruddataselect
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-5](../../../revues/code-review-dp-5.md)

@@ -197,3 +197,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story` invoqué via le tool `Sk
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e10-3-editeur-outline-corrige
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e10-3](../../../revues/code-review-e10-3.md)

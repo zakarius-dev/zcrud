@@ -608,3 +608,7 @@ So that **une app puisse persister des documents et leur progression de lecture 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-1-document-etat-lecture
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-2-1](../../../revues/code-review-es-2-1.md)

@@ -250,3 +250,7 @@ claude-opus-4-8 (bmad-dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e9-3-dossiers-sessions-etude
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-e9-3](../../../revues/code-review-e9-3.md)

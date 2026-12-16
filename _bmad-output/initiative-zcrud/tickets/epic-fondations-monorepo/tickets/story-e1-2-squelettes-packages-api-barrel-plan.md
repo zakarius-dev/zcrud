@@ -394,3 +394,7 @@ Chaque package expose un marqueur `Z<Pkg>Api` (classe `abstract final` avec `sta
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e1-2-squelettes-packages-api-barrel
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e1-2](../../../revues/code-review-e1-2.md)

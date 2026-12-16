@@ -61,7 +61,7 @@ So that **je peux consommer `zcrud_study` sous GetX sans que le kernel ni le cœ
 
 ## Décision d'architecture centrale — AD-24 + R28 (le double garde-fou de conception)
 
-> **[Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-24 ; stories/epic-es-10-retrospective.md#R28/R27.4]**
+> **[Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-24 ; ../../epic-binding-riverpod/epic-binding-riverpod-retrospective.md#R28/R27.4]**
 
 ### AD-24 — égalité profonde AU BINDING (miroir GetX)
 
@@ -71,7 +71,7 @@ So that **je peux consommer `zcrud_study` sous GetX sans que le kernel ni le cœ
 
 ### R28 — le binding NAÎT GÉNÉRIQUE (leçon centrale d'ES-10, à appliquer DÈS create-story)
 
-> **[Source: stories/epic-es-10-retrospective.md#R28 ; §4/§9]** — ES-10.2 a d'abord fait dépendre le binding de 4 entités concrètes (fan-in typé) ⇒ conflit de frontière v1.x (EX-3 : `example/` forcé de tirer `zcrud_flashcard` déféré), invisible pour `graph_proof`, révélé **seulement** par `melos verify` REPO-WIDE. Décision verrouillée : **binding GÉNÉRIQUE**, spécialisation typée **app-side**.
+> **[Source: ../../epic-binding-riverpod/epic-binding-riverpod-retrospective.md#R28 ; §4/§9]** — ES-10.2 a d'abord fait dépendre le binding de 4 entités concrètes (fan-in typé) ⇒ conflit de frontière v1.x (EX-3 : `example/` forcé de tirer `zcrud_flashcard` déféré), invisible pour `graph_proof`, révélé **seulement** par `melos verify` REPO-WIDE. Décision verrouillée : **binding GÉNÉRIQUE**, spécialisation typée **app-side**.
 
 **ES-11.1 est un SECOND fan-in binding — il doit naître générique, PAS répéter l'erreur d'ES-10.2 :**
 - **Deps `zcrud_*` du binding = `zcrud_core` + `zcrud_study_kernel` UNIQUEMENT.** **AUCUNE** entité concrète (`zcrud_document`/`zcrud_note`/`zcrud_exam`/`zcrud_session`/`zcrud_flashcard`/`zcrud_mindmap`/`zcrud_study`). Le générique se paramètre par `T extends ZEntity` (port `ZStudyRepository<T>`) — il ne **nomme aucune** entité.
@@ -80,7 +80,7 @@ So that **je peux consommer `zcrud_study` sous GetX sans que le kernel ni le cœ
 
 ### R27.4 — le verrou vise le SYMBOLE PUBLIC consommé
 
-> **[Source: stories/epic-es-10-retrospective.md#R27.4]** — un helper interne prouvé POWERFUL n'implique PAS que son câblage dans le point d'entrée public l'est. **Muter le SITE D'APPEL du symbole EXPORTÉ (barrel) doit rougir un test.** Ici : le test de dedup SM-1 doit exercer la **fonction/factory publique** que DODLP appellera (`zPutStudySessionSelector` / `buildStudyWatchController`), pas seulement `ZSessionConfigKey.tag` en isolation.
+> **[Source: ../../epic-binding-riverpod/epic-binding-riverpod-retrospective.md#R27.4]** — un helper interne prouvé POWERFUL n'implique PAS que son câblage dans le point d'entrée public l'est. **Muter le SITE D'APPEL du symbole EXPORTÉ (barrel) doit rougir un test.** Ici : le test de dedup SM-1 doit exercer la **fonction/factory publique** que DODLP appellera (`zPutStudySessionSelector` / `buildStudyWatchController`), pas seulement `ZSessionConfigKey.tag` en isolation.
 
 ---
 
@@ -267,8 +267,8 @@ ES-11.1 est un **second fan-in binding**. Une arête vers une entité déférée
 ### References
 
 - [Source: epics-zcrud-study-2026-07-12/epics.md#Epic-ES-11 / Story-ES-11.1] — FR-S34 (binding GetX + migration IFFD), dépend d'ES-10, package `zcrud_get`, `lib/src/study/*`, code manager-spécifique confiné au binding (AD-15).
-- [Source: stories/epic-es-10-retrospective.md#R28] — binding/agrégateur GÉNÉRIQUE, aucune dep d'entité ; spécialisation typée app-side ; arête de fan-in validée par `melos verify` REPO-WIDE avant merge. **ES-11.1 = miroir GetX, R28 dès create-story.**
-- [Source: stories/epic-es-10-retrospective.md#R27.4] — le verrou à rouge provoqué vise le SYMBOLE PUBLIC consommé (factory exportée), pas seulement le helper interne.
+- [Source: ../../epic-binding-riverpod/epic-binding-riverpod-retrospective.md#R28] — binding/agrégateur GÉNÉRIQUE, aucune dep d'entité ; spécialisation typée app-side ; arête de fan-in validée par `melos verify` REPO-WIDE avant merge. **ES-11.1 = miroir GetX, R28 dès create-story.**
+- [Source: ../../epic-binding-riverpod/epic-binding-riverpod-retrospective.md#R27.4] — le verrou à rouge provoqué vise le SYMBOLE PUBLIC consommé (factory exportée), pas seulement le helper interne.
 - [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-24] — une forme kernel unique ; égalité profonde AU binding ; prevents les deux formes.
 - [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-15] — bindings multi-gestionnaire ; code manager-spécifique confiné au binding (`zcrud_get` pour GetX) ; cœur sans gestionnaire d'état.
 - [Source: architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1/AD-2/AD-5/AD-6/AD-10] — graphe acyclique CORE OUT=0 ; réactivité Flutter-native ; flux nus + `Either` ; seams throw ; désérialisation défensive.
@@ -354,3 +354,7 @@ So that **consommer `zcrud_study` sous GetX sans que `Get.find`/`Get.put` n'entr
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-11-1-binding-getx-zcrud-study
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-11-1](../../../revues/code-review-es-11-1.md)

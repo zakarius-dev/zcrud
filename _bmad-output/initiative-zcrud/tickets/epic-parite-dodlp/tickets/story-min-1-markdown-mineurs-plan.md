@@ -150,3 +150,7 @@ sans nouvelle config au comportement E6-1/DP-3 identique.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · min-1-markdown-mineurs
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-mineurs](../../../revues/code-review-mineurs.md)

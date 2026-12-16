@@ -26,7 +26,7 @@ fp-5-1 (`done` côté cœur, statut `review`) a livré au cœur, **purement addi
 
 **fp-5-2 est l'IMPL riche satellite** : elle écrit UNIQUEMENT dans `packages/zcrud_field_extras/` (squelette livré par fp-1-2 : barrel + `lib/src/{domain,data,presentation}` + garde de confinement + placeholder). Elle **N'écrit ni le cœur, ni un autre satellite, ni le showcase**. Le patron exact est celui de `zcrud_media` (fp-4-2) et `zcrud_intl` : un ou plusieurs `ZFieldWidgetBuilder` + une fonction top-level `registerZFieldExtrasFields(registry, …)` qui `registry.register(kind, builder)` sous `kind == EditionFieldType.<type>.name`.
 
-[Source: stories/fp-5-1-additions-coeur-finitions.md#AC-A2 · #AC-A3 ; edition_field_family.dart:200-220 ; z_field_widget.dart:608-712 ; z_widget_registry.dart:71-108 ; docs/dodlp-form-integration-study-2026-07-17/11-field-specialized-inputs.md ; docs/…/FIELD-PACKAGE-MATRIX.md]
+[Source: story-fp-5-1-additions-coeur-finitions-plan.md#AC-A2 · #AC-A3 ; edition_field_family.dart:200-220 ; z_field_widget.dart:608-712 ; z_widget_registry.dart:71-108 ; docs/dodlp-form-integration-study-2026-07-17/11-field-specialized-inputs.md ; docs/…/FIELD-PACKAGE-MATRIX.md]
 
 ### ⚠️ DEUX SIGNAUX STRUCTURANTS (à relire AVANT dev)
 
@@ -250,3 +250,7 @@ Finitions livré et étiquette **ABSENT** ceux laissés en repli (OQ-6).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-5-2-champs-extras
 
 Exigences locales — R3, R4, R5, R6, R7.
+
+## Rapports de revue
+
+- [code-review-fp-5-2](../../../revues/code-review-fp-5-2.md)

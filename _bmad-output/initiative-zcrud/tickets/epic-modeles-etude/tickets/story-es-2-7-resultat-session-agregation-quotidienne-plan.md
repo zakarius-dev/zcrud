@@ -312,3 +312,7 @@ So that **produire les cartes dues et examens approchants du jour sans switch ex
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-7-resultat-session-agregation-quotidienne
 
 Exigences locales — R7.
+
+## Rapports de revue
+
+- [code-review-es-2-7](../../../revues/code-review-es-2-7.md)

@@ -814,3 +814,7 @@ So that je m'entraîne en conditions sans polluer ma répétition espacée.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-7-ui-examen-blanc
 
 Exigences locales — R13.
+
+## Rapports de revue
+
+- [code-review-su-7](../../../revues/code-review-su-7.md)

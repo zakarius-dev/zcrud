@@ -247,3 +247,7 @@ claude-opus-4-8 (BMAD dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e6-2-zcodec-pluggable
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e6-2](../../../revues/code-review-e6-2.md)

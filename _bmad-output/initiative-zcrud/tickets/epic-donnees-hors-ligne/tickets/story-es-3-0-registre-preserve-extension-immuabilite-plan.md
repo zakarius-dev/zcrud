@@ -276,3 +276,7 @@ Injections R3 rejouées (restauration par ÉDITION CIBLÉE, jamais `git checkout
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-3-0-registre-preserve-extension-immuabilite
 
 Exigences locales — R6.
+
+## Rapports de revue
+
+- [code-review-es-3-0](../../../revues/code-review-es-3-0.md)

@@ -1,6 +1,6 @@
 # Code Review — E11a-3 : zcrud_export (DataGrid → Excel/PDF, Syncfusion isolé)
 
-- **Story** : `stories/e11a-3-zcrud-export-datagrid-excel-pdf.md` (11 ACs, statut `review`)
+- **Story** : `../tickets/epic-parite-dodlp-mvp/tickets/story-e11a-3-zcrud-export-datagrid-excel-pdf-plan.md` (11 ACs, statut `review`)
 - **Skill** : `bmad-code-review` invoqué via le tool `Skill` (chemin skill, PAS le fallback disque).
 - **Reviewer** : agent adversarial (Blind Hunter + Edge Case Hunter + Acceptance Auditor, exécution mono-session).
 - **Baseline** : `fe203b90bb95a659063452af4cf584f66e7bab0f`.

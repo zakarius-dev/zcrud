@@ -289,3 +289,7 @@ claude-opus-4-8 (dev-story BMAD, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e3-6-soumission-create-update-dirty
 
 Exigences locales — R5.
+
+## Rapports de revue
+
+- [code-review-e3-6](../../../revues/code-review-e3-6.md)

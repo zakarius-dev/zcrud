@@ -277,3 +277,7 @@ unique et se tient en **fin d'epic VIS**, sur les 4 stories à la fois.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · vis-1-tokens-look-couture-degrade
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-epic-vis](../../../revues/code-review-epic-vis.md)

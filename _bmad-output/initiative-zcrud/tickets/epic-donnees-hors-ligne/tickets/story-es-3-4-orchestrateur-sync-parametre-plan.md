@@ -349,3 +349,7 @@ So that **déclencher la sync d'un ensemble de dépôts, générique entre IFFD 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-3-4-orchestrateur-sync-parametre
 
 Exigences locales — R4.
+
+## Rapports de revue
+
+- [code-review-es-3-4](../../../revues/code-review-es-3-4.md)

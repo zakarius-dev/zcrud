@@ -194,3 +194,7 @@ Le propriétaire doit confirmer la révocation de la clé Google Maps. zcrud OK 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e1-5-revocation-cle-google-maps
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-e1-5](../../../revues/code-review-e1-5.md)

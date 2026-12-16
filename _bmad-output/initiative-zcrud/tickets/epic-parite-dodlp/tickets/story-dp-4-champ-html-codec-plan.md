@@ -229,3 +229,7 @@ claude-opus-4-8 (bmad-dev-story, skill invoqué réellement).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-4-champ-html-codec
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-4](../../../revues/code-review-dp-4.md)

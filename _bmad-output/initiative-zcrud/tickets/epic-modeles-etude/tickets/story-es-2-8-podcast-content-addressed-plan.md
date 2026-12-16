@@ -302,3 +302,7 @@ So that **le cache de podcast soit content-addressed et invalidable, le port de 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-8-podcast-content-addressed
 
 Exigences locales — R8.
+
+## Rapports de revue
+
+- [code-review-es-2-8](../../../revues/code-review-es-2-8.md)

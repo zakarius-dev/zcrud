@@ -251,3 +251,7 @@ Tous les fichiers créés sont sous `example/` (CONSOMMATEUR only — aucun fich
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-1-scaffold-edition-demo
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-1](../../../revues/code-review-ex-1.md)

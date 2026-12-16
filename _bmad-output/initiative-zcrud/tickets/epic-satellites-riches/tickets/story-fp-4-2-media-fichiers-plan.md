@@ -274,3 +274,7 @@ entrées de la showcase passent de « ABSENT » à « livré ».
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-4-2-media-fichiers
 
 Exigences locales — R5, R6, R7, R8, R12, R13.
+
+## Rapports de revue
+
+- [code-review-fp-4-2](../../../revues/code-review-fp-4-2.md)

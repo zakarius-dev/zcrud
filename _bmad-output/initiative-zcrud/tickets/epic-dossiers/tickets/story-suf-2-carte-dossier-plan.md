@@ -251,3 +251,13 @@ claude-opus-4-8 (agent BMAD `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · suf-2-carte-dossier
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-epic-suf-a11y-rtl](../../../revues/code-review-epic-suf-a11y-rtl.md)
+- [code-review-epic-suf-adversariale](../../../revues/code-review-epic-suf-adversariale.md)
+- [code-review-epic-suf-conformite-ad](../../../revues/code-review-epic-suf-conformite-ad.md)
+- [code-review-epic-suf-l10n-theme](../../../revues/code-review-epic-suf-l10n-theme.md)
+- [code-review-epic-suf-realite-code](../../../revues/code-review-epic-suf-realite-code.md)
+- [code-review-epic-suf-sm1-perf](../../../revues/code-review-epic-suf-sm1-perf.md)
+- [code-review-epic-suf-tests-porteurs](../../../revues/code-review-epic-suf-tests-porteurs.md)

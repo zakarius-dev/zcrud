@@ -229,3 +229,7 @@ claude-opus-4-8 (BMAD `bmad-dev-story`, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-6-adaptateurs-schema-existant
 
 Exigences locales — R4.
+
+## Rapports de revue
+
+- [code-review-e2-6](../../../revues/code-review-e2-6.md)

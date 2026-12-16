@@ -187,7 +187,7 @@ so that **mes cartes portent des formules et de la mise en forme, sans régressi
 - [Source: packages/zcrud_mindmap/lib/src/presentation/z_mindmap_outline_editor.dart:266,298] — `TextField` en dur.
 - [Source: packages/zcrud_mindmap/lib/src/presentation/z_mindmap_markdown_content.dart:38,63] — patron rendu à répliquer en édition.
 - [Source: packages/zcrud_study/lib/src/domain/z_flashcard_generation_port.dart:46,158] — contrat d'alignement.
-- [Source: stories/code-review-su-1.md#D5] / [code-review-su-2.md#D3] — leçons opposables.
+- [Source: ../../../revues/code-review-su-1.md#D5] / [code-review-su-2.md#D3] — leçons opposables.
 
 ## Dev Agent Record
 

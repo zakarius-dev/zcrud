@@ -193,3 +193,7 @@ afin de **visualiser une carte mentale de façon lisible, accessible (a11y/RTL A
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e10-2-zmindmapview-graphite
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e10-2](../../../revues/code-review-e10-2.md)

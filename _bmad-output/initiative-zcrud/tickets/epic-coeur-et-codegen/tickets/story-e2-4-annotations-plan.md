@@ -268,3 +268,7 @@ claude-opus-4-8 (BMAD `dev-story`, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-4-annotations
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e2-4](../../../revues/code-review-e2-4.md)

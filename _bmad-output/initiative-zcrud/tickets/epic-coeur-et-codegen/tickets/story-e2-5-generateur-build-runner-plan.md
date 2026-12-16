@@ -201,7 +201,7 @@ lex/DODLP écrivent `copyWith` à la main en `x ?? this.x` **sans sentinelle** �
 - [Source: packages/zcrud_core/lib/src/domain/registry/zcrud_registry.dart:43-53,62-75] — slot `fieldSpecs` réservé additivement ; `register<T>` ; throw `ZUnregisteredTypeError`.
 - [Source: packages/zcrud_core/lib/src/domain/registry/z_registry_error.dart] — `ZUnregisteredTypeError`/`ZDuplicateRegistrationError`.
 - [Source: packages/zcrud_core/lib/edition.dart] — entrée publique pure (E2-4) ; `ZFieldSpec` s'y ajoute.
-- [Source: stories/e2-4-annotations.md #Table de correspondance] — mapping `@ZcrudField` → `ZFieldSpec` que E2-5 émet ; inférence `type=null` documentée « implémentée en E2-5 ».
+- [Source: story-e2-4-annotations-plan.md #Table de correspondance] — mapping `@ZcrudField` → `ZFieldSpec` que E2-5 émet ; inférence `type=null` documentée « implémentée en E2-5 ».
 - [Source: scripts/ci/gate_codegen.dart] — scan `packages/**` : `@ZcrudModel` sans `<file>.g.dart` → échec ; convention `part '<file>.g.dart';`.
 - [Source: scripts/ci/verify_serialization.dart] — slot `serialization-compat` (runner `dart`/`flutter`) ; no-op vert tant qu'aucun test taggé ; corpus = E2-10.
 
@@ -291,3 +291,7 @@ claude-opus-4-8 (bmad-dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-5-generateur-build-runner
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e2-5](../../../revues/code-review-e2-5.md)

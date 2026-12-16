@@ -541,3 +541,7 @@ So that les stories livrables ne se marchent pas dessus et héritent d'invariant
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-1-socle-types-partages-gardes-slots
 
 Exigences locales — R20.
+
+## Rapports de revue
+
+- [code-review-su-1](../../../revues/code-review-su-1.md)

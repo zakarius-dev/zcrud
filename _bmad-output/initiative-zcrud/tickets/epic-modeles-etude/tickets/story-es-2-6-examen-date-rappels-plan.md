@@ -287,3 +287,7 @@ So that **la logique de proximité d'examen soit pure et testable de façon dét
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-6-examen-date-rappels
 
 Exigences locales — R6.
+
+## Rapports de revue
+
+- [code-review-es-2-6](../../../revues/code-review-es-2-6.md)

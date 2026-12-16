@@ -267,3 +267,7 @@ claude-opus-4-8 (skill `bmad-dev-story` invoqué via le tool `Skill` — pas de 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e11b-1-zcrud-geo-complet
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e11b-1](../../../revues/code-review-e11b-1.md)

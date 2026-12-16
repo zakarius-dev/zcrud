@@ -189,3 +189,7 @@ picker), reste directionnelle (AD-13), le satellite ne tire aucune dep lourde no
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-5-3-geoarea-style-picker
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-fp-5-3](../../../revues/code-review-fp-5-3.md)

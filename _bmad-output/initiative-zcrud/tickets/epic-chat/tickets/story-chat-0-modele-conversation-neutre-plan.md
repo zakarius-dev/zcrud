@@ -765,3 +765,10 @@ Deux **améliorations** : `role` inconnu reste `unknown` (lex coerce tout en `us
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · chat-0-modele-conversation-neutre
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-epic-chat-a11y-l10n](../../../revues/code-review-epic-chat-a11y-l10n.md)
+- [code-review-epic-chat-adversariale](../../../revues/code-review-epic-chat-adversariale.md)
+- [code-review-epic-chat-conformite-ad](../../../revues/code-review-epic-chat-conformite-ad.md)
+- [code-review-epic-chat-tests-porteurs](../../../revues/code-review-epic-chat-tests-porteurs.md)

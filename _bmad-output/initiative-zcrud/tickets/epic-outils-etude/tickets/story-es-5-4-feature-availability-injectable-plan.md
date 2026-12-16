@@ -315,3 +315,7 @@ So that **deux apps aux roadmaps différentes fournissent leurs disponibilités 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-5-4-feature-availability-injectable
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-es-5-4](../../../revues/code-review-es-5-4.md)

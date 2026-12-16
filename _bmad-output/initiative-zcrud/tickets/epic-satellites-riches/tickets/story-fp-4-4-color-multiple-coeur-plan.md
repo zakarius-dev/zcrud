@@ -235,3 +235,7 @@ régénérés/commités, le test rétro-compat vert ; la showcase démontre la v
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-4-4-color-multiple-coeur
 
 Exigences locales — R9, R13.
+
+## Rapports de revue
+
+- [code-review-fp-4-4](../../../revues/code-review-fp-4-4.md)

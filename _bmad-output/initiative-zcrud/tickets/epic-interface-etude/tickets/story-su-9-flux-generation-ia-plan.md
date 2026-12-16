@@ -426,3 +426,7 @@ silencieusement** — elles sont remises à l'appelant pour revue (AD-37/AD-43)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-9-flux-generation-ia
 
 Exigences locales — R15.
+
+## Rapports de revue
+
+- [code-review-su-9](../../../revues/code-review-su-9.md)

@@ -488,3 +488,7 @@ So that **l'hygiène (pas de `reflectable` dans le moteur, pas de secret, codege
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-1-4-gates-ci-extension
 
 Exigences locales — R4.
+
+## Rapports de revue
+
+- [code-review-es-1-4](../../../revues/code-review-es-1-4.md)

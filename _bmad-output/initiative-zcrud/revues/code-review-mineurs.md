@@ -2,7 +2,7 @@
 
 **Skill** : `bmad-code-review` (VRAI skill invoqué ; mode subagent unique — reviewer full-model, pas de fan-out de sous-agents).
 **Date** : 2026-07-12.
-**Périmètre** : diff `HEAD` sur `packages/zcrud_core` (MIN-2) + `packages/zcrud_markdown` (MIN-1), soit 23 fichiers (+1215 / −143). Stories `stories/min-1-markdown-mineurs.md`, `stories/min-2-core-mineurs.md`.
+**Périmètre** : diff `HEAD` sur `packages/zcrud_core` (MIN-2) + `packages/zcrud_markdown` (MIN-1), soit 23 fichiers (+1215 / −143). Stories `../tickets/epic-parite-dodlp/tickets/story-min-1-markdown-mineurs-plan.md`, `../tickets/epic-parite-dodlp/tickets/story-min-2-core-mineurs-plan.md`.
 **Portée** : review-only — aucune correction, aucun commit, sprint-status NON touché.
 
 ---

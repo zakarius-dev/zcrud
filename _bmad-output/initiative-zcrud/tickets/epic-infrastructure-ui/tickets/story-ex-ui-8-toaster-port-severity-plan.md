@@ -379,3 +379,7 @@ So that **afficher un toast sans coupler un package pur à GetX/`toastification`
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-ui-8-toaster-port-severity
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-ui-8](../../../revues/code-review-ex-ui-8.md)

@@ -379,3 +379,7 @@ So that **organiser mon dossier avec l'ergonomie IFFD, l'ordre étant conservé 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-5-3-sections-reordonnables-hub-menu
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-es-5-3](../../../revues/code-review-es-5-3.md)

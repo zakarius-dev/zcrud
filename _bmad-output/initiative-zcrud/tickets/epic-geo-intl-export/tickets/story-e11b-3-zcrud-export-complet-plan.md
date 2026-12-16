@@ -149,9 +149,9 @@ afin que **FR-8-export soit couvert au-delà du tableau simple, avec les backend
 - [Source: prd.md#FR-8] — export Excel/PDF via `zcrud_export` (optionnel ; son absence ne casse pas la liste).
 - [Source: architecture.md#AD-8] — Syncfusion isolé ; [AD-1] graphe acyclique, CORE OUT=0 ; [AD-12] zéro secret ; [AD-10] désérialisation/entrées défensives.
 - [Source: docs/technical-inventory.md l.156-160,313,322,360] — `PdfCreationService` dupliqué DODLP/IFFD, `FileSaveHelper` web vide, `badCertificateCallback` à retirer, licence Syncfusion.
-- [Source: stories/code-review-e11a-3.md] — LOW-1 (tables larges rognées → E11b), LOW-2 (allowlist codée en dur → dériver), notes de conformité (setText, resolveHeader, dispose).
-- [Source: stories/epic-5-retrospective.md] — dispose/cycle de vie en `finally`.
-- [Source: stories/epic-10-retrospective.md AI-E10-2] — gate/grep exhaustif, dérivé, strip-comment, cwd-robuste.
+- [Source: ../../../revues/code-review-e11a-3.md] — LOW-1 (tables larges rognées → E11b), LOW-2 (allowlist codée en dur → dériver), notes de conformité (setText, resolveHeader, dispose).
+- [Source: ../../epic-firestore-hors-ligne/epic-firestore-hors-ligne-retrospective.md] — dispose/cycle de vie en `finally`.
+- [Source: ../../epic-mindmaps/epic-mindmaps-retrospective.md AI-E10-2] — gate/grep exhaustif, dérivé, strip-comment, cwd-robuste.
 - [Source: packages/zcrud_export/lib/ (E11a-3)] — `ZExporter`, `ZExportTable`, `ZExportApi`, backends confinés, gates existants à étendre.
 
 ## Dev Agent Record
@@ -224,3 +224,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e11b-3-zcrud-export-complet
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e11b-3](../../../revues/code-review-e11b-3.md)

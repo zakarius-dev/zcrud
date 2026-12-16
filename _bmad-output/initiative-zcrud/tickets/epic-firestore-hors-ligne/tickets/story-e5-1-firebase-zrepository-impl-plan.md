@@ -285,3 +285,7 @@ Périmètre strictement limité à `packages/zcrud_firestore/`.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e5-1-firebase-zrepository-impl
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e5-1](../../../revues/code-review-e5-1.md)

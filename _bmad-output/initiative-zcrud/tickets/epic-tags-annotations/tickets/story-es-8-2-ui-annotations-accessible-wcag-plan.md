@@ -404,3 +404,7 @@ So that **surligner/annoter en respectant l'accessibilité, la couleur n'étant 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-8-2-ui-annotations-accessible-wcag
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-es-8-2](../../../revues/code-review-es-8-2.md)

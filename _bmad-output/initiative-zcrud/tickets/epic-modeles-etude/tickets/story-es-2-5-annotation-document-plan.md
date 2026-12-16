@@ -271,3 +271,7 @@ So that **le contenu d'annotation soit partageable et conforme à la convention 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-5-annotation-document
 
 Exigences locales — R5.
+
+## Rapports de revue
+
+- [code-review-es-2-5](../../../revues/code-review-es-2-5.md)

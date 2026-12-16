@@ -385,3 +385,7 @@ So that **je navigue rapidement dans une grande liste et que les transitions res
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-ui-10-alphabet-index-bar-transitions
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-ui-10](../../../revues/code-review-ex-ui-10.md)

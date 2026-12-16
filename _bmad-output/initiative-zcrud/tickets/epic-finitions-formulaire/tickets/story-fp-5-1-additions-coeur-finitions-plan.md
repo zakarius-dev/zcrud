@@ -24,7 +24,7 @@ so that **le satellite `zcrud_field_extras` (fp-5-2) disposera des types nommés
 
 ## Contexte & nature de l'itération
 
-Itération **purement additive et de câblage léger** au cœur, **pas** une impl de widgets riches. Elle pose au cœur les **noms de types** (valeurs d'enum) + leur **routage de rendu** ; l'IMPL riche (`pinput`, autocomplétion, table éditable virtualisée, tags riches) vit dans **`zcrud_field_extras` (fp-5-2)**, servie par `ZWidgetRegistry`. Le patron exact est celui posé par **fp-1-1** pour `dateRange` (enum + `familyOf` + dispatch + générateur), **sauf** que — contrairement à `dateRange` (valeur custom `ZDateRange`) — les valeurs de `pin`/`autocomplete`/`editableTable` sont **NEUTRES** (`String` / `List<Map<String,dynamic>>`, AD-53) : le générateur les (dé)sérialise déjà par ses chemins génériques existants → **le générateur n'est PAS touché** (cf. §Decisions D1, prouvé par grep). [Source: epics.md#Story-5.1 ; ARCHITECTURE-SPINE.md#AD-52 · #AD-53 ; stories/fp-1-1-seams-types-coeur-mvp.md]
+Itération **purement additive et de câblage léger** au cœur, **pas** une impl de widgets riches. Elle pose au cœur les **noms de types** (valeurs d'enum) + leur **routage de rendu** ; l'IMPL riche (`pinput`, autocomplétion, table éditable virtualisée, tags riches) vit dans **`zcrud_field_extras` (fp-5-2)**, servie par `ZWidgetRegistry`. Le patron exact est celui posé par **fp-1-1** pour `dateRange` (enum + `familyOf` + dispatch + générateur), **sauf** que — contrairement à `dateRange` (valeur custom `ZDateRange`) — les valeurs de `pin`/`autocomplete`/`editableTable` sont **NEUTRES** (`String` / `List<Map<String,dynamic>>`, AD-53) : le générateur les (dé)sérialise déjà par ses chemins génériques existants → **le générateur n'est PAS touché** (cf. §Decisions D1, prouvé par grep). [Source: epics.md#Story-5.1 ; ARCHITECTURE-SPINE.md#AD-52 · #AD-53 ; ../../epic-fondations-formulaire/tickets/story-fp-1-1-seams-types-coeur-mvp-plan.md]
 
 ## Acceptance Criteria
 
@@ -80,7 +80,7 @@ Itération **purement additive et de câblage léger** au cœur, **pas** une imp
 
 ### Patrons cœur EXISTANTS à imiter (vérifiés sur disque)
 
-- **Patron d'ajout d'un type (référence fp-1-1)** : `dateRange` a ajouté (1) la valeur d'enum, (2) `EditionFamily.dateRange` + classement `familyOf`, (3) un widget natif dédié + dispatch, (4) une catégorie génératrice `_Cat.dateRangeType` + helper. **fp-5-1 est PLUS LÉGER** : pour `pin`/`autocomplete`/`editableTable`, on ne fait que (1) + (2) vers une famille **EXISTANTE** (`registryOrFallback`) — **ni widget natif, ni dispatch, ni catégorie génératrice** (valeurs neutres, cf. D1). [Source: stories/fp-1-1-seams-types-coeur-mvp.md]
+- **Patron d'ajout d'un type (référence fp-1-1)** : `dateRange` a ajouté (1) la valeur d'enum, (2) `EditionFamily.dateRange` + classement `familyOf`, (3) un widget natif dédié + dispatch, (4) une catégorie génératrice `_Cat.dateRangeType` + helper. **fp-5-1 est PLUS LÉGER** : pour `pin`/`autocomplete`/`editableTable`, on ne fait que (1) + (2) vers une famille **EXISTANTE** (`registryOrFallback`) — **ni widget natif, ni dispatch, ni catégorie génératrice** (valeurs neutres, cf. D1). [Source: ../../epic-fondations-formulaire/tickets/story-fp-1-1-seams-types-coeur-mvp-plan.md]
 - **`familyOf` — switch exhaustif sans `default:`** : `edition_field_family.dart:121`. La branche `registryOrFallback` (`:190-202`) regroupe déjà `markdown`/`inlineMarkdown`/`html`/`inlineHtml`/`richText`/`location`/`geoArea`/`phoneNumber`/`country`/`address`/`icon`/`custom`. **Ajouter les 3 nouveaux `case` dans ce groupe.** Ajouter les valeurs à `EditionFieldType` casse la compilation ici jusqu'au classement (garde AC2). [Source: edition_field_family.dart]
 - **Dispatch `registryOrFallback`** : `z_field_widget.dart:608` `case EditionFamily.registryOrFallback: return _dispatchRegistry(context, field, value);` ; `_dispatchRegistry` (`:689-702`) tente le `ZWidgetRegistry` injecté, sinon `ZUnsupportedFieldWidget(field: field)`. **Aucune modification nécessaire** — c'est le repli documenté d'AD-53. [Source: z_field_widget.dart]
 - **Repli accessible** : `families/z_unsupported_field_widget.dart` — placeholder `Semantics` (libellé + `unsupportedField`), `EdgeInsetsDirectional`, thème hérité ; **ne throw jamais**. Clés l10n `unsupportedField` déjà présentes (EN/FR). Aucune l10n à ajouter. [Source: z_unsupported_field_widget.dart ; z_localizations.dart:61 · :149]
@@ -252,3 +252,7 @@ défensif ; tant que non déclenché (OQ-6), l'entrée reste **étiquetée ABSEN
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-5-1-additions-coeur-finitions
 
 Exigences locales — R1, R3, R4, R5.
+
+## Rapports de revue
+
+- [code-review-fp-5-1](../../../revues/code-review-fp-5-1.md)

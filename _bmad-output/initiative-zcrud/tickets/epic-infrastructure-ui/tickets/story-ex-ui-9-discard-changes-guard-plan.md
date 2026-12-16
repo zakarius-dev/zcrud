@@ -349,3 +349,7 @@ So that **je ne perde jamais ma saisie par une sortie accidentelle, sans qu'aucu
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-ui-9-discard-changes-guard
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-ui-9](../../../revues/code-review-ex-ui-9.md)

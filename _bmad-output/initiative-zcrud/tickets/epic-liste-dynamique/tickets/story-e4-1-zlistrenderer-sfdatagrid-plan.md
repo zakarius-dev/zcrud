@@ -230,3 +230,7 @@ claude-opus-4-8 (bmad-dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e4-1-zlistrenderer-sfdatagrid
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e4-1](../../../revues/code-review-e4-1.md)

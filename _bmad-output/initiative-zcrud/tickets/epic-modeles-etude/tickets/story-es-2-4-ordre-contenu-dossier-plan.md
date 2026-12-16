@@ -453,3 +453,7 @@ So that **l'ordre choisi par l'utilisateur dans study-tools soit stable et repro
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-4-ordre-contenu-dossier
 
 Exigences locales — R4.
+
+## Rapports de revue
+
+- [code-review-es-2-4](../../../revues/code-review-es-2-4.md)

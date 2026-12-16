@@ -349,3 +349,7 @@ So that **je ne reduplique pas les 3+ palettes lex/IFFD ni la logique de tri/nor
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-1-2-utilitaires-domaine-purs
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-es-1-2](../../../revues/code-review-es-1-2.md)

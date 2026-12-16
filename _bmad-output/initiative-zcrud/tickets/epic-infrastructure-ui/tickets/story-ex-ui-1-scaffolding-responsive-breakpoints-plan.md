@@ -356,3 +356,7 @@ So that **toute la responsivité (layout, grille, politique de présentation P2)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-ui-1-scaffolding-responsive-breakpoints
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-ui-1](../../../revues/code-review-ex-ui-1.md)

@@ -358,3 +358,7 @@ Correction des findings de `code-review-e1-3.md` (1 HIGH, 3 MEDIUM + 2 LOW robus
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e1-3-lint-analyse-build-runner-gates-ci
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e1-3](../../../revues/code-review-e1-3.md)

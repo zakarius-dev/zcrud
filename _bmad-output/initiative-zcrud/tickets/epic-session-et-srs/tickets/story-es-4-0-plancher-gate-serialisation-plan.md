@@ -276,3 +276,7 @@ Vérifs CIBLÉES (RC hors pipe, R15 ; PAS de melos repo-wide — workstream B ES
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-4-0-plancher-gate-serialisation
 
 Exigences locales — R6.
+
+## Rapports de revue
+
+- [code-review-es-4-0](../../../revues/code-review-es-4-0.md)

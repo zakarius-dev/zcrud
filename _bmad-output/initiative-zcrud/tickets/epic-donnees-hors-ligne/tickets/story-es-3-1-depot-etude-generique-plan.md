@@ -310,3 +310,7 @@ So that **consommer/fournir le même CRUD offline-first sans le dupliquer, avec 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-3-1-depot-etude-generique
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-3-1](../../../revues/code-review-es-3-1.md)

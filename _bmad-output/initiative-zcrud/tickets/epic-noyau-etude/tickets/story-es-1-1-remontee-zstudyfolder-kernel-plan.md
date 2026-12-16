@@ -367,3 +367,7 @@ So that **`zcrud_study`, `zcrud_document` et les futurs satellites puissent acc�
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-1-1-remontee-zstudyfolder-kernel
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-1-1](../../../revues/code-review-es-1-1.md)

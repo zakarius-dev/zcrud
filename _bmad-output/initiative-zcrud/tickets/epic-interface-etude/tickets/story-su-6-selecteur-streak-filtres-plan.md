@@ -806,3 +806,7 @@ maîtrise (**mauvais = q0-2/jamais vue**, bon = q3, maîtrisé = q4-5), tags, so
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-6-selecteur-streak-filtres
 
 Exigences locales — R10, R11, R12.
+
+## Rapports de revue
+
+- [code-review-su-6](../../../revues/code-review-su-6.md)

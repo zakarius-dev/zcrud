@@ -270,3 +270,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e5-4-zsyncorchestrator
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e5-4](../../../revues/code-review-e5-4.md)

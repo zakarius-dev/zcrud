@@ -296,3 +296,7 @@ Findings de `code-review-ex-3.md` traités (périmètre STRICT `example/`, `pack
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-3-reste-features-demo
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-3](../../../revues/code-review-ex-3.md)

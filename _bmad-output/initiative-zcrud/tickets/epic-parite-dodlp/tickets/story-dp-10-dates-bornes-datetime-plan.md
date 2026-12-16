@@ -190,3 +190,7 @@ Cas obligatoires :
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-10-dates-bornes-datetime
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-10](../../../revues/code-review-dp-10.md)

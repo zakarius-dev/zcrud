@@ -236,3 +236,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e4-2-colonnes-derivees-vues-etats
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e4-2](../../../revues/code-review-e4-2.md)

@@ -245,3 +245,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e3-5-stepper-multi-etapes
 
 Exigences locales — R4.
+
+## Rapports de revue
+
+- [code-review-e3-5](../../../revues/code-review-e3-5.md)

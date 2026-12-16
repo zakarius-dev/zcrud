@@ -184,7 +184,7 @@ Retourner `Uint8List` (`dart:typed_data`) — **jamais** un `Workbook`/`PdfDocum
 - [Source: zcrud_core] `z_list_column.dart` (`ZListColumn`/`deriveColumns`/`ZColumnPolicy`), `z_list_render_request.dart` (`ZListRow`/`ZListRenderRequest`/`fromSchema`), `z_list_renderer.dart` (patron d'isolation).
 - [Source: zcrud_list] `z_sf_data_grid_renderer.dart` + `pubspec.yaml` (`syncfusion_flutter_datagrid ^32.1.19`) — patron de confinement à répliquer.
 - [Source: melos.yaml] l. 48/58-83 — gates `graph:proof` (`CORE OUT=0`), `gate:secrets`, `verify` (agrégat) à rejouer verts.
-- [Source: story E11a-1] `stories/e11a-1-...md` — triple preuve d'isolation (graphe + signature + secrets), dispose anti-fuite, non-modification du cœur.
+- [Source: story E11a-1] `story-e11a-1-zcrud-geo-champ-geo-carte-plan.md` — triple preuve d'isolation (graphe + signature + secrets), dispose anti-fuite, non-modification du cœur.
 - [Source: CLAUDE.md] Key Don'ts — jamais Syncfusion dans `zcrud_core` (isolé dans `zcrud_export`/`zcrud_list`) ; jamais `badCertificateCallback => true` ; jamais de secret dans un package ; disposer les ressources ; `Either`/types neutres.
 
 ## Dev Agent Record
@@ -235,3 +235,7 @@ claude-opus-4-8 (bmad-dev-story, skill chargé via le tool `Skill` — chemin sk
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e11a-3-zcrud-export-datagrid-excel-pdf
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e11a-3](../../../revues/code-review-e11a-3.md)

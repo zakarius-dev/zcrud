@@ -970,3 +970,7 @@ list/cramming → `ZLinearSessionState` ; test/whiteExam → `ZWhiteExamSessionE
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-4-pile-swipeable-modes
 
 Exigences locales — R6, R7.
+
+## Rapports de revue
+
+- [code-review-su-4](../../../revues/code-review-su-4.md)

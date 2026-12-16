@@ -311,3 +311,7 @@ So that **je choisisse une disposition selon la classe d'écran sans recoder de 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-ui-2-responsive-layout
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-ui-2](../../../revues/code-review-ex-ui-2.md)

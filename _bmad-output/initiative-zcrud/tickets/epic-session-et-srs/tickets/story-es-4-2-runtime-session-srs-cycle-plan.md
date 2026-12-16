@@ -318,3 +318,7 @@ So that **la session planifie mes prochaines révisions sans coupler le runtime 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-4-2-runtime-session-srs-cycle
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-es-4-2](../../../revues/code-review-es-4-2.md)

@@ -185,3 +185,7 @@ claude-opus-4-8 (skill `bmad-dev-story`, mode Skill).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e10-1-zmindmapnode-treeops
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e10-1](../../../revues/code-review-e10-1.md)

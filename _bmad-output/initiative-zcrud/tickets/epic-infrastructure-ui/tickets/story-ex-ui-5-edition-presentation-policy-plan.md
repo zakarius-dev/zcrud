@@ -359,3 +359,7 @@ So that **le mode d'édition soit calculé automatiquement à partir du breakpoi
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-ui-5-edition-presentation-policy
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-ui-5](../../../revues/code-review-ex-ui-5.md)

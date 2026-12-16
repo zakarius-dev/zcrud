@@ -407,3 +407,7 @@ Corrections des 2 findings MEDIUM du `code-review-e2-9.md` + renforcement du gat
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-9-bindings-multi-gestionnaire
 
 Exigences locales — R6.
+
+## Rapports de revue
+
+- [code-review-e2-9](../../../revues/code-review-e2-9.md)

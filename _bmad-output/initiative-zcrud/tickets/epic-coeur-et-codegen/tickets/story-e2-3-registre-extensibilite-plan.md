@@ -313,3 +313,7 @@ claude-opus-4-8 (BMAD dev-story, effort high)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-3-registre-extensibilite
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-e2-3](../../../revues/code-review-e2-3.md)

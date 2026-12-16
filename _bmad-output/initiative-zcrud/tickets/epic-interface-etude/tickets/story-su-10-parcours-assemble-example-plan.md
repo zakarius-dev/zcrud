@@ -494,3 +494,7 @@ So that je dispose d'une preuve visuelle et d'une documentation de migration ex�
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-10-parcours-assemble-example
 
 Exigences locales — R21.
+
+## Rapports de revue
+
+- [code-review-su-10](../../../revues/code-review-su-10.md)

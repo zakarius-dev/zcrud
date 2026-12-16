@@ -578,3 +578,7 @@ melos list .................... 17
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-2-2b-gardes-extra-systemiques
 
 Exigences locales — R10.
+
+## Rapports de revue
+
+- [code-review-es-2-2b](../../../revues/code-review-es-2-2b.md)

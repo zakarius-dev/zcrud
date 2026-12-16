@@ -264,3 +264,7 @@ claude-opus-4-8 (bmad-dev-story)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e4-5-sous-listes-relations-onglets
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e4-5](../../../revues/code-review-e4-5.md)

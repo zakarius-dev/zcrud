@@ -350,3 +350,7 @@ claude-opus-4-8 (bmad-dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · rel-1-prep-packages-publiables
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-rel-1](../../../revues/code-review-rel-1.md)

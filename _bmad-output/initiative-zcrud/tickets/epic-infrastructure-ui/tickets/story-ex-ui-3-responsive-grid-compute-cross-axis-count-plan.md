@@ -398,3 +398,8 @@ So that **je ne tombe jamais sur une grille vide ou une division par zéro (bug 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-ui-3-responsive-grid-compute-cross-axis-count
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-ui-3-ac9](../../../revues/code-review-ex-ui-3-ac9.md)
+- [code-review-ex-ui-3](../../../revues/code-review-ex-ui-3.md)

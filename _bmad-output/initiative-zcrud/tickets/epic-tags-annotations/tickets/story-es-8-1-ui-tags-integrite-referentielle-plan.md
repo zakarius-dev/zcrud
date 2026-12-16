@@ -485,3 +485,7 @@ So that **organiser mes flashcards par tags sans doublons ni références cassé
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-8-1-ui-tags-integrite-referentielle
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-8-1](../../../revues/code-review-es-8-1.md)

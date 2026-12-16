@@ -190,3 +190,7 @@ claude-opus-4-8 (bmad-dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-10-gate-retro-compatibilite-serialisation
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-e2-10](../../../revues/code-review-e2-10.md)

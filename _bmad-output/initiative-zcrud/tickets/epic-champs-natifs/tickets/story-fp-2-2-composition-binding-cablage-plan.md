@@ -264,3 +264,7 @@ String→`ZPhoneNumber` E.164 = ETL app-side NFR-8, hors story)*.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-2-2-composition-binding-cablage
 
 Exigences locales — R10, R11, R12, R13, R14.
+
+## Rapports de revue
+
+- [code-review-fp-2-2](../../../revues/code-review-fp-2-2.md)

@@ -344,3 +344,7 @@ So that **le contenu legacy soit lisible/éditable dans le nouveau pipeline sans
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-6-2-migration-tables-markdown-sticky-notes
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-6-2](../../../revues/code-review-es-6-2.md)

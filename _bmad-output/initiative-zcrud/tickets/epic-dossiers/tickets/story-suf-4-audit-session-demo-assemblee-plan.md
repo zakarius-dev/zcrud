@@ -303,3 +303,13 @@ persiste à l'identique (1 erreur avant comme après). Aucun lien avec cette sto
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · suf-4-audit-session-demo-assemblee
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-epic-suf-a11y-rtl](../../../revues/code-review-epic-suf-a11y-rtl.md)
+- [code-review-epic-suf-adversariale](../../../revues/code-review-epic-suf-adversariale.md)
+- [code-review-epic-suf-conformite-ad](../../../revues/code-review-epic-suf-conformite-ad.md)
+- [code-review-epic-suf-l10n-theme](../../../revues/code-review-epic-suf-l10n-theme.md)
+- [code-review-epic-suf-realite-code](../../../revues/code-review-epic-suf-realite-code.md)
+- [code-review-epic-suf-sm1-perf](../../../revues/code-review-epic-suf-sm1-perf.md)
+- [code-review-epic-suf-tests-porteurs](../../../revues/code-review-epic-suf-tests-porteurs.md)

@@ -354,3 +354,7 @@ So that **le bug historique de rebuild global (perte de focus, jank — objectif
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-5-2-zstudytoolspage-scoping-isole-sm1
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-5-2](../../../revues/code-review-es-5-2.md)

@@ -123,3 +123,7 @@ non-parité volontaire, pas d'implémentation (éviter la dette morte / violatio
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · min-2-core-mineurs
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-mineurs](../../../revues/code-review-mineurs.md)

@@ -3,7 +3,7 @@
 - **Date** : 2026-07-10
 - **Reviewer** : bmad-code-review (adversarial, effort high) — skill invoqué via `Skill(bmad-code-review)`, exécution guidée par `.claude/skills/bmad-code-review/steps/step-0{1,2,3}.md`.
 - **Cible** : diff vs baseline `6f6c9fb` (16 pubspecs modifiés + 36 docs créés + `z_export_api.dart` restauré + export barrel).
-- **Story** : `stories/rel-1-prep-packages-publiables.md` (statut `review`, 13 ACs).
+- **Story** : `../tickets/epic-distribution-git/tickets/story-rel-1-prep-packages-publiables-plan.md` (statut `review`, 13 ACs).
 - **Mode** : full (spec présente). Layers : Acceptance Auditor + Blind Hunter + Edge Case Hunter (exécutés en une passe unique, agent non interactif).
 
 ## Verdicts synthétiques

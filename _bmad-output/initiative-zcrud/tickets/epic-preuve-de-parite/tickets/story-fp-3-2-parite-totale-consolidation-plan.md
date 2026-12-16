@@ -598,3 +598,7 @@ courant est la WebView WYSIWYG d'AD-50.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-3-2-parite-totale-consolidation
 
 Exigences locales — R1, R2.
+
+## Rapports de revue
+
+- [code-review-fp-3-2](../../../revues/code-review-fp-3-2.md)

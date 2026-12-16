@@ -349,3 +349,7 @@ Vérif verte rejouée : `flutter test` zcrud_core RC=0 — **198** tests (195 av
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-8-l10n-theme-rtl-injectables
 
 Exigences locales — R7, R8.
+
+## Rapports de revue
+
+- [code-review-e2-8](../../../revues/code-review-e2-8.md)

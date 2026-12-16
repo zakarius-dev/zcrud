@@ -278,3 +278,7 @@ Corrige les findings du rapport `code-review-e4-4.md`. Status reste `review`.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e4-4-actions-ligne-zacl-selection-corbeille
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-e4-4](../../../revues/code-review-e4-4.md)

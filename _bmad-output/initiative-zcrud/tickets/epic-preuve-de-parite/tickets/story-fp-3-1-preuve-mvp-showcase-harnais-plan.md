@@ -424,3 +424,7 @@ types × axes » (OQ-7).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-3-1-preuve-mvp-showcase-harnais
 
 Exigences locales — R1, R2.
+
+## Rapports de revue
+
+- [code-review-fp-3-1](../../../revues/code-review-fp-3-1.md)

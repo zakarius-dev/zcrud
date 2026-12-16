@@ -243,3 +243,7 @@ claude-opus-4-8 (skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e4-3-recherche-filtres-tri-pagination
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e4-3](../../../revues/code-review-e4-3.md)

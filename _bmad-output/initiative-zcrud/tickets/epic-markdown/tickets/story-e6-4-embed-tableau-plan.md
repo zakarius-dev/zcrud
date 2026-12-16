@@ -267,3 +267,7 @@ claude-opus-4-8 (bmad-dev-story)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e6-4-embed-tableau
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e6-4](../../../revues/code-review-e6-4.md)

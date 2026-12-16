@@ -232,3 +232,7 @@ claude-opus-4-8 (bmad-dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-2-list-demo
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-2](../../../revues/code-review-ex-2.md)

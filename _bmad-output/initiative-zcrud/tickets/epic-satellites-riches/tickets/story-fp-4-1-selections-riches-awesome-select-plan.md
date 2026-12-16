@@ -457,3 +457,7 @@ entrées correspondantes passent de « ABSENT » à « livré ».
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-4-1-selections-riches-awesome-select
 
 Exigences locales — R1, R2, R3, R4, R12, R13.
+
+## Rapports de revue
+
+- [code-review-fp-4-1](../../../revues/code-review-fp-4-1.md)

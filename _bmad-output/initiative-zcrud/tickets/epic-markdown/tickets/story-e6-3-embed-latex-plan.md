@@ -239,3 +239,7 @@ claude-opus-4-8 (bmad-dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e6-3-embed-latex
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e6-3](../../../revues/code-review-e6-3.md)

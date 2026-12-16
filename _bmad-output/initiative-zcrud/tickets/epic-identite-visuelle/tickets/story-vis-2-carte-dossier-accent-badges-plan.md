@@ -276,3 +276,7 @@ préexistant n'a été modifié** — la non-régression n'est donc pas obtenue 
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · vis-2-carte-dossier-accent-badges
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-epic-vis](../../../revues/code-review-epic-vis.md)

@@ -132,8 +132,8 @@ so that **lex_douane bénéficie du socle d'édition partagé (réactivité Flut
 - [Source: epics.md#E9] — Story E9-5 : widgets additifs paramétrés par l'entité ; **ne remplace pas** « Étude » (UJ-4).
 - [Source: prd.md#UJ-4, §346, §411, #FR-16, #FR-26] — widgets additifs paramétrés par les entités de l'app, sans second modèle ; validation d'édition ; thème injecté.
 - [Source: architecture.md#AD-2,#AD-15,#AD-4,#AD-13,#AD-9,#AD-1] — réactivité Flutter-native/SM-1 ; extensibilité (registre widgets) ; a11y/RTL ; voie SRS unique ; isolation.
-- [Source: stories/code-review-e9-4.md#M1,#L2] — dettes rattachées à E9-5 : re-sync `folderId` SRS au déplacement (M1) ; idempotence `initRepetition` (L2).
-- [Source: stories/e9-4-depot-offline-first-invariant-srs.md] — `ZFlashcardRepository`/`ZRepetitionStore` (dépôt composé, voie unique, garde `folderId`).
+- [Source: ../../../revues/code-review-e9-4.md#M1,#L2] — dettes rattachées à E9-5 : re-sync `folderId` SRS au déplacement (M1) ; idempotence `initRepetition` (L2).
+- [Source: story-e9-4-depot-offline-first-invariant-srs-plan.md] — `ZFlashcardRepository`/`ZRepetitionStore` (dépôt composé, voie unique, garde `folderId`).
 - [Source: epic-10-retrospective.md#AI-E10-1,#AI-E10-2,#AI-E10-3] — helpers a11y outillés, garde grep exhaustif/cwd-robuste/strip-comment, rebuild ciblé O(1).
 - [Source: z_widget_registry.dart, z_form_controller.dart] — `ZFieldWidgetContext`/`ZFieldWidgetBuilder` ; canaux `reveal`/`reseedRevision`/`setValue` (SM-1).
 - [Source: zcrud_intl/test/support/a11y_asserts.dart] — helpers `assertSemanticActionTap`/`assertMinTapTarget` à copier.
@@ -210,3 +210,7 @@ claude-opus-4-8 (bmad-dev-story, skill chargé via le tool `Skill`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e9-5-edition-widgets-additifs
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e9-5](../../../revues/code-review-e9-5.md)

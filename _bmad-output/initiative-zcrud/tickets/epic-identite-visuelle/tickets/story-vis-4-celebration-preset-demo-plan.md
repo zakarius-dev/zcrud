@@ -244,3 +244,7 @@ GPT-5 Codex.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · vis-4-celebration-preset-demo
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-epic-vis](../../../revues/code-review-epic-vis.md)

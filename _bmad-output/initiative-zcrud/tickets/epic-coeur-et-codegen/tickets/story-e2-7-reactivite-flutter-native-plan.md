@@ -346,3 +346,7 @@ claude-opus-4-8 (skill `bmad-dev-story`, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-7-reactivite-flutter-native
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e2-7](../../../revues/code-review-e2-7.md)

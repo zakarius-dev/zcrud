@@ -399,3 +399,7 @@ est remise à l'appelant.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · me-2-multi-editeur-flashcards
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-me-2](../../../revues/code-review-me-2.md)

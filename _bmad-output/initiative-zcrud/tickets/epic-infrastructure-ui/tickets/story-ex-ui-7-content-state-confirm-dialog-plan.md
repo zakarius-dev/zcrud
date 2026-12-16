@@ -387,3 +387,7 @@ So that **je cesse de redupliquer les états Empty/Loading/Error (dodlp+iffd) et
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · ex-ui-7-content-state-confirm-dialog
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-ex-ui-7](../../../revues/code-review-ex-ui-7.md)

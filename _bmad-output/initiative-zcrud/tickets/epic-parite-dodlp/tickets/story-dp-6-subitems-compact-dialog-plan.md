@@ -255,3 +255,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story` réel).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-6-subitems-compact-dialog
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-6](../../../revues/code-review-dp-6.md)

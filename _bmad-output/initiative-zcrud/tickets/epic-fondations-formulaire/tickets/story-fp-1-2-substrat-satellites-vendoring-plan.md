@@ -232,3 +232,7 @@ signature publique (AD-40).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-1-2-substrat-satellites-vendoring
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-fp-1-2](../../../revues/code-review-fp-1-2.md)

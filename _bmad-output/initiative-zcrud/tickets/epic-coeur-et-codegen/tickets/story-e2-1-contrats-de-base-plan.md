@@ -255,3 +255,7 @@ claude-opus-4-8 (skill `bmad-dev-story` chargé via fallback disque `.claude/ski
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-1-contrats-de-base
 
 Exigences locales — R5.
+
+## Rapports de revue
+
+- [code-review-e2-1](../../../revues/code-review-e2-1.md)

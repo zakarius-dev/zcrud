@@ -287,3 +287,7 @@ claude-opus-4-8 (dev-story BMAD, effort high)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e3-3c-champ-fichier-image-document
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e3-3c](../../../revues/code-review-e3-3c.md)

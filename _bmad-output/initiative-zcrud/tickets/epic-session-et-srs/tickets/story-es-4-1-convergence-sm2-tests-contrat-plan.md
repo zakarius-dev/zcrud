@@ -312,3 +312,7 @@ So that **ma planification de révision ne subisse aucune régression, et que la
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-4-1-convergence-sm2-tests-contrat
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-4-1](../../../revues/code-review-es-4-1.md)

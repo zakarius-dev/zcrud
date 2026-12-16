@@ -296,3 +296,7 @@ claude-opus-4-8 (bmad-dev-story)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e11a-2-zcrud-intl-telephone-pays-adresse
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-e11a-2](../../../revues/code-review-e11a-2.md)

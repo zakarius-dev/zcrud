@@ -36,7 +36,7 @@ zcrud_provider     binding provider optionnel
 - `zcrud_core` ne dépend d’aucun autre package zcrud, ni de Firebase, Syncfusion, Quill, Maps ou d’un gestionnaire d’état.
 - Tout satellite peut dépendre de `zcrud_core`, jamais l’inverse.
 - L’API publique d’un package est son barrel `lib/<package>.dart`; l’implémentation est sous `lib/src/{domain,data,presentation}`.
-- Source de vérité détaillée : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md` (AD-1 à AD-16).
+- Source de vérité détaillée : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md` (AD-1 à AD-16).
 
 ## Invariants de code essentiels
 
@@ -87,7 +87,7 @@ Ne jamais modifier un `*.g.dart` manuellement. Les `*.g.dart` / `*.freezed.dart`
 
 ## Workflow BMAD
 
-BMAD 7 utilise les skills de `.agents/skills/` et la configuration `_bmad/config.toml`. Le suivi du sprint existant reste dans `sprint-status.yaml` jusqu’à une migration explicite des artefacts. Utiliser les skills `bmad-*` disponibles dans l’environnement Codex et lire leur `SKILL.md` avant de les appliquer.
+BMAD 7 utilise les skills de `.agents/skills/` et la configuration `_bmad/config.toml`. L’initiative active est `initiative-zcrud`. Les fichiers `tickets/tickets.toml` définissent les entrées et leurs dépendances. Le statut de chaque story appartient à son plan `story-<slug>-plan.md` dans le dossier de tickets de son épopée. Le sprint v6 archivé reste en lecture seule. Consulter le tableau avec `uv run _bmad/method/scripts/tickets.py --project-root "$PWD" status _bmad-output/initiative-zcrud`. Utiliser les skills `bmad-*` disponibles dans l’environnement Codex et lire leur `SKILL.md` avant de les appliquer.
 
 ### Continuation autonome
 
@@ -100,37 +100,38 @@ Lorsqu’un agent BMAD propose explicitement la prochaine étape du cycle (par e
 
 ### Orchestration et effort dynamique
 
-Le pilote Codex reste responsable de l’orchestration : il sélectionne le skill BMAD, contrôle les fichiers, l’état Git, les tests et le `sprint-status.yaml`. Les agents délégués reçoivent une mission bornée; ils ne sont jamais l’unique preuve qu’une étape est achevée.
+Le pilote Codex reste responsable de l’orchestration : il sélectionne le skill BMAD, contrôle les fichiers, l’état Git, les tests et le tableau BMAD. Les agents délégués reçoivent une mission bornée; ils ne sont jamais l’unique preuve qu’une étape est achevée.
 
 - Utiliser les skills `bmad-*` directement pour l’étape BMAD concernée. Déléguer uniquement l’exploration, une implémentation à fichiers isolés ou les lentilles de revue réellement indépendantes.
 - Pour chaque délégation, choisir le niveau d’effort selon la surface réelle : `low` pour une exploration read-only ciblée, `medium` si elle couvre plusieurs packages ou doit recouper des artefacts; `medium` pour une création de story ou une rétrospective; `high` pour l’implémentation et la revue; `high` aussi pour la création de story complexe (plusieurs couches/packages, nouveau modèle/entité, logique métier non triviale, nombreux AC, taille L/XL).
 - Une revue légère peut employer une seule lentille; une story critique ou large doit combiner les lentilles utiles (invariants AD, tests porteurs, a11y/RTL, l10n/thème, SM-1/performance, isolation des dépendances, robustesse et réalité du code).
-- Pour une revue de story, chaque lentille écrit son rapport complet sous `_bmad-output/implementation-artifacts/stories/code-review-<story>-<lentille>.md` et retourne un résumé compact; les revues ponctuelles peuvent répondre directement. Le pilote vérifie les constats structurants sur disque avant correction.
-- Ne lancer au plus trois workstreams en parallèle que si chacun a un responsable, des fichiers et packages disjoints vérifiés avant lancement, aucune écriture partagée et aucune modification concurrente de `zcrud_core`. Le pilote sérialise toujours les écritures de `sprint-status.yaml` et les vérifications globales.
+- Pour une revue de story, chaque lentille écrit son rapport complet sous `_bmad-output/initiative-zcrud/revues/code-review-<story>-<lentille>.md` et retourne un résumé compact; les revues ponctuelles peuvent répondre directement. Le pilote vérifie les constats structurants sur disque avant correction.
+- Ne lancer au plus trois workstreams en parallèle que si chacun a un responsable, des fichiers et packages disjoints vérifiés avant lancement, aucune écriture partagée et aucune modification concurrente de `zcrud_core`. Le pilote sérialise toujours les écritures des plans de tickets et les vérifications globales.
 - Contrôler périodiquement tout agent attendu : après environ cinq minutes sans progrès observable, considérer la tâche comme potentiellement bloquée, vérifier l’état réel, puis relancer ou reprendre de façon ciblée.
 
 Pour une story du sprint, respecter les transitions :
 
 ```text
-backlog → ready-for-dev → in-progress → review → done
+backlog → ready-for-dev → in-progress → in-review → done
 ```
 
-Cycle requis : `bmad-agent-po` (création de story) → `bmad-build` → vérifications vertes → `bmad-code-review` → correction des findings → vérifications vertes → mise à jour ciblée de `sprint-status.yaml`. L’agent principal confirme les preuves sur disque, applique les transitions et est le seul à modifier le sprint-status.
+Cycle requis : `bmad-agent-po` (création de story) → `bmad-build` → vérifications vertes → `bmad-code-review` → correction des findings → vérifications vertes → mise à jour ciblée des plans de tickets. L’agent principal confirme les preuves sur disque, applique les transitions et est le seul à modifier le suivi BMAD.
 
 - Ne jamais sauter la revue de code.
 - Corriger les findings HIGH/MAJEUR avant `done`; corriger les MEDIUM par défaut ou les justifier dans le rapport; consigner les LOW si non corrigés. Utiliser les niveaux déclarés par le skill de revue concerné et ne pas reclasser silencieusement un finding.
-- Ne pas écrire deux fois en parallèle dans `_bmad-output/implementation-artifacts/sprint-status.yaml`; l’agent principal sérialise les mises à jour, après inspection du fichier courant, en conservant sa structure et ses commentaires.
+- Ne pas écrire en parallèle dans les mêmes plans ou index de tickets; l’agent principal sérialise les mises à jour, après inspection du fichier courant, en conservant sa structure et ses commentaires.
 - Une story à la fois par défaut. Ne paralléliser que des stories réellement indépendantes, à fichiers/packages disjoints; une seule peut modifier `zcrud_core` à la fois.
 - Après chaque étape BMAD, fournir un résumé concis : skill utilisé, fichiers et AC/tâches, vérifications réellement rejouées, findings et transition de statut.
 - Tout rapport d’agent est une piste, pas une preuve : vérifier les findings et l’état Git/tests sur disque avant de conclure.
 
 Artefacts principaux :
 
-- PRD : `_bmad-output/planning-artifacts/prds/prd-zcrud-2026-07-09/prd.md`
-- Architecture : `_bmad-output/planning-artifacts/architecture/architecture-zcrud-2026-07-09/architecture.md`
-- Epics : `_bmad-output/planning-artifacts/epics/epics-zcrud-2026-07-09/epics.md`
-- Sprint : `_bmad-output/implementation-artifacts/sprint-status.yaml`
-- Stories et revues : `_bmad-output/implementation-artifacts/stories/`
+- PRD : `_bmad-output/initiative-zcrud/prd-zcrud-2026-07-09/prd-zcrud-2026-07-09.md`
+- Architecture : `_bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md`
+- Initiative : `_bmad-output/initiative-zcrud/initiative-zcrud.md`
+- Index des épopées : `_bmad-output/initiative-zcrud/tickets/tickets.toml`
+- Plans et revues : `_bmad-output/initiative-zcrud/tickets/epic-*/tickets/` et `_bmad-output/initiative-zcrud/revues/`
+- [Suivi à la v3.61.0](_bmad-output/initiative-zcrud/suivi-v3.61.0.md)
 
 ## Contrôle final avant livraison
 

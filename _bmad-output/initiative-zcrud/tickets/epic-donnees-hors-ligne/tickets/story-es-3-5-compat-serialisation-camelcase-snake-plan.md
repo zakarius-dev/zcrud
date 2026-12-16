@@ -466,3 +466,7 @@ So that **migrer des documents legacy (camelCase, sans `ZSyncMeta`) sans perte n
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-3-5-compat-serialisation-camelcase-snake
 
 Exigences locales — R5.
+
+## Rapports de revue
+
+- [code-review-es-3-5](../../../revues/code-review-es-3-5.md)

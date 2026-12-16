@@ -379,3 +379,7 @@ So that **IFFD puisse migrer avec rich-text sans forcer les autres apps ni modif
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-7-2-comblement-ecarts-mindmap-richtext
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-7-2](../../../revues/code-review-es-7-2.md)

@@ -134,8 +134,8 @@ E9-1 (done) a posé `ZFlashcard` (entité `ZEntity` codegen, portant déjà `fol
 - [Source: docs/canonical-schema.md#7] (l.305-306) — Firestore fire-and-forget ; SRS **top-level** `study_repetitions/{cardId}`, **jamais** dans le sous-arbre partageable.
 - [Source: z_offline_first_repository.dart / z_syncable_repository.dart / z_local_store.dart / z_remote_store.dart / sync/*.dart] — ports & patron E5 réutilisés.
 - [Source: z_flashcard.dart / z_repetition_info.dart / z_srs_scheduler.dart] — modèles E9-1/2 réutilisés (SRS hors carte, voie unique).
-- [Source: stories/e5-3-offline-first-lww-soft-delete.md, e5-4-zsyncorchestrator.md, epic-5-retrospective.md#A1,#A2,#A3] — patron offline-first + dettes héritées.
-- [Source: stories/e9-2-srs-pluggable-zsrsscheduler.md] — `reviewCard()` réel + persistance top-level = E9-4 (annoncé).
+- [Source: ../../epic-firestore-hors-ligne/tickets/story-e5-3-offline-first-lww-soft-delete-plan.md, e5-4-zsyncorchestrator.md, epic-5-retrospective.md#A1,#A2,#A3] — patron offline-first + dettes héritées.
+- [Source: story-e9-2-srs-pluggable-zsrsscheduler-plan.md] — `reviewCard()` réel + persistance top-level = E9-4 (annoncé).
 
 ### Testing
 Framework : `flutter test` (le package tire Flutter via `zcrud_core`). Fichiers `*_test.dart` sous `packages/zcrud_flashcard/test/`. Fakes **en mémoire** (pas de Firebase). Cas obligatoires :
@@ -190,3 +190,7 @@ claude-opus-4-8 (skill `bmad-dev-story`, tool Skill — pas de fallback disque).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e9-4-depot-offline-first-invariant-srs
 
 Exigences locales — R2.
+
+## Rapports de revue
+
+- [code-review-e9-4](../../../revues/code-review-e9-4.md)

@@ -865,3 +865,7 @@ So that je reste motivé et je sais quoi réviser ensuite.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-5-ecran-fin-feedback-pedagogique
 
 Exigences locales — R8, R9.
+
+## Rapports de revue
+
+- [code-review-su-5](../../../revues/code-review-su-5.md)

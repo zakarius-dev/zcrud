@@ -322,3 +322,7 @@ Modifiés :
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e11b-2-zcrud-intl-complet
 
 Exigences locales — R3.
+
+## Rapports de revue
+
+- [code-review-e11b-2](../../../revues/code-review-e11b-2.md)

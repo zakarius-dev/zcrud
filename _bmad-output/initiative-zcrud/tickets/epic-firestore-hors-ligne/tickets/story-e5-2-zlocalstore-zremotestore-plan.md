@@ -37,7 +37,7 @@ E5-1 (**done**) a livré `FirebaseZRepositoryImpl<T>` : l'adaptateur Firestore d
 ⚠️ **Correction d'hypothèse.** Contrairement à ce qu'on pourrait croire, `ZLocalStore`/`ZRemoteStore` **ne sont PAS définis en E2-2**. E2-2 a **explicitement différé** leur définition à E5 :
 
 > *« ❌ Pas de `ZLocalStore`/`ZRemoteStore` : ces ports bas-niveau orientés adaptateur sont introduits **avec** l'adaptateur offline-first en **E5** (canonique §7 “à abstraire derrière `ZLocalStore`/`ZRemoteStore`”). Documenté comme frontière de portée. »*
-> [Source: stories/e2-2-ports-donnees.md#Frontière de portée]
+> [Source: ../../epic-coeur-et-codegen/tickets/story-e2-2-ports-donnees-plan.md#Frontière de portée]
 
 Vérifié sur disque : `packages/zcrud_core/lib/src/domain/ports/` ne contient que `z_repository.dart`, `z_acl.dart`, `cloud_storage_repository.dart`. **Aucun** `ZLocalStore`/`ZRemoteStore`. **E5-2 CRÉE donc ces deux ports** (dans `zcrud_core`, Dart pur, sans type backend) **puis** les implémente (dans `zcrud_firestore`).
 
@@ -205,8 +205,8 @@ class ZSyncMeta {
 - [Source: architecture.md ligne 165] Stack : `hive ^2.x` (ZLocalStore par défaut).
 - [Source: architecture.md ligne 250] `ZLocalStore` alternatifs (Isar/Drift/SQLite) — port prévu, impl différée ; Hive-JSON par défaut.
 - [Source: epics.md#E5 Story E5-2] store local source de vérité (JSON) ; abstraction permettant Isar/Drift ultérieur (déféré) (AD-5).
-- [Source: stories/e2-2-ports-donnees.md#Frontière de portée] `ZLocalStore`/`ZRemoteStore` **différés à E5** (ne sont PAS définis en E2-2).
-- [Source: stories/e5-1-firebase-zrepository-impl.md] patron `_encode`/`_decode`/`_isVisible`, invariant corps `id`, injection `fromMapSafe`/`logger`, isolation.
+- [Source: ../../epic-coeur-et-codegen/tickets/story-e2-2-ports-donnees-plan.md#Frontière de portée] `ZLocalStore`/`ZRemoteStore` **différés à E5** (ne sont PAS définis en E2-2).
+- [Source: story-e5-1-firebase-zrepository-impl-plan.md] patron `_encode`/`_decode`/`_isVisible`, invariant corps `id`, injection `fromMapSafe`/`logger`, isolation.
 - [Source: code-review-e5-1.md#MAJEUR-1, #MAJEUR-2] learnings : invariant corps `id` ; cohérence `_isVisible` get/getAll/watch ; le seed « propre » masque la sémantique prod.
 - [Source: packages/zcrud_core/lib/src/domain/ports/z_repository.dart] style de port à imiter (résultats `ZResult`, flux nus).
 - [Source: packages/zcrud_core/lib/src/domain/sync/z_sync_meta.dart] `ZSyncMeta` (updated_at/is_deleted, ISO-8601, défensif).
@@ -301,3 +301,7 @@ claude-opus-4-8 (bmad-dev-story)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e5-2-zlocalstore-zremotestore
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e5-2](../../../revues/code-review-e5-2.md)

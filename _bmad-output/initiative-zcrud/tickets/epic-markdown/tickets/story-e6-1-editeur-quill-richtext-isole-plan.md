@@ -221,3 +221,7 @@ Findings du rapport `code-review-e6-1.md` (0 HIGH, 0 MAJEUR, 1 MEDIUM + 3 LOW) t
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e6-1-editeur-quill-richtext-isole
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e6-1](../../../revues/code-review-e6-1.md)

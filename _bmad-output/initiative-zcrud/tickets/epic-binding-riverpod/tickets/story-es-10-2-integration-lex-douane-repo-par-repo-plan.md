@@ -254,12 +254,12 @@ AD-1 (acyclique, CORE OUT=0, fan-in SORTANT, baseline 45→49) · AD-2/AD-15/NFR
 ### References
 
 - [Source: epics-zcrud-study-2026-07-12/epics.md#Epic-ES-10 / Story-ES-10.2] — remplacement repo-par-repo, providers `ZStudyRepository<T>` + adapters `zcrud_firestore` nested, sans big-bang ni régression (SM-S1).
-- [Source: stories/es-10-1-providers-riverpod-egalite-config.md] — fabrique générique `zStudyWatchAllProvider<T>` + seam `zStudyRepositoryProvider<T>` + `ZSessionConfigKey` (AD-24) ; réservation EXPLICITE à ES-10.2 des « providers typés concrets + adapters `zcrud_firestore` nested » ; patrons de test (ré-émission exacte, seam throw, auto-dispose).
+- [Source: story-es-10-1-providers-riverpod-egalite-config-plan.md] — fabrique générique `zStudyWatchAllProvider<T>` + seam `zStudyRepositoryProvider<T>` + `ZSessionConfigKey` (AD-24) ; réservation EXPLICITE à ES-10.2 des « providers typés concrets + adapters `zcrud_firestore` nested » ; patrons de test (ré-émission exacte, seam throw, auto-dispose).
 - [Source: packages/zcrud_firestore/lib/src/data/z_offline_first_box_repository.dart] — `ZOfflineFirstBoxRepository<T> extends ZStudyRepository<T>` (constructeur, offline-first, backend confiné).
 - [Source: packages/zcrud_firestore/lib/src/data/z_firestore_path_resolver.dart] — `ZFirestorePathRule.nestedUnderParent`, `resolveCollection` → chemin `String`/`Left`, garde `parentId` manquant, anti-réflexion.
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_study_repository.dart] — port `ZStudyRepository<T>` (Template Method `save = validate→persist`, flux nus).
 - [Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-15/AD-24] · [architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md#AD-1/AD-5/AD-6/AD-10/AD-14] — bindings confinés ; graphe acyclique CORE OUT=0 ; flux nus + `Either` ; seams throw ; défensif.
-- [Source: stories/epic-es-9-retrospective.md#R27/§5] — garde co-livrée avec test à rouge provoqué ; frontière R20 déclarée honnêtement (composition sur code déjà testé) ; runner R14/R15 ; rapport gate RÉEL.
+- [Source: ../../epic-ia-communaute-examens/epic-ia-communaute-examens-retrospective.md#R27/§5] — garde co-livrée avec test à rouge provoqué ; frontière R20 déclarée honnêtement (composition sur code déjà testé) ; runner R14/R15 ; rapport gate RÉEL.
 
 ---
 
@@ -353,3 +353,7 @@ So that **migrer sans big-bang ni régression fonctionnelle du module**.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-10-2-integration-lex-douane-repo-par-repo
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-10-2](../../../revues/code-review-es-10-2.md)

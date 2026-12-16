@@ -316,3 +316,7 @@ Correctifs de couverture/robustesse du fake de référence (`_InMemoryZRepositor
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e2-2-ports-donnees
 
 Exigences locales — R5.
+
+## Rapports de revue
+
+- [code-review-e2-2](../../../revues/code-review-e2-2.md)

@@ -278,3 +278,7 @@ Premier run : 3 tests rouges (`controller_stability`, `mid_cursor` post-rebuild,
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · e3-2-controllers-keys-stables
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-e3-2](../../../revues/code-review-e3-2.md)

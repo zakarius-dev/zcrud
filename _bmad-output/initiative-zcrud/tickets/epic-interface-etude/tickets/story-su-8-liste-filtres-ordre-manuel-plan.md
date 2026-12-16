@@ -746,3 +746,7 @@ personnel copié** — ni SRS ni ordre, AD-45)
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · su-8-liste-filtres-ordre-manuel
 
 Exigences locales — R14, R17.
+
+## Rapports de revue
+
+- [code-review-su-8](../../../revues/code-review-su-8.md)

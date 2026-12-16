@@ -317,3 +317,7 @@ So that **bénéficier du pipeline rich-text éprouvé sans qu'un développeur r
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-6-1-edition-lecture-notes-markdown
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-6-1](../../../revues/code-review-es-6-1.md)

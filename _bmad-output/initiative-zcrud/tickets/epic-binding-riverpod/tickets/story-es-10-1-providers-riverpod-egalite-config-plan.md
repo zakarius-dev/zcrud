@@ -226,7 +226,7 @@ Le kernel a un `==` par valeur **légitime** (forme persistable, round-trip). Ri
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_study_repository.dart] — port `ZStudyRepository<T>` (`watchAll`/`watch` `Stream<List<T>>`, `save`/`softDelete` `ZResult<T>`).
 - [Source: packages/zcrud_study_kernel/lib/src/domain/z_study_session_selector.dart] — primitive PURE de sélection (à réutiliser, ne pas ré-implémenter).
 - [Source: packages/zcrud_riverpod/lib/src/presentation/{zcrud_riverpod_scope.dart, z_riverpod_resolver.dart}] — `ZcrudRiverpodScope`, `zFormControllerProvider` (patron auto-dispose), `ZRiverpodResolver` (seam + `ZScopeError`).
-- [Source: stories/epic-es-9-retrospective.md#R27 / §5] — garde co-livrée avec test à rouge provoqué ; égalité par valeur variant **chaque champ un à un** (leçon ES-9.3 MEDIUM-1) ; rapport déclare le gate RÉEL ; runner R14/R15.
+- [Source: ../../epic-ia-communaute-examens/epic-ia-communaute-examens-retrospective.md#R27 / §5] — garde co-livrée avec test à rouge provoqué ; égalité par valeur variant **chaque champ un à un** (leçon ES-9.3 MEDIUM-1) ; rapport déclare le gate RÉEL ; runner R14/R15.
 
 ---
 
@@ -326,3 +326,7 @@ So that **consommer `zcrud_study` sous Riverpod sans que le cœur ne connaisse R
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-10-1-providers-riverpod-egalite-config
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-10-1](../../../revues/code-review-es-10-1.md)

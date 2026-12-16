@@ -229,3 +229,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-1-layout-fieldsize-decoration
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-1](../../../revues/code-review-dp-1.md)

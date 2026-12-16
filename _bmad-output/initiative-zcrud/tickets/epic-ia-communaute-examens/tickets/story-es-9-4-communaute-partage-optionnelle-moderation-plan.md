@@ -302,3 +302,7 @@ So that **partager un dossier modéré tandis que l'état personnel (SRS, ordre,
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-9-4-communaute-partage-optionnelle-moderation
 
 Exigences locales — R4.
+
+## Rapports de revue
+
+- [code-review-es-9-4](../../../revues/code-review-es-9-4.md)

@@ -216,3 +216,7 @@ claude-opus-4-8 (BMAD dev-story, effort high).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-3-richtext-lecture-seule-modes
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-3](../../../revues/code-review-dp-3.md)

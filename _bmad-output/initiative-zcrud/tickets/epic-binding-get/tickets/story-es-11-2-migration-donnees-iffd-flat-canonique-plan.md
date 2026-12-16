@@ -65,7 +65,7 @@ Une migration de corpus RÉEL est **ré-exécutée** (reprise après interruptio
 
 ## Décisions d'architecture centrales
 
-> **[Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-27, #AD-19, #AD-10 ; architecture-zcrud-2026-07-09#AD-1/AD-5 ; stories/epic-es-9-retrospective.md#R26 ; stories/epic-es-10-retrospective.md#R27.4/R28]**
+> **[Source: architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md#AD-27, #AD-19, #AD-10 ; architecture-zcrud-2026-07-09#AD-1/AD-5 ; ../../epic-ia-communaute-examens/epic-ia-communaute-examens-retrospective.md#R26 ; ../../epic-binding-riverpod/epic-binding-riverpod-retrospective.md#R27.4/R28]**
 
 ### AD-27 — mapping legacy dans l'ADAPTER, jamais dans le domaine ; `ZSyncMeta` additif ; migration = CHANTIER prouvé sans perte
 Le mapping bidirectionnel snake↔camelCase et la restructuration flat→canonique vivent **EXCLUSIVEMENT** dans `zcrud_firestore` (jamais dans le kernel/entités). L'ajout de `ZSyncMeta` est **additif rétro-compatible** (un doc legacy sans méta se lit sur des défauts sûrs). La restructuration flat→canonique est un **chantier explicite** (pas un renommage), prouvé **sans perte** ; **gate CI** de désérialisation défensive sur corpus legacy. ⇒ `ZLegacyStudyMigrator` vit dans `zcrud_firestore`, signature **`Map<String,dynamic>` UNIQUEMENT** (AD-5 : aucun `Timestamp`/`Query`/`FirebaseException` dans une signature publique).
@@ -350,3 +350,7 @@ So that **basculer IFFD sans perdre aucune donnée utilisateur**.
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-11-2-migration-donnees-iffd-flat-canonique
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-11-2](../../../revues/code-review-es-11-2.md)

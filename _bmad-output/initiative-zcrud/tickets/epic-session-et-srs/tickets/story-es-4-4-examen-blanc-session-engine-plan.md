@@ -310,3 +310,7 @@ So that **m'entraîner en conditions d'examen sans écrire dans ma planification
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-4-4-examen-blanc-session-engine
 
 Exigences locales — R4.
+
+## Rapports de revue
+
+- [code-review-es-4-4](../../../revues/code-review-es-4-4.md)

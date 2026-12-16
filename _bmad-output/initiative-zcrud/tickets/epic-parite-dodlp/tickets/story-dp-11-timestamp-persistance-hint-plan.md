@@ -177,3 +177,7 @@ claude-opus-4-8 (BMAD dev-story, skill `bmad-dev-story`).
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · dp-11-timestamp-persistance-hint
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-dp-11](../../../revues/code-review-dp-11.md)

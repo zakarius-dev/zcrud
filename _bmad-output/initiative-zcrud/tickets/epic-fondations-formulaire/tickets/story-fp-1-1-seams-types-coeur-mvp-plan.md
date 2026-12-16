@@ -340,3 +340,7 @@ présentateur injecté via `ZcrudScope` s'il existe, sinon conservent le rendu n
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · fp-1-1-seams-types-coeur-mvp
 
 Exigences locales — R1, R2.
+
+## Rapports de revue
+
+- [code-review-fp-1-1](../../../revues/code-review-fp-1-1.md)

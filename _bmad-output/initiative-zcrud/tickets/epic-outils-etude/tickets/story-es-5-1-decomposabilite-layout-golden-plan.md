@@ -339,3 +339,7 @@ So that **la reproduction de l'apparence IFFD par `ZStudyToolsPage` soit prouvé
 Source — _bmad-output/initiative-zcrud/archive-v6/sprint-status.yaml · es-5-1-decomposabilite-layout-golden
 
 Exigences locales — R1.
+
+## Rapports de revue
+
+- [code-review-es-5-1](../../../revues/code-review-es-5-1.md)
