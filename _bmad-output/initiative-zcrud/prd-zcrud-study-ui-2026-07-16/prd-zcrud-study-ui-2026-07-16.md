@@ -8,7 +8,7 @@ updated: 2026-07-16
 
 # PRD — E-STUDY-UI + E-MULTI-EDIT
 
-> Entrées : brief final `briefs/brief-zcrud-study-ui-2026-07-16/` (brief.md + addendum.md) ·
+> Entrées : brief final `_bmad-output/initiative-zcrud/brief-zcrud-study-ui-2026-07-16/` (brief.md + addendum.md) ·
 > rapport `docs/parity-study-ui-2026-07-16/rapport.md` (+ 6 annexes).
 
 ## 1. Vision

@@ -25,11 +25,11 @@ inputDocuments:
 
 | Type | Fichier (whole) | Statut |
 |---|---|---|
-| PRD | `prds/prd-zcrud-form-parity-2026-07-18/prd-zcrud-form-parity-2026-07-18.md` (682 l.) | ✅ trouvé, unique (pas de version shardée) |
-| Architecture (spine) | `architecture/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md` (325 l.) | ✅ trouvé, unique |
-| Epics & Stories | `epics/epics-zcrud-form-parity-2026-07-18/epics.md` (1096 l.) | ✅ trouvé, unique |
+| PRD | `_bmad-output/initiative-zcrud/prd-zcrud-form-parity-2026-07-18/prd-zcrud-form-parity-2026-07-18.md` (682 l.) | ✅ trouvé, unique (pas de version shardée) |
+| Architecture (spine) | `_bmad-output/initiative-zcrud/architecture-zcrud-form-parity-2026-07-18/architecture-zcrud-form-parity-2026-07-18.md` (325 l.) | ✅ trouvé, unique |
+| Epics & Stories | `_bmad-output/initiative-zcrud/archive-v6/epics/epics-zcrud-form-parity-2026-07-18/epics.md` (1096 l.) | ✅ trouvé, unique |
 | UX | — | ⚠️ absent (aucun `*ux*.md` pour cette itération — cf. Step 4) |
-| Brief | `briefs/brief-zcrud-form-parity-2026-07-18/brief-zcrud-form-parity-2026-07-18.md` | ✅ trouvé |
+| Brief | `_bmad-output/initiative-zcrud/brief-zcrud-form-parity-2026-07-18/brief-zcrud-form-parity-2026-07-18.md` | ✅ trouvé |
 | Matrice de reconnaissance | `docs/dodlp-form-integration-study-2026-07-17/FIELD-PACKAGE-MATRIX.md` | ✅ trouvé (base des FR) |
 
 **Doublons :** aucun (pas de coexistence whole + shardé). **Rapport cible :** le fichier existant à ce chemin est écrit ici pour la première fois (pas d'écrasement).

@@ -4,7 +4,7 @@
 > PRD : `_bmad-output/initiative-zcrud/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md` ·
 > Calibration : PRD interne **tête de chaîne** (architecture → epics → implémentation stricte),
 > produit = bibliothèque Flutter bi-consommateur (IFFD + lex_douane) ; périmètre tranché dans le
-> brief amont `briefs/brief-zcrud-study-ui-2026-07-16/` — le marché n'a pas à être re-justifié ici.
+> brief amont `_bmad-output/initiative-zcrud/brief-zcrud-study-ui-2026-07-16/` — le marché n'a pas à être re-justifié ici.
 > Les User Journeys sont volontairement remplacés par le parcours assemblé de l'app example (SM-2).
 
 ## Overall verdict

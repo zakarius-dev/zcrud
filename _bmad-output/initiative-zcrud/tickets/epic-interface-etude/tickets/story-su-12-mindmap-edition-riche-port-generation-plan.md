@@ -182,8 +182,8 @@ so that **mes cartes portent des formules et de la mise en forme, sans régressi
 
 ### References
 - [Source: epics-zcrud-study-ui-2026-07-16/epics.md#Story 1.12] — ACs source.
-- [Source: prds/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU17, FR-SU18]
-- [Source: architecture/architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-40] / #AD-41 / #AD-37 / #AD-28 / #AD-10 / #AD-13
+- [Source: _bmad-output/initiative-zcrud/prd-zcrud-study-ui-2026-07-16/prd-zcrud-study-ui-2026-07-16.md#FR-SU17, FR-SU18]
+- [Source: _bmad-output/initiative-zcrud/architecture-zcrud-study-ui-2026-07-16/architecture-zcrud-study-ui-2026-07-16.md#AD-40] / #AD-41 / #AD-37 / #AD-28 / #AD-10 / #AD-13
 - [Source: packages/zcrud_mindmap/lib/src/presentation/z_mindmap_outline_editor.dart:266,298] — `TextField` en dur.
 - [Source: packages/zcrud_mindmap/lib/src/presentation/z_mindmap_markdown_content.dart:38,63] — patron rendu à répliquer en édition.
 - [Source: packages/zcrud_study/lib/src/domain/z_flashcard_generation_port.dart:46,158] — contrat d'alignement.

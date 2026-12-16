@@ -1,11 +1,13 @@
 ---
 type: migration
 title: "Migration de zcrud vers BMAD 7 et suivi à v3.61.0"
-status: draft
+status: done
 created: 2026-12-16
 ---
 
 # Migration de zcrud vers BMAD 7
+
+[Tableau au tag v3.61.0](../initiative-zcrud/suivi-v3.61.0.md) · [Registre des livraisons](../initiative-zcrud/livraisons.md) · [Contrôles](#contrôles)
 
 ## Décisions et périmètre
 
@@ -15,9 +17,9 @@ La présence de cinq fichiers epics.md, du sprint et des dossiers datés déclen
 
 Le sprint fait foi pour les états. Sur 196 entrées, 186 restent terminées, 3 remplacées sont retirées et 7 restent bloquées (six reports applicatifs et une action propriétaire). Les épopées 7 et 8 sont remplacées. Les identifiants composés E3-3b-1 à 3 deviennent 3b1 à 3b3 et les deux tickets MIN restent sous DP. Le dossier E3-3b commun reste une preuve partagée. La rétrospective FP commune accompagne les cinq épopées. Les critères de clôture reprennent les exigences et critères d’acceptation de chaque volet avec génération, analyse, tests et revue pour tout nouveau développement.
 
-Le dossier autonome Lex CR-102/103 (v3.55.0) ira dans backlog/ avec son plan terminé. Un registre séparé de livraisons reliera les 153 tags et 193 commits de `f41acf2fd..v3.61.0` aux notes disponibles, sans créer de stories terminées par déduction. Les preuves de revue restent consultables dans l’initiative. Aucun fichier source sans destination.
+Le dossier autonome Lex CR-102/103 (v3.55.0) est dans backlog/ avec son plan terminé. Un registre séparé de livraisons relie les 153 tags et 193 commits de `f41acf2fd..v3.61.0` aux notes disponibles, sans créer de stories terminées par déduction. Les preuves de revue restent consultables dans l’initiative. Aucun fichier source sans destination.
 
-Configuration personnelle active dans `_bmad/custom/config.user.toml` et sortie inchangée. Commits locaux BMAD par étape, y compris l’installation v7 précédente, sans les trois lockfiles Dart, sans publication. Les références externes restent inventoriées à part selon la règle de migration. Mise à jour proposée des consignes actives AGENTS.md et CLAUDE.md après migration pour éviter le retour au sprint archivé.
+Configuration personnelle active dans `_bmad/custom/config.user.toml` et sortie inchangée. Commits locaux BMAD par étape, y compris l’installation v7 précédente, sans les trois lockfiles Dart, sans publication. Les références externes restent inventoriées à part selon la règle de migration. Mise à jour approuvée et appliquée des consignes actives AGENTS.md et CLAUDE.md après migration pour éviter le retour au sprint archivé.
 
 ## Entrées et plans
 
@@ -666,3 +668,126 @@ Chemins relatifs à la racine du dépôt au moment de la sauvegarde.
 - `docs/prompt-session-migration-lex-douane.md:108`
 - `docs/prompt-session-migration-lex-douane.md:124`
 - `docs/security/api-keys-injection-runbook.md:284`
+
+## Contrôles
+
+Plan approuvé le 16 décembre 2026 avec confirmation du regroupement, de la conservation de toutes les éditions, des états particuliers, des commits locaux et de la mise à jour des deux guides. Aucune publication. Le format de préversion de la seconde migration n’a pas été détecté après conversion.
+
+| N° | Vérification | Résultat |
+|---|---|---|
+| 1 | Inventaire | 408 destinations distinctes retrouvées pour 408 fichiers suivis. Aucune source laissée en place. Les sept fichiers historiques sous archive-v6 sont identiques octet par octet. |
+| 2 | Dossiers | Initiative, backlog et archive présents. Les documents conservent leur nom de dossier et leur fichier principal porte le même nom. Le dossier archive vide contient un marqueur Git. |
+| 3 | Versions | Quatre PRD, quatre briefs, cinq architectures, trois rapports de préparation et cinq découpages historiques conservés. |
+| 4 | Tableau | Commande status réussie sur initiative-zcrud et backlog. 37 épopées, 196 stories dont 186 done, 7 blocked et 3 dropped. Une story autonome done à part. |
+| 5 | Rattachement | 196 clés v6 uniques et 196 plans joints par identifiant. 169 dossiers individuels, 3 sous-stories partageant un dossier et 24 plans sans dossier individuel. Aucun fichier feuille de story sous les épopées. |
+| 6 | Plans et rétrospectives | Types et états vérifiés. 107 révisions de départ vérifiables sur 196, dont le début du lot commun E3-3b pour sa première sous-story. La révision du dossier autonome est vérifiée séparément. 33 rétrospectives sans verdict ajouté, issues de 29 rapports. |
+| 7 | Exigences | trace renvoie clean pour l’initiative et le backlog. Les 121 exigences PRD sont couvertes. R122 et R123 désignent des intégrations remplacées, déclarées comme telles. Aucune dépendance non déclarée ni inversion de l’ordre de construction signalée. |
+| 8 | Anciennes spécifications | Aucun dossier de spécification de préversion ni arbre stories.yaml à replier. Pas de seconde migration applicable. |
+| 9 | Chemins | Les liens locaux, chemins complets du suivi et entrées de sources et compagnons ont été vérifiés. Les exceptions antérieures figurent ci-dessous. |
+| 10 | Configuration | Le dossier de sortie reste _bmad-output. L’initiative active est sélectionnée dans la configuration personnelle ignorée par Git. La commande status sans argument la retrouve. |
+| 11 | Autres modules | Aucun chemin de module personnalisé à déplacer. |
+| 12 | Dépôt | Même dépôt Git, sans espace de travail séparé. Les trois lockfiles Dart sont hors commits. |
+| 13 | Sauvegarde | Les 408 fichiers sauvegardés ont été comparés au contenu Git de v3.61.0. La sauvegarde contient aussi la configuration BMAD et reste exclue de Git. |
+| 14 | Décisions et preuves | Approbation, inventaire, statuts, références externes et contrôles consignés dans ce rapport. |
+
+## Limites et références externes
+
+Les 20 mentions dans AGENTS.md et CLAUDE.md ont été traitées séparément après autorisation. Les onze mentions historiques dans les sept documents de docs/ listés plus haut restent inchangées. Consulter l’inventaire pour retrouver leurs cibles déplacées. Certaines cibles extérieures à l’inventaire étaient déjà absentes.
+
+Les notes de reconnaissance EX-UI sous `scratchpad/explore/` (SYNTHESE.md, dodlp.md, iffd.md, lex.md, dlcfti.md) étaient absentes avant migration. Leur provenance reste sous `historical_sources_unavailable`. Les deux mentions de LICENSE dans les revues EX-UI.1 et EX-UI.5 sont des extraits historiques de README, pas des liens du suivi.
+
+Les 193 commits après v0.31.0 comprennent 153 tags et 40 commits complémentaires. 152 tags ont une note de livraison identifiable par nom. Pour v0.33.1, la preuve est le commit Git seul. La vérification des 42 versions de packages a porté sur les manifestes de v3.61.0. Aucun test Flutter, analyse Dart ou codegen rejoué pour cette opération documentaire.
+
+## Révisions de départ non établies
+
+Les 89 clés suivantes n’ont pas de révision individuelle démontrée. Aucune n’a été déduite du HEAD. Le dossier commun E3-3b documente le début du lot, sans établir de nouvelle révision de départ pour les deuxième et troisième sous-stories.
+
+- `e3-3b-2-sous-listes-mini-crud`
+- `e3-3b-3-signature-widget-libre`
+- `e5-1-firebase-zrepository-impl`
+- `e5-3-offline-first-lww-soft-delete`
+- `e5-4-zsyncorchestrator`
+- `e6-2-zcodec-pluggable`
+- `e11a-1-zcrud-geo-champ-geo-carte`
+- `e7-1-binding-zcrud-get-zcrudscope`
+- `e7-2-reflectablecodec-zcrudregistry-bootstrap`
+- `e7-3-migration-ecrans-generiques-imports`
+- `e7-4-verification-parite`
+- `e8-1-binding-zcrud-riverpod-adaptateur`
+- `e8-2-migration-ecrans-admin`
+- `e8-3-non-regression-resolution-contraintes`
+- `rel-2-dry-run-et-publication`
+- `dp-1-layout-fieldsize-decoration`
+- `dp-2-displaycondition-etendu`
+- `dp-6-subitems-compact-dialog`
+- `dp-9-stepperconfig-imbrique`
+- `dp-10-dates-bornes-datetime`
+- `dp-11-timestamp-persistance-hint`
+- `dp-12-decoration-champ-leading-suffix-label-hint`
+- `dp-13-mode-lecture-fiche-showifnull`
+- `dp-14-acl-edition-etendu`
+- `dp-16-validation-password-format-seul`
+- `dp-17-number-devise-color-picker`
+- `dp-18-signature-codec-png`
+- `dp-19-subitems-restore-dynamicitem-gabarits`
+- `dp-21-geo-formes-polyline-style-metadata`
+- `dp-22-markdown-embed-image-video-toolbar`
+- `min-1-markdown-mineurs`
+- `min-2-core-mineurs`
+- `es-1-1-remontee-zstudyfolder-kernel`
+- `es-1-2-utilitaires-domaine-purs`
+- `es-1-3-reconciliation-zsyncmeta`
+- `es-1-4-gates-ci-extension`
+- `es-2-0-registry-decode-preserve-extra`
+- `es-2-1-document-etat-lecture`
+- `es-2-4-ordre-contenu-dossier`
+- `es-2-5-annotation-document`
+- `es-2-6-examen-date-rappels`
+- `es-3-0-registre-preserve-extension-immuabilite`
+- `es-3-1-depot-etude-generique`
+- `es-4-2-runtime-session-srs-cycle`
+- `es-4-3-runtimes-cramming-liste`
+- `es-4-4-examen-blanc-session-engine`
+- `es-4-5-widgets-qualite-progression`
+- `es-5-1-decomposabilite-layout-golden`
+- `es-5-2-zstudytoolspage-scoping-isole-sm1`
+- `es-9-1-seams-ia-neutres`
+- `es-9-3-podcasts-seam-generation`
+- `es-11-3-suppression-data-crud-legacy-god-controller`
+- `ex-ui-1-scaffolding-responsive-breakpoints`
+- `ex-ui-2-responsive-layout`
+- `ex-ui-3-responsive-grid-compute-cross-axis-count`
+- `ex-ui-4-responsive-form-row-col-12`
+- `ex-ui-5-edition-presentation-policy`
+- `ex-ui-6-form-presenter-adaptive-presenter`
+- `su-1-socle-types-partages-gardes-slots`
+- `su-7-ui-examen-blanc`
+- `su-10-parcours-assemble-example`
+- `su-11-gabarit-pdf-export-ui`
+- `me-2-multi-editeur-flashcards`
+- `me-3-branchement-selection-liste-flashcards`
+- `fp-1-1-seams-types-coeur-mvp`
+- `fp-2-1-champs-natifs-base-specialises`
+- `fp-3-1-preuve-mvp-showcase-harnais`
+- `fp-3-2-parite-totale-consolidation`
+- `fp-4-1-selections-riches-awesome-select`
+- `fp-4-3-html-wysiwyg`
+- `fp-4-4-color-multiple-coeur`
+- `fp-5-1-additions-coeur-finitions`
+- `fp-5-2-champs-extras`
+- `fp-5-3-geoarea-style-picker`
+- `vis-3-degrades-type-question`
+- `chat-0r-relocalisation-kernel`
+- `chat-1-ports-ia`
+- `chat-1b-reprise-et-effort`
+- `chat-2-controller`
+- `chat-3-rendu-neutre`
+- `chat-4-menu-decouple`
+- `chat-3b-seam-conversation`
+- `chat-4b-migration-menu`
+- `chat-5-attachments-export`
+- `chat-6-adapter-syncfusion`
+- `chat-7-rag-confiance-configuration`
+- `chat-8-conversation-vers-srs`
+- `chat-9-rendu-enrichi-diffusion`
+- `chat-10-saisie-assistee`

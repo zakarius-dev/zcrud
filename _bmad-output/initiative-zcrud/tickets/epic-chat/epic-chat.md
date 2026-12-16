@@ -12,11 +12,11 @@ risk: "low"
 
 ## Description
 
-Conversation, diffusion et outils d’étude.
+Les applications partagent un modèle de conversation neutre et des ports de diffusion. Le noyau zcrud_chat_kernel reste indépendant des moteurs de rendu, du transport et des outils de révision.
 
 ## Outcome
 
-Conversation, diffusion et outils d’étude.
+Un hôte peut restituer un fil, relire une transcription et préparer des cartes de révision sans imposer ses dépendances au noyau.
 
 ## Requirements
 

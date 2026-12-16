@@ -3,7 +3,7 @@ id = 0
 type = "story"
 title = "Plancher constant du gate de rétro-compat sérialisation"
 description = "un ensemble PLANCHER constant, littéral et non-optable `{zcrud_firestore, zcrud_generator, zcrud_study_kernel}` ajouté à `scripts/ci/verify_serialization.dart` — chacun de ces packages TOUJOURS redevable indépendamment de son `dart_test.yaml` ; la SORTIE d'un package-plancher de la population redevable (dossier `test/` absent, ou tag `serialization-compat` retiré du `dart_test.yaml`) déclenche une bannière dédiée BRUYANTE et un RC=1, sans altérer en rien le squelette existant (itération tag-declarers opt-in, runner `flutter`/`dart`, `exit 79`→skip, interrupteur `ZCRUD_REQUIRE_SERIALIZATION_COMPAT`, bannière ES-1.4) — plus une preuve ISOLÉE et reproductible dans `scripts/ci/prove_gates.dart` (retrait d'un socle de la population ⇒ RC=1 par le plancher, distincte du RC=1 corpus-vidé)"
-verify = "Vérifier le résultat « Plancher constant du gate de rétro-compat sérialisation » à partir du dossier et des preuves de revue."
+verify = "Rejouer les contrôles de sérialisation des sessions sur les données antérieures."
 covers = ["R6"]
 after = []
 hitl = false

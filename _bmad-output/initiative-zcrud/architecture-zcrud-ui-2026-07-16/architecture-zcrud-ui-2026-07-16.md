@@ -10,12 +10,13 @@ status: final
 created: '2026-07-16'
 updated: '2026-07-16'
 binds: [AD-1, AD-2, AD-3, AD-4, AD-5, AD-6, AD-7, AD-8, AD-9, AD-10, AD-11, AD-12, AD-13, AD-14, AD-15, AD-16, AD-25]
-sources:
+historical_sources_unavailable:
   - scratchpad/explore/SYNTHESE.md (reconnaissance des 4 apps — tient lieu de brief/PRD sur ce delta)
   - scratchpad/explore/dodlp.md
   - scratchpad/explore/iffd.md
   - scratchpad/explore/lex.md
   - scratchpad/explore/dlcfti.md
+sources:
   - _bmad-output/initiative-zcrud/architecture-zcrud-2026-07-09/architecture-zcrud-2026-07-09.md
   - _bmad-output/initiative-zcrud/architecture-zcrud-study-2026-07-12/architecture-zcrud-study-2026-07-12.md
 companions:
