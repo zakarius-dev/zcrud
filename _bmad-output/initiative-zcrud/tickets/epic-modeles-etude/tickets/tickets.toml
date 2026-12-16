@@ -1,0 +1,119 @@
+[[entry]]
+id = 0
+type = "story"
+title = "[TÊTE BLOQUANTE ES-2] `registry.decode` préserve `extra` (DW-ES14-1) — la voie registre cesse de détruire les clés métier inconnues"
+description = "[TÊTE BLOQUANTE ES-2] `registry.decode` préserve `extra` (DW-ES14-1) — la voie registre cesse de détruire les clés métier inconnues"
+verify = "le `registerXxx` émis contient `fromMap: Xxx.fromMap,` (et plus `_$XxxFromMap`)"
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-0-registry-decode-preserve-extra"
+
+[[entry]]
+id = 1
+type = "story"
+title = "Document d'étude + état de lecture personnel"
+description = "modéliser un document (PDF) rattaché à un dossier (`ZStudyDocument`) et son état de lecture personnel (`ZDocumentReadingState`/`ZDocumentLearningInfo`)"
+verify = "le round-trip `toMap`/`fromMap` est stable et testé"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-1-document-etat-lecture"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Note intelligente à contenu typé (`ZSmartNote`)"
+description = "modéliser une note riche (`ZSmartNote`) dont le contenu est typé via `ZCodec` (Delta JSON)"
+verify = "`content` est typé via `ZCodec` (Delta JSON), jamais `String?` ambiguë (AD-28)"
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-2-note-intelligente-contenu-type"
+
+[[entry]]
+id = "2b"
+type = "story"
+title = "[TÊTE BLOQUANTE] Gardes systémiques du slot `extra` — `copyWith` rouvre le filtre réservé (DW-ES22-3) + égalité superficielle (DW-ES22-4)"
+description = "[TÊTE BLOQUANTE] Gardes systémiques du slot `extra` — `copyWith` rouvre le filtre réservé (DW-ES22-3) + égalité superficielle (DW-ES22-4)"
+verify = "Vérifier le résultat « [TÊTE BLOQUANTE] Gardes systémiques du slot `extra` — `copyWith` rouvre le filtre réservé (DW-ES22-3) + égalité superficielle (DW-ES22-4) » à partir du dossier et des preuves de revue."
+covers = ["R10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-2b-gardes-extra-systemiques"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Tags de flashcard first-class (`ZFlashcardTag`/`ZSuggestedTag`)"
+description = "des tags de flashcard typés (`ZFlashcardTag`, `ZSuggestedTag`) avec `colorKey` bornée et remap déterministe, palette injectable"
+verify = "ce sont des entités `@ZcrudModel` et `remapColorKey` est une fonction domaine pure déterministe."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-3-tags-flashcard-first-class"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Ordre de contenu de dossier (`ZFolderContentsOrder`)"
+description = "persister et appliquer un ordre personnel du contenu d'un dossier par section (`ZFolderContentsOrder`)"
+verify = "`applyOrder<T>` l'applique de façon stable (FR-S2)"
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-4-ordre-contenu-dossier"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Annotation de document (`ZDocumentAnnotation`/`ZAnnotationBounds`)"
+description = "modéliser des annotations partageables de document (`ZDocumentAnnotation`, `ZAnnotationBounds` bornées [0,1]) avec `is_deleted` extrait hors-entité"
+verify = "`ZAnnotationBounds` est bornée [0,1] et le contenu est partageable"
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-5-annotation-document"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Examen daté + rappels (`ZExam`/`ZReminderTime`)"
+description = "modéliser un examen rattaché à un dossier avec rappels (`ZExam`, `ZReminderTime`), méthodes temporelles à horloge injectée"
+verify = "l'entité est `@ZcrudModel` + `ZSyncMeta` hors-entité, round-trip testé."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-6-examen-date-rappels"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Résultat de session + agrégation quotidienne"
+description = "un value-object de résultat de session (`ZStudySessionResult`) et une agrégation quotidienne pure (`ZDailyStudyTask` + `aggregateDailyStudyTasks`)"
+verify = "c'est un value-object testé (round-trip si persisté)."
+covers = ["R7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-7-resultat-session-agregation-quotidienne"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Podcast content-addressed (`ZStudyPodcast`)"
+description = "modéliser un podcast dérivé d'une source (`ZStudyPodcast`), identifié par `{sourceId}_{mode}` et invalidé par `sourceHash`"
+verify = "l'entité est `@ZcrudModel` + `ZSyncMeta` hors-entité"
+covers = ["R8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-2-8-podcast-content-addressed"

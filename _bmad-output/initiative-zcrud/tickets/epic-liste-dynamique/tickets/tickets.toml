@@ -1,0 +1,59 @@
+[[entry]]
+id = 1
+type = "story"
+title = "`ZListRenderer` (port) + backend SfDataGrid par défaut"
+description = "un port de rendu de liste (`ZListRenderer`) exposé UNIQUEMENT comme abstraction par `zcrud_core`, avec un backend `SfDataGrid` par défaut vivant DANS `zcrud_list`"
+verify = "`zcrud_core` n'expose que l'abstraction ; rendu Syncfusion dans `zcrud_list` ; sans `zcrud_list` → pas de Syncfusion (AD-8, SM-5)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e4-1-zlistrenderer-sfdatagrid"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Colonnes dérivées du schéma + vues (liste/DataGrid/custom) + états UI"
+description = "que la liste dérive FINEMENT ses colonnes du `ZFieldSpec[]` (visibilité en liste, format d'affichage par type, libellé, ordre/largeur), qu'elle offre des VARIANTES DE VUE sélectionnables (liste `itemBuilder` / DataGrid Syncfusion / `customView`), et qu'elle rende quatre ÉTATS UI ACCESSIBLES et DISTINCTS (`loading`, `empty`, `no-results-après-filtre`, `error`)"
+verify = "colonnes issues du `ZFieldSpec[]` ; `itemBuilder`/`customView` ; états accessibles : `loading`, `empty`, `no-results-après-filtre`, `error`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e4-2-colonnes-derivees-vues-etats"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Recherche, filtres, tri, pagination curseur"
+description = "que la `DynamicList` sache RECHERCHER sans accents sur les champs `searchable` du schéma, FILTRER et TRIER via un `ZDataRequest` neutre poussé au repository, et PAGINER par CURSEUR (`ZCursor` opaque, boucle `nextCursor → startAfter`) — avec, en cas de curseur invalide OU de backend sans support curseur, un REPLI IN-MEMORY documenté qui trie/filtre/pagine en mémoire sans jamais crasher (AD-16), et le MAPPING explicite `empty` vs `noResults` (0 donnée sans filtre → `empty` ; 0 résultat après filtre → `noResults`)"
+verify = "recherche sans accents sur champs `searchable` ; filtres/tri via `DataRequest` ; pagination curseur (AD-16) ; cas d'erreur : curseur invalide ou backend sans curseur → repli in-memory documenté, pas de crash."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e4-3-recherche-filtres-tri-pagination"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Actions ligne + `ZAcl`, sélection multiple, corbeille"
+description = "que la `DynamicList` porte des ACTIONS DE LIGNE (édition / suppression / restauration / custom) FILTRÉES par le port `ZAcl` (AD-16 : une action non autorisée est masquée/désactivée), une SÉLECTION MULTIPLE dont l'état vit HORS du renderer (keyé par l'`id` STABLE de la ligne) et qui NE SE PERD PLUS au rebuild / au scroll / à la pagination (le « bug de sélection » historique des 3 apps — `DataGridController` commenté + `DataGridSource` recréée à chaque build, L2 — enfin CORRIGÉ), et une CORBEILLE soft-delete (`ZRepository.softDelete` bascule `is_deleted` hors-entité `ZSyncMeta`, les supprimés disparaissent de la vue normale) avec RESTORE (`ZRepository.restore`)"
+verify = "actions filtrées par `ZAcl` (AD-16) ; sélection multiple fonctionnelle (bug corrigé) ; corbeille soft-delete."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e4-4-actions-ligne-zacl-selection-corbeille"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Sous-listes/relations & onglets (étend FR-6)"
+description = "présenter, à l'intérieur d'un écran parent, une SOUS-LISTE d'entités RELIÉES à un parent — un `ZSubListScreen<T>` plein-champ qui EST une `DynamicList` autonome (ses PROPRES recherche / tri / pagination / actions de ligne filtrées `ZAcl` / sélection / corbeille soft-delete-restore), filtrée par la RELATION parent→enfants exprimée dans le contrat NEUTRE (`ZFilter(parentField, eq, parentId)` dans `ZDataRequest`) — ET catégoriser une collection en ONGLETS (`ZTabbedList`) où chaque onglet est une `DynamicList`/`ZListController` avec son propre filtre de catégorie, dont l'ÉTAT (recherche/tri/pagination/sélection/scroll) est PRÉSERVÉ au changement d'onglet"
+verify = "`ZSubListScreen` mini-CRUD imbriqué ; onglets de catégorisation. *(Capacité de §4.2 du PRD, rattachée à FR-6.)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e4-5-sous-listes-relations-onglets"

@@ -1,0 +1,59 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Workspace melos + resolution workspace"
+description = "un workspace melos initialisé avec une résolution de dépendances unifiée (`resolution: workspace`) déclarant les 14 packages et alignée sur Dart `^3.12.2`"
+verify = "`melos.yaml` + `pubspec.yaml` racine (`resolution: workspace`) listant les 14 packages ; `melos bootstrap` résout sans conflit ; Dart `^3.12.2`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e1-1-workspace-melos-resolution-workspace"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Squelettes de packages avec API/barrel"
+description = "doter chacun des 14 packages d'un barrel d'API public (`lib/<pkg>.dart`), d'une arborescence d'implémentation sous `lib/src/{domain,data,presentation}` adaptée à son rôle, et des dépendances inter-packages `zcrud_*` conformes au graphe acyclique AD-1"
+verify = "chaque package compile ; impl sous `src/` ; graphe déclaré acyclique (AD-1) ; `zcrud_core` sans dépendance Firebase/Syncfusion/Maps ni gestionnaire d'état."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e1-2-squelettes-packages-api-barrel"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Lint, analyse, build_runner & gates CI (SM-6)"
+description = "un `analysis_options` partagé, des scripts melos durcis (generate/analyze/test) et un pipeline GitHub Actions qui exécute codegen → analyse → tests puis fait échouer le merge sur toute violation des gates de qualité (anti-`reflectable` dans le moteur, secret committé, modèle annoté sans `.g.dart`, cycle de dépendance AD-1, divergence des blocs de scripts melos)"
+verify = "`analysis_options` partagé ; scripts melos (`analyze`/`test`/`build_runner`) ; CI GitHub Actions ; gate anti-`reflectable` dans le moteur (lint custom) ; scan de secrets (échoue si clé/token committé) ; contrôle codegen (pas de modèle annoté sans `.g.dart`)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e1-3-lint-analyse-build-runner-gates-ci"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Gate de compatibilité de dépendances (FR-25)"
+description = "un gate de compatibilité qui exécute un dry-run de résolution des dépendances lourdes d'intégration (flutter_quill + awesome_select + analyzer) aux versions cibles alignées sur `lex_douane`, dans un package de compat isolé (hors des 14 membres pur-Dart du workspace), avec les versions retenues documentées"
+verify = "dry-run de résolution (flutter_quill + awesome_select + analyzer) contre le workspace lex_douane réussit ; versions documentées (Stack de l'architecture)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e1-4-gate-compatibilite-dependances"
+
+[[entry]]
+id = 5
+type = "story"
+title = "🔴 Révocation de la clé Google Maps fuitée (immédiat, AD-12)"
+description = "que la clé Google Maps commitée en clair dans les dépôts DODLP et DLCFTI soit neutralisée (révoquée/restreinte) et que zcrud garantisse par conception qu'aucune clé/secret ne réintroduise ce risque — procédure d'injection par config plateforme documentée, découplage confirmé de `zcrud_geo`"
+verify = "la clé exposée est révoquée/restreinte (vérifié : ancienne clé invalide) ; procédure d'injection par config plateforme documentée ; découplé du package `zcrud_geo` (post-MVP). *Owner : Zakarius. Échéance : sprint 1."
+covers = ["R3"]
+after = []
+hitl = true
+risk = "high"
+v6_key = "e1-5-revocation-cle-google-maps"

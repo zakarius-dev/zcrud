@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Capacité moteur de sélection et d'actions de lot"
+description = "sélectionner plusieurs éléments et leur appliquer une action en lot"
+verify = "« tout sélectionner » et un badge compteur sont disponibles"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "me-1-capacite-moteur-selection-actions-lot"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Multi-éditeur de flashcards"
+description = "éditer un lot de flashcards (souvent issues de l'IA) avant de les enregistrer"
+verify = "il est en split-view sur grand écran (sidebar liste + formulaire) et en navigation"
+covers = ["R2"]
+after = [1]
+hitl = false
+risk = "low"
+v6_key = "me-2-multi-editeur-flashcards"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Branchement de la sélection multiple sur la liste de flashcards"
+description = "sélectionner plusieurs flashcards directement dans ma liste"
+verify = "la liste consomme le contrôleur de sélection de 2.1 — elle n'en redéclare aucun"
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "low"
+v6_key = "me-3-branchement-selection-liste-flashcards"

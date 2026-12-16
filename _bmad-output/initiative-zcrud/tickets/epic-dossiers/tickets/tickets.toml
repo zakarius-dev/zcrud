@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "`ZPageScaffold` / `ZSearchableAppBar` — page-shell déclaratif (FONDATION)"
+description = "un moteur de page-shell déclaratif (titre + actions en données + recherche intégrée + onglets + mode sliver optionnel), neutre et thémable"
+verify = "injection de régression jouée, rouge capturé, restauration, consigné dans le Dev Agent Record (verdicts R3 ci-dessous)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "suf-1-page-shell-searchable-appbar"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`ZFolderCard` — carte de dossier d'étude thémable"
+description = "une carte de dossier d'étude neutre et thémable, pilotée par des props primitives (jamais l'entité), avec accent dérivé d'une `colorKey`, slot compteur/badges, slot menu, état archivé et grille adaptative"
+verify = "Vérifier le résultat « `ZFolderCard` — carte de dossier d'étude thémable » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "suf-2-carte-dossier"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`ZStudyFolderDetail` — ossature page-détail + study-tools + sous-dossiers adaptatifs"
+description = "une ossature de page-détail de dossier d'étude — en-tête + onglets Matériel / Notebook / Progression + navigation de sous-dossiers à présentation adaptative (sidebar redimensionnable/repliable sur grand écran ↔ sélecteur compact sur petit écran) — qui COMPOSE les briques existantes (`ZPageScaffold`/`ZSearchableAppBar`, `ZSectionedStudyLayout`, `ZStudyProgressRings`) sans réimplémenter d'app-bar, de recherche, de layout study-tools ni de mécanique responsive"
+verify = "Vérifier le résultat « `ZStudyFolderDetail` — ossature page-détail + study-tools + sous-dossiers adaptatifs » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "suf-3-page-detail-dossier-sous-dossiers-adaptatifs"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Audit de parité session + fermeture des manques + démo assemblée"
+description = "Audit de parité session + fermeture des manques + démo assemblée"
+verify = "Vérifier le résultat « Audit de parité session + fermeture des manques + démo assemblée » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "suf-4-audit-session-demo-assemblee"

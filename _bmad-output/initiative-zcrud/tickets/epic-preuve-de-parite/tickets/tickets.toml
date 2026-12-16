@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Preuve MVP — showcase socle + états transverses + banc SM-1 + harnais axes MVP"
+description = "une showcase des champs MVP dans tous leurs états, un banc SM-1, et ≥ 3 formulaires DODLP"
+verify = "chaque champ MVP livré (Epics 1-2) est démontré avec ses états transverses (read-only"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-3-1-preuve-mvp-showcase-harnais"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Parité totale — consolidation showcase 40 types & harnais 6 formulaires"
+description = "une showcase couvrant les 40 `EditionFieldType` et les 6 formulaires DODLP répliqués, avec benchs"
+verify = "les 40 `EditionFieldType` + variantes sont démontrés, les décisions natif-vs-package"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-3-2-parite-totale-consolidation"

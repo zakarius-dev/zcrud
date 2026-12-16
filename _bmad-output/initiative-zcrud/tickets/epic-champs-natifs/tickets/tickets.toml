@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Champs natifs de base & spécialisés (confirmés & polis)"
+description = "toutes les familles déjà natives — saisie (text/num/bool/date), collections"
+verify = "seul le champ courant se reconstruit (banc SM-1), zéro perte de focus, le"
+covers = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R15", "R16", "R17", "R18", "R19"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-2-1-champs-natifs-base-specialises"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Point de composition binding + câblage markdown / intl / geo"
+description = "que le binding `zcrud_get` détienne LE `ZWidgetRegistry` et y câble markdown, intl et geo"
+verify = "le binding construit et détient le `ZWidgetRegistry`, l'injecte via `ZcrudScope` (jamais un"
+covers = ["R10", "R11", "R12", "R13", "R14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-2-2-composition-binding-cablage"

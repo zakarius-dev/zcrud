@@ -1,0 +1,191 @@
+[[entry]]
+id = 0
+type = "story"
+title = "modèle de conversation neutre (`zcrud_core`)"
+description = "un modèle de domaine de conversation IA complet, neutre et défensif dans `zcrud_core`"
+verify = "Vérifier le résultat « modèle de conversation neutre (`zcrud_core`) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-0-modele-conversation-neutre"
+
+[[entry]]
+id = "0r"
+type = "story"
+title = "Relocalisation kernel"
+description = "Relocalisation kernel"
+verify = "Vérifier le résultat « Relocalisation kernel » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = [0]
+hitl = false
+risk = "low"
+v6_key = "chat-0r-relocalisation-kernel"
+
+[[entry]]
+id = "0b"
+type = "story"
+title = "contrat d'action de message (`zcrud_core`)"
+description = "un contrat d'action de message dans `zcrud_core` où chaque verbe (éditer · régénérer · supprimer · annuler · copier) n'a QU'UN SEUL chemin d'exécution, où toute action destructrice ne peut pas s'exécuter sans confirmation, et où l'annulation ne peut pas détruire la saisie"
+verify = "Vérifier le résultat « contrat d'action de message (`zcrud_core`) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = [0]
+hitl = false
+risk = "low"
+v6_key = "chat-0b-contrat-action-message"
+
+[[entry]]
+id = 1
+type = "story"
+title = "Ports ia"
+description = "Ports ia"
+verify = "Vérifier le résultat « Ports ia » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-1-ports-ia"
+
+[[entry]]
+id = "1b"
+type = "story"
+title = "Reprise et effort"
+description = "Reprise et effort"
+verify = "Vérifier le résultat « Reprise et effort » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "low"
+v6_key = "chat-1b-reprise-et-effort"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Controller"
+description = "Controller"
+verify = "Vérifier le résultat « Controller » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-2-controller"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Rendu neutre"
+description = "Rendu neutre"
+verify = "Vérifier le résultat « Rendu neutre » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-3-rendu-neutre"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Menu decouple"
+description = "Menu decouple"
+verify = "Vérifier le résultat « Menu decouple » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-4-menu-decouple"
+
+[[entry]]
+id = "3b"
+type = "story"
+title = "Seam conversation"
+description = "Seam conversation"
+verify = "Vérifier le résultat « Seam conversation » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = [3]
+hitl = false
+risk = "low"
+v6_key = "chat-3b-seam-conversation"
+
+[[entry]]
+id = "4b"
+type = "story"
+title = "Migration menu"
+description = "Migration menu"
+verify = "Vérifier le résultat « Migration menu » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = [4]
+hitl = false
+risk = "low"
+v6_key = "chat-4b-migration-menu"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Attachments export"
+description = "Attachments export"
+verify = "Vérifier le résultat « Attachments export » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-5-attachments-export"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Adapter syncfusion"
+description = "Adapter syncfusion"
+verify = "Vérifier le résultat « Adapter syncfusion » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-6-adapter-syncfusion"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Rag confiance configuration"
+description = "Rag confiance configuration"
+verify = "Vérifier le résultat « Rag confiance configuration » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = [2]
+hitl = false
+risk = "low"
+v6_key = "chat-7-rag-confiance-configuration"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Conversation vers srs"
+description = "Conversation vers srs"
+verify = "Vérifier le résultat « Conversation vers srs » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-8-conversation-vers-srs"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Rendu enrichi diffusion"
+description = "Rendu enrichi diffusion"
+verify = "Vérifier le résultat « Rendu enrichi diffusion » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-9-rendu-enrichi-diffusion"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Saisie assistee"
+description = "Saisie assistee"
+verify = "Vérifier le résultat « Saisie assistee » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "chat-10-saisie-assistee"

@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "`FirebaseZRepositoryImpl<T>` + traduction `DataRequest→Filter`"
+description = "un adaptateur Firestore `FirebaseZRepositoryImpl<T>` qui implémente le port neutre `ZRepository<T>` de `zcrud_core` (withConverter, streams nus, count, softDelete/restore, traduction `ZDataRequest → Query` avec curseur `startAfter`)"
+verify = "withConverter, streams, count, softDelete/restore ; bugs corrigés : réassignation `limit`, batch/transaction cohérents, pas de `catch(_){}`, `null ≠ erreur` ; curseur `startAfter` implémenté (AD-16)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e5-1-firebase-zrepository-impl"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`ZLocalStore` (Hive) + `ZRemoteStore`"
+description = "les deux ports neutres `ZLocalStore<T>` / `ZRemoteStore<T>` définis dans `zcrud_core` (Dart pur, backend-agnostiques) et leurs adaptateurs concrets dans `zcrud_firestore` — un `HiveZLocalStore<T>` (store local source de vérité offline-first, JSON, décodage défensif, soft-delete hors-entité) et un `FirestoreZRemoteStore<T>` (store distant fire-and-forget s'appuyant sur l'adaptateur Firestore E5-1)"
+verify = "store local source de vérité (JSON) ; abstraction permettant Isar/Drift ultérieur (déféré) (AD-5)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e5-2-zlocalstore-zremotestore"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Patron offline-first LWW + soft-delete + `ZSyncMeta`"
+description = "un dépôt offline-first `ZOfflineFirstRepository<T>` (dans `zcrud_firestore`) qui compose le `ZLocalStore<T>` (Hive, source de vérité) livré en E5-2 avec le `ZRemoteStore<T>` (Firestore, fire-and-forget) — lectures/écritures local-first autoritaires, propagation distante best-effort, et une méthode `sync()` qui réalise un pull one-shot + merge Last-Write-Wins sur `updatedAt` (tombstones inclus), avec soft-delete `is_deleted` hors-entité standardisé `ZSyncMeta` et une propagation bornée ≤ 450 écritures/lot"
+verify = "merge LWW sur `updatedAt` ; `is_deleted` hors-entité standardisé ; cascade bornée (AD-9)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e5-3-offline-first-lww-soft-delete"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`ZSyncOrchestrator`"
+description = "un orchestrateur de synchronisation `ZSyncOrchestrator` (dans `zcrud_core`, Dart pur) qui tient un registre de dépôts `ZSyncableRepository` et déclenche leur `sync()` aux bons moments — au login et à la reconnexion réseau, avec un débounce ~400 ms — de façon best-effort et tolérante à l'échec partiel (le `sync()` d'un dépôt qui échoue n'arrête pas les autres, l'erreur est tracée, pas de propagation d'exception)"
+verify = "déclenche `sync()` des dépôts enregistrés (login/reconnexion débouncée), best-effort ; sépare quand/comment ; `Right(unit)` si déconnecté ; cas d'erreur : échec partiel (un dépôt échoue) → les autres continuent, erreur tracée, pas d'arrêt global (AD-9)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e5-4-zsyncorchestrator"

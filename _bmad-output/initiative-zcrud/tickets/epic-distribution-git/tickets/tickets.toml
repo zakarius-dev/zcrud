@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Préparation des packages publiables sur pub.dev (v0.1.0)"
+description = "rendre publiables sur pub.dev les 12 packages MVP fonctionnels du monorepo en version `0.1.0` — métadonnées complètes (`version`, `description`, `homepage`/`repository`, `topics`, `environment`), retrait de `publish_to: none`, `LICENSE`/`CHANGELOG.md`/`README.md` par package, et réconciliation `resolution: workspace` (dev) ↔ contraintes hosted `^0.1.0` (publish) avec un ordre de publication topologique documenté"
+verify = "Vérifier le résultat « Préparation des packages publiables sur pub.dev (v0.1.0) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "rel-1-prep-packages-publiables"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Dry run et publication"
+description = "Dry run et publication"
+verify = "Vérifier le résultat « Dry run et publication » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "rel-2-dry-run-et-publication"

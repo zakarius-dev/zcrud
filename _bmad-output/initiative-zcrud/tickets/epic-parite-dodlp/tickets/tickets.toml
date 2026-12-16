@@ -1,0 +1,287 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Layout & décoration de formulaire"
+description = "que le moteur d'édition zcrud reproduise fidèlement le layout et la décoration de formulaire DODLP (variante de taille `large` en Card, `minLines/maxLines` réellement honorés, décor `OutlineInputBorder` radius 12 / focus width 2 / padding 16 / filled / helper 2 lignes / label flottant gras, dérivé de tokens de thème injectables)"
+verify = "Vérifier le résultat « Layout & décoration de formulaire » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-1-layout-fieldsize-decoration"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`displayCondition` étendu"
+description = "que la condition de visibilité déclarative `ZCondition` reproduise fidèlement les `displayCondition` réels de DODLP — c.-à-d. tester le contexte externe de l'édition (`crud`, `mode`, drapeaux applicatifs), des prédicats de forme/liste (`isEmpty`/`isNotEmpty`/longueur), et lire l'item persisté d'origine distinct de l'état courant du formulaire"
+verify = "Vérifier le résultat « `displayCondition` étendu » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-2-displaycondition-etendu"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Rich-text : lecture seule + modes"
+description = "que le champ rich-text (`ZMarkdownField`) honore `field.readOnly` (rendu lecteur non-éditable, sans éditeur ni toolbar), et qu'il distingue un mode `inline` (compact, édition en place) d'un mode `block` (aperçu + édition en dialog plein-écran) avec un toggle vers le plein-écran (`ZRichTextFullscreenDialog`)"
+verify = "Vérifier le résultat « Rich-text : lecture seule + modes » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-3-richtext-lecture-seule-modes"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Champ HTML + `ZHtmlCodec`"
+description = "que les types de champ `html` et `inlineHtml` soient servis par zcrud avec un `ZHtmlCodec` (format persisté = `String` HTML, converti vers/depuis le Delta interne à la couture de persistance), réutilisant l'éditeur/lecteur rich-text isolé existant (`ZMarkdownField.fromContext` / `ZMarkdownReader` / `ZRichTextFullscreenDialog` de DP-3) plutôt qu'un WYSIWYG HTML tiers"
+verify = "Vérifier le résultat « Champ HTML + `ZHtmlCodec` » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-4-champ-html-codec"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Relation dynamique `crudDataSelect`"
+description = "que le champ relation (`EditionFieldType.relation`, ex-`crudDataSelect` DODLP) s'alimente d'une source de données dynamique (un flux d'options live fourni par un repository/stream), applique un filtre cross-champ dépendant de l'état d'édition, et propose la multi-sélection + un modal de recherche — le tout via un port neutre injecté"
+verify = "Vérifier le résultat « Relation dynamique `crudDataSelect` » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-5-relation-dynamique-cruddataselect"
+
+[[entry]]
+id = 6
+type = "story"
+title = "`subItems` mode compact + dialog"
+description = "que le champ sous-liste (`subItems`) offre, en plus du rendu inline existant, un mode compact — une liste résumé/tabulaire d'items où chaque item s'édite dans un dialog dédié (ajouter / consulter / modifier / supprimer avec confirmation), chaque action étant filtrée par `ZAcl`"
+verify = "Vérifier le résultat « `subItems` mode compact + dialog » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-6-subitems-compact-dialog"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Barre d'outils éditeur geo"
+description = "une config de barre d'outils d'éditeur géo (`ZGeoEditorToolbarConfig`) additive à `ZGeoFieldConfig`, avec les toggles et presets équivalents à DODLP, rendue par `ZGeoFieldWidget`"
+verify = "1, 2)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-7-geo-editor-toolbar"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Adresse String + Places"
+description = "un `ZAddressCodec` de compatibilité de schéma (String ↔ `ZPostalAddress`) et un seam `ZPlaceSearchProvider` de recherche géographique injectable (sans aucune clé dans le package), plus le câblage du kind `addressSearchField`"
+verify = "Vérifier le résultat « Adresse String + Places » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-8-adresse-string-places"
+
+[[entry]]
+id = 9
+type = "story"
+title = "`StepperConfig` + steppers imbriqués"
+description = "que l'assistant multi-étapes (`ZStepperEdition`) reproduise fidèlement le stepper configurable de DODLP — style/orientation/position d'indicateur, icône et sous-titre par étape, gate de validation configurable — et supporte les steppers imbriqués (un stepper dans une étape)"
+verify = "Vérifier le résultat « `StepperConfig` + steppers imbriqués » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-9-stepperconfig-imbrique"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Dates : bornes + `dateTime`"
+description = "que le champ date (`ZDateFieldWidget`) respecte des bornes min/max déclarées — soit littérales, soit dérivées d'un autre champ du formulaire (`firstDateKey`/`lastDateKey`) — et que le type `dateTime` ouvre un picker combiné date + heure (au lieu d'une date figée à minuit)"
+verify = "Vérifier le résultat « Dates : bornes + `dateTime` » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-10-dates-bornes-datetime"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Hint de persistance `timestamp`"
+description = "déclarer par champ, via `@ZcrudField(persistAs: ZPersistAs.timestamp)`, qu'un champ date doit être persisté sur Firestore comme `Timestamp` natif (et non String ISO-8601)"
+verify = "1)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-11-timestamp-persistance-hint"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Décoration de champ enrichie — leading/prefix/suffix + label requis + hint/helper (parité DODLP, M1 + M5 + M6)"
+description = "déclarer par champ, de façon purement déclarative (`@ZcrudField` → `ZFieldSpec`), une décoration enrichie — slots `leading`/`prefix`/`suffix` (icône, texte ou widget neutre), un label enrichi (style thémé + astérisque « requis » rouge) et des `hintText`/`helperText` — consommés à l'identique par les familles de champs `text`/`number`/`select`/`relation`"
+verify = "Vérifier le résultat « Décoration de champ enrichie — leading/prefix/suffix + label requis + hint/helper (parité DODLP, M1 + M5 + M6) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-12-decoration-champ-leading-suffix-label-hint"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Mode lecture dédié (fiche Card label/valeur + copie presse-papier) + `showIfNull` défaut inversé (parité DODLP — M3 + M4)"
+description = "qu'en mode lecture global un formulaire zcrud rende chaque champ sous forme de fiche de consultation (Card `label` au-dessus / `valeur` en dessous, avec copie dans le presse-papier) — au lieu de réutiliser le widget d'édition en `readOnly:true` (apparence « formulaire grisé ») — et que les champs vides soient masqués par défaut en lecture (`showIfNull` par défaut `false`)"
+verify = "8, 9, 13)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-13-mode-lecture-fiche-showifnull"
+
+[[entry]]
+id = 14
+type = "story"
+title = "ACL édition étendu (parité DODLP, gap M7)"
+description = "que le port d'autorisation `ZAcl`/`ZCrudAction` du cœur couvre les 6 actions étendues du `RessourceACL` DODLP (copy/archive/publish/clear/validate/history) et soit consommable côté `DynamicEdition` (gate d'actions au niveau formulaire), en plus du filtrage LISTE (E4-4) et sous-liste compacte (DP-6) déjà câblés"
+verify = "Vérifier le résultat « ACL édition étendu (parité DODLP, gap M7) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-14-acl-edition-etendu"
+
+[[entry]]
+id = 15
+type = "story"
+title = "`select` modal/multi + choix dynamiques cross-champ + CRUD inline relation (parité DODLP — M8 + M22)"
+description = "que le champ `select` propose (comme le `SmartSelect`/S2 DODLP) un mode modal de recherche, un sous-titre et un état désactivé par option, une variante multi (chips), que ses choix soient recalculables dynamiquement depuis un autre champ (`stateChoiceItems`, recalcul déclaratif cross-champ), et que le champ `relation` expose un bouton CRUD inline (créer/modifier/copier l'entité liée) via un seam neutre injecté"
+verify = "Vérifier le résultat « `select` modal/multi + choix dynamiques cross-champ + CRUD inline relation (parité DODLP — M8 + M22) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-15-select-modal-multi-crud-choix-dynamiques"
+
+[[entry]]
+id = 16
+type = "story"
+title = "Validation — politique mot de passe paramétrable + validateurs « format seul » non bloquants (parité DODLP, gaps M10+M11)"
+description = "que (1) le validateur de mot de passe (`ZValidatorSpec.password`) soit paramétrable avec des défauts alignés sur la politique DODLP (8–20 caractères, majuscule + minuscule requises, ni chiffre ni caractère spécial requis), la politique stricte restant opt-in ; et que (2) les validateurs « format seul » `address` et `percentage` soient non bloquants par défaut (rôle de simple indice de clavier/champ, comme DODLP), la contrainte de format/plage devenant opt-in"
+verify = "Vérifier le résultat « Validation — politique mot de passe paramétrable + validateurs « format seul » non bloquants (parité DODLP, gaps M10+M11) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-16-validation-password-format-seul"
+
+[[entry]]
+id = 17
+type = "story"
+title = "Nombre devise/% + picker couleur enrichi (parité DODLP — M17 + M14)"
+description = "que le champ nombre honore réellement `ZNumberConfig.isCurrency/isPercentage` (formatage lecture + suffixe « % »/devise) et que le champ couleur offre un picker enrichi (roue/hex/opacité/récentes) via un seam neutre injectable ou un picker built-in NEUTRE"
+verify = "Vérifier le résultat « Nombre devise/% + picker couleur enrichi (parité DODLP — M17 + M14) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-17-number-devise-color-picker"
+
+[[entry]]
+id = 18
+type = "story"
+title = "ZSignatureCodec strokes ↔ PNG (parité DODLP — M15)"
+description = "un codec pluggable NEUTRE convertissant les strokes vectoriels normalisés de zcrud en PNG (`Uint8List`, format DODLP) et inspectant un PNG (magic-number/dimensions)"
+verify = "Vérifier le résultat « ZSignatureCodec strokes ↔ PNG (parité DODLP — M15) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-18-signature-codec-png"
+
+[[entry]]
+id = 19
+type = "story"
+title = "Sous-liste soft-delete/gabarits + item dynamique gabarits (parité DODLP — M18 + M19)"
+description = "que la sous-liste (`subItems`, mode compact DP-6) offre soft-delete/restore + gabarits de création (`popUpMenuOptions`) et que l'item dynamique (`dynamicItem`) offre `defaultNewItem`/`createNewText` + un builder de champs dynamique `subItemsFormFieldsBuilder(state)`"
+verify = "Vérifier le résultat « Sous-liste soft-delete/gabarits + item dynamique gabarits (parité DODLP — M18 + M19) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-19-subitems-restore-dynamicitem-gabarits"
+
+[[entry]]
+id = 20
+type = "story"
+title = "Validateur téléphone national paramétrable (parité DODLP, gap M9)"
+description = "un validateur de numéro national paramétrable (préfixes autorisés + longueur) exposé par `zcrud_intl`, en plus du `ZPhoneCodec` E.164 existant"
+verify = "Vérifier le résultat « Validateur téléphone national paramétrable (parité DODLP, gap M9) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-20-validateur-telephone-national"
+
+[[entry]]
+id = 21
+type = "story"
+title = "DP-21 — Geo : style des formes + polyline + holes/metadata (gap MAJEUR M13)"
+description = "DP-21 — Geo : style des formes + polyline + holes/metadata (gap MAJEUR M13)"
+verify = "Vérifier le résultat « DP-21 — Geo : style des formes + polyline + holes/metadata (gap MAJEUR M13) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-21-geo-formes-polyline-style-metadata"
+
+[[entry]]
+id = 22
+type = "story"
+title = "DP-22 — Rich-text : embed image/vidéo neutres + `ZRichTextToolbarConfig` granulaire"
+description = "DP-22 — Rich-text : embed image/vidéo neutres + `ZRichTextToolbarConfig` granulaire"
+verify = "Vérifier le résultat « DP-22 — Rich-text : embed image/vidéo neutres + `ZRichTextToolbarConfig` granulaire » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "dp-22-markdown-embed-image-video-toolbar"
+
+[[entry]]
+id = "min1"
+type = "story"
+title = "MIN-1 — Gaps MINEURS rich-text de parité DODLP (`zcrud_markdown`)"
+description = "MIN-1 — Gaps MINEURS rich-text de parité DODLP (`zcrud_markdown`)"
+verify = "Vérifier le résultat « MIN-1 — Gaps MINEURS rich-text de parité DODLP (`zcrud_markdown`) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "min-1-markdown-mineurs"
+
+[[entry]]
+id = "min2"
+type = "story"
+title = "MIN-2 — Gaps MINEURS de parité DODLP (zcrud_core)"
+description = "MIN-2 — Gaps MINEURS de parité DODLP (zcrud_core)"
+verify = "Vérifier le résultat « MIN-2 — Gaps MINEURS de parité DODLP (zcrud_core) » à partir du dossier et des preuves de revue."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "min-2-core-mineurs"

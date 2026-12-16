@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "`zcrud_geo` (sous-ensemble) : `ZGeoShape` + champ géo/carte"
+description = "un champ d'édition géo (`location`/`geoArea`) qui saisit/affiche des coordonnées neutres et les rend sur une carte via un adaptateur optionnel injecté"
+verify = "modèle agnostique SDK ; aucune clé API dans le package (config plateforme, dépend de E1-5) ; adaptateur Google ou OSM suffisant pour la parité DODLP (AD-12, FR-20)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e11a-1-zcrud-geo-champ-geo-carte"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`zcrud_intl` (sous-ensemble) : téléphone/pays/adresse"
+description = "des champs d'édition « téléphone international » (`phoneNumber`), « pays » (`country`) et « adresse » (`address`) qui saisissent/affichent des valeurs NEUTRES (E.164 / code ISO / adresse structurée) et servent leurs constantes (indicatifs, noms, drapeaux) depuis des assets JSON chargés paresseusement"
+verify = "champs téléphone international + pays + adresse à parité DODLP ; constantes en assets JSON paresseux (FR-21)."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e11a-2-zcrud-intl-telephone-pays-adresse"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`zcrud_export` (sous-ensemble) : export DataGrid Excel/PDF"
+description = "un service d'export tabulaire qui prend les colonnes dérivées du schéma (`ZListColumn`) + les lignes neutres (`ZListRow`) de la liste et produit un classeur Excel et un document PDF"
+verify = "export tabulaire Syncfusion pour la liste ; retrait de tout `badCertificateCallback=>true` (AD-12)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e11a-3-zcrud-export-datagrid-excel-pdf"

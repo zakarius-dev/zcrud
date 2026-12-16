@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Additions cœur Finitions — enum pin/autocomplete/editableTable + `itemsAreTags`"
+description = "ajouter additivement les valeurs d'enum `pin`/`autocomplete`/`editableTable` et le mode"
+verify = "l'ajout est additif, le générateur émet les `ZFieldSpec`, les `*.g.dart` de"
+covers = ["R1", "R3", "R4", "R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-5-1-additions-coeur-finitions"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Champs extras complets (`zcrud_field_extras`)"
+description = "PIN, autocomplétion, table éditable virtualisée et icon picker, câblés par le binding et"
+verify = "`pin` (`pinput`) a des cellules ≥ 48 dp + `Semantics` de progression ; `autocomplete` affiche"
+covers = ["R3", "R4", "R5", "R6", "R7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-5-2-champs-extras"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`geoArea` — UI style-picker fill/stroke (`zcrud_geo`)"
+description = "styliser une zone géographique (polygone/cercle) avec toolbar fill/stroke"
+verify = "la toolbar fill/stroke réutilise le seam `ZColorPicker`/`ZColorPickerDialog` (pas de 2ᵉ"
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-5-3-geoarea-style-picker"

@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Providers Riverpod + égalité profonde de `ZStudySessionConfig` au binding"
+description = "des providers `zcrud_riverpod` pour les repos/streams `zcrud_study`, l'égalité profonde de `ZStudySessionConfig` étant fournie côté binding"
+verify = "`zcrud_riverpod` expose les providers correspondants ; aucun `WidgetRef`/`ConsumerWidget` dans `zcrud_study*` (NFR-S5)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-10-1-providers-riverpod-egalite-config"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Intégration lex_douane — remplacement progressif repo par repo"
+description = "remplacer les repos « education » lex un par un par des providers adossés à `ZStudyRepository<T>` + adapters `zcrud_firestore` nested"
+verify = "l'écran fonctionne à l'identique et la planification SRS reste inchangée (source SM-2 unique, SM-S1)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-10-2-integration-lex-douane-repo-par-repo"

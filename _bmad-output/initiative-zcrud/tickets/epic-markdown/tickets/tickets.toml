@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Éditeur Quill + champ rich-text à controller isolé"
+description = "un champ rich-text `ZMarkdownField` (éditeur Quill) au controller ISOLÉ, branché sur une tranche du `ZFormController` via une valeur neutre"
+verify = "`ZMarkdownField` avec controller propre remontant par callback (conforme AD-2) ; toolbar presets."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e6-1-editeur-quill-richtext-isole"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`ZCodec` pluggable (Delta/Markdown/HTML)"
+description = "un `ZCodec` pluggable qui (dé)sérialise le contenu rich-text de/vers un format persisté choisi par l'app (Delta / Markdown / HTML), pendant que l'éditeur continue de travailler en Delta neutre"
+verify = "Delta interne ; format persisté par défaut documenté, surchargeable par codec (AD-7) ; round-trip testé : listes imbriquées, formules, tables, entités HTML (SM-4)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e6-2-zcodec-pluggable"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Embed LaTeX"
+description = "insérer, éditer et rendre des formules LaTeX comme embeds dans l'éditeur rich-text `ZMarkdownField`, via une lib de rendu isolée"
+verify = "insertion/édition/rendu (`flutter_math_fork`, repli optionnel) ; sérialisé dans le format canonique ; cas d'erreur : formule malformée → repli sûr (placeholder), pas de crash (AD-10)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e6-3-embed-latex"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Embed tableau"
+description = "insérer, éditer et rendre des tableaux comme embeds dans l'éditeur rich-text `ZMarkdownField`, via un rendu isolé"
+verify = "insertion/édition/rendu de tableaux ; sérialisé ; `flutter_tex`/`html_editor_enhanced` optionnels derrière drapeau ; cas d'erreur : embed table corrompu → repli sûr (AD-10)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e6-4-embed-tableau"

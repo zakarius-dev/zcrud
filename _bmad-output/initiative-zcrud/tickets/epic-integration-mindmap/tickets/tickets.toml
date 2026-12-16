@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Intégration mindmap dans study-tools"
+description = "visualiser/éditer la carte mentale d'un dossier composée dans `ZStudyToolsPage` par `folderId`"
+verify = "`ZMindmapView`/`ZMindmapOutlineController` (existants, `graphite`) sont composés dans `ZStudyToolsPage` par `folderId` (clé neutre)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-7-1-integration-mindmap-study-tools"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Comblement des écarts mindmap + décision rich-text du `content` de nœud"
+description = "combler les écarts de l'éditeur outline (indent/outdent au clic, compact/plein-écran/super-racine/zoom) dans `zcrud_mindmap`, et trancher/documenter la décision rich-text du `content` de nœud"
+verify = "ils sont comblés dans `zcrud_mindmap` (package d'origine), jamais dans `zcrud_study` (SM-S4)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-7-2-comblement-ecarts-mindmap-richtext"

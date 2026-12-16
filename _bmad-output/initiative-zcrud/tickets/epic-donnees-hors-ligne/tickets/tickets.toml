@@ -1,0 +1,71 @@
+[[entry]]
+id = 0
+type = "story"
+title = "Le registre préserve l'extension typée + immuabilité PATRON des canaux Map/List"
+description = "que `ZcrudRegistry` REconstruise l'`extension` TYPÉE et honore la provenance (`ZSourceRegistry`) sur la voie registre — la SEULE que le store emprunte — et que l'immuabilité PROFONDE des canaux `Map`/`List` soit INCONDITIONNELLE (tenue même sur le constructeur `const` invoqué non-const)"
+verify = "Vérifier le résultat « Le registre préserve l'extension typée + immuabilité PATRON des canaux Map/List » à partir du dossier et des preuves de revue."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-3-0-registre-preserve-extension-immuabilite"
+
+[[entry]]
+id = 1
+type = "story"
+title = "Dépôt d'étude générique (`ZStudyRepository<T>`)"
+description = "un contrat de dépôt d'étude générique `ZStudyRepository<T>` (flux nu, opérations `Either`, hook de validation métier par override)"
+verify = "il expose `dataChanges: Stream<List<T>>` nu, `get`/`save`/`delete`/`sync` en `Either<ZFailure,T>`/`Unit` (AD-5/AD-11)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-3-1-depot-etude-generique"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Helper offline-first + résolveur de chemins bi-topologie"
+description = "`ZOfflineFirstBoxRepository<T>` (stockage local, merge LWW, filtrage `hasPendingWrites`) et `ZFirestorePathResolver` configurable (flat IFFD / nested lex + collections globales)"
+verify = "il factorise `_StoredEntry`/`_readEntry` (+ `is_deleted`), `_softDeleteInBox`, la boucle `_mergeSnapshotWithLocal` (paramétrée par comparateur LWW + fromJson/toJson), le filtrage `hasPendingWrites` (échos locaux ignorés) et l'upload de rattrapage local-only."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-3-2-helper-offline-first-path-resolver"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Cascade de suppression déclarative bornée"
+description = "un registre déclaratif des relations parent/enfant (kernel, neutre) + un batcher `ZFirestoreCascadeBatcher` borné à ≤ 450 écritures/lot (adapter)"
+verify = "elle passe par un registre déclaratif de relations parent/enfant (pas codée en dur), la topologie IFFD pouvant différer de lex (AD-21)."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-3-3-cascade-suppression-declarative-bornee"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Orchestrateur de sync paramétré"
+description = "un `ZSyncOrchestrator` paramétré par une liste injectée de dépôts synchronisables (best-effort, débounce ~400 ms)"
+verify = "il prend une liste injectée de dépôts synchronisables (login + reconnexion débouncée ~400 ms), jamais des imports en dur (AD-20/FR-S15)."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-3-4-orchestrateur-sync-parametre"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Compat de sérialisation camelCase↔snake_case + `ZSyncMeta` additif + gate CI"
+description = "un codec `zcrud_firestore` faisant le mapping bidirectionnel camelCase↔snake_case et l'ajout additif de `ZSyncMeta`, validé par une gate CI sur corpus IFFD legacy"
+verify = "il fait le mapping bidirectionnel snake_case (canonique) ↔ camelCase — jamais dans le domaine (AD-27/NFR-S3)."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-3-5-compat-serialisation-camelcase-snake"

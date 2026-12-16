@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "`ZMindmapNode`/`ZMindmap` + `ZMindmapTreeOps`"
+description = "un modèle de carte mentale canonique (`ZMindmap`/`ZMindmapNode`) et un moteur d'opérations d'arbre pur (`ZMindmapTreeOps`) couvrant add/update/delete/find ET move/indent/outdent avec recalcul fiable de `level`"
+verify = "arbre par nesting + `level` ; add/update/delete/find + move/indent/outdent (ajoutés) avec recalcul de `level` (FR-19, OQ-5, OQ-10) ; `ZMindmapNode` porte `data`/`ZExtension?` d'extension (AD-4)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e10-1-zmindmapnode-treeops"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`ZMindmapView` (graphite auto-layout + vue liste a11y)"
+description = "une vue `ZMindmapView` qui rend une forêt `ZMindmap` en carte mentale auto-agencée (auto-layout `graphite`, zoom/pan, sans drag libre) ET une vue liste sémantique indentée par `level` comme surface d'accessibilité équivalente, avec un `nodeContentBuilder` injectable pour brancher un rendu de contenu riche/domaine"
+verify = "`graphite` auto-layout zoom/pan ; vue liste sémantique indentée = surface a11y ; `nodeContentBuilder` injectable (AD-13)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e10-2-zmindmapview-graphite"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Éditeur outline corrigé"
+description = "un éditeur outline (liste indentée éditable) pour une forêt `ZMindmap`, dont la SAUVEGARDE applique RÉELLEMENT toutes les modifications (édition de `label`/`content`, ajout, suppression, indent/outdent, réordonnancement) via `ZMindmapTreeOps`, et remonte à l'app hôte la forêt effectivement mutée"
+verify = "sauvegarde applique réellement les modifications (bug lex corrigé)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e10-3-editeur-outline-corrige"

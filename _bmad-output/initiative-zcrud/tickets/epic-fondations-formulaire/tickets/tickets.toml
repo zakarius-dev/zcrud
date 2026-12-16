@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Seams & types cœur MVP — `dateRange`, tokens d'aération, `ZSelectPresenter`"
+description = "ajouter au cœur le type `dateRange`, les tokens d'aération `ZcrudTheme` et le seam"
+verify = "`zcrud_generator` émet le `ZFieldSpec`, les `*.g.dart` de `packages/*/lib/` sont"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-1-1-seams-types-coeur-mvp"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Substrat satellites — squelettes des 4 packages neufs + vendoring `awesome_select`"
+description = "les squelettes de `zcrud_select`/`zcrud_html`/`zcrud_media`/`zcrud_field_extras` et le vendoring"
+verify = "chacun est membre du workspace, expose un barrel `lib/<pkg>.dart`, un `pubspec.yaml` dépendant"
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-1-2-substrat-satellites-vendoring"

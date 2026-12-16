@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Édition/lecture de notes via `zcrud_markdown`"
+description = "éditer et lire une note riche via `ZMarkdownField`/`ZMarkdownReader`"
+verify = "l'édition passe par `ZMarkdownField` (controller isolé, conforme FR-1/AD-2) et la lecture par `ZMarkdownReader` ; aucun nouveau pipeline rich-text (SM-S4)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-6-1-edition-lecture-notes-markdown"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Migration des tables markdown + upgrade des sticky-notes"
+description = "un adaptateur migrant les tables markdown IFFD (string) vers la table structurée `{rows,columns,cells}` de `zcrud_markdown`, et les sticky-notes IFFD (texte plat) vers `ZCodec`"
+verify = "elle devient la table structurée `{rows,columns,cells}` de `zcrud_markdown` sans perte de contenu."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-6-2-migration-tables-markdown-sticky-notes"

@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Seams IA neutres (génération, explication, résumé, quota)"
+description = "des ports neutres `ZFlashcardGenerationPort`/`ZAiExplanationPort`/`ZNoteSummaryPort` + `ZEducationQuotaInfo` fail-open, et la provenance de flashcard en registre pluggable"
+verify = "`ZFlashcardGenerationPort` (`Either<ZFailure, List<ZFlashcard>>`), `ZAiExplanationPort`, `ZNoteSummaryPort` sont neutres ; `ZFlashcardGenerationRequest` est un value-object ; `toWireJson`/prompts/streaming SSE restent côté app (AD-12)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-9-1-seams-ia-neutres"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Examens & rappels (UI)"
+description = "créer/consulter des examens et voir les rappels approchants"
+verify = "elle est adossée aux entités ; les rappels approchants alimentent `aggregateDailyStudyTasks` (FR-S10)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-9-2-examens-rappels-ui"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Podcasts (seam de génération)"
+description = "générer des podcasts content-addressed via `ZPodcastGenerationPort`"
+verify = "le port est neutre (`Either<ZFailure,_>`) ; l'implémentation TTS/pipeline audio reste app-specific ; le cache est invalidé par `sourceHash` (AD-12)."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-9-3-podcasts-seam-generation"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Communauté / partage optionnelle + modération"
+description = "activer le partage d'un dossier (lien révocable, galerie publique, adhésion, signalement) sans qu'il devienne un invariant du domaine"
+verify = "le partage est une extension optionnelle activable : `ZExtension?` sur `ZStudyFolder` + `ZStudyMembership`/`ZShareLink`/`ZPublicStudyFolder`/`ZStudyFolderReport` + ports `ZStudySharingPort`/`ZStudyModerationPort` (AD-26)."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-9-4-communaute-partage-optionnelle-moderation"

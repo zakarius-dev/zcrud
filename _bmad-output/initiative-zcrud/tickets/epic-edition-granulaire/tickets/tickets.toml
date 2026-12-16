@@ -1,0 +1,119 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Rendu d'un champ = widget écoutant sa tranche (`ValueListenableBuilder`)"
+description = "un formulaire d'édition de référence (`DynamicEdition`) où chaque champ est un widget top-level qui n'écoute QUE sa tranche d'état via `ValueListenableBuilder` (aucun `setState` global)"
+verify = "`EditionFormNotifier`/`ZFormController` immuable ; aucun `setState` global ; test widget : taper 100 caractères ne reconstruit que le champ courant (SM-1) ; edge case UJ-2 : perte de connexion pendant la saisie → l'état du `ZFormController` n'est pas reconstruit/perdu."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-1-rendu-champ-tranche"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Controllers & keys stables, validation ciblée"
+description = "un contrat de stabilité de champ FORMALISÉ et généralisé (`TextEditingController` créé une seule fois, jamais recréé ni ré-injecté en écrasant la sélection, `ValueKey(field.name)`, `FocusNode` stable) doublé d'une validation CIBLÉE par champ (`AutovalidateMode.onUserInteraction` par champ, validateurs mémoïsés dérivés une fois des `ZValidatorSpec`)"
+verify = "`TextEditingController` créé une fois (create/dispose), jamais recréé ni ré-injecté ; `ValueKey(field.name)` ; `AutovalidateMode.onUserInteraction` ; validateurs mémoïsés ; focus/curseur préservés (FR-1)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-2-controllers-keys-stables"
+
+[[entry]]
+id = "3a"
+type = "story"
+title = "Dispatcher de champs + familles de base"
+description = "un dispatcher de champ par type qui rend, pour chaque `EditionFieldType` des familles de base (texte, nombre, date, booléen, select, relation), le widget d'édition approprié — accessible, RTL-correct — en réutilisant intégralement la machinerie de tranche (slice) et de validation d'E3-1/E3-2"
+verify = "`ZFieldWidget` par type pour les familles texte/nombre/date/booléen/select/relation ; aucun type de ces familles ne tombe dans un `default` ; AC a11y/RTL par-widget : `Semantics`, cibles ≥ 48 dp, `EdgeInsetsDirectional`/`TextAlign.start` (AD-13, FR-23)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-3a-dispatcher-familles-base"
+
+[[entry]]
+id = "3b1"
+type = "story"
+title = "Registre widgets feuilles simples"
+description = "Registre widgets feuilles simples\n- **Story E3-3b. Familles avancées & sous-listes.** AC : widgets pour **sous-liste/`subItems`, `dynamicItem`, tags, rowChips, rating/slider/signature/couleur, stepper, widget libre** ; types dont le widget vit ailleurs (markdown→E6, géo/tél→E11a) servis via `ZTypeRegistry` ; même exigence a11y/RTL qu'E3-3a ; **test a11y de référence sur le catalogue**."
+verify = "widgets pour sous-liste/`subItems`, `dynamicItem`, tags, rowChips, rating/slider/signature/couleur, stepper, widget libre ; types dont le widget vit ailleurs (markdown→E6, géo/tél→E11a) servis via `ZTypeRegistry` ; même exigence a11y/RTL qu'E3-3a ; test a11y de référence sur le catalogue."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-3b-1-registre-widgets-feuilles-simples"
+
+[[entry]]
+id = "3b2"
+type = "story"
+title = "Sous listes mini crud"
+description = "Sous listes mini crud\n- **Story E3-3b. Familles avancées & sous-listes.** AC : widgets pour **sous-liste/`subItems`, `dynamicItem`, tags, rowChips, rating/slider/signature/couleur, stepper, widget libre** ; types dont le widget vit ailleurs (markdown→E6, géo/tél→E11a) servis via `ZTypeRegistry` ; même exigence a11y/RTL qu'E3-3a ; **test a11y de référence sur le catalogue**."
+verify = "widgets pour sous-liste/`subItems`, `dynamicItem`, tags, rowChips, rating/slider/signature/couleur, stepper, widget libre ; types dont le widget vit ailleurs (markdown→E6, géo/tél→E11a) servis via `ZTypeRegistry` ; même exigence a11y/RTL qu'E3-3a ; test a11y de référence sur le catalogue."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-3b-2-sous-listes-mini-crud"
+
+[[entry]]
+id = "3b3"
+type = "story"
+title = "Signature widget libre"
+description = "Signature widget libre\n- **Story E3-3b. Familles avancées & sous-listes.** AC : widgets pour **sous-liste/`subItems`, `dynamicItem`, tags, rowChips, rating/slider/signature/couleur, stepper, widget libre** ; types dont le widget vit ailleurs (markdown→E6, géo/tél→E11a) servis via `ZTypeRegistry` ; même exigence a11y/RTL qu'E3-3a ; **test a11y de référence sur le catalogue**."
+verify = "widgets pour sous-liste/`subItems`, `dynamicItem`, tags, rowChips, rating/slider/signature/couleur, stepper, widget libre ; types dont le widget vit ailleurs (markdown→E6, géo/tél→E11a) servis via `ZTypeRegistry` ; même exigence a11y/RTL qu'E3-3a ; test a11y de référence sur le catalogue."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-3b-3-signature-widget-libre"
+
+[[entry]]
+id = "3c"
+type = "story"
+title = "Champ fichier / image / document (`ZAppFileField`)"
+description = "déclarer un champ fichier / image / document dérivé du schéma, avec un modèle `AppFile` sérialisable, une `FileFieldConfig` (types acceptés, sources scan/caméra/galerie/picker, tailles), un widget `ZAppFileField` (boutons d'action, prévisualisation, suppression, états d'upload) — le picker et le stockage cloud étant des seams injectés (jamais des dépendances lourdes de `zcrud_core`)"
+verify = "`AppFile` + `FileFieldConfig` + `ZAppFileField` (scan/caméra/galerie/picker, prévisualisation) dans `zcrud_core`, derrière le port `CloudStorageRepository` ; l'upload/download concret est fourni par l'app (impl Firebase Storage en `zcrud_firestore`, E5) ; couvre les types `file`/`image`/`document` du catalogue (parité DODLP, SM-2) ; a11y/RTL comme E3-3a. *(Comble le trou de couverture relevé au contrôle de complétude.)"
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-3c-champ-fichier-image-document"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Sections repliables, champs conditionnels, mode lecture, grille responsive"
+description = "pouvoir structurer un formulaire en sections repliables, révéler/masquer des champs par condition déclarative, l'afficher en lecture seule, et disposer les champs sur une grille responsive 12 colonnes"
+verify = "`displayCondition` via place stable ; visibilité dérivée par sélecteur ; `readOnly`+`showIfNull` ; grille 12 colonnes xs..xl ; AC a11y/RTL sur la grille (insets directionnels) (FR-3, AD-13)."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-4-sections-conditionnels-lecture-grille"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Stepper multi-étapes (même `ZFormController`)"
+description = "présenter un formulaire long comme un assistant (wizard) en plusieurs étapes qui partitionnent le MÊME `ZFormController`, avec validation à la transition de chaque étape et préservation intégrale des valeurs en va-et-vient entre étapes"
+verify = "les étapes sectionnent le même controller (pas de `FormBuilder` global — AD-2) ; validation par étape via `form_builder_validators` ; état préservé entre étapes ; aucun rebuild global re-vérifié (SM-1)."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-5-stepper-multi-etapes"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Soumission create/update + détection dirty + états UI"
+description = "une soumission qui valide TOUT le formulaire puis délègue à un hook `onSubmit` de mon app (create/update), avec détection *dirty*, confirmation d'abandon, et des états UI accessibles (`submit-in-progress`, échec)"
+verify = "validation puis hook `onSubmit` app ; callbacks/Widgets non sérialisés ; empreinte dirty + confirmation d'abandon ; états accessibles : `submit-in-progress`, échec de soumission (message via AsyncValue.error, AD-11)."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e3-6-soumission-create-update-dirty"

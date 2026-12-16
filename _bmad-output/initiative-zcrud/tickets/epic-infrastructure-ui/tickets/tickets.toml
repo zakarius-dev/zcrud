@@ -1,0 +1,131 @@
+[[entry]]
+id = 1
+type = "story"
+title = "[TÊTE BLOQUANTE] Scaffolding `zcrud_responsive` + breakpoints purs (`ZBreakpoint`/`ZWindowSizeClass`/`ZBreakpointValue<T>`)"
+description = "créer le package feuille `zcrud_responsive` (flutter seul) et y poser les primitives de mesure pures — seuils Material 3 centralisés, classe d'écran en enum, valeur-par-breakpoint multi-paliers — dérivables sans `BuildContext`"
+verify = "il contient :"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-1-scaffolding-responsive-breakpoints"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`ZResponsiveLayout` — trois builders (mobile / tablette / desktop) avec repli en cascade"
+description = "un widget `ZResponsiveLayout` exposant trois builders (compact/medium/expanded) avec repli en cascade, piloté par `ZWindowSizeClass`"
+verify = "l'API expose exactement trois builders `WidgetBuilder` : `compact` REQUIS, `medium` et `expanded` optionnels (`WidgetBuilder?`)"
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "low"
+v6_key = "ex-ui-2-responsive-layout"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`ZResponsiveGrid` + `computeCrossAxisCount` (best-of-breed, clamp ≥ 1, largeur locale, garde vide)"
+description = "une grille dynamique dont le nombre de colonnes est calculé par une fonction pure garantissant au moins 1 colonne, à partir de la largeur locale mesurée par `LayoutBuilder`"
+verify = "il retourne `(availableWidth / minItemWidth).floor()` borné par `clamp(max(1, minColumns), maxColumns ?? illimité)`"
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "low"
+v6_key = "ex-ui-3-responsive-grid-compute-cross-axis-count"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`ZResponsiveFormRow` / `ZResponsiveFormCol` — grille 12 colonnes de formulaire"
+description = "une grille 12 colonnes (`ZResponsiveFormRow` + `ZResponsiveFormCol`) dont l'empan de chaque champ varie par palier via `ZBreakpointValue<T>`\n### Story EX-UI.4 : `ZResponsiveFormRow` / `ZResponsiveFormCol` — grille 12 colonnes de formulaire\n\nAs a **développeur de formulaires adaptatifs**,\nI want **une grille 12 colonnes (`ZResponsiveFormRow` + `ZResponsiveFormCol`) dont l'empan de chaque champ varie par palier via `ZBreakpointValue<T>`**,\nSo that **je compose des formulaires responsive sans alourdir `zcrud_core` ni imposer une dépendance de layout au moteur d'édition, qui reste agnostique et câble la grille autour de ses champs**.\n\n> **Métadonnées** — Taille : **M** · Statut : `backlog` · Parallélisation : **PARALLÉLISABLE intra-P1 après EX-UI.1** (fichier disjoint) · Packages/fichiers : `packages/zcrud_responsive/lib/src/presentation/{z_responsive_form_row.dart, z_responsive_form_col.dart}`. Base : dodlp `responsive_utils.dart` (`ResponsiveFormRow/Col`, 12-col, couplage ~nul). **OQ à valider** : emplacement dans `zcrud_responsive` (et non `zcrud_core`) confirmé vs besoin réel du moteur d'édition (E3).\n\n**Acceptance Criteria :**\n\n1. **Given** une rangée de champs avec empans (`span`) par palier\n   **When** on compose `ZResponsiveFormRow(children: [ZResponsiveFormCol(span: ..., child: ...)])`\n   **Then** la somme des empans est répartie sur **12 colonnes**, l'empan effectif de chaque `Col` étant résolu par `ZBreakpointValue<T>` (échelle multi-paliers) selon la largeur locale.\n\n2. **Given** un empan qui déborderait la ligne\n   **When** la rangée se compose\n   **Then** le retour à la ligne (wrap) est **déterministe** et le rendu **directionnel** (RTL-aware, `EdgeInsetsDirectional`/`AlignmentDirectional`, AD-13/NFR-U4) ; aucun `setState` à l'échelle formulaire (AD-2/NFR-U3).\n\n3. **Given** l'empan piloté par palier\n   **When** on inspecte l'API publique\n   **Then** l'empan est un **entier borné [1..12]** et le palier un `ZWindowSizeClass`/`ZBreakpointValue` — **aucun** `bool` multi-état (NFR-U7) ; le widget ne dépend que de `flutter`, `zcrud_core` reste agnostique (AD-1/NFR-U1).\n\n**Tests :** widget test répartition 12-col aux 3 paliers, wrap au débordement, rendu RTL ; pureté de la résolution d'empan via `ZBreakpointValue`.\n\n---"
+verify = "La grille du cœur couvre déjà le besoin."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-4-responsive-form-row-col-12"
+
+[[entry]]
+id = 5
+type = "story"
+title = "`ZEditionPresentation` + `ZPresentationPolicy` — le maillon manquant (breakpoint → mode)"
+description = "un enum de mode de présentation (`ZEditionPresentation { page, sheet, dialog }`) et une politique pure injectable (`ZPresentationPolicy`) qui dérive le mode d'un `ZWindowSizeClass`"
+verify = "il contient :"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-5-edition-presentation-policy"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Port `ZFormPresenter` (non-`sealed`) + `ZAdaptivePresenter` par défaut pur-Flutter"
+description = "un port pluggable `ZFormPresenter` et un présentateur par défaut pur-Flutter `ZAdaptivePresenter` exécutant le mode via `Navigator.push(MaterialPageRoute(fullscreenDialog:))` / `showModalBottomSheet` / `showDialog`"
+verify = "c'est un type abstrait pluggable, JAMAIS `sealed` (ni `final`) — une implémentation définie hors du package compile et se substitue (AD-4/NFR-U9)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-6-form-presenter-adaptive-presenter"
+
+[[entry]]
+id = 7
+type = "story"
+title = "États de contenu (`ZContentState`) + `ZEmptyState`/`ZLoadingState`/`ZErrorState` + `ZConfirmDialog`"
+description = "des widgets d'état génériques pilotés par `enum ZContentState` (idle/loading/empty/error/success) et un `ZConfirmDialog` à thème injecté"
+verify = "il contient :"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-7-content-state-confirm-dialog"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Port `ZToaster` + `ZToastSeverity` + implémentation par défaut ScaffoldMessenger"
+description = "un port de notification `ZToaster` typé par `enum ZToastSeverity { info, success, warning, error }`, avec une implémentation par défaut pure-Flutter basée sur `ScaffoldMessenger`"
+verify = "c'est l'unique modélisation de sévérité exposée — aucun `bool isError` ni `String` libre dans l'API publique (NFR-U7 « enums > booléens », AD-32)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-8-toaster-port-severity"
+
+[[entry]]
+id = 9
+type = "story"
+title = "`ZDiscardChangesGuard` — garde anti-perte de saisie liée au dirty du `ZFormController`"
+description = "un garde (`PopScope`) qui intercepte la sortie tant que le formulaire est « sale » (dirty), en lisant l'état dirty du `ZFormController` via son `Listenable`"
+verify = "le garde s'abonne en écoute seule au `ValueListenable<bool>` (API publique du controller) — aucune mutation du controller, aucun import de gestionnaire d'état (`flutter_riverpod`/`get`/`provider`), aucun `WidgetRef`/`Get.find`/`Provider.of`"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-9-discard-changes-guard"
+
+[[entry]]
+id = 10
+type = "story"
+title = "`ZAlphabetIndexBar` + transitions de route RTL-aware"
+description = "un index vertical A→Z cliquable (`ZAlphabetIndexBar`) et des builders de transition de route dont le sens du slide s'inverse en RTL"
+verify = "les 26 lettres A→Z sont rendues (ou le jeu `letters` injecté), le widget est un `StatelessWidget` `const` (le `ConsumerWidget`/`WidgetRef` mort de lex est retiré), et le fichier n'importe que `package:flutter/*` (+ au plus `zcrud_ui_kit` interne) — aucun `flutter_riverpod`/`get`/`provider`, aucun `WidgetRef`/`Get.find`/`Provider.of`, aucun `go_router`."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-10-alphabet-index-bar-transitions"
+
+[[entry]]
+id = 11
+type = "story"
+title = "[BINDING] Présentateur GetX + toaster GetX dans `zcrud_get` (impls de port)"
+description = "une implémentation GetX du port `ZFormPresenter` (`Get.to`/`Get.bottomSheet`/`Get.dialog`) et du port `ZToaster` (snackbar GetX) dans `zcrud_get`"
+verify = "sa méthode `present<T>` reprend la signature exacte du port (compile en `@override`) et, selon `ZEditionPresentation`, exécute `page → Get.to<T>(…, fullscreenDialog: true)` / `sheet → Get.bottomSheet<T>(…, isScrollControlled: true)` / `dialog → Get.dialog<T>(Dialog + ConstrainedBox, barrierDismissible:)` via un `switch` exhaustif (jamais de throw), en mesurant l'écran par `MediaQuery.sizeOf(context)` (⛔ jamais `Get.width`/`Get.height`/`Get.context!`), sans inspecter le `builder` (form-agnostique, `Builder(builder:)`)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "ex-ui-11-binding-getx-presenter-toaster"

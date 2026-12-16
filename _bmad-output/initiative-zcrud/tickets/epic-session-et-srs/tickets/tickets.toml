@@ -1,0 +1,71 @@
+[[entry]]
+id = 0
+type = "story"
+title = "Plancher constant du gate de rétro-compat sérialisation"
+description = "un ensemble PLANCHER constant, littéral et non-optable `{zcrud_firestore, zcrud_generator, zcrud_study_kernel}` ajouté à `scripts/ci/verify_serialization.dart` — chacun de ces packages TOUJOURS redevable indépendamment de son `dart_test.yaml` ; la SORTIE d'un package-plancher de la population redevable (dossier `test/` absent, ou tag `serialization-compat` retiré du `dart_test.yaml`) déclenche une bannière dédiée BRUYANTE et un RC=1, sans altérer en rien le squelette existant (itération tag-declarers opt-in, runner `flutter`/`dart`, `exit 79`→skip, interrupteur `ZCRUD_REQUIRE_SERIALIZATION_COMPAT`, bannière ES-1.4) — plus une preuve ISOLÉE et reproductible dans `scripts/ci/prove_gates.dart` (retrait d'un socle de la population ⇒ RC=1 par le plancher, distincte du RC=1 corpus-vidé)"
+verify = "Vérifier le résultat « Plancher constant du gate de rétro-compat sérialisation » à partir du dossier et des preuves de revue."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-4-0-plancher-gate-serialisation"
+
+[[entry]]
+id = 1
+type = "story"
+title = "[TÊTE — résolution différée] Convergence SM-2 chiffrée + tests de contrat de planification"
+description = "que les trois implémentations SM-2 (`Sm2` lex, `Sm` IFFD, `ZSm2Scheduler`) soient comparées numériquement et convergées vers `ZSm2Scheduler` canonique, avec des tests de contrat figeant les intervalles"
+verify = "`ZSm2Scheduler` existant est confirmé canonique (il unifie déjà lex `Sm2` — plafond EF 2.5 — et la variante IFFD — clamp des deux bornes), constantes lues depuis `ZSrsConfig` injecté, horloge injectée (AD-22)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-4-1-convergence-sm2-tests-contrat"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Runtime de session SRS en cycle (pur)"
+description = "réviser en cycle (réinsertion sur lapse) via `ZStudySessionEngine`, une classe pure agnostique du gestionnaire d'état"
+verify = "il porte la queue et la réinsertion (offset +2/+4 sur lapse), aucun import Riverpod/GetX (AD-23/NFR-S5)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-4-2-runtime-session-srs-cycle"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Runtimes cramming/liste (zéro écriture SM-2 par construction)"
+description = "réviser en mode cramming/liste via `ZLinearSessionState` sans altérer ma planification SRS"
+verify = "il ne référence pas le `ZRepetitionStore` (ports séparés) ; l'invariant « zéro écriture SM-2 » est garanti par construction (AD-23)."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-4-3-runtimes-cramming-liste"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Examen blanc (`ZWhiteExamSessionEngine`)"
+description = "passer un examen blanc via `ZWhiteExamSessionEngine` (setup→running→submitted)"
+verify = "il couvre les états setup→running→submitted (classe pure)"
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-4-4-examen-blanc-session-engine"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Widgets qualité & progression (thème injecté)"
+description = "des widgets `ZSrsQualityButtons`, `ZSessionQualityBreakdown`, `ZStudyProgressRings` à couleurs/labels injectés"
+verify = "les intervalles prévisionnels viennent de `simulate`/`previewLabel` (jamais recalculés en dur)."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-4-5-widgets-qualite-progression"

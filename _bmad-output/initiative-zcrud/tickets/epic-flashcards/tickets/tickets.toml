@@ -1,0 +1,59 @@
+[[entry]]
+id = 1
+type = "story"
+title = "`ZFlashcard` + `ZChoice` + `ZFlashcardType` + provenance registre"
+description = "le modèle canonique `ZFlashcard` (+ `ZChoice`, enum `ZFlashcardType` à 6 valeurs, provenance `ZFlashcardSource` ouverte) généré par `@ZcrudModel`, portant l'identité éphémère et les deux slots d'extension AD-4, l'état SRS restant HORS de la carte"
+verify = "6 types ; état SRS hors carte ; éphémère matérialisé par le dépôt ; variant « article » via `ZSourceRegistry` ; porte les slots d'extension `extra` + `ZExtension?` (AD-4)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e9-1-zflashcard-zchoice-type-provenance"
+
+[[entry]]
+id = 2
+type = "story"
+title = "SRS pluggable (`ZSrsScheduler`, SuperMemo-2 par défaut)"
+description = "l'état SRS canonique `ZRepetitionInfo` généré par `@ZcrudModel` et SÉPARÉ de la carte, avancé par une SEULE voie (`ZSrsScheduler.apply`) derrière une interface REMPLAÇABLE, avec l'algorithme SuperMemo-2 comme implémentation par défaut paramétrée par `ZSrsConfig`"
+verify = "`ZRepetitionInfo` séparé ; seule voie d'écriture `reviewCard()→apply` ; `ZSrsConfig` ; interface remplaçable (FR-17)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e9-2-srs-pluggable-zsrsscheduler"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Dossiers & sessions d'étude"
+description = "les modèles canoniques d'organisation `ZStudyFolder` (container générique multi-type, rattachement INVERSE, hiérarchie 2 niveaux) et `ZStudySessionConfig` (filtres mode/tags/types/count), générés par `@ZcrudModel`, portant les slots d'extension AD-4, accompagnés des primitives PURES qui matérialisent leurs invariants — la validation de profondeur (≥3 niveaux rejeté) et la sélection filtrée des cartes de session — sans qu'une seule ligne de `zcrud_core` ne soit modifiée"
+verify = "`ZStudyFolder` rattachement inverse (2 niveaux validés au repo) ; `ZStudySession` filtres mode/tags/types/count (FR-18) ; `ZStudyFolder` porte `extra` + `ZExtension?` (AD-4)."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e9-3-dossiers-sessions-etude"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Dépôt offline-first `ZFlashcard` + invariant SRS"
+description = "un dépôt flashcard offline-first (`ZFlashcardRepository`) qui compose les ports neutres d'E5 (`ZSyncableRepository<ZFlashcard>` pour la carte) et un canal SRS séparé (`ZRepetitionStore` pour `ZRepetitionInfo`), matérialise l'éphémère (UUID + `folderId` + dates), refuse une carte éphémère sans dossier cible (`Left(DomainFailure)`), et fait progresser l'état SRS par l'unique voie `reviewCard() → ZSrsScheduler.apply` — l'état SRS étant persisté top-level (`study_repetitions/{cardId}`), jamais dans le sous-arbre partageable de la carte"
+verify = "offline-first (E5) ; invariant : le SRS (`ZRepetitionInfo`) est persisté en collection top-level, jamais dans le sous-arbre partageable de la carte (canonique §2.7, §7) ; cas d'erreur : carte éphémère sauvegardée sans dossier → `Left(DomainFailure)`."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e9-4-depot-offline-first-invariant-srs"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Édition & widgets additifs pour lex_douane"
+description = "des widgets d'édition flashcard additifs, paramétrés par MES entités (via `ZWidgetRegistry`/adaptateurs, sans imposer un second modèle), qui branchent la validation éditeur (QCM min 2 choix + ≥1 correct, question requise — déférée d'E9-1) et composent le dépôt E9-4 (`ZFlashcardRepository`/`ZSrsScheduler`) ; qui déplacent une carte entre dossiers en re-synchronisant le `folderId` dénormalisé de la ligne SRS (dette M1 d'E9-4) ; et qui rendent `initRepetition` idempotent (dette L2 d'E9-4)"
+verify = "widgets paramétrés par l'entité de l'app ; ne remplace pas le module « Étude » (UJ-4)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e9-5-edition-widgets-additifs"

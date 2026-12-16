@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "UI de tags + intégrité référentielle"
+description = "créer/appliquer des tags via un éditeur/chips/confirmation-IA à palette injectable, avec purge des références orphelines"
+verify = "l'éditeur/chips/confirmation-IA utilise la palette injectable (FR-S6) et `normalizeTagTitle` empêche les doublons."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-8-1-ui-tags-integrite-referentielle"
+
+[[entry]]
+id = 2
+type = "story"
+title = "UI d'annotations accessible (WCAG)"
+description = "annoter un document via toolbar/panel/palette d'annotations accessibles"
+verify = "la couleur n'est jamais le seul canal d'information (WCAG) — label/forme/texte a11y obligatoires (NFR-S6)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-8-2-ui-annotations-accessible-wcag"

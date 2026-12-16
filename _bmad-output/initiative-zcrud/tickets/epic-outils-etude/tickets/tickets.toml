@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "[TÊTE — golden] Décomposabilité de `folder_study_tools_page.dart` en sections paramétriques"
+description = "valider par golden/design-review que le layout `folder_study_tools_page.dart` (~1750 lignes) se décompose en une liste de sections paramétriques sans perte d'apparence"
+verify = "la décomposition en liste de sections paramétriques (`title`/`itemBuilder`/`emptyState`/`addAction`) est spécifiée et validée par golden/design-review"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-5-1-decomposabilite-layout-golden"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`ZStudyToolsPage` — sections à scoping isolé + non-régression SM-1"
+description = "retrouver l'apparence IFFD dans `ZStudyToolsPage`, où taper dans un champ ne reconstruit que le champ courant"
+verify = "il est paramétré par une liste de sections (title/itemBuilder/emptyState/addAction) : rail horizontal flashcards + grilles réordonnables docs/notes/mindmaps + `ZEmptyContent` par section et global (AD-25)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-5-2-zstudytoolspage-scoping-isole-sm1"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Sections réordonnables, hub d'ajout, menu d'actions"
+description = "réordonner le contenu (persistant), ajouter du contenu via un hub et agir sur un item via un menu"
+verify = "l'ordre persiste via `ZFolderContentsOrder` (FR-S7) et `applyOrder<T>` (tri stable)."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-5-3-sections-reordonnables-hub-menu"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Disponibilité progressive des éditeurs injectable (`ZFeatureAvailability`)"
+description = "une interface injectable `ZFeatureAvailability` exprimant la disponibilité progressive des éditeurs"
+verify = "c'est une interface injectable (jamais une classe `const` compilée dans le package partagé)"
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-5-4-feature-availability-injectable"

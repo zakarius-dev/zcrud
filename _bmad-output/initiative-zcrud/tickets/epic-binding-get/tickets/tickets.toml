@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Binding GetX (`zcrud_get`) pour `zcrud_study`"
+description = "`zcrud_get` fournissant injection/lifecycle pour `zcrud_study`"
+verify = "`zcrud_get` fournit injection/lifecycle ; aucun `Get.find`/`Get.put` dans `zcrud_study*` (NFR-S5)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-11-1-binding-getx-zcrud-study"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Migration des données IFFD flat→canonique + `ZSyncMeta` additif"
+description = "restructurer les données IFFD top-level plates vers le canonique (nested ou flat via `ZFirestorePathResolver`) avec ajout additif de `ZSyncMeta`, prouvé sans perte sur corpus réel"
+verify = "elles sont migrées vers le canonique (nested ou flat via `ZFirestorePathResolver`) avec ajout rétro-compatible de `ZSyncMeta` (AD-27) — chantier explicite, pas un renommage."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-11-2-migration-donnees-iffd-flat-canonique"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Suppression du `data_crud` legacy + god-controller (apparence préservée)"
+description = "remplacer les écrans par `ZStudyToolsPage`, supprimer le `data_crud` legacy et le god-controller GetX\n### Story ES-11.3 : Suppression du `data_crud` legacy + god-controller (apparence préservée)\n\nAs a **intégrateur IFFD**,\nI want **remplacer les écrans par `ZStudyToolsPage`, supprimer le `data_crud` legacy et le god-controller GetX**,\nSo that **IFFD tourne à parité, l'apparence study-tools préservée et l'éditeur de flashcards ne perdant plus le focus**.\n\n> **Métadonnées** — Taille : **M** · Statut : `backlog` · Parallélisation : **SÉQUENTIELLE** (dépend d'ES-11.1/11.2) · Packages/fichiers : app IFFD (`lib/data_crud/**` supprimé, `lib/src/presentation/features/folders/**` remplacé par `ZStudyToolsPage`).\n\n**Acceptance Criteria :**\n\n**Given** l'app IFFD sur `zcrud_study`\n**When** on remplace les écrans par `ZStudyToolsPage`\n**Then** l'**apparence study-tools est préservée** (UJ-S1) et l'éditeur de flashcards **ne perd plus le focus** (SM-1/SM-S3).\n\n**Given** le `data_crud` legacy + le god-controller GetX\n**When** on les retire\n**Then** ils sont **supprimés** ; les corrections profitent désormais aussi à lex_douane (SM-S1).\n\n---"
+verify = "l'apparence study-tools est préservée (UJ-S1) et l'éditeur de flashcards ne perd plus le focus (SM-1/SM-S3)."
+covers = ["R1"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "es-11-3-suppression-data-crud-legacy-god-controller"

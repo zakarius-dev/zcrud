@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Binding `zcrud_get` + `ZcrudScope` pour DODLP"
+description = "Binding `zcrud_get` + `ZcrudScope` pour DODLP\n- **Story E7-1. Binding `zcrud_get` + `ZcrudScope` pour DODLP.** AC : injection via `zcrud_get` (GetX/`get_it`) ; resolver délègue à `getIt<DodlpController>()` ; permissions/toast/config/l10n branchés ; **flutter_riverpod non ajouté** (AD-15, AD-6)."
+verify = "injection via `zcrud_get` (GetX/`get_it`) ; resolver délègue à `getIt<DodlpController>()` ; permissions/toast/config/l10n branchés ; flutter_riverpod non ajouté (AD-15, AD-6)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e7-1-binding-zcrud-get-zcrudscope"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`ReflectableCodec` + `ZcrudRegistry` au bootstrap"
+description = "`ReflectableCodec` + `ZcrudRegistry` au bootstrap\n- **Story E7-2. `ReflectableCodec` + `ZcrudRegistry` au bootstrap.** AC : DODLP conserve sa réflexion sans lister ses modèles ; registre injecté après `registerServices()` ; init 2 apps Firebase préservée (FR-11)."
+verify = "DODLP conserve sa réflexion sans lister ses modèles ; registre injecté après `registerServices()` ; init 2 apps Firebase préservée (FR-11)."
+covers = ["R1"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "e7-2-reflectablecodec-zcrudregistry-bootstrap"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Migration des écrans génériques + imports (par lots)"
+description = "Migration des écrans génériques + imports (par lots)\n- **Story E7-3. Migration des écrans génériques + imports (par lots).** AC : re-pointage des imports **par lots** ; après chaque lot, **l'app compile et les tests passent** ; code dupliqué de `src/` supprimé au fur et à mesure. *(Découpée : chaque lot est une unité de sprint, pas les 180 fichiers d'un coup.)*"
+verify = "re-pointage des imports par lots ; après chaque lot, l'app compile et les tests passent ; code dupliqué de `src/` supprimé au fur et à mesure. *(Découpée : chaque lot est une unité de sprint, pas les 180 fichiers d'un coup.)"
+covers = ["R1"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "e7-3-migration-ecrans-generiques-imports"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Vérification de parité (SM-2)"
+description = "Vérification de parité (SM-2)\n- **Story E7-4. Vérification de parité (SM-2).** AC : **checklist type-par-type** du catalogue figé (inventaire §3) à parité — géo/tél/pays servis par E11a ou via `ZTypeRegistry` ; édition d'un formulaire long **sans perte de focus** (UJ-2) ; sélection liste fonctionnelle ; export préservé (E11a-3)."
+verify = "checklist type-par-type du catalogue figé (inventaire §3) à parité — géo/tél/pays servis par E11a ou via `ZTypeRegistry` ; édition d'un formulaire long sans perte de focus (UJ-2) ; sélection liste fonctionnelle ; export préservé (E11a-3)."
+covers = ["R1"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "e7-4-verification-parite"

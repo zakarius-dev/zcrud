@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "`zcrud_geo` complet : polygone/cercle + 2ᵉ adaptateur (Google"
+description = "compléter `zcrud_geo` avec la géométrie « cercle », une config de champ surchargeable (`ZGeoFieldConfig`) et un second adaptateur carte (Google, en parité de l'OSM existant)"
+verify = "édition point/polygone/cercle ; les deux adaptateurs ; aucun défaut national codé en dur non surchargeable."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e11b-1-zcrud-geo-complet"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`zcrud_intl` complet : devise + états + surcharges"
+description = "compléter `zcrud_intl` avec (1) un champ/valeur DEVISE neutre servi depuis un catalogue ISO 4217 paresseux, (2) un sélecteur ÉTATS/PROVINCES dépendant du pays (catalogue ISO 3166-2 paresseux) intégré à l'adresse et disponible en widget autonome, et (3) une config additive `ZIntlFieldConfig` portant les DÉFAUTS NATIONAUX SURCHARGEABLES (pays par défaut, pays préférés, options) lue par les champs téléphone/pays/adresse existants"
+verify = "devise, états/provinces ; défauts nationaux surchargeables."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e11b-2-zcrud-intl-complet"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`zcrud_export` complet : PDF documents + `FileSaveHelper` web"
+description = "compléter `zcrud_export` avec (1) un service `ZPdfCreationService` NEUTRE et UNIQUE qui assemble des images/scans (bytes) en un document PDF multi-pages — dédupliquant le `PdfCreationService` copié à l'identique dans DODLP et IFFD ; (2) un `ZFileSaver` cross-platform (facade neutre + imports conditionnels) dont la version WEB — restée VIDE dans DODLP — est réellement implémentée (téléchargement navigateur), sans secret ni contournement TLS ; (3) des options de mise en page PDF (`ZPdfExportOptions` : orientation, titre, en-tête répété) qui corrigent le rognage horizontal des tables larges (finding LOW-1 déféré d'E11a-3)"
+verify = "`PdfCreationService` unique dédupliqué ; version web `FileSaveHelper` implémentée (AD-12)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e11b-3-zcrud-export-complet"

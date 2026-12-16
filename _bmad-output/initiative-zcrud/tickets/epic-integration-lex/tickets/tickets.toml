@@ -1,0 +1,35 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Binding `zcrud_riverpod` + adaptateur d'entités lex_douane"
+description = "Binding `zcrud_riverpod` + adaptateur d'entités lex_douane\n- **Story E8-1. Binding `zcrud_riverpod` + adaptateur d'entités lex_douane.** AC : injection via `zcrud_riverpod` (`ProviderScope`) ; entités `@JsonSerializable` exposées via `ZCodec`, sans second modèle ; `Either<Failure,T>` respecté (AD-15)."
+verify = "injection via `zcrud_riverpod` (`ProviderScope`) ; entités `@JsonSerializable` exposées via `ZCodec`, sans second modèle ; `Either<Failure,T>` respecté (AD-15)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e8-1-binding-zcrud-riverpod-adaptateur"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Migration de ≥3 écrans admin (article/code/tec)"
+description = "Migration de ≥3 écrans admin (article/code/tec)\n- **Story E8-2. Migration de ≥3 écrans admin (article/code/tec).** AC : `DynamicEditionScreen` piloté par `ZFieldSpec` ; champ Markdown avec table + formule ; RTL/a11y (≥48 dp, `Semantics`) ; `*.g.dart` générés ; `ConsumerWidget` uniquement."
+verify = "`DynamicEditionScreen` piloté par `ZFieldSpec` ; champ Markdown avec table + formule ; RTL/a11y (≥48 dp, `Semantics`) ; `*.g.dart` générés ; `ConsumerWidget` uniquement."
+covers = ["R1"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "e8-2-migration-ecrans-admin"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Non-régression de résolution & contraintes lex"
+description = "Non-régression de résolution & contraintes lex\n- **Story E8-3. Non-régression de résolution & contraintes lex.** AC : gate de compat OK (FR-25) ; zéro dépendance zcrud à `lex_localizations`/`go_router` ; reflectable exclu (SM-3)."
+verify = "gate de compat OK (FR-25) ; zéro dépendance zcrud à `lex_localizations`/`go_router` ; reflectable exclu (SM-3)."
+covers = ["R1"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "e8-3-non-regression-resolution-contraintes"

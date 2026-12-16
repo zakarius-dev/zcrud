@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "[TÊTE BLOQUANTE] Remontée de `ZStudyFolder` vers `zcrud_study_kernel` + refactor non-régressif de `zcrud_flashcard`"
+description = "remonter `ZStudyFolder` + `validatePlacement` + la hiérarchie 2 niveaux + `ZStudySessionConfig`/`ZStudySessionSelector` de `zcrud_flashcard` vers un nouveau `zcrud_study_kernel` dépendant du seul `zcrud_core`, en refactorant `zcrud_flashcard` pour en dépendre"
+verify = "`zcrud_study_kernel` porte ces types et ne dépend que de `zcrud_core` (aucune dépendance vers `zcrud_flashcard` ni paquet lourd)"
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-1-1-remontee-zstudyfolder-kernel"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Utilitaires domaine purs partagés (`ZColorPalette`, `applyOrder<T>`, `normalizeTagTitle`)"
+description = "réutiliser une palette de couleurs, un tri d'ordre stable et une normalisation de titre partagés dans `zcrud_study_kernel`"
+verify = "les couleurs concrètes sont injectées via `ZcrudScope`/`ThemeExtension` (jamais codées en dur, AD-13/NFR-S7)"
+covers = ["R2"]
+after = [1]
+hitl = false
+risk = "low"
+v6_key = "es-1-2-utilitaires-domaine-purs"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Réconciliation des métadonnées de sync — `ZSyncMeta` hors-entité (OQ #3)"
+description = "une convention unique de métadonnées de sync (`ZSyncMeta` hors-entité) pour toutes les entités study, et l'alignement documenté de `ZStudyFolder`"
+verify = "la règle « toute nouvelle entité study porte `updated_at`+`is_deleted` hors-entité via `ZSyncMeta`, alignée sur `ZMindmap` » est consignée (AD-9/AD-16/AD-19)"
+covers = ["R3"]
+after = [1]
+hitl = false
+risk = "low"
+v6_key = "es-1-3-reconciliation-zsyncmeta"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Gates CI d'extension (anti-`reflectable`, secrets, codegen, compat de sérialisation)"
+description = "étendre les gates CI existants (E1-3/E2-10) aux nouveaux packages `zcrud_study*`"
+verify = "le lint anti-`reflectable` échoue si `reflectable` est importé dans un package study (sauf adaptateur autorisé), le scan de secrets échoue si une clé/token est committé, et le contrôle codegen échoue si un modèle `@ZcrudModel` n'a pas son `.g.dart`."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "es-1-4-gates-ci-extension"

@@ -1,0 +1,119 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Contrats de base (ZEntity/ZNode/ZSyncable/ZFailure/ZSyncMeta)"
+description = "poser les contrats de domaine fondateurs — `ZEntity` (identité opaque + éphémère), `ZNode` (nœud d'arbre), `ZSyncable` (clé LWW), `ZSyncMeta` (métadonnées de sync hors-entité) et la hiérarchie d'erreurs maison `ZFailure` — en Dart pur, et câbler `dartz` (`Either`/`Unit`) au barrel"
+verify = "Dart pur, aucun import Flutter/Firebase ; `ZFailure` avec `==`/`hashCode` ; `Either<ZFailure,T>` (dartz) (AD-11)."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-1-contrats-de-base"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Ports données (`ZRepository<T>`, `DataRequest`/`ZQuery` incl. curseur, `ZDataState`, `ZAcl`)"
+description = "poser les ports de la couche données — le contrat `ZRepository<T extends ZEntity>` (CRUD + flux `Stream<List<T>>` nus + count + softDelete/restore), le value object neutre de requête `ZDataRequest` (filtres/tri/recherche + pagination curseur opaque), le modèle d'état `ZDataState<T>` (loading/data/empty/error) et le port d'autorisation `ZAcl` — le tout en Dart pur, backend-agnostique, sans qu'aucun type `cloud_firestore` (`Timestamp`/`Filter`/`FirebaseException`/`DocumentSnapshot`) ne fuite dans le domaine"
+verify = "contrats neutres backend-agnostiques ; aucun type `cloud_firestore` (AD-5) ; `Stream<List<T>>` nus ; pagination curseur et port `ZAcl` exprimés dans le contrat neutre (AD-16)."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-2-ports-donnees"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Registre & extensibilité (`ZcrudRegistry`/`ZTypeRegistry`/`ZSourceRegistry`)"
+description = "poser le socle d'extensibilité AD-4 — les registres ouverts `ZcrudRegistry` (modèles), `ZTypeRegistry` (types de champ/valeur ouverts) et `ZSourceRegistry` (provenance), le slot type additif versionné `ZExtension` (parsing défensif `fromJsonSafe → null`) et le contrat d'échappatoire non typée `extra: Map<String,dynamic>` — en Dart pur, avec un échec explicite (`throw`) sur type non enregistré"
+verify = "`register(kind, fromJson, toJson)` ; type non enregistré → throw ; slot `ZExtension` (formatVersion, `fromJsonSafe→null`) + `extra: Map` (AD-4)."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-3-registre-extensibilite"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Annotations (`@ZcrudModel`/`@ZcrudField`/`@ZcrudId`)"
+description = "poser les trois annotations d'autorité `@ZcrudModel` / `@ZcrudField` / `@ZcrudId` (classes `const` pur-métadonnées, sans aucune dépendance runtime lourde) dans `zcrud_annotations`, et le catalogue de champs canonique `EditionFieldType` (+ les types-valeur d'autorité `ZValidatorSpec` / `ZFieldChoice` / `ZCondition` / `ZFieldConfig`) dans `zcrud_core`"
+verify = "couvrent label/type/validators/config/choices/condition/`searchable` ; aucune dépendance runtime."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-4-annotations"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Générateur build_runner"
+description = "implémenter le vrai builder `source_gen`/`build_runner` de `zcrud_generator` (dev_dependency) qui, à partir des annotations `const` `@ZcrudModel`/`@ZcrudField`/`@ZcrudId` (E2-4) lues STATIQUEMENT via `analyzer`/`ConstantReader` (jamais `reflectable`, jamais d'exécution), émet dans un `part '<model>.g.dart'` : (1) `fromMap`/`toMap` DÉFENSIFS (AD-10 : champ absent → `defaultValue`, enum inconnu → `unknownEnumValue`, sous-objet corrompu → n'entraîne jamais l'échec du parent), (2) un `copyWith` À SENTINELLE (reset-`null` distinct de « non fourni »), (3) le `List<ZFieldSpec>` projeté depuis `@ZcrudField` (label/type/validators/config/choices/condition/searchable + extras), et (4) une fonction d'enregistrement `register(ZcrudRegistry)` câblant `kind → (fromMap, toMap, fieldSpecs)` — avec ÉCHEC EXPLICITE de build (message clair) si un type référencé n'est pas annotable/enregistrable"
+verify = "génère `toMap/fromMap/copyWith` + `ZFieldSpec[]` + enregistrement ; zéro reflectable ; enums `unknownEnumValue` ; snake_case/camelCase ; copyWith avec sentinelle (reset-null possible) ; round-trip testé (AD-3, AD-10) ; échec explicite si type non enregistré."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-5-generateur-build-runner"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Adaptateurs de schéma existant (`ZCodec`/`ReflectableCodec`/`JsonSerializableAdapter`)"
+description = "un contrat d'adaptation `ZModelAdapter<T>` (couche `data` pur-Dart de `zcrud_core`) qui prend un modèle EXISTANT — via ses PROPRES fonctions de (dé)sérialisation (`fromJson`/`toJson` d'un `@JsonSerializable`, ou l'introspection d'un modèle `reflectable`) — et l'enregistre au `ZcrudRegistry` (E2-3) SANS le réécrire ni le repasser par le builder zcrud (E2-5), plus deux implémentations : `JsonSerializableAdapter<T>` (dans `zcrud_core/lib/src/data/`, pur-Dart, cible lex_douane) et `ReflectableCodec` (dans `zcrud_get/lib/src/data/codecs/reflectable_codec.dart` — l'UNIQUE chemin allowlisté du gate anti-`reflectable`, cible DODLP)"
+verify = "expose une entité `@JsonSerializable` (lex_douane) ou reflectable (DODLP) comme `ZcrudModel` sans réécrire ; freezed non requis (FR-11)."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-6-adaptateurs-schema-existant"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Réactivité Flutter-native (`ZFormController`) + seams d'injection"
+description = "poser la brique de réactivité Flutter-native — un `ZFormController` (`ChangeNotifier`) qui expose une `ValueListenable` par champ (rebuild ciblé), le pattern de *seams* d'injection qui `throw` par défaut, et `ZcrudScope` (un `InheritedWidget`, défaut zéro-dépendance) qui résout ces seams — le tout SANS importer aucun gestionnaire d'état (ni Riverpod, ni GetX, ni provider) et sans jamais référencer `WidgetRef`/`Get.find`/`Get.put`/`Provider.of`"
+verify = "`ZFormController` (`ChangeNotifier`) expose une `ValueListenable` par champ ; aucun gestionnaire d'état importé ; seams `throw` par défaut, résolus via `ZcrudScope` (InheritedWidget, défaut) ; cœur ne référence jamais `WidgetRef`/`Get.find`/`Provider.of` (AD-2, AD-6, AD-15)."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-7-reactivite-flutter-native"
+
+[[entry]]
+id = 8
+type = "story"
+title = "l10n, thème & RTL injectables"
+description = "poser les seams CONCRETS de localisation et de thème du chrome CRUD — un `LocalizationsDelegate` générique (`ZcrudLocalizations`) qui ne porte AUCUNE ressource métier, un registre de libellés immuable et injectable (`ZcrudLabels`, sans singleton statique mutable), et un `ZcrudTheme` (`ThemeExtension`) résolu via `ZcrudScope` avec repli sur `Theme.of(context)` — le tout SANS aucun style codé en dur, en variantes directionnelles (RTL) exclusivement, et SANS aucune dépendance à `lex_localizations`/`go_router`"
+verify = "delegate générique sans ressources métier ; registre de libellés ; pas de singleton statique mutable ; zéro dépendance à `lex_localizations`/`go_router` (AD-13, FR-23) ; thème injectable `ZcrudTheme`/`ThemeExtension` via `ZcrudScope`, aucun style codé en dur, repli sur `Theme.of(context)` (FR-26)."
+covers = ["R7", "R8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-8-l10n-theme-rtl-injectables"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Bindings multi-gestionnaire (`zcrud_riverpod`, `zcrud_get`, `zcrud_provider`)"
+description = "brancher l'injection, le scoping et le cycle de vie du `ZFormController` (et la résolution des seams) sur MON gestionnaire d'état, via un package de binding dédié (`zcrud_riverpod` / `zcrud_get` / `zcrud_provider`) qui adapte l'idiome de mon manager SANS réimplémenter la réactivité"
+verify = "chaque binding fournit création/scoping/dispose du `ZFormController` et résolution des seams selon son idiome ; un même controller + un test de rebuild granulaire identique passe sous les 3 bindings et sous `ZcrudScope` seul (AD-15). Le cœur reste inchangé pour ajouter un manager."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-9-bindings-multi-gestionnaire"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Gate de test rétro-compatibilité de sérialisation (AD-10)"
+description = "un CORPUS de fixtures de (dé)sérialisation, taggé `serialization-compat` et branché sur le gate de merge (`scripts/ci/verify_serialization.dart`, aujourd'hui no-op vert), qui exerce systématiquement la désérialisation défensive du `fromMap` généré (E2-5) sur des documents historiques, tronqués, à champs inconnus, à enums inconnus, à types faux, à clés non-`String` et truffés de `null`"
+verify = "suite CI de désérialisation défensive sur documents historiques/tronqués/champs inconnus — le parent ne casse jamais ; fait partie du gate de merge (rattaché à E1-3)."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "e2-10-gate-retro-compatibilite-serialisation"

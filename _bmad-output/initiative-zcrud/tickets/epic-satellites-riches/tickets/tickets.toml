@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Sélections riches complètes (`zcrud_select` + fork `awesome_select`)"
+description = "un présentateur adossé au fork fournissant select (modal S2 + recherche), radio en modal"
+verify = "`select` rend un modal S2 responsive + recherche à parité DODLP, le builder ne reçoit que"
+covers = ["R1", "R2", "R3", "R4", "R12", "R13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-4-1-selections-riches-awesome-select"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Média & fichiers complets (`zcrud_media`)"
+description = "file (bottom-sheet multi-sources + zone de dépôt + open), image (galerie/caméra + recadrage)"
+verify = "un bottom-sheet multi-sources s'affiche, le fichier s'ouvre (`open_file`), une zone de dépôt"
+covers = ["R5", "R6", "R7", "R8", "R12", "R13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-4-2-media-fichiers"
+
+[[entry]]
+id = 3
+type = "story"
+title = "HTML WYSIWYG complet (`zcrud_html`)"
+description = "éditer du HTML en WYSIWYG (WebView isolée), le lire en rendu natif, avec exclusivité md/html au"
+verify = "son `State` possède le `HtmlEditorController`/WebView créé une seule fois en `initState`"
+covers = ["R10", "R11", "R12", "R13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-4-3-html-wysiwyg"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`ZColorConfig.multiple` natif au cœur"
+description = "sélectionner plusieurs couleurs via une variante native `ZColorConfig.multiple`"
+verify = "elle est native dans `zcrud_core` (picker built-in en boucle + case à cocher), la valeur"
+covers = ["R9", "R13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "fp-4-4-color-multiple-coeur"
