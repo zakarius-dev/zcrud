@@ -397,6 +397,16 @@ les briefs demandaient de « justifier en dartdoc ». Demander une justification
 
 ---
 
+## Skills de design
+
+Avant d'utiliser un skill de design (`accessibility-as-code`, `adaptive-layout`, `design-review-workflow`,
+`design-system-structure`, `i18n-rtl-l10n`, `motion-and-haptics`, `ui-states-and-feedback`,
+`widget-composition`, `material-3`, `interface-design`) : lire `docs/agents/skills-design.md`.
+CLAUDE.md et les AD priment sur leurs règles (pas de gestionnaire d'état dans le cœur, thème injecté
+par `ZcrudScope`, libellés par `ZcrudLocalizations`, cibles de 48 dp).
+
+---
+
 ## Naming & Consistency Conventions (AD, Consistency Conventions)
 
 | Élément | Convention | Exemple |
