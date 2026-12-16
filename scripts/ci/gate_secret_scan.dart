@@ -24,7 +24,12 @@ import 'dart:io';
 class _Pattern {
   final String label;
   final RegExp re;
-  const _Pattern(this.label, this.re);
+  // Motif de CODE Dart (et non de secret) : appliqué aux seuls fichiers `.dart`.
+  // Ailleurs (TOML, YAML, texte), il n'est que de la prose qui cite le
+  // contre-exemple — ex. le critère `verify` d'un ticket BMAD v7, qui portait
+  // auparavant ce texte en Markdown, déjà hors périmètre (M-2).
+  final bool dartOnly;
+  const _Pattern(this.label, this.re, {this.dartOnly = false});
 }
 
 // NB : motifs construits pour ne PAS s'auto-détecter (ce fichier est aussi exclu).
@@ -40,6 +45,7 @@ final _patterns = <_Pattern>[
   _Pattern(
     'badCertificateCallback = (...) => true',
     RegExp(r'badCertificateCallback\s*(=>\s*true|=\s*\([^)]*\)\s*(=>\s*true|\{\s*return\s+true))'),
+    dartOnly: true,
   ),
   _Pattern('token Slack', RegExp('xox' r'[baprs]-[0-9A-Za-z\-]{10,}')),
 ];
@@ -118,7 +124,9 @@ void main(List<String> args) {
     }
     if (_looksBinary(bytes)) continue; // saut défensif des binaires
     final content = utf8.decode(bytes, allowMalformed: true);
+    final isDart = norm.toLowerCase().endsWith('.dart');
     for (final p in _patterns) {
+      if (p.dartOnly && !isDart) continue;
       if (p.re.hasMatch(content)) {
         findings.add('$norm :: ${p.label}');
       }

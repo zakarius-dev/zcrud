@@ -332,6 +332,23 @@ void main() {
     _check('secrets/fixture-noext', sBad4.exitCode != 0,
         'exit=${sBad4.exitCode} (attendu !=0 — fichier sans extension, M-2)');
 
+    // Le motif badCertificateCallback est du CODE Dart : cité en prose dans un
+    // TOML (critère `verify` d'un ticket BMAD v7), il n'est pas une violation.
+    final secProse = Directory('${tmp.path}/secprose')..createSync();
+    final badCertProse = 'badCertificateCallback' '=>true';
+    File('${secProse.path}/tickets.toml')
+        .writeAsStringSync('verify = "jamais `$badCertProse` (AD-12)"\n');
+    final sProse = _dart(['scripts/ci/gate_secret_scan.dart', '--root', secProse.path]);
+    _check('secrets/prose-badCert-toml-ok', sProse.exitCode == 0,
+        'exit=${sProse.exitCode} (attendu 0 — contre-exemple cité hors .dart)');
+
+    // … mais un VRAI secret dans ce même TOML reste rejeté.
+    final secToml = Directory('${tmp.path}/sectoml')..createSync();
+    File('${secToml.path}/tickets.toml').writeAsStringSync('cle = "$fakeKey"\n');
+    final sToml = _dart(['scripts/ci/gate_secret_scan.dart', '--root', secToml.path]);
+    _check('secrets/fixture-toml-AIza', sToml.exitCode != 0,
+        'exit=${sToml.exitCode} (attendu !=0 — secret dans un TOML)');
+
     // ---- Gate codegen (AD-3) ----
     stdout.writeln('== gate:codegen ==');
     final cClean = _dart(['scripts/ci/gate_codegen.dart']);
