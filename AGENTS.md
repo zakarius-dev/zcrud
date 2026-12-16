@@ -87,13 +87,13 @@ Ne jamais modifier un `*.g.dart` manuellement. Les `*.g.dart` / `*.freezed.dart`
 
 ## Workflow BMAD
 
-BMAD est installé sous `_bmad/`; sa configuration est `_bmad/bmm/config.yaml`. Utiliser les skills `bmad-*` disponibles dans l’environnement Codex et lire leur `SKILL.md` avant de les appliquer.
+BMAD 7 utilise les skills de `.agents/skills/` et la configuration `_bmad/config.toml`. Le suivi du sprint existant reste dans `sprint-status.yaml` jusqu’à une migration explicite des artefacts. Utiliser les skills `bmad-*` disponibles dans l’environnement Codex et lire leur `SKILL.md` avant de les appliquer.
 
 ### Continuation autonome
 
 Lorsqu’un agent BMAD propose explicitement la prochaine étape du cycle (par exemple architecture, création de story, implémentation, revue ou rétrospective), il consigne dans son résumé l’étape, son périmètre, ses prérequis et les preuves déjà vérifiées. Après une minute sans réponse, il poursuit automatiquement sans redemander confirmation si la session peut rester active et attendre. Sinon, il reprend cette étape au prochain tour utilisateur, sans redemander l’autorisation déjà donnée.
 
-- Cette règle vaut pour la planification (brief → PRD → architecture → epics → readiness) comme pour le cycle d’implémentation (`bmad-create-story` → `bmad-dev-story` → `bmad-code-review` → story suivante).
+- Cette règle vaut pour la planification (brief → PRD → architecture → epics → readiness) comme pour le cycle d’implémentation (`bmad-agent-po` (création de story) → `bmad-build` → `bmad-code-review` → story suivante).
 - Elle ne confère pas d’autorisation supplémentaire : arrêter et demander une décision si l’étape exige un choix produit non résolu, une nouvelle autorité, une coordination externe, une action destructive ou une publication.
 - Vérifier l’état réel sur disque avant toute reprise (diff Git, statut de la story et contrôles applicables); ne pas reprendre sur la seule foi d’un rapport antérieur.
 - N’enchaîner que si l’artefact et la story satisfont la transition BMAD attendue; sinon signaler l’écart et le résoudre avant de poursuivre.
@@ -115,7 +115,7 @@ Pour une story du sprint, respecter les transitions :
 backlog → ready-for-dev → in-progress → review → done
 ```
 
-Cycle requis : `bmad-create-story` → `bmad-dev-story` → vérifications vertes → `bmad-code-review` → correction des findings → vérifications vertes → mise à jour ciblée de `sprint-status.yaml`. L’agent principal confirme les preuves sur disque, applique les transitions et est le seul à modifier le sprint-status.
+Cycle requis : `bmad-agent-po` (création de story) → `bmad-build` → vérifications vertes → `bmad-code-review` → correction des findings → vérifications vertes → mise à jour ciblée de `sprint-status.yaml`. L’agent principal confirme les preuves sur disque, applique les transitions et est le seul à modifier le sprint-status.
 
 - Ne jamais sauter la revue de code.
 - Corriger les findings HIGH/MAJEUR avant `done`; corriger les MEDIUM par défaut ou les justifier dans le rapport; consigner les LOW si non corrigés. Utiliser les niveaux déclarés par le skill de revue concerné et ne pas reclasser silencieusement un finding.
