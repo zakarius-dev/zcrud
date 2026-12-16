@@ -1,9 +1,9 @@
 ---
-title: 'CR Lex 102 et 103 — apprentissage et ensemble visible'
-type: feature
-created: '2026-09-19'
-status: done
-baseline_commit: 2b7c34e4a
+type: "feature"
+ticket: "story-cr-102-103-release"
+status: "done"
+baseline_revision: "2b7c34e4a9f8f6dd1fee0bfdc6ee85c073d5106a"
+created: "2026-09-19"
 review_loop_iteration: 0
 context: []
 ---
