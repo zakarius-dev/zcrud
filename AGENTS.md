@@ -11,6 +11,7 @@ Objectif produit prioritaire : éliminer le rafraîchissement global du formulai
 - Communiquer et documenter en français.
 - Préserver les changements non liés déjà présents dans l’arbre de travail.
 - Ne jamais pousser, créer une PR, ni effectuer une opération destructive sans demande explicite.
+- Commits et PR : aucune ligne d’attribution à un outil d’IA (ni `Co-Authored-By`, ni `Claude-Session`, ni mention de Claude, d’Anthropic ou de Codex) ; le travail appartient au product owner.
 
 ## Architecture non négociable
 
@@ -79,12 +80,12 @@ Après toute modification d’annotation, de modèle ou de générateur, exécut
 ```bash
 dart run melos run generate
 dart run melos run analyze
-dart run melos run test
+cd packages/<pkg> && flutter test --no-pub   # package par package : `melos run test` se fige
 ```
 
-La vérification verte avant une story terminée est : codegen OK, analyse RC=0, tests RC=0. Une modification de documentation seule requiert au minimum `git diff --check`; toute autre modification localisée requiert les contrôles ciblés du package concerné. Indiquer explicitement les contrôles non rejoués. Une story ne peut toutefois être terminée sans les trois gates complètes.
+`flutter test` se lance depuis le dossier du package, jamais depuis la racine (des gardes lisent des sources par chemin relatif). La vérification verte avant une story terminée est : codegen OK, analyse RC=0, tests RC=0. Une modification de documentation seule requiert au minimum `git diff --check`; toute autre modification localisée requiert les contrôles ciblés du package concerné. Indiquer explicitement les contrôles non rejoués. Une story ne peut toutefois être terminée sans les trois gates complètes.
 
-Ne jamais modifier un `*.g.dart` manuellement. Les `*.g.dart` / `*.freezed.dart` sous `packages/*/lib/` doivent être committés lorsqu’ils sont régénérés; ne pas inclure les lockfiles racine ou `example/` sans nécessité.
+Ne jamais modifier un `*.g.dart` manuellement. Les `*.g.dart` / `*.freezed.dart` sous `packages/*/lib/` doivent être committés lorsqu’ils sont régénérés; ne pas inclure les lockfiles (racine, `example/`, `tool/compat_check/`).
 
 ## Workflow BMAD
 
@@ -94,36 +95,26 @@ BMAD 7 utilise les skills de `.agents/skills/` et la configuration `_bmad/config
 
 Lorsqu’un agent BMAD propose explicitement la prochaine étape du cycle (par exemple architecture, création de story, implémentation, revue ou rétrospective), il consigne dans son résumé l’étape, son périmètre, ses prérequis et les preuves déjà vérifiées. Après une minute sans réponse, il poursuit automatiquement sans redemander confirmation si la session peut rester active et attendre. Sinon, il reprend cette étape au prochain tour utilisateur, sans redemander l’autorisation déjà donnée.
 
-- Cette règle vaut pour la planification (brief → PRD → architecture → epics → readiness) comme pour le cycle d’implémentation (`bmad-agent-po` (création de story) → `bmad-build` → `bmad-code-review` → story suivante).
+- Cette règle vaut pour la planification (brief → PRD → architecture → epics → readiness) comme pour l’implémentation par `build-epic` (implémentation → revue → clôture → epic suivant). La validation d’une note de conception exige toujours la réponse explicite du product owner.
 - Elle ne confère pas d’autorisation supplémentaire : arrêter et demander une décision si l’étape exige un choix produit non résolu, une nouvelle autorité, une coordination externe, une action destructive ou une publication.
 - Vérifier l’état réel sur disque avant toute reprise (diff Git, statut de la story et contrôles applicables); ne pas reprendre sur la seule foi d’un rapport antérieur.
 - N’enchaîner que si l’artefact et la story satisfont la transition BMAD attendue; sinon signaler l’écart et le résoudre avant de poursuivre.
 
-### Orchestration et effort dynamique
+### Implémentation des épopées : `build-epic`
 
-Le pilote Codex reste responsable de l’orchestration : il sélectionne le skill BMAD, contrôle les fichiers, l’état Git, les tests et le tableau BMAD. Les agents délégués reçoivent une mission bornée; ils ne sont jamais l’unique preuve qu’une étape est achevée.
+Les épopées s’implémentent **epic par epic** selon le skill projet `build-epic`, défini dans `.claude/skills/build-epic/` : lire `SKILL.md` et `projet.md` (vérifications, invariants, arrêts humains, git) avant d’en appliquer une phase. En résumé :
 
-- Utiliser les skills `bmad-*` directement pour l’étape BMAD concernée. Déléguer uniquement l’exploration, une implémentation à fichiers isolés ou les lentilles de revue réellement indépendantes.
-- Pour chaque délégation, choisir le niveau d’effort selon la surface réelle : `low` pour une exploration read-only ciblée, `medium` si elle couvre plusieurs packages ou doit recouper des artefacts; `medium` pour une création de story ou une rétrospective; `high` pour l’implémentation et la revue; `high` aussi pour la création de story complexe (plusieurs couches/packages, nouveau modèle/entité, logique métier non triviale, nombreux AC, taille L/XL).
-- Une revue légère peut employer une seule lentille; une story critique ou large doit combiner les lentilles utiles (invariants AD, tests porteurs, a11y/RTL, l10n/thème, SM-1/performance, isolation des dépendances, robustesse et réalité du code).
-- Pour une revue de story, chaque lentille écrit son rapport complet sous `_bmad-output/initiative-zcrud/revues/code-review-<story>-<lentille>.md` et retourne un résumé compact; les revues ponctuelles peuvent répondre directement. Le pilote vérifie les constats structurants sur disque avant correction.
-- Ne lancer au plus trois workstreams en parallèle que si chacun a un responsable, des fichiers et packages disjoints vérifiés avant lancement, aucune écriture partagée et aucune modification concurrente de `zcrud_core`. Le pilote sérialise toujours les écritures des plans de tickets et les vérifications globales.
-- Contrôler périodiquement tout agent attendu : après environ cinq minutes sans progrès observable, considérer la tâche comme potentiellement bloquée, vérifier l’état réel, puis relancer ou reprendre de façon ciblée.
+1. Un sous-agent écrit une note de conception courte ; le product owner la valide explicitement.
+2. Le même sous-agent implémente tout l’epic, un commit par story.
+3. Un relecteur neuf lit le diff complet face au texte des stories (HIGH et MEDIUM, gardes clés vérifiés par mutation) ; revue renforcée multi-lentilles sur les déclencheurs de `projet.md` ou sur demande.
+4. Clôture : vérification lourde une fois, stories à `done` par `tickets.py mark`.
 
-Pour une story du sprint, respecter les transitions :
-
-```text
-backlog → ready-for-dev → in-progress → in-review → done
-```
-
-Cycle requis : `bmad-agent-po` (création de story) → `bmad-build` → vérifications vertes → `bmad-code-review` → correction des findings → vérifications vertes → mise à jour ciblée des plans de tickets. L’agent principal confirme les preuves sur disque, applique les transitions et est le seul à modifier le suivi BMAD.
-
-- Ne jamais sauter la revue de code.
-- Corriger les findings HIGH/MAJEUR avant `done`; corriger les MEDIUM par défaut ou les justifier dans le rapport; consigner les LOW si non corrigés. Utiliser les niveaux déclarés par le skill de revue concerné et ne pas reclasser silencieusement un finding.
-- Ne pas écrire en parallèle dans les mêmes plans ou index de tickets; l’agent principal sérialise les mises à jour, après inspection du fichier courant, en conservant sa structure et ses commentaires.
-- Une story à la fois par défaut. Ne paralléliser que des stories réellement indépendantes, à fichiers/packages disjoints; une seule peut modifier `zcrud_core` à la fois.
-- Après chaque étape BMAD, fournir un résumé concis : skill utilisé, fichiers et AC/tâches, vérifications réellement rejouées, findings et transition de statut.
-- Tout rapport d’agent est une piste, pas une preuve : vérifier les findings et l’état Git/tests sur disque avant de conclure.
+- Le pilote orchestre, contrôle l’état réel (Git, `tickets.py status`, vérifications rejouées) et ne lit pas le code. Tout rapport d’agent est une piste, pas une preuve.
+- Un seul sous-agent écrit à la fois, et un seul epic est en cours.
+- Statuts de story uniquement par `tickets.py mark` : `in-progress` → `in-review` (story commitée) → `done` (après la revue de l’epic). Aucun saut.
+- Corriger les HIGH avant `done` ; corriger les MEDIUM par défaut ou les justifier dans `build-epic-<N>/revue.md`.
+- Contrôler périodiquement tout agent attendu : après environ 15 minutes sans sortie ni build ou test en cours, considérer la tâche comme bloquée, vérifier l’état réel, puis relancer un agent du même rôle.
+- Après chaque phase, fournir un résumé concis : stories et commits, vérifications réellement rejouées, findings et transitions de statut.
 
 Artefacts principaux :
 
