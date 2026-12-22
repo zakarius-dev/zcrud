@@ -207,15 +207,25 @@ void main() {
   });
 
   group('CR-LIST-LABELS — hôte passif IMMOBILE hors du cas orphelin', () {
-    testWidgets('G7 — boolean / number / text / vide : rendu inchangé',
-        (tester) async {
+    // G7 RÉÉCRITE en connaissance de cause (décision du propriétaire du
+    // 2026-12-22, cadrage des correctifs du socle, section 8) : dans la voie
+    // tableau, un VRAI booléen s'affiche désormais avec les libellés l10n
+    // `yes` / `no` par défaut. L'ancienne assertion exigeait `'true'` (« PAS
+    // Oui ») : elle défendait précisément le comportement que la décision a
+    // changé. Aucun delegate n'est monté ici, donc la table `en` intégrée
+    // résout `yes` en « Yes ». Les trois autres assertions (nombre brut sans
+    // port, texte, vide) décrivent un rendu que rien n'a changé : elles
+    // restent telles quelles.
+    testWidgets(
+        'G7 — boolean « Yes » par défaut ; number / text / vide : rendu '
+        'inchangé', (tester) async {
       final cells = await _cells(tester, {
         'actif': true,
         'poids': 42,
         'nom': 'Alice',
         'motif': null,
       });
-      expect(cells['actif'], equals('true')); // PAS « Oui »
+      expect(cells['actif'], equals('Yes')); // libellé l10n `yes`, PAS `true`
       expect(cells['poids'], equals('42')); // PAS « 42 % »
       expect(cells['nom'], equals('Alice'));
       expect(cells['motif'], equals('')); // PAS le placeholder « — »

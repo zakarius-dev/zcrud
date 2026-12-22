@@ -16,18 +16,22 @@
 /// (`SfDataGrid` dans `zcrud_list`, ou tout autre) consomme les `ZListColumn`
 /// sans re-dériver ni dupliquer de logique de format.
 ///
-/// **Frontière** : le formatage **locale-aware** des nombres/dates/booléens
-/// est **déféré** au contrôleur de liste (hook injecté / labels) ; recherche/
-/// tri/pagination et actions/`ZAcl` de même. On ne porte ici QUE la dérivation
-/// pure.
+/// **Frontière** : ce fichier ne résout aucune locale. Ce qui en dépend — le
+/// libellé d'une option orpheline, les libellés « oui / non » d'un booléen, les
+/// ports d'affichage des dates et des nombres, l'étiquette de locale — arrive
+/// **déjà résolu** dans un [ZListFormat], capturé par l'appelant qui dispose
+/// d'un `BuildContext` (`zListFormatOf`). Recherche, tri, pagination et
+/// actions/`ZAcl` vivent ailleurs : on ne porte ici QUE la dérivation pure.
 library;
 
 import 'package:flutter/foundation.dart';
 
 import '../../domain/edition/edition_field_type.dart';
 import '../../domain/edition/z_field_choice.dart';
+import '../../domain/edition/z_field_config.dart';
 import '../../domain/edition/z_field_spec.dart';
 import '../../domain/ports/z_date_display_formatter.dart';
+import '../../domain/ports/z_number_display_formatter.dart';
 
 /// Types **scalaires/affichables** en tableau (whitelist de visibilité).
 ///
@@ -238,9 +242,16 @@ enum ZCurrencyPlacement {
 /// // ligne {amount: 1500}                  → « 1500 XOF »  (repli déclaré)
 /// ```
 ///
-/// **Locale-neutre** : aucun séparateur de milliers, aucun symbole localisé.
-/// Comme le reste de la dérivation, ce format est pur et sans `BuildContext` —
-/// une application qui veut un rendu localisé passe par [ZListColumn.formatWithRow].
+/// ## Montant localisé
+///
+/// Le format lui-même n'écrit aucun séparateur de milliers ni aucun symbole
+/// localisé. Le **montant** passe par le port d'affichage des nombres
+/// (`ZNumberDisplayFormatter`) quand celui-ci est fourni à [textFor] — c'est
+/// le cas dans une liste, qui le reçoit de `ZcrudScope.numberDisplayFormatter`
+/// par [ZListFormat.numberFormatter] : `1500000` devient alors « 1 500 000 XOF »
+/// sous un port français. Sans port, le montant est rendu brut, comme dans
+/// l'exemple ci-dessus. Pour un rendu entièrement libre, [ZListColumn.formatWithRow]
+/// reste l'échappatoire.
 @immutable
 class ZCurrencyFormat {
   /// Construit le format monétaire. [fallbackCode] est requis : c'est le code
@@ -265,6 +276,12 @@ class ZCurrencyFormat {
 
   /// Nombre de décimales imposé au montant. `null` ⇒ le montant est rendu tel
   /// quel, sans arrondi ni complétion.
+  ///
+  /// Avec un port de nombres (voir [textFor]), le montant est d'abord arrondi
+  /// à ce nombre de décimales, puis confié au port : le port n'affiche donc
+  /// jamais plus de décimales que déclaré. C'est en revanche lui qui décide de
+  /// montrer ou non les zéros de fin (`1500.50` peut devenir « 1 500,5 ») ;
+  /// un port réglé avec un minimum de décimales les garde.
   final int? decimalDigits;
 
   /// Place du code par rapport au montant (défaut : après).
@@ -290,16 +307,33 @@ class ZCurrencyFormat {
 
   /// Rend le montant [raw] de la ligne [row] avec **sa** devise.
   ///
+  /// [numberFormatter] met le montant en forme (groupement des milliers,
+  /// séparateur décimal de la locale [localeTag]) ; `null` ⇒ montant brut,
+  /// arrondi à [decimalDigits] s'il est déclaré. Le port suit la règle de
+  /// repli commune (`zNumberDisplayTextOf`) : s'il s'abstient ou lève, le
+  /// montant est rendu exactement comme sans port.
+  ///
   /// Ne lève jamais (AD-10) : un montant `null` rend la chaîne vide (et non un
   /// code devise esseulé) ; un montant non numérique est rendu tel quel, avec
   /// sa devise.
-  String textFor(Object? raw, Map<String, Object?> row) {
+  String textFor(
+    Object? raw,
+    Map<String, Object?> row, {
+    ZNumberDisplayFormatter? numberFormatter,
+    String? localeTag,
+  }) {
     if (raw == null) return '';
     final digits = decimalDigits;
     final number = raw is num ? raw : num.tryParse(raw.toString());
-    final amount = (number != null && digits != null)
+    // Le montant ARRONDI est confié au port sous sa forme textuelle : le port
+    // reçoit le nombre arrondi (la règle commune reparse la chaîne), et son
+    // repli rend cette même chaîne — donc exactement le texte d'avant le port,
+    // zéros de fin compris (`1500.50`, pas `1500.5`).
+    final Object source = (number != null && digits != null)
         ? number.toStringAsFixed(digits)
-        : raw.toString();
+        : raw;
+    final amount =
+        zNumberDisplayTextOf(numberFormatter, source, localeTag: localeTag);
     final code = codeFor(row);
     return placement == ZCurrencyPlacement.prefix
         ? '$code$separator$amount'
@@ -488,11 +522,23 @@ class ZColumnPolicy {
 /// a un contexte : `DynamicList._buildReady`), les seules valeurs dont elle a
 /// besoin. Cf. `ZListFormat.of` (fabrique contextuelle, dans `dynamic_list.dart`).
 ///
-/// ## Hôte passif immobile (AD-10)
+/// ## Ce que chaque seam change, et son repli (AD-10)
 ///
-/// Chaque champ est **nullable**, et `null` ⇒ **exactement** le rendu d'avant :
+/// Chaque champ est **nullable**, et `null` ⇒ le rendu brut du type :
 /// - [orphanChoiceLabel] `null` ⇒ une valeur orpheline retombe sur `raw.toString()` ;
-/// - [dateFormatter] `null` ⇒ la date reste rendue en ISO/brut.
+/// - [dateFormatter] `null` ⇒ la date reste rendue en ISO/brut ;
+/// - [numberFormatter] `null` ⇒ un nombre reste rendu par `toString()`
+///   (`1500000.0`) ;
+/// - [trueLabel] / [falseLabel] `null` ⇒ un booléen reste rendu `true` /
+///   `false`.
+///
+/// Une construction **sans arbre de widgets** (`deriveColumns(schema)` nu,
+/// export headless) rend donc le texte brut. Sous un arbre, `zListFormatOf`
+/// renseigne **toujours** les libellés de booléens (clés l10n `yes` / `no`) :
+/// une liste affiche par défaut « Oui » / « Non » en français, « Yes » / « No »
+/// en anglais. Les nombres, eux, ne sont mis en forme que si l'application
+/// injecte un port (`ZcrudScope.numberDisplayFormatter`) : le cœur n'a pas de
+/// règle de groupement propre.
 ///
 /// ## Égalité de valeur — NON décorative
 ///
@@ -504,16 +550,21 @@ class ZColumnPolicy {
 /// sans cela, un changement de locale ou d'injection du port laisserait la
 /// grille afficher ses anciennes chaînes.
 ///
-/// Corollaire (AD-2) : l'instance de [dateFormatter] doit être **stable**
-/// (`const` ou mémoïsée hors `build`) — une instance recréée à chaque build
-/// rendrait les requêtes perpétuellement inégales.
+/// Corollaire (AD-2) : les instances de [dateFormatter] et de
+/// [numberFormatter] doivent être **stables** (`const` ou mémoïsées hors
+/// `build`) — une instance recréée à chaque build rendrait les requêtes
+/// perpétuellement inégales.
 @immutable
 class ZListFormat {
-  /// Construit les seams d'affichage. Tout champ omis ⇒ rendu d'origine.
+  /// Construit les seams d'affichage. Tout champ omis ⇒ rendu brut du type
+  /// (voir la section *Ce que chaque seam change*).
   const ZListFormat({
     this.orphanChoiceLabel,
     this.dateFormatter,
     this.localeTag,
+    this.numberFormatter,
+    this.trueLabel,
+    this.falseLabel,
   });
 
   /// Libellé **déjà résolu** (jamais une clé) d'une valeur de choix
@@ -529,9 +580,38 @@ class ZListFormat {
   /// `null` ⇒ ISO/brut, comme avant le port.
   final ZDateDisplayFormatter? dateFormatter;
 
-  /// BCP-47 de la locale ambiante transmise au port (`null` ⇒ locale par défaut
-  /// de l'implémentation).
+  /// BCP-47 de la locale ambiante transmise aux ports (`null` ⇒ locale par
+  /// défaut de l'implémentation).
   final String? localeTag;
+
+  /// Port d'affichage des nombres (`ZcrudScope.numberDisplayFormatter`),
+  /// capturé. Appliqué aux colonnes `number`, `integer` et `float`, et au
+  /// montant d'une colonne monétaire ([ZCurrencyFormat]).
+  ///
+  /// `null`, ou un port qui s'abstient (rend `null`), qui lève, ou une valeur
+  /// non numérique ⇒ la valeur brute (`toString()`), règle commune
+  /// `zNumberDisplayTextOf`. Une **chaîne** numérique (`'1500'`) est confiée
+  /// au port comme un nombre : une colonne numérique qui porte des codes à
+  /// zéros de tête se déclare donc `text`.
+  final ZNumberDisplayFormatter? numberFormatter;
+
+  /// Libellé **déjà résolu** (jamais une clé) d'une cellule dont la valeur est
+  /// le booléen `true`. `null` ou vide ⇒ `true`.
+  ///
+  /// Seul un vrai `bool` est concerné : une chaîne (`'Oui'`, `'true'`) que
+  /// l'application a déjà projetée dans la cellule est rendue telle quelle,
+  /// jamais traduite une seconde fois.
+  ///
+  /// Les libellés déclarés sur le champ (`ZBooleanConfig.trueLabel` /
+  /// `falseLabel`) priment sur celui-ci. Sous un arbre, `zListFormatOf` le
+  /// renseigne avec la clé l10n `yes`, que l'application peut remplacer pour
+  /// tout l'écran par `ZcrudScope(labels: …)`.
+  final String? trueLabel;
+
+  /// Libellé **déjà résolu** d'une cellule dont la valeur est le booléen
+  /// `false` (clé l10n `no` sous un arbre). `null` ou vide ⇒ `false`. Mêmes
+  /// règles que [trueLabel].
+  final String? falseLabel;
 
   @override
   bool operator ==(Object other) =>
@@ -540,15 +620,27 @@ class ZListFormat {
           runtimeType == other.runtimeType &&
           orphanChoiceLabel == other.orphanChoiceLabel &&
           dateFormatter == other.dateFormatter &&
-          localeTag == other.localeTag;
+          localeTag == other.localeTag &&
+          numberFormatter == other.numberFormatter &&
+          trueLabel == other.trueLabel &&
+          falseLabel == other.falseLabel;
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, orphanChoiceLabel, dateFormatter, localeTag);
+  int get hashCode => Object.hash(
+        runtimeType,
+        orphanChoiceLabel,
+        dateFormatter,
+        localeTag,
+        numberFormatter,
+        trueLabel,
+        falseLabel,
+      );
 
   @override
   String toString() => 'ZListFormat(orphanChoiceLabel: $orphanChoiceLabel, '
-      'dateFormatter: ${dateFormatter?.runtimeType}, localeTag: $localeTag)';
+      'dateFormatter: ${dateFormatter?.runtimeType}, localeTag: $localeTag, '
+      'numberFormatter: ${numberFormatter?.runtimeType}, '
+      'trueLabel: $trueLabel, falseLabel: $falseLabel)';
 }
 
 /// Colonne de liste **neutre, immuable, `const`-compatible, Material-free**,
@@ -656,11 +748,22 @@ class ZListColumn {
   /// **Sans mémoire d'un appel à l'autre** : le résultat ne dépend que de
   /// [raw] et de [row]. C'est ce qui garantit qu'une ligne sans devise retombe
   /// sur le repli déclaré et jamais sur la devise de la ligne précédente.
+  ///
+  /// Le montant d'une colonne monétaire passe par le port de nombres capturé
+  /// dans [formatting] ([ZListFormat.numberFormatter]), comme une colonne
+  /// numérique ordinaire.
   String formatRow(Object? raw, Map<String, Object?> row) {
     final withRow = formatWithRow;
     if (withRow != null) return withRow(raw, row);
     final money = currency;
-    if (money != null) return money.textFor(raw, row);
+    if (money != null) {
+      return money.textFor(
+        raw,
+        row,
+        numberFormatter: formatting.numberFormatter,
+        localeTag: formatting.localeTag,
+      );
+    }
     return format(raw);
   }
 
@@ -817,8 +920,12 @@ double? _widthFor(EditionFieldType type) {
 /// - `dateTime`/`time` → `formatting.dateFormatter` s'il est fourni (règle de
 ///   repli partagée `zDateDisplayTextOf`), sinon ISO-8601 si `raw is DateTime`,
 ///   sinon `raw.toString()` ;
-/// - `number`/`integer`/`float`/`boolean` → `raw.toString()` (formatage
-///   locale-aware **déféré** — le rendre ici déplacerait tout hôte passif) ;
+/// - `number`/`integer`/`float` → `formatting.numberFormatter` s'il est fourni
+///   (règle de repli partagée `zNumberDisplayTextOf`), sinon `raw.toString()` ;
+/// - une valeur `bool` (dans toute autre colonne) → libellé du champ
+///   (`ZBooleanConfig.trueLabel`/`falseLabel`), sinon libellé capturé
+///   (`formatting.trueLabel`/`falseLabel`), sinon `raw.toString()`. Seul un
+///   vrai `bool` est traduit : une chaîne déjà projetée reste intacte ;
 /// - défaut → `raw?.toString() ?? ''`.
 String Function(Object? raw) _formatterFor(
   ZFieldSpec field,
@@ -830,6 +937,19 @@ String Function(Object? raw) _formatterFor(
     field.config,
     isTimeType: type == EditionFieldType.time,
   );
+  // Libellés d'un booléen, résolus UNE fois par colonne : le libellé déclaré
+  // sur le champ prime (il est propre à ce champ), puis celui capturé pour
+  // toute la liste. Un libellé vide est un libellé absent — même règle que la
+  // fiche de lecture.
+  final config = field.config;
+  final trueText = _presentOrNull(
+        config is ZBooleanConfig ? config.trueLabel : null,
+      ) ??
+      _presentOrNull(formatting.trueLabel);
+  final falseText = _presentOrNull(
+        config is ZBooleanConfig ? config.falseLabel : null,
+      ) ??
+      _presentOrNull(formatting.falseLabel);
 
   // Format d'un élément SCALAIRE (résolution de choix / date), jamais d'Iterable.
   String scalar(Object? value) {
@@ -853,8 +973,24 @@ String Function(Object? raw) _formatterFor(
           mode: dateMode,
           localeTag: formatting.localeTag,
         );
+      case EditionFieldType.number:
+      case EditionFieldType.integer:
+      case EditionFieldType.float:
+        // Sans port capturé, la règle commune rend `'$value'` : le texte
+        // d'avant le port, à l'octet.
+        return zNumberDisplayTextOf(
+          formatting.numberFormatter,
+          value,
+          localeTag: formatting.localeTag,
+        );
       // ignore: no_default_cases
       default:
+        // Seul un VRAI booléen est traduit : une chaîne `'Oui'` ou `'true'`
+        // projetée par l'application est déjà du texte d'affichage, la
+        // traduire encore serait un double formatage.
+        if (value is bool) {
+          return (value ? trueText : falseText) ?? value.toString();
+        }
         return value.toString();
     }
   }
@@ -893,3 +1029,7 @@ String _resolveChoice(
   }
   return orphanLabel ?? raw.toString();
 }
+
+/// [text] s'il porte au moins un caractère, `null` sinon (absent ou vide).
+String? _presentOrNull(String? text) =>
+    (text == null || text.isEmpty) ? null : text;

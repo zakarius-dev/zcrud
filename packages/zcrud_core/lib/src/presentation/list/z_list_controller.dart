@@ -173,6 +173,17 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
   /// ([ZSearchScope.searchableFields] / [ZSearchFolding.diacritics])
   /// reproduisent le comportement historique **à l'identique**.
   ///
+  /// [searchSubject] choisit le texte comparé au terme ; [displayText] fournit
+  /// le texte affiché de chaque champ (`zListDisplayText`). Avec
+  /// [ZSearchSubject.displayedText] et un [displayText], une recherche active
+  /// est évaluée **en mémoire** par le socle, quelle que soit la capacité du
+  /// dépôt : la source reçoit la requête **sans terme** et rend le jeu filtré
+  /// non paginé, que le socle cherche ensuite sur le texte affiché. Un dépôt
+  /// qui sert la recherche ne voit donc jamais le terme — il pré-filtrerait sur
+  /// la valeur brute et retirerait les lignes que seul le texte affiché
+  /// retient. Sans terme, la voie déclarée reste celle du listing. Sans
+  /// [displayText], la recherche compare la valeur brute, comme par défaut.
+  ///
   /// [initialSorts] fait **naître le contrôleur trié** : ces clés de tri sont
   /// portées par la **toute première** requête, celle que la construction émet.
   /// Sans ce paramètre, la seule voie était `setSort` — appelé après coup, il
@@ -205,6 +216,8 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
     this.itemFilter,
     this.searchScope = ZSearchScope.searchableFields,
     this.searchFolding = ZSearchFolding.diacritics,
+    this.searchSubject = ZSearchSubject.rawValue,
+    this.displayText,
     List<ZSort> initialSorts = const <ZSort>[],
     bool watchMutations = false,
     ZListMutationScope? mutationScope,
@@ -272,6 +285,20 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
   /// **Profondeur de normalisation** de la recherche, portée par chaque requête
   /// émise. Défaut [ZSearchFolding.diacritics] ⇒ rétro-compatible.
   final ZSearchFolding searchFolding;
+
+  /// **Texte comparé** par la recherche. Défaut [ZSearchSubject.rawValue] ⇒
+  /// rétro-compatible. [ZSearchSubject.displayedText] n'a d'effet qu'avec un
+  /// [displayText] (voir le constructeur).
+  final ZSearchSubject searchSubject;
+
+  /// Texte affiché de chaque champ, lu par une recherche
+  /// [ZSearchSubject.displayedText] (`null` = aucun : la recherche compare la
+  /// valeur brute).
+  ///
+  /// Appelé à chaque requête servie en mémoire, pour chaque ligne et chaque
+  /// champ interrogé : il doit être bon marché et ne jamais lever (une cellule
+  /// dont il lève est comparée sur sa valeur brute).
+  final ZListDisplayText? displayText;
 
   final ValueNotifier<ZListViewState> _state =
       ValueNotifier<ZListViewState>(const ZListLoading());
@@ -354,7 +381,17 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
   /// terme, un dépôt qui ne sait pas chercher n'a rien à déléguer, et la
   /// pagination curseur reste le chemin nominal. C'est ce qui borne le coût de
   /// la bascule à la durée d'une recherche.
-  bool get _searchNeedsMemory => _delegatesSearch && _hasActiveSearch;
+  ///
+  /// Une recherche sur le texte affiché y va aussi, quel que soit le dépôt :
+  /// les formateurs vivent dans la présentation, aucune source ne la sert.
+  bool get _searchNeedsMemory =>
+      (_delegatesSearch || _searchesDisplayedText) && _hasActiveSearch;
+
+  /// La recherche compare-t-elle le **texte affiché** ? Il faut le sujet ET le
+  /// moyen de produire ce texte : sans [displayText], repli sur la valeur
+  /// brute, donc sur le comportement par défaut, voie de lecture comprise.
+  bool get _searchesDisplayedText =>
+      searchSubject == ZSearchSubject.displayedText && displayText != null;
 
   /// Le périmètre déclaré est-il **hors de portée d'une requête** ?
   ///
@@ -651,6 +688,12 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
       limit: null,
       startAfter: null,
       sorts: const <ZSort>[],
+      // Recherche sur le texte affiché : le terme NE PART PAS à la source. Un
+      // dépôt qui sert la recherche l'appliquerait à la valeur brute et
+      // retirerait du jeu les lignes que seul le texte affiché retient (une
+      // cellule `true` cherchée par « oui »). Le terme reste dans `request`,
+      // que le moteur du socle applique ci-dessous.
+      search: _searchesDisplayedText ? null : request.search,
     );
     final result = await repository.getAll(request: unpaged);
     // Réponse obsolète, disposé OU dépassée par un signal → aucun
@@ -682,6 +725,8 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
       allRows,
       request.copyWith(startAfter: append ? _nextCursor : null),
       schema: schema,
+      subject: searchSubject,
+      displayText: displayText,
     );
     _commitPage(page.rows, page.nextCursor, page.hasMore, append: append);
   }

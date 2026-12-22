@@ -17,7 +17,86 @@ import '../../domain/data/z_cursor.dart';
 import '../../domain/data/z_data_request.dart';
 import '../../domain/data/z_search_text.dart';
 import '../../domain/edition/z_field_spec.dart';
+import 'z_list_column.dart';
 import 'z_list_render_request.dart';
+
+/// **Ce que la recherche compare** au terme saisi.
+///
+/// Le domaine ([ZSearchScope]) dit *quelles* colonnes sont interrogées, le
+/// pliage ([ZSearchFolding]) dit *ce qui est ignoré* en comparant ; le sujet
+/// dit *quel texte* de chaque colonne est comparé.
+///
+/// Ce réglage n'est pas porté par `ZDataRequest` : le texte affiché naît des
+/// formateurs de la liste, qu'aucune source ne connaît. Il se déclare au
+/// listing (`ZListController.searchSubject`) ou se passe au moteur en mémoire
+/// ([zApplyListRequest]).
+enum ZSearchSubject {
+  /// La valeur de la cellule, telle qu'elle est stockée (`true`, la clé d'un
+  /// choix, une date ISO-8601, `1500000.0`). Défaut : comportement historique.
+  rawValue,
+
+  /// Le texte de la cellule, **tel que la liste l'affiche** (« Oui », le
+  /// libellé d'un choix, la date mise en forme par le port, « 1 500 000 »),
+  /// colonnes non rendues comprises.
+  ///
+  /// La comparaison se fait en mémoire : aucune source ne sait servir cette
+  /// recherche, et un listing qui la déclare n'envoie pas le terme à sa source
+  /// (voir `ZListController.searchSubject`).
+  displayedText,
+}
+
+/// Texte **affiché** du champ [field] pour la ligne [row] — ce que la liste
+/// peint dans la cellule. Fabriqué par [zListDisplayText].
+typedef ZListDisplayText = String Function(ZFieldSpec field, ZListRow row);
+
+/// Le texte de cellule de chaque champ de [fields], **tel que la liste
+/// l'affiche** — colonnes non rendues comprises.
+///
+/// Chaque champ est mis en forme comme le ferait sa colonne dérivée par
+/// `deriveColumns` sous la même [policy] et les mêmes seams [formatting], y
+/// compris le format monétaire et le format recevant la ligne
+/// (`ZListColumn.formatRow`). Les règles de **visibilité** de la [policy]
+/// (`forceExclude`, types non tabulaires, `isId`) sont ignorées : un champ
+/// absent de l'écran garde le texte qu'il aurait s'il y figurait. C'est ce qui
+/// permet à une recherche sur le texte affiché d'interroger tout le schéma.
+///
+/// [formatting] se capture sous un arbre par `zListFormatOf(context)` — la même
+/// voie que la liste, donc les mêmes textes. Omis, les textes sont ceux d'un
+/// rendu sans arbre (voir `ZListFormat`).
+///
+/// Les colonnes sont dérivées **une fois**, à l'appel : la fonction rendue ne
+/// fait ensuite qu'une recherche par nom et un formatage par cellule. À
+/// refabriquer quand le schéma, la politique ou les seams changent.
+///
+/// Un champ inconnu de [fields] reçoit à la volée le formateur de son type.
+ZListDisplayText zListDisplayText(
+  List<ZFieldSpec> fields, {
+  ZColumnPolicy? policy,
+  ZListFormat formatting = const ZListFormat(),
+}) {
+  final overrides = policy?.overrides ?? const <String, ZColumnOverride>{};
+  // Toutes les colonnes, sans filtre de visibilité : la dérivation est
+  // EMPRUNTÉE à `deriveColumns` (inclusion forcée de chaque nom, sans
+  // exclusion) plutôt que recopiée — le texte cherché ne peut donc pas
+  // diverger du texte peint.
+  List<ZListColumn> derive(List<ZFieldSpec> specs) => deriveColumns(
+        specs,
+        policy: ZColumnPolicy(
+          forceInclude: <String>{for (final f in specs) f.name},
+          overrides: overrides,
+        ),
+        formatting: formatting,
+      );
+  final columns = <String, ZListColumn>{};
+  for (final column in derive(fields)) {
+    columns.putIfAbsent(column.name, () => column);
+  }
+  return (ZFieldSpec field, ZListRow row) {
+    final column = columns[field.name] ??
+        (columns[field.name] = derive(<ZFieldSpec>[field]).single);
+    return column.formatRow(row.cells[field.name], row.cells);
+  };
+}
 
 /// Résultat **neutre** d'une passe de pagination : les [rows] de la page, le
 /// [nextCursor] dérivé (ou `null` s'il n'y a plus de page) et [hasMore].
@@ -77,25 +156,57 @@ class ZListPage {
 /// [folding] choisit la normalisation appliquée **des deux côtés** (terme et
 /// valeur) : [ZSearchFolding.diacritics] par défaut,
 /// [ZSearchFolding.diacriticsAndSpaces] pour ignorer aussi les blancs.
+///
+/// [subject] choisit le texte comparé : [ZSearchSubject.rawValue] (défaut) la
+/// valeur coercée décrite plus haut ; [ZSearchSubject.displayedText] le texte
+/// que [displayText] rend pour le champ — « oui » trouve alors une cellule
+/// `true` affichée « Oui », et un choix se trouve par son libellé. Le domaine
+/// reste le [schema] : une colonne masquée y est cherchée comme les autres.
+///
+/// Sans [displayText], ou pour une cellule dont [displayText] lève, la valeur
+/// brute est comparée (AD-10) : la recherche ne lève jamais.
+///
+/// Un nombre mis en forme par un port (« 1 500 000 ») n'est trouvé par
+/// « 1500000 » que si [folding] ignore aussi les blancs.
 bool zMatchesSearch(
   ZListRow row,
   String term, {
   required List<ZFieldSpec> schema,
   ZSearchScope scope = ZSearchScope.searchableFields,
   ZSearchFolding folding = ZSearchFolding.diacritics,
+  ZSearchSubject subject = ZSearchSubject.rawValue,
+  ZListDisplayText? displayText,
 }) {
   final folded = zFoldDiacritics(term.trim(), folding: folding);
   if (folded.isEmpty) return true;
   final all = scope == ZSearchScope.allColumns;
+  final display = subject == ZSearchSubject.displayedText ? displayText : null;
   for (final field in schema) {
     if (!all && !field.searchable) continue;
     final text = zFoldDiacritics(
-      _coerceText(row.cells[field.name]),
+      display == null
+          ? _coerceText(row.cells[field.name])
+          : _displayedOrRaw(display, field, row),
       folding: folding,
     );
     if (text.contains(folded)) return true;
   }
   return false;
+}
+
+/// Texte affiché de [field] pour [row], ou sa valeur brute coercée si le
+/// formateur lève : un formateur d'application en défaut ne doit pas emporter
+/// la recherche (AD-10).
+String _displayedOrRaw(
+  ZListDisplayText display,
+  ZFieldSpec field,
+  ZListRow row,
+) {
+  try {
+    return display(field, row);
+  } catch (_) {
+    return _coerceText(row.cells[field.name]);
+  }
 }
 
 /// Applique un [request] **entièrement en mémoire** à [rows] et retourne une
@@ -128,10 +239,16 @@ bool zMatchesSearch(
 /// reproduire pour rester interchangeable avec ce repli. Aucune comparaison
 /// ne lève (AD-10) : un type non comparable retombe sur « ne matche pas »
 /// (filtre) ou « égal » (tri, stable).
+///
+/// [subject] et [displayText] choisissent le texte que la recherche compare
+/// (voir [zMatchesSearch]) ; par défaut, la valeur brute. Filtres et tri
+/// portent toujours sur les valeurs brutes.
 ZListPage zApplyListRequest(
   List<ZListRow> rows,
   ZDataRequest request, {
   required List<ZFieldSpec> schema,
+  ZSearchSubject subject = ZSearchSubject.rawValue,
+  ZListDisplayText? displayText,
 }) {
   // (1) Filtres (conjonction) sur les cellules brutes. Une clause déclarée
   // `ZFilter.servedBySource` est SAUTÉE : la source a promis de la servir, et
@@ -181,6 +298,8 @@ ZListPage zApplyListRequest(
           schema: schema,
           scope: request.searchScope,
           folding: folding,
+          subject: subject,
+          displayText: displayText,
         ))
           row,
     ];

@@ -124,8 +124,10 @@ class ZListRow {
 ///
 /// Porte les [columns] **dérivées** (`ZListColumn` : en-tête non résolu,
 /// largeur, format pur — cf. [ZListRenderRequest.fromSchema]) et les [rows]. Le
-/// backend consomme le format neutre partagé (`col.format(row.cells[col.name])`)
-/// sans re-dériver ni dupliquer de logique de format. Aucun état
+/// backend consomme le format neutre partagé
+/// (`col.formatRow(row.cells[col.name], row.cells)`, qui honore aussi la devise
+/// portée par la ligne et le format recevant la ligne) sans re-dériver ni
+/// dupliquer de logique de format. Aucun état
 /// `loading`/`empty`/`noResults`/`error` (dans `DynamicList`/`ZListViewState`),
 /// aucun tri/filtre.
 ///

@@ -1081,6 +1081,22 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// l'app-bar ne correspondrait plus au filtre réellement appliqué.
   String _search = '';
 
+  /// Texte **affiché** de chaque champ de la liste, lu par une recherche
+  /// `ZSearchSubject.displayedText` (voie dépôt comme voie `items`).
+  ///
+  /// Construit à partir de ce qui fait le rendu — schéma de la liste,
+  /// `columnPolicy`, seams capturés par `zListFormatOf` — et réaligné à chaque
+  /// rendu du corps ([_syncDisplayText]) : le texte cherché est donc celui
+  /// que la liste peint, pas un instantané pris à la création d'un
+  /// contrôleur.
+  ZListDisplayText? _displayText;
+
+  /// Ce à partir de quoi [_displayText] a été construit (identités et seams),
+  /// pour ne le reconstruire que lorsque l'une de ces entrées change.
+  List<ZFieldSpec>? _displayFields;
+  ZColumnPolicy? _displayPolicy;
+  ZListFormat? _displayFormatting;
+
   /// Index de l'onglet actif (mode [ZCrudScreen.tabs]) — possédé ici,
   /// synchronisé par `ZTabbedList.activeIndexNotifier`.
   final ValueNotifier<int> _activeTabIndex = ValueNotifier<int>(0);
@@ -2944,6 +2960,8 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   ///   remplacer. Un tri demandé plus tard (`sortBy`) le remplace ;
   /// * `searchScope` et `searchFolding` deviennent la sémantique de recherche
   ///   portée par **chaque** requête du contrôleur — vue corbeille comprise ;
+  /// * `searchSubject` choisit le texte comparé ; sur le texte affiché, le
+  ///   contrôleur reçoit le résolveur de l'écran ([_displayTextFor]) ;
   /// * `paginationMode` choisit **où** la liste est paginée, filtrée et
   ///   cherchée : sur la source (défaut) ou en mémoire ;
   /// * `baseFilterGroups` devient son socle de **disjonctions** persistantes,
@@ -2981,12 +2999,85 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       initialSorts: policy.sort,
       searchScope: policy.searchScope,
       searchFolding: policy.searchFolding,
+      // Sujet de la recherche : sur le texte affiché, le contrôleur cherche en
+      // mémoire par le résolveur de l'écran, lu à chaque requête (jamais un
+      // instantané) — il suit donc la locale et les ports courants.
+      searchSubject: policy.searchSubject,
+      displayText: _displayTextFor,
       // Portée d'écoute DÉCLARÉE par la politique, jamais une écoute d'office
       // de la collection : un `watchMutations: true` sans condition abonnait
       // chaque contrôleur de l'écran — onglets et corbeille compris — à toute
       // la collection, et la moindre écriture les relançait tous.
       mutationScope: policy.mutationScope,
     );
+  }
+
+  /// Texte **affiché** du champ [field] pour la ligne [row] : ce que la liste
+  /// de l'écran peint dans la cellule.
+  ///
+  /// Le résolveur est celui du dernier rendu ([_syncDisplayText]). Avant tout
+  /// rendu, il est construit sans seams (texte d'un rendu sans arbre) — un
+  /// rendu le remplace aussitôt.
+  String _displayTextFor(ZFieldSpec field, ZListRow row) {
+    final resolver = _displayText ??=
+        zListDisplayText(_listFields, policy: widget.columnPolicy);
+    return resolver(field, row);
+  }
+
+  /// Réaligne [_displayText] sur le rendu courant : schéma de la liste,
+  /// `columnPolicy` et seams d'affichage de [context] (`zListFormatOf`, la
+  /// voie par laquelle la liste obtient les siens).
+  ///
+  /// Quand les seams ou la politique de colonnes changent **pendant** une
+  /// recherche sur le texte affiché (changement de locale, port injecté), le
+  /// contrôleur qui porte la recherche est relu : sans cela, la liste
+  /// peindrait les nouveaux textes en gardant les lignes retenues sur les
+  /// anciens. La voie `items` n'en a pas besoin : elle recherche à chaque
+  /// rendu.
+  void _syncDisplayText(BuildContext context) {
+    final fields = _listFields;
+    final policy = widget.columnPolicy;
+    final formatting = zListFormatOf(context);
+    final previous = _displayFormatting;
+    if (_displayText != null &&
+        identical(fields, _displayFields) &&
+        identical(policy, _displayPolicy) &&
+        formatting == previous) {
+      return;
+    }
+    // Relecture seulement sur un changement de VALEUR (une politique recréée
+    // à l'identique à chaque `build`, ou un schéma relu du registre, ne
+    // relancent rien — ils reconstruisent seulement le résolveur, à coût
+    // négligeable : une dérivation de colonnes).
+    final seamsChanged = previous != null &&
+        (formatting != previous || policy != _displayPolicy);
+    _displayFields = fields;
+    _displayPolicy = policy;
+    _displayFormatting = formatting;
+    _displayText =
+        zListDisplayText(fields, policy: policy, formatting: formatting);
+    if (seamsChanged) {
+      // Après la trame : relancer une requête émet un état de chargement,
+      // qu'il ne faut pas notifier pendant la construction de l'écran.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _refreshDisplayedSearch();
+      });
+    }
+  }
+
+  /// Relit le contrôleur qui porte une recherche sur le texte affiché, s'il y
+  /// en a un. Aucun contrôleur n'est créé ici.
+  void _refreshDisplayedSearch() {
+    if (_search.trim().isEmpty) return;
+    final key = _searchedTabKey;
+    final controller = key != null
+        ? _tabControllers[key]
+        : (_trashView ? _trashController : _liveController);
+    if (controller == null ||
+        controller.searchSubject != ZSearchSubject.displayedText) {
+      return;
+    }
+    unawaited(controller.refresh());
   }
 
   /// Réapplique à un contrôleur **fraîchement créé** le tri et les filtres déjà
@@ -3324,6 +3415,9 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// [tab] non-`null` = corps d'un **onglet assemblé** : le contrôleur est
   /// celui de l'onglet (sa catégorie en socle), et non celui de l'écran.
   Widget _buildRepositoryBody(BuildContext context, {ZListTab? tab}) {
+    // AVANT de créer un contrôleur : sa première requête lit déjà le
+    // résolveur du texte affiché.
+    _syncDisplayText(context);
     final controller = tab == null
         ? (_trashView ? _ensureTrashController() : _ensureLiveController())
         : _ensureTabController(tab, trash: _trashView);
@@ -3361,6 +3455,7 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     ];
     final rows = <ZListRow>[for (final item in visible) _project(item)];
     final searched = tab == null || identical(tab, _activeAssembledTab);
+    _syncDisplayText(context);
     // Mêmes règles de composition que la voie dépôt, servies par les mêmes
     // fonctions : filtres permanents en tête des filtres demandés, tri demandé
     // sinon tri par défaut. La **taille de page** n'est pas appliquée ici :
@@ -3377,6 +3472,10 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
         searchFolding: policy.searchFolding,
       ),
       schema: _listFields,
+      // Même résolveur que la voie dépôt : le texte cherché est celui que la
+      // liste peint.
+      subject: policy.searchSubject,
+      displayText: _displayTextFor,
     );
     final ZListViewState state;
     if (rows.isEmpty) {
@@ -4298,7 +4397,8 @@ class _ZCrudEditionSurfaceState extends State<_ZCrudEditionSurface> {
 
 /// Tuile générique par défaut : première colonne en titre, colonnes suivantes
 /// en sous-titre `en-tête : valeur formatée` (formats du cœur —
-/// `ZListColumn.format`).
+/// `ZListColumn.formatRow`, qui honore aussi la devise portée par la ligne et
+/// le format recevant la ligne).
 class _ZCrudDefaultTile extends StatelessWidget {
   const _ZCrudDefaultTile({required this.row, required this.columns});
 
@@ -4310,15 +4410,19 @@ class _ZCrudDefaultTile extends StatelessWidget {
     if (columns.isEmpty) return const SizedBox.shrink();
     final first = columns.first;
     final rest = columns.skip(1).toList(growable: false);
+    // `formatRow`, jamais `format` seul : une colonne déclarée monétaire ou à
+    // format composé (`ZColumnOverride.currency` / `formatWithRow`) n'a
+    // d'effet qu'à travers lui — `format` la rendrait brute, sans erreur.
     return ListTile(
       key: ValueKey<String>('zCrudTile_${row.id}'),
-      title: Text(first.format(row.cells[first.name])),
+      title: Text(first.formatRow(row.cells[first.name], row.cells)),
       subtitle: rest.isEmpty
           ? null
           : Text(
               <String>[
                 for (final column in rest)
-                  '${column.header} : ${column.format(row.cells[column.name])}',
+                  '${column.header} : '
+                      '${column.formatRow(row.cells[column.name], row.cells)}',
               ].join(' · '),
             ),
     );

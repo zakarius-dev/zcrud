@@ -253,14 +253,14 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
   /// atteindre lui-même.
   ///
   /// C'est ICI — et nulle part ailleurs dans la chaîne de liste — qu'un
-  /// `BuildContext` existe encore : le backend appelle `col.format(...)` depuis
-  /// une `DataGridSource`, et `zcrud_export` l'appelle sans arbre de widgets. On
-  /// résout donc le libellé d'orphelin (`zOrphanChoiceLabel`, MÊME clé l10n
-  /// `choiceUnresolved` que toute autre voie de résolution — aucune seconde clé)
-  /// et on lit le port de dates du scope, puis on les **transporte** dans la
-  /// closure.
+  /// `BuildContext` existe encore : le backend appelle `col.formatRow(...)`
+  /// depuis une `DataGridSource`, et `zcrud_export` l'appelle sans arbre de
+  /// widgets. On résout donc le libellé d'orphelin (`zOrphanChoiceLabel`, MÊME
+  /// clé l10n `choiceUnresolved` que toute autre voie de résolution — aucune
+  /// seconde clé) et les libellés de booléen, on lit les ports de dates et de
+  /// nombres du scope, puis on les **transporte** dans la closure.
   ///
-  /// AD-2 : aucune allocation coûteuse (une `String` déjà en table + deux
+  /// AD-2 : aucune allocation coûteuse (des `String` déjà en table + deux
   /// références) ; l'objet a une égalité de **valeur**, donc deux builds
   /// successifs produisent des requêtes égales et ne font rien reconstruire.
   ZListFormat _formattingOf(BuildContext context) => zListFormatOf(context);
@@ -874,8 +874,9 @@ class _RowActionButton extends StatelessWidget {
 }
 
 /// **Capture** les seams d'affichage que `ZListColumn.format` ne peut pas
-/// atteindre lui-même : le libellé d'une option orpheline, le port de formatage
-/// des dates du `ZcrudScope`, et l'étiquette de locale.
+/// atteindre lui-même : le libellé d'une option orpheline, les libellés
+/// « oui / non » d'un booléen (clés l10n `yes` / `no`), les ports de formatage
+/// des dates et des nombres du `ZcrudScope`, et l'étiquette de locale.
 ///
 /// C'est la **voie unique** par laquelle un rendu de liste — la liste elle-même
 /// comme un export lancé depuis un écran — se procure son [ZListFormat]. Deux
@@ -888,11 +889,23 @@ class _RowActionButton extends StatelessWidget {
 /// Un export *headless*, sans arbre de widgets, s'en passe et rend alors un
 /// texte locale-neutre.
 ///
-/// **Pas cher (invariant AD-2)** : une `String` déjà en table et deux
+/// Les libellés de booléen suivent la résolution l10n ordinaire
+/// (`ZcrudScope.labels`, puis le delegate, puis la table anglaise) : une
+/// application les remplace pour toute la liste en surchargeant les clés `yes`
+/// et `no`, et pour un seul champ par `ZBooleanConfig.trueLabel` /
+/// `falseLabel`.
+///
+/// **Pas cher (invariant AD-2)** : trois `String` déjà en table et deux
 /// références ; l'objet a une égalité de **valeur**, donc deux builds successifs
 /// produisent des requêtes égales et ne reconstruisent rien.
-ZListFormat zListFormatOf(BuildContext context) => ZListFormat(
-      orphanChoiceLabel: zOrphanChoiceLabel(context),
-      dateFormatter: ZcrudScope.maybeOf(context)?.dateDisplayFormatter,
-      localeTag: Localizations.maybeLocaleOf(context)?.toLanguageTag(),
-    );
+ZListFormat zListFormatOf(BuildContext context) {
+  final scope = ZcrudScope.maybeOf(context);
+  return ZListFormat(
+    orphanChoiceLabel: zOrphanChoiceLabel(context),
+    dateFormatter: scope?.dateDisplayFormatter,
+    localeTag: Localizations.maybeLocaleOf(context)?.toLanguageTag(),
+    numberFormatter: scope?.numberDisplayFormatter,
+    trueLabel: label(context, 'yes'),
+    falseLabel: label(context, 'no'),
+  );
+}

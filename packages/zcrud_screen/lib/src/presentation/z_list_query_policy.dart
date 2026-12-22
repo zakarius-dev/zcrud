@@ -7,8 +7,9 @@
 /// pas : pour trier une liste par défaut, poser un filtre permanent ou changer
 /// la taille de page, une application devait construire son propre contrôleur
 /// — c'est-à-dire quitter la déclaration. Cette politique les remet dans la
-/// déclaration, avec les deux réglages qui gouvernent **ce que cherche la
-/// recherche** ([searchScope]) et **comment elle compare** ([searchFolding]).
+/// déclaration, avec les trois réglages qui gouvernent **ce que cherche la
+/// recherche** ([searchScope]), **comment elle compare** ([searchFolding]) et
+/// **quel texte elle compare** ([searchSubject]).
 ///
 /// ```dart
 /// ZCrudScreen<Dossier>(
@@ -27,7 +28,8 @@
 /// ([ZListQueryPolicy.declaresNothing]) laisse l'écran émettre exactement les
 /// mêmes requêtes qu'avant — mêmes filtres (aucun), même tri (aucun), même
 /// taille de page (aucune, donc jeu non paginé), même recherche (les seuls
-/// champs `searchable`, blancs significatifs), même voie de pagination.
+/// champs `searchable`, blancs significatifs, valeur brute), même voie de
+/// pagination.
 library;
 
 import 'package:flutter/widgets.dart';
@@ -41,6 +43,7 @@ import 'package:zcrud_core/zcrud_core.dart'
         ZListPaginationMode,
         ZSearchFolding,
         ZSearchScope,
+        ZSearchSubject,
         ZSort,
         ZSortDirection;
 
@@ -58,6 +61,7 @@ import 'package:zcrud_core/zcrud_core.dart'
 /// | [pageSize] | taille de page du listing paginé | — |
 /// | [searchScope] | colonnes que la recherche interroge | — |
 /// | [searchFolding] | ce que la recherche ignore en comparant | — |
+/// | [searchSubject] | le texte que la recherche compare (brut ou affiché) | — |
 /// | [paginationMode] | où la liste est paginée, filtrée et cherchée | — |
 /// | [mutationScope] | ce que le listing écoute pour se relire | — |
 ///
@@ -121,6 +125,7 @@ class ZListQueryPolicy {
     this.pageSize,
     this.searchScope = ZSearchScope.searchableFields,
     this.searchFolding = ZSearchFolding.diacritics,
+    this.searchSubject = ZSearchSubject.rawValue,
     this.paginationMode = ZListPaginationMode.backendCursor,
     this.mutationScope = ZListMutationScope.query,
   });
@@ -148,21 +153,26 @@ class ZListQueryPolicy {
     this.pageSize,
     this.searchScope = ZSearchScope.searchableFields,
     this.searchFolding = ZSearchFolding.diacritics,
+    this.searchSubject = ZSearchSubject.rawValue,
     this.paginationMode = ZListPaginationMode.backendCursor,
     this.mutationScope = ZListMutationScope.query,
   }) : sort = <ZSort>[ZSort(field, direction)];
 
   /// Raccourci de la **parité avec les moteurs de liste historiques** : la
-  /// recherche interroge **toutes** les colonnes déclarées et ignore les
-  /// blancs.
+  /// recherche interroge **toutes** les colonnes déclarées, compare le **texte
+  /// affiché** et ignore les blancs.
   ///
   /// ```dart
   /// query: const ZListQueryPolicy.legacySearch(),
   /// ```
   ///
   /// C'est exactement `ZListQueryPolicy(searchScope: ZSearchScope.allColumns,
-  /// searchFolding: ZSearchFolding.diacriticsAndSpaces)` — les autres réglages
-  /// restent déclarables.
+  /// searchFolding: ZSearchFolding.diacriticsAndSpaces,
+  /// searchSubject: ZSearchSubject.displayedText)` — les autres réglages
+  /// restent déclarables. « oui » y trouve une cellule booléenne affichée
+  /// « Oui », un choix se trouve par son libellé, et « 1500000 » trouve un
+  /// montant affiché « 1 500 000 ». La recherche est alors évaluée en mémoire
+  /// (voir [searchSubject]).
   const ZListQueryPolicy.legacySearch({
     this.sort = const <ZSort>[],
     this.baseFilters = const <ZFilter>[],
@@ -172,7 +182,12 @@ class ZListQueryPolicy {
     this.paginationMode = ZListPaginationMode.backendCursor,
     this.mutationScope = ZListMutationScope.query,
   })  : searchScope = ZSearchScope.allColumns,
-        searchFolding = ZSearchFolding.diacriticsAndSpaces;
+        searchFolding = ZSearchFolding.diacriticsAndSpaces,
+        // Le texte affiché est ce que comparaient les moteurs de liste
+        // historiques. Aucun des hôtes connus n'appelait cette fabrique au
+        // moment où elle a pris ce réglage : son changement de contrat ne
+        // déplace aucun écran existant.
+        searchSubject = ZSearchSubject.displayedText;
 
   /// **Tri par défaut** du listing, appliqué au premier rendu et à toute
   /// requête qui n'en porte pas d'autre (recherche, changement de page,
@@ -336,6 +351,30 @@ class ZListQueryPolicy {
   /// immatriculations, numéros de conteneur).
   final ZSearchFolding searchFolding;
 
+  /// **Le texte que la recherche compare** au terme saisi.
+  ///
+  /// Par défaut ([ZSearchSubject.rawValue]), la valeur stockée : `true`, la
+  /// clé d'un choix, une date ISO-8601, `1500000.0`. « oui » ne trouve donc
+  /// pas une case cochée, ni « Parc » le choix dont la clé est `p7`.
+  ///
+  /// [ZSearchSubject.displayedText] compare le **texte que la liste affiche**,
+  /// mis en forme par les colonnes de l'écran (`columnPolicy`, formats
+  /// monétaires compris) et par les seams du `ZcrudScope` (libellés, ports de
+  /// dates et de nombres). Le domaine reste le schéma de la liste : une
+  /// colonne masquée est cherchée sur le texte qu'elle afficherait.
+  ///
+  /// **Ce que cela coûte** : le texte affiché n'existe que dans l'application,
+  /// aucune source ne sait le chercher. Pendant une recherche, le listing lit
+  /// donc le jeu **entier** (filtres compris) sans envoyer le terme à la
+  /// source, puis cherche en mémoire — comme le fait déjà un dépôt
+  /// `ZDelegatesSearch`, et seulement le temps que dure le terme. Sur la voie
+  /// `items`, rien ne change : la liste est déjà en mémoire.
+  ///
+  /// Un montant mis en forme (« 1 500 000 ») n'est trouvé par « 1500000 » que
+  /// si [searchFolding] ignore les blancs : [ZListQueryPolicy.legacySearch]
+  /// réunit les deux réglages.
+  final ZSearchSubject searchSubject;
+
   /// **Où la liste est paginée, filtrée, triée et cherchée** : sur la source,
   /// ou en mémoire.
   ///
@@ -432,6 +471,7 @@ class ZListQueryPolicy {
       pageSize == null &&
       searchScope == ZSearchScope.searchableFields &&
       searchFolding == ZSearchFolding.diacritics &&
+      searchSubject == ZSearchSubject.rawValue &&
       paginationMode == ZListPaginationMode.backendCursor &&
       mutationScope == ZListMutationScope.query;
 
@@ -483,7 +523,8 @@ class ZListQueryPolicy {
   ///
   /// Le **post-filtre** ([itemFilter]) n'entre pas dans la requête : il ne
   /// s'exprime pas en clauses, et c'est le listing qui l'applique aux entités
-  /// lues.
+  /// lues. Le **sujet** de la recherche ([searchSubject]) non plus : le texte
+  /// affiché n'est connu que du listing, qui le reçoit à sa construction.
   ///
   /// Tout le reste de la requête est transmis tel quel — la portée de
   /// suppression d'une vue corbeille, le terme de recherche et le curseur de
@@ -506,6 +547,7 @@ class ZListQueryPolicy {
     int? pageSize,
     ZSearchScope? searchScope,
     ZSearchFolding? searchFolding,
+    ZSearchSubject? searchSubject,
     ZListPaginationMode? paginationMode,
     ZListMutationScope? mutationScope,
   }) =>
@@ -517,6 +559,7 @@ class ZListQueryPolicy {
         pageSize: pageSize ?? this.pageSize,
         searchScope: searchScope ?? this.searchScope,
         searchFolding: searchFolding ?? this.searchFolding,
+        searchSubject: searchSubject ?? this.searchSubject,
         paginationMode: paginationMode ?? this.paginationMode,
         mutationScope: mutationScope ?? this.mutationScope,
       );
@@ -551,6 +594,7 @@ class ZListQueryPolicy {
           pageSize == other.pageSize &&
           searchScope == other.searchScope &&
           searchFolding == other.searchFolding &&
+          searchSubject == other.searchSubject &&
           paginationMode == other.paginationMode &&
           mutationScope == other.mutationScope &&
           itemFilter == other.itemFilter &&
@@ -568,6 +612,7 @@ class ZListQueryPolicy {
         pageSize,
         searchScope,
         searchFolding,
+        searchSubject,
         paginationMode,
         mutationScope,
       );
@@ -577,6 +622,7 @@ class ZListQueryPolicy {
       'baseFilters: $baseFilters, baseFilterGroups: $baseFilterGroups, '
       'itemFilter: $itemFilter, pageSize: $pageSize, '
       'searchScope: $searchScope, searchFolding: $searchFolding, '
+      'searchSubject: $searchSubject, '
       'paginationMode: $paginationMode, mutationScope: $mutationScope)';
 }
 
