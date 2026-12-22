@@ -76,9 +76,10 @@ const ZListRenderer richRenderer = ZSfDataGridRenderer(
   [`zcrud_screen`](../zcrud_screen/README.md), la liste déclarative est
   `DynamicList` dans `zcrud_core`.
 - **Parité écran/fichier** — chaque cellule est rendue avec le même
-  formateur pur que l'export (`col.format(row.cells[col.name])`), une seule
-  source de vérité de mise en forme. C'est aussi ce texte formaté — jamais la
-  valeur brute — qui part au presse-papiers lors d'une copie.
+  formateur pur que l'export (`col.formatRow(row.cells[col.name], row.cells)`),
+  format monétaire et format composé compris : une seule source de vérité de
+  mise en forme. C'est aussi ce texte formaté — jamais la valeur brute — qui
+  part au presse-papiers lors d'une copie.
 - **Sélection bidirectionnelle keyée par `id`** — la sélection Syncfusion est
   synchronisée depuis `ZListInteraction.selectedIds` et remontée via
   `onSelectionChanged`, toujours par l'identifiant stable de la ligne, jamais

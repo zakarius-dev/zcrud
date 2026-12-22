@@ -9,7 +9,17 @@
 /// **Consomme les colonnes dérivées** du cœur : une `GridColumn` par
 /// `ZListColumn` du `ZListRenderRequest`, en-tête résolu au rendu
 /// (`label(context, col.header)`), largeur `col.width` (si non nulle),
-/// cellule via le **format neutre partagé** `col.format(row.cells[col.name])`.
+/// cellule via le **format neutre partagé**
+/// `col.formatRow(row.cells[col.name], row.cells)`.
+///
+/// **Texte d'une cellule** : c'est celui de `ZListColumn.formatRow`, le même
+/// que celui des exports. Une colonne qui ne déclare ni format monétaire
+/// (`ZColumnOverride.currency`) ni format « avec la ligne »
+/// (`ZColumnOverride.formatWithRow`) est peinte par son format ordinaire
+/// (`ZListColumn.format`) ; une colonne qui en déclare un est peinte selon
+/// lui. Ce texte est aussi la valeur de la cellule Syncfusion : le tri local,
+/// les largeurs et hauteurs ajustées au contenu et la copie de cellule
+/// portent tous sur ce qui est affiché.
 ///
 /// **Persistance de scroll et de sélection** : le renderer délègue à un
 /// `StatefulWidget` (`_ZSfDataGrid`) qui **mémoïse** la `DataGridSource`
@@ -41,8 +51,9 @@
 ///   `null` (défaut) ⇒ AUCUN pager, arbre de widgets strictement identique
 ///   (le `SfDataGrid` reste la racine, virtualisation intacte).
 /// - [ZSfDataGridRenderer.copyCellOnLongPress] : long-press d'une cellule ⇒
-///   copie de la valeur **FORMATÉE** (`col.format(...)`, jamais la valeur
-///   brute) + toast. `false` (défaut) ⇒ aucun `onCellLongPress` posé.
+///   copie de la valeur **FORMATÉE** (le texte peint, `col.formatRow(...)`,
+///   jamais la valeur brute) + toast. `false` (défaut) ⇒ aucun
+///   `onCellLongPress` posé.
 /// - [ZSfDataGridRenderer.swipeToRevealActions] : swipe start→end d'une ligne
 ///   ⇒ révèle les **actions de ligne DÉJÀ résolues** (`interaction.actionsFor`,
 ///   ACL appliquée en amont — aucun second canal d'actions). `false` (défaut)
@@ -303,8 +314,9 @@ class ZSfDataGridRenderer implements ZListRenderer {
   /// presse-papiers + toast de confirmation. Défaut `false` : AUCUN
   /// `onCellLongPress` n'est posé sur le `SfDataGrid`.
   ///
-  /// La valeur copiée est **toujours** `col.format(row.cells[col.name])` — le
-  /// texte exact affiché à l'écran — jamais la valeur brute (le legacy DODLP
+  /// La valeur copiée est **toujours** le texte exact affiché à l'écran —
+  /// `col.formatRow(row.cells[col.name], row.cells)`, format monétaire et
+  /// format « avec la ligne » compris — jamais la valeur brute (le legacy DODLP
   /// copiait le brut : un `select` partait au presse-papiers sous sa clé
   /// technique au lieu de son libellé). Les colonnes techniques (`#`,
   /// actions) et la ligne d'en-tête ne copient rien. Ne lève jamais
@@ -1176,9 +1188,9 @@ class _ZAutoLoadMoreViewState extends State<_ZAutoLoadMoreView> {
 
 /// Source de données `SfDataGrid` **mémoïsée** mappant chaque [ZListRow] vers
 /// une `DataGridRow` de cellules texte via le **format neutre partagé**
-/// `col.format(row.cells[col.name])`. Une cellule d'actions (widgets déjà
-/// résolus) est ajoutée si [_actionsFor] est fourni. Mise à jour **en place**
-/// via [update] (jamais recréée par `build`).
+/// `col.formatRow(row.cells[col.name], row.cells)`. Une cellule d'actions
+/// (widgets déjà résolus) est ajoutée si [_actionsFor] est fourni. Mise à jour
+/// **en place** via [update] (jamais recréée par `build`).
 class _ZListDataGridSource extends DataGridSource {
   _ZListDataGridSource(
     List<ZListColumn> columns,
@@ -1291,10 +1303,11 @@ class _ZListDataGridSource extends DataGridSource {
     return _actionsProfileCache = (maxCount: max, iconOnly: iconOnly);
   }
 
-  /// Valeur **FORMATÉE** (`col.format(...)` — le texte exact affiché) de la
-  /// cellule ([visibleRowIndex], [columnName]) de la tranche visible, ou
-  /// `null` si l'index est hors tranche ou si la colonne est **technique**
-  /// (numéro d'ordre / actions : rien à copier).
+  /// Valeur **FORMATÉE** — le texte exact peint à l'écran, celui de
+  /// `col.formatRow(row.cells[col.name], row.cells)` — de la cellule
+  /// ([visibleRowIndex], [columnName]) de la tranche visible, ou `null` si
+  /// l'index est hors tranche ou si la colonne est **technique** (numéro
+  /// d'ordre / actions : rien à copier).
   ///
   /// ⚠️ **Jamais la valeur brute** : `row.cells[name]` est opaque (une clé
   /// technique de `select`, un `DateTime`, un `bool`…). Copier le brut
@@ -1303,10 +1316,13 @@ class _ZListDataGridSource extends DataGridSource {
     if (visibleRowIndex < 0 || visibleRowIndex >= _visibleRows.length) {
       return null;
     }
-    final source = _rowByData[_visibleRows[visibleRowIndex]];
-    if (source == null) return null;
+    final data = _visibleRows[visibleRowIndex];
+    if (_rowByData[data] == null) return null;
     for (final col in _columns) {
-      if (col.name == columnName) return col.format(source.cells[col.name]);
+      // Relit la valeur de la cellule PEINTE (calculée une seule fois dans
+      // [update]) au lieu de reformater : la copie ne peut pas diverger de
+      // l'écran, quel que soit le format déclaré sur la colonne.
+      if (col.name == columnName) return _cellString(data, col.name);
     }
     return null;
   }
@@ -1410,7 +1426,15 @@ class _ZListDataGridSource extends DataGridSource {
           for (final col in columns)
             DataGridCell<String>(
               columnName: col.name,
-              value: col.format(row.cells[col.name]),
+              // UNIQUE site de calcul du texte d'une cellule de données. Il
+              // passe par `formatRow` (et non `format`) : seul il honore le
+              // format monétaire et le format « avec la ligne », comme le font
+              // les exports. Sans aucun des deux, `formatRow` rend exactement
+              // `format`. Cette valeur est relue telle quelle par la peinture
+              // (`_dataCell`), par la copie (`formattedCellAt`) et par
+              // Syncfusion lui-même (tri local, largeur et hauteur ajustées
+              // au contenu) : tous voient donc le même texte.
+              value: col.formatRow(row.cells[col.name], row.cells),
             ),
           if (_hasActions)
             const DataGridCell<String>(
