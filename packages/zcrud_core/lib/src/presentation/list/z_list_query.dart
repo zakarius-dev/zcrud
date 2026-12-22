@@ -227,7 +227,8 @@ String _displayedOrRaw(
 ///
 /// **Ce qu'il ordonne sans jamais retrancher** : une valeur absente est
 /// **classée**, pas retirée — dernière en ordre croissant, première en
-/// décroissant (la négation du même classement). C'est la différence avec un
+/// décroissant (la négation du même classement). Les booléens s'ordonnent
+/// `false` avant `true` en ordre croissant. C'est la différence avec un
 /// ordre servi par un backend documentaire, dont l'`orderBy` exclut
 /// silencieusement les documents dépourvus du champ : le listing ordonné en
 /// mémoire garde tout ce qu'il a lu.
@@ -432,11 +433,21 @@ List<ZListRow> _sortRows(List<ZListRow> rows, List<ZSort> sorts) {
 }
 
 /// Comparaison d'ordre **totale** (jamais d'exception) : `null` en dernier
-/// (ascendant), non-comparables traités comme égaux (stabilité préservée).
+/// (ascendant), booléens `false` avant `true`, non-comparables traités comme
+/// égaux (stabilité préservée).
 int _compareForSort(Object? a, Object? b) {
   if (a == null && b == null) return 0;
   if (a == null) return 1; // null en dernier (ascendant)
   if (b == null) return -1;
+  // Un `bool` n'est pas `Comparable` : sans cette branche, une colonne
+  // booléenne retomberait sur « égal » et son tri serait inerte. L'ordre
+  // retenu (`false` avant `true`) est celui des sources documentaires et des
+  // moteurs historiques (« Non » avant « Oui »). Branche réservée au tri et au
+  // curseur : les filtres d'ordre (`lt`, `gt`…) restent sans prise sur un
+  // booléen, comme avant.
+  if (a is bool && b is bool) {
+    return a == b ? 0 : (a ? 1 : -1);
+  }
   return _tryCompare(a, b) ?? 0;
 }
 

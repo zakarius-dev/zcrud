@@ -51,6 +51,13 @@ const _enLabels = <String, String>{
   'list.empty': 'No data yet',
   'list.noResults': 'No results match your filters',
   'list.error': 'Failed to load the list',
+  // Tri d'en-tête de tableau : état annoncé sur l'en-tête d'une colonne
+  // triable (aucun tri / croissant / décroissant), et l'action qu'offre son
+  // geste. Mots d'état seuls : le nom de la colonne est annoncé à côté.
+  'list.sort.none': 'Not sorted',
+  'list.sort.ascending': 'Sorted ascending',
+  'list.sort.descending': 'Sorted descending',
+  'list.sort.hint': 'Sort',
   'yes': 'Yes',
   'no': 'No',
   // Bascule afficher/masquer de la famille mot de passe (œil).
@@ -235,6 +242,11 @@ const _frLabels = <String, String>{
   'list.empty': 'Aucune donnée pour le moment',
   'list.noResults': 'Aucun résultat ne correspond à vos filtres',
   'list.error': 'Échec du chargement de la liste',
+  // Cf. commentaire de la table `en`.
+  'list.sort.none': 'Non trié',
+  'list.sort.ascending': 'Tri croissant',
+  'list.sort.descending': 'Tri décroissant',
+  'list.sort.hint': 'Trier',
   'yes': 'Oui',
   'no': 'Non',
   // Bascule afficher/masquer de la famille mot de passe (œil).

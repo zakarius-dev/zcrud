@@ -222,6 +222,10 @@ export 'src/presentation/list/z_row_action.dart';
 // `zResolveRowActions`. La composition avec l'ACL de l'application est une
 // INTERSECTION : une ligne retire un droit, jamais elle n'en ouvre un.
 export 'src/presentation/list/z_row_governance.dart';
+// Teinte de ligne (invariants AD-13/FR-26) : `ZRowTint`, couleur décidée par
+// l'application et doublée de son libellé. Au cœur pour qu'un rendu tabulaire
+// la reçoive par `ZListInteraction.tintFor` ; `zcrud_screen` la réexporte.
+export 'src/presentation/list/z_row_tint.dart';
 
 // Composition de listes (invariants AD-2/AD-8/AD-15/AD-16) : `ZSubListScreen<T>`
 // (sous-liste d'entités RELIÉES filtrée par la relation neutre

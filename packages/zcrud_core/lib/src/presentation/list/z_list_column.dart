@@ -367,6 +367,24 @@ class ZCurrencyFormat {
       'placement: ${placement.name}, separator: "$separator")';
 }
 
+/// Colonne **technique** des actions de ligne, ajoutée par un renderer
+/// tabulaire quand l'interaction porte des actions
+/// (`ZListInteraction.actionsFor`).
+///
+/// Elle n'est pas dérivée d'un champ et n'apparaît pas dans
+/// `ZListRenderRequest.columns` : seul son nom est public, pour qu'un réglage
+/// keyé par nom de colonne (une largeur imposée au renderer, par exemple)
+/// puisse la viser sans recopier une chaîne magique. Ce nom est réservé : aucun
+/// champ ne doit le porter. La colonne n'est jamais triable.
+///
+/// ```dart
+/// columnSizing: {ZListActionsColumn.columnName: mySizing},
+/// ```
+abstract final class ZListActionsColumn {
+  /// Nom réservé de la colonne d'actions de ligne (`'__zActions'`).
+  static const String columnName = '__zActions';
+}
+
 /// **Réglages d'une colonne précise**, appliqués par [deriveColumns] par-dessus
 /// ce que le schéma dicte.
 ///
@@ -395,6 +413,8 @@ class ZColumnOverride {
     this.maxWidth,
     this.currency,
     this.formatWithRow,
+    this.sortable,
+    this.sortField,
   });
 
   /// Remplace le libellé/clé d'en-tête dérivé (`field.label ?? field.name`).
@@ -417,6 +437,21 @@ class ZColumnOverride {
   /// Format recevant **toute la ligne** (cf. [ZListColumn.formatWithRow]).
   final String Function(Object? raw, Map<String, Object?> row)? formatWithRow;
 
+  /// Remplace la décision dérivée « la colonne peut-elle être triée ? » (cf.
+  /// [ZListColumn.sortable]). `null` ⇒ valeur dérivée du type du champ.
+  ///
+  /// `false` retire l'offre de tri de la colonne ; `true` l'impose, y compris
+  /// pour une colonne à valeur liste, que le socle n'ordonne pas.
+  final bool? sortable;
+
+  /// Clé à trier quand la colonne est triée (cf. [ZListColumn.sortField]).
+  /// `null` ⇒ le nom de la colonne.
+  ///
+  /// À déclarer quand la cellule affichée n'est pas la valeur à ordonner — un
+  /// libellé composé, une date déjà mise en texte — et qu'une autre cellule de
+  /// la ligne porte cette valeur brute.
+  final String? sortField;
+
   /// Égalité de **valeur** sur les réglages déclaratifs uniquement.
   ///
   /// [formatWithRow] est une **fonction** : deux closures écrites à l'identique
@@ -434,15 +469,26 @@ class ZColumnOverride {
           width == other.width &&
           minWidth == other.minWidth &&
           maxWidth == other.maxWidth &&
-          currency == other.currency;
+          currency == other.currency &&
+          sortable == other.sortable &&
+          sortField == other.sortField;
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, header, width, minWidth, maxWidth, currency);
+  int get hashCode => Object.hash(
+        runtimeType,
+        header,
+        width,
+        minWidth,
+        maxWidth,
+        currency,
+        sortable,
+        sortField,
+      );
 
   @override
   String toString() => 'ZColumnOverride(header: $header, width: $width, '
-      'minWidth: $minWidth, maxWidth: $maxWidth, currency: $currency)';
+      'minWidth: $minWidth, maxWidth: $maxWidth, currency: $currency, '
+      'sortable: $sortable, sortField: $sortField)';
 }
 
 /// **Politique de colonnes** additive (AD-4) : permet à l'appelant de forcer
@@ -653,7 +699,9 @@ class ZListFormat {
 /// - [type] : `EditionFieldType` source (info de rendu/alignement au backend) ;
 /// - [order] : rang stable (index dans le schéma) ;
 /// - [width] : largeur indicative (`null` = laissé au backend) ;
-/// - [format] : fonction de **format PURE** `raw → String` (locale-neutre).
+/// - [format] : fonction de **format PURE** `raw → String` (locale-neutre) ;
+/// - [sortable] / [sortField] : la colonne peut-elle être triée, et sur quelle
+///   cellule (cf. [sortKey]).
 ///
 /// **Égalité de valeur** sur `name/header/type/order/width` UNIQUEMENT : la
 /// closure [format] est **dérivée du `type`** (deux colonnes de mêmes champs de
@@ -675,6 +723,8 @@ class ZListColumn {
     this.currency,
     this.formatWithRow,
     this.formatting = const ZListFormat(),
+    this.sortable = true,
+    this.sortField,
   });
 
   /// Clé de mapping (`field.name`) : indexe `ZListRow.cells[name]`.
@@ -732,6 +782,33 @@ class ZListColumn {
   /// Seams d'affichage capturés dont [format] dépend (cf. [ZListFormat]).
   /// Par défaut vide ⇒ rendu locale-neutre non enrichi.
   final ZListFormat formatting;
+
+  /// La colonne **peut-elle être triée** (défaut `true`) ?
+  ///
+  /// C'est une capacité, pas une demande : un renderer n'offre le tri d'une
+  /// colonne que si cette valeur est vraie **et** que l'interaction offre le
+  /// tri (`ZListInteraction.onSortChanged`). `false` : l'en-tête de la colonne
+  /// n'est jamais actionnable pour trier.
+  ///
+  /// [deriveColumns] la met à `false` pour une colonne à **valeur liste**
+  /// (champ `multiple`, `checkbox`, `tags`, `rowChips`), que le moteur en
+  /// mémoire du socle n'ordonne pas ; `ZColumnOverride.sortable` la remplace.
+  final bool sortable;
+
+  /// Nom de la cellule qui porte la valeur à **ordonner**, ou `null` (défaut)
+  /// pour la cellule de la colonne elle-même ([name]).
+  ///
+  /// À renseigner quand la cellule affichée n'est pas la valeur à ordonner —
+  /// un libellé composé, une date déjà mise en texte : sans lui, la colonne
+  /// serait triée sur le texte affiché. La valeur effective est [sortKey].
+  final String? sortField;
+
+  /// Clé portée par une demande de tri sur cette colonne (`ZSort.field`) :
+  /// [sortField] s'il est déclaré, sinon [name].
+  ///
+  /// C'est aussi la clé par laquelle un renderer retrouve, dans
+  /// `ZListInteraction.sorts`, l'état de tri à indiquer sur cette colonne.
+  String get sortKey => sortField ?? name;
 
   /// Texte de la cellule de cette colonne pour la ligne [row], **en connaissant
   /// toute la ligne**.
@@ -791,7 +868,12 @@ class ZListColumn {
           // Deux colonnes de mêmes métadonnées mais de seams DIFFÉRENTS rendent
           // des textes différents : les égaler ferait manquer au backend la
           // reconstruction de ses cellules (cf. dartdoc de [ZListFormat]).
-          formatting == other.formatting;
+          formatting == other.formatting &&
+          // Capacités de tri : réglages déclaratifs purs. Deux colonnes qui ne
+          // diffèrent que par elles n'offrent pas le même en-tête — le backend
+          // doit le voir.
+          sortable == other.sortable &&
+          sortField == other.sortField;
 
   @override
   int get hashCode => Object.hash(
@@ -805,13 +887,16 @@ class ZListColumn {
         maxWidth,
         currency,
         formatting,
+        sortable,
+        sortField,
       );
 
   @override
   String toString() =>
       'ZListColumn(name: $name, header: $header, type: ${type.name}, '
       'order: $order, width: $width, minWidth: $minWidth, '
-      'maxWidth: $maxWidth, currency: $currency, formatting: $formatting)';
+      'maxWidth: $maxWidth, currency: $currency, formatting: $formatting, '
+      'sortable: $sortable, sortField: $sortField)';
 }
 
 /// Projette un `ZFieldSpec[]` en une **liste ordonnée** de [ZListColumn].
@@ -837,8 +922,14 @@ class ZListColumn {
 ///
 /// `policy.overrides` applique, colonne par colonne, ce que le schéma ne peut
 /// pas dire : largeurs `minWidth`/`maxWidth`, format monétaire à devise portée
-/// par la ligne, format recevant la ligne entière (cf. [ZColumnOverride]). Une
-/// entrée sans colonne correspondante est sans effet.
+/// par la ligne, format recevant la ligne entière, capacité de tri et clé à
+/// trier (cf. [ZColumnOverride]). Une entrée sans colonne correspondante est
+/// sans effet.
+///
+/// [ZListColumn.sortable] est dérivé du champ : `false` pour une valeur liste
+/// (champ `multiple`, `checkbox`, `tags`, `rowChips`), `true` sinon ;
+/// [ZListColumn.sortField] reste `null` (la colonne se trie sur sa propre
+/// cellule) sauf déclaration.
 ///
 /// La colonne de **numéro d'ordre** (`policy.ordinal`) n'apparaît PAS dans le
 /// résultat : elle n'est pas dérivée d'un champ et son contenu dépend de la
@@ -867,11 +958,24 @@ List<ZListColumn> deriveColumns(
         formatWithRow: override?.formatWithRow,
         format: _formatterFor(field, formatting),
         formatting: formatting,
+        sortable: override?.sortable ?? !_isListValued(field),
+        sortField: override?.sortField,
       ),
     );
   }
   return columns;
 }
+
+/// Le champ porte-t-il une **valeur liste** ?
+///
+/// Même règle que le formateur (`multiple`, `tags`, `rowChips`), plus
+/// `checkbox` (choix multiple par nature). Le moteur en mémoire du socle
+/// n'ordonne pas une liste : une telle colonne naît non triable.
+bool _isListValued(ZFieldSpec field) =>
+    field.multiple ||
+    field.type == EditionFieldType.checkbox ||
+    field.type == EditionFieldType.tags ||
+    field.type == EditionFieldType.rowChips;
 
 /// Décide de la visibilité d'un champ selon la [policy] et sa nature.
 bool _isVisible(ZFieldSpec field, ZColumnPolicy? policy) {

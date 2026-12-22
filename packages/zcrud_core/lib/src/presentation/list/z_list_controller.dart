@@ -221,7 +221,7 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
     List<ZSort> initialSorts = const <ZSort>[],
     bool watchMutations = false,
     ZListMutationScope? mutationScope,
-  })  : _sorts = initialSorts,
+  })  : _sorts = List<ZSort>.unmodifiable(initialSorts),
         _mutationScope = mutationScope ??
             (watchMutations
                 ? ZListMutationScope.query
@@ -305,6 +305,39 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
 
   /// Tranche réactive de l'état de vue (unique surface observée par l'UI).
   ValueListenable<ZListViewState> get state => _state;
+
+  /// Clés de tri que porte la requête courante, en lecture seule.
+  ///
+  /// [initialSorts] tant qu'aucun [setSort] n'a eu lieu, puis le dernier tri
+  /// passé à [setSort] — qui le **remplace** entièrement. La liste rendue est
+  /// non modifiable (la modifier lève), et c'est une copie : modifier après
+  /// coup la liste passée à [setSort] ou à [initialSorts] ne la change pas.
+  ///
+  /// C'est le tri que le contrôleur **demande**, quelle que soit la voie qui le
+  /// rend (la source, ou le moteur en mémoire du socle, cf. [ordersInMemory]).
+  /// Une liste vide signifie qu'aucun tri n'est demandé : la source rend alors
+  /// son propre ordre.
+  List<ZSort> get sorts => _sorts;
+
+  /// Le listing est-il **ordonné par le moteur en mémoire du socle**, et non
+  /// par la source ?
+  ///
+  /// Vrai quand la voie **déclarée** du listing lit son jeu entier avant de
+  /// l'ordonner lui-même : mode [ZListPaginationMode.inMemory], post-filtre
+  /// [itemFilter], ou disjonction [baseFilterGroups] non inerte. Un tri y est
+  /// alors rendu par `zApplyListRequest`, sans index ni exclusion côté source
+  /// (une valeur absente y est classée, jamais retranchée).
+  ///
+  /// Faux pour un listing servi par la source : un tri y part dans la requête
+  /// (un `orderBy` sur un backend documentaire, qui peut exiger un index et
+  /// exclut les éléments dépourvus du champ).
+  ///
+  /// **Stable sur toute la vie du contrôleur** : une recherche que le dépôt ne
+  /// sait pas servir, ou le repli sur un curseur non honoré, font passer une
+  /// lecture en mémoire le temps qu'ils durent, sans changer cette valeur — elle
+  /// décrit la voie du listing, pas celle de la requête en vol.
+  bool get ordersInMemory =>
+      mode == ZListPaginationMode.inMemory || _postFilterNeedsMemory;
 
   List<ZFilter> _filters = const <ZFilter>[];
   List<ZSort> _sorts;
@@ -418,7 +451,9 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
 
   /// Remplace les clés de tri, réinitialise la pagination et re-interroge.
   void setSort(List<ZSort> sorts) {
-    _sorts = sorts;
+    // Copie figée : l'état lu par [sorts] et porté par les requêtes ne doit
+    // pas suivre une modification ultérieure de la liste de l'appelant.
+    _sorts = List<ZSort>.unmodifiable(sorts);
     _restart();
   }
 
@@ -461,14 +496,14 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
     // recherche qu'un dépôt délègue fait passer la LECTURE en mémoire le temps
     // du terme, mais ne doit pas déplacer l'écoute — se réabonner à chaque
     // frappe rouvrirait un flux, donc refacturerait le périmètre.
-    final servedInMemory =
-        mode == ZListPaginationMode.inMemory || _postFilterNeedsMemory;
+    final servedInMemory = ordersInMemory;
     final first = _buildRequest();
     return ZDataRequest(
-      // Copies figées : `setFilters`/`setSort` gardent la liste de l'appelant
-      // par référence. Comparer la requête écoutée à une liste que l'appelant
-      // aurait modifiée en place la trouverait égale à elle-même, et l'écoute
-      // resterait sur l'ancien périmètre.
+      // Copies figées : `setFilters` garde la liste de l'appelant par
+      // référence (`setSort` la copie déjà ; la copie ci-dessous du tri reste
+      // sans coût notable). Comparer la requête écoutée à une liste que
+      // l'appelant aurait modifiée en place la trouverait égale à elle-même,
+      // et l'écoute resterait sur l'ancien périmètre.
       filters: List<ZFilter>.unmodifiable(first.filters),
       filterGroups: first.filterGroups,
       // Tri et limite : ceux de la lecture, donc AUCUN en voie mémoire (le

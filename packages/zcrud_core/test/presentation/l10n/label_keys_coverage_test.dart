@@ -41,6 +41,10 @@ const List<String> _scannedPackages = <String>[
   // libellés l10n depuis son propre paquet, et rien n'y rougissait jusqu'ici
   // si une clé manquait à l'une des deux tables.
   'zcrud_markdown',
+  // `zcrud_list` ajouté avec les clés d'état du tri d'en-tête (`list.sort.*`) :
+  // le renderer tabulaire les annonce depuis SON paquet, et une clé absente
+  // d'une table n'y aurait rougi nulle part.
+  'zcrud_list',
 ];
 
 /// Fichiers `.dart` de `lib/` d'un paquet du dépôt (hors code généré).

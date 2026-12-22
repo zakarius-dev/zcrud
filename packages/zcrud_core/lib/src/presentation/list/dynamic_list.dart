@@ -27,6 +27,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import '../../domain/contracts/z_entity.dart';
+import '../../domain/data/z_data_request.dart';
 import '../../domain/edition/z_field_spec.dart';
 import '../../domain/ports/z_acl.dart';
 import '../edition/z_orphan_choice.dart';
@@ -43,6 +44,7 @@ import 'z_list_selection.dart';
 import 'z_list_view_state.dart';
 import 'z_row_action.dart';
 import 'z_row_governance.dart';
+import 'z_row_tint.dart';
 
 /// Widget public affichant une liste, piloté par un [ZListViewState] et une
 /// variante de vue [ZListLayout].
@@ -59,6 +61,10 @@ import 'z_row_governance.dart';
 /// - En présence d'une [selection] et/ou de [rowActions], un
 ///   [ZListInteraction] neutre est construit (sélection keyée par `id`, actions
 ///   filtrées par `ZcrudScope.acl`) et passé au renderer / rendu dans le cœur.
+///   Un rappel de tri ([onSortChanged]) ou une teinte ([rowTint]) le font
+///   aussi construire, pour le seul renderer : ni le tri d'en-tête, ni la
+///   teinte, ni le déclencheur replié des actions ([rowActionsTrigger]) ne
+///   sont rendus par les vues du cœur (`builder`, `grid`, `custom`).
 class DynamicList<T extends ZEntity> extends StatelessWidget {
   /// Construit l'hôte de liste piloté par [state] et [layout].
   const DynamicList({
@@ -75,6 +81,11 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
     this.actionAclMode = ZActionAclMode.hide,
     this.onSelectionChanged,
     this.collectionId,
+    this.sorts = const <ZSort>[],
+    this.onSortChanged,
+    this.rowActionsTrigger,
+    this.rowActionsCollapsed = false,
+    this.rowTint,
     super.key,
   });
 
@@ -95,6 +106,11 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
     this.actionAclMode = ZActionAclMode.hide,
     this.onSelectionChanged,
     this.collectionId,
+    this.sorts = const <ZSort>[],
+    this.onSortChanged,
+    this.rowActionsTrigger,
+    this.rowActionsCollapsed = false,
+    this.rowTint,
     super.key,
   }) : state = ZListReady(rows);
 
@@ -178,7 +194,54 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
   /// collection-level quand l'entité ne suffit pas).
   final String? collectionId;
 
+  /// Tri **demandé**, transmis tel quel à `ZListInteraction.sorts` (défaut :
+  /// aucun).
+  ///
+  /// `DynamicList` ne trie pas : les lignes de [state] doivent déjà suivre
+  /// l'ordre que ce tri décrit (c'est l'affaire du contrôleur ou de
+  /// l'assembleur). Ignoré sans [onSortChanged].
+  final List<ZSort> sorts;
+
+  /// Remontée d'une demande de tri, transmise telle quelle à
+  /// `ZListInteraction.onSortChanged` (défaut `null` : aucun tri offert).
+  ///
+  /// Fournie, elle fait construire l'interaction même sans sélection ni
+  /// action. Le tri d'en-tête n'existe que sur le chemin `dataGrid` : les vues
+  /// rendues dans le cœur n'en offrent pas.
+  final void Function(List<ZSort> sorts)? onSortChanged;
+
+  /// Déclencheur replié des actions d'une ligne, transmis tel quel à
+  /// `ZListInteraction.actionsTrigger` (défaut `null`).
+  ///
+  /// Ignoré sans [rowActions]. Chemin `dataGrid` uniquement : les vues rendues
+  /// dans le cœur présentent leurs actions en boutons.
+  final ZRowActionsTriggerBuilder? rowActionsTrigger;
+
+  /// Présente les actions de chaque ligne par le seul [rowActionsTrigger],
+  /// transmis tel quel à `ZListInteraction.actionsCollapsed` (défaut `false`).
+  final bool rowActionsCollapsed;
+
+  /// Teinte de chaque ligne, transmise telle quelle à
+  /// `ZListInteraction.tintFor` (défaut `null` : aucune teinte).
+  ///
+  /// Fournie, elle fait construire l'interaction même sans sélection ni
+  /// action. Chemin `dataGrid` uniquement : sur une vue à tuiles, la teinte
+  /// appartient à la tuile — `DynamicList` ne la peint pas.
+  final ZRowTint? Function(ZListRow row)? rowTint;
+
+  /// Les vues rendues **dans le cœur** sont-elles actionnables (cases de
+  /// sélection, boutons d'action) ?
   bool get _interactive => selection != null || rowActions != null;
+
+  /// Le renderer reçoit-il une interaction ? Oui dès qu'un membre non neutre
+  /// la remplit : sélection, actions, rappel de tri ou teinte.
+  //
+  // Distinct de `_interactive` : un tri ou une teinte seuls ne doivent pas
+  // faire basculer une vue `builder` sur sa variante actionnable (cases et
+  // boutons), qui n'a rien à en faire. `sorts` seul et le déclencheur seul ne
+  // comptent pas : sans rappel ou sans actions, ils sont ignorés.
+  bool get _buildsInteraction =>
+      _interactive || onSortChanged != null || rowTint != null;
 
   @override
   Widget build(BuildContext context) {
@@ -217,12 +280,13 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
       policy: columnPolicy,
       formatting: _formattingOf(context),
     );
-    if (!_interactive) {
+    if (!_buildsInteraction) {
       return _dispatch(context, request, null, null);
     }
     final sel = selection;
     if (sel == null) {
-      // Actions sans sélection : interaction figée (aucune tranche à écouter).
+      // Sans sélection (actions, tri ou teinte seuls) : interaction figée,
+      // aucune tranche à écouter.
       return _dispatch(
         context,
         request,
@@ -282,6 +346,11 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
             },
       actionsFor:
           rowActions == null ? null : (row) => _resolveActions(context, row),
+      actionsTrigger: rowActionsTrigger,
+      actionsCollapsed: rowActionsCollapsed,
+      sorts: sorts,
+      onSortChanged: onSortChanged,
+      tintFor: rowTint,
     );
   }
 
