@@ -78,6 +78,42 @@ enum ZListPaginationMode {
   inMemory,
 }
 
+/// Ce qu'un listing **écoute** pour savoir qu'il doit se relire.
+///
+/// Une liste affichée vieillit dès qu'une écriture a lieu ailleurs : un autre
+/// poste, une action de l'application, une synchronisation. L'écoute est le
+/// **signal** qui la fait se relire depuis sa première page. Elle ne lui
+/// fournit jamais ses données : ce que le flux émet est ignoré, seule compte
+/// l'émission. Ce réglage en fixe le **périmètre** — donc le coût, sur une
+/// source facturée à la lecture.
+enum ZListMutationScope {
+  /// Aucune écoute : le listing se relit quand sa requête change (recherche,
+  /// filtres, tri) et sur [ZListController.refresh]. Une écriture faite
+  /// ailleurs n'y apparaît qu'alors.
+  none,
+
+  /// Écoute **bornée à la requête du listing** : ses filtres permanents et
+  /// demandés, sa portée de suppression et, quand il est paginé par la source,
+  /// sa première page. Une mutation hors de ce périmètre ne relance rien.
+  ///
+  /// Le listing écoute `ZRepository.watch` avec cette requête : le bornage
+  /// vaut donc ce que la source en fait. Une source dont le flux ignore la
+  /// requête (un store local, par exemple) signale toute mutation, sans
+  /// fausser l'affichage — le flux n'est qu'un signal.
+  ///
+  /// Ce que la source ne sait pas traduire ne borne rien : un périmètre écrit
+  /// en prédicat (`itemFilter`), ou en disjonction (`baseFilterGroups`) devant
+  /// une source qui ne la sert pas, laisse l'écoute aussi large que les seuls
+  /// filtres en clauses.
+  query,
+
+  /// Écoute de la **collection entière** ([ZRepository.watchAll]). À réserver
+  /// au listing dont l'affichage dépend d'éléments que sa requête ne ramène
+  /// pas : sur une source facturée à la lecture, le coût est celui de la
+  /// collection.
+  collection,
+}
+
 /// Contrôleur réactif d'une liste dérivée du schéma, exposant une tranche
 /// `ValueListenable<ZListViewState>`.
 ///
@@ -92,9 +128,34 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
   /// [repository] source des données (port neutre) ; [toRow] projette une entité
   /// `T` en `ZListRow` neutre ; [schema] porte les champs `searchable` (recherche)
   /// et sert le moteur in-memory ; [pageSize] fixe la taille de page (curseur ;
-  /// `null` = non paginé) ; [mode] choisit la stratégie de pagination ; si
-  /// [watchMutations] est `true`, s'abonne à `repository.watchAll()` pour
-  /// relancer la requête courante à chaque mutation.
+  /// `null` = non paginé) ; [mode] choisit la stratégie de pagination.
+  ///
+  /// [mutationScope] choisit **ce que le listing écoute** pour se relire quand
+  /// une écriture a lieu ailleurs (voir [ZListMutationScope]). Omis, il vaut
+  /// [ZListMutationScope.query] si [watchMutations] est `true`, et
+  /// [ZListMutationScope.none] sinon ; déclaré, il l'emporte sur
+  /// [watchMutations].
+  ///
+  /// En portée [ZListMutationScope.query], le contrôleur s'abonne à
+  /// `repository.watch(r)`, où `r` est la requête de sa **première page** :
+  /// [baseFilters] puis filtres demandés, [baseFilterGroups] et, quand le
+  /// listing est servi par la source, son tri et [pageSize] — jamais le
+  /// curseur d'une page suivante, jamais le terme de recherche. Un listing
+  /// servi en mémoire ([ZListPaginationMode.inMemory], [itemFilter],
+  /// [baseFilterGroups]) lit le jeu entier : il écoute donc ses filtres, sans
+  /// tri ni limite. L'écoute **suit la requête** : changer les filtres (ou le
+  /// tri d'un listing servi par la source) la déplace sur la nouvelle requête,
+  /// sans intervalle où une mutation passerait inaperçue ; une recherche ou
+  /// une page suivante ne la déplacent pas.
+  ///
+  /// Dans les deux portées d'écoute, chaque signal relance la requête courante
+  /// depuis la première page. Les signaux reçus pendant qu'une lecture est en
+  /// cours sont **fusionnés** : une seule relance suit cette lecture, quel que
+  /// soit leur nombre. Ce que le flux émet n'est jamais lu comme donnée — un
+  /// dépôt dont `watch` ignore la requête reste donc correct, il signale
+  /// seulement plus large. Une erreur du flux est ignorée : l'état affiché est
+  /// conservé, et le contrôleur reste abonné — un signal que la source émet
+  /// après l'erreur relance la liste comme les autres.
   ///
   /// [baseFilters] est un **socle de filtres PERSISTANT** (défaut `const []`,
   /// **additif et rétro-compatible**) : ces filtres sont **toujours ANDés
@@ -146,14 +207,16 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
     this.searchFolding = ZSearchFolding.diacritics,
     List<ZSort> initialSorts = const <ZSort>[],
     bool watchMutations = false,
-  }) : _sorts = initialSorts {
-    if (watchMutations) {
-      _subscription = repository.watchAll().listen((_) {
-        // Une mutation externe réinitialise la pagination et relance la requête.
-        _resetPagination();
-        unawaited(_runQuery());
-      });
-    }
+    ZListMutationScope? mutationScope,
+  })  : _sorts = initialSorts,
+        _mutationScope = mutationScope ??
+            (watchMutations
+                ? ZListMutationScope.query
+                : ZListMutationScope.none) {
+    // Écoute D'ABORD, première lecture ENSUITE : devant un dépôt qui ne sème
+    // pas l'état courant à l'abonnement, une mutation survenue entre une
+    // lecture et une écoute ouverte après elle ne serait jamais signalée.
+    _syncMutationSubscription();
     unawaited(_runQuery());
   }
 
@@ -225,7 +288,36 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
   bool _hasMore = false;
   bool _isLoading = false;
   bool _disposed = false;
+
+  /// Portée d'écoute effective, résolue une fois à la construction.
+  final ZListMutationScope _mutationScope;
+
+  /// Abonnement au flux de signal en cours (`null` en portée `none`, ou une
+  /// fois le contrôleur libéré).
   StreamSubscription<List<T>>? _subscription;
+
+  /// Requête actuellement écoutée en portée `query` (`null` tant qu'aucune
+  /// écoute bornée n'est ouverte). Comparée par valeur à la requête de signal
+  /// courante : c'est elle qui décide d'un ré-abonnement.
+  ZDataRequest? _watchedRequest;
+
+  /// Une requête de la génération courante est-elle encore en vol ?
+  ///
+  /// Distinct de [_isLoading], qui reste levé après une lecture qui LÈVE (un
+  /// dépôt hors contrat : le port promet un `Either`, jamais une exception).
+  /// La fusion des signaux ne peut pas reposer sur un drapeau qui peut rester
+  /// coincé : plus aucun signal ne relancerait rien. Celui-ci est baissé par
+  /// un `finally`, quelle que soit l'issue de la lecture.
+  bool _queryInFlight = false;
+
+  /// Un signal de mutation est-il arrivé pendant la requête en vol ?
+  ///
+  /// C'est la fusion : cinq signaux reçus pendant une lecture ne lèvent que ce
+  /// drapeau, et une SEULE relance suit le retour de cette lecture. Aucune
+  /// minuterie — une temporisation retarderait la relance d'une liste au
+  /// repos, et ne s'écoulerait pas sous un `pumpAndSettle` sans trame
+  /// planifiée.
+  bool _mutationPending = false;
 
   /// Compteur de génération de requête (garde anti-réponse-obsolète).
   ///
@@ -278,20 +370,29 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
   /// Remplace le terme de recherche, réinitialise la pagination et re-interroge.
   void setSearch(String? term) {
     _search = term;
-    _resetPagination();
-    unawaited(_runQuery());
+    _restart();
   }
 
   /// Remplace les filtres, réinitialise la pagination et re-interroge.
   void setFilters(List<ZFilter> filters) {
     _filters = filters;
-    _resetPagination();
-    unawaited(_runQuery());
+    _restart();
   }
 
   /// Remplace les clés de tri, réinitialise la pagination et re-interroge.
   void setSort(List<ZSort> sorts) {
     _sorts = sorts;
+    _restart();
+  }
+
+  /// Relance depuis la première page après un changement de la requête
+  /// (recherche, filtres, tri).
+  ///
+  /// Point de passage UNIQUE des trois mutateurs : l'écoute y est réalignée
+  /// AVANT la relance, pour qu'aucun mutateur — présent ou à venir — ne puisse
+  /// laisser le contrôleur écouter une requête qu'il ne lit plus.
+  void _restart() {
+    _syncMutationSubscription();
     _resetPagination();
     unawaited(_runQuery());
   }
@@ -314,6 +415,105 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
     _accumulated.clear();
     _nextCursor = null;
     _hasMore = false;
+  }
+
+  /// La requête qu'écoute le listing en portée `query` : celle de sa
+  /// **première page**, sans curseur ni terme de recherche.
+  ZDataRequest _signalRequest() {
+    // Voie DÉCLARÉE du listing, et non voie de la requête en cours : une
+    // recherche qu'un dépôt délègue fait passer la LECTURE en mémoire le temps
+    // du terme, mais ne doit pas déplacer l'écoute — se réabonner à chaque
+    // frappe rouvrirait un flux, donc refacturerait le périmètre.
+    final servedInMemory =
+        mode == ZListPaginationMode.inMemory || _postFilterNeedsMemory;
+    final first = _buildRequest();
+    return ZDataRequest(
+      // Copies figées : `setFilters`/`setSort` gardent la liste de l'appelant
+      // par référence. Comparer la requête écoutée à une liste que l'appelant
+      // aurait modifiée en place la trouverait égale à elle-même, et l'écoute
+      // resterait sur l'ancien périmètre.
+      filters: List<ZFilter>.unmodifiable(first.filters),
+      filterGroups: first.filterGroups,
+      // Tri et limite : ceux de la lecture, donc AUCUN en voie mémoire (le
+      // jeu y est lu entier, sans tri — voir `_runInMemory`).
+      //
+      // En voie curseur la limite de page est CONSERVÉE, délibérément :
+      //  * c'est exactement la requête de la première lecture. Devant une
+      //    source qui traduit lecture et écoute par le même constructeur de
+      //    requête, l'écoute n'exige ni index ni règle de plus que la liste,
+      //    et la relance retombe sur une cible déjà ouverte ;
+      //  * sans elle, une liste paginée écouterait tout son jeu filtré : la
+      //    pagination cesserait d'être une borne, et c'est le coût que ce
+      //    réglage existe pour éviter.
+      // Contrepartie assumée : une mutation au-delà de la première page ne
+      // signale rien tant qu'elle ne fait pas entrer ou sortir un élément de
+      // cette fenêtre. Un signal ramenant de toute façon le listing à sa
+      // première page, c'est bien elle qu'il faut écouter.
+      sorts: servedInMemory
+          ? const <ZSort>[]
+          : List<ZSort>.unmodifiable(first.sorts),
+      limit: servedInMemory ? null : first.limit,
+      // Ni `search` ni `startAfter` : un terme saisi ou une page suivante ne
+      // changent pas ce qui doit faire relire la liste.
+      searchScope: first.searchScope,
+      searchFolding: first.searchFolding,
+    );
+  }
+
+  /// Aligne l'écoute sur la portée déclarée et, en portée `query`, sur la
+  /// requête courante. Sans effet quand rien n'a changé.
+  void _syncMutationSubscription() {
+    // Un contrôleur libéré n'écoute plus rien : un mutateur appelé après
+    // `dispose()` ne doit pas rouvrir un flux que personne n'annulerait.
+    if (_disposed) return;
+    switch (_mutationScope) {
+      case ZListMutationScope.none:
+        return;
+      case ZListMutationScope.collection:
+        // Une écoute pour la vie du contrôleur : la collection ne dépend pas
+        // de la requête.
+        _subscription ??= _listenToMutations(repository.watchAll());
+      case ZListMutationScope.query:
+        final request = _signalRequest();
+        if (request == _watchedRequest) return;
+        final previous = _subscription;
+        // Ré-abonnement SANS TROU : le nouveau flux est ouvert AVANT que
+        // l'ancien ne soit annulé (et avant la relance, voir `_restart`).
+        // Annuler d'abord laisserait un intervalle sans écoute, pendant lequel
+        // une mutation serait perdue devant un dépôt qui ne sème pas.
+        _subscription = _listenToMutations(repository.watch(request));
+        _watchedRequest = request;
+        unawaited(previous?.cancel());
+    }
+  }
+
+  StreamSubscription<List<T>> _listenToMutations(Stream<List<T>> stream) =>
+      stream.listen(
+        // La charge utile est ignorée : le flux n'est qu'un SIGNAL. C'est ce
+        // qui rend sans danger un dépôt dont `watch` ignore la requête (store
+        // local, double de test) — il signale plus large, il ne fausse rien.
+        (_) => _onMutationSignal(),
+        // Une erreur du flux de signal est ABSORBÉE. Sans ce rappel elle
+        // deviendrait une erreur asynchrone non interceptée ; et il n'y a rien
+        // à en faire ici : la lecture porte la même requête, donc une source
+        // en panne rend déjà son échec par `ZListError`. L'état affiché n'est
+        // pas touché.
+        onError: (Object error, StackTrace stackTrace) {},
+        // Une erreur ne clôt pas l'écoute : le signal suivant est attendu.
+        cancelOnError: false,
+      );
+
+  /// Réception d'un signal de mutation.
+  void _onMutationSignal() {
+    if (_disposed) return;
+    if (_queryInFlight) {
+      // Fusion : la requête en vol a peut-être lu AVANT la mutation, il faut
+      // donc relire — mais une fois, à son retour (voir `_settle`).
+      _mutationPending = true;
+      return;
+    }
+    _resetPagination();
+    unawaited(_runQuery());
   }
 
   ZDataRequest _buildRequest({ZCursor? startAfter}) => ZDataRequest(
@@ -342,7 +542,51 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
     // requête plus récente a été lancée entre-temps (garde anti-réponse-obsolète).
     final gen = ++_generation;
     _isLoading = true;
-    if (!append) _emit(const ZListLoading());
+    _queryInFlight = true;
+    if (!append) {
+      // Une première page lancée APRÈS un signal le sert déjà : elle lira un
+      // état au moins aussi frais que lui. Le signal en attente est donc
+      // soldé ici, sans relance de plus. (Une page SUIVANTE ne le solde pas :
+      // elle ne relit pas les pages déjà accumulées.)
+      _mutationPending = false;
+      _emit(const ZListLoading());
+    }
+    try {
+      await _fetch(gen, startAfter: startAfter, append: append);
+    } finally {
+      _settle(gen);
+    }
+  }
+
+  /// La réponse de la requête [gen] est-elle à écarter ?
+  ///
+  /// Trois raisons, une seule conduite (ne rien committer, ne rien émettre) :
+  /// le contrôleur est libéré, une requête plus récente a été lancée, ou un
+  /// signal de mutation est arrivé pendant le vol — la relance qui suit
+  /// ([_settle]) rendra un état plus frais que cette réponse, qu'il serait
+  /// vain d'afficher pour la remplacer aussitôt par l'état de chargement.
+  bool _isStale(int gen) =>
+      _disposed || gen != _generation || _mutationPending;
+
+  /// Solde la requête [gen] à son retour, quelle qu'en soit l'issue.
+  void _settle(int gen) {
+    // Une requête dépassée ne solde rien : la plus récente, encore en vol,
+    // s'en chargera.
+    if (gen != _generation) return;
+    _queryInFlight = false;
+    if (_disposed || !_mutationPending) return;
+    // L'UNIQUE relance des signaux reçus pendant le vol.
+    _mutationPending = false;
+    _resetPagination();
+    unawaited(_runQuery());
+  }
+
+  /// Lit la source pour la requête [gen] et committe sa page.
+  Future<void> _fetch(
+    int gen, {
+    required ZCursor? startAfter,
+    required bool append,
+  }) async {
     final request = _buildRequest(startAfter: startAfter);
 
     // Trois raisons d'aller en mémoire, et une seule mécanique : le mode
@@ -360,9 +604,10 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
     }
 
     final result = await repository.getAll(request: request);
-    // Réponse obsolète (nouvelle requête lancée pendant l'await) OU disposé →
-    // ne rien committer/émettre (n'écrase pas un état plus récent).
-    if (_disposed || gen != _generation) return;
+    // Réponse obsolète (nouvelle requête lancée pendant l'await), disposé, OU
+    // signal de mutation reçu pendant le vol → ne rien committer/émettre
+    // (n'écrase pas un état plus récent).
+    if (_isStale(gen)) return;
     if (result.isLeft()) {
       final failure =
           result.swap().getOrElse(() => const ZServerFailure('échec inconnu'));
@@ -408,8 +653,9 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
       sorts: const <ZSort>[],
     );
     final result = await repository.getAll(request: unpaged);
-    // Réponse obsolète OU disposé → aucun commit/émission.
-    if (_disposed || gen != _generation) return;
+    // Réponse obsolète, disposé OU dépassée par un signal → aucun
+    // commit/émission.
+    if (_isStale(gen)) return;
     if (result.isLeft()) {
       final failure =
           result.swap().getOrElse(() => const ZServerFailure('échec inconnu'));
@@ -500,6 +746,7 @@ class ZListController<T extends ZEntity> extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     unawaited(_subscription?.cancel());
+    _subscription = null;
     _state.dispose();
     super.dispose();
   }

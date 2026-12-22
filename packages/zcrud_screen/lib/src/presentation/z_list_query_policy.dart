@@ -37,6 +37,7 @@ import 'package:zcrud_core/zcrud_core.dart'
         ZFilter,
         ZFilterGroup,
         ZItemFilter,
+        ZListMutationScope,
         ZListPaginationMode,
         ZSearchFolding,
         ZSearchScope,
@@ -58,6 +59,7 @@ import 'package:zcrud_core/zcrud_core.dart'
 /// | [searchScope] | colonnes que la recherche interroge | — |
 /// | [searchFolding] | ce que la recherche ignore en comparant | — |
 /// | [paginationMode] | où la liste est paginée, filtrée et cherchée | — |
+/// | [mutationScope] | ce que le listing écoute pour se relire | — |
 ///
 /// La différence entre les deux premières lignes est la clé : un **tri** est
 /// un point de vue, il se remplace ; un **filtre de base** est une règle de
@@ -120,6 +122,7 @@ class ZListQueryPolicy {
     this.searchScope = ZSearchScope.searchableFields,
     this.searchFolding = ZSearchFolding.diacritics,
     this.paginationMode = ZListPaginationMode.backendCursor,
+    this.mutationScope = ZListMutationScope.query,
   });
 
   /// Raccourci du cas courant : **trier par un champ**, éventuellement avec
@@ -146,6 +149,7 @@ class ZListQueryPolicy {
     this.searchScope = ZSearchScope.searchableFields,
     this.searchFolding = ZSearchFolding.diacritics,
     this.paginationMode = ZListPaginationMode.backendCursor,
+    this.mutationScope = ZListMutationScope.query,
   }) : sort = <ZSort>[ZSort(field, direction)];
 
   /// Raccourci de la **parité avec les moteurs de liste historiques** : la
@@ -166,6 +170,7 @@ class ZListQueryPolicy {
     this.itemFilter,
     this.pageSize,
     this.paginationMode = ZListPaginationMode.backendCursor,
+    this.mutationScope = ZListMutationScope.query,
   })  : searchScope = ZSearchScope.allColumns,
         searchFolding = ZSearchFolding.diacriticsAndSpaces;
 
@@ -374,6 +379,49 @@ class ZListQueryPolicy {
   /// source qui ne les sert pas.
   final ZListPaginationMode paginationMode;
 
+  /// **Ce que le listing écoute** pour se relire quand une écriture a lieu
+  /// ailleurs — un autre poste, une action de l'application, une
+  /// synchronisation.
+  ///
+  /// Par défaut ([ZListMutationScope.query]), chaque listing de l'écran
+  /// n'écoute que **sa propre requête** : les filtres permanents, la catégorie
+  /// de son onglet, les filtres demandés, et la portée de sa vue — les
+  /// vivants pour le listing, les supprimés pour la corbeille. Une
+  /// modification hors de ce périmètre ne le relance pas : sur un écran à
+  /// onglets, modifier un élément d'une catégorie ne fait pas relire les
+  /// autres. Le bornage vaut ce que la source en fait : un dépôt dont le flux
+  /// filtré ignore la requête (un store local, par exemple) signale toute
+  /// écriture à chaque listing, sans rien fausser de ce qui est affiché.
+  ///
+  /// [ZListMutationScope.collection] écoute la collection entière, quel que
+  /// soit le périmètre du listing :
+  ///
+  /// ```dart
+  /// query: const ZListQueryPolicy(
+  ///   mutationScope: ZListMutationScope.collection,
+  /// ),
+  /// ```
+  ///
+  /// C'est le réglage du listing dont l'affichage dépend d'éléments que sa
+  /// requête ne ramène pas. **Ce que cela coûte** : sur une source facturée à
+  /// la lecture, chaque listing ouvert — un par onglet visité, plus la
+  /// corbeille — écoute la collection entière et se relit à chaque
+  /// modification de n'importe lequel de ses éléments. La vue corbeille y
+  /// écoute, comme les autres, les éléments **vivants** : selon la source, une
+  /// purge faite ailleurs peut ne pas la relancer.
+  ///
+  /// [ZListMutationScope.none] n'écoute rien. Les écritures faites par
+  /// l'écran lui-même (enregistrement, mise en corbeille, restauration, purge)
+  /// rafraîchissent toujours la liste ; celles faites ailleurs n'apparaissent
+  /// qu'à la requête suivante.
+  ///
+  /// **Un périmètre écrit en prédicat ne borne rien** : un écran ou un onglet
+  /// délimité par un [itemFilter] écoute tout ce que ses [baseFilters]
+  /// laissent passer — la collection entière s'il n'en déclare aucun. Pour
+  /// qu'un onglet n'écoute que sa catégorie, la déclarer en filtres
+  /// (`ZListTab.baseFilters`).
+  final ZListMutationScope mutationScope;
+
   /// `true` quand la politique ne déclare **rien** — l'écran se comporte alors
   /// exactement comme sans politique du tout.
   bool get declaresNothing =>
@@ -384,7 +432,8 @@ class ZListQueryPolicy {
       pageSize == null &&
       searchScope == ZSearchScope.searchableFields &&
       searchFolding == ZSearchFolding.diacritics &&
-      paginationMode == ZListPaginationMode.backendCursor;
+      paginationMode == ZListPaginationMode.backendCursor &&
+      mutationScope == ZListMutationScope.query;
 
   /// Les filtres à appliquer quand [extra] s'ajoute aux filtres permanents :
   /// **les permanents d'abord, [extra] ensuite**.
@@ -458,6 +507,7 @@ class ZListQueryPolicy {
     ZSearchScope? searchScope,
     ZSearchFolding? searchFolding,
     ZListPaginationMode? paginationMode,
+    ZListMutationScope? mutationScope,
   }) =>
       ZListQueryPolicy(
         sort: sort ?? this.sort,
@@ -468,6 +518,7 @@ class ZListQueryPolicy {
         searchScope: searchScope ?? this.searchScope,
         searchFolding: searchFolding ?? this.searchFolding,
         paginationMode: paginationMode ?? this.paginationMode,
+        mutationScope: mutationScope ?? this.mutationScope,
       );
 
   /// La politique de l'écran englobant, ou `null` hors d'un écran qui en
@@ -501,6 +552,7 @@ class ZListQueryPolicy {
           searchScope == other.searchScope &&
           searchFolding == other.searchFolding &&
           paginationMode == other.paginationMode &&
+          mutationScope == other.mutationScope &&
           itemFilter == other.itemFilter &&
           _sameSorts(sort, other.sort) &&
           _sameFilters(baseFilters, other.baseFilters) &&
@@ -517,6 +569,7 @@ class ZListQueryPolicy {
         searchScope,
         searchFolding,
         paginationMode,
+        mutationScope,
       );
 
   @override
@@ -524,7 +577,7 @@ class ZListQueryPolicy {
       'baseFilters: $baseFilters, baseFilterGroups: $baseFilterGroups, '
       'itemFilter: $itemFilter, pageSize: $pageSize, '
       'searchScope: $searchScope, searchFolding: $searchFolding, '
-      'paginationMode: $paginationMode)';
+      'paginationMode: $paginationMode, mutationScope: $mutationScope)';
 }
 
 /// Contexte portant la [ZListQueryPolicy] d'un écran autour de son corps.

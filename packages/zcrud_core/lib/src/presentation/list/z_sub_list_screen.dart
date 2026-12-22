@@ -70,8 +70,9 @@ class ZSubListScreen<T extends ZEntity> extends StatefulWidget {
   /// [rowActions]/[entityFor]/[actionAclMode]/[collectionId] pilotent les actions
   /// de ligne filtrées `ZAcl` ; [selection] active la sélection multiple.
   /// [showSearch] (défaut `true`) affiche une barre de recherche câblée à
-  /// `controller.setSearch`. [watchMutations] relance la requête à chaque mutation
-  /// du repository.
+  /// `controller.setSearch`. [watchMutations] et [mutationScope] choisissent ce
+  /// que la sous-liste **écoute** pour se relire quand une écriture a lieu
+  /// ailleurs ; par défaut, elle n'écoute rien.
   const ZSubListScreen({
     required this.repository,
     required this.parentField,
@@ -89,6 +90,7 @@ class ZSubListScreen<T extends ZEntity> extends StatefulWidget {
     this.selection,
     this.showSearch = true,
     this.watchMutations = false,
+    this.mutationScope,
     super.key,
   });
 
@@ -137,8 +139,25 @@ class ZSubListScreen<T extends ZEntity> extends StatefulWidget {
   /// Affiche une barre de recherche câblée à `controller.setSearch` (défaut `true`).
   final bool showSearch;
 
-  /// S'abonne aux mutations du repository pour relancer la requête (défaut `false`).
+  /// Fait écouter à la sous-liste les mutations de **sa relation** — les
+  /// enfants de ce parent, et eux seuls quand la source sait filtrer son flux
+  /// — pour se relire quand une écriture a lieu ailleurs (défaut `false` :
+  /// aucune écoute).
+  ///
+  /// Équivaut à `mutationScope: ZListMutationScope.query` ; [mutationScope],
+  /// quand il est déclaré, l'emporte.
   final bool watchMutations;
+
+  /// Ce que la sous-liste écoute pour se relire (voir [ZListMutationScope]).
+  ///
+  /// `null` (défaut) s'en remet à [watchMutations] : aucune écoute, ou
+  /// l'écoute bornée à la relation. [ZListMutationScope.collection] écoute la
+  /// collection entière des enfants, tous parents confondus.
+  ///
+  /// Lu à la création du contrôleur, comme [watchMutations] et [pageSize] : le
+  /// changer sur une sous-liste déjà montée ne prend effet qu'au prochain
+  /// changement de relation ou de dépôt.
+  final ZListMutationScope? mutationScope;
 
   @override
   State<ZSubListScreen<T>> createState() => _ZSubListScreenState<T>();
@@ -162,6 +181,7 @@ class _ZSubListScreenState<T extends ZEntity> extends State<ZSubListScreen<T>> {
           ZFilter(widget.parentField, ZFilterOp.eq, widget.parentId),
         ],
         watchMutations: widget.watchMutations,
+        mutationScope: widget.mutationScope,
       );
 
   @override

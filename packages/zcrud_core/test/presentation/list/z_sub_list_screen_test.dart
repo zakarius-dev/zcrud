@@ -33,8 +33,9 @@ ZListRow _toRow(_Child c) => ZListRow(
     );
 
 /// Fake `ZRepository` NEUTRE : applique les filtres/recherche du `ZDataRequest`
-/// via `zApplyListRequest`, exclut les soft-deleted, et émet sur `watchAll` à
-/// chaque mutation (pilote `watchMutations`).
+/// via `zApplyListRequest`, exclut les soft-deleted, et émet sur son flux
+/// unique — rendu par `watch` comme par `watchAll` — à chaque mutation (pilote
+/// `watchMutations`).
 class _FakeChildRepo implements ZRepository<_Child> {
   _FakeChildRepo(this._data);
 

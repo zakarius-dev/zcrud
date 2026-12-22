@@ -2950,7 +2950,11 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   ///   et `itemFilter` son **post-filtre** — le dernier mot sur ce qui est
   ///   listé, appliqué aux entités lues. Déclarer l'un ou l'autre fait
   ///   emprunter au contrôleur la voie mémoire : le cœur refuse qu'une
-  ///   déclaration de périmètre soit ignorée par la pagination curseur.
+  ///   déclaration de périmètre soit ignorée par la pagination curseur ;
+  /// * `mutationScope` devient ce que le contrôleur **écoute** pour se relire.
+  ///   Tous les contrôleurs de l'écran reçoivent la même portée — vivants,
+  ///   corbeille et onglets : en portée bornée, chacun n'écoute donc que sa
+  ///   propre requête (la corbeille, par sa vue de dépôt, celle des supprimés).
   ///
   /// [policy] permet à un **onglet assemblé** de faire naître son contrôleur
   /// sur la politique composée de l'écran et de sa catégorie — sans quoi
@@ -2977,7 +2981,11 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       initialSorts: policy.sort,
       searchScope: policy.searchScope,
       searchFolding: policy.searchFolding,
-      watchMutations: true,
+      // Portée d'écoute DÉCLARÉE par la politique, jamais une écoute d'office
+      // de la collection : un `watchMutations: true` sans condition abonnait
+      // chaque contrôleur de l'écran — onglets et corbeille compris — à toute
+      // la collection, et la moindre écriture les relançait tous.
+      mutationScope: policy.mutationScope,
     );
   }
 
@@ -4153,9 +4161,14 @@ class _ZTabScrollMemoryState extends State<_ZTabScrollMemory> {
 /// pas les portées de suppression) un listing de corbeille, avec recherche et
 /// pagination inchangées.
 ///
-/// `watchAll` délègue tel quel (il ne sert que de **signal de mutation** à
-/// `watchMutations`). Les écritures délèguent. [dispose] est un no-op : le
-/// décorateur ne possède pas le dépôt décoré.
+/// Les flux suivent la règle des lectures : [watch] porte la portée
+/// `deletedOnly`, et c'est lui qui fait écouter à la corbeille **les
+/// supprimés** quand son contrôleur borne son écoute à sa requête
+/// (`ZListMutationScope.query`). [watchAll] n'a pas de requête où poser une
+/// portée : il délègue tel quel et reste le flux des vivants — ce qu'écoute
+/// la corbeille en portée `ZListMutationScope.collection`. Les écritures
+/// délèguent. [dispose] est un no-op : le décorateur ne possède pas le dépôt
+/// décoré.
 ///
 /// **Capacité de recherche préservée** : un décorateur ne sait pas chercher
 /// mieux que le dépôt qu'il décore. Quand celui-ci déclare déléguer la
