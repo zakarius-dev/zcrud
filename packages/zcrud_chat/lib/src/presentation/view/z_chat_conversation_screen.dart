@@ -124,6 +124,7 @@ class ZChatConversationScreen extends StatefulWidget {
     this.collapsedMaxHeight,
     this.summaryDetail,
     this.footerBuilder,
+    this.threadOverlayBuilder,
     this.padding,
     this.reverse = false,
     this.scrollController,
@@ -244,6 +245,10 @@ class ZChatConversationScreen extends StatefulWidget {
   /// Contenu d'hôte posé dans le fil après le dernier message — relayé tel
   /// quel (cf. [ZChatConversationView.footerBuilder]).
   final WidgetBuilder? footerBuilder;
+
+  /// Surcouche d'hôte posée sur le fil seul, jamais sur la zone de saisie —
+  /// relayée telle quelle (cf. [ZChatConversationView.threadOverlayBuilder]).
+  final WidgetBuilder? threadOverlayBuilder;
 
   /// Marge directionnelle de la liste.
   final EdgeInsetsDirectional? padding;
@@ -506,6 +511,7 @@ class _ZChatConversationScreenState extends State<ZChatConversationScreen> {
       collapsedMaxHeight: widget.collapsedMaxHeight,
       summaryDetail: widget.summaryDetail,
       footerBuilder: widget.footerBuilder,
+      threadOverlayBuilder: widget.threadOverlayBuilder,
       padding: widget.padding,
       reverse: widget.reverse,
       scrollController: widget.scrollController,

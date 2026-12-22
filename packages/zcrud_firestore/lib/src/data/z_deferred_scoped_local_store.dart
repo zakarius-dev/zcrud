@@ -56,6 +56,66 @@ class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
       <String, _ZDeferredBoxShare>{};
   static final Map<String, Future<void>> _gates = <String, Future<void>>{};
 
+  /// Efface du disque la box de [kind] pour [scope] — la suppression des
+  /// données locales d'un compte.
+  ///
+  /// L'effacement passe **derrière** toute ouverture en cours de cette box, et
+  /// une ouverture demandée pendant l'effacement attend sa fin : aucune box
+  /// n'est effacée pendant qu'on l'ouvre.
+  ///
+  /// La box ne doit plus être utilisée : tant qu'un store différé la tient
+  /// (son scope vaut encore [scope]), l'effacement attend, jusqu'à [timeout],
+  /// puis échoue sans rien effacer. Quitter le scope (le remettre à `null`)
+  /// ou fermer les stores avant d'appeler.
+  ///
+  /// Une box absente n'est pas une erreur.
+  static Future<ZResult<Unit>> deleteScope({
+    required String kind,
+    required String scope,
+    Duration timeout = const Duration(seconds: 2),
+  }) async {
+    if (scope.isEmpty) {
+      return const Left<ZFailure, Unit>(
+        ZDomainFailure('deleteScope requires a non-empty scope'),
+      );
+    }
+    final String name = HiveZLocalStore.boxNameFor(kind, scope: scope);
+    // Même file que les ouvertures : on attend celle qui est en cours, puis
+    // on prend la porte — une ouverture demandée ensuite attendra la nôtre.
+    while (_gates.containsKey(name)) {
+      await _gates[name];
+    }
+    final Completer<void> gate = Completer<void>();
+    _gates[name] = gate.future;
+    try {
+      final Stopwatch waited = Stopwatch()..start();
+      while (_shares.containsKey(name) && waited.elapsed < timeout) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      if (_shares.containsKey(name)) {
+        return const Left<ZFailure, Unit>(
+          ZCacheFailure('deleteScope: the scoped box is still in use'),
+        );
+      }
+      // Un store libéré ferme sa box de façon asynchrone : on lui laisse le
+      // temps de finir avant d'effacer le fichier.
+      while (Hive.isBoxOpen(name) && waited.elapsed < timeout) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      try {
+        await Hive.deleteBoxFromDisk(name);
+      } catch (error) {
+        return Left<ZFailure, Unit>(
+          ZCacheFailure('deleteScope failed: ${error.runtimeType}'),
+        );
+      }
+      return const Right<ZFailure, Unit>(unit);
+    } finally {
+      _gates.remove(name);
+      if (!gate.isCompleted) gate.complete();
+    }
+  }
+
   void _onScope() {
     unawaited(_ready());
   }

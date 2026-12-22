@@ -334,6 +334,140 @@ void main() {
       kept.dispose();
       await kept.closedForTest;
     });
+
+    test('adoptUnscopedReport : le doublon dépassé est RETIRÉ de la box sans '
+        'scope, et le compte-rendu dit ce qui reste', () async {
+      Future<HiveZLocalStore<_Note>> open({String? scope}) =>
+          HiveZLocalStore.openBox<_Note>(
+            kind: 'report',
+            scope: scope,
+            fromMap: _Note.fromMap,
+            toMap: (_Note n) => n.toMap(),
+          );
+      ZSyncEntry<_Note> entry(String id, String title, DateTime at) =>
+          ZSyncEntry<_Note>(
+            entity: _Note(id: id, title: title, count: 1),
+            meta: ZSyncMeta(updatedAt: at, isDeleted: false),
+          );
+      Future<Set<String>> idsOf({String? scope}) async {
+        final HiveZLocalStore<_Note> store = await open(scope: scope);
+        final Set<String> ids = <String>{
+          for (final ZSyncEntry<_Note> e
+              in (await store.syncEntries()).getOrElse(
+                () => <ZSyncEntry<_Note>>[],
+              ))
+            e.id!,
+        };
+        store.dispose();
+        await store.closedForTest;
+        return ids;
+      }
+
+      final HiveZLocalStore<_Note> source = await open();
+      await source.applyMerged(
+        entry('mine-fresh', 'à déplacer', DateTime.utc(2026, 5, 1)),
+      );
+      await source.applyMerged(
+        entry('mine-stale', 'dépassée', DateTime.utc(2026, 1, 1)),
+      );
+      await source.applyMerged(
+        entry('mine-same', 'identique', DateTime.utc(2026, 2, 2)),
+      );
+      await source.applyMerged(
+        entry('theirs', 'autre compte', DateTime.utc(2026, 3, 1)),
+      );
+      await source.applyMerged(entry('boom', 'x', DateTime.utc(2026, 3, 1)));
+      source.dispose();
+      await source.closedForTest;
+
+      final HiveZLocalStore<_Note> target = await open(scope: 'account');
+      await target.applyMerged(
+        entry('mine-stale', 'plus récente', DateTime.utc(2026, 9, 1)),
+      );
+      await target.applyMerged(
+        entry('mine-same', 'identique', DateTime.utc(2026, 2, 2)),
+      );
+      target.dispose();
+      await target.closedForTest;
+
+      Future<ZResult<ZAdoptUnscopedReport>> adopt() =>
+          HiveZLocalStore.adoptUnscopedReport<_Note>(
+            kind: 'report',
+            scope: 'account',
+            isMine: (_Note note) {
+              if (note.id == 'boom') throw StateError('illisible');
+              return note.id!.startsWith('mine');
+            },
+            fromMap: _Note.fromMap,
+            toMap: (_Note n) => n.toMap(),
+          );
+
+      final ZAdoptUnscopedReport first = (await adopt()).getOrElse(
+        () => const ZAdoptUnscopedReport(moved: -1),
+      );
+      expect(
+        first,
+        const ZAdoptUnscopedReport(moved: 1, superseded: 2, left: 2),
+      );
+      // La box sans scope ne garde que ce qui n'est pas à ce compte.
+      expect(await idsOf(), <String>{'theirs', 'boom'});
+      // La box du compte porte les trois, et la plus récente a gagné.
+      expect(await idsOf(scope: 'account'), <String>{
+        'mine-fresh',
+        'mine-stale',
+        'mine-same',
+      });
+      final HiveZLocalStore<_Note> kept = await open(scope: 'account');
+      final _Note stale = (await kept.getById('mine-stale')).getOrElse(
+        () => const _Note(id: '?', title: '?', count: 0),
+      );
+      expect(stale.title, 'plus récente');
+      kept.dispose();
+      await kept.closedForTest;
+
+      // Une seconde reprise ne retrouve aucun doublon : rien à reprendre, et
+      // deux entrées restent.
+      final ZAdoptUnscopedReport second = (await adopt()).getOrElse(
+        () => const ZAdoptUnscopedReport(moved: -1),
+      );
+      expect(second, const ZAdoptUnscopedReport(left: 2));
+    });
+
+    test('adoptUnscoped rend toujours le nombre d\'entrées déplacées', () async {
+      final HiveZLocalStore<_Note> source = await HiveZLocalStore.openBox(
+        kind: 'count',
+        fromMap: _Note.fromMap,
+        toMap: (_Note n) => n.toMap(),
+      );
+      await source.applyMerged(
+        ZSyncEntry<_Note>(
+          entity: const _Note(id: 'a', title: 'a', count: 1),
+          meta: ZSyncMeta(updatedAt: DateTime.utc(2026, 1, 1), isDeleted: false),
+        ),
+      );
+      source.dispose();
+      await source.closedForTest;
+      final ZResult<int> moved = await HiveZLocalStore.adoptUnscoped<_Note>(
+        kind: 'count',
+        scope: 'account',
+        isMine: (_Note note) => true,
+        fromMap: _Note.fromMap,
+        toMap: (_Note n) => n.toMap(),
+      );
+      expect(moved.getOrElse(() => -1), 1);
+      final ZResult<ZAdoptUnscopedReport> empty =
+          await HiveZLocalStore.adoptUnscopedReport<_Note>(
+            kind: 'absent',
+            scope: 'account',
+            isMine: (_Note note) => true,
+            fromMap: _Note.fromMap,
+            toMap: (_Note n) => n.toMap(),
+          );
+      expect(
+        empty.getOrElse(() => const ZAdoptUnscopedReport(moved: -1)),
+        const ZAdoptUnscopedReport(),
+      );
+    });
   });
 
   group('AC4 — round-trip local put/getById (JSON, une box par kind)', () {

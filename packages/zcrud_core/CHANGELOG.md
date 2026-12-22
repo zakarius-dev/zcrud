@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_core` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.63.0 — 2026-12-22
+
+### Ajouté
+
+- `ZcrudTheme.focusColorOf` et `ZcrudTheme.errorColorOf` : la couleur de focus et la couleur d'erreur effectives — le jeton déclaré, sinon celle du thème Material ambiant.
+
 ## 3.62.0 — 2026-12-22
 
 ### Ajouté

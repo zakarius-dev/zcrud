@@ -46,6 +46,7 @@ export 'src/data/z_firestore_path_resolver.dart';
 export 'src/data/z_folder_scoped_local_store.dart';
 export 'src/data/z_folder_scoped_study_repository.dart'
     show buildFolderScopedStudyRepository, buildUserScopedStudyRepository;
+export 'src/data/z_non_owning_local_store.dart';
 // Base offline-first `ZOfflineFirstBoxRepository<T>` — implémente le point
 // d'extension `persist` du gabarit `ZStudyRepository<T>` ; merge LWW
 // hors-entité, `hasPendingWrites`, listener temps réel, rattrapage

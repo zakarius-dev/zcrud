@@ -70,6 +70,7 @@ class ZChatConversationView extends StatelessWidget {
     this.scrollController,
     this.emptyBuilder,
     this.footerBuilder,
+    this.threadOverlayBuilder,
     this.identityBuilder,
     this.thinkingBuilder,
     this.onCitationTap,
@@ -124,6 +125,18 @@ class ZChatConversationView extends StatelessWidget {
   /// Une coquille tierce construit sa propre liste : ce créneau ne la
   /// traverse pas.
   final WidgetBuilder? footerBuilder;
+
+  /// Surcouche d'hôte posée **sur le fil seul** : elle couvre la liste des
+  /// messages, jamais la zone de saisie ([composer]).
+  ///
+  /// C'est la place d'un bouton « revenir en bas », d'un bandeau de nouveaux
+  /// messages, d'un indicateur flottant. Le widget rendu reçoit toute la
+  /// surface du fil : le placer avec un `Align` ou un
+  /// `PositionedDirectional`. Là où il ne pose rien, les gestes atteignent la
+  /// liste.
+  ///
+  /// `null` — le défaut — laisse l'arbre strictement inchangé.
+  final WidgetBuilder? threadOverlayBuilder;
 
   /// Créneau d'identité par message — relayé tel quel à la fabrique de tuile
   /// unique ([_ZChatList._tile]). `null` (défaut) donne un rendu strictement
@@ -212,7 +225,20 @@ class ZChatConversationView extends StatelessWidget {
     // construit au-dessus d'elle : le composer est donc un frère des
     // tranches `messages`/`activeRequests`, jamais leur descendant (invariant
     // AD-2 — un tour ne le reconstruit pas).
-    return _zChatComposeSurface(thread: thread, composer: composer);
+    final WidgetBuilder? overlay = threadOverlayBuilder;
+    return _zChatComposeSurface(
+      // La surcouche est empilée sur le fil AVANT la composition avec la
+      // saisie : elle ne peut donc pas la couvrir.
+      thread: overlay == null
+          ? thread
+          : Stack(
+              children: <Widget>[
+                thread,
+                Positioned.fill(child: Builder(builder: overlay)),
+              ],
+            ),
+      composer: composer,
+    );
   }
 }
 

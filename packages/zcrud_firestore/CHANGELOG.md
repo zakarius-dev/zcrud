@@ -2,6 +2,18 @@
 
 All notable changes to `zcrud_firestore` are documented in this file.
 
+## 3.63.0 — 2026-12-22
+
+### Ajouté
+
+- `ZNonOwningLocalStore` : vue d'un store local dont `dispose` est sans effet, pour partager un même store entre plusieurs dépôts.
+- `ZDeferredScopedLocalStore.deleteScope` : efface du disque la box d'un scope, derrière toute ouverture en cours.
+- `HiveZLocalStore.adoptUnscopedReport` et `ZAdoptUnscopedReport` (`moved`, `superseded`, `left`).
+
+### Corrigé
+
+- `HiveZLocalStore.adoptUnscoped` retire de la box sans scope une entrée du compte que sa box porte déjà à une date au moins aussi récente. Elle y restait à chaque reprise.
+
 ## 3.61.0 — 2026-10-25
 
 ### Adaptation

@@ -54,6 +54,43 @@ typedef ZLocalStoreLog =
 
 void _noopLog(String message, {Object? error, StackTrace? stackTrace}) {}
 
+/// Compte-rendu d'une reprise de la box non cloisonnée par
+/// `HiveZLocalStore.adoptUnscopedReport`.
+class ZAdoptUnscopedReport {
+  /// Construit un compte-rendu.
+  const ZAdoptUnscopedReport({
+    this.moved = 0,
+    this.superseded = 0,
+    this.left = 0,
+  });
+
+  /// Entrées du compte copiées dans sa box, puis retirées de la box d'origine.
+  final int moved;
+
+  /// Entrées du compte que sa box portait déjà à une date au moins aussi
+  /// récente : non recopiées, et retirées de la box d'origine.
+  final int superseded;
+
+  /// Entrées encore présentes dans la box d'origine à la fin de la reprise :
+  /// celles d'un autre propriétaire, celles sans propriétaire établi, et
+  /// celles pour lesquelles le prédicat a levé.
+  final int left;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ZAdoptUnscopedReport &&
+      other.moved == moved &&
+      other.superseded == superseded &&
+      other.left == left;
+
+  @override
+  int get hashCode => Object.hash(moved, superseded, left);
+
+  @override
+  String toString() =>
+      'ZAdoptUnscopedReport(moved: $moved, superseded: $superseded, left: $left)';
+}
+
 /// Adaptateur Hive de [ZLocalStore] pour l'agrégat [T].
 ///
 /// **Injection** (pas de singleton statique — testabilité) : la [Box] Hive (ou
@@ -145,6 +182,14 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
   /// preuve qui vit dans une autre box n'est pas touchée. L'écriture passe
   /// par [applyMerged] : `updated_at` n'est pas réestampillé. Les entrées
   /// refusées restent dans la box d'origine.
+  ///
+  /// Une entrée du compte que la box [scope] porte déjà, à une date au moins
+  /// aussi récente, n'est pas recopiée : ce doublon dépassé est **retiré** de
+  /// la box d'origine.
+  ///
+  /// Rend le nombre d'entrées déplacées. Pour savoir aussi combien de doublons
+  /// ont été retirés et ce qu'il reste dans la box d'origine, appeler
+  /// [adoptUnscopedReport].
   static Future<ZResult<int>> adoptUnscoped<T extends ZEntity>({
     required String kind,
     required String scope,
@@ -154,14 +199,44 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
     T? Function(Map<String, dynamic> map)? fromMapSafe,
     String Function()? idFactory,
   }) async {
+    final ZResult<ZAdoptUnscopedReport> report = await adoptUnscopedReport<T>(
+      kind: kind,
+      scope: scope,
+      isMine: isMine,
+      fromMap: fromMap,
+      toMap: toMap,
+      fromMapSafe: fromMapSafe,
+      idFactory: idFactory,
+    );
+    return report.map((ZAdoptUnscopedReport r) => r.moved);
+  }
+
+  /// Fait la même reprise que [adoptUnscoped] et en rend le **compte-rendu** :
+  /// entrées déplacées, doublons dépassés retirés, entrées restées dans la box
+  /// d'origine.
+  ///
+  /// `left` distingue « rien à reprendre » de « des entrées sont restées » :
+  /// c'est sur lui qu'une purge de la box d'origine se décide.
+  static Future<ZResult<ZAdoptUnscopedReport>>
+  adoptUnscopedReport<T extends ZEntity>({
+    required String kind,
+    required String scope,
+    required bool Function(T entity) isMine,
+    required T Function(Map<String, dynamic> map) fromMap,
+    required Map<String, dynamic> Function(T value) toMap,
+    T? Function(Map<String, dynamic> map)? fromMapSafe,
+    String Function()? idFactory,
+  }) async {
     if (scope.isEmpty) {
-      return const Left<ZFailure, int>(
+      return const Left<ZFailure, ZAdoptUnscopedReport>(
         ZDomainFailure('adoptUnscoped requires a non-empty scope'),
       );
     }
     final String sourceName = boxNameFor(kind);
     if (!Hive.isBoxOpen(sourceName) && !await Hive.boxExists(sourceName)) {
-      return const Right<ZFailure, int>(0);
+      return const Right<ZFailure, ZAdoptUnscopedReport>(
+        ZAdoptUnscopedReport(),
+      );
     }
     final bool sourceWasOpen = Hive.isBoxOpen(sourceName);
     final HiveZLocalStore<T> source = sourceWasOpen
@@ -206,19 +281,28 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
         (ZFailure f) => f,
         (_) => null,
       );
-      if (listedFailure != null) return Left<ZFailure, int>(listedFailure);
+      if (listedFailure != null) {
+        return Left<ZFailure, ZAdoptUnscopedReport>(listedFailure);
+      }
       final ZFailure? heldFailure = held.fold((ZFailure f) => f, (_) => null);
-      if (heldFailure != null) return Left<ZFailure, int>(heldFailure);
+      if (heldFailure != null) {
+        return Left<ZFailure, ZAdoptUnscopedReport>(heldFailure);
+      }
       final Map<String, ZSyncEntry<T>> current = <String, ZSyncEntry<T>>{
         for (final ZSyncEntry<T> entry in held.getOrElse(
           () => <ZSyncEntry<T>>[],
         ))
           if (entry.id != null) entry.id!: entry,
       };
-      int moved = 0;
-      for (final ZSyncEntry<T> entry in listed.getOrElse(
+      final List<ZSyncEntry<T>> candidates = listed.getOrElse(
         () => <ZSyncEntry<T>>[],
-      )) {
+      );
+      int moved = 0;
+      int superseded = 0;
+      // Ce qui a quitté la box d'origine : c'est ce compte, et lui seul, qui
+      // donne ce qu'il y reste.
+      int removed = 0;
+      for (final ZSyncEntry<T> entry in candidates) {
         bool mine;
         try {
           mine = isMine(entry.entity);
@@ -231,6 +315,14 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
         final DateTime? incoming = entry.meta.updatedAt;
         final DateTime? present = existing?.meta.updatedAt;
         if (present != null && incoming != null && !incoming.isAfter(present)) {
+          // Doublon DÉPASSÉ : la box du compte porte déjà cette entrée, à une
+          // date au moins aussi récente. Elle est à ce compte et ne sera
+          // jamais déplacée ; la laisser, c'est la retrouver à chaque reprise.
+          if (id != null) {
+            await source.purge(id);
+            removed++;
+          }
+          superseded++;
           continue;
         }
         final ZResult<Unit> written = await target.applyMerged(entry);
@@ -238,11 +330,22 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
           (ZFailure f) => f,
           (Unit _) => null,
         );
-        if (failure != null) return Left<ZFailure, int>(failure);
-        if (id != null) await source.purge(id);
+        if (failure != null) {
+          return Left<ZFailure, ZAdoptUnscopedReport>(failure);
+        }
+        if (id != null) {
+          await source.purge(id);
+          removed++;
+        }
         moved++;
       }
-      return Right<ZFailure, int>(moved);
+      return Right<ZFailure, ZAdoptUnscopedReport>(
+        ZAdoptUnscopedReport(
+          moved: moved,
+          superseded: superseded,
+          left: candidates.length - removed,
+        ),
+      );
     } finally {
       if (!sourceWasOpen) {
         source.dispose();

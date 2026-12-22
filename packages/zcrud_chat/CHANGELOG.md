@@ -3,6 +3,25 @@
 Toutes les modifications notables de `zcrud_chat` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.63.0 — 2026-12-22
+
+### Ajouté
+
+- `threadOverlayBuilder` sur `ZChatConversationView` et `ZChatConversationScreen` : surcouche d'hôte posée sur le fil seul, jamais sur la zone de saisie.
+- `ZNotebookSourcesPanel` : `sourceItemBuilder` (ligne d'hôte qui garde le retrait du panneau par `onRemove`), `importingBuilder`, `emptyBuilder`, `loadingBuilder`.
+- `ZTransformPaletteBar.entryStateBuilder` et `ZTransformPaletteEntryState` : un rendu d'hôte reçoit le focus clavier, le survol et l'appui.
+
+### Corrigé
+
+- Le menu de `ZChatComposerModelSelector` prend le focus à un champ déjà focalisé : Échap le referme et le focus revient au champ. Un menu d'hôte (`menuBuilder`) reçoit le même focus, pour le sélecteur comme pour le déclencheur `+`.
+- Le menu d'actions d'une conversation montre l'icône **et** le libellé de chaque verbe. Un verbe `isDestructive` prend la couleur d'erreur du thème, dans le menu comme dans la rangée.
+- `ZNotebookSourcesPanel(shrinkWrap: true)` : la liste défile quand le parent plafonne la hauteur, au lieu de déborder.
+- `ZTransformPaletteBar` : une entrée focalisée au clavier porte un anneau à la couleur de focus du thème.
+
+### Adaptation
+
+- Un verbe destructif d'une conversation était rendu dans la couleur ambiante ; il est désormais à la couleur d'erreur (`ZcrudTheme.errorColor`). Un glyphe d'hôte qui fixe sa propre couleur la garde.
+
 ## 3.62.0 — 2026-12-22
 
 ### Ajouté

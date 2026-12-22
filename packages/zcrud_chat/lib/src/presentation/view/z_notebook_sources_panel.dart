@@ -24,6 +24,10 @@ class ZNotebookSourcesPanel extends StatefulWidget {
     this.onAttach,
     this.confirmRemove,
     this.sourceBuilder,
+    this.sourceItemBuilder,
+    this.importingBuilder,
+    this.emptyBuilder,
+    this.loadingBuilder,
     this.failureBuilder,
     this.headerBuilder,
     this.importingNames,
@@ -44,9 +48,34 @@ class ZNotebookSourcesPanel extends StatefulWidget {
   /// `false` annule. Une erreur du rappel annule aussi.
   final Future<bool> Function(ZNotebookSource source)? confirmRemove;
 
-  /// Remplace la ligne d'une source.
+  /// Remplace la ligne d'une source. La ligne rendue ne peut pas retirer la
+  /// source : pour garder le retrait, préférer [sourceItemBuilder].
   final Widget Function(BuildContext context, ZNotebookSource source)?
   sourceBuilder;
+
+  /// Remplace la ligne d'une source **en gardant le retrait du panneau**.
+  ///
+  /// `onRemove` déroule le retrait complet — [confirmRemove], l'appel au
+  /// port, puis la relecture de la liste — exactement comme le bouton de la
+  /// ligne par défaut. L'emporte sur [sourceBuilder].
+  final Widget Function(
+    BuildContext context,
+    ZNotebookSource source, {
+    required Future<void> Function() onRemove,
+  })?
+  sourceItemBuilder;
+
+  /// Remplace l'annonce d'un import en cours. `names` porte les fichiers de
+  /// [importingNames] ; la liste est vide quand l'hôte ne les fournit pas.
+  /// N'est appelé que pendant un import.
+  final Widget Function(BuildContext context, List<String> names)?
+  importingBuilder;
+
+  /// Remplace le texte « aucune source ».
+  final WidgetBuilder? emptyBuilder;
+
+  /// Remplace le texte de chargement initial.
+  final WidgetBuilder? loadingBuilder;
 
   /// Remplace le message d'échec. Le texte brut du serveur n'est pas affiché.
   final Widget Function(BuildContext context, ZFailure failure)? failureBuilder;
@@ -65,7 +94,8 @@ class ZNotebookSourcesPanel extends StatefulWidget {
   /// générique pendant [onAttach].
   final ValueListenable<List<String>>? importingNames;
 
-  /// `true` : la hauteur suit le contenu, plafonnée par le parent borné.
+  /// `true` : la hauteur suit le contenu, plafonnée par le parent borné. Au
+  /// plafond, la liste des sources défile ; l'en-tête reste en place.
   final bool shrinkWrap;
 
   @override
@@ -223,7 +253,12 @@ class _ZNotebookSourcesPanelState extends State<ZNotebookSourcesPanel> {
                                 ],
                                 _importingLines(context, importing),
                                 if (widget.shrinkWrap)
-                                  _body(context, items, loading)
+                                  // Lâche : la liste prend la hauteur de son
+                                  // contenu, et défile quand le parent la
+                                  // plafonne.
+                                  Flexible(
+                                    child: _body(context, items, loading),
+                                  )
                                 else
                                   Expanded(
                                     child: _body(context, items, loading),
@@ -294,6 +329,9 @@ class _ZNotebookSourcesPanelState extends State<ZNotebookSourcesPanel> {
         valueListenable: names,
         builder: (BuildContext context, List<String> files, Widget? _) {
           if (files.isEmpty) return const SizedBox.shrink();
+          final Widget Function(BuildContext context, List<String> names)?
+          paint = widget.importingBuilder;
+          if (paint != null) return paint(context, files);
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -306,6 +344,9 @@ class _ZNotebookSourcesPanelState extends State<ZNotebookSourcesPanel> {
       );
     }
     if (!importing) return const SizedBox.shrink();
+    final Widget Function(BuildContext context, List<String> names)? paint =
+        widget.importingBuilder;
+    if (paint != null) return paint(context, const <String>[]);
     return Text(
       zChatLabel(context, kZChatLabelSourcesImporting),
       textAlign: TextAlign.start,
@@ -318,23 +359,37 @@ class _ZNotebookSourcesPanelState extends State<ZNotebookSourcesPanel> {
     bool loading,
   ) {
     if (loading && items.isEmpty) {
+      final WidgetBuilder? paint = widget.loadingBuilder;
+      if (paint != null) return paint(context);
       return Text(
         zChatLabel(context, kZChatLabelSourcesLoading),
         textAlign: TextAlign.start,
       );
     }
     if (items.isEmpty) {
+      final WidgetBuilder? paint = widget.emptyBuilder;
+      if (paint != null) return paint(context);
       return Text(
         zChatLabel(context, kZChatLabelSourcesEmpty),
         textAlign: TextAlign.start,
       );
     }
     return ListView.builder(
+      // En hauteur au contenu, la liste DÉFILE quand même : figée, elle
+      // déborderait dès que le parent la plafonne.
       shrinkWrap: widget.shrinkWrap,
-      physics: widget.shrinkWrap ? const NeverScrollableScrollPhysics() : null,
       itemCount: items.length,
       itemBuilder: (BuildContext context, int index) {
         final ZNotebookSource source = items[index];
+        final Widget Function(
+          BuildContext context,
+          ZNotebookSource source, {
+          required Future<void> Function() onRemove,
+        })?
+        item = widget.sourceItemBuilder;
+        if (item != null) {
+          return item(context, source, onRemove: () => _remove(source));
+        }
         final Widget Function(BuildContext context, ZNotebookSource source)?
         custom = widget.sourceBuilder;
         if (custom != null) return custom(context, source);

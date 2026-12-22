@@ -11,6 +11,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
+import 'package:zcrud_core/zcrud_core.dart';
 
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart';
@@ -26,6 +27,7 @@ class ZTransformPaletteBar extends StatefulWidget {
     this.busyKeys,
     this.oneAtATime = true,
     this.entryBuilder,
+    this.entryStateBuilder,
     this.sectionHeaderBuilder,
     this.sections,
     super.key,
@@ -57,6 +59,19 @@ class ZTransformPaletteBar extends StatefulWidget {
     required bool busy,
   })?
   entryBuilder;
+
+  /// Rendu d'une entrée **avec ses états d'interaction** : focus clavier,
+  /// survol, appui, en plus de `locked` et `busy`. Rappelé à chaque changement
+  /// d'état.
+  ///
+  /// Il l'emporte sur [entryBuilder]. Fourni, c'est lui qui rend le focus :
+  /// l'anneau par défaut du socle n'est pas dessiné.
+  final Widget Function(
+    BuildContext context,
+    ZTransformPaletteEntry entry,
+    ZTransformPaletteEntryState state,
+  )?
+  entryStateBuilder;
 
   /// Remplace le titre d'une section. `null` : le libellé nu.
   final Widget Function(BuildContext context, ZTransformPaletteSection section)?
@@ -167,13 +182,6 @@ class _ZTransformPaletteBarState extends State<ZTransformPaletteBar> {
   Widget _item(ZTransformPaletteEntry entry, bool busy) {
     final bool locked = entry.lockedFor(widget.level);
     final bool tappable = locked ? widget.onLocked != null : !busy;
-    final Widget Function(
-      BuildContext context,
-      ZTransformPaletteEntry entry, {
-      required bool locked,
-      required bool busy,
-    })?
-    paint = widget.entryBuilder;
     void activate() {
       if (!tappable) return;
       if (locked) {
@@ -183,12 +191,150 @@ class _ZTransformPaletteBarState extends State<ZTransformPaletteBar> {
       }
     }
 
+    return _ZPaletteEntry(
+      // L'état d'interaction d'une entrée suit l'entrée, pas sa place.
+      key: ValueKey<String>(entry.artifactKey),
+      entry: entry,
+      locked: locked,
+      busy: busy,
+      tappable: tappable,
+      onActivate: activate,
+      entryBuilder: widget.entryBuilder,
+      entryStateBuilder: widget.entryStateBuilder,
+    );
+  }
+}
+
+/// États d'une entrée de la barre de transformations, tels qu'un rendu d'hôte
+/// les reçoit.
+@immutable
+class ZTransformPaletteEntryState {
+  /// Construit un état.
+  const ZTransformPaletteEntryState({
+    this.locked = false,
+    this.busy = false,
+    this.focused = false,
+    this.hovered = false,
+    this.pressed = false,
+  });
+
+  /// L'entrée est verrouillée pour le niveau courant.
+  final bool locked;
+
+  /// Une génération de cette entrée est en cours.
+  final bool busy;
+
+  /// L'entrée tient le focus **au clavier** (pas après un simple toucher).
+  final bool focused;
+
+  /// Un pointeur survole l'entrée.
+  final bool hovered;
+
+  /// L'entrée est en train d'être appuyée.
+  final bool pressed;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ZTransformPaletteEntryState &&
+      other.locked == locked &&
+      other.busy == busy &&
+      other.focused == focused &&
+      other.hovered == hovered &&
+      other.pressed == pressed;
+
+  @override
+  int get hashCode => Object.hash(locked, busy, focused, hovered, pressed);
+}
+
+/// Une entrée de la barre : sa cible, ses gestes, et la tranche de ses états
+/// d'interaction.
+class _ZPaletteEntry extends StatefulWidget {
+  const _ZPaletteEntry({
+    required this.entry,
+    required this.locked,
+    required this.busy,
+    required this.tappable,
+    required this.onActivate,
+    required this.entryBuilder,
+    required this.entryStateBuilder,
+    super.key,
+  });
+
+  final ZTransformPaletteEntry entry;
+  final bool locked;
+  final bool busy;
+  final bool tappable;
+  final VoidCallback onActivate;
+  final Widget Function(
+    BuildContext context,
+    ZTransformPaletteEntry entry, {
+    required bool locked,
+    required bool busy,
+  })?
+  entryBuilder;
+  final Widget Function(
+    BuildContext context,
+    ZTransformPaletteEntry entry,
+    ZTransformPaletteEntryState state,
+  )?
+  entryStateBuilder;
+
+  @override
+  State<_ZPaletteEntry> createState() => _ZPaletteEntryState();
+}
+
+class _ZPaletteEntryState extends State<_ZPaletteEntry> {
+  // Une tranche locale par entrée : un focus qui bouge ne reconstruit que
+  // l'entrée qui le perd et celle qui le gagne.
+  final ValueNotifier<({bool focused, bool hovered, bool pressed})> _touch =
+      ValueNotifier<({bool focused, bool hovered, bool pressed})>((
+        focused: false,
+        hovered: false,
+        pressed: false,
+      ));
+
+  @override
+  void dispose() {
+    _touch.dispose();
+    super.dispose();
+  }
+
+  void _set({bool? focused, bool? hovered, bool? pressed}) {
+    final ({bool focused, bool hovered, bool pressed}) now = _touch.value;
+    _touch.value = (
+      focused: focused ?? now.focused,
+      hovered: hovered ?? now.hovered,
+      pressed: pressed ?? now.pressed,
+    );
+  }
+
+  /// L'anneau de focus par défaut, peint AU PREMIER PLAN : il ne change pas la
+  /// taille de l'entrée, donc rien ne bouge quand le focus arrive.
+  Decoration _ring(BuildContext context) {
+    final ZcrudTheme theme = ZcrudTheme.of(context);
+    return BoxDecoration(
+      // La couleur que porte un champ focalisé — déclarée par l'application
+      // ou tirée de son thème : un focus clavier se voit TOUJOURS.
+      border: Border.all(
+        color: theme.focusColorOf(context),
+        width: theme.inputFocusedBorderWidth,
+      ),
+      borderRadius: BorderRadius.all(theme.radiusS),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ZTransformPaletteEntry entry = widget.entry;
+    final bool tappable = widget.tappable;
     return FocusableActionDetector(
       enabled: tappable,
+      onShowFocusHighlight: (bool on) => _set(focused: on),
+      onShowHoverHighlight: (bool on) => _set(hovered: on),
       actions: <Type, Action<Intent>>{
         ActivateIntent: CallbackAction<ActivateIntent>(
           onInvoke: (ActivateIntent intent) {
-            activate();
+            widget.onActivate();
             return null;
           },
         ),
@@ -197,23 +343,75 @@ class _ZTransformPaletteBarState extends State<ZTransformPaletteBar> {
         button: true,
         enabled: tappable,
         label: entry.label,
-        hint: locked ? zChatLabel(context, kZChatLabelPaletteLocked) : null,
+        hint: widget.locked
+            ? zChatLabel(context, kZChatLabelPaletteLocked)
+            : null,
         child: GestureDetector(
-          onTap: tappable ? activate : null,
+          onTap: tappable ? widget.onActivate : null,
+          onTapDown: tappable ? (_) => _set(pressed: true) : null,
+          onTapUp: tappable ? (_) => _set(pressed: false) : null,
+          onTapCancel: tappable ? () => _set(pressed: false) : null,
           behavior: HitTestBehavior.opaque,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               minWidth: kZChatMinTapTarget,
               minHeight: kZChatMinTapTarget,
             ),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              widthFactor: 1,
-              heightFactor: 1,
-              child: paint == null
-                  ? Text(entry.label, textAlign: TextAlign.start)
-                  : paint(context, entry, locked: locked, busy: busy),
-            ),
+            child:
+                ValueListenableBuilder<
+                  ({bool focused, bool hovered, bool pressed})
+                >(
+                  valueListenable: _touch,
+                  builder:
+                      (
+                        BuildContext context,
+                        ({bool focused, bool hovered, bool pressed}) touch,
+                        Widget? _,
+                      ) {
+                        final Widget Function(
+                          BuildContext context,
+                          ZTransformPaletteEntry entry,
+                          ZTransformPaletteEntryState state,
+                        )?
+                        stateful = widget.entryStateBuilder;
+                        final Widget face = Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          widthFactor: 1,
+                          heightFactor: 1,
+                          child: stateful != null
+                              ? stateful(
+                                  context,
+                                  entry,
+                                  ZTransformPaletteEntryState(
+                                    locked: widget.locked,
+                                    busy: widget.busy,
+                                    focused: touch.focused,
+                                    hovered: touch.hovered,
+                                    pressed: touch.pressed,
+                                  ),
+                                )
+                              : (widget.entryBuilder == null
+                                    ? Text(
+                                        entry.label,
+                                        textAlign: TextAlign.start,
+                                      )
+                                    : widget.entryBuilder!(
+                                        context,
+                                        entry,
+                                        locked: widget.locked,
+                                        busy: widget.busy,
+                                      )),
+                        );
+                        // Un rendu à états peint son propre focus ; sinon le socle
+                        // garantit qu'une entrée focalisée au clavier se voit.
+                        if (stateful != null || !touch.focused) return face;
+                        return DecoratedBox(
+                          position: DecorationPosition.foreground,
+                          decoration: _ring(context),
+                          child: face,
+                        );
+                      },
+                ),
           ),
         ),
       ),

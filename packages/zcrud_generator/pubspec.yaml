@@ -8,7 +8,7 @@
 # émet `toMap`/`fromMap`/`copyWith` + `ZFieldSpec[]` + `register(ZcrudRegistry)`.
 name: zcrud_generator
 description: "build_runner code generator for zcrud: (de)serialization, ZFieldSpec[] and registry from @ZcrudModel-annotated models."
-version: 3.62.0
+version: 3.63.0
 publish_to: none
 resolution: workspace
 
@@ -30,11 +30,15 @@ environment:
 # `ZcrudRegistry` référencés par le code émis).
 # Toolchain codegen (autorisée ICI SEULEMENT — AD-1) : analyzer/build/source_gen.
 dependencies:
-  zcrud_core: ^3.62.0
-  zcrud_annotations: ^3.62.0
-  # Fenêtre >=12 <15 : analyzer 13 reste la résolution du workspace, et
+  zcrud_core: ^3.63.0
+  zcrud_annotations: ^3.63.0
+  # Fenêtre >=13 <15 : analyzer 13 reste la résolution du workspace, et
   # analyzer 14 (avec build 5 et source_gen 4.3) compile le générateur.
-  analyzer: ">=12.0.0 <15.0.0"
+  # La borne basse est 13 : le générateur lit `NamedArgument`, un type
+  # d'AST qu'analyzer 12 n'a pas. Sous 12 la résolution réussissait et la
+  # compilation du builder échouait ; la borne fait refuser l'hôte par le
+  # solveur, là où l'erreur se lit.
+  analyzer: ">=13.0.0 <15.0.0"
   build: ">=4.0.0 <6.0.0"
   source_gen: ">=4.0.0 <5.0.0"
 

@@ -772,6 +772,24 @@ class ZcrudTheme extends ThemeExtension<ZcrudTheme> {
   /// pilotable **indépendamment** de la bordure de repos (AD-13).
   final Color? fieldFocusedBorderColor;
 
+  /// Couleur de focus **effective** : [fieldFocusedBorderColor], sinon le
+  /// `ColorScheme.primary` du thème Material ambiant — la couleur que porte la
+  /// bordure d'un champ de formulaire focalisé.
+  ///
+  /// À employer pour tout indicateur de focus hors d'un champ (anneau d'une
+  /// entrée de menu, d'une tuile) : il reste ainsi aligné sur les champs, que
+  /// l'application ait déclaré le jeton ou non.
+  Color focusColorOf(BuildContext context) =>
+      fieldFocusedBorderColor ?? Theme.of(context).colorScheme.primary;
+
+  /// Couleur d'erreur **effective** : [errorColor], sinon le
+  /// `ColorScheme.error` du thème Material ambiant.
+  ///
+  /// À employer pour teinter un geste destructif ou un état d'échec : la
+  /// teinte existe même quand l'application n'a pas déclaré le jeton.
+  Color errorColorOf(BuildContext context) =>
+      errorColor ?? Theme.of(context).colorScheme.error;
+
   /// Bascule d'apparence des familles `date`/`time`/
   /// `dateTime` **et** `dateRange` : `true`/`null` (défaut) ⇒ **champ décoré**
   /// (`InputDecorator` + `zFieldDecoration` : libellé flottant, astérisque

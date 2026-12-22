@@ -393,7 +393,7 @@ class _ZChatComposerPickerTriggerState
     _open.value = opening;
     // `autofocus` ne prend pas le focus à un champ déjà focalisé. Le menu
     // vit dans la zone de saisie : la demande est explicite.
-    if (opening && widget.menuBuilder == null) {
+    if (opening) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _open.value) _menuFocus.requestFocus();
       });
@@ -489,25 +489,31 @@ class _ZChatComposerPickerTriggerState
           targetAnchor: AlignmentDirectional.topStart.resolve(direction),
           followerAnchor: AlignmentDirectional.bottomStart.resolve(direction),
           child:
-              widget.menuBuilder?.call(context, _close) ??
-              ZChatMenuSurface(
-                child: Focus(
-                  focusNode: _menuFocus,
-                  child: Semantics(
-                    container: true,
-                    explicitChildNodes: true,
-                    label: zChatLabel(context, kZChatLabelAttachmentPickers),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        for (final ZChatComposerPickerAction a
-                            in widget.actions)
-                          _item(context, a, gap),
-                      ],
+              // Le MÊME nœud de focus entoure le menu du socle et celui de
+              // l'hôte : un menu d'hôte reçoit le focus à l'ouverture.
+              Focus(
+                focusNode: _menuFocus,
+                child:
+                    widget.menuBuilder?.call(context, _close) ??
+                    ZChatMenuSurface(
+                      child: Semantics(
+                        container: true,
+                        explicitChildNodes: true,
+                        label: zChatLabel(
+                          context,
+                          kZChatLabelAttachmentPickers,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            for (final ZChatComposerPickerAction a
+                                in widget.actions)
+                              _item(context, a, gap),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                ),
               ),
         ),
       ],

@@ -451,6 +451,7 @@ class _ZActionButton extends StatelessWidget {
     required this.action,
     required this.conversation,
     this.onInvoked,
+    this.inMenu = false,
     super.key,
   });
 
@@ -458,10 +459,16 @@ class _ZActionButton extends StatelessWidget {
   final ZChatConversation conversation;
   final VoidCallback? onInvoked;
 
+  /// `true` dans le menu déplié : l'icône ET le nom du verbe sont rendus, sur
+  /// une ligne. `false` dans la rangée de la tuile, où la place manque : une
+  /// icône y tient lieu de nom.
+  final bool inMenu;
+
   @override
   Widget build(BuildContext context) {
     final Widget? icon = action.iconBuilder?.call(context);
     final String name = zChatLabel(context, action.labelKey);
+    final Widget face = _face(context, icon, name);
     return Semantics(
       button: true,
       label: icon == null ? null : name,
@@ -479,10 +486,37 @@ class _ZActionButton extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             widthFactor: 1,
             heightFactor: 1,
-            child: icon ?? Text(name, textAlign: TextAlign.start),
+            child: face,
           ),
         ),
       ),
+    );
+  }
+
+  /// Ce que le bouton montre. Un verbe destructif prend la couleur d'erreur du
+  /// thème, icône et libellé ensemble.
+  Widget _face(BuildContext context, Widget? icon, String name) {
+    final Widget content = !inMenu || icon == null
+        ? icon ?? Text(name, textAlign: TextAlign.start)
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              icon,
+              SizedBox(width: ZcrudTheme.of(context).gapS),
+              Flexible(
+                child: Text(
+                  name,
+                  textAlign: TextAlign.start,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          );
+    if (!action.isDestructive) return content;
+    return ZForegroundOverride(
+      color: ZcrudTheme.of(context).errorColorOf(context),
+      child: content,
     );
   }
 
@@ -582,6 +616,7 @@ class _ZActionMenuState extends State<_ZActionMenu> {
                             action: a,
                             conversation: widget.conversation,
                             onInvoked: _close,
+                            inMenu: true,
                           ),
                       ],
                     ),

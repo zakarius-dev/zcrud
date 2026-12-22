@@ -305,15 +305,29 @@ class _ZChatComposerModelSelectorState
 
   final LayerLink _link = LayerLink();
 
+  /// Nœud de focus du menu, qu'il soit celui du socle ou celui de l'hôte.
+  final FocusNode _menuFocus = FocusNode();
+
   @override
   void dispose() {
+    _menuFocus.dispose();
     _open.dispose();
     super.dispose();
   }
 
   void _toggle() {
+    final bool opening = !_open.value;
     _portal.toggle();
-    _open.value = !_open.value;
+    _open.value = opening;
+    // `autofocus` ne prend pas le focus à un champ déjà focalisé — or le
+    // sélecteur vit dans une zone de saisie. La demande est donc explicite,
+    // une fois le menu monté : c'est elle qui donne Échap au menu et rend le
+    // focus au champ à la fermeture.
+    if (opening) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _open.value) _menuFocus.requestFocus();
+      });
+    }
   }
 
   void _close() {
@@ -474,9 +488,14 @@ class _ZChatComposerModelSelectorState
 
   Widget _overlay(BuildContext context) {
     final ZChatModelMenuBuilder? override = widget.menuBuilder;
-    final Widget menu = override != null
-        ? override(context, widget.options, widget.activeId, _select, _close)
-        : _defaultMenu(context);
+    // Le MÊME nœud de focus entoure le menu du socle et celui de l'hôte : un
+    // menu d'hôte reçoit donc le focus à l'ouverture, sans avoir à le prendre.
+    final Widget menu = Focus(
+      focusNode: _menuFocus,
+      child: override != null
+          ? override(context, widget.options, widget.activeId, _select, _close)
+          : _defaultMenu(context),
+    );
     // Invariant AD-13 : ancres résolues contre la direction du texte — le
     // menu s'ouvre au-dessus du déclencheur, aligné sur son bord de fin.
     final TextDirection direction = Directionality.of(context);
@@ -519,22 +538,19 @@ class _ZChatComposerModelSelectorState
     final double screen = MediaQuery.sizeOf(context).width;
     final double cap = screen > 16 ? screen - 16 : screen;
     return ZChatMenuSurface(
-      child: Focus(
-        autofocus: true,
-        child: Semantics(
-          container: true,
-          explicitChildNodes: true,
-          label: zChatLabel(context, kZChatLabelModelSelector),
-          child: SizedBox(
-            width: cap,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                for (final ZChatModelOption option in widget.options)
-                  _menuItem(context, option, gap, styles),
-              ],
-            ),
+      child: Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: zChatLabel(context, kZChatLabelModelSelector),
+        child: SizedBox(
+          width: cap,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              for (final ZChatModelOption option in widget.options)
+                _menuItem(context, option, gap, styles),
+            ],
           ),
         ),
       ),

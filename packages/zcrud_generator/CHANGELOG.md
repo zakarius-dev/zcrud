@@ -2,6 +2,12 @@
 
 All notable changes to `zcrud_generator` are documented in this file.
 
+## 3.63.0 — 2026-12-22
+
+### Corrigé
+
+- La contrainte d'`analyzer` passe à `>=13.0.0 <15.0.0`. Le générateur ne compile pas sous analyzer 12, que l'ancienne borne acceptait : la résolution réussissait et la génération échouait.
+
 ## 3.61.0 — 2026-10-25
 
 ### Adaptation
