@@ -9,17 +9,30 @@
 ///
 /// Un chemin offert au seul clic droit serait inatteignable au clavier et aux
 /// lecteurs d'écran (invariant AD-13) : aucun mode de cette énumération ne
-/// retire l'affordance visible.
+/// retire l'affordance visible — sur la tuile de l'écran comme sur la grille
+/// de données, où le renderer reçoit les actions et leur déclencheur.
+///
+/// La présentation décrit les tuiles dont l'écran est **propriétaire**. Sur la
+/// grille de données, elle choisit entre boutons et déclencheur unique dans la
+/// cellule d'actions de chaque ligne, et le geste contextuel n'y est pas posé ;
+/// un layout qui porte sa propre tuile garde ses actions en boutons (voir
+/// `ZCrudScreen.rowActionsPresentation`).
 library;
 
 /// Comment les actions d'une ligne sont présentées à l'utilisateur.
 enum ZRowActionsPresentation {
-  /// **Défaut, comportement inchangé** : chaque action est un bouton visible
-  /// dans la ligne, et aucun geste contextuel n'est posé.
+  /// **Défaut** : chaque action est un bouton visible dans la ligne, et aucun
+  /// geste contextuel n'est posé.
+  ///
+  /// Sur la grille de données, une cellule d'actions trop étroite pour ses
+  /// boutons présente le déclencheur de menu à leur place.
   inline,
 
   /// Un **unique déclencheur de menu** par ligne remplace les boutons ; les
   /// actions sont les entrées du menu. Aucun geste contextuel.
+  ///
+  /// Sur la grille de données, le déclencheur occupe la cellule d'actions de
+  /// chaque ligne.
   ///
   /// La présentation du menu (colonne, grille…) appartient au `ZMenuScope`
   /// ambiant — voir `ZGridMenuRenderer` de `zcrud_menu`.
@@ -30,6 +43,9 @@ enum ZRowActionsPresentation {
   ///
   /// Le déclencheur reste rendu : c'est lui qui garde l'action atteignable
   /// sans geste contextuel (invariant AD-13).
+  ///
+  /// Sur la grille de données, le geste contextuel n'est pas posé : ce mode y
+  /// vaut [menu].
   contextMenu,
 
   /// **Adaptatif** : boutons en ligne tant que la ligne porte au plus

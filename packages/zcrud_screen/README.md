@@ -692,6 +692,39 @@ des éléments sans recours. Et le tri par défaut est posé **sur la requête**
 pas par un tri appliqué après coup : la toute première requête part déjà
 triée, sans lecture supplémentaire de la source.
 
+#### Tri au geste sur l'en-tête de la grille {#tri-en-tete}
+
+Sur la grille de données (`ZListDataGridLayout`), un geste sur l'en-tête d'une
+colonne trie le listing. Il emprunte **exactement** le chemin de `sortBy` : le
+tri demandé remplace le tri par défaut, retirer toute demande rend la main au
+défaut, et le tri suit l'onglet et la vue (vivants, corbeille) devenus actifs.
+La grille n'ordonne rien elle-même : elle affiche le tri que l'écran lui
+transmet, si bien que l'ordre peint, l'export et `entitiesInView` restent
+d'accord.
+
+Où il est offert se règle par `headerSort` :
+
+| `headerSort` | Tri d'en-tête offert |
+|---|---|
+| `ZHeaderSortMode.auto` (défaut) | là où le socle ordonne lui-même le listing : voie `items`, et listing de dépôt lu en entier (`paginationMode: ZListPaginationMode.inMemory`, `itemFilter`, `baseFilterGroups`) |
+| `ZHeaderSortMode.always` | partout, listing servi par la source compris |
+| `ZHeaderSortMode.never` | nulle part (`sortBy` reste disponible) |
+
+Sur un listing **servi par la source**, `auto` ne l'offre pas : chaque tri y
+deviendrait une requête ordonnée par la source, qui peut exiger un index par
+colonne et par sens et écarte les éléments dépourvus du champ trié. Déclarer
+`always` sur un tel écran, c'est prendre ces index à sa charge.
+
+Une colonne trie sur sa valeur brute. Quand elle affiche un libellé composé,
+déclarez le champ qui porte la valeur à ordonner, ou retirez-la du tri :
+
+```dart
+columnPolicy: ZColumnPolicy(overrides: <String, ZColumnOverride>{
+  'agent': const ZColumnOverride(sortField: 'agent_nom'),
+  'pieces': const ZColumnOverride(sortable: false),
+}),
+```
+
 ### Recherche : ce qu'elle interroge, ce qu'elle ignore
 
 La barre de recherche de l'écran filtre la liste au fil de la frappe. Deux
@@ -1337,11 +1370,26 @@ silence.
 
 La teinte est peinte **derrière** la tuile — celle du paquet comme celle de
 l'application (`itemBuilder`), dans la liste verticale comme dans la grille de
-cartes. Elle ne s'applique pas à un layout qui porte déjà **sa propre** tuile
+cartes. Sur la **grille de données** (`ZListDataGridLayout`), elle est remise au
+renderer ligne par ligne, qui la peint en fond de ligne et annonce son
+libellé ; une couleur de cellule déclarée au renderer la recouvre, et la
+couleur de sélection la remplace tant que la ligne est sélectionnée. Elle ne
+s'applique pas à un layout qui porte déjà **sa propre** tuile
 (`ZListGridLayout(itemBuilder: …)`) — cette tuile appartient à l'application,
-qui la colore elle-même — ni à la grille de données (`ZListDataGridLayout`),
-dont le backend a sa propre coloration de cellules. Sans `rowColor`, le rendu
-est strictement inchangé : pas un widget de plus dans l'arbre.
+qui la colore elle-même. Sans `rowColor`, le rendu est strictement inchangé :
+pas un widget de plus dans l'arbre.
+
+#### Gestes de ligne sur la grille de données
+
+L'écran ne possède pas la ligne d'une grille de données : il lui remet donc
+**toujours** les gestes de ligne, quelle que soit `rowActionsPresentation`,
+avec le **même** déclencheur de menu que les tuiles (`ZRowActionsTrigger`, rendu
+par le `ZMenuScope` ambiant). En `menu`, `contextMenu` et `auto` au-delà de
+`inlineActionLimit`, chaque ligne présente ce seul déclencheur ; en `inline`, des
+boutons, et le déclencheur quand ils ne tiennent pas dans leur cellule. Le clic
+droit et l'appui long ne sont pas posés sur une ligne de grille : `contextMenu`
+y vaut `menu`. Un layout qui porte sa propre tuile garde ses actions en
+boutons.
 
 ⚠️ **Doublez la couleur — une information portée par la seule couleur est
 perdue.** Elle l'est pour un usager daltonien, sur un écran en plein soleil, à
@@ -2125,6 +2173,8 @@ lit donc la même autorisation que la liste qu'il remplace.
 | `ZCrudTrashWrite<T>` | Écriture de corbeille déléguée (voie items) : `(BuildContext, T)`. Le contexte est celui de la ligne — confirmation maison, notification ou navigation sans capturer un contexte externe. |
 | `ZCrudEditionBuilder<T>` | Fabrique du formulaire applicatif — voie d'échappement de l'édition dérivée. |
 | `ZCrudItemBuilder<T>` | Rendu d'une tuile (reçoit l'entité `T`) — voie d'échappement de la tuile générique, **transmise au `layout` déclaré** (grille de cartes comprise). |
+| `headerSort` (`ZHeaderSortMode`) | Où le **tri au geste sur l'en-tête** de la grille est offert : `auto` (défaut : là où le socle ordonne lui-même le listing), `always`, `never`. Le geste suit le chemin de `sortBy`. Voir [Tri au geste sur l'en-tête de la grille](#tri-en-tete). |
+| `ZRowActionsTrigger` | Le déclencheur « plus d'actions » d'une ligne, partagé par les tuiles en menu (`ZRowActionsMenu`) et la cellule d'actions de la grille de données. |
 | `rowAcl` (`ZRowAclResolver<T>`) | Gouvernance **par ligne** : les droits propres à chaque entité, en intersection avec l'ACL. Gouverne la vue vivante, la corbeille, les boutons et le menu. |
 | `selection` (`ZSelectionPolicy?`) | Sélection multiple : `mode`, `showSelectAll`, `onReport`. `null` (défaut) ⇒ aucune sélection, écran inchangé. |
 | `batchActions` (`ZCrudBatchActions<T>?`) | Actions de masse supplémentaires de l'application, construites avec les entités sélectionnées. |

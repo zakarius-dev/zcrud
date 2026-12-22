@@ -38,7 +38,7 @@ library;
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/material.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_navigation/zcrud_navigation.dart'
@@ -61,6 +61,7 @@ import 'z_crud_edition_scope.dart';
 import 'z_crud_screen_actions.dart';
 import 'z_crud_source.dart';
 import 'z_export_policy.dart';
+import 'z_header_sort_mode.dart';
 import 'z_history_sheet.dart';
 import 'z_list_query_policy.dart';
 import 'z_list_tabs_store.dart';
@@ -171,7 +172,10 @@ typedef ZCrudBeforeSubmit<T> =
 /// * `mode: ZScreenMode.locked` — consultation verrouillée (ni création, ni
 ///   fiche, ni édition, ni corbeille) ;
 /// * `rowColor: (context, entity) => …` — **coloration de ligne** décidée sur
-///   l'entité typée (cf. [ZRowTint]) ;
+///   l'entité typée (cf. [ZRowTint]), grille de données comprise ;
+/// * `headerSort: ZHeaderSortMode.always` — **tri au geste sur l'en-tête** de
+///   la grille de données, y compris sur un listing servi par la source (il
+///   est offert d'office là où le socle ordonne lui-même le listing) ;
 /// * `ZCrudSource.items(rows)` **sans callbacks** — lecture seule effective ;
 /// * `ZCrudSource.readOnlyRepository(repo)` — **ressource immuable servie par
 ///   un dépôt** : pagination, tri et recherche serveur restent entiers, mais
@@ -198,6 +202,7 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
     this.tabsStore,
     this.tabsScopeKey,
     this.query = const ZListQueryPolicy(),
+    this.headerSort = ZHeaderSortMode.auto,
     this.header,
     this.emptyStateBuilder,
     this.canCreate = true,
@@ -476,6 +481,39 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   ///   directement le listing dont l'écran est propriétaire — la corbeille.
   final ZListQueryPolicy query;
 
+  /// Où le **tri au geste sur l'en-tête** d'une colonne est offert (défaut
+  /// [ZHeaderSortMode.auto]).
+  ///
+  /// Le tri d'en-tête est rendu par la grille de données
+  /// (`ZListDataGridLayout`) : les rendus à tuiles n'ont pas d'en-tête et n'en
+  /// offrent pas. Quand il est offert, l'écran transmet à la liste le tri
+  /// **demandé** en cours, que la grille affiche, et reçoit chaque nouvelle
+  /// demande par le chemin de [ZCrudScreenActions.sortBy] :
+  ///
+  /// * le tri demandé **remplace** le tri par défaut de [query] ;
+  /// * retirer toute demande (liste vide) rend le tri par défaut ;
+  /// * le tri suit l'onglet et la vue (vivants, corbeille) devenus actifs ;
+  /// * l'ordre peint, l'export et [ZCrudScreenActions.entitiesInView] suivent
+  ///   le même ordre : la grille n'ordonne rien elle-même.
+  ///
+  /// Règle d'offre :
+  ///
+  /// * [ZHeaderSortMode.auto] — offert sur la voie `items`, et sur un listing
+  ///   de dépôt que le socle lit en entier puis ordonne lui-même
+  ///   (`ZListPaginationMode.inMemory`, `itemFilter`, `baseFilterGroups`) ;
+  ///   **non** offert sur un listing servi par la source, où chaque tri
+  ///   deviendrait une requête ordonnée par la source (index par colonne et
+  ///   par sens, éléments sans le champ écartés) ;
+  /// * [ZHeaderSortMode.always] — offert partout ; l'application répond alors
+  ///   des index et des exclusions côté source ;
+  /// * [ZHeaderSortMode.never] — jamais offert.
+  ///
+  /// Une colonne dont la cellule n'est pas la valeur à ordonner (un libellé
+  /// composé, par exemple) se déclare triable sur un autre champ par
+  /// `ZColumnOverride.sortField`, ou non triable par
+  /// `ZColumnOverride.sortable`.
+  final ZHeaderSortMode headerSort;
+
   /// Widget partagé posé au-dessus du corps (au-dessus de la barre d'onglets
   /// en mode [tabs]).
   final Widget? header;
@@ -661,11 +699,17 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   ///
   /// La teinte est peinte **derrière** la tuile : celle du paquet comme celle
   /// de l'application ([itemBuilder]), dans la liste comme dans la grille de
-  /// cartes. Elle ne s'applique **pas** à un [layout] qui porte déjà sa propre
-  /// tuile (`ZListGridLayout(itemBuilder: …)`) — cette tuile appartient à
-  /// l'application, qui la colore elle-même — ni à la grille de données
-  /// (`ZListDataGridLayout`), dont le backend a sa propre coloration de
-  /// cellules.
+  /// cartes. Sur la **grille de données** (`ZListDataGridLayout`), elle est
+  /// transmise au renderer ligne par ligne (`DynamicList.rowTint`), qui la
+  /// peint en fond de ligne et annonce `ZRowTint.semanticLabel` : une couleur
+  /// de cellule déclarée au renderer la recouvre, et la couleur de sélection
+  /// la remplace tant que la ligne est sélectionnée. Elle ne s'applique
+  /// **pas** à un [layout] qui porte déjà sa propre tuile
+  /// (`ZListGridLayout(itemBuilder: …)`) — cette tuile appartient à
+  /// l'application, qui la colore elle-même.
+  ///
+  /// Le seam est appelé à chaque construction de ligne : il doit rester bon
+  /// marché et ne jamais lever.
   ///
   /// 🔴 **Doublez la couleur.** Une information portée par la seule couleur est
   /// perdue pour un usager daltonien, en plein soleil, à l'impression et pour
@@ -938,11 +982,26 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   /// au-dessus de l'écran suffit à le rendre en grille, et brancher son propre
   /// renderer suffit à le rendre autrement. L'écran n'en code aucun en dur.
   ///
-  /// **Portée** : la présentation en menu s'applique aux tuiles dont l'écran
-  /// est propriétaire — le rendu dérivé, ou celui d'[itemBuilder]. Un [layout]
-  /// portant déjà sa **propre** tuile de ligne, ou le rendu délégué à un
-  /// backend de grille de données, garde ses actions **en ligne** : l'écran ne
-  /// s'insère jamais dans une tuile qu'il n'a pas construite.
+  /// **Portée** : sur les tuiles dont l'écran est propriétaire — le rendu
+  /// dérivé, ou celui d'[itemBuilder] — la présentation s'applique telle que
+  /// décrite par [ZRowActionsPresentation]. Ailleurs, l'écran ne s'insère
+  /// jamais dans une tuile qu'il n'a pas construite, et les actions sont
+  /// **toujours** remises à la liste, quelle que soit la présentation :
+  ///
+  /// * **grille de données** (`ZListDataGridLayout`) : le renderer reçoit les
+  ///   actions et le **même** déclencheur de menu que la voie tuiles
+  ///   ([ZRowActionsTrigger]). En [ZRowActionsPresentation.menu],
+  ///   [ZRowActionsPresentation.contextMenu] et en
+  ///   [ZRowActionsPresentation.auto] au-delà de [inlineActionLimit], chaque
+  ///   ligne présente ce seul déclencheur ; en
+  ///   [ZRowActionsPresentation.inline] et en `auto` sous le seuil, des
+  ///   boutons, et le déclencheur quand ils ne tiennent pas dans leur
+  ///   cellule. Le geste contextuel (clic droit, appui long) n'est pas posé
+  ///   sur une ligne de grille : [ZRowActionsPresentation.contextMenu] y vaut
+  ///   [ZRowActionsPresentation.menu] ;
+  /// * **layout portant sa propre tuile** (`ZListGridLayout(itemBuilder: …)`,
+  ///   `ZListBuilderLayout(itemBuilder: …)`) : les actions y restent des
+  ///   boutons, rendus par la liste.
   final ZRowActionsPresentation rowActionsPresentation;
 
   /// Seuil de la présentation adaptative ([ZRowActionsPresentation.auto], défaut
@@ -1207,10 +1266,14 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   }
 
   /// Changement d'onglet actif : la sélection est vidée, la recherche partagée
-  /// **suit** l'onglet devenu actif, et l'onglet est **mémorisé**.
+  /// et le tri demandé **suivent** l'onglet devenu actif, et l'onglet est
+  /// **mémorisé**.
   void _onActiveTabChanged() {
     _clearSelection();
     _followSearchToActiveTab();
+    // Le tri demandé suit l'onglet rejoint, comme la recherche : un onglet
+    // déjà construit l'aurait sinon gardé dans son état d'avant la demande.
+    _followSortToActive();
     // Les pages d'onglets sont keep-alive : rejoindre un onglet déjà construit
     // ne le reconstruit pas, donc ne repasse pas par le relevé des lignes. Sans
     // cette publication, la lecture notifiée resterait sur l'onglet quitté.
@@ -1939,13 +2002,40 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     _userSort = List<ZSort>.unmodifiable(sort);
     final controller = _activeController;
     if (controller != null) {
-      // Le contrôleur porte le tri demandé ; le décorateur de tri par défaut
-      // ne comble QUE les requêtes qui n'en portent aucune — un tri demandé
-      // remplace donc le défaut, il ne s'y superpose pas.
-      controller.setSort(_userSort);
+      // Le contrôleur reçoit le tri EFFECTIF : le tri demandé, sinon le tri
+      // par défaut de la politique. `setSort` remplace entièrement les clés du
+      // contrôleur et ne garde pas son tri de naissance : lui passer la seule
+      // demande vide laissait le listing SANS tri, au lieu de rendre la main au
+      // défaut comme la voie `items` (qui compose déjà par `sortFor`).
+      controller.setSort(_effectiveSort);
+      // L'état de tri transmis à l'en-tête (`_userSort`) est lu au rendu du
+      // listing : `setSort` relance la requête, donc ce rendu a lieu.
       return;
     }
     if (mounted) setState(() {});
+  }
+
+  /// Tri **effectif** d'un listing de l'écran : le tri demandé, sinon le tri
+  /// par défaut de la politique (même règle que la voie `items`).
+  List<ZSort> get _effectiveSort => widget.query.sortFor(_userSort);
+
+  /// Fait **suivre** le tri au listing devenu actif (onglet rejoint, bascule
+  /// vers ou depuis la corbeille), comme la recherche le fait.
+  ///
+  /// Seul un contrôleur **déjà construit** est touché : celui qui naît plus
+  /// tard reçoit le tri en cours à sa naissance ([_restoreRequestedQuery]).
+  /// Rien n'est émis quand le contrôleur porte déjà le tri effectif — le cas
+  /// courant, où aucun tri n'a été demandé.
+  void _followSortToActive() {
+    if (widget.source.repository == null) return;
+    final tab = _activeAssembledTab;
+    final ZListController<T>? controller = tab != null
+        ? _tabControllers[_tabControllerKey(tab, trash: _trashView)]
+        : (_trashView ? _trashController : _liveController);
+    if (controller == null) return;
+    final effective = _effectiveSort;
+    if (listEquals(controller.sorts, effective)) return;
+    controller.setSort(effective);
   }
 
   @override
@@ -3334,9 +3424,14 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// siennes), et l'ACL de l'écran n'est **pas** re-dérivée ici — elle est
   /// déjà posée au-dessus de la barre d'onglets, et la restriction de l'onglet
   /// par-dessus. La re-poser écraserait la seconde.
+  ///
+  /// [ordersInMemory] : le socle ordonne-t-il lui-même ce listing (voie
+  /// `items`, ou contrôleur `ZListController.ordersInMemory`) ? C'est le
+  /// critère de [ZHeaderSortMode.auto].
   Widget _buildList(
     BuildContext context,
     ZListViewState state, {
+    required bool ordersInMemory,
     String? tabKey,
   }) {
     // Portée de « tout sélectionner » : les lignes RÉELLEMENT listées, relevées
@@ -3371,6 +3466,23 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       // remplace.
       return _scoped(context, Builder(builder: emptyBuilder), tabKey: tabKey);
     }
+    final layout = _effectiveLayout();
+    // L'écran est-il propriétaire de la tuile de ligne ? Oui pour la tuile du
+    // paquet (aucun layout déclaré) et pour celle d'`itemBuilder` posée dans le
+    // layout déclaré ; non quand le layout déclaré est rendu TEL QUEL — grille
+    // de données (pas de tuile), vue personnalisée, layout portant sa propre
+    // tuile. Dans ce dernier cas, l'écran ne peut pas poser son menu dans la
+    // tuile : les gestes descendent dans la liste, quelle que soit la
+    // présentation, sans quoi ils disparaîtraient.
+    final ownsTile = widget.layout == null || !identical(layout, widget.layout);
+    final assembled = _assembledRowActions();
+    final rowActions = ownsTile
+        // Tuile de l'écran : les actions ne descendent qu'en présentation EN
+        // LIGNE ; sinon la tuile porte le déclencheur, et laisser les boutons
+        // doublerait chaque action.
+        ? (_inlineActionsShown ? assembled : null)
+        : assembled;
+    final rowColor = widget.rowColor;
     final list = DynamicList<T>(
       fields: _listFields,
       state: state,
@@ -3383,12 +3495,34 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       selectionActivation: widget.longPressOwner == ZRowLongPressOwner.selection
           ? ZListSelectionActivation.longPress
           : ZListSelectionActivation.always,
-      layout: _effectiveLayout(),
+      layout: layout,
       columnPolicy: widget.columnPolicy,
-      // Les actions ne descendent dans `DynamicList` que si elles doivent y
-      // être rendues EN BOUTONS : en présentation menu, la tuile porte le
-      // déclencheur, et laisser les boutons doublerait chaque action.
-      rowActions: _inlineActionsShown ? _assembledRowActions() : null,
+      rowActions: rowActions,
+      // Hors tuile de l'écran, le rendu reçoit le MÊME déclencheur de menu que
+      // la voie tuiles : replié d'office dans les présentations en menu, repli
+      // de secours en présentation en ligne quand les boutons ne tiennent pas.
+      // Les vues à tuiles du cœur l'ignorent (leurs actions restent des
+      // boutons).
+      rowActionsTrigger: !ownsTile && rowActions != null
+          ? (context, actions) => ZRowActionsTrigger(actions: actions)
+          : null,
+      rowActionsCollapsed: !ownsTile && !_inlineActionsShown,
+      // Tri d'en-tête : l'état transmis est le tri DEMANDÉ (vide tant que
+      // personne n'en demande), et la demande emprunte le chemin de `sortBy`.
+      sorts: _userSort,
+      onSortChanged: _headerSortOffered(ordersInMemory: ordersInMemory)
+          ? sortBy
+          : null,
+      // Teinte décidée sur l'entité typée, adaptée en teinte de ligne neutre
+      // pour un rendu qui ne voit pas `T`. Les vues à tuiles du cœur ne la
+      // peignent pas : sur la tuile de l'écran, c'est `_paintTint` qui l'a
+      // déjà posée.
+      rowTint: rowColor == null
+          ? null
+          : (row) {
+              final entity = _entities[row.id];
+              return entity == null ? null : rowColor(context, entity);
+            },
       entityFor: (row) => _entities[row.id],
       rowAcl: widget.rowAcl,
       actionAclMode: widget.actionAclMode,
@@ -3396,6 +3530,15 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     );
     return _scoped(context, list, tabKey: tabKey);
   }
+
+  /// Le tri d'en-tête est-il offert sur un listing que le socle ordonne
+  /// lui-même ([ordersInMemory]) ou non ? Voir [ZCrudScreen.headerSort].
+  bool _headerSortOffered({required bool ordersInMemory}) =>
+      switch (widget.headerSort) {
+        ZHeaderSortMode.auto => ordersInMemory,
+        ZHeaderSortMode.always => true,
+        ZHeaderSortMode.never => false,
+      };
 
   /// Pose l'ACL d'écran autour du rendu du listing — **un seul** endroit où
   /// cette décision est prise, pour que l'état vide injecté ne puisse pas en
@@ -3426,8 +3569,12 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
         : _tabControllerKey(tab, trash: _trashView);
     return ValueListenableBuilder<ZListViewState>(
       valueListenable: controller.state,
-      builder: (context, state, _) =>
-          _buildList(context, state, tabKey: tabKey),
+      builder: (context, state, _) => _buildList(
+        context,
+        state,
+        ordersInMemory: controller.ordersInMemory,
+        tabKey: tabKey,
+      ),
     );
   }
 
@@ -3488,6 +3635,8 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     return _buildList(
       context,
       state,
+      // Voie `items` : le socle ordonne toujours lui-même (`zApplyListRequest`).
+      ordersInMemory: true,
       tabKey: tab == null ? null : _tabControllerKey(tab, trash: _trashView),
     );
   }
@@ -3734,6 +3883,8 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     // ci-dessous à la vue devenue active.
     _releaseSearchedTab();
     setState(() => _trashView = value);
+    // Le tri demandé suit la vue devenue active (même règle qu'à l'onglet).
+    _followSortToActive();
     if (_search.isEmpty) return;
     final controller = _activeController;
     if (controller == null) return;

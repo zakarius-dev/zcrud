@@ -1,5 +1,6 @@
 /// Actions de ligne présentées en **menu** : la conversion des actions
-/// résolues du cœur en entrées de menu, et la tuile qui les porte.
+/// résolues du cœur en entrées de menu, le déclencheur qui les ouvre, et la
+/// tuile qui les porte.
 ///
 /// ## Où vit cette conversion, et pourquoi ici
 ///
@@ -88,6 +89,52 @@ List<ZMenuEntry> zMenuEntriesOfRowActions(
         zMenuEntryOfRowAction(context, action, disabledReason: disabledReason),
     ];
 
+/// **Déclencheur de menu** des actions d'une ligne : un bouton « plus
+/// d'actions » qui ouvre le menu des [actions], rendu par le renderer du
+/// `ZMenuScope` ambiant (repli Material sinon).
+///
+/// C'est le déclencheur de [ZRowActionsMenu] ; `ZCrudScreen` le fournit aussi
+/// au rendu de grille de données (`DynamicList.rowActionsTrigger`), qui
+/// l'héberge dans la cellule d'actions de chaque ligne : les deux voies
+/// ouvrent donc le **même** menu, avec les mêmes entrées et la même
+/// gouvernance (voir [zMenuEntriesOfRowActions]).
+///
+/// Le déclencheur porte son propre nom accessible (libellé `moreActions`) et
+/// sa cible tactile. Une liste [actions] vide ne rend rien : jamais un
+/// déclencheur qui n'ouvrirait rien.
+class ZRowActionsTrigger extends StatelessWidget {
+  /// Construit le déclencheur.
+  ///
+  /// [actions] : actions résolues de la ligne (ordre préservé), actions
+  /// inertes comprises — elles figurent au menu avec leur motif.
+  ///
+  /// [icon] : glyphe du déclencheur.
+  const ZRowActionsTrigger({
+    required this.actions,
+    this.icon = Icons.more_vert,
+    super.key,
+  });
+
+  /// Actions résolues de la ligne.
+  final List<ZResolvedRowAction> actions;
+
+  /// Glyphe du déclencheur.
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    if (actions.isEmpty) return const SizedBox.shrink();
+    return ZActionMenu(
+      key: const ValueKey<String>('zCrudRowMenuTrigger'),
+      trigger: ZMenuTrigger(
+        icon: icon,
+        semanticLabel: label(context, 'moreActions'),
+      ),
+      entries: zMenuEntriesOfRowActions(context, actions),
+    );
+  }
+}
+
 /// Tuile de ligne dont les actions sont offertes **en menu** — déclencheur
 /// visible, geste contextuel, ou les deux.
 ///
@@ -156,11 +203,7 @@ class ZRowActionsMenu extends StatelessWidget {
       content = Row(
         children: <Widget>[
           Expanded(child: child),
-          ZActionMenu(
-            key: const ValueKey<String>('zCrudRowMenuTrigger'),
-            trigger: trigger,
-            entries: entries,
-          ),
+          ZRowActionsTrigger(actions: actions, icon: triggerIcon),
         ],
       );
     }
