@@ -303,9 +303,13 @@ applicative ou backend) : il connaît alors son index et déclare
   actions déjà résolues par l'ACL en amont, mêmes libellés, même état activé,
   mêmes callbacks. Sans résolveur d'actions, le swipe reste désactivé même
   demandé.
-- La copie au long-press ne concerne ni la ligne d'en-tête ni les colonnes
-  techniques (numéro d'ordre, actions) ; un échec du presse-papiers est
-  absorbé sans toast de succès mensonger.
+- La copie au long-press vise la cellule **affichée** sous le doigt : après un
+  tri local, avec des en-têtes empilés ou sur une autre page que la première,
+  c'est le texte de cette cellule qui part au presse-papiers, jamais celui
+  d'une ligne de même rang dans l'ordre d'origine.
+- La copie au long-press ne concerne ni les lignes d'en-tête (empilées
+  comprises) ni les colonnes techniques (numéro d'ordre, actions) ; un échec
+  du presse-papiers est absorbé sans toast de succès mensonger.
 - Le message de copie utilise une clé qui n'est **pas** enregistrée dans
   `zcrud_core` : sans surcharge de libellés par l'hôte, le toast affiche le
   libellé générique « Copier ». Fournissez votre propre traduction pour un
