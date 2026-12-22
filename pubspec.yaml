@@ -250,7 +250,7 @@ melos:
   scripts:
     generate:
       description: Régénère le code (build_runner) sur chaque package annoté (no-op propre si aucun).
-      run: melos exec --depends-on build_runner -- dart run build_runner build --delete-conflicting-outputs
+      run: dart run melos exec --depends-on build_runner -- dart run build_runner build --delete-conflicting-outputs
     analyze:packages:
       description: Analyse statique de tous les packages (melos exec, par package).
       exec: dart analyze .
@@ -262,19 +262,19 @@ melos:
       run: dart analyze example
     analyze:
       description: "Analyse statique COMPLÈTE : packages (melos exec) PUIS scripts de gate PUIS example. Point d'entrée quotidien — doit couvrir tout ce que `verify` exécute, Y COMPRIS ce que `melos list` ne voit pas."
-      run: melos run analyze:packages && melos run analyze:scripts && melos run analyze:example
+      run: dart run melos run analyze:packages && dart run melos run analyze:scripts && dart run melos run analyze:example
     test:dart:
       description: Tests des packages PUR-DART (dart test ; exclut les packages Flutter).
-      run: melos exec --no-flutter --dir-exists test -- dart test
+      run: dart run melos exec --no-flutter --dir-exists test -- dart test
     test:flutter:
       description: Tests des packages FLUTTER (flutter test ; ex. zcrud_core depuis E2-7).
-      run: melos exec --flutter --dir-exists test -- flutter test
+      run: dart run melos exec --flutter --dir-exists test -- flutter test
     test:js:
       description: "Gate ES-1.2/M1 : rejoue la suite pur-Dart de zcrud_study_kernel sur plateforme JS (dart test -p node) — prouve le déterminisme web de zFnv1a32. SKIP bruyant (RC=0) si Node est absent."
       run: dart run scripts/ci/gate_web_determinism.dart
     test:
       description: Agrège les tests pur-Dart puis Flutter (route zcrud_core vers flutter test).
-      run: melos run test:dart && melos run test:flutter
+      run: dart run melos run test:dart && dart run melos run test:flutter
     gate:graph:
       description: "Gate AD-1 : acyclicité du graphe de dépendances (deps + dev + overrides)."
       run: python3 scripts/dev/graph_proof.py
@@ -308,7 +308,7 @@ melos:
     verify:
       description: "Enchaîne tous les gates de merge localement — MIROIR EXACT de la CI (.github/workflows/ci.yml exécute ce script en STEP UNIQUE : tout gate ajouté ici est en CI par construction)."
       run: |
-        melos run analyze:scripts && \
+        dart run melos run analyze:scripts && \
         dart run scripts/ci/gate_analyze_coverage.dart && \
         python3 scripts/dev/graph_proof.py && \
         dart run scripts/ci/gate_melos_divergence.dart && \
@@ -326,7 +326,7 @@ melos:
       run: dart run scripts/doc/build_api_docs.dart
     doc:site:
       description: "Construit le site Docusaurus (`website/`) après avoir régénéré la référence d'API. Exige Node ; n'est PAS un gate de merge."
-      run: melos run doc:api && dart run scripts/doc/build_site.dart
+      run: dart run melos run doc:api && dart run scripts/doc/build_site.dart
     doc:deploy:
       description: "Publie le site construit sur la branche `gh-pages` depuis le poste (aucun GitHub Actions requis — la CI est à l'arrêt). Refuse de publier un arbre sale ou une build absente."
       run: dart run scripts/doc/deploy_site.dart
