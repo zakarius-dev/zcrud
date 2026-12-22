@@ -7,7 +7,8 @@
 /// du socle la rendent telle quelle tant qu'aucun port n'est injecté —
 /// `2026-08-09T00:00:00.000` là où ce formateur affiche `dim. 9 août 2026`.
 /// Le cœur pose le seam (invariant AD-1 lui interdit `intl`) ; **cette
-/// classe est le seul endroit du graphe qui connaît `package:intl`**.
+/// classe et `ZIntlNumberDisplayFormatter`, son pendant pour les nombres,
+/// sont les seuls endroits du graphe qui connaissent `package:intl`**.
 ///
 /// ## Aucun libellé n'est écrit ici
 ///

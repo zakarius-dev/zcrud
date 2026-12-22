@@ -23,6 +23,13 @@
 /// pour qu'un hôte qui n'a besoin que des champs téléphone/pays n'ait pas à
 /// payer le poids des données de locale CLDR.
 ///
+/// **Formatage des nombres** : [ZIntlNumberDisplayFormatter], implémentation
+/// `intl` du port d'affichage des nombres de `zcrud_core` (groupement des
+/// milliers et séparateur décimal selon la locale), est exportée ici. Elle
+/// s'injecte en une ligne à la racine de l'hôte :
+/// `ZcrudScope(numberDisplayFormatter: const ZIntlNumberDisplayFormatter())`.
+/// Sa signature ne porte aucun type `intl`.
+///
 /// API publique = ce barrel ; implémentation sous `lib/src/`.
 library;
 
@@ -43,6 +50,8 @@ export 'src/domain/z_subdivision.dart';
 export 'src/presentation/z_address_field_widget.dart';
 export 'src/presentation/z_country_field_widget.dart';
 export 'src/presentation/z_currency_field_widget.dart';
+export 'src/presentation/z_intl_number_formatter.dart'
+    show ZIntlNumberDisplayFormatter;
 export 'src/presentation/z_national_phone_message.dart';
 export 'src/presentation/z_phone_field_widget.dart';
 export 'src/presentation/z_state_field_widget.dart';

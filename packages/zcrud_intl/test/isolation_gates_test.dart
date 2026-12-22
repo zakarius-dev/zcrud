@@ -50,16 +50,20 @@ const _bannedHeavyLibs = <String>[
 /// servis par des **assets JSON bundlés**, et cette règle est INCHANGÉE.
 ///
 /// `intl` entre ici pour un besoin que ces assets ne couvrent pas : le
-/// FORMATAGE localisé des dates (`ZDateDisplayFormatter` de `zcrud_core`). Les
-/// noms de mois/jours sont des **données de locale CLDR** ; les écrire dans le
-/// paquet violerait FR-26. Trois garde-fous compensent l'ouverture :
+/// FORMATAGE localisé des dates et des nombres (ports `ZDateDisplayFormatter`
+/// et `ZNumberDisplayFormatter` de `zcrud_core`). Noms de mois/jours,
+/// groupement des milliers et séparateur décimal sont des **données de locale
+/// CLDR** ; les écrire dans le paquet violerait FR-26. Trois garde-fous
+/// compensent l'ouverture :
 ///  1. `zcrud_core` reste interdit d'`intl` — assertion ci-dessous inchangée,
 ///     elle porte toujours [_bannedHeavyLibs] au complet ;
-///  2. `intl` est CONFINÉ à `z_intl_date_formatter.dart` (garde de confinement
-///     dans `z_intl_date_formatter_test.dart`, patron `phone_numbers_parser`) ;
+///  2. `intl` est CONFINÉ aux deux formateurs, `z_intl_date_formatter.dart` et
+///     `z_intl_number_formatter.dart` (garde G17 dans
+///     `z_intl_date_formatter_test.dart`, patron `phone_numbers_parser`) ;
 ///  3. le barrel principal n'expose toujours AUCUN symbole `intl` — assertion
-///     ci-dessous inchangée (le formateur est servi par un point d'entrée
-///     séparé, `lib/date_formatter.dart`).
+///     ci-dessous inchangée. Le formateur de dates est servi par un point
+///     d'entrée séparé (`lib/date_formatter.dart`) ; celui des nombres est
+///     exporté par le barrel, sans aucun type `intl` dans sa signature.
 const _bannedHeavyLibsInIntl = <String>[
   'money2',
   'currency_picker',
