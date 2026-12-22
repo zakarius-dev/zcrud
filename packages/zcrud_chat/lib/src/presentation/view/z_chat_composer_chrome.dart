@@ -38,6 +38,7 @@ library;
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -434,59 +435,123 @@ class ZChatComposerSendTarget extends StatelessWidget {
   final ZChatComposerSendState state;
 
   @override
-  Widget build(BuildContext context) {
-    final ZChatComposerChromeStyle style = zChatComposerChromeOf(
-      context,
-      chrome: chrome,
-    );
-    // Reduce Motion : la transition devient instantanée — l'état final est
-    // identique, seule l'animation disparaît (invariant AD-13).
-    final bool reduceMotion =
-        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    return ValueListenableBuilder<bool>(
-      // La tranche granulaire : elle ne signale qu'aux transitions
-      // vide ↔ non vide — jamais à chaque frappe (invariant AD-2).
-      valueListenable: slot.controller.canSend,
-      builder: (BuildContext context, bool canSend, Widget? glyph) => Semantics(
-        button: true,
-        enabled: canSend,
-        label: zChatLabel(context, state.labelKey),
-        excludeSemantics: true,
-        onTap: slot.submit,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          // Le refus d'une saisie vide reste celui de `send()` — `submit` est
-          // sans effet dans ce cas, jamais un second garde-fou divergent.
-          onTap: slot.submit,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minWidth: style.sendTargetSize,
-              minHeight: style.sendTargetSize,
-            ),
-            child: Align(
-              // Invariant AD-13 : alignement directionnel.
-              alignment: AlignmentDirectional.center,
-              widthFactor: 1,
-              heightFactor: 1,
-              child: Padding(
-                padding: ZChatComposerReference.sendPadding,
-                child: AnimatedScale(
-                  scale: canSend ? style.sendScaleActive : style.sendScaleIdle,
-                  duration: reduceMotion
-                      ? Duration.zero
-                      : style.sendScaleDuration,
-                  child: glyph,
-                ),
+  Widget build(BuildContext context) => _zChatSendTargetBody(
+    context,
+    enabled: slot.controller.canSend,
+    onSubmit: slot.submit,
+    state: state,
+    chrome: chrome,
+    child: child,
+  );
+}
+
+/// Cible d'envoi **sans contrôleur de conversation** : la même géométrie, la
+/// même échelle et la même sémantique que [ZChatComposerSendTarget], pilotées
+/// par deux valeurs de l'appelant.
+///
+/// C'est la cible de `ZChatPromptField`. Un hôte qui assemble sa propre zone
+/// de saisie hors conversation la monte de la même façon.
+class ZChatPromptSendTarget extends StatelessWidget {
+  /// Construit la cible.
+  const ZChatPromptSendTarget({
+    required this.enabled,
+    required this.onSubmit,
+    required this.child,
+    this.chrome,
+    this.state = ZChatComposerSendState.idle,
+    super.key,
+  });
+
+  /// « Il y a quelque chose à envoyer » : pilote l'échelle du glyphe et
+  /// l'état annoncé. Ne doit notifier qu'aux bascules, jamais à chaque
+  /// frappe.
+  final ValueListenable<bool> enabled;
+
+  /// Appelé au toucher. Le refus d'une saisie vide appartient à l'appelant :
+  /// la cible appelle toujours, exactement comme la touche « valider ».
+  final VoidCallback onSubmit;
+
+  /// Le glyphe de l'hôte.
+  final Widget child;
+
+  /// Réglage de chrome — `null` signifie jetons puis référence.
+  final ZChatComposerChrome? chrome;
+
+  /// Ce que l'affordance annonce. Gouverne l'étiquette, pas le geste.
+  final ZChatComposerSendState state;
+
+  @override
+  Widget build(BuildContext context) => _zChatSendTargetBody(
+    context,
+    enabled: enabled,
+    onSubmit: onSubmit,
+    state: state,
+    chrome: chrome,
+    child: child,
+  );
+}
+
+/// Le corps commun des deux cibles d'envoi : une seule géométrie, une seule
+/// animation, une seule sémantique — quel que soit ce qui les pilote.
+Widget _zChatSendTargetBody(
+  BuildContext context, {
+  required ValueListenable<bool> enabled,
+  required VoidCallback onSubmit,
+  required ZChatComposerSendState state,
+  required ZChatComposerChrome? chrome,
+  required Widget child,
+}) {
+  final ZChatComposerChromeStyle style = zChatComposerChromeOf(
+    context,
+    chrome: chrome,
+  );
+  // Reduce Motion : la transition devient instantanée — l'état final est
+  // identique, seule l'animation disparaît (invariant AD-13).
+  final bool reduceMotion =
+      MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+  return ValueListenableBuilder<bool>(
+    // La tranche granulaire : elle ne signale qu'aux transitions
+    // vide ↔ non vide — jamais à chaque frappe (invariant AD-2).
+    valueListenable: enabled,
+    builder: (BuildContext context, bool canSend, Widget? glyph) => Semantics(
+      button: true,
+      enabled: canSend,
+      label: zChatLabel(context, state.labelKey),
+      excludeSemantics: true,
+      onTap: onSubmit,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        // Le refus d'une saisie vide reste celui de `send()` — `submit` est
+        // sans effet dans ce cas, jamais un second garde-fou divergent.
+        onTap: onSubmit,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: style.sendTargetSize,
+            minHeight: style.sendTargetSize,
+          ),
+          child: Align(
+            // Invariant AD-13 : alignement directionnel.
+            alignment: AlignmentDirectional.center,
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Padding(
+              padding: ZChatComposerReference.sendPadding,
+              child: AnimatedScale(
+                scale: canSend ? style.sendScaleActive : style.sendScaleIdle,
+                duration: reduceMotion
+                    ? Duration.zero
+                    : style.sendScaleDuration,
+                child: glyph,
               ),
             ),
           ),
         ),
       ),
-      // Construit UNE fois : la transition d'échelle ne reconstruit pas le
-      // glyphe de l'hôte.
-      child: child,
-    );
-  }
+    ),
+    // Construit UNE fois : la transition d'échelle ne reconstruit pas le
+    // glyphe de l'hôte.
+    child: child,
+  );
 }
 
 /// Le placeholder animé, porté en widget pur — à monter dans le créneau

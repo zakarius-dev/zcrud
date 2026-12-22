@@ -238,7 +238,9 @@ void main() {
               'à chaque frappe. La tranche du contrôleur est STABLE et lui '
               'appartient. Sites : $sites');
       // Non-vacuité : le composer LIE bien une tranche existante.
-      expect(lines.join('\n'), contains('controller: controller.composer'),
+      // Le champ reçoit la tranche du contrôleur de conversation au point de
+      // montage ; il ne connaît qu'elle, et la lie telle quelle.
+      expect(lines.join('\n'), contains('composer: widget.controller.composer'),
           reason: '🔴 GARDE VACUELLE : le champ ne lie plus la tranche du '
               'contrôleur — la garde ci-dessus passerait sur un composer qui '
               'n\'affiche rien.');

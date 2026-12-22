@@ -475,42 +475,40 @@ class _ZChatComposerPickerTriggerState
             child: const ExcludeSemantics(child: SizedBox.expand()),
           ),
         ),
-        Positioned.fill(
-          child: ZChatClampShift(
-            link: _link,
-            // Le menu s'ouvre AU-DESSUS du déclencheur, ancré côté DÉBUT
-            // (le `+` vit en tête de bande). Le recentrage déplace la boîte
-            // suiveuse, pas son contenu : un tap reste sur l'entrée.
-            targetAnchor: AlignmentDirectional.topStart.resolve(direction),
-            followerAnchor: AlignmentDirectional.bottomStart.resolve(direction),
-            child: Align(
-              alignment: AlignmentDirectional.bottomStart.resolve(direction),
-              child:
-                  widget.menuBuilder?.call(context, _close) ??
-                  ZChatMenuSurface(
-                    child: Focus(
-                      focusNode: _menuFocus,
-                      child: Semantics(
-                        container: true,
-                        explicitChildNodes: true,
-                        label: zChatLabel(
-                          context,
-                          kZChatLabelAttachmentPickers,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            for (final ZChatComposerPickerAction a
-                                in widget.actions)
-                              _item(context, a, gap),
-                          ],
-                        ),
-                      ),
+        // La boîte suiveuse EST le menu (enfant non positionné : contraintes
+        // lâches, donc à la taille du menu). Une boîte suiveuse plein écran,
+        // ancrée par son bas au haut du déclencheur, sortirait par le haut :
+        // le recalage la redescendrait de tout ce débordement et le menu,
+        // posé en bas de cette boîte, finirait en bas de l'écran — sur la
+        // zone de saisie.
+        ZChatClampShift(
+          link: _link,
+          // Le menu s'ouvre AU-DESSUS du déclencheur, ancré côté DÉBUT
+          // (le `+` vit en tête de bande). Le recentrage déplace la boîte
+          // suiveuse, pas son contenu : un tap reste sur l'entrée.
+          targetAnchor: AlignmentDirectional.topStart.resolve(direction),
+          followerAnchor: AlignmentDirectional.bottomStart.resolve(direction),
+          child:
+              widget.menuBuilder?.call(context, _close) ??
+              ZChatMenuSurface(
+                child: Focus(
+                  focusNode: _menuFocus,
+                  child: Semantics(
+                    container: true,
+                    explicitChildNodes: true,
+                    label: zChatLabel(context, kZChatLabelAttachmentPickers),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        for (final ZChatComposerPickerAction a
+                            in widget.actions)
+                          _item(context, a, gap),
+                      ],
                     ),
                   ),
-            ),
-          ),
+                ),
+              ),
         ),
       ],
     );

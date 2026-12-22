@@ -64,10 +64,12 @@ class ZChatConversationView extends StatelessWidget {
   const ZChatConversationView({
     required this.controller,
     this.collapsedMaxHeight,
+    this.summaryDetail,
     this.padding,
     this.reverse = false,
     this.scrollController,
     this.emptyBuilder,
+    this.footerBuilder,
     this.identityBuilder,
     this.thinkingBuilder,
     this.onCitationTap,
@@ -86,6 +88,11 @@ class ZChatConversationView extends StatelessWidget {
   /// [ZChatMessageTile]).
   final double? collapsedMaxHeight;
 
+  /// Présentation « résumé puis détail » des tuiles. `null` — le défaut —
+  /// rend tous les blocs de chaque message dans leur ordre (cf.
+  /// [ZChatMessageTile.summaryDetail]).
+  final ZChatSummaryDetail? summaryDetail;
+
   /// Marge directionnelle de la liste (invariant AD-13).
   final EdgeInsetsDirectional? padding;
 
@@ -100,6 +107,23 @@ class ZChatConversationView extends StatelessWidget {
 
   /// Rendu lorsque le fil et les tours en cours sont vides. `null` : liste vide.
   final WidgetBuilder? emptyBuilder;
+
+  /// Contenu d'hôte posé **dans le fil, après le dernier message** : il
+  /// défile avec la conversation et suit son ancrage ([reverse] compris).
+  ///
+  /// C'est la place d'un **tour local** — une question que l'hôte affiche
+  /// sans l'envoyer, suivie de ce qu'il veut montrer à la place d'une réponse
+  /// (aperçu masqué par [ZChatObscuredPreview], choix, invitation). Rien de ce
+  /// qui est rendu ici n'entre dans le fil du contrôleur : ni requête, ni
+  /// flux, ni persistance, ni historique transmis au modèle. Pour une question
+  /// rendue comme les autres, monter un [ZChatMessageTile] sur un message
+  /// d'utilisateur construit par l'hôte.
+  ///
+  /// `null` — le défaut — laisse la liste strictement inchangée. Fourni, le
+  /// fil n'est plus considéré comme vide : [emptyBuilder] n'est pas appelé.
+  /// Une coquille tierce construit sa propre liste : ce créneau ne la
+  /// traverse pas.
+  final WidgetBuilder? footerBuilder;
 
   /// Créneau d'identité par message — relayé tel quel à la fabrique de tuile
   /// unique ([_ZChatList._tile]). `null` (défaut) donne un rendu strictement
@@ -166,10 +190,12 @@ class ZChatConversationView extends StatelessWidget {
                               id: at,
                         },
                         collapsedMaxHeight: collapsedMaxHeight,
+                        summaryDetail: summaryDetail,
                         padding: padding ?? theme.formPadding,
                         reverse: reverse,
                         scrollController: scrollController,
                         emptyBuilder: emptyBuilder,
+                        footerBuilder: footerBuilder,
                         identityBuilder: identityBuilder,
                         thinkingBuilder: thinkingBuilder,
                         onCitationTap: onCitationTap,
@@ -230,10 +256,12 @@ class _ZChatList extends StatelessWidget {
     required this.activeRequestIds,
     required this.streamAnchors,
     required this.collapsedMaxHeight,
+    required this.summaryDetail,
     required this.padding,
     required this.reverse,
     required this.scrollController,
     required this.emptyBuilder,
+    required this.footerBuilder,
     required this.identityBuilder,
     required this.thinkingBuilder,
     required this.onCitationTap,
@@ -249,10 +277,12 @@ class _ZChatList extends StatelessWidget {
   /// Index d'insertion des tours ancrés, dans [messages].
   final Map<String, int> streamAnchors;
   final double? collapsedMaxHeight;
+  final ZChatSummaryDetail? summaryDetail;
   final EdgeInsetsDirectional padding;
   final bool reverse;
   final ScrollController? scrollController;
   final WidgetBuilder? emptyBuilder;
+  final WidgetBuilder? footerBuilder;
   final ZChatMessageSlotBuilder? identityBuilder;
   final ZChatMessageSlotBuilder? thinkingBuilder;
   final ZChatCitationTap? onCitationTap;
@@ -280,6 +310,7 @@ class _ZChatList extends StatelessWidget {
         key: ValueKey<String>(message.id ?? 'msg#$messageIndex'),
         message: message,
         collapsedMaxHeight: collapsedMaxHeight,
+        summaryDetail: summaryDetail,
         // Les créneaux traversent la fabrique unique : une coquille tierce
         // qui rappelle `itemBuilder` les obtient donc aussi, sans rien
         // savoir d'eux. C'est ce qui rend la non-divergence structurelle :
@@ -345,7 +376,12 @@ class _ZChatList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (messages.isEmpty && activeRequestIds.isEmpty && emptyBuilder != null) {
+    final WidgetBuilder? footer = footerBuilder;
+    // Un pied de fil est du contenu : avec lui, le fil n'est pas vide.
+    if (messages.isEmpty &&
+        activeRequestIds.isEmpty &&
+        emptyBuilder != null &&
+        footer == null) {
       return emptyBuilder!(context);
     }
     final List<ZChatShellSlot> slots = zChatThreadSlots(
@@ -372,9 +408,15 @@ class _ZChatList extends StatelessWidget {
       controller: scrollController,
       padding: padding,
       reverse: reverse,
-      itemCount: request.itemCount,
+      // Le pied de fil est le DERNIER élément du dialogue : un élément de
+      // plus, après les messages et les tours en cours.
+      itemCount: request.itemCount + (footer == null ? 0 : 1),
       itemBuilder: (BuildContext context, int visual) {
-        final int index = reverse ? request.itemCount - 1 - visual : visual;
+        final int count = request.itemCount + (footer == null ? 0 : 1);
+        final int index = reverse ? count - 1 - visual : visual;
+        if (footer != null && index == request.itemCount) {
+          return footer(context);
+        }
         return _tile(context, slots, index);
       },
     );
@@ -498,11 +540,15 @@ class _ZStreamingTile extends StatelessWidget {
             ),
           );
         }
+        // Le MÊME interligne que la tuile établie : sans lui, une réponse de
+        // N blocs grandirait de (N − 1) interlignes au cadre où elle se règle.
+        final double gap = zChatBlockGap(ZcrudTheme.of(context));
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            for (int i = 0; i < blocks.length; i++)
+            for (int i = 0; i < blocks.length; i++) ...<Widget>[
+              if (i > 0) SizedBox(height: gap),
               ZChatBlockView(
                 request: ZChatBlockRenderRequest(
                   block: blocks[i],
@@ -513,6 +559,7 @@ class _ZStreamingTile extends StatelessWidget {
                       : (int index) => cite(ghost, index),
                 ),
               ),
+            ],
           ],
         );
       },

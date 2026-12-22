@@ -63,6 +63,63 @@ const double kZChatMinTapTarget = 48.0;
 /// afficherait un « Afficher plus » sans rien à déplier.
 const double _kOverflowEpsilon = 0.5;
 
+/// Présentation « résumé puis détail » d'un message.
+///
+/// L'hôte désigne, pour chaque message, le bloc qui en est le **résumé**
+/// ([summaryBlockOf]). La tuile rend ce bloc **en tête**, où qu'il soit dans
+/// le message, puis un bouton ; les autres blocs ne sont montés qu'une fois
+/// le détail déplié, dans leur ordre d'origine. Replié, ils n'occupent rien :
+/// ni espacement, ni nœud pour un lecteur d'écran.
+///
+/// Un message pour lequel [summaryBlockOf] rend `null`, ou un index hors du
+/// message, est rendu normalement — tous ses blocs, dans leur ordre. Il en va
+/// de même d'un message d'un seul bloc : il n'y a aucun détail à déplier.
+///
+/// ```dart
+/// ZChatConversationView(
+///   controller: controller,
+///   summaryDetail: ZChatSummaryDetail(
+///     summaryBlockOf: (message) {
+///       final i = message.contentBlocks.indexWhere(isAnswerCards);
+///       return i < 0 ? null : i;
+///     },
+///     detailLabel: 'Texte complet',
+///   ),
+/// )
+/// ```
+@immutable
+class ZChatSummaryDetail {
+  /// Construit la présentation.
+  const ZChatSummaryDetail({
+    required this.summaryBlockOf,
+    this.detailLabel,
+    this.hideDetailLabel,
+    this.controllerOf,
+    this.initiallyExpanded = false,
+  });
+
+  /// Index, dans `message.contentBlocks`, du bloc de résumé — ou `null` pour
+  /// un message à rendre normalement.
+  final int? Function(ZChatMessage message) summaryBlockOf;
+
+  /// Libellé du bouton quand le détail est replié, déjà localisé. `null`
+  /// signifie le libellé `zchat.showDetail`.
+  final String? detailLabel;
+
+  /// Libellé du bouton quand le détail est déplié, déjà localisé. `null`
+  /// signifie le libellé `zchat.hideDetail`.
+  final String? hideDetailLabel;
+
+  /// Pilote d'hôte du dépli d'un message, ou `null` pour un état tenu par la
+  /// tuile. Le contrôleur rendu doit être possédé hors de `build`, comme
+  /// celui de [ZChatMessageTile.expandController].
+  final ZToggleController? Function(ZChatMessage message)? controllerOf;
+
+  /// État de départ du détail quand la tuile le tient elle-même. Défaut
+  /// `false` : replié.
+  final bool initiallyExpanded;
+}
+
 /// Rend un message : ses blocs, et — si l'hôte a fixé une hauteur repliée — un
 /// dépli **inline**.
 class ZChatMessageTile extends StatefulWidget {
@@ -78,11 +135,19 @@ class ZChatMessageTile extends StatefulWidget {
     this.onCitationTap,
     this.shell,
     this.topic,
+    this.summaryDetail,
     super.key,
   });
 
   /// Le message rendu.
   final ZChatMessage message;
+
+  /// Présentation « résumé puis détail ». `null` — le défaut — rend tous les
+  /// blocs du message dans leur ordre.
+  ///
+  /// Indépendante de [collapsedMaxHeight] : les deux se cumulent, le repli par
+  /// hauteur s'appliquant à ce que la présentation montre.
+  final ZChatSummaryDetail? summaryDetail;
 
   /// Hauteur maximale à l'état replié. `null` signifie aucun repli, aucun
   /// bouton (le comportement par défaut est le message entier : on ne
@@ -207,11 +272,22 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
   /// afficherait « Afficher plus » sans rien avoir à déplier.
   final ValueNotifier<bool> _overflowed = ValueNotifier<bool>(false);
 
+  /// Dépli du DÉTAIL en présentation « résumé puis détail » — même liaison
+  /// que [_expanded] : état interne par défaut, contrôleur de l'hôte sinon.
+  late final ZDisplayStateBinding<bool> _detail;
+
+  ZToggleController? get _detailController =>
+      widget.summaryDetail?.controllerOf?.call(widget.message);
+
   @override
   void initState() {
     super.initState();
     _expanded = ZDisplayStateBinding<bool>(consumer: this, initialValue: false)
       ..bind(widget.expandController);
+    _detail = ZDisplayStateBinding<bool>(
+      consumer: this,
+      initialValue: widget.summaryDetail?.initiallyExpanded ?? false,
+    )..bind(_detailController);
   }
 
   @override
@@ -220,6 +296,7 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
     // L'hôte a le droit de changer (ou de retirer) son pilote — sans quoi la
     // tuile resterait branchée sur l'ancien, muette pour le nouveau.
     _expanded.bind(widget.expandController);
+    _detail.bind(_detailController);
   }
 
   @override
@@ -227,6 +304,7 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
     // La liaison ne dispose jamais le contrôleur de l'hôte : il ne nous
     // appartient pas (son propriétaire est un `State` de l'hôte).
     _expanded.dispose();
+    _detail.dispose();
     _overflowed.dispose();
     super.dispose();
   }
@@ -234,15 +312,18 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
   @override
   Widget build(BuildContext context) {
     final ZcrudTheme theme = ZcrudTheme.of(context);
-    final Widget content = _announced(
-      context,
-      _ZBlocks(
-        message: widget.message,
-        isStreaming: widget.isStreaming,
-        theme: theme,
-        onCitationTap: widget.onCitationTap,
-      ),
-    );
+    final int? summaryIndex = _summaryIndex();
+    final Widget content = summaryIndex == null
+        ? _announced(
+            context,
+            _ZBlocks(
+              message: widget.message,
+              isStreaming: widget.isStreaming,
+              theme: theme,
+              onCitationTap: widget.onCitationTap,
+            ),
+          )
+        : _summaryThenDetail(context, theme, summaryIndex);
 
     // Deux déclarations INDÉPENDANTES, deux effets séparés : la coquille
     // amène la carte, son filet et le style du bouton de dépli ; le sujet du
@@ -497,6 +578,84 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
   }
 
   /// Le cœur repliable.
+  /// Index du bloc de résumé, ou `null` quand le message se rend normalement :
+  /// pas de présentation déclarée, aucun résumé désigné, index hors du
+  /// message, ou message d'un seul bloc (rien à déplier). Une réponse encore
+  /// en cours se rend dans l'ordre d'arrivée.
+  int? _summaryIndex() {
+    final ZChatSummaryDetail? presentation = widget.summaryDetail;
+    if (presentation == null || widget.isStreaming) return null;
+    final int count = widget.message.contentBlocks.length;
+    if (count < 2) return null;
+    final int? index = presentation.summaryBlockOf(widget.message);
+    if (index == null || index < 0 || index >= count) return null;
+    return index;
+  }
+
+  /// Le résumé en tête, le bouton, puis — déplié — les autres blocs dans leur
+  /// ordre d'origine.
+  Widget _summaryThenDetail(
+    BuildContext context,
+    ZcrudTheme theme,
+    int summaryIndex,
+  ) {
+    final ZChatSummaryDetail presentation = widget.summaryDetail!;
+    final List<ZContentBlock> blocks = widget.message.contentBlocks;
+    final List<int> others = <int>[
+      for (int i = 0; i < blocks.length; i++)
+        if (i != summaryIndex) i,
+    ];
+    final Widget summary = _announced(
+      context,
+      _ZBlocks(
+        message: widget.message,
+        isStreaming: widget.isStreaming,
+        theme: theme,
+        onCitationTap: widget.onCitationTap,
+        indices: <int>[summaryIndex],
+      ),
+      blocks: <ZContentBlock>[blocks[summaryIndex]],
+    );
+    return ValueListenableBuilder<bool>(
+      valueListenable: _detail.listenable,
+      // Le résumé est passé en `child` : déplier le détail ne le reconstruit
+      // pas (invariant AD-2).
+      child: summary,
+      builder: (BuildContext context, bool shown, Widget? child) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          child!,
+          // Hors du nœud d'annonce du résumé : sa sémantique de bouton reste
+          // intacte.
+          _ZToggleButton(
+            expanded: shown,
+            label: shown
+                ? (presentation.hideDetailLabel ??
+                      zChatLabel(context, kZChatLabelHideDetail))
+                : (presentation.detailLabel ??
+                      zChatLabel(context, kZChatLabelShowDetail)),
+            onToggle: () => _detail.value = !_detail.value,
+          ),
+          // Replié : les autres blocs ne sont PAS montés — ni espacement, ni
+          // nœud sémantique.
+          if (shown)
+            _announced(
+              context,
+              _ZBlocks(
+                message: widget.message,
+                isStreaming: widget.isStreaming,
+                theme: theme,
+                onCitationTap: widget.onCitationTap,
+                indices: others,
+              ),
+              blocks: <ZContentBlock>[for (final int i in others) blocks[i]],
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _collapsible(
     Widget content,
     double maxHeight,
@@ -563,10 +722,16 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
   /// `ZChatAccessibleTextScope(announce: false)`.
   ///
   /// Un résumé vide signifie aucun nœud : on n'insère pas un conteneur muet.
-  Widget _announced(BuildContext context, Widget child) {
+  Widget _announced(
+    BuildContext context,
+    Widget child, {
+    List<ZContentBlock>? blocks,
+  }) {
     if (!ZChatAccessibleTextScope.announceOf(context)) return child;
     final String summary = zChatAccessibleTextOf(
-      widget.message.contentBlocks,
+      // Seuls les blocs RENDUS sous ce nœud sont annoncés : un détail replié
+      // ne se lit pas.
+      blocks ?? widget.message.contentBlocks,
       resolver: (ZContentBlock b) => _resolve(context, b),
     );
     if (summary.trim().isEmpty) return child;
@@ -612,6 +777,14 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
   }
 }
 
+/// Interligne entre deux blocs consécutifs d'un même message.
+///
+/// La tuile d'un message établi et celle d'une réponse en cours le lisent
+/// toutes les deux ici : une réponse garde donc la même hauteur quand elle se
+/// règle. Une coquille tierce qui empile elle-même les blocs d'un message s'en
+/// sert pour rester alignée sur le rendu par défaut.
+double zChatBlockGap(ZcrudTheme theme) => theme.gapM;
+
 /// Les blocs du message, empilés.
 class _ZBlocks extends StatelessWidget {
   const _ZBlocks({
@@ -619,6 +792,7 @@ class _ZBlocks extends StatelessWidget {
     required this.isStreaming,
     required this.theme,
     required this.onCitationTap,
+    this.indices,
   });
 
   final ZChatMessage message;
@@ -626,15 +800,23 @@ class _ZBlocks extends StatelessWidget {
   final ZcrudTheme theme;
   final void Function(int index)? onCitationTap;
 
+  /// Les blocs à rendre, par index dans le message et dans l'ordre du rendu.
+  /// `null` signifie tous les blocs, dans leur ordre.
+  final List<int>? indices;
+
   @override
   Widget build(BuildContext context) {
     final List<ZContentBlock> blocks = message.contentBlocks;
+    final List<int> shown =
+        indices ?? <int>[for (int i = 0; i < blocks.length; i++) i];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        for (int i = 0; i < blocks.length; i++) ...<Widget>[
-          if (i > 0) SizedBox(height: theme.gapM),
+        // La clé et l'index transmis au rendu restent ceux du bloc DANS LE
+        // MESSAGE, quelle que soit sa place à l'écran.
+        for (final int i in shown) ...<Widget>[
+          if (i != shown.first) SizedBox(height: zChatBlockGap(theme)),
           ZChatBlockView(
             // Clé STABLE par position : le dépli ou l'arrivée d'un bloc ne
             // détruit pas l'état des blocs déjà montés.
@@ -666,20 +848,27 @@ class _ZToggleButton extends StatelessWidget {
     required this.expanded,
     required this.onToggle,
     this.style,
+    this.label,
   });
 
   final bool expanded;
   final VoidCallback onToggle;
+
+  /// Libellé résolu par l'appelant. `null` signifie « afficher plus » /
+  /// « afficher moins », le libellé du repli par hauteur.
+  final String? label;
 
   /// La coquille résolue, ou `null` — l'interrupteur entre les deux rendus.
   final ZChatTileShellStyle? style;
 
   @override
   Widget build(BuildContext context) {
-    final String text = zChatLabel(
-      context,
-      expanded ? kZChatLabelShowLess : kZChatLabelShowMore,
-    );
+    final String text =
+        label ??
+        zChatLabel(
+          context,
+          expanded ? kZChatLabelShowLess : kZChatLabelShowMore,
+        );
     final ZChatTileShellStyle? s = style;
     final Widget target = s == null
         ? ConstrainedBox(

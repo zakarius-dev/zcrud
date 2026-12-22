@@ -3,6 +3,13 @@
 Toutes les modifications notables de `zcrud_core` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.62.0 — 2026-12-22
+
+### Ajouté
+
+- `ZcrudScope.loadingIndicatorBuilder`, `ZLoadingIndicator`, `ZLoadingIndicatorBuilder` et `ZLoadingIndicatorSize` : l'application déclare une fois son indicateur de chargement, en gabarit `page` ou `inline`. `ZSubmitButton`, `ZAppFileField` (résolution d'une référence, envoi en cours) et `DynamicList` en chargement le rendent. Sans constructeur déclaré, le cercle Material est rendu à la même géométrie qu'avant.
+- `ZTextInput` : champ texte autonome, au style des champs de formulaire, utilisable sans `ZFormController` ni `ZFieldSpec` ni `ZcrudScope`. `maxLength` avec compteur « n / max », `autofocus`, `onChanged`, `onSubmitted`, libellé, indice, texte d'aide et d'erreur.
+
 ## 3.61.0 — 2026-10-25
 
 ### Corrigé

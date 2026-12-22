@@ -31,6 +31,7 @@ import '../../domain/edition/z_field_spec.dart';
 import '../../domain/ports/z_acl.dart';
 import '../edition/z_orphan_choice.dart';
 import '../l10n/z_localizations.dart';
+import '../z_loading_indicator.dart';
 import '../z_scope_error.dart';
 import '../zcrud_scope.dart';
 import 'z_list_column.dart';
@@ -432,7 +433,7 @@ class _ZListLoadingView extends StatelessWidget {
       liveRegion: true,
       container: true,
       label: label(context, 'list.loading'),
-      child: const Center(child: CircularProgressIndicator()),
+      child: const Center(child: ZLoadingIndicator()),
     );
   }
 }

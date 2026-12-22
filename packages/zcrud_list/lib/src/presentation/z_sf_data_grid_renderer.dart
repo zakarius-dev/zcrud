@@ -959,7 +959,7 @@ class _ZAutoLoadMoreViewState extends State<_ZAutoLoadMoreView> {
             child: const SizedBox(
               height: _kMinRowHeight,
               width: double.infinity,
-              child: Center(child: CircularProgressIndicator()),
+              child: Center(child: ZLoadingIndicator()),
             ),
           );
         }

@@ -33,6 +33,7 @@ import 'theme/z_color_key_resolver.dart';
 import 'theme/z_gradient_resolver.dart';
 import 'theme/z_theme.dart';
 import 'z_dependency_resolver.dart';
+import 'z_loading_indicator.dart';
 import 'z_rich_text_renderer.dart';
 import 'z_scope_error.dart';
 
@@ -125,6 +126,7 @@ class ZcrudScope extends InheritedTheme {
     this.numberDisplayFormatter,
     this.defaultTextConfig,
     this.readOnlyFieldsAsCards,
+    this.loadingIndicatorBuilder,
     super.key,
   });
 
@@ -368,6 +370,17 @@ class ZcrudScope extends InheritedTheme {
   /// son rendu `readOnly` existant dans les deux réglages.
   final bool? readOnlyFieldsAsCards;
 
+  /// Indicateur de chargement de l'application (défaut `null` ⇒ cercle
+  /// Material).
+  ///
+  /// Consulté par `ZLoadingIndicator`, donc par tout widget zcrud qui signale
+  /// une attente indéterminée : bouton de soumission, envoi d'un fichier, liste
+  /// en chargement, état « chargement » d'une page. Le constructeur reçoit le
+  /// gabarit demandé (`ZLoadingIndicatorSize.page` ou `.inline`) et rend un
+  /// widget purement visuel ; l'annonce aux lecteurs d'écran reste portée par
+  /// le widget appelant.
+  final ZLoadingIndicatorBuilder? loadingIndicatorBuilder;
+
   /// Dérive un nouveau scope à partir de celui-ci en ne remplaçant que les
   /// seams nommés.
   ///
@@ -422,6 +435,7 @@ class ZcrudScope extends InheritedTheme {
     Object? numberDisplayFormatter = _zScopeUndefined,
     Object? defaultTextConfig = _zScopeUndefined,
     Object? readOnlyFieldsAsCards = _zScopeUndefined,
+    Object? loadingIndicatorBuilder = _zScopeUndefined,
   }) =>
       ZcrudScope(
         key: key,
@@ -504,6 +518,10 @@ class ZcrudScope extends InheritedTheme {
             identical(readOnlyFieldsAsCards, _zScopeUndefined)
                 ? this.readOnlyFieldsAsCards
                 : readOnlyFieldsAsCards as bool?,
+        loadingIndicatorBuilder:
+            identical(loadingIndicatorBuilder, _zScopeUndefined)
+                ? this.loadingIndicatorBuilder
+                : loadingIndicatorBuilder as ZLoadingIndicatorBuilder?,
         child: child,
       );
 
@@ -559,6 +577,7 @@ class ZcrudScope extends InheritedTheme {
     Object? numberDisplayFormatter = _zScopeUndefined,
     Object? defaultTextConfig = _zScopeUndefined,
     Object? readOnlyFieldsAsCards = _zScopeUndefined,
+    Object? loadingIndicatorBuilder = _zScopeUndefined,
   }) {
     final ZcrudScope base = maybeOf(context) ?? ZcrudScope(child: child);
     return base.copyWith(
@@ -589,6 +608,7 @@ class ZcrudScope extends InheritedTheme {
       numberDisplayFormatter: numberDisplayFormatter,
       defaultTextConfig: defaultTextConfig,
       readOnlyFieldsAsCards: readOnlyFieldsAsCards,
+      loadingIndicatorBuilder: loadingIndicatorBuilder,
       child: child,
     );
   }
@@ -667,5 +687,6 @@ class ZcrudScope extends InheritedTheme {
       // ne remonte pas les champs déjà montés (leur mode est arrêté), mais un
       // dépendant qui la lit dans un `build` doit se reconstruire — et la
       // garde de parité exige que tout paramètre déclaré participe.
-      readOnlyFieldsAsCards != oldWidget.readOnlyFieldsAsCards;
+      readOnlyFieldsAsCards != oldWidget.readOnlyFieldsAsCards ||
+      !identical(loadingIndicatorBuilder, oldWidget.loadingIndicatorBuilder);
 }

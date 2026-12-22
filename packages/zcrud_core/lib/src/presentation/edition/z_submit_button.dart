@@ -18,6 +18,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../z_loading_indicator.dart';
 import 'z_submission.dart';
 
 /// Bouton de soumission + surface d'erreur, scellés sur [controller].state.
@@ -90,7 +91,10 @@ class ZSubmitButton<T> extends StatelessWidget {
                         ? const SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: ZLoadingIndicator(
+                              size: ZLoadingIndicatorSize.inline,
+                              strokeWidth: 2,
+                            ),
                           )
                         : Text(label, textAlign: TextAlign.start),
                   ),

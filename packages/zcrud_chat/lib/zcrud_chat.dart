@@ -226,6 +226,8 @@ export 'src/presentation/view/z_chat_notebook_reference.dart';
 export 'src/presentation/view/z_chat_notebook_screen.dart';
 export 'src/presentation/view/z_chat_notebook_skin.dart';
 export 'src/presentation/view/z_chat_notebook_view.dart';
+export 'src/presentation/view/z_chat_obscured_preview.dart';
+export 'src/presentation/view/z_chat_quick_answer.dart';
 // L'assemblage COMMUN du routage sur les pièces partagées : le créneau du
 // sélecteur de routeur pour `ZDefaultChatComposer.modelBuilder` et la feuille
 // projetée des outils et de la session — utilisés par les deux écrans et
@@ -244,6 +246,7 @@ export 'src/presentation/view/z_chat_settings_sheet.dart';
 // déclarée — cf. `ZChatTileShell`.
 export 'src/presentation/view/z_chat_tile_shell.dart';
 export 'src/presentation/view/z_chat_voice_session_banner.dart';
+export 'src/presentation/view/z_chat_work_steps.dart';
 export 'src/presentation/view/z_default_chat_composer.dart';
 export 'src/presentation/view/z_notebook_artifact_view.dart';
 export 'src/presentation/view/z_notebook_sources_panel.dart';
@@ -256,5 +259,7 @@ export 'src/presentation/z_chat_controller.dart';
 export 'src/presentation/z_chat_conversation_controller.dart';
 export 'src/presentation/z_chat_export_port.dart';
 export 'src/presentation/z_chat_live_labels.dart';
+export 'src/presentation/z_chat_plain_text.dart';
 export 'src/presentation/z_chat_stream_progress.dart';
 export 'src/presentation/z_chat_transcript_binding.dart';
+export 'src/presentation/z_chat_work_step.dart';

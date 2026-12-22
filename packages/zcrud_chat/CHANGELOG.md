@@ -3,6 +3,31 @@
 Toutes les modifications notables de `zcrud_chat` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.62.0 — 2026-12-22
+
+### Ajouté
+
+- `ZChatModelOption.caption` / `captionKey` : ligne secondaire sous la description. `ZChatModelOption.locked`, `ZChatComposerModelSelector.onLockedSelect` et `lockedMark` : une option verrouillée n'est jamais remontée par `onSelect`. Relais `ZDefaultChatComposer.onSelectLockedModel` et `modelLockedMark`. Clé de libellé `zchat.modelLocked`.
+- `ZChatPromptField` et `ZChatPromptSendTarget` : zone de saisie d'amorce, sans `ZChatController`, avec la surface, la politique de soumission et la cible d'envoi du composer.
+- `ZDefaultChatComposer.leadingBuilder`, `restLayout` (`ZChatComposerRestLayout.singleLine` : tout sur une ligne tant que la saisie est vide) et `sendInBand` (arrêt et envoi épinglés en fin de bande).
+- `ZChatWorkStep`, `ZChatWorkStepState`, `zChatProjectWorkSteps`, `ZChatWorkStepList` et `ZChatTurnWorkSteps` : étapes de travail d'un tour, en direct pendant le flux puis conservées sur la réponse. Clés `zchat.workSteps`, `zchat.workStepDone`, `zchat.workStepActive`, `zchat.workStepPending`.
+- `ZChatSummaryDetail` et `summaryDetail` sur `ZChatMessageTile`, `ZChatConversationView` et `ZChatConversationScreen` : le bloc de résumé désigné par l'hôte est rendu en tête, les autres blocs derrière un dépli. Clés `zchat.showDetail` et `zchat.hideDetail`.
+- `footerBuilder` sur `ZChatConversationView` et `ZChatConversationScreen` : contenu d'hôte posé dans le fil après le dernier message. `ZChatObscuredPreview` : aperçu flouté, inerte et muet.
+- `ZChatQuickAnswer` et `zChatFlattenMarkdown` : réponse rendue en bref hors du fil.
+- `zChatBlockGap` : interligne entre deux blocs d'un même message.
+
+### Corrigé
+
+- Le menu du déclencheur `+` s'ouvre au-dessus du déclencheur. Il tombait en bas de l'écran, sur la zone de saisie, dès que le déclencheur était en bas.
+- La saisie de `ZChatComposer` n'est plus démontée quand des créneaux apparaissent ou disparaissent de part et d'autre du champ, ni quand la bande change de côté.
+- La tuile d'une réponse en cours pose le même interligne entre blocs que la tuile établie : une réponse de plusieurs blocs ne change plus de hauteur au règlement.
+
+### Adaptation
+
+- Un hôte qui compensait l'écart d'interligne au règlement (`gapM` par bloc) retire sa compensation, sinon elle s'additionne au correctif.
+- `ZChatModelOption` : `==` et `hashCode` tiennent compte de `caption`, `captionKey` et `locked`.
+- Le tour d'un message établi conserve ses avis d'avancement (`ZChatMessage.statusNotices`) ; un dépôt qui persiste `toMap()` voit apparaître la clé `status_notices`.
+
 ## 3.60.0 — 2026-10-02
 
 ### Ajouté

@@ -7,6 +7,12 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 du port `ZListRenderer` déclaré dans `zcrud_core` ; pour l'écran CRUD assemblé,
 voir `zcrud_screen`.
 
+## 3.62.0 — 2026-12-22
+
+### Modifié
+
+- Le chargement de la page suivante de `ZSfDataGridRenderer` rend l'indicateur déclaré par `ZcrudScope.loadingIndicatorBuilder`. Sans constructeur déclaré, le cercle Material est inchangé.
+
 ## 3.59.0 — 2026-10-02
 
 ### Adaptation

@@ -367,7 +367,7 @@ class ZLoadingState extends StatelessWidget {
         ZcrudLocalizations.maybeOf(context)?.maybeResolve('loading') ??
         'Loading…';
     final children = <Widget>[
-      const CircularProgressIndicator(),
+      const ZLoadingIndicator(),
       if (message != null) ...[
         const SizedBox(height: 16),
         Text(

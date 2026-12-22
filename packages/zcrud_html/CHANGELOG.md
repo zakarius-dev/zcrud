@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_html` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.62.0 — 2026-12-22
+
+### Corrigé
+
+- Le paquet ne compilait plus pour un hôte qui résolvait `html` 0.15.7 : `flutter_html` 3.0.0 l'accepte mais appelle une fonction que cette version a retirée. `html` est désormais borné à `>=0.15.5 <0.15.7`.
+
 ## [0.86.0] — Chantier documentation
 
 ### Ajouté

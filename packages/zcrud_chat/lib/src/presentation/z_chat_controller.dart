@@ -1510,6 +1510,11 @@ class ZChatController extends ChangeNotifier {
       suggestions: snap.suggestions.isEmpty
           ? null
           : List<ZChatSuggestion>.of(snap.suggestions),
+      // Les avis du tour suivent la réponse : sans eux, les étapes de travail
+      // disparaîtraient au règlement, avec la progression de la requête.
+      statusNotices: snap.statuses.isEmpty
+          ? null
+          : List<ZChatStatusNotice>.of(snap.statuses),
       grounded: grounded is bool ? grounded : null,
       unverified: unverified is bool ? unverified : null,
       level: level is String && level.isNotEmpty ? level : null,

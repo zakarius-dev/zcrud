@@ -304,9 +304,11 @@ void main() {
             if (line.trimRight().endsWith(';')) inToString = false;
             continue;
           }
-          // Une URI d'import est un littéral, jamais un texte affiché.
+          // Une URI de directive est un littéral, jamais un texte affiché —
+          // `import`, `export`, et `part` / `part of` au même titre.
           if (line.trimLeft().startsWith('import ') ||
-              line.trimLeft().startsWith('export ')) {
+              line.trimLeft().startsWith('export ') ||
+              line.trimLeft().startsWith('part ')) {
             continue;
           }
           if (line.contains('ValueKey')) continue;

@@ -122,6 +122,8 @@ class ZChatConversationScreen extends StatefulWidget {
     this.maxResumeAttempts = 2,
     this.readOnly = false,
     this.collapsedMaxHeight,
+    this.summaryDetail,
+    this.footerBuilder,
     this.padding,
     this.reverse = false,
     this.scrollController,
@@ -235,6 +237,13 @@ class ZChatConversationScreen extends StatefulWidget {
 
   /// Hauteur repliée des tuiles. `null` signifie aucun repli.
   final double? collapsedMaxHeight;
+
+  /// Présentation « résumé puis détail » des tuiles — relayée telle quelle.
+  final ZChatSummaryDetail? summaryDetail;
+
+  /// Contenu d'hôte posé dans le fil après le dernier message — relayé tel
+  /// quel (cf. [ZChatConversationView.footerBuilder]).
+  final WidgetBuilder? footerBuilder;
 
   /// Marge directionnelle de la liste.
   final EdgeInsetsDirectional? padding;
@@ -495,6 +504,8 @@ class _ZChatConversationScreenState extends State<ZChatConversationScreen> {
     final Widget body = ZChatConversationView(
       controller: _chat,
       collapsedMaxHeight: widget.collapsedMaxHeight,
+      summaryDetail: widget.summaryDetail,
+      footerBuilder: widget.footerBuilder,
       padding: widget.padding,
       reverse: widget.reverse,
       scrollController: widget.scrollController,

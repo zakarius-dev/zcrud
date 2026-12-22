@@ -18,7 +18,7 @@
 # (ne PAS réintroduire le CDN MathJax DODLP).
 name: zcrud_html
 description: "Rich HTML field satellite for zcrud (AD-50): edit/read HTML via an isolated-controller WebView, html/inlineHtml exclusive with zcrud_markdown. Skeleton substrate — depends only on zcrud_core."
-version: 3.61.0
+version: 3.62.0
 publish_to: none
 resolution: workspace
 
@@ -39,11 +39,15 @@ environment:
 # lourdes ci-dessous sont CONFINÉES à `lib/src/` (aucun type en signature
 # publique — AD-40) et n'ajoutent aucune arête inter-package (CORE OUT=0 inchangé).
 dependencies:
-  zcrud_core: ^3.61.0
+  zcrud_core: ^3.62.0
   # Édition WYSIWYG HTML (WebView Summernote, controller isolé — AD-50/AD-2).
   html_editor_enhanced: ^2.7.1
   # Rendu HTML natif en lecture (AD-10 défensif — corrompu ⇒ rendu vide).
   flutter_html: ^3.0.0
+  # `flutter_html` 3.0.0 accepte `html ^0.15.5` mais appelle une fonction que
+  # `html` 0.15.7 a retirée : il ne compile plus contre elle. La borne tient la
+  # résolution sous 0.15.7 tant que `flutter_html` n'a pas suivi.
+  html: '>=0.15.5 <0.15.7'
   flutter:
     sdk: flutter
 

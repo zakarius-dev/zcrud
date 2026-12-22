@@ -66,6 +66,7 @@ import '../../../domain/edition/z_field_spec.dart';
 import '../../../domain/ports/z_app_file_resolver.dart';
 import '../../l10n/z_localizations.dart';
 import '../../theme/z_theme.dart';
+import '../../z_loading_indicator.dart';
 import '../../zcrud_scope.dart';
 
 /// Champ d'édition **fichier/image/document** (value-in-slice, seams injectés).
@@ -664,7 +665,10 @@ class _RefStateTile extends StatelessWidget {
                       ? const SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: ZLoadingIndicator(
+                            size: ZLoadingIndicatorSize.inline,
+                            strokeWidth: 2,
+                          ),
                         )
                       : Icon(icon, size: 32, semanticLabel: text),
                 ),
@@ -796,7 +800,10 @@ class _FilePreviewTile extends StatelessWidget {
                             const SizedBox(
                               width: 16,
                               height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: ZLoadingIndicator(
+                                size: ZLoadingIndicatorSize.inline,
+                                strokeWidth: 2,
+                              ),
                             ),
                             Padding(
                               padding:

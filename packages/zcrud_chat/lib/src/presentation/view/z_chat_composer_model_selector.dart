@@ -60,6 +60,18 @@ import 'z_chat_settings_sheet.dart'
 /// de quoi distinguer deux modèles autrement que par leur nom. Les deux sont
 /// **additifs** — `null` de part et d'autre, le menu est rendu exactement
 /// comme avant qu'ils existent (invariant AD-4).
+///
+/// ## Dire ce qu'elle exige, et la verrouiller
+///
+/// Une **ligne secondaire** ([caption] ou [captionKey], exactement l'une des
+/// deux) se rend sous la description, dans un style distinct : la place d'une
+/// condition d'accès (« Inclus dans l'offre Pro »), qui ne doit ni se
+/// confondre avec la description ni être tronquée avec elle.
+///
+/// Une option [locked] reste visible dans le menu, porte une marque de verrou
+/// et n'est **jamais** remontée par `onSelect` : son toucher appelle
+/// `ZChatComposerModelSelector.onLockedSelect`, où l'hôte explique ou propose
+/// l'accès. Sans ce rappel, l'option est inerte.
 @immutable
 class ZChatModelOption {
   /// Option à libellé **déjà localisé par l'hôte**.
@@ -70,10 +82,14 @@ class ZChatModelOption {
     this.description,
     this.descriptionKey,
     this.badge,
+    this.caption,
+    this.captionKey,
+    this.locked = false,
   }) : labelKey = null,
        // Une description vient du texte OU de la clé, jamais des deux —
        // même règle d'exclusivité que le libellé.
-       assert(description == null || descriptionKey == null);
+       assert(description == null || descriptionKey == null),
+       assert(caption == null || captionKey == null);
 
   /// Option à libellé par **clé** (registre + repli de l'hôte).
   const ZChatModelOption.byKey({
@@ -83,10 +99,14 @@ class ZChatModelOption {
     this.description,
     this.descriptionKey,
     this.badge,
+    this.caption,
+    this.captionKey,
+    this.locked = false,
   }) : label = null,
        // Une description vient du texte OU de la clé, jamais des deux —
        // même règle d'exclusivité que le libellé.
-       assert(description == null || descriptionKey == null);
+       assert(description == null || descriptionKey == null),
+       assert(caption == null || captionKey == null);
 
   /// Identifiant **opaque et stable** — c'est lui qui remonte par `onSelect`.
   final String id;
@@ -115,6 +135,21 @@ class ZChatModelOption {
   /// absent (invariant AD-4).
   final Widget? badge;
 
+  /// Ligne secondaire **déjà localisée par l'hôte**, rendue sous la
+  /// description dans un style distinct et annoncée après elle. Exclusive de
+  /// [captionKey] ; `null` signifie absente.
+  final String? caption;
+
+  /// Clé de la ligne secondaire (registre + repli de l'hôte). Exclusive de
+  /// [caption].
+  final String? captionKey;
+
+  /// `true` : l'option est montrée mais ne peut pas être choisie. Elle porte
+  /// la marque de verrou du menu, est annoncée verrouillée, et son toucher
+  /// appelle `ZChatComposerModelSelector.onLockedSelect` au lieu de
+  /// `onSelect`. Défaut `false`.
+  final bool locked;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -123,11 +158,22 @@ class ZChatModelOption {
           label == other.label &&
           labelKey == other.labelKey &&
           description == other.description &&
-          descriptionKey == other.descriptionKey;
+          descriptionKey == other.descriptionKey &&
+          caption == other.caption &&
+          captionKey == other.captionKey &&
+          locked == other.locked;
 
   @override
-  int get hashCode =>
-      Object.hash(id, label, labelKey, description, descriptionKey);
+  int get hashCode => Object.hash(
+    id,
+    label,
+    labelKey,
+    description,
+    descriptionKey,
+    caption,
+    captionKey,
+    locked,
+  );
 }
 
 /// Construit — ou retire — le déclencheur du sélecteur. Rendre `null`
@@ -142,6 +188,11 @@ typedef ZChatModelTriggerBuilder =
     );
 
 /// Construit le MENU entier à la place du défaut. [close] referme le portail.
+///
+/// [select] applique la règle des options verrouillées : appelé avec l'id
+/// d'une option `locked`, il appelle `onLockedSelect` et jamais `onSelect`.
+/// Un menu d'hôte lit `caption` et `locked` sur chaque option pour les
+/// rendre.
 typedef ZChatModelMenuBuilder =
     Widget Function(
       BuildContext context,
@@ -165,6 +216,8 @@ class ZChatComposerModelSelector extends StatefulWidget {
     this.triggerBuilder,
     this.menuBuilder,
     this.spacing,
+    this.onLockedSelect,
+    this.lockedMark,
     super.key,
     // Sans option, pas de sélecteur : passer par [slot], qui rend `null`
     // (invariant AD-4) — l'assert tient la promesse côté montage direct.
@@ -181,6 +234,8 @@ class ZChatComposerModelSelector extends StatefulWidget {
     ZChatModelTriggerBuilder? triggerBuilder,
     ZChatModelMenuBuilder? menuBuilder,
     double? spacing,
+    ValueChanged<String>? onLockedSelect,
+    Widget? lockedMark,
   }) =>
       (BuildContext context, ZChatComposerSlot slot) => options.isEmpty
       ? null
@@ -192,6 +247,8 @@ class ZChatComposerModelSelector extends StatefulWidget {
           triggerBuilder: triggerBuilder,
           menuBuilder: menuBuilder,
           spacing: spacing,
+          onLockedSelect: onLockedSelect,
+          lockedMark: lockedMark,
         );
 
   /// Le catalogue d'hôte — jamais une donnée du socle.
@@ -218,6 +275,19 @@ class ZChatComposerModelSelector extends StatefulWidget {
 
   /// Interligne du menu. `null` signifie jeton `gapS`, puis référence.
   final double? spacing;
+
+  /// Appelé avec l'id d'une option `locked` que l'utilisateur a touchée — la
+  /// place d'une explication ou d'une offre d'accès. Le menu se referme après
+  /// l'appel. `null` — le défaut — rend les options verrouillées inertes.
+  ///
+  /// [onSelect] n'est jamais appelé pour une option verrouillée, que le menu
+  /// soit celui du socle ou celui de [menuBuilder].
+  final ValueChanged<String>? onLockedSelect;
+
+  /// Glyphe d'hôte marquant une option verrouillée dans le menu. `null`
+  /// signifie le libellé localisé `zchat.modelLocked` — le socle n'invente
+  /// aucun glyphe.
+  final Widget? lockedMark;
 
   @override
   State<ZChatComposerModelSelector> createState() =>
@@ -254,11 +324,36 @@ class _ZChatComposerModelSelectorState
   }
 
   void _select(String id) {
+    // L'UNIQUE porte de la sélection, pour le menu du socle comme pour celui
+    // de l'hôte : c'est ici, et nulle part ailleurs, qu'une option verrouillée
+    // est détournée de `onSelect`.
+    if (_isLocked(id)) {
+      final ValueChanged<String>? onLocked = widget.onLockedSelect;
+      // Sans rappel, l'option est inerte : le menu reste ouvert, rien ne
+      // remonte.
+      if (onLocked == null) return;
+      onLocked(id);
+      _close();
+      return;
+    }
     // La sélection remonte, puis le menu se ferme — jamais l'inverse : un
     // hôte qui reconstruit sur `onSelect` ne doit pas retrouver un portail
     // ouvert sur un arbre disparu.
     widget.onSelect(id);
     _close();
+  }
+
+  bool _isLocked(String id) {
+    for (final ZChatModelOption o in widget.options) {
+      if (o.id == id) return o.locked;
+    }
+    return false;
+  }
+
+  /// La ligne secondaire résolue, ou `null` si l'hôte n'en a déclaré aucune.
+  String? _optionCaption(BuildContext context, ZChatModelOption o) {
+    final String? key = o.captionKey;
+    return o.caption ?? (key == null ? null : zChatLabel(context, key));
   }
 
   ZChatModelOption? get _active {
@@ -287,7 +382,9 @@ class _ZChatComposerModelSelectorState
       ZcrudScope.maybeOf(context)?.theme?.gapS ??
       kZChatSettingsReferenceGap;
 
-  ({TextStyle plain, TextStyle chosen}) _styles(BuildContext context) {
+  ({TextStyle plain, TextStyle chosen, TextStyle caption}) _styles(
+    BuildContext context,
+  ) {
     final ZcrudTheme? theme = ZcrudScope.maybeOf(context)?.theme;
     final TextStyle base = DefaultTextStyle.of(context).style;
     final FontWeight weight =
@@ -299,6 +396,9 @@ class _ZChatComposerModelSelectorState
     return (
       plain: base,
       chosen: base.copyWith(fontWeight: weight, decoration: decoration),
+      // La ligne secondaire se distingue sans couleur ni taille inventée :
+      // même convention que la ligne secondaire de la feuille de réglages.
+      caption: base.copyWith(fontStyle: FontStyle.italic),
     );
   }
 
@@ -307,11 +407,7 @@ class _ZChatComposerModelSelectorState
     return ValueListenableBuilder<bool>(
       valueListenable: _open,
       builder: (BuildContext context, bool open, Widget? child) =>
-          ZChatOverlayDismiss(
-            open: open,
-            onClose: _close,
-            child: child!,
-          ),
+          ZChatOverlayDismiss(open: open, onClose: _close, child: child!),
       child: OverlayPortal(
         controller: _portal,
         overlayChildBuilder: _overlay,
@@ -418,27 +514,28 @@ class _ZChatComposerModelSelectorState
   /// Cibles ≥ 48 dp en géométrie rendue.
   Widget _defaultMenu(BuildContext context) {
     final double gap = _gap(context);
-    final ({TextStyle plain, TextStyle chosen}) styles = _styles(context);
+    final ({TextStyle plain, TextStyle chosen, TextStyle caption}) styles =
+        _styles(context);
     final double screen = MediaQuery.sizeOf(context).width;
     final double cap = screen > 16 ? screen - 16 : screen;
     return ZChatMenuSurface(
       child: Focus(
         autofocus: true,
         child: Semantics(
-      container: true,
-      explicitChildNodes: true,
-      label: zChatLabel(context, kZChatLabelModelSelector),
-      child: SizedBox(
-        width: cap,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            for (final ZChatModelOption option in widget.options)
-              _menuItem(context, option, gap, styles),
-          ],
-        ),
-      ),
+          container: true,
+          explicitChildNodes: true,
+          label: zChatLabel(context, kZChatLabelModelSelector),
+          child: SizedBox(
+            width: cap,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                for (final ZChatModelOption option in widget.options)
+                  _menuItem(context, option, gap, styles),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -448,7 +545,7 @@ class _ZChatComposerModelSelectorState
     BuildContext context,
     ZChatModelOption option,
     double gap,
-    ({TextStyle plain, TextStyle chosen}) styles,
+    ({TextStyle plain, TextStyle chosen, TextStyle caption}) styles,
   ) {
     // La coche suit l'actif — elle n'est jamais figée : c'est l'id, et lui
     // seul, qui décide.
@@ -460,17 +557,30 @@ class _ZChatComposerModelSelectorState
     // celui d'avant qu'ils existent (invariant AD-4).
     final String? described = _optionDescription(context, option);
     final Widget? badge = option.badge;
+    final String? caption = _optionCaption(context, option);
+    final bool locked = option.locked;
+    // Une option verrouillée sans rappel d'hôte n'a aucun geste à offrir.
+    final bool inert = locked && widget.onLockedSelect == null;
+    final String? lockedLabel = locked
+        ? zChatLabel(context, kZChatLabelModelLocked)
+        : null;
+    // Lus APRÈS l'étiquette, dans l'ordre du rendu : description, ligne
+    // secondaire, puis l'état verrouillé. Tous absents ⇒ nœud inchangé.
+    final List<String> spoken = <String>[?described, ?caption, ?lockedLabel];
+    final VoidCallback? activate = inert ? null : () => _select(option.id);
     return Semantics(
       button: true,
       selected: selected,
+      // Seule une option verrouillée renseigne `enabled` : les autres gardent
+      // exactement le nœud d'avant.
+      enabled: locked ? !inert : null,
       label: resolved,
-      // La description est lue APRÈS l'étiquette. `null` ⇒ nœud inchangé.
-      value: described,
+      value: spoken.isEmpty ? null : spoken.join('\n'),
       excludeSemantics: true,
-      onTap: () => _select(option.id),
+      onTap: activate,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => _select(option.id),
+        onTap: activate,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             minWidth: kZChatMinTapTarget,
@@ -486,7 +596,7 @@ class _ZChatComposerModelSelectorState
                   SizedBox(width: gap),
                 ],
                 Expanded(
-                  child: described == null
+                  child: described == null && caption == null
                       ? Text(
                           resolved,
                           style: selected ? styles.chosen : styles.plain,
@@ -505,16 +615,41 @@ class _ZChatComposerModelSelectorState
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            Text(
-                              described,
-                              style: styles.plain,
-                              textAlign: TextAlign.start,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                            if (described != null)
+                              Text(
+                                described,
+                                style: styles.plain,
+                                textAlign: TextAlign.start,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            // Sa propre ligne et son propre style : elle ne
+                            // partage ni la troncature ni l'emphase de la
+                            // description.
+                            if (caption != null)
+                              Text(
+                                caption,
+                                style: styles.caption,
+                                textAlign: TextAlign.start,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                           ],
                         ),
                 ),
+                if (locked) ...<Widget>[
+                  SizedBox(width: gap),
+                  // Décorative : l'état est annoncé par la valeur du nœud.
+                  ExcludeSemantics(
+                    child:
+                        widget.lockedMark ??
+                        Text(
+                          lockedLabel!,
+                          style: styles.caption,
+                          textAlign: TextAlign.start,
+                        ),
+                  ),
+                ],
                 if (badge != null) ...<Widget>[
                   SizedBox(width: gap),
                   // Décoratif : la description est déjà annoncée par la

@@ -89,6 +89,8 @@ class ZDefaultChatComposer extends StatelessWidget {
     this.modelOptions = const <ZChatModelOption>[],
     this.modelActiveId,
     this.onSelectModel,
+    this.onSelectLockedModel,
+    this.modelLockedMark,
     this.showThinkingToggle = true,
     this.showWebSearchToggle = true,
     this.showEffortSelector = true,
@@ -131,6 +133,9 @@ class ZDefaultChatComposer extends StatelessWidget {
     this.stopBuilder,
     this.sendBuilder,
     this.hintBuilder,
+    this.leadingBuilder,
+    this.restLayout = ZChatComposerRestLayout.stacked,
+    this.sendInBand = false,
     super.key,
   });
 
@@ -221,6 +226,15 @@ class ZDefaultChatComposer extends StatelessWidget {
 
   /// La sélection de modèle remonte ici — l'hôte la range où il veut.
   final ValueChanged<String>? onSelectModel;
+
+  /// Appelé avec l'id d'une option de modèle `locked` que l'utilisateur a
+  /// touchée. `null` — le défaut — rend les options verrouillées inertes.
+  /// Cf. [ZChatComposerModelSelector.onLockedSelect].
+  final ValueChanged<String>? onSelectLockedModel;
+
+  /// Glyphe d'hôte marquant une option de modèle verrouillée. `null` signifie
+  /// le libellé localisé du socle.
+  final Widget? modelLockedMark;
 
   /// Présence de la bascule « réfléchir » en bande — la présence est un
   /// paramètre d'hôte ; la tuile de la feuille, elle, reste toujours
@@ -365,6 +379,30 @@ class ZDefaultChatComposer extends StatelessWidget {
   /// Remplace le placeholder (créneau `hint` du composer).
   final ZChatComposerSlotBuilder? hintBuilder;
 
+  /// Créneau d'hôte posé **avant le champ**, dans sa rangée.
+  ///
+  /// `null` — le défaut — signifie qu'aucun nœud n'est inséré. En disposition
+  /// [ZChatComposerRestLayout.singleLine], il précède le `+` tant que la
+  /// saisie est vide.
+  final ZChatComposerSlotBuilder? leadingBuilder;
+
+  /// Disposition de la zone de saisie tant que la saisie est vide.
+  ///
+  /// [ZChatComposerRestLayout.stacked] — le défaut — garde la bande
+  /// d'accessoires sous le champ en permanence.
+  /// [ZChatComposerRestLayout.singleLine] range, saisie vide, le `+` avant le
+  /// champ et la dictée, l'arrêt et l'envoi après lui : tout tient sur une
+  /// ligne. Au premier caractère, la bande reprend sa place sous le champ.
+  final ZChatComposerRestLayout restLayout;
+
+  /// Range l'arrêt et l'envoi **en fin de bande**, plutôt qu'à côté du champ,
+  /// quand la bande est sous le champ. Défaut `false` : l'envoi reste à côté
+  /// du champ.
+  ///
+  /// L'envoi reste [ZChatComposerSlot.submit], l'unique chemin d'envoi du
+  /// composer : seule sa place change.
+  final bool sendInBand;
+
   /// Applique la règle des trois cas à une pièce — et détecte en debug
   /// l'erreur d'assemblage où une `ZChatSettingsSheet` serait rendue dans la
   /// bande (le créneau est une bande, la feuille une page).
@@ -394,31 +432,49 @@ class ZDefaultChatComposer extends StatelessWidget {
       backgroundColor: backgroundColor,
       borderColor: borderColor,
       clipBehavior: clipBehavior,
-      child: ZChatComposer(
-        controller: controller,
-        cursorColor: cursorColor,
-        // Le contrôleur de réglages est câblé d'office — la feuille et la
-        // bande écrivent dans ce contrôleur, `send()` le lit.
-        settings: settings,
-        focusNode: focusNode,
-        minLines: ZChatComposerReference.fieldMinLines,
-        maxLines: ZChatComposerReference.fieldMaxLines,
-        submitPolicy: submitPolicy,
-        padding: style.fieldContentPadding,
-        attachmentController: attachments,
-        hint: _hintSlot(),
-        // LES RANGS, dans l'ordre du cadre. Le bandeau d'édition vit au rang
-        // 1 — son rang —, plus dans le créneau `capture` : monté aux deux, un
-        // hôte qui fournit `editingBanner` le verrait DEUX FOIS.
-        status: _draftNoticeSlot(),
-        editingBanner: _editingBannerSlot(),
-        progress: _progressSlot(),
-        suggestions: _suggestionsSlot(),
-        attachments: _attachmentsSlot(),
-        capture: _captureSlot(),
-        trailing: _trailingSlot(),
-        tools: _bandSlotOrNull(style),
-      ),
+      // La surface ne dépend pas de la disposition : seule la zone de saisie
+      // change de forme quand la saisie se vide ou se remplit.
+      child: restLayout == ZChatComposerRestLayout.stacked
+          ? _composer(style, atRest: false)
+          : _ZChatComposerRestSwitch(
+              composer: controller.composer,
+              builder: (BuildContext context, bool atRest) =>
+                  _composer(style, atRest: atRest),
+            ),
+    );
+  }
+
+  /// La zone de saisie. [atRest] vaut `true` quand la disposition « une
+  /// ligne » s'applique : le `+`, la dictée, l'arrêt et l'envoi entourent
+  /// alors le champ et la bande n'est pas montée.
+  Widget _composer(ZChatComposerChromeStyle style, {required bool atRest}) {
+    return ZChatComposer(
+      controller: controller,
+      cursorColor: cursorColor,
+      // Le contrôleur de réglages est câblé d'office — la feuille et la
+      // bande écrivent dans ce contrôleur, `send()` le lit.
+      settings: settings,
+      focusNode: focusNode,
+      minLines: ZChatComposerReference.fieldMinLines,
+      maxLines: ZChatComposerReference.fieldMaxLines,
+      submitPolicy: submitPolicy,
+      padding: style.fieldContentPadding,
+      attachmentController: attachments,
+      hint: _hintSlot(),
+      // LES RANGS, dans l'ordre du cadre. Le bandeau d'édition vit au rang
+      // 1 — son rang —, plus dans le créneau `capture` : monté aux deux, un
+      // hôte qui fournit `editingBanner` le verrait DEUX FOIS.
+      status: _draftNoticeSlot(),
+      editingBanner: _editingBannerSlot(),
+      progress: _progressSlot(),
+      suggestions: _suggestionsSlot(),
+      attachments: _attachmentsSlot(),
+      capture: _captureSlot(),
+      leading: atRest ? _restLeadingSlot() : leadingBuilder,
+      trailing: atRest
+          ? _restTrailingSlot()
+          : (sendInBand ? null : _trailingSlot()),
+      tools: atRest ? null : _bandSlotOrNull(style),
     );
   }
 
@@ -551,31 +607,110 @@ class ZDefaultChatComposer extends StatelessWidget {
   /// [ZChatComposerSlot.submit] — le site unique du composer.
   ZChatComposerSlotBuilder _trailingSlot() {
     return (BuildContext context, ZChatComposerSlot slot) {
-      final Widget? stop = _piece(
-        context,
-        slot,
-        stopBuilder,
-        () => ZChatComposerStopTarget(controller: controller, glyph: stopGlyph),
-      );
-      final Widget? send = _piece(
-        context,
-        slot,
-        sendBuilder,
-        () => ZChatComposerSendTarget(
-          slot: slot,
-          chrome: chrome,
-          child:
-              sendGlyph ??
-              Text(
-                zChatLabel(context, kZChatLabelSend),
-                textAlign: TextAlign.start,
-              ),
-        ),
-      );
+      final Widget? stop = _stopPiece(context, slot);
+      final Widget? send = _sendPiece(context, slot);
       if (stop == null && send == null) return null;
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[?stop, ?send],
+      );
+    };
+  }
+
+  /// Le bouton d'arrêt (règle des trois cas).
+  Widget? _stopPiece(BuildContext context, ZChatComposerSlot slot) => _piece(
+    context,
+    slot,
+    stopBuilder,
+    () => ZChatComposerStopTarget(controller: controller, glyph: stopGlyph),
+  );
+
+  /// La cible d'envoi (règle des trois cas).
+  Widget? _sendPiece(BuildContext context, ZChatComposerSlot slot) => _piece(
+    context,
+    slot,
+    sendBuilder,
+    () => ZChatComposerSendTarget(
+      slot: slot,
+      chrome: chrome,
+      child:
+          sendGlyph ??
+          Text(
+            zChatLabel(context, kZChatLabelSend),
+            textAlign: TextAlign.start,
+          ),
+    ),
+  );
+
+  /// Le `+` des pickers (règle des trois cas).
+  Widget? _plusPiece(BuildContext context, ZChatComposerSlot slot) => _piece(
+    context,
+    slot,
+    plusBuilder,
+    () => pickers.isEmpty
+        ? null
+        : ListenableBuilder(
+            listenable: controller.activeRequests,
+            builder: (BuildContext context, Widget? _) =>
+                ZChatComposerPickerTrigger(
+                  actions: pickers,
+                  glyph: pickerGlyph,
+                  menuBuilder: pickerMenuBuilder,
+                  enabled:
+                      pickersEnabled && controller.activeRequests.value.isEmpty,
+                ),
+          ),
+  );
+
+  /// Le déclencheur de dictée (règle des trois cas).
+  Widget? _micPiece(
+    BuildContext context,
+    ZChatComposerSlot slot, {
+    required bool labels,
+  }) {
+    final VoidCallback? dictate = onDictate;
+    return _piece(
+      context,
+      slot,
+      dictationBuilder,
+      () => dictate == null
+          ? null
+          : ZChatComposerDictationTrigger(
+              onTap: dictate,
+              listening: dictationListening,
+              glyph: dictationGlyph,
+              listeningGlyph: dictationListeningGlyph,
+              showLabel: labels,
+              activeAccent: activeAccent,
+            ),
+    );
+  }
+
+  /// Disposition « une ligne », avant le champ : le créneau d'hôte puis le
+  /// `+`. `null` rendu si aucune des deux pièces n'existe (invariant AD-4).
+  ZChatComposerSlotBuilder _restLeadingSlot() {
+    return (BuildContext context, ZChatComposerSlot slot) {
+      final Widget? host = leadingBuilder?.call(context, slot);
+      final Widget? plus = _plusPiece(context, slot);
+      if (host == null && plus == null) return null;
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[?host, ?plus],
+      );
+    };
+  }
+
+  /// Disposition « une ligne », après le champ : dictée, arrêt, envoi. La
+  /// dictée y est sans libellé — la ligne n'a pas la place d'un mot.
+  ZChatComposerSlotBuilder _restTrailingSlot() {
+    return (BuildContext context, ZChatComposerSlot slot) {
+      final Widget? mic = _micPiece(context, slot, labels: false);
+      final Widget? stop = _stopPiece(context, slot);
+      final Widget? send = _sendPiece(context, slot);
+      if (mic == null && stop == null && send == null) return null;
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[?mic, ?stop, ?send],
       );
     };
   }
@@ -602,8 +737,10 @@ class ZDefaultChatComposer extends StatelessWidget {
       effortBuilder == null &&
       modelBuilder == null;
 
+  // Avec l'envoi en fin de bande, la bande n'est jamais structurellement
+  // vide : elle porte au moins l'envoi.
   ZChatComposerSlotBuilder? _bandSlotOrNull(ZChatComposerChromeStyle style) =>
-      _bandStructurallyEmpty ? null : _bandSlot(style);
+      _bandStructurallyEmpty && !sendInBand ? null : _bandSlot(style);
 
   ZChatComposerSlotBuilder _bandSlot(ZChatComposerChromeStyle style) {
     return (BuildContext context, ZChatComposerSlot slot) => LayoutBuilder(
@@ -614,41 +751,8 @@ class ZDefaultChatComposer extends StatelessWidget {
             constraints.hasBoundedWidth &&
             constraints.maxWidth < style.mobileBreakpoint;
         final bool labels = !compact;
-        final Widget? plus = _piece(
-          context,
-          slot,
-          plusBuilder,
-          () => pickers.isEmpty
-              ? null
-              : ListenableBuilder(
-                  listenable: controller.activeRequests,
-                  builder: (BuildContext context, Widget? _) =>
-                      ZChatComposerPickerTrigger(
-                        actions: pickers,
-                        glyph: pickerGlyph,
-                        menuBuilder: pickerMenuBuilder,
-                        enabled:
-                            pickersEnabled &&
-                            controller.activeRequests.value.isEmpty,
-                      ),
-                ),
-        );
-        final VoidCallback? dictate = onDictate;
-        final Widget? mic = _piece(
-          context,
-          slot,
-          dictationBuilder,
-          () => dictate == null
-              ? null
-              : ZChatComposerDictationTrigger(
-                  onTap: dictate,
-                  listening: dictationListening,
-                  glyph: dictationGlyph,
-                  listeningGlyph: dictationListeningGlyph,
-                  showLabel: labels,
-                  activeAccent: activeAccent,
-                ),
-        );
+        final Widget? plus = _plusPiece(context, slot);
+        final Widget? mic = _micPiece(context, slot, labels: labels);
         final Widget? thinking = _piece(
           context,
           slot,
@@ -705,6 +809,8 @@ class ZDefaultChatComposer extends StatelessWidget {
                   activeId: modelActiveId,
                   onSelect: selectModel,
                   selectionMark: modelSelectionMark,
+                  onLockedSelect: onSelectLockedModel,
+                  lockedMark: modelLockedMark,
                 ),
         );
         final Widget? effort = _piece(
@@ -728,20 +834,26 @@ class ZDefaultChatComposer extends StatelessWidget {
           ?tools,
         ];
         final List<Widget> trailing = <Widget>[?effort, ?model];
+        // L'envoi rangé dans la bande est ÉPINGLÉ en fin de bande, hors de la
+        // zone qui défile : une bande trop large pour l'écran ne doit jamais
+        // emporter l'envoi hors de vue.
+        final Widget? stop = sendInBand ? _stopPiece(context, slot) : null;
+        final Widget? send = sendInBand ? _sendPiece(context, slot) : null;
+        final bool pinned = stop != null || send != null;
         // Les overrides peuvent avoir tout retiré (règle des trois cas) : la
         // bande rend alors le vide le plus discret possible — le retrait
         // structurel, lui, est décidé en amont (`_bandStructurallyEmpty`).
-        if (leading.isEmpty && trailing.isEmpty) {
+        if (leading.isEmpty && trailing.isEmpty && !pinned) {
           return const SizedBox.shrink();
         }
         // La bande défile horizontalement plutôt que de déborder : c'est
         // une rangée d'affordances, pas une page (invariant AD-10 : rien de
         // large ne la casse).
-        final Widget row = SingleChildScrollView(
+        Widget scroller(BoxConstraints box) => SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minWidth: constraints.hasBoundedWidth ? constraints.maxWidth : 0,
+              minWidth: box.hasBoundedWidth ? box.maxWidth : 0,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -752,10 +864,97 @@ class ZDefaultChatComposer extends StatelessWidget {
             ),
           ),
         );
-        return row;
+        if (!pinned) return scroller(constraints);
+        return Row(
+          children: <Widget>[
+            Expanded(
+              child: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints box) =>
+                    scroller(box),
+              ),
+            ),
+            ?stop,
+            ?send,
+          ],
+        );
       },
     );
   }
+}
+
+/// Disposition de la zone de saisie de [ZDefaultChatComposer] tant que la
+/// saisie est vide.
+enum ZChatComposerRestLayout {
+  /// La bande d'accessoires reste sous le champ, saisie vide ou non.
+  stacked,
+
+  /// Saisie vide, tout tient sur une ligne : le `+` avant le champ, la
+  /// dictée, l'arrêt et l'envoi après lui. Les autres accessoires (bascules,
+  /// outils, effort, modèle) reviennent avec la bande, sous le champ, dès le
+  /// premier caractère.
+  singleLine,
+}
+
+/// Reconstruit la zone de saisie quand la saisie passe de vide à non vide, ou
+/// l'inverse — et à aucun autre moment.
+///
+/// La saisie est le canal le plus bavard du composer : s'y abonner au-dessus
+/// du champ n'est acceptable que parce que cet état n'en retient qu'un
+/// booléen, et ne reconstruit que lorsqu'il bascule. Une frappe qui ne change
+/// pas ce booléen ne reconstruit rien ici.
+class _ZChatComposerRestSwitch extends StatefulWidget {
+  const _ZChatComposerRestSwitch({
+    required this.composer,
+    required this.builder,
+  });
+
+  final TextEditingController composer;
+  final Widget Function(BuildContext context, bool atRest) builder;
+
+  @override
+  State<_ZChatComposerRestSwitch> createState() =>
+      _ZChatComposerRestSwitchState();
+}
+
+class _ZChatComposerRestSwitchState extends State<_ZChatComposerRestSwitch> {
+  // Un booléen, pas la saisie : le notifieur ne prévient que lorsqu'il change
+  // de valeur, donc une frappe qui ne vide ni ne remplit la saisie ne
+  // reconstruit rien.
+  late final ValueNotifier<bool> _atRest = ValueNotifier<bool>(
+    widget.composer.text.isEmpty,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    widget.composer.addListener(_onComposer);
+  }
+
+  @override
+  void didUpdateWidget(_ZChatComposerRestSwitch oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.composer, widget.composer)) {
+      oldWidget.composer.removeListener(_onComposer);
+      widget.composer.addListener(_onComposer);
+      _onComposer();
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.composer.removeListener(_onComposer);
+    _atRest.dispose();
+    super.dispose();
+  }
+
+  void _onComposer() => _atRest.value = widget.composer.text.isEmpty;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: _atRest,
+    builder: (BuildContext context, bool atRest, Widget? _) =>
+        widget.builder(context, atRest),
+  );
 }
 
 /// L'annonce « un téléversement tourne » — la pièce par défaut du rang 2.

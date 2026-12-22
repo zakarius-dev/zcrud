@@ -37,6 +37,7 @@ library;
 
 import 'package:zcrud_core/domain.dart';
 
+import 'ai/z_chat_status_notice.dart';
 import 'z_chat_attachment.dart';
 import 'z_chat_enums.dart';
 import 'z_chat_extension_parser.dart';
@@ -72,6 +73,7 @@ class ZChatMessage extends ZEntity with ZExtensible {
     this.attachments,
     this.createdAt,
     this.thinking,
+    this.statusNotices,
     this.suggestions,
     this.feedbackRating,
     this.feedbackCategory,
@@ -133,6 +135,10 @@ class ZChatMessage extends ZEntity with ZExtensible {
         map['thinking'],
         ZChatThinkingStep.fromJson,
       ),
+      statusNotices: zJsonDecodeList<ZChatStatusNotice>(
+        map['status_notices'],
+        ZChatStatusNotice.fromJson,
+      ),
       suggestions: zJsonDecodeList<ZChatSuggestion>(
         map['suggestions'],
         ZChatSuggestion.fromJson,
@@ -187,6 +193,14 @@ class ZChatMessage extends ZEntity with ZExtensible {
 
   /// Étapes de raisonnement exposées, ou `null`.
   final List<ZChatThinkingStep>? thinking;
+
+  /// Avis d'avancement reçus pendant le tour qui a produit ce message, dans
+  /// l'ordre d'arrivée, ou `null` quand le tour n'en a annoncé aucun (et pour
+  /// tout message antérieur à leur conservation).
+  ///
+  /// C'est la matière des étapes de travail d'une réponse établie : voir
+  /// `zChatProjectWorkSteps`.
+  final List<ZChatStatusNotice>? statusNotices;
 
   /// Suggestions de relance, ou `null`.
   final List<ZChatSuggestion>? suggestions;
@@ -267,6 +281,7 @@ class ZChatMessage extends ZEntity with ZExtensible {
     'attachments',
     'created_at',
     'thinking',
+    'status_notices',
     'suggestions',
     'feedback_rating',
     'feedback_category',
@@ -316,6 +331,10 @@ class ZChatMessage extends ZEntity with ZExtensible {
       'thinking': <Map<String, dynamic>>[
         for (final ZChatThinkingStep t in thinking!) t.toJson(),
       ],
+    if (statusNotices != null)
+      'status_notices': <Map<String, dynamic>>[
+        for (final ZChatStatusNotice n in statusNotices!) n.toJson(),
+      ],
     if (suggestions != null)
       'suggestions': <Map<String, dynamic>>[
         for (final ZChatSuggestion s in suggestions!) s.toJson(),
@@ -353,6 +372,7 @@ class ZChatMessage extends ZEntity with ZExtensible {
     Object? attachments = _unset,
     Object? createdAt = _unset,
     Object? thinking = _unset,
+    Object? statusNotices = _unset,
     Object? suggestions = _unset,
     Object? feedbackRating = _unset,
     Object? feedbackCategory = _unset,
@@ -387,6 +407,9 @@ class ZChatMessage extends ZEntity with ZExtensible {
     thinking: identical(thinking, _unset)
         ? this.thinking
         : thinking as List<ZChatThinkingStep>?,
+    statusNotices: identical(statusNotices, _unset)
+        ? this.statusNotices
+        : statusNotices as List<ZChatStatusNotice>?,
     suggestions: identical(suggestions, _unset)
         ? this.suggestions
         : suggestions as List<ZChatSuggestion>?,
@@ -436,6 +459,7 @@ class ZChatMessage extends ZEntity with ZExtensible {
           zListEquals(attachments, other.attachments) &&
           createdAt == other.createdAt &&
           zListEquals(thinking, other.thinking) &&
+          zListEquals(statusNotices, other.statusNotices) &&
           zListEquals(suggestions, other.suggestions) &&
           feedbackRating == other.feedbackRating &&
           feedbackCategory == other.feedbackCategory &&
@@ -463,6 +487,7 @@ class ZChatMessage extends ZEntity with ZExtensible {
     zListHash(attachments),
     createdAt,
     zListHash(thinking),
+    zListHash(statusNotices),
     zListHash(suggestions),
     feedbackRating,
     feedbackCategory,

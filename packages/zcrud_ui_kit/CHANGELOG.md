@@ -4,6 +4,12 @@ Format « Keep a Changelog » (sections Ajouté / Modifié / Corrigé, versions
 antéchronologiques). Toutes les modifications notables de `zcrud_ui_kit`
 sont documentées ici.
 
+## 3.62.0 — 2026-12-22
+
+### Modifié
+
+- `ZLoadingState` rend l'indicateur de chargement déclaré par `ZcrudScope.loadingIndicatorBuilder`. Sans constructeur déclaré, le cercle Material est inchangé ; le message et l'annonce de chargement le sont dans les deux cas.
+
 ## 3.61.0 — 2026-10-25
 
 ### Ajouté

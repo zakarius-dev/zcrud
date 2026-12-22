@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_chat_kernel` sont documentées dans
 ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 3.62.0 — 2026-12-22
+
+### Ajouté
+
+- `ZChatMessage.statusNotices` : avis d'avancement du tour qui a produit le message, persistés sous la clé `status_notices`. Un message sans cette clé se relit ; une valeur illisible ne fait pas échouer le message.
+
 ## 3.58.0 — 2026-10-02
 
 ### Ajouté

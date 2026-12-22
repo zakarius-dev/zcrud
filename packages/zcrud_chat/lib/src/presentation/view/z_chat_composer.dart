@@ -109,11 +109,16 @@ import '../settings/z_chat_settings_controller.dart';
 import '../tools/z_chat_tool_controller.dart';
 import '../z_chat_controller.dart';
 import 'z_chat_composer_affordance.dart';
+import 'z_chat_composer_band.dart' show ZChatComposerSurface;
+import 'z_chat_composer_chrome.dart';
 import 'z_chat_composer_history.dart';
 import 'z_chat_composer_keys.dart';
+import 'z_chat_composer_reference.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
 import 'z_chat_voice_session_banner.dart';
+
+part 'z_chat_prompt_field.dart';
 
 /// Ce que le socle offre à un créneau du composer.
 ///
@@ -497,11 +502,28 @@ class ZChatComposer extends StatefulWidget {
   State<ZChatComposer> createState() => _ZChatComposerState();
 }
 
+/// Les deux nœuds du composer dont la place parmi leurs frères est tenue par
+/// une clé : l'ancre dans la colonne des rangs, le champ dans la rangée.
+enum _ZChatComposerNode { anchor, fieldSlot }
+
 class _ZChatComposerState extends State<ZChatComposer> {
   /// Créé une fois — jamais au rebuild (invariant AD-2). Utilisé seulement
   /// si l'hôte n'a pas fourni le sien ; disposé dans tous les cas puisqu'il
   /// nous appartient.
   final FocusNode _owned = FocusNode();
+
+  // Identité de la saisie. Sans clé, la rangée d'ancre et la colonne des
+  // rangs apparient leurs enfants par position : un créneau qui apparaît ou
+  // disparaît de part et d'autre du champ le ferait démonter puis remonter —
+  // état d'`EditableText` recréé, donc connexion au clavier fermée puis
+  // rouverte. Les deux clés locales tiennent le champ et l'ancre à leur place
+  // parmi leurs frères ; la clé globale suit la saisie quand c'est son parent
+  // qui change de forme (couche de clavier de la session vocale).
+  static const ValueKey<_ZChatComposerNode> _anchorKey =
+      ValueKey<_ZChatComposerNode>(_ZChatComposerNode.anchor);
+  static const ValueKey<_ZChatComposerNode> _fieldSlotKey =
+      ValueKey<_ZChatComposerNode>(_ZChatComposerNode.fieldSlot);
+  final GlobalKey _fieldKey = GlobalKey();
 
   @override
   void dispose() {
@@ -596,7 +618,9 @@ class _ZChatComposerState extends State<ZChatComposer> {
     // Le rang 6 — l'ancre. Extrait pour que [bandPlacement] puisse échanger
     // sa place avec celle de la bande sans dupliquer la disposition : il n'y
     // a qu'UNE `Row` dans ce fichier, quel que soit le placement.
+    final ZChatVoiceSessionController? voice = widget.voice;
     final Widget anchor = Row(
+      key: voice == null ? _anchorKey : null,
       crossAxisAlignment: switch (widget.sendAlignment) {
         // Les affordances suivent le BAS du champ quand il grandit.
         ZChatComposerSendAlignment.bottom => CrossAxisAlignment.end,
@@ -605,8 +629,10 @@ class _ZChatComposerState extends State<ZChatComposer> {
       children: <Widget>[
         if (leading != null) _ZChatComposerTarget(child: leading),
         Expanded(
+          key: _fieldSlotKey,
           child: _ZChatComposerField(
-            controller: widget.controller,
+            key: _fieldKey,
+            composer: widget.controller.composer,
             focusNode: widget.focusNode ?? _owned,
             cursorColor: widget.cursorColor,
             minLines: widget.minLines,
@@ -623,7 +649,6 @@ class _ZChatComposerState extends State<ZChatComposer> {
         if (trailing != null) _ZChatComposerTarget(child: trailing),
       ],
     );
-    final ZChatVoiceSessionController? voice = widget.voice;
     // La couche de clavier de la session : ancêtre du champ dans l'arbre de
     // focus, donc elle VOIT chaque frappe qui atteint la saisie — et elle la
     // laisse passer (`KeyEventResult.ignored`). Sans session, `anchor` est
@@ -631,6 +656,7 @@ class _ZChatComposerState extends State<ZChatComposer> {
     final Widget anchorRow = voice == null
         ? anchor
         : Focus(
+            key: _anchorKey,
             // Elle observe, elle ne prend jamais le focus : sans ces deux
             // réglages, une couche invisible s'insérerait dans le parcours au
             // clavier et volerait une tabulation au champ.
@@ -682,7 +708,7 @@ class _ZChatComposerState extends State<ZChatComposer> {
 /// `ZChatCaptureController.acceptInto`.
 class _ZChatComposerField extends StatelessWidget {
   const _ZChatComposerField({
-    required this.controller,
+    required this.composer,
     required this.focusNode,
     required this.cursorColor,
     required this.minLines,
@@ -693,9 +719,17 @@ class _ZChatComposerField extends StatelessWidget {
     this.suppressHint = false,
     this.history,
     this.affordance,
+    this.semanticLabel,
+    super.key,
   });
 
-  final ZChatController controller;
+  /// La tranche de saisie rendue : celle d'un contrôleur de conversation, ou
+  /// celle d'un champ d'amorce. Le champ ne connaît qu'elle.
+  final TextEditingController composer;
+
+  /// Libellé du champ pour un lecteur d'écran. `null` signifie l'invite par
+  /// défaut du composer.
+  final String? semanticLabel;
   final FocusNode focusNode;
   final Color cursorColor;
   final int minLines;
@@ -754,12 +788,16 @@ class _ZChatComposerField extends StatelessWidget {
       },
       child: Actions(
         actions: <Type, Action<Intent>>{
-          ZChatComposerAffordancePreviousIntent: _ZChatAffordanceMoveAction<
-            ZChatComposerAffordancePreviousIntent
-          >(panel: panneau, delta: -1),
-          ZChatComposerAffordanceNextIntent: _ZChatAffordanceMoveAction<
-            ZChatComposerAffordanceNextIntent
-          >(panel: panneau, delta: 1),
+          ZChatComposerAffordancePreviousIntent:
+              _ZChatAffordanceMoveAction<ZChatComposerAffordancePreviousIntent>(
+                panel: panneau,
+                delta: -1,
+              ),
+          ZChatComposerAffordanceNextIntent:
+              _ZChatAffordanceMoveAction<ZChatComposerAffordanceNextIntent>(
+                panel: panneau,
+                delta: 1,
+              ),
           ZChatComposerAffordanceCommitIntent: _ZChatAffordanceCommitAction(
             panel: panneau,
           ),
@@ -785,7 +823,7 @@ class _ZChatComposerField extends StatelessWidget {
           ZChatComposerHistoryIntent: ZChatComposerHistoryAction(
             // La MÊME tranche que celle du champ : le rappel écrit là où la
             // saisie se lit, jamais dans une copie.
-            composer: controller.composer,
+            composer: composer,
             history: recall,
           ),
         },
@@ -805,7 +843,7 @@ class _ZChatComposerField extends StatelessWidget {
       // La tranche du contrôleur, telle quelle. Instance stable : elle
       // n'est ni créée ni recréée ici, donc le curseur et la sélection
       // survivent à tout rebuild du composer (invariant AD-2).
-      controller: controller.composer,
+      controller: composer,
       focusNode: focusNode,
       // Invariant AD-13 : jamais `TextAlign.left`.
       textAlign: TextAlign.start,
@@ -830,14 +868,14 @@ class _ZChatComposerField extends StatelessWidget {
       // placeholder visuel, lui, est retiré de l'arbre sémantique pour ne pas
       // être énoncé DEUX fois (leçon MAJEUR-doublon de la bande de pièces
       // jointes).
-      label: zChatLabel(context, kZChatLabelComposerHint),
+      label: semanticLabel ?? zChatLabel(context, kZChatLabelComposerHint),
       child: Stack(
         // Invariant AD-13 : alignement directionnel, et en haut — un
         // placeholder centré verticalement se décalerait dès que le champ
         // passe à deux lignes.
         alignment: AlignmentDirectional.topStart,
         children: <Widget>[
-          if (!suppressHint) _ZChatComposerHint(controller: controller, hint: hint),
+          if (!suppressHint) _ZChatComposerHint(composer: composer, hint: hint),
           if (resolved == ZChatComposerSubmitKey.none)
             core
           else
@@ -874,9 +912,9 @@ class _ZChatComposerField extends StatelessWidget {
 /// jamais les créneaux de l'hôte, jamais la liste des messages (invariant
 /// AD-2).
 class _ZChatComposerHint extends StatelessWidget {
-  const _ZChatComposerHint({required this.controller, this.hint});
+  const _ZChatComposerHint({required this.composer, this.hint});
 
-  final ZChatController controller;
+  final TextEditingController composer;
 
   /// Invite d'hôte (créneau `hint`). `null` signifie le libellé par défaut.
   ///
@@ -890,7 +928,7 @@ class _ZChatComposerHint extends StatelessWidget {
     return ExcludeSemantics(
       child: IgnorePointer(
         child: ValueListenableBuilder<TextEditingValue>(
-          valueListenable: controller.composer,
+          valueListenable: composer,
           builder:
               (BuildContext context, TextEditingValue value, Widget? child) =>
                   value.text.isEmpty ? child! : const SizedBox.shrink(),

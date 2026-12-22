@@ -552,6 +552,60 @@ void main() {
   });
 
   testWidgets(
+      'chargement de la page suivante : l\'indicateur déclaré sur le scope '
+      'remplace le cercle, et l\'annonce de chargement reste', (tester) async {
+    final manyRows = [
+      for (var i = 0; i < 30; i++)
+        ZListRow(id: '$i', cells: {'name': 'Row $i', 'age': i}),
+    ];
+    final manyRequest = ZListRenderRequest.fromSchema(fields, manyRows);
+    final completer = Completer<void>();
+    final seen = <ZLoadingIndicatorSize>[];
+    const hostKey = ValueKey<String>('hostLoadingIndicator');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ZcrudScope(
+          loadingIndicatorBuilder: (context, size) {
+            seen.add(size);
+            return const SizedBox(key: hostKey, width: 24, height: 24);
+          },
+          child: Scaffold(
+            body: Builder(
+              builder: (context) => SizedBox(
+                width: 800,
+                height: 600,
+                child: ZSfDataGridRenderer(
+                  onLoadMore: () => completer.future,
+                ).build(context, manyRequest),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(SfDataGrid), const Offset(0, -100000));
+    await tester.pump();
+
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byKey(hostKey), findsWidgets);
+    expect(seen.toSet(), {ZLoadingIndicatorSize.page});
+    expect(
+      tester
+          .widgetList<Semantics>(find.byType(Semantics))
+          .where((s) => (s.properties.liveRegion ?? false) &&
+              (s.properties.label ?? '').isNotEmpty),
+      isNotEmpty,
+      reason: 'le chargement reste annoncé au lecteur d\'écran',
+    );
+
+    completer.complete();
+    await tester.pumpAndSettle();
+    expect(find.byKey(hostKey), findsNothing);
+  });
+
+  testWidgets(
       'Lot5/§2 : headerRowHeight/columnWidthMode custom PASSÉS AU GRID',
       (tester) async {
     await tester.pumpWidget(

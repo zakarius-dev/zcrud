@@ -36,8 +36,7 @@ const String kZChatLabelSources = '${kZChatLabelPrefix}sources';
 const String kZChatLabelAttachSource = '${kZChatLabelPrefix}attachSource';
 
 /// Nombre de pages d'une source. Porte [kZChatCountPlaceholder].
-const String kZChatLabelSourcePageCount =
-    '${kZChatLabelPrefix}sourcePageCount';
+const String kZChatLabelSourcePageCount = '${kZChatLabelPrefix}sourcePageCount';
 
 /// Liste de sources vide.
 const String kZChatLabelSourcesEmpty = '${kZChatLabelPrefix}sourcesEmpty';
@@ -107,8 +106,7 @@ const String kZChatLabelExportPdf = '${kZChatLabelPrefix}exportPdf';
 const String kZChatLabelRemoveSource = '${kZChatLabelPrefix}removeSource';
 
 /// Relecture de la liste des sources.
-const String kZChatLabelRefreshSources =
-    '${kZChatLabelPrefix}refreshSources';
+const String kZChatLabelRefreshSources = '${kZChatLabelPrefix}refreshSources';
 
 /// Ingestion en attente.
 const String kZChatLabelIngestionPending =
@@ -426,6 +424,29 @@ const String kZChatLabelIncrease = '${kZChatLabelPrefix}increase';
 /// viennent de l'hôte, id opaque + libellé déjà localisé.
 const String kZChatLabelModelSelector = '${kZChatLabelPrefix}modelSelector';
 
+/// Option de modèle verrouillée : marque affichée dans le menu quand l'hôte
+/// ne fournit pas de glyphe, et état annoncé au lecteur d'écran.
+const String kZChatLabelModelLocked = '${kZChatLabelPrefix}modelLocked';
+
+/// Bouton qui déplie le détail d'une réponse présentée par son résumé.
+const String kZChatLabelShowDetail = '${kZChatLabelPrefix}showDetail';
+
+/// Bouton qui replie le détail d'une réponse présentée par son résumé.
+const String kZChatLabelHideDetail = '${kZChatLabelPrefix}hideDetail';
+
+/// Titre de la liste des étapes de travail d'un tour, et libellé du bouton qui
+/// la replie ou la déplie.
+const String kZChatLabelWorkSteps = '${kZChatLabelPrefix}workSteps';
+
+/// État « terminée » d'une étape de travail.
+const String kZChatLabelWorkStepDone = '${kZChatLabelPrefix}workStepDone';
+
+/// État « en cours » d'une étape de travail.
+const String kZChatLabelWorkStepActive = '${kZChatLabelPrefix}workStepActive';
+
+/// État « à venir » d'une étape de travail.
+const String kZChatLabelWorkStepPending = '${kZChatLabelPrefix}workStepPending';
+
 /// Étiquette du bandeau de mode édition du composer (`editing` /
 /// `startEditing` / `cancelEditing` existent sur le contrôleur — le bandeau
 /// les rend).
@@ -657,6 +678,13 @@ const List<String> kZChatLabelKeys = <String>[
   kZChatLabelDecrease,
   kZChatLabelIncrease,
   kZChatLabelModelSelector,
+  kZChatLabelModelLocked,
+  kZChatLabelShowDetail,
+  kZChatLabelHideDetail,
+  kZChatLabelWorkSteps,
+  kZChatLabelWorkStepDone,
+  kZChatLabelWorkStepActive,
+  kZChatLabelWorkStepPending,
   kZChatLabelEditing,
   kZChatLabelEditingCancel,
   kZChatLabelStopGeneration,
@@ -803,6 +831,13 @@ const Map<String, String> kZChatLabelFallbacks = <String, String>{
   kZChatLabelDecrease: 'Diminuer',
   kZChatLabelIncrease: 'Augmenter',
   kZChatLabelModelSelector: 'Modèle',
+  kZChatLabelModelLocked: 'Verrouillé',
+  kZChatLabelShowDetail: 'Détail',
+  kZChatLabelHideDetail: 'Masquer le détail',
+  kZChatLabelWorkSteps: 'Étapes de travail',
+  kZChatLabelWorkStepDone: 'Terminée',
+  kZChatLabelWorkStepActive: 'En cours',
+  kZChatLabelWorkStepPending: 'À venir',
   kZChatLabelEditing: 'Modification en cours',
   kZChatLabelEditingCancel: 'Annuler la modification',
   kZChatLabelStopGeneration: 'Arrêter la génération',
@@ -884,8 +919,12 @@ String zChatDefaultRelativeTime(
     return zChatLabel(context, kZChatLabelTimeNow);
   }
   if (d.inHours < 1) {
-    return _relative(context, d.inMinutes, kZChatLabelTimeMinutesOne,
-        kZChatLabelTimeMinutes);
+    return _relative(
+      context,
+      d.inMinutes,
+      kZChatLabelTimeMinutesOne,
+      kZChatLabelTimeMinutes,
+    );
   }
   if (d.inDays < 1) {
     return _relative(

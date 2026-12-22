@@ -37,6 +37,10 @@ const Set<String> _allowedDeps = <String>{
   'zcrud_core',
   'html_editor_enhanced',
   'flutter_html',
+  // Déclarée pour BORNER la résolution d'une dépendance transitive de
+  // `flutter_html` (cf. le pubspec), jamais importée : elle est absente de
+  // l'allowlist d'import ci-dessous, qui reste la garde de ce que `lib/` voit.
+  'html',
 };
 
 /// Allowlist des préfixes d'import autorisés dans `lib/**` (+ le paquet lui-même).
