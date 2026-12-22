@@ -95,7 +95,7 @@ BMAD 7 utilise les skills de `.agents/skills/` et la configuration `_bmad/config
 
 Lorsqu’un agent BMAD propose explicitement la prochaine étape du cycle (par exemple architecture, création de story, implémentation, revue ou rétrospective), il consigne dans son résumé l’étape, son périmètre, ses prérequis et les preuves déjà vérifiées. Après une minute sans réponse, il poursuit automatiquement sans redemander confirmation si la session peut rester active et attendre. Sinon, il reprend cette étape au prochain tour utilisateur, sans redemander l’autorisation déjà donnée.
 
-- Cette règle vaut pour la planification (brief → PRD → architecture → epics → readiness) comme pour l’implémentation par `build-epic` (implémentation → revue → clôture → epic suivant). La validation d’une note de conception exige toujours la réponse explicite du product owner.
+- Cette règle vaut pour la planification (brief → PRD → architecture → epics → readiness) comme pour l’implémentation par `build-epic` (cadrage → implémentation → revue → clôture → epic suivant). Une question d’arbitrage remontée par le sous-agent attend toujours la réponse explicite du product owner.
 - Elle ne confère pas d’autorisation supplémentaire : arrêter et demander une décision si l’étape exige un choix produit non résolu, une nouvelle autorité, une coordination externe, une action destructive ou une publication.
 - Vérifier l’état réel sur disque avant toute reprise (diff Git, statut de la story et contrôles applicables); ne pas reprendre sur la seule foi d’un rapport antérieur.
 - N’enchaîner que si l’artefact et la story satisfont la transition BMAD attendue; sinon signaler l’écart et le résoudre avant de poursuivre.
@@ -104,13 +104,14 @@ Lorsqu’un agent BMAD propose explicitement la prochaine étape du cycle (par e
 
 Les épopées s’implémentent **epic par epic** selon le skill projet `build-epic`, défini dans `.claude/skills/build-epic/` : lire `SKILL.md` et `projet.md` (vérifications, invariants, arrêts humains, git) avant d’en appliquer une phase. En résumé :
 
-1. Un sous-agent écrit une note de conception courte ; le product owner la valide explicitement.
+1. Un sous-agent cadre l’epic en une page ; il ne remonte au product owner que les questions à arbitrer et, sans question, enchaîne sur l’implémentation.
 2. Le même sous-agent implémente tout l’epic, un commit par story.
 3. Un relecteur neuf lit le diff complet face au texte des stories (HIGH et MEDIUM, gardes clés vérifiés par mutation) ; revue renforcée multi-lentilles sur les déclencheurs de `projet.md` ou sur demande.
-4. Clôture : vérification lourde une fois, stories à `done` par `tickets.py mark`.
+4. Clôture : vérification rapide complète et lourde, une seule fois, puis stories à `done` par `tickets.py mark`.
 
 - Le pilote orchestre, contrôle l’état réel (Git, `tickets.py status`, vérifications rejouées) et ne lit pas le code. Tout rapport d’agent est une piste, pas une preuve.
-- Un seul sous-agent écrit à la fois, et un seul epic est en cours.
+- Un seul sous-agent écrit à la fois par répertoire de travail. Deux épopées aux paquets disjoints peuvent avancer en parallèle, sur accord du product owner, chacune dans son `git worktree` hors du dépôt (`projet.md`, section Git).
+- Pour un lot court hors arbre de tickets : mode léger de `projet.md` (relecteur neuf sur le diff complet, avec mutations).
 - Statuts de story uniquement par `tickets.py mark` : `in-progress` → `in-review` (story commitée) → `done` (après la revue de l’epic). Aucun saut.
 - Corriger les HIGH avant `done` ; corriger les MEDIUM par défaut ou les justifier dans `build-epic-<N>/revue.md`.
 - Contrôler périodiquement tout agent attendu : après environ 15 minutes sans sortie ni build ou test en cours, considérer la tâche comme bloquée, vérifier l’état réel, puis relancer un agent du même rôle.

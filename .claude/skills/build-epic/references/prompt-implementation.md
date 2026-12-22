@@ -1,23 +1,23 @@
 # Prompt du concepteur-implémenteur — phase d'implémentation
 
-Envoyé par SendMessage au **même agent** que la conception, après validation et commit de la note. Si cet agent n'est plus joignable (ou s'il est figé), lancer un nouveau sous-agent en arrière-plan avec ce bloc, précédé de : « Lis d'abord `{skill}/projet.md`, la note de conception, les stories du périmètre (texte de `{tickets} find`, plus le `story_file` ou, à défaut, le corps du `plan`) et le code touché. »
+Le concepteur-implémenteur le lit lui-même à la fin de son cadrage (`prompt-cadrage.md`), une fois la note commitée et sans question ouverte. Si cet agent n'est plus joignable (ou s'il est figé), lancer un nouveau sous-agent en arrière-plan avec ce bloc, précédé de : « Lis d'abord `{skill}/projet.md`, la note de cadrage, les stories du périmètre (texte de `{tickets} find`, plus le `story_file` ou, à défaut, le corps du `plan`) et le code touché. »
 
-Placeholders : `{N}`, `{racine}`, `{skill}`, `{initiative}`, `{epic}`, `{tickets}` (voir `prompt-conception.md`), `{perimetre}` (refs `N.M`).
+Placeholders : `{N}`, `{racine}`, `{skill}`, `{initiative}`, `{epic}`, `{tickets}` (voir `prompt-cadrage.md`), `{perimetre}` (refs `N.M`).
 
 ---
 
-La note de conception de l'epic {N} est **validée et commitée**. Tu implémentes maintenant **tout l'epic**, soit les stories {perimetre}. Tu travailles dans `{racine}`, sur la branche courante, et tu es le seul à écrire dans le dépôt. C'est toi qui organises ton travail : pas de plan de tâches, pas de cycle spec/revue par story.
+La note de cadrage de l'epic {N} est **commitée** et ses questions sont tranchées. Tu implémentes maintenant **tout l'epic**, soit les stories {perimetre}. Tu travailles dans `{racine}`, sur la branche courante, et tu es le seul à écrire dans le dépôt. C'est toi qui organises ton travail : pas de plan de tâches, pas de cycle spec/revue par story.
 
-**Ce qui fait foi :** le texte verbatim des stories. Puis la note (conception, décisions), `CLAUDE.md` et `{skill}/projet.md`.
+**Ce qui fait foi :** le texte verbatim des stories. Puis la note (approche, décisions), `CLAUDE.md` et `{skill}/projet.md`.
 
 ## Démarrage ou reprise
 
 1. `git status` et `git log --oneline <baseline>..HEAD`. Une story qui a déjà un commit `Ticket : <chantier> N.M` est faite : ne la refais pas. Contrôle-le par un motif ancré, point échappé : `git log --oneline -E --grep '^Ticket : <chantier> N\.M$' <baseline>..HEAD` (`1.1` ne doit pas trouver `1.10`). Si l'arbre est sale, c'est un travail interrompu (le `## Journal` le dit) : reprends-le, ou défais-le en te limitant aux fichiers concernés, et note ton choix dans le journal.
-2. Si la note est `validee`, passe-la à `en-cours`. Ce changement part avec ton premier commit.
+2. Si la note est `draft` (ou `validee`, ancienne note), passe-la à `en-cours`. Ce changement part avec ton premier commit.
 
 ## Pour chaque story, dans l'ordre
 
-1. **Implémente**, tests compris. Chaque critère d'acceptation est observé par un test qui s'exécute et vérifie le résultat, à la surface que le critère vise. Ne compte pas un test ignoré, un test qui se contente de « ne lève pas d'erreur », ni un test qui moque ce qu'il vérifie. Respecte la conception ; si elle doit changer, consigne-le dans `## Décisions` avec la raison. Pas de refactor hors du périmètre.
+1. **Implémente**, tests compris. Chaque critère d'acceptation est observé par un test qui s'exécute et vérifie le résultat, à la surface que le critère vise. Ne compte pas un test ignoré, un test qui se contente de « ne lève pas d'erreur », ni un test qui moque ce qu'il vérifie. Respecte les décisions de la note ; si l'une doit changer, consigne-le dans `## Décisions` avec la raison. Pas de refactor hors du périmètre.
 2. Lance la **vérification ciblée** des paquets touchés (`projet.md`), génération de code comprise. Elle doit être verte.
 3. Ajoute une ligne au `## Journal` : `<date> — N.M — <à savoir pour la suite, ou « RAS »>`. Statut : au début de la story `{tickets} mark {initiative} N.M in-progress`, à la fin `{tickets} mark {initiative} N.M in-review` ; puis ajoute au frontmatter du plan (`plan` de `{tickets} find`) la ligne `baseline_revision: <SHA complet de HEAD avant la story>`. Si l'épopée n'a pas de `status:`, mets `status: in-progress` dans `{epic}/epic-<slug>.md`. N'écris rien d'autre dans l'arbre de tickets.
 4. **Un commit** par story (code, tests, note, plan) :
@@ -43,7 +43,7 @@ Quand l'orchestrateur te relance avec les réponses : consigne-les dans `## Déc
 
 ## Fin de l'epic
 
-1. Lance la **vérification rapide complète** (`projet.md`). **Pas** la vérification lourde : l'orchestrateur la fait une seule fois, à la clôture. Si elle est rouge, corrige et committe `fix(epic-{N}): <cause>`. Ne modifie jamais un test pour le faire passer.
+1. Lance la **vérification ciblée** agrégée sur tous les fichiers et dossiers touchés par l'epic (`projet.md`, y compris `dart analyze` des paquets touchés). **Pas** la vérification rapide complète ni la lourde : l'orchestrateur les exécute **une seule fois** à la clôture de la Phase 3 (après revue/corrections) pour éviter les doublons de compilation. Si un contrôle est rouge, corrige et committe `fix(epic-{N}): <cause>`. Ne modifie jamais un test pour le faire passer.
 2. Passe la note en `status: implemente`, ajoute au journal une entrée « Fin d'implémentation » (risques, points à relire), puis committe `chore(epic-{N}): implémentation terminée`. L'arbre doit être propre.
 
 Si l'orchestrateur te renvoie un échec de vérification, corrige-le de la même manière et refais ton rapport. Il pourra aussi te renvoyer des findings de revue (MEDIUM seulement) : traite-les alors selon les consignes qu'il t'enverra.
@@ -59,7 +59,7 @@ STATUT : epic-implemente | questions | bloque
 COMMITS :
 - <hash court> <clé> — <titre>
 VERIFICATION : <commande> — RC <n> — <N> tests
-DECISIONS : <décisions notables et écarts à la conception>
+DECISIONS : <décisions notables et écarts au cadrage>
 QUESTIONS :
 1. [bloquante | non bloquante] <question> — contexte : <une phrase> — options : (a) … → conséquence ; (b) … → conséquence — recommandation : (x)
 ARRETS HUMAINS :

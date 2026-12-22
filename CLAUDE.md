@@ -28,7 +28,7 @@ ni mention de Claude ou d'Anthropic) ; le travail appartient au product owner.
 
 ## Continuation autonome (consigne utilisateur)
 
-Si à la fin d'une étape je propose au user de continuer (ex. « Continue vers l'architecture ? » / « J'enchaîne `/build-epic zcrud 12` ? ») et que le user **ne répond pas dans la minute**, je **continue automatiquement** avec l'étape proposée — sans nouvelle question. Cela s'applique au cycle BMAD de planification (brief → PRD → architecture → epics → readiness) **et** à l'implémentation par `build-epic` (implémentation → revue → clôture → epic suivant). Exception : la **validation d'une note de conception** `build-epic` exige la réponse explicite du PO, jamais une validation par défaut.
+Si à la fin d'une étape je propose au user de continuer (ex. « Continue vers l'architecture ? » / « J'enchaîne `/build-epic zcrud 12` ? ») et que le user **ne répond pas dans la minute**, je **continue automatiquement** avec l'étape proposée — sans nouvelle question. Cela s'applique au cycle BMAD de planification (brief → PRD → architecture → epics → readiness) **et** à l'implémentation par `build-epic` (cadrage → implémentation → revue → clôture → epic suivant). Exception : une **question d'arbitrage** remontée par le sous-agent attend la réponse explicite du PO, jamais une réponse par défaut.
 
 ## Résumé après chaque étape du cycle BMAD
 
@@ -44,7 +44,7 @@ Si à la fin d'une étape je propose au user de continuer (ex. « Continue vers 
 Un **CR d'application hôte** (`iffd`/`lex_douane`/`dodlp-otr`/`dlcfti-otr`, ou `zcrud/docs/cr-*`) se
 traite **sans** passer par `build-epic` ni le suivi BMAD. Déléguer un lot à un sous-agent quand il est conséquent et indépendant
 (paquets disjoints) ; un correctif de quelques fichiers se fait directement. Pas de fichier de
-story, pas de transition de statut, pas de note de conception : le CR **est** la
+story, pas de transition de statut, pas de note de cadrage : le CR **est** la
 spécification, et il porte déjà ses constats mesurés côté hôte.
 
 **Exécution déléguée à Codex** : les lots exécutés en arrière-plan partent aux **sous-agents codex**
@@ -106,15 +106,20 @@ Le code des épopées s'implémente **epic par epic** avec le skill projet `buil
 (`/build-epic zcrud <N>`, N étant l'id de l'épopée dans `_bmad-output/initiative-zcrud/tickets/tickets.toml` ;
 configuration propre au dépôt dans `.claude/skills/build-epic/projet.md`) :
 
-1. **Conception** : un sous-agent écrit une note courte (80-150 lignes), que le PO valide.
+1. **Cadrage** : un sous-agent cadre l'epic en une page (30 à 60 lignes). Il ne remonte au PO que
+   les questions à arbitrer ; sans question, il enchaîne seul sur l'implémentation.
 2. **Implémentation** : le **même** sous-agent implémente tout l'epic, **un commit par story**.
 3. **Revue** : un relecteur neuf lit le diff complet face au texte des stories (HIGH et MEDIUM
    seulement, gardes clés vérifiés par mutation) ; puis corrections proportionnées.
-4. **Clôture** : vérification lourde une seule fois, stories à `done` par `tickets.py mark`.
+4. **Clôture** : vérification rapide complète et lourde, une seule fois, puis stories à `done` par
+   `tickets.py mark`.
 
 - ✅ **La session principale orchestre et ne lit pas le code** : elle dialogue avec le PO, contrôle
   l'état réel (git, `tickets.py status`, vérifications rejouées) et lance les sous-agents.
-- ✅ **Un seul sous-agent écrit à la fois**, et l'orchestrateur n'écrit rien pendant ce temps.
+- ✅ **Un seul sous-agent écrit à la fois** par répertoire de travail, et l'orchestrateur n'écrit rien
+  pendant ce temps.
+- ✅ **Juste taille** : `build-epic` pour une épopée multi-stories ; pour un lot court hors arbre de
+  tickets, le mode léger de `projet.md` (relecteur neuf sur le diff complet, avec mutations).
 - ✅ **Questions et décisions du PO** : toujours par l'outil `AskUserQuestion`, jamais en texte libre.
 - ✅ **Revue renforcée** (`bmad-code-review` multi-lentilles) à la place du relecteur unique, sur
   demande du PO ou quand l'epic remplit un déclencheur de `projet.md` (API publique ou moteur de
@@ -208,7 +213,7 @@ Invoquer via le tool `Skill` (préfixe `bmad-*`). Fallback disque : `.claude/ski
 | Readiness | `bmad-review` | Contrôle de complétude |
 | Sprint planning | `bmad-agent-po` | Organise les tickets |
 | Sprint status | `bmad` | Suivi |
-| Implémentation d'un epic | `build-epic` | Conception, implémentation, revue, clôture |
+| Implémentation d'un epic | `build-epic` | Cadrage, implémentation, revue, clôture |
 | Revue renforcée | `bmad-code-review` | Revue multi-lentilles (déclencheurs de `projet.md`) |
 | retrospective | `bmad-retrospective` | Rétro d'epic (facultative, proposée en fin d'epic) |
 
@@ -484,7 +489,7 @@ qu'on n'a vérifié qu'une propriété de *son propre code* (API, tag).
 | Livraisons | `_bmad-output/initiative-zcrud/suivi-v3.61.0.md` |
 | Index | `_bmad-output/initiative-zcrud/tickets/tickets.toml` |
 | Plans | `_bmad-output/initiative-zcrud/tickets/epic-*/tickets/story-*-plan.md` |
-| Notes de conception et revues d'epic (`build-epic`) | `_bmad-output/initiative-zcrud/tickets/epic-*/build-epic-*/` |
+| Notes de cadrage et revues d'epic (`build-epic`) | `_bmad-output/initiative-zcrud/tickets/epic-*/build-epic-*/` |
 | Revues antérieures à `build-epic` | `_bmad-output/initiative-zcrud/revues/` |
 | Rétrospectives | `_bmad-output/initiative-zcrud/tickets/epic-*/epic-*-retrospective.md` |
 
@@ -516,8 +521,10 @@ clôture. Une story ne passe **jamais** directement de `in-progress` à `done`.
 ### Ordre et parallélisme
 
 - Traiter les épopées dans l'ordre du **graphe de dépendances** (`after`), pas de la seule numérotation.
-- **Un seul epic à la fois**, et un seul sous-agent écrivain : `.dart_tool/package_config` est partagé
-  par le workspace, deux écrivains se cassent mutuellement leurs tests.
+- **Un seul epic à la fois par répertoire de travail**, et un seul sous-agent écrivain :
+  `.dart_tool/package_config` est partagé par le workspace, deux écrivains s'y cassent mutuellement
+  leurs tests. Deux épopées aux paquets disjoints peuvent avancer en parallèle, sur accord du PO,
+  chacune dans son `git worktree` hors du dépôt (conditions dans `projet.md`, section Git).
 
 ### Commits
 
@@ -532,8 +539,8 @@ clôture. Une story ne passe **jamais** directement de `in-progress` à `done`.
 
 ### Contrôles
 
-- La vérification rapide complète de `projet.md` rejoue **`melos run analyze` et `melos run verify`
-  sur tout le dépôt** : la vérification d'un paquet ne voit pas une régression inter-paquets (un symbole
+- La vérification rapide complète de `projet.md`, jouée une seule fois à la clôture, rejoue
+  **`melos run analyze` et `melos run verify` sur tout le dépôt** : la vérification d'un paquet ne voit pas une régression inter-paquets (un symbole
   public supprimé dans un paquet et utilisé par un autre). `graph_proof`, `secrets` ou `melos list` verts
   ne remplacent pas `melos analyze`.
 - **Les 16 règles AD** (`architecture.md`, section *Invariants & Rules*) s'appliquent à **chaque** story ;
@@ -593,7 +600,7 @@ requête, résolue par un catalogue déclaré par l'hôte ou servi par le backen
 ## Concurrence des sous-agents — limite relevée à 10 (consigne owner, 2026-08-23)
 
 Jusqu'à **10 sous-agents simultanés** pour les lots de CR et l'exploration ; une épopée sous
-`build-epic` n'a qu'un sous-agent écrivain. Les garde-fous sont **inchangés et s'appliquent
+`build-epic` n'a qu'un sous-agent écrivain par répertoire de travail. Les garde-fous sont **inchangés et s'appliquent
 à chacun** : un seul rédacteur par paquet, scratchpads distincts nommés dans le prompt, aucune mesure
 d'un paquet pendant qu'un agent y écrit (`.dart_tool/package_config` est partagé), health-check des
 agents en vol, écritures des fichiers racine (`pubspec.yaml`, `melos.yaml`, suivi BMAD) sérialisées
