@@ -51,12 +51,15 @@ dependencies:
   # AD-12 : métadonnées + drapeaux BUNDLÉS dans le paquet, ZÉRO réseau, ZÉRO clé.
   intl_phone_number_input: ^0.7.5
   # CR-DODLP-GAP3BIS : SEULE arête `intl` du graphe (AD-1). Elle sert
-  # EXCLUSIVEMENT l'impl du port `ZDateDisplayFormatter` de `zcrud_core`
-  # (`src/presentation/z_intl_date_formatter.dart`) : les noms de mois/jours et
-  # l'ordre des composantes sont des DONNÉES DE LOCALE (CLDR), jamais des
-  # littéraux de ce paquet (FR-26). `zcrud_core` reste interdit d'`intl`
-  # (garde `isolation_gates_test.dart`, inchangée) ; la lib est CONFINÉE à
-  # l'unique pont ci-dessus et aucun type `intl` ne fuit dans le barrel.
+  # EXCLUSIVEMENT les impls des deux ports d'affichage de `zcrud_core` :
+  # `ZDateDisplayFormatter` (`src/presentation/z_intl_date_formatter.dart`) et
+  # `ZNumberDisplayFormatter` (`src/presentation/z_intl_number_formatter.dart`).
+  # Noms de mois/jours, ordre des composantes, séparateurs de milliers et
+  # décimal sont des DONNÉES DE LOCALE (CLDR), jamais des littéraux de ce paquet
+  # (FR-26). `zcrud_core` reste interdit d'`intl` (garde
+  # `isolation_gates_test.dart`) ; la lib est CONFINÉE à ces deux ponts (garde
+  # de confinement de `z_intl_date_formatter_test.dart`) et aucun type `intl`
+  # ne fuit dans le barrel.
   # Version alignée sur celle que `flutter_localizations` épingle déjà (0.20.2) :
   # aucune résolution nouvelle n'est introduite dans le workspace.
   intl: ^0.20.2

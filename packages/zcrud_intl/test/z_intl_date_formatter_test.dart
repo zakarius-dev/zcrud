@@ -4,6 +4,11 @@
 // Ce FICHIER de test tourne dans son propre isolat (convention `package:test`) :
 // c'est ce qui rend mordante la garde d'auto-initialisation des données de
 // locale — aucun autre fichier n'a pu initialiser `intl` avant lui.
+//
+// Plusieurs gardes lisent les sources sur disque (`dart:io`) : VM seulement.
+@TestOn('vm')
+library;
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -281,18 +286,39 @@ void main() {
       }
     });
 
+    // G17 réécrite en connaissance de cause : elle autorisait UN fichier, elle
+    // en autorise désormais exactement DEUX, nommés par leur chemin — les deux
+    // implémentations des ports d'affichage du cœur, dates
+    // (`ZIntlDateDisplayFormatter`) et nombres (`ZIntlNumberDisplayFormatter`).
+    // Raison : noms de mois et de jours, groupement des milliers et séparateur
+    // décimal sont des DONNÉES DE LOCALE (CLDR) que seul `intl` porte ; les
+    // écrire dans le paquet violerait FR-26. Le confinement reste entier pour
+    // tout le reste (AD-1) : un troisième fichier qui importerait — ou
+    // réexporterait — `intl` la fait rougir, quel que soit son nom, et la
+    // disparition de l'un des deux ponts aussi.
     test(
-        'G17 — confinement AD-1 : UN SEUL fichier de `lib/` importe '
-        '`package:intl` (patron `phone_numbers_parser`)', () {
+        'G17 — confinement AD-1 : SEULS les deux formateurs d\'affichage '
+        '(dates, nombres) de `lib/` importent `package:intl`', () {
       final importers = <String>[];
       for (final e in _dartFiles()) {
         final src = _stripComments(e.readAsStringSync());
-        if (RegExp(r'''import\s+['"]package:intl/''').hasMatch(src)) {
-          importers.add(e.path);
+        if (RegExp(r'''(import|export)\s+['"]package:intl/''').hasMatch(src)) {
+          importers.add(
+            e.path
+                .replaceAll(r'\', '/')
+                .replaceFirst(RegExp(r'^.*?\blib/'), 'lib/'),
+          );
         }
       }
-      expect(importers, hasLength(1), reason: 'trouvé: $importers');
-      expect(importers.single.endsWith('z_intl_date_formatter.dart'), isTrue);
+      importers.sort();
+      expect(
+        importers,
+        <String>[
+          'lib/src/presentation/z_intl_date_formatter.dart',
+          'lib/src/presentation/z_intl_number_formatter.dart',
+        ],
+        reason: 'trouvé: $importers',
+      );
     });
 
     test(

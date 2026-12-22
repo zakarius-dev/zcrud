@@ -56,6 +56,17 @@
 /// depuis la position de la ligne dans la séquence rendue, avec l'unique règle
 /// de numérotation du cœur (`ZListOrdinal.textAt`).
 ///
+/// **Colonne d'actions de ligne** : toujours la **dernière** colonne. Sa
+/// largeur est **dérivée** des actions affichées — le plus grand nombre
+/// d'actions d'une ligne rendue × 48 dp (la cible tactile d'un bouton), plus
+/// 16 dp de marge — et non mesurée sur un texte. Elle est **figée en fin de
+/// grille** (à droite en lecture gauche-à-droite, à gauche en lecture
+/// droite-à-gauche) tant qu'elle n'occupe pas plus de la moitié de la largeur
+/// disponible : les actions restent à l'écran quand les données défilent
+/// horizontalement. Elle n'est jamais triable. Réglages :
+/// [ZSfDataGridRenderer.freezeActionsColumn] (figeage) et
+/// [ZSfDataGridRenderer.columnSizing] (largeur).
+///
 /// **Largeur de colonnes RESPONSIVE** (parité legacy DODLP) :
 /// [ZSfDataGridRenderer.columnWidthMode]
 /// est désormais **nullable**. `null` (défaut) ⇒ le mode est **dérivé** de
@@ -117,6 +128,28 @@ const String _kCopyFallbackKey = 'copy';
 /// Nom interne de la colonne d'actions (jamais un `field.name` réel).
 const String _kActionsColumnName = '__zActions';
 
+/// Emprise d'UNE action dans la colonne d'actions : le côté de la cible
+/// tactile de son bouton (48 dp — AD-13). Le bouton et la largeur dérivée de
+/// la colonne lisent la MÊME constante : la colonne ne peut pas être
+/// dimensionnée pour une autre taille de bouton que celle qui est peinte.
+const double _kRowActionExtent = 48;
+
+/// Marge ajoutée à la largeur dérivée de la colonne d'actions, au-delà de
+/// l'emprise de ses boutons.
+///
+/// Elle n'est pas répartie par un `Padding` : les boutons restent alignés en
+/// FIN de cellule, la marge est la réserve laissée côté début, contre la
+/// frontière du volet figé. Elle absorbe aussi le filet de bordure extérieure
+/// que Syncfusion retranche de la DERNIÈRE colonne (1 dp par défaut, mesuré :
+/// une colonne de 160 dp offre 159 dp à sa cellule) — sans réserve, « n × 48 »
+/// déborderait d'exactement ce filet.
+const double _kActionsColumnMargin = 16;
+
+/// Part maximale de la largeur disponible qu'une colonne d'actions FIGÉE peut
+/// occuper. Au-delà, elle défile avec les données : un volet figé plus large
+/// ne laisserait presque rien aux colonnes de données sur un écran étroit.
+const double _kFrozenActionsMaxViewportShare = 0.5;
+
 /// Nom **réservé** de la colonne de numéro d'ordre, emprunté au cœur pour que
 /// tout consommateur (export compris) reconnaisse la colonne technique sans la
 /// confondre avec un champ du schéma. Jamais un `field.name` réel.
@@ -127,9 +160,11 @@ const String _kOrderColumnName = ZListOrdinal.columnName;
 /// `const`-constructible : injectable tel quel via
 /// `ZcrudScope(listRenderer: const ZSfDataGridRenderer(), child: ...)`.
 ///
-/// Tous les paramètres sont **additifs et opt-in** : omis, le rendu produit
-/// est **strictement identique** à la version historique (mêmes valeurs
-/// Syncfusion par défaut).
+/// Tous les paramètres sont **optionnels**. Omis, ils laissent à la grille
+/// les valeurs par défaut de Syncfusion, à deux exceptions près, décrites sur
+/// leur paramètre : le mode de largeur des colonnes est dérivé
+/// ([columnWidthMode]) et la colonne d'actions de ligne est figée en fin de
+/// grille ([freezeActionsColumn]).
 class ZSfDataGridRenderer implements ZListRenderer {
   /// Construit le renderer (sans état ; immuable).
   const ZSfDataGridRenderer({
@@ -150,6 +185,7 @@ class ZSfDataGridRenderer implements ZListRenderer {
     this.adaptiveRowHeight = false,
     this.maxRowHeight,
     this.cellStyleBuilder,
+    this.freezeActionsColumn = true,
   });
 
   /// Dérive le mode de largeur de colonnes **PUREMENT** (aucun
@@ -317,6 +353,26 @@ class ZSfDataGridRenderer implements ZListRenderer {
   ///
   /// Priorité de largeur : [ZSfColumnSizing.width] > `ZListColumn.width`
   /// (dérivée du type de champ) > mode de largeur (colonne, puis grille).
+  ///
+  /// **Colonne d'actions de ligne** : elle se règle ici aussi, sous son nom
+  /// réservé `'__zActions'` (jamais un nom de champ). Sans entrée pour ce
+  /// nom, sa largeur est **dérivée** des actions affichées : le plus grand
+  /// nombre d'actions d'une ligne rendue × 48 dp, plus 16 dp de marge — avec
+  /// un pager, elle suit la page courante. Une entrée **prime** sur cette
+  /// dérivation :
+  /// - [ZSfColumnSizing.width] impose la largeur telle quelle ; trop étroite
+  ///   pour les boutons de la ligne la plus fournie, la cellule déborde ;
+  /// - [ZSfColumnSizing.minimumWidth] et [ZSfColumnSizing.maximumWidth]
+  ///   bornent la largeur dérivée ;
+  /// - [ZSfColumnSizing.widthMode] seul, sans largeur, écarte la dérivation :
+  ///   la colonne suit ce mode, et n'est alors pas figée (cf.
+  ///   [freezeActionsColumn]).
+  ///
+  /// Une action **sans icône** se rend par un bouton texte, dont la largeur
+  /// dépend du libellé : tant qu'une ligne rendue en porte une, la largeur
+  /// n'est pas dérivée et la colonne prend celle que lui donne le mode de
+  /// largeur de la grille. Déclarer ici une largeur pour `'__zActions'` reste
+  /// le moyen de la fixer.
   final Map<String, ZSfColumnSizing> columnSizing;
 
   /// Autorise le **redimensionnement de colonne par l'utilisateur** (glisser
@@ -364,6 +420,29 @@ class ZSfDataGridRenderer implements ZListRenderer {
   final ZSfCellStyle? Function(ZListRow row, ZListColumn column)?
       cellStyleBuilder;
 
+  /// **Fige la colonne d'actions de ligne en fin de grille** — à droite en
+  /// lecture gauche-à-droite, à gauche en lecture droite-à-gauche — pour
+  /// qu'elle reste à l'écran quand les colonnes de données défilent
+  /// horizontalement. Défaut `true`.
+  ///
+  /// La colonne n'est figée que si elle tient dans la **moitié de la largeur
+  /// disponible**. Au-delà — de nombreuses actions sur un téléphone, par
+  /// exemple — elle défile avec les données, qui gardent ainsi leur place à
+  /// l'écran. Elle n'est pas figée non plus quand :
+  /// - la liste ne porte aucune action de ligne (`interaction.actionsFor`
+  ///   absent), ou qu'aucune ligne rendue n'en a ;
+  /// - sa largeur n'est pas connue avant la mise en page : une action sans
+  ///   icône sans largeur déclarée, ou un mode de largeur déclaré pour elle
+  ///   dans [columnSizing] ;
+  /// - la grille n'a aucune autre colonne, ou n'est pas bornée en largeur.
+  ///
+  /// La largeur comparée est celle que la colonne reçoit : redimensionnée
+  /// par l'utilisateur, sinon déclarée dans [columnSizing], sinon dérivée des
+  /// actions affichées. Avec un pager, la décision suit la page courante.
+  ///
+  /// `false` : la colonne n'est jamais figée ; elle défile avec les données.
+  final bool freezeActionsColumn;
+
   @override
   Widget build(
     BuildContext context,
@@ -390,6 +469,7 @@ class ZSfDataGridRenderer implements ZListRenderer {
       adaptiveRowHeight: adaptiveRowHeight,
       maxRowHeight: maxRowHeight,
       cellStyleBuilder: cellStyleBuilder,
+      freezeActionsColumn: freezeActionsColumn,
     );
   }
 }
@@ -418,6 +498,7 @@ class _ZSfDataGrid extends StatefulWidget {
     this.adaptiveRowHeight = false,
     this.maxRowHeight,
     this.cellStyleBuilder,
+    this.freezeActionsColumn = true,
   });
 
   final ZListRenderRequest request;
@@ -440,6 +521,7 @@ class _ZSfDataGrid extends StatefulWidget {
   final double? maxRowHeight;
   final ZSfCellStyle? Function(ZListRow row, ZListColumn column)?
       cellStyleBuilder;
+  final bool freezeActionsColumn;
 
   @override
   State<_ZSfDataGrid> createState() => _ZSfDataGridState();
@@ -793,12 +875,83 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
     return true;
   }
 
-  /// L'offset de swipe **dérivé** dépend des lignes réellement rendues : avec
-  /// un pager, la tranche change sans que ce widget soit reconstruit. Ce
-  /// rafraîchissement n'est donc nécessaire que si les trois conditions sont
-  /// réunies — pager monté, swipe actif, offset non imposé par l'appelant.
-  bool get _followsVisibleSlice =>
-      _hasPager && _swipeEnabled && widget.swipeMaxOffset == null;
+  /// Trois dimensions dépendent des lignes réellement rendues : l'offset de
+  /// swipe **dérivé**, la largeur **dérivée** de la colonne d'actions, et son
+  /// figeage (une page dont aucune ligne ne porte d'action ne fige rien). Or,
+  /// avec un pager, la tranche change sans que ce widget soit reconstruit. Le
+  /// rafraîchissement n'est donc posé que si un pager est monté ET qu'au moins
+  /// une de ces dimensions suit réellement la tranche — jamais pour une liste
+  /// sans action, ni quand l'appelant a tout imposé.
+  bool get _followsVisibleSlice {
+    if (!_hasPager || !_hasActions) return false;
+    return _derivesActionsWidth ||
+        widget.freezeActionsColumn ||
+        (_swipeEnabled && widget.swipeMaxOffset == null);
+  }
+
+  /// Vrai quand la largeur de la colonne d'actions se **dérive** des actions
+  /// affichées : l'hôte n'a déclaré pour elle, dans `columnSizing`, ni largeur
+  /// ni mode de largeur. Sa déclaration prime — une largeur s'applique telle
+  /// quelle, un mode de largeur confie le dimensionnement à Syncfusion.
+  bool get _derivesActionsWidth {
+    if (!_hasActions) return false;
+    final sizing = widget.columnSizing[_kActionsColumnName];
+    return sizing?.width == null && sizing?.widthMode == null;
+  }
+
+  /// Largeur **dérivée** de la colonne d'actions — le plus grand nombre
+  /// d'actions d'une ligne rendue × l'emprise d'un bouton, plus la marge,
+  /// le tout borné par le minimum et le maximum que l'hôte a pu déclarer —,
+  /// ou `double.nan` quand elle ne se dérive pas.
+  double _derivedActionsWidth() {
+    if (!_derivesActionsWidth) return double.nan;
+    // Une action SANS icône est un bouton texte : sa largeur est celle de son
+    // libellé, pas 48 dp. La règle « n × 48 » la sous-dimensionnerait et la
+    // cellule déborderait. Tant qu'une ligne rendue en porte une, on ne dérive
+    // donc rien : la colonne garde le dimensionnement de Syncfusion.
+    if (!_source.actionsAreIconOnly()) return double.nan;
+    final width =
+        _source.maxActionCount() * _kRowActionExtent + _kActionsColumnMargin;
+    // Les bornes de l'hôte s'appliquent ICI, sans être laissées à Syncfusion :
+    // il ne tient pas le minimum d'une colonne dont la largeur explicite lui
+    // est inférieure (mesuré : largeur 112, minimum 340 ⇒ mise en page à 112).
+    // Une largeur déjà bornée, elle, est reprise telle quelle.
+    final sizing = widget.columnSizing[_kActionsColumnName];
+    final min = sizing?.minimumWidth;
+    final max = sizing?.maximumWidth;
+    if (min != null && width < min) return min;
+    if (max != null && width > max) return max;
+    return width;
+  }
+
+  /// Vrai si le figeage d'une colonne d'actions large de [actionsWidth],
+  /// demandé par la configuration, est **envisageable** au vu des lignes
+  /// rendues : il reste alors à comparer cette largeur à celle offerte à la
+  /// grille ([_fitsFrozenBudget]), que seule la mise en page connaît.
+  bool _mayFreezeActionsColumn(
+    double actionsWidth, {
+    required int columnCount,
+  }) {
+    // Une grille réduite à sa colonne d'actions n'a rien à faire défiler
+    // sous un volet figé.
+    if (columnCount < 2) return false;
+    // Largeur inconnue avant la mise en page (bouton texte, ou mode de
+    // largeur confié à Syncfusion) : rien à comparer au budget.
+    if (!actionsWidth.isFinite) return false;
+    // Aucune ligne rendue ne porte d'action : il n'y a rien à garder à
+    // l'écran, et un volet figé vide afficherait son séparateur pour rien.
+    return _source.maxActionCount() > 0;
+  }
+
+  /// Vrai si une colonne d'actions large de [actionsWidth] tient dans le
+  /// budget d'un volet figé, pour une grille large de [availableWidth].
+  static bool _fitsFrozenBudget(double actionsWidth, double availableWidth) {
+    // Largeur non bornée (grille posée dans un défilement horizontal, p. ex.)
+    // : aucun viewport contre lequel figer. Syncfusion y substitue une largeur
+    // minimale interne, que ce widget ne connaît pas.
+    if (!availableWidth.isFinite) return false;
+    return actionsWidth <= availableWidth * _kFrozenActionsMaxViewportShare;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -813,10 +966,10 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
   }
 
   /// Reconstruit la grille quand la TRANCHE visible change, et seulement si
-  /// une dimension en dépend ([_followsVisibleSlice]) : ni le rendu par
-  /// défaut, ni un offset de swipe imposé n'ajoutent de builder — et ce
-  /// rebuild reste confiné à la sous-arborescence de la grille (source
-  /// mémoïsée et contrôleur préservés : scroll et sélection intacts, AD-2).
+  /// une dimension en dépend ([_followsVisibleSlice]) : ni une liste sans
+  /// pager, ni une liste sans action n'ajoutent de builder — et ce rebuild
+  /// reste confiné à la sous-arborescence de la grille (source mémoïsée et
+  /// contrôleur préservés : scroll et sélection intacts, AD-2).
   Widget _buildSliceAwareGrid(BuildContext context) {
     if (!_followsVisibleSlice) return _buildGrid(context);
     return ValueListenableBuilder<int>(
@@ -827,6 +980,21 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
 
   Widget _buildGrid(BuildContext context) {
     final ordinal = _ordinal;
+    final actionsColumn = !_hasActions
+        ? null
+        : _sizedColumn(
+            name: _kActionsColumnName,
+            // La colonne d'actions n'est PAS triable : elle ne porte aucune
+            // donnée, un tri n'aurait rien à ordonner.
+            allowSorting: false,
+            // JAMAIS `double.nan` tant que la largeur se dérive : en largeur
+            // automatique, Syncfusion mesure l'en-tête sur le NOM TECHNIQUE
+            // de la colonne (`ColumnSizer.computeHeaderCellWidth` lit
+            // `columnName`) — la colonne prendrait la largeur du mot
+            // `__zActions`, sans rapport avec ses boutons.
+            fallbackWidth: _derivedActionsWidth(),
+            label: const SizedBox.shrink(),
+          );
     final columns = <GridColumn>[
       if (ordinal.enabled)
         _sizedColumn(
@@ -856,18 +1024,77 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
             ),
           ),
         ),
-      if (_hasActions)
-        _sizedColumn(
-          name: _kActionsColumnName,
-          fallbackWidth: double.nan,
-          label: const SizedBox.shrink(),
-        ),
+      ?actionsColumn,
     ];
 
-    final grid = SfDataGrid(
+    final Widget grid;
+    // Largeur que la colonne RECEVRA : celle que porte sa `GridColumn`
+    // (redimensionnée, déclarée ou dérivée — l'arbitrage de [_sizedColumn]),
+    // jamais un second calcul qui pourrait s'en écarter.
+    final actionsWidth = actionsColumn?.width ?? double.nan;
+    if (widget.freezeActionsColumn && actionsColumn != null) {
+      // Le budget du volet figé se compare à la largeur RÉELLEMENT offerte à
+      // la grille, que seule la mise en page connaît. Le `LayoutBuilder`
+      // n'est interposé que si la CONFIGURATION demande le figeage : une
+      // liste sans action, ou `freezeActionsColumn: false`, garde l'arbre de
+      // widgets historique. Sa présence ne dépend JAMAIS des données (page
+      // sans action, action sans icône, ACL rafraîchie) : un parent qui
+      // changerait de type au gré des lignes remonterait `SfDataGrid` et
+      // perdrait son état (défilement). `SfDataGrid` se construit lui-même
+      // sous un `LayoutBuilder` : celui-ci n'ajoute aucune contrainte.
+      final mayFreeze =
+          _mayFreezeActionsColumn(actionsWidth, columnCount: columns.length);
+      grid = LayoutBuilder(
+        builder: (context, constraints) => _buildSfDataGrid(
+          context,
+          columns,
+          freezeActionsColumn: mayFreeze &&
+              _fitsFrozenBudget(actionsWidth, constraints.maxWidth),
+        ),
+      );
+    } else {
+      grid = _buildSfDataGrid(context, columns, freezeActionsColumn: false);
+    }
+
+    // Défaut (`rowsPerPage == null`) : la grille est la RACINE — arbre de
+    // widgets strictement identique au rendu historique (pas de `Column`
+    // interposée, aucun pager).
+    if (!_hasPager) return grid;
+
+    return Column(
+      children: <Widget>[
+        // La grille garde tout l'espace restant ET sa virtualisation (elle ne
+        // rend que la tranche de la page courante, ligne par ligne).
+        Expanded(child: grid),
+        SizedBox(
+          height: _kPagerHeight,
+          child: SfDataPager(
+            delegate: _source,
+            controller: _pagerController,
+            pageCount: _source.pageCount.toDouble(),
+            direction: Axis.horizontal,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Le `SfDataGrid` lui-même, pour des [columns] déjà dimensionnées.
+  ///
+  /// [freezeActionsColumn] fige la DERNIÈRE colonne — la colonne d'actions —
+  /// côté fin : `footerFrozenColumnsCount` désigne le bord droit en lecture
+  /// gauche-à-droite et le bord gauche en lecture droite-à-gauche, sans rien
+  /// avoir à inverser ici.
+  Widget _buildSfDataGrid(
+    BuildContext context,
+    List<GridColumn> columns, {
+    required bool freezeActionsColumn,
+  }) {
+    return SfDataGrid(
       source: _source,
       controller: _controller,
       columns: columns,
+      footerFrozenColumnsCount: freezeActionsColumn ? 1 : 0,
       stackedHeaderRows: _buildStackedHeaderRows(context),
       rowHeight: _kMinRowHeight,
       headerRowHeight: widget.headerRowHeight,
@@ -890,28 +1117,6 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
       onQueryRowHeight: widget.adaptiveRowHeight ? _queryRowHeight : null,
       loadMoreViewBuilder:
           widget.onLoadMore == null ? null : _buildLoadMoreView,
-    );
-
-    // Défaut (`rowsPerPage == null`) : la grille est la RACINE — arbre de
-    // widgets strictement identique au rendu historique (pas de `Column`
-    // interposée, aucun pager).
-    if (!_hasPager) return grid;
-
-    return Column(
-      children: <Widget>[
-        // La grille garde tout l'espace restant ET sa virtualisation (elle ne
-        // rend que la tranche de la page courante, ligne par ligne).
-        Expanded(child: grid),
-        SizedBox(
-          height: _kPagerHeight,
-          child: SfDataPager(
-            delegate: _source,
-            controller: _pagerController,
-            pageCount: _source.pageCount.toDouble(),
-            direction: Axis.horizontal,
-          ),
-        ),
-      ],
     );
   }
 
@@ -1003,7 +1208,7 @@ class _ZListDataGridSource extends DataGridSource {
   int? _rowsPerPage;
   bool _wrapCellText = false;
   int _pageIndex = 0;
-  int? _maxActionCountCache;
+  ({int maxCount, bool iconOnly})? _actionsProfileCache;
 
   /// Révision de la **tranche visible** : incrémentée à chaque recalcul
   /// (changement de page, de taille de page, ou mise à jour des données).
@@ -1053,22 +1258,37 @@ class _ZListDataGridSource extends DataGridSource {
 
   /// Nombre MAXIMAL d'actions résolues sur une ligne de la tranche visible
   /// (mémoïsé ; invalidé par [update]/[refreshActions]/[refreshRowsPerPage]).
-  /// Sert à dimensionner l'offset de swipe. Renvoie `0` sans `actionsFor`.
-  int maxActionCount() {
-    final cached = _maxActionCountCache;
+  /// Sert à dimensionner l'offset de swipe et la colonne d'actions. Renvoie
+  /// `0` sans `actionsFor`.
+  int maxActionCount() => _actionsProfile().maxCount;
+
+  /// Vrai si TOUTES les actions résolues de la tranche visible portent une
+  /// icône — donc se rendent par un bouton carré d'emprise connue. Une seule
+  /// action sans icône (bouton texte, large comme son libellé) rend `false`.
+  /// Vrai aussi quand aucune ligne ne porte d'action. Mémoïsé avec
+  /// [maxActionCount] : les deux se lisent dans la même passe.
+  bool actionsAreIconOnly() => _actionsProfile().iconOnly;
+
+  /// Passe UNIQUE sur la tranche visible : les actions de chaque ligne ne sont
+  /// résolues qu'une fois, pour le nombre comme pour la présence d'icônes.
+  ({int maxCount, bool iconOnly}) _actionsProfile() {
+    final cached = _actionsProfileCache;
     if (cached != null) return cached;
     final resolve = _actionsFor;
     var max = 0;
+    var iconOnly = true;
     if (resolve != null) {
       for (final data in _visibleRows) {
         final source = _rowByData[data];
         if (source == null) continue;
-        final n = resolve(source).length;
-        if (n > max) max = n;
+        final actions = resolve(source);
+        if (actions.length > max) max = actions.length;
+        if (iconOnly && actions.any((action) => action.icon == null)) {
+          iconOnly = false;
+        }
       }
     }
-    _maxActionCountCache = max;
-    return max;
+    return _actionsProfileCache = (maxCount: max, iconOnly: iconOnly);
   }
 
   /// Valeur **FORMATÉE** (`col.format(...)` — le texte exact affiché) de la
@@ -1104,7 +1324,7 @@ class _ZListDataGridSource extends DataGridSource {
   }
 
   void _assignVisibleRows() {
-    _maxActionCountCache = null;
+    _actionsProfileCache = null;
     final perPage = _rowsPerPage;
     if (perPage == null || perPage <= 0) {
       _pageIndex = 0;
@@ -1220,8 +1440,9 @@ class _ZListDataGridSource extends DataGridSource {
   ) {
     _actionsFor = actionsFor;
     // Le nombre d'actions par ligne peut avoir changé (ACL rafraîchie) :
-    // l'offset de swipe dérivé doit être recalculé au prochain build.
-    _maxActionCountCache = null;
+    // l'offset de swipe et la largeur de colonne dérivés doivent être
+    // recalculés au prochain build.
+    _actionsProfileCache = null;
   }
 
   /// Rafraîchit SEULEMENT la référence du résolveur de couleur de cellule
@@ -1400,8 +1621,8 @@ class _ZSfRowActionButton extends StatelessWidget {
     final onPressed = action.enabled ? action.onInvoke : null;
     final Widget control = action.icon != null
         ? SizedBox(
-            width: 48,
-            height: 48,
+            width: _kRowActionExtent,
+            height: _kRowActionExtent,
             child: IconButton(
               icon: Icon(action.icon),
               tooltip: text,
@@ -1409,7 +1630,10 @@ class _ZSfRowActionButton extends StatelessWidget {
             ),
           )
         : ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            constraints: const BoxConstraints(
+              minWidth: _kRowActionExtent,
+              minHeight: _kRowActionExtent,
+            ),
             child: TextButton(
               onPressed: onPressed,
               child: Text(text, textAlign: TextAlign.center),
