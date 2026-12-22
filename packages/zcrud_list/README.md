@@ -204,6 +204,80 @@ ZListRenderer emphasized(ColorScheme scheme) => ZSfDataGridRenderer(
 fournis, le fond de `cellStyleBuilder` est prioritaire et retombe sur celui de
 `cellColorBuilder` quand il n'en déclare pas.
 
+### Tri d'en-tête délégué {#tri-entete}
+
+La grille ne trie jamais elle-même : elle **indique** le tri qu'on lui donne et
+**remonte** le geste de l'usager. Le tri d'en-tête est offert dès que
+l'interaction porte un rappel de demande, `ZListInteraction.onSortChanged`
+(`DynamicList` le transmet ; `zcrud_screen` le câble pour vous) :
+
+```dart
+renderer.build(
+  context,
+  request, // lignes DÉJÀ ordonnées selon `sorts`
+  interaction: ZListInteraction(
+    sorts: requestedSorts, // tri demandé, indiqué dans les en-têtes
+    onSortChanged: (sorts) => setState(() => requestedSorts = sorts),
+  ),
+);
+```
+
+- Un clic sur l'en-tête d'une colonne triable remonte la liste **complète** des
+  clés demandées (`ZSort`, dans l'ordre de priorité), chacune portant la
+  `ZListColumn.sortKey` de sa colonne — son `sortField` quand la colonne
+  affiche un libellé et qu'une autre cellule porte la valeur à ordonner.
+- Le geste est celui de Syncfusion : premier clic croissant, deuxième
+  décroissant, troisième retour à aucun tri (liste vide : l'appelant rend
+  alors son ordre par défaut). Sur mobile chaque clic ajoute une clé ; sur
+  bureau un clic remplace le tri et Ctrl (Cmd sur macOS) ajoute une clé. Les
+  rangs s'affichent dès deux clés.
+- L'ordre peint est **toujours** celui de `request.rows`, et l'indicateur
+  celui de `sorts` : un appelant qui ignore la demande laisse la grille
+  inchangée. Avec un pager, un nouveau tri reçu ramène à la première page.
+- Une colonne `ZListColumn.sortable == false` (une valeur liste, par défaut),
+  la colonne de numéro d'ordre et la colonne d'actions n'offrent jamais le
+  geste.
+- L'en-tête triable s'annonce comme un bouton d'en-tête, avec son état de tri
+  en valeur (`list.sort.none`, `list.sort.ascending`, `list.sort.descending`)
+  et l'indice `list.sort.hint`. Sa hauteur est portée à 48 dp au moins.
+
+Sans rappel, aucun en-tête n'est actionnable et `sorts` est ignoré : la grille
+garde son comportement propre (un tri local posé par programme sur la source
+reste possible).
+
+### Colonne d'actions et déclencheur {#colonne-actions}
+
+Les actions de ligne (`ZListInteraction.actionsFor`) occupent la **dernière**
+colonne, réglable sous le nom réservé `ZListActionsColumn.columnName`. Sa
+largeur est dérivée des actions affichées (48 dp par bouton, plus 16 dp) et
+elle est figée en fin de grille tant qu'elle tient dans la moitié de la
+largeur disponible (`freezeActionsColumn`).
+
+Quand l'interaction fournit un **déclencheur** (`actionsTrigger`, un bouton
+« plus d'actions » qui ouvre un menu, par exemple) :
+
+- `actionsCollapsed: true` : chaque ligne qui a des actions montre ce seul
+  déclencheur, qui reçoit les actions de **sa** ligne ; la colonne prend
+  64 dp ;
+- sinon, des boutons qui demanderaient plus de la moitié de la largeur
+  disponible sont repliés en déclencheur, et chaque cellule montre ses
+  boutons tant qu'ils tiennent dans sa largeur réelle, le déclencheur dès
+  qu'ils n'y tiennent plus (largeur imposée, redimensionnement, actions
+  sans icône) : une cellule d'actions ne déborde jamais.
+
+Sans déclencheur, les actions restent des boutons, comme avant. Une action
+inerte annonce son motif (`ZResolvedRowAction.disabledReasonKey`) aux lecteurs
+d'écran.
+
+### Teinte de ligne {#teinte}
+
+`ZListInteraction.tintFor` rend la `ZRowTint` de chaque ligne. Sa couleur est
+la couleur de **ligne** native de la grille : une couleur de cellule déclarée
+la recouvre, et la couleur de sélection la remplace sur une ligne
+sélectionnée. Son `semanticLabel` est annoncé sur la première cellule de la
+ligne. La teinte suit l'état de l'application même quand les données ne
+changent pas : les lignes dont la teinte résolue a changé sont repeintes.
+
 ## API principale {#api-principale}
 
 | Type | Rôle |
@@ -218,7 +292,7 @@ Paramètres de `ZSfDataGridRenderer`, avec leur défaut :
 | Paramètre | Défaut | Effet |
 |---|---|---|
 | `onLoadMore` | `null` (opt-in) | Défilement infini natif : aucun builder posé au défaut. |
-| `headerRowHeight` | `48` | Hauteur de la ligne d'en-tête. |
+| `headerRowHeight` | `48` | Hauteur de la ligne d'en-tête ; au moins 48 quand le tri d'en-tête est offert. |
 | `columnWidthMode` | `null` (dérivé) | Mode de largeur ; `null` déclenche la dérivation responsive. |
 | `withOrderNumber` | `false` (opt-in) | Raccourci de la colonne de numéro d'ordre, quand la requête n'en déclare pas (cf. ci-dessous). |
 | `orderColumnHeader` | `'#'` | En-tête de la colonne de numéro d'ordre, pour ce raccourci. |
@@ -234,6 +308,7 @@ Paramètres de `ZSfDataGridRenderer`, avec leur défaut :
 | `adaptiveRowHeight` | `false` (opt-in) | Hauteur de ligne suivant le contenu, passage à la ligne des cellules. |
 | `maxRowHeight` | `null` (opt-in) | Plafond de hauteur quand la hauteur adaptative est active. |
 | `cellStyleBuilder` | `null` (opt-in) | Style conditionnel complet par cellule. |
+| `freezeActionsColumn` | `true` | Fige la colonne d'actions en fin de grille, dans la limite de la moitié de la largeur disponible. |
 
 ### La colonne de numéro d'ordre suit l'écran {#colonne-ordre}
 
@@ -278,11 +353,12 @@ applicative ou backend) : il connaît alors son index et déclare
 
 ## Cas limites et invariants {#cas-limites}
 
-- **Un seul changement de défaut** dans ce paquet : `columnWidthMode`. Un hôte
-  qui ne le passait pas obtenait `fill` en toute circonstance et obtient
-  désormais `fill` en deçà du seuil, `auto` au-delà. L'échappatoire exacte est
-  `columnWidthMode: ColumnWidthMode.fill`. Tous les autres réglages sont
-  strictement additifs.
+- **Deux défauts** du renderer changent le rendu d'un hôte qui ne les passe
+  pas : `columnWidthMode` (`fill` en deçà du seuil, `auto` au-delà ;
+  échappatoire `columnWidthMode: ColumnWidthMode.fill`) et
+  `freezeActionsColumn` (colonne d'actions figée ; échappatoire
+  `freezeActionsColumn: false`). Le tri d'en-tête, le déclencheur et la teinte
+  ne s'allument que si l'interaction les porte.
 - `ColumnWidthMode` — le seul type Syncfusion présent dans la signature
   publique (`columnWidthMode`, `ZSfColumnSizing.widthMode`,
   `responsiveColumnWidthMode`) — est **ré-exporté par le barrel** : tout ce
