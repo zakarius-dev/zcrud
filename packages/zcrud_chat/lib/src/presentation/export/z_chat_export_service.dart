@@ -179,7 +179,7 @@ class ZChatExportService {
           ),
         );
         final ZResult<Uint8List> bytes = await composer.compose(source);
-        return bytes.fold(
+        return bytes.fold<ZResult<ZChatExportResult>>(
           Left<ZFailure, ZChatExportResult>.new,
           (Uint8List b) => Right<ZFailure, ZChatExportResult>(
             ZChatBinaryExport(

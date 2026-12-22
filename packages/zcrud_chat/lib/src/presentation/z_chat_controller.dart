@@ -794,7 +794,10 @@ class ZChatController extends ChangeNotifier {
   Future<ZChatDraft?> _readDraftFor(String conversationId) async {
     try {
       final ZResult<ZChatDraft?> read = await _draftStore.read(conversationId);
-      return read.fold((ZFailure _) => null, (ZChatDraft? draft) => draft);
+      return read.fold<ZChatDraft?>(
+        (ZFailure _) => null,
+        (ZChatDraft? draft) => draft,
+      );
       // ignore: avoid_catches_without_on_clauses
     } catch (_) {
       return null;

@@ -67,7 +67,7 @@ class ZMediaFilePicker implements ZFilePicker {
             multiple: _multiple(config),
             limit: config.maxFiles,
           );
-          return _maybeCrop(picked);
+          return await _maybeCrop(picked);
         case ZFileSource.camera:
           // Capture unique déléguée à l'appareil photo du système d'exploitation.
           final picked = await _imageSeam.pickImages(
@@ -75,7 +75,7 @@ class ZMediaFilePicker implements ZFilePicker {
             multiple: false,
             limit: 1,
           );
-          return _maybeCrop(picked);
+          return await _maybeCrop(picked);
         case ZFileSource.filePicker:
           return await _fileSeam.pickFiles(
             extensions: config.effectiveExtensions,

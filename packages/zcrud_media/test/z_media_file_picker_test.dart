@@ -219,6 +219,29 @@ void main() {
       expect(out, isEmpty);
     });
 
+    // Le recadrage est attendu DANS le rempart : un `return _maybeCrop(...)`
+    // sans `await` renvoie le Future hors du `try`, et l'exception du seam de
+    // recadrage traverse alors la façade.
+    for (final source in <ZFileSource>[ZFileSource.gallery, ZFileSource.camera]) {
+      test('seam de recadrage qui throw ($source) → [] défini, pas de propagation',
+          () async {
+        final imageSeam = _FakeImageSeam(() => <AppFile>[_img]);
+        final crop = _FakeCropSeam(
+            (_) => throw PlatformException(code: 'crop_failed'));
+        final picker = ZMediaFilePicker(
+          imageSeam: imageSeam,
+          cropSeam: crop,
+          cropOptions: const ZMediaCropOptions.on(),
+        );
+        final out = await picker.pick(
+          source: source,
+          config: const FileFieldConfig(maxFiles: 1),
+        );
+        expect(crop.calls, 1);
+        expect(out, isEmpty);
+      });
+    }
+
     test('annulation (seam → []) → [] défini', () async {
       final seam = _FakeImageSeam(() => const <AppFile>[]);
       final picker = ZMediaFilePicker(imageSeam: seam);
