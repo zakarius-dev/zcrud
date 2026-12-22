@@ -316,11 +316,16 @@ class ZSfDataGridRenderer implements ZListRenderer {
   ///
   /// La valeur copiée est **toujours** le texte exact affiché à l'écran —
   /// `col.formatRow(row.cells[col.name], row.cells)`, format monétaire et
-  /// format « avec la ligne » compris — jamais la valeur brute (le legacy DODLP
-  /// copiait le brut : un `select` partait au presse-papiers sous sa clé
-  /// technique au lieu de son libellé). Les colonnes techniques (`#`,
-  /// actions) et la ligne d'en-tête ne copient rien. Ne lève jamais
-  /// (invariant AD-10) : un échec du presse-papiers est absorbé sans toast.
+  /// format « avec la ligne » compris — jamais la valeur brute : un `select`
+  /// part au presse-papiers sous son libellé, pas sous sa clé technique. Les
+  /// colonnes techniques (`#`,
+  /// actions) et les lignes d'en-tête (empilées comprises) ne copient rien.
+  /// Ne lève jamais (invariant AD-10) : un échec du presse-papiers est absorbé
+  /// sans toast.
+  ///
+  /// La cellule copiée est celle **affichée** sous le doigt : un tri local,
+  /// des [stackedHeaders] ou une page autre que la première ([rowsPerPage])
+  /// ne décalent jamais la copie vers une autre ligne.
   final bool copyCellOnLongPress;
 
   /// Clé l10n du message de confirmation de copie. Défaut
@@ -736,21 +741,34 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
     return count * _kSwipeActionWidth + _kSwipeOffsetPadding;
   }
 
-  /// Long-press d'une cellule : copie la valeur **FORMATÉE**.
+  /// Long-press d'une cellule : copie la valeur **FORMATÉE** de la cellule
+  /// réellement affichée sous le doigt (tri local, en-têtes empilés et page
+  /// courante pris en compte).
   ///
-  /// `rowIndex == 0` est la ligne d'EN-TÊTE Syncfusion (aucune donnée) ; les
-  /// lignes de données commencent à 1. Une colonne technique (`#`, actions)
-  /// ou un index hors tranche rend `null` ⇒ no-op silencieux (AD-10).
+  /// Un appui sur une ligne d'en-tête (empilée ou de colonnes), sur une
+  /// colonne technique (`#`, actions) ou hors des lignes affichées ne copie
+  /// rien : no-op silencieux (AD-10).
   void _handleCellLongPress(DataGridCellLongPressDetails details) {
-    final rowIndex = details.rowColumnIndex.rowIndex;
-    if (rowIndex <= 0) return;
+    // Syncfusion numérote les lignes de la grille ENTIÈRE : lignes d'en-tête
+    // empilées, ligne d'en-tête des colonnes, puis les données dans l'ordre
+    // peint. Il convertit lui-même par `rowIndex - headerLineCount`
+    // (`resolveToRecordIndex`, non exporté), avec `headerLineCount = 1 +
+    // stackedHeaderRows.length + résumés du haut` ; cette grille ne pose
+    // aucune ligne de résumé.
+    final displayIndex = details.rowColumnIndex.rowIndex - _headerLineCount;
+    if (displayIndex < 0) return;
     final text = _source.formattedCellAt(
-      rowIndex - 1,
+      displayIndex,
       details.column.columnName,
     );
     if (text == null || text.isEmpty) return;
     unawaited(_copyToClipboard(context, text));
   }
+
+  /// Nombre de lignes d'en-tête de la grille : la ligne des libellés de
+  /// colonnes, plus une par ligne empilée — [_buildStackedHeaderRows] en pose
+  /// exactement une par entrée de `widget.stackedHeaders`.
+  int get _headerLineCount => 1 + widget.stackedHeaders.length;
 
   /// Copie [text] puis notifie via le **toaster injecté** de `zcrud_ui_kit`
   /// (`zToast` → `ZToasterScope`, repli `ScaffoldMessenger`). **Ne lève
@@ -1305,18 +1323,26 @@ class _ZListDataGridSource extends DataGridSource {
 
   /// Valeur **FORMATÉE** — le texte exact peint à l'écran, celui de
   /// `col.formatRow(row.cells[col.name], row.cells)` — de la cellule
-  /// ([visibleRowIndex], [columnName]) de la tranche visible, ou `null` si
-  /// l'index est hors tranche ou si la colonne est **technique** (numéro
-  /// d'ordre / actions : rien à copier).
+  /// ([displayIndex], [columnName]), ou `null` si l'index est hors des lignes
+  /// affichées ou si la colonne est **technique** (numéro d'ordre / actions :
+  /// rien à copier).
+  ///
+  /// [displayIndex] est la position **0-based à l'écran** dans la page
+  /// courante, tri appliqué : la ligne est lue dans la séquence peinte
+  /// ([_displayedRows]), jamais dans l'ordre d'origine de la source.
   ///
   /// ⚠️ **Jamais la valeur brute** : `row.cells[name]` est opaque (une clé
   /// technique de `select`, un `DateTime`, un `bool`…). Copier le brut
   /// mettrait au presse-papiers autre chose que ce que l'utilisateur voit.
-  String? formattedCellAt(int visibleRowIndex, String columnName) {
-    if (visibleRowIndex < 0 || visibleRowIndex >= _visibleRows.length) {
+  String? formattedCellAt(int displayIndex, String columnName) {
+    // Séquence PEINTE (`effectiveRows`, que Syncfusion réordonne en place au
+    // tri) et non `_visibleRows`, qui reste dans l'ordre d'origine : après un
+    // tri, l'index reçu de la grille désignerait sinon une autre ligne.
+    final displayed = _displayedRows;
+    if (displayIndex < 0 || displayIndex >= displayed.length) {
       return null;
     }
-    final data = _visibleRows[visibleRowIndex];
+    final data = displayed[displayIndex];
     if (_rowByData[data] == null) return null;
     for (final col in _columns) {
       // Relit la valeur de la cellule PEINTE (calculée une seule fois dans
