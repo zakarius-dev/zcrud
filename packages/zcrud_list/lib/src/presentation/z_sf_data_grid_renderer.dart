@@ -67,6 +67,23 @@
 /// depuis la position de la ligne dans la séquence rendue, avec l'unique règle
 /// de numérotation du cœur (`ZListOrdinal.textAt`).
 ///
+/// **Tri d'en-tête délégué** : quand l'interaction porte un rappel de demande
+/// (`ZListInteraction.onSortChanged`), un geste sur l'en-tête d'une colonne
+/// triable (`ZListColumn.sortable`) remonte la liste complète des clés
+/// demandées (`ZListColumn.sortKey`), et l'en-tête indique le tri reçu
+/// (`ZListInteraction.sorts`) — sens, et rang à partir de deux clés. La grille
+/// n'ordonne jamais les lignes : elle les peint dans l'ordre de la requête, et
+/// son indicateur ne change que lorsque l'appelant lui transmet le nouvel
+/// état. Le geste suit Syncfusion : un clic croissant, un deuxième
+/// décroissant, un troisième retire la clé ; sur mobile chaque clic ajoute une
+/// clé, sur bureau il remplace le tri et Ctrl (Cmd sur macOS) en ajoute une.
+/// Sans rappel, aucun en-tête n'est actionnable.
+///
+/// **Teinte de ligne** : `ZListInteraction.tintFor` colore le fond de la ligne
+/// (couleur de ligne native : une couleur de cellule la recouvre, la couleur
+/// de sélection la remplace) et son libellé est annoncé sur la première
+/// cellule. Une teinte qui change sans que les données changent est repeinte.
+///
 /// **Colonne d'actions de ligne** : toujours la **dernière** colonne. Sa
 /// largeur est **dérivée** des actions affichées — le plus grand nombre
 /// d'actions d'une ligne rendue × 48 dp (la cible tactile d'un bouton), plus
@@ -78,7 +95,16 @@
 /// [ZSfDataGridRenderer.freezeActionsColumn] (figeage) et
 /// [ZSfDataGridRenderer.columnSizing] (largeur).
 ///
-/// **Largeur de colonnes RESPONSIVE** (parité legacy DODLP) :
+/// Quand l'interaction fournit un **déclencheur**
+/// (`ZListInteraction.actionsTrigger`), une ligne montre ce seul déclencheur
+/// au lieu de ses boutons si les actions sont repliées
+/// (`ZListInteraction.actionsCollapsed`), ou si ses boutons ne tiennent pas
+/// dans la largeur réelle de sa cellule ; des boutons qui demanderaient plus de
+/// la moitié de la largeur disponible sont repliés d'office, et la colonne
+/// prend alors la largeur du déclencheur (48 dp, plus 16 dp de marge). Une
+/// action inerte annonce son motif (`ZResolvedRowAction.disabledReasonKey`).
+///
+/// **Largeur de colonnes RESPONSIVE** :
 /// [ZSfDataGridRenderer.columnWidthMode]
 /// est désormais **nullable**. `null` (défaut) ⇒ le mode est **dérivé** de
 /// (plateforme × nombre de colonnes visibles) par
@@ -99,9 +125,11 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -136,8 +164,10 @@ const String _kCopiedMessageKey = 'list.valueCopied';
 /// `zcrud_core` : `'copy' → « Copier » / « Copy »`).
 const String _kCopyFallbackKey = 'copy';
 
-/// Nom interne de la colonne d'actions (jamais un `field.name` réel).
-const String _kActionsColumnName = '__zActions';
+/// Nom réservé de la colonne d'actions, emprunté au cœur
+/// (`ZListActionsColumn.columnName`) : c'est sous ce nom qu'un hôte la règle
+/// dans `columnSizing`. Jamais un `field.name` réel.
+const String _kActionsColumnName = ZListActionsColumn.columnName;
 
 /// Emprise d'UNE action dans la colonne d'actions : le côté de la cible
 /// tactile de son bouton (48 dp — AD-13). Le bouton et la largeur dérivée de
@@ -155,6 +185,11 @@ const double _kRowActionExtent = 48;
 /// une colonne de 160 dp offre 159 dp à sa cellule) — sans réserve, « n × 48 »
 /// déborderait d'exactement ce filet.
 const double _kActionsColumnMargin = 16;
+
+/// Largeur de la colonne d'actions quand ses actions sont présentées par le
+/// seul déclencheur (`ZListInteraction.actionsTrigger`) : un déclencheur de
+/// 48 dp, plus la même marge que les boutons.
+const double _kCollapsedActionsWidth = _kRowActionExtent + _kActionsColumnMargin;
 
 /// Part maximale de la largeur disponible qu'une colonne d'actions FIGÉE peut
 /// occuper. Au-delà, elle défile avec les données : un volet figé plus large
@@ -200,7 +235,7 @@ class ZSfDataGridRenderer implements ZListRenderer {
   });
 
   /// Dérive le mode de largeur de colonnes **PUREMENT** (aucun
-  /// `BuildContext`), en reproduisant la RÈGLE legacy DODLP :
+  /// `BuildContext`), selon la règle suivante :
   ///
   /// | Cible | Règle |
   /// |---|---|
@@ -244,10 +279,13 @@ class ZSfDataGridRenderer implements ZListRenderer {
   final Future<void> Function()? onLoadMore;
 
   /// Hauteur de la ligne d'en-tête. Défaut [_kMinRowHeight] (48 dp, invariant
-  /// AD-13) : valeur strictement inchangée par rapport au rendu historique.
-  /// L'en-tête n'étant pas une cible tactile dans ce renderer (aucun tri par
-  /// tap câblé), l'appelant reste libre d'y descendre sous 48 dp sous sa
-  /// propre responsabilité.
+  /// AD-13).
+  ///
+  /// Quand le tri d'en-tête est offert (`ZListInteraction.onSortChanged`),
+  /// l'en-tête est une cible tactile : une valeur inférieure à 48 dp est
+  /// relevée à 48 dp. Sans tri offert, l'en-tête n'est pas actionnable et la
+  /// valeur est appliquée telle quelle — l'appelant peut y descendre sous
+  /// 48 dp sous sa propre responsabilité.
   final double headerRowHeight;
 
   /// Mode de répartition des largeurs de colonnes, ou `null` (défaut) pour
@@ -378,7 +416,9 @@ class ZSfDataGridRenderer implements ZListRenderer {
   /// un pager, elle suit la page courante. Une entrée **prime** sur cette
   /// dérivation :
   /// - [ZSfColumnSizing.width] impose la largeur telle quelle ; trop étroite
-  ///   pour les boutons de la ligne la plus fournie, la cellule déborde ;
+  ///   pour les boutons de la ligne la plus fournie, la cellule déborde — sauf
+  ///   si l'interaction fournit un déclencheur (`actionsTrigger`), que la
+  ///   cellule montre alors à la place de ses boutons ;
   /// - [ZSfColumnSizing.minimumWidth] et [ZSfColumnSizing.maximumWidth]
   ///   bornent la largeur dérivée ;
   /// - [ZSfColumnSizing.widthMode] seul, sans largeur, écarte la dérivation :
@@ -562,6 +602,22 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
 
   bool get _hasActions => widget.interaction?.actionsFor != null;
 
+  /// Tri d'en-tête **délégué** : offert ssi l'interaction porte un rappel de
+  /// demande. La grille affiche alors le tri reçu et remonte les gestes ; elle
+  /// n'ordonne jamais elle-même.
+  bool get _delegatesSort => widget.interaction?.onSortChanged != null;
+
+  /// Déclencheur unique des actions d'une ligne, ou `null` : sans actions, il
+  /// n'a rien à présenter (contrat de `ZListInteraction.actionsTrigger`).
+  ZRowActionsTriggerBuilder? get _actionsTrigger =>
+      _hasActions ? widget.interaction?.actionsTrigger : null;
+
+  /// Toutes les lignes présentent leurs actions par le seul déclencheur — sans
+  /// déclencheur, jamais : les actions ne sont pas retirées faute de lui.
+  bool get _actionsCollapsed =>
+      _actionsTrigger != null &&
+      (widget.interaction?.actionsCollapsed ?? false);
+
   /// Déclaration EFFECTIVE de la colonne de numéro d'ordre.
   ///
   /// La déclaration portée par la requête (donc par le schéma, via
@@ -600,7 +656,15 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
       rowsPerPage: widget.rowsPerPage,
       wrapCellText: widget.adaptiveRowHeight,
       cellStyleBuilder: widget.cellStyleBuilder,
+      actionsTrigger: _actionsTrigger,
+      actionsCollapsed: _actionsCollapsed,
+      tintFor: widget.interaction?.tintFor,
     );
+    _source.delegatesSort = _delegatesSort;
+    // Amorçage du miroir AVANT la première construction de la grille : un
+    // listing qui se recharge démonte et remonte la grille, qui doit renaître
+    // en indiquant le tri déjà demandé.
+    if (_delegatesSort) _mirrorRequestedSorts();
     _syncControllerFromInteraction();
   }
 
@@ -661,9 +725,157 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
     if (!identical(widget.onLoadMore, old.onLoadMore)) {
       _source.refreshOnLoadMore(widget.onLoadMore);
     }
+    // Présentation des actions (boutons, déclencheur, repli) : les cellules
+    // sont reconstruites seulement si elle change réellement.
+    _source.refreshActionsPresentation(_actionsTrigger, _actionsCollapsed);
+    // Teinte : l'identité de la fonction change à chaque reconstruction de
+    // l'interaction et n'apprend rien ; la source compare les teintes RÉSOLUES
+    // des lignes déjà peintes et ne repeint que sur écart.
+    _source.refreshTint(widget.interaction?.tintFor);
+    _updateSortMirror(old);
     // Re-synchronise la sélection Syncfusion depuis l'état neutre (source de
     // vérité = `ZListInteraction.selectedIds`, keyé par `id`).
     _syncControllerFromInteraction();
+  }
+
+  /// Suit le tri demandé reçu après une reconstruction.
+  ///
+  /// Hors délégation, rien n'est fait : Syncfusion vide lui-même ses colonnes
+  /// triées quand le tri de la grille est retiré, et un tri local posé par
+  /// programme reste possible.
+  void _updateSortMirror(_ZSfDataGrid old) {
+    _source.delegatesSort = _delegatesSort;
+    if (!_delegatesSort) return;
+    if (!_mirrorRequestedSorts()) return;
+    // `sort()` est le seul signal qui fasse relire `sortedColumns` aux
+    // en-têtes ; en délégation il ne réordonne rien (`performSorting` neutre).
+    unawaited(_source.sort());
+    // Le tri a changé : la page courante d'un découpage d'une AUTRE séquence
+    // n'a plus de sens. Retour à la première page, après la construction en
+    // cours (le pager ne se pilote pas pendant un build).
+    if (_hasPager && _pagerController.selectedPageIndex != 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _pagerController.firstPage();
+      });
+    }
+  }
+
+  /// Aligne `DataGridSource.sortedColumns` — ce que Syncfusion indique dans
+  /// les en-têtes — sur le tri demandé reçu (`ZListInteraction.sorts`).
+  ///
+  /// Chaque clé désigne la PREMIÈRE colonne affichée dont la `sortKey` vaut
+  /// `ZSort.field` ; une clé sans colonne n'est pas indiquée. Rend `true` si
+  /// l'indication a changé.
+  bool _mirrorRequestedSorts() {
+    final wanted = <SortColumnDetails>[];
+    final mirroredColumns = <String>{};
+    for (final sort in widget.interaction?.sorts ?? const <ZSort>[]) {
+      for (final col in widget.request.columns) {
+        if (col.sortKey != sort.field) continue;
+        if (mirroredColumns.add(col.name)) {
+          wanted.add(
+            SortColumnDetails(
+              name: col.name,
+              sortDirection: sort.direction == ZSortDirection.desc
+                  ? DataGridSortDirection.descending
+                  : DataGridSortDirection.ascending,
+            ),
+          );
+        }
+        break;
+      }
+    }
+    final current = _source.sortedColumns;
+    var same = current.length == wanted.length;
+    for (var i = 0; same && i < wanted.length; i++) {
+      same = current[i].name == wanted[i].name &&
+          current[i].sortDirection == wanted[i].sortDirection;
+    }
+    if (same) return false;
+    current
+      ..clear()
+      ..addAll(wanted);
+    return true;
+  }
+
+  /// `SfDataGrid.onColumnSortChanged` (posé en délégation seulement).
+  ///
+  /// Syncfusion vient d'appliquer le geste à `sortedColumns` (ajout d'une clé,
+  /// inversion d'un sens, retrait au troisième clic) : cette liste COMPLÈTE
+  /// est la demande. Elle est traduite en clés de tri (`sortKey`), puis
+  /// l'indication reçue est RESTAURÉE avant de remonter la demande — la grille
+  /// n'affiche jamais un état que l'appelant n'a pas confirmé. Le `sort()` que
+  /// Syncfusion enchaîne ne réordonne rien (`performSorting` neutre).
+  void _handleColumnSortChanged(
+    SortColumnDetails? newSortedColumn,
+    SortColumnDetails? oldSortedColumn,
+  ) {
+    final onSortChanged = widget.interaction?.onSortChanged;
+    if (onSortChanged == null) return;
+    final requested = <ZSort>[];
+    final keys = <String>{};
+    for (final details in _source.sortedColumns) {
+      ZListColumn? column;
+      for (final col in widget.request.columns) {
+        if (col.name == details.name) {
+          column = col;
+          break;
+        }
+      }
+      // Une colonne technique n'est jamais triable ; une entrée qui ne
+      // désigne aucune colonne de données n'a rien à demander.
+      if (column == null) continue;
+      if (!keys.add(column.sortKey)) continue;
+      requested.add(
+        ZSort(
+          column.sortKey,
+          details.sortDirection == DataGridSortDirection.descending
+              ? ZSortDirection.desc
+              : ZSortDirection.asc,
+        ),
+      );
+    }
+    _mirrorRequestedSorts();
+    onSortChanged(List<ZSort>.unmodifiable(requested));
+  }
+
+  /// Clé l10n de l'état de tri INDIQUÉ sur [column] (celui du miroir, donc du
+  /// tri demandé reçu).
+  String _sortStateKeyOf(ZListColumn column) {
+    for (final details in _source.sortedColumns) {
+      if (details.name != column.name) continue;
+      return details.sortDirection == DataGridSortDirection.descending
+          ? 'list.sort.descending'
+          : 'list.sort.ascending';
+    }
+    return 'list.sort.none';
+  }
+
+  /// Libellé d'en-tête d'une colonne de données.
+  ///
+  /// Hors délégation : le libellé historique, sans sémantique ajoutée. En
+  /// délégation, l'en-tête est annoncé comme tel ; s'il est triable, il
+  /// s'annonce aussi comme un bouton, avec l'état de tri en valeur. Le nœud
+  /// n'est PAS un conteneur : il fusionne avec celui du geste de Syncfusion,
+  /// qui porte l'action de tap.
+  Widget _dataHeaderLabel(BuildContext context, ZListColumn col) {
+    final Widget text = Container(
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
+      alignment: AlignmentDirectional.centerStart,
+      child: Text(
+        label(context, col.header),
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+    if (!_delegatesSort) return text;
+    if (!col.sortable) return Semantics(header: true, child: text);
+    return Semantics(
+      header: true,
+      button: true,
+      value: label(context, _sortStateKeyOf(col)),
+      hint: label(context, 'list.sort.hint'),
+      child: text,
+    );
   }
 
   SelectionMode get _selectionMode {
@@ -931,17 +1143,40 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
 
   /// Largeur **dérivée** de la colonne d'actions — le plus grand nombre
   /// d'actions d'une ligne rendue × l'emprise d'un bouton, plus la marge,
-  /// le tout borné par le minimum et le maximum que l'hôte a pu déclarer —,
-  /// ou `double.nan` quand elle ne se dérive pas.
-  double _derivedActionsWidth() {
+  /// ou celle du seul déclencheur quand les actions sont repliées, le tout
+  /// borné par le minimum et le maximum que l'hôte a pu déclarer —, ou
+  /// `double.nan` quand elle ne se dérive pas.
+  ///
+  /// [availableWidth] est la largeur offerte à la grille : avec un
+  /// déclencheur, des boutons qui demanderaient plus de la moitié de cette
+  /// largeur sont repliés en déclencheur, et la colonne prend sa largeur.
+  double _derivedActionsWidth({double availableWidth = double.infinity}) {
     if (!_derivesActionsWidth) return double.nan;
-    // Une action SANS icône est un bouton texte : sa largeur est celle de son
-    // libellé, pas 48 dp. La règle « n × 48 » la sous-dimensionnerait et la
-    // cellule déborderait. Tant qu'une ligne rendue en porte une, on ne dérive
-    // donc rien : la colonne garde le dimensionnement de Syncfusion.
-    if (!_source.actionsAreIconOnly()) return double.nan;
-    final width =
-        _source.maxActionCount() * _kRowActionExtent + _kActionsColumnMargin;
+    final count = _source.maxActionCount();
+    final iconOnly = _source.actionsAreIconOnly();
+    final buttonsWidth = count * _kRowActionExtent + _kActionsColumnMargin;
+    final double width;
+    if (_actionsTrigger != null &&
+        count > 0 &&
+        (_actionsCollapsed ||
+            (iconOnly &&
+                availableWidth.isFinite &&
+                buttonsWidth >
+                    availableWidth * _kFrozenActionsMaxViewportShare))) {
+      // Repli : la cellule montre un déclencheur de 48 dp, quelle que soit
+      // la nature des actions — sa largeur est donc connue d'avance.
+      width = _kCollapsedActionsWidth;
+    } else if (!iconOnly) {
+      // Une action SANS icône est un bouton texte : sa largeur est celle de
+      // son libellé, pas 48 dp. La règle « n × 48 » la sous-dimensionnerait
+      // et la cellule déborderait. Tant qu'une ligne rendue en porte une, on
+      // ne dérive donc rien : la colonne garde le dimensionnement de
+      // Syncfusion (avec un déclencheur, la cellule se replie d'elle-même si
+      // ses boutons ne tiennent pas).
+      return double.nan;
+    } else {
+      width = buttonsWidth;
+    }
     // Les bornes de l'hôte s'appliquent ICI, sans être laissées à Syncfusion :
     // il ne tient pas le minimum d'une colonne dont la largeur explicite lui
     // est inférieure (mesuré : largeur 112, minimum 340 ⇒ mise en page à 112).
@@ -1008,24 +1243,11 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
     );
   }
 
-  Widget _buildGrid(BuildContext context) {
+  /// Colonnes de la grille, la colonne d'actions dimensionnée pour une grille
+  /// large de [availableWidth] (infinie quand elle n'est pas connue).
+  List<GridColumn> _columnsFor(BuildContext context, double availableWidth) {
     final ordinal = _ordinal;
-    final actionsColumn = !_hasActions
-        ? null
-        : _sizedColumn(
-            name: _kActionsColumnName,
-            // La colonne d'actions n'est PAS triable : elle ne porte aucune
-            // donnée, un tri n'aurait rien à ordonner.
-            allowSorting: false,
-            // JAMAIS `double.nan` tant que la largeur se dérive : en largeur
-            // automatique, Syncfusion mesure l'en-tête sur le NOM TECHNIQUE
-            // de la colonne (`ColumnSizer.computeHeaderCellWidth` lit
-            // `columnName`) — la colonne prendrait la largeur du mot
-            // `__zActions`, sans rapport avec ses boutons.
-            fallbackWidth: _derivedActionsWidth(),
-            label: const SizedBox.shrink(),
-          );
-    final columns = <GridColumn>[
+    return <GridColumn>[
       if (ordinal.enabled)
         _sizedColumn(
           name: _kOrderColumnName,
@@ -1044,46 +1266,71 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
       for (final col in widget.request.columns)
         _sizedColumn(
           name: col.name,
+          // Capacité déclarée par la colonne : une colonne non triable n'offre
+          // jamais le geste, même quand la grille délègue le tri.
+          allowSorting: col.sortable,
           fallbackWidth: col.width ?? double.nan,
-          label: Container(
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              label(context, col.header),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+          label: _dataHeaderLabel(context, col),
         ),
-      ?actionsColumn,
+      if (_hasActions)
+        _sizedColumn(
+          name: _kActionsColumnName,
+          // La colonne d'actions n'est PAS triable : elle ne porte aucune
+          // donnée, un tri n'aurait rien à ordonner.
+          allowSorting: false,
+          // JAMAIS `double.nan` tant que la largeur se dérive : en largeur
+          // automatique, Syncfusion mesure l'en-tête sur le NOM TECHNIQUE
+          // de la colonne (`ColumnSizer.computeHeaderCellWidth` lit
+          // `columnName`) — la colonne prendrait la largeur du mot
+          // `__zActions`, sans rapport avec ses boutons.
+          fallbackWidth: _derivedActionsWidth(availableWidth: availableWidth),
+          label: const SizedBox.shrink(),
+        ),
     ];
+  }
 
+  Widget _buildGrid(BuildContext context) {
     final Widget grid;
-    // Largeur que la colonne RECEVRA : celle que porte sa `GridColumn`
-    // (redimensionnée, déclarée ou dérivée — l'arbitrage de [_sizedColumn]),
-    // jamais un second calcul qui pourrait s'en écarter.
-    final actionsWidth = actionsColumn?.width ?? double.nan;
-    if (widget.freezeActionsColumn && actionsColumn != null) {
-      // Le budget du volet figé se compare à la largeur RÉELLEMENT offerte à
-      // la grille, que seule la mise en page connaît. Le `LayoutBuilder`
-      // n'est interposé que si la CONFIGURATION demande le figeage : une
-      // liste sans action, ou `freezeActionsColumn: false`, garde l'arbre de
-      // widgets historique. Sa présence ne dépend JAMAIS des données (page
-      // sans action, action sans icône, ACL rafraîchie) : un parent qui
-      // changerait de type au gré des lignes remonterait `SfDataGrid` et
-      // perdrait son état (défilement). `SfDataGrid` se construit lui-même
-      // sous un `LayoutBuilder` : celui-ci n'ajoute aucune contrainte.
-      final mayFreeze =
-          _mayFreezeActionsColumn(actionsWidth, columnCount: columns.length);
+    if (_hasActions &&
+        (widget.freezeActionsColumn || _actionsTrigger != null)) {
+      // Deux décisions se prennent sur la largeur RÉELLEMENT offerte à la
+      // grille, que seule la mise en page connaît : le figeage de la colonne
+      // d'actions (budget du volet figé) et, avec un déclencheur, le repli
+      // des boutons qui ne tiennent pas dans ce même budget. Le
+      // `LayoutBuilder` n'est interposé que si la CONFIGURATION en demande
+      // une : une liste sans action, sans figeage ni déclencheur, garde
+      // l'arbre de widgets historique. Sa présence ne dépend JAMAIS des
+      // données (page sans action, action sans icône, ACL rafraîchie) : un
+      // parent qui changerait de type au gré des lignes remonterait
+      // `SfDataGrid` et perdrait son état (défilement). `SfDataGrid` se
+      // construit lui-même sous un `LayoutBuilder` : celui-ci n'ajoute aucune
+      // contrainte.
       grid = LayoutBuilder(
-        builder: (context, constraints) => _buildSfDataGrid(
-          context,
-          columns,
-          freezeActionsColumn: mayFreeze &&
-              _fitsFrozenBudget(actionsWidth, constraints.maxWidth),
-        ),
+        builder: (context, constraints) {
+          final columns = _columnsFor(context, constraints.maxWidth);
+          // Largeur que la colonne RECEVRA : celle que porte sa `GridColumn`
+          // (redimensionnée, déclarée ou dérivée — l'arbitrage de
+          // [_sizedColumn]), jamais un second calcul qui pourrait s'en
+          // écarter.
+          final actionsWidth = columns.last.width;
+          return _buildSfDataGrid(
+            context,
+            columns,
+            freezeActionsColumn: widget.freezeActionsColumn &&
+                _mayFreezeActionsColumn(
+                  actionsWidth,
+                  columnCount: columns.length,
+                ) &&
+                _fitsFrozenBudget(actionsWidth, constraints.maxWidth),
+          );
+        },
       );
     } else {
-      grid = _buildSfDataGrid(context, columns, freezeActionsColumn: false);
+      grid = _buildSfDataGrid(
+        context,
+        _columnsFor(context, double.infinity),
+        freezeActionsColumn: false,
+      );
     }
 
     // Défaut (`rowsPerPage == null`) : la grille est la RACINE — arbre de
@@ -1127,7 +1374,12 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
       footerFrozenColumnsCount: freezeActionsColumn ? 1 : 0,
       stackedHeaderRows: _buildStackedHeaderRows(context),
       rowHeight: _kMinRowHeight,
-      headerRowHeight: widget.headerRowHeight,
+      // Un en-tête qui offre le tri est une cible tactile : plancher de 48 dp
+      // (AD-13). Sans tri offert, la hauteur demandée est transmise telle
+      // quelle.
+      headerRowHeight: _delegatesSort && widget.headerRowHeight < _kMinRowHeight
+          ? _kMinRowHeight
+          : widget.headerRowHeight,
       columnWidthMode: _resolveColumnWidthMode(context),
       gridLinesVisibility: GridLinesVisibility.horizontal,
       headerGridLinesVisibility: GridLinesVisibility.horizontal,
@@ -1147,6 +1399,14 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
       onQueryRowHeight: widget.adaptiveRowHeight ? _queryRowHeight : null,
       loadMoreViewBuilder:
           widget.onLoadMore == null ? null : _buildLoadMoreView,
+      // Tri d'en-tête : posé en délégation SEULEMENT. Le geste, l'indicateur,
+      // le multi-colonnes, le troisième état et les rangs sont ceux de
+      // Syncfusion ; l'ordre des lignes, lui, reste celui de la requête.
+      allowSorting: _delegatesSort,
+      allowMultiColumnSorting: _delegatesSort,
+      allowTriStateSorting: _delegatesSort,
+      showSortNumbers: _delegatesSort,
+      onColumnSortChanged: _delegatesSort ? _handleColumnSortChanged : null,
     );
   }
 
@@ -1220,7 +1480,13 @@ class _ZListDataGridSource extends DataGridSource {
     int? rowsPerPage,
     bool wrapCellText = false,
     ZSfCellStyle? Function(ZListRow row, ZListColumn column)? cellStyleBuilder,
+    ZRowActionsTriggerBuilder? actionsTrigger,
+    bool actionsCollapsed = false,
+    ZRowTint? Function(ZListRow row)? tintFor,
   }) {
+    _actionsTrigger = actionsTrigger;
+    _actionsCollapsed = actionsCollapsed;
+    _tintFor = tintFor;
     _cellColorBuilder = cellColorBuilder;
     _cellStyleBuilder = cellStyleBuilder;
     _onLoadMore = onLoadMore;
@@ -1239,6 +1505,18 @@ class _ZListDataGridSource extends DataGridSource {
   bool _wrapCellText = false;
   int _pageIndex = 0;
   ({int maxCount, bool iconOnly})? _actionsProfileCache;
+  ZRowActionsTriggerBuilder? _actionsTrigger;
+  bool _actionsCollapsed = false;
+  ZRowTint? Function(ZListRow row)? _tintFor;
+  // Teinte résolue de chaque ligne DÉJÀ PEINTE (renseignée par [buildRow]) :
+  // c'est la référence contre laquelle [refreshTint] détecte un écart.
+  final Map<DataGridRow, ZRowTint?> _paintedTints = <DataGridRow, ZRowTint?>{};
+
+  /// Tri **délégué** : la grille indique le tri demandé mais n'ordonne jamais
+  /// les lignes — [performSorting] les laisse dans l'ordre de la requête.
+  /// Faux (défaut) : le tri local de Syncfusion, posé par programme, reste
+  /// disponible.
+  bool delegatesSort = false;
 
   /// Révision de la **tranche visible** : incrémentée à chaque recalcul
   /// (changement de page, de taille de page, ou mise à jour des données).
@@ -1435,6 +1713,7 @@ class _ZListDataGridSource extends DataGridSource {
     if (ordinal != null) _ordinal = ordinal;
     _dataRows.clear();
     _rowByData.clear();
+    _paintedTints.clear();
     _displayIndexByRow = <DataGridRow, int>{};
     for (final row in rows) {
       final data = DataGridRow(
@@ -1529,6 +1808,58 @@ class _ZListDataGridSource extends DataGridSource {
     await _onLoadMore?.call();
   }
 
+  /// En délégation, les lignes restent dans l'ordre reçu : le tri appartient
+  /// à l'appelant, qui renvoie ses lignes déjà ordonnées. Ailleurs, le tri
+  /// local de Syncfusion est inchangé.
+  @override
+  Future<void> performSorting(List<DataGridRow> rows) async {
+    if (delegatesSort) return;
+    await super.performSorting(rows);
+  }
+
+  /// Met à jour la présentation des actions — déclencheur fourni, repli de
+  /// toutes les lignes. Les cellules ne sont reconstruites que si cette
+  /// présentation change réellement : la fonction du déclencheur change
+  /// d'identité à chaque reconstruction de l'interaction sans que rien ne
+  /// change à l'écran (elle est relue paresseusement par [buildRow]).
+  void refreshActionsPresentation(
+    ZRowActionsTriggerBuilder? actionsTrigger,
+    bool actionsCollapsed,
+  ) {
+    final changed = (actionsTrigger != null) != (_actionsTrigger != null) ||
+        actionsCollapsed != _actionsCollapsed;
+    _actionsTrigger = actionsTrigger;
+    _actionsCollapsed = actionsCollapsed;
+    if (changed) notifyListeners();
+  }
+
+  /// Met à jour le résolveur de teinte et repeint les lignes dont la teinte
+  /// RÉSOLUE a changé.
+  ///
+  /// La teinte dépend d'un état de l'application, pas des données : elle peut
+  /// changer sans qu'aucune ligne ne change. L'identité de [tintFor] n'en dit
+  /// rien (elle change à chaque reconstruction) ; seules les valeurs
+  /// résolues des lignes déjà peintes sont comparées. Une ligne pas encore
+  /// peinte prendra la teinte courante à sa construction.
+  void refreshTint(ZRowTint? Function(ZListRow row)? tintFor) {
+    // Aujourd'hui, toute reconstruction de la grille lui passe de nouvelles
+    // `GridColumn` (égalité d'identité côté Syncfusion), ce qui repeint déjà
+    // toutes les lignes ; cette comparaison garantit la fraîcheur sans
+    // dépendre de ce détail (des colonnes mémoïsées la rendraient seule
+    // responsable). Même raison pour [refreshActionsPresentation].
+    _tintFor = tintFor;
+    var changed = false;
+    for (final entry in _paintedTints.entries) {
+      final source = _rowByData[entry.key];
+      final tint = source == null ? null : tintFor?.call(source);
+      if (tint != entry.value) {
+        changed = true;
+        break;
+      }
+    }
+    if (changed) notifyListeners();
+  }
+
   /// Séquence **réellement peinte**, dans l'ordre de l'écran.
   ///
   /// `DataGridSource.effectiveRows` est la collection que Syncfusion indexe
@@ -1585,6 +1916,9 @@ class _ZListDataGridSource extends DataGridSource {
   @override
   DataGridRowAdapter buildRow(DataGridRow row) {
     final source = _rowByData[row];
+    final tintFor = _tintFor;
+    final tint = source == null || tintFor == null ? null : tintFor(source);
+    if (tintFor != null) _paintedTints[row] = tint;
     final cells = <Widget>[
       if (_ordinal.enabled)
         Container(
@@ -1594,7 +1928,24 @@ class _ZListDataGridSource extends DataGridSource {
       for (final col in _columns) _dataCell(row, source, col),
       if (_hasActions) _actionsCell(row),
     ];
-    return DataGridRowAdapter(cells: cells);
+    final tintLabel = tint?.semanticLabel;
+    if (tintLabel != null && cells.isNotEmpty) {
+      // La grille n'a pas de nœud sémantique « ligne » : le libellé qui double
+      // la couleur est porté par la PREMIÈRE cellule de la ligne, la première
+      // lue en parcourant la ligne.
+      final first = cells.first;
+      cells[0] = Builder(
+        builder: (context) => Semantics(
+          container: true,
+          label: label(context, tintLabel),
+          child: first,
+        ),
+      );
+    }
+    // Teinte en couleur de LIGNE native : une couleur de cellule déclarée la
+    // recouvre, et la couleur de sélection la remplace sur une ligne
+    // sélectionnée. Sans teinte, `color: null` est le défaut de Syncfusion.
+    return DataGridRowAdapter(color: tint?.color, cells: cells);
   }
 
   /// Cellule de DONNÉES : texte formaté + style **conditionnel** éventuel.
@@ -1638,16 +1989,46 @@ class _ZListDataGridSource extends DataGridSource {
     );
   }
 
+  /// Cellule d'actions d'une ligne.
+  ///
+  /// Sans déclencheur : les boutons, alignés en fin de cellule. Avec un
+  /// déclencheur : lui seul quand les actions sont repliées, sinon les boutons
+  /// tant qu'ils tiennent dans la largeur RÉELLE de la cellule et le
+  /// déclencheur dès qu'ils n'y tiennent plus (colonne trop étroite, largeur
+  /// imposée, redimensionnement). Une ligne sans action n'affiche rien, et le
+  /// déclencheur n'est pas appelé pour elle.
   Widget _actionsCell(DataGridRow row) {
     final source = _rowByData[row];
     final actions = source == null
         ? const <ZResolvedRowAction>[]
         : (_actionsFor?.call(source) ?? const <ZResolvedRowAction>[]);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: <Widget>[
-        for (final action in actions) _ZSfRowActionButton(action: action),
-      ],
+    final trigger = _actionsTrigger;
+    if (trigger == null || actions.isEmpty) {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: <Widget>[
+          for (final action in actions) _ZSfRowActionButton(action: action),
+        ],
+      );
+    }
+    // Hébergé tel quel : le déclencheur porte sa cible, son nom et son geste.
+    final Widget triggerWidget = Builder(
+      builder: (context) => trigger(context, actions),
+    );
+    if (_actionsCollapsed) {
+      return Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: triggerWidget,
+      );
+    }
+    return _ZActionsFitOrTrigger(
+      buttons: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          for (final action in actions) _ZSfRowActionButton(action: action),
+        ],
+      ),
+      trigger: triggerWidget,
     );
   }
 
@@ -1669,6 +2050,8 @@ class _ZSfRowActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = label(context, action.labelKey);
     final onPressed = action.enabled ? action.onInvoke : null;
+    // Une action rendue mais inerte annonce POURQUOI elle l'est.
+    final reasonKey = action.enabled ? null : action.disabledReasonKey;
     final Widget control = action.icon != null
         ? SizedBox(
             width: _kRowActionExtent,
@@ -1693,8 +2076,184 @@ class _ZSfRowActionButton extends StatelessWidget {
       button: true,
       enabled: action.enabled,
       label: text,
+      hint: reasonKey == null ? null : label(context, reasonKey),
       container: true,
       child: control,
     );
+  }
+}
+
+/// Emplacements de [_ZActionsFitOrTrigger].
+enum _ZActionsSlot { buttons, trigger }
+
+/// Cellule d'actions **adaptative** : les boutons s'ils tiennent dans la
+/// largeur réelle de la cellule, le déclencheur sinon.
+///
+/// La décision se prend à la mise en page, sur la largeur NATURELLE des
+/// boutons (mesurée, boutons texte compris) comparée à celle de la cellule :
+/// la cellule ne déborde donc jamais. Un seul des deux enfants est peint,
+/// atteignable au toucher et exposé aux lecteurs d'écran ; l'autre est posé
+/// mais inerte.
+class _ZActionsFitOrTrigger
+    extends SlottedMultiChildRenderObjectWidget<_ZActionsSlot, RenderBox> {
+  const _ZActionsFitOrTrigger({required this.buttons, required this.trigger});
+
+  final Widget buttons;
+  final Widget trigger;
+
+  @override
+  Iterable<_ZActionsSlot> get slots => _ZActionsSlot.values;
+
+  @override
+  Widget? childForSlot(_ZActionsSlot slot) => switch (slot) {
+        _ZActionsSlot.buttons => buttons,
+        _ZActionsSlot.trigger => trigger,
+      };
+
+  @override
+  SlottedRenderObjectElement<_ZActionsSlot, RenderBox> createElement() =>
+      _ZActionsFitElement(this);
+
+  @override
+  _RenderZActionsFit createRenderObject(BuildContext context) =>
+      _RenderZActionsFit(Directionality.of(context));
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderZActionsFit renderObject,
+  ) {
+    renderObject.textDirection = Directionality.of(context);
+  }
+}
+
+/// Élément de [_ZActionsFitOrTrigger] : seul l'enfant retenu est « à
+/// l'écran » pour les outils qui parcourent l'arbre affiché.
+class _ZActionsFitElement
+    extends SlottedRenderObjectElement<_ZActionsSlot, RenderBox> {
+  _ZActionsFitElement(_ZActionsFitOrTrigger super.widget);
+
+  @override
+  void debugVisitOnstageChildren(ElementVisitor visitor) {
+    final shown = (renderObject as _RenderZActionsFit).shownSlot;
+    visitChildren((child) {
+      if (child.slot == shown) visitor(child);
+    });
+  }
+}
+
+class _RenderZActionsFit extends RenderBox
+    with SlottedContainerRenderObjectMixin<_ZActionsSlot, RenderBox> {
+  _RenderZActionsFit(this._textDirection);
+
+  TextDirection _textDirection;
+  set textDirection(TextDirection value) {
+    if (value == _textDirection) return;
+    _textDirection = value;
+    markNeedsLayout();
+  }
+
+  /// Enfant retenu à la dernière mise en page.
+  _ZActionsSlot shownSlot = _ZActionsSlot.buttons;
+
+  RenderBox? get _shown => childForSlot(shownSlot);
+
+  @override
+  void performLayout() {
+    final buttons = childForSlot(_ZActionsSlot.buttons)!;
+    final trigger = childForSlot(_ZActionsSlot.trigger)!;
+    // Largeur NATURELLE des boutons : posés sans borne horizontale, ils ne
+    // débordent jamais ; c'est leur taille qui décide.
+    buttons.layout(
+      BoxConstraints(maxHeight: constraints.maxHeight),
+      parentUsesSize: true,
+    );
+    trigger.layout(constraints.loosen(), parentUsesSize: true);
+    shownSlot = buttons.size.width <= constraints.maxWidth
+        ? _ZActionsSlot.buttons
+        : _ZActionsSlot.trigger;
+    final shown = _shown!;
+    size = _sizeFor(constraints, shown.size);
+    // Aligné en FIN de cellule, centré verticalement — comme les boutons.
+    final dx = _textDirection == TextDirection.rtl
+        ? 0.0
+        : size.width - shown.size.width;
+    final dy = (size.height - shown.size.height) / 2;
+    (shown.parentData! as BoxParentData).offset = Offset(dx, dy);
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final shown = _shown;
+    if (shown == null) return;
+    context.paintChild(
+      shown,
+      offset + (shown.parentData! as BoxParentData).offset,
+    );
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
+    final shown = _shown;
+    if (shown == null) return false;
+    final childOffset = (shown.parentData! as BoxParentData).offset;
+    return result.addWithPaintOffset(
+      offset: childOffset,
+      position: position,
+      hitTest: (result, transformed) =>
+          shown.hitTest(result, position: transformed),
+    );
+  }
+
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) {
+    final childOffset = (child.parentData! as BoxParentData).offset;
+    transform.translateByDouble(childOffset.dx, childOffset.dy, 0, 1);
+  }
+
+  @override
+  void visitChildrenForSemantics(RenderObjectVisitor visitor) {
+    final shown = _shown;
+    if (shown != null) visitor(shown);
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      childForSlot(_ZActionsSlot.trigger)?.getMinIntrinsicWidth(height) ?? 0;
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      childForSlot(_ZActionsSlot.buttons)?.getMaxIntrinsicWidth(height) ?? 0;
+
+  @override
+  double computeMinIntrinsicHeight(double width) => math.max(
+        childForSlot(_ZActionsSlot.buttons)?.getMinIntrinsicHeight(width) ?? 0,
+        childForSlot(_ZActionsSlot.trigger)?.getMinIntrinsicHeight(width) ?? 0,
+      );
+
+  @override
+  double computeMaxIntrinsicHeight(double width) => math.max(
+        childForSlot(_ZActionsSlot.buttons)?.getMaxIntrinsicHeight(width) ?? 0,
+        childForSlot(_ZActionsSlot.trigger)?.getMaxIntrinsicHeight(width) ?? 0,
+      );
+
+  /// La cellule entière quand elle est bornée, sinon l'enfant retenu.
+  static Size _sizeFor(BoxConstraints constraints, Size shown) =>
+      constraints.constrain(
+        Size(
+          constraints.hasBoundedWidth ? constraints.maxWidth : shown.width,
+          constraints.hasBoundedHeight ? constraints.maxHeight : shown.height,
+        ),
+      );
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final buttons = childForSlot(_ZActionsSlot.buttons)!
+        .getDryLayout(BoxConstraints(maxHeight: constraints.maxHeight));
+    final shown = buttons.width <= constraints.maxWidth
+        ? buttons
+        : childForSlot(_ZActionsSlot.trigger)!
+            .getDryLayout(constraints.loosen());
+    return _sizeFor(constraints, shown);
   }
 }
