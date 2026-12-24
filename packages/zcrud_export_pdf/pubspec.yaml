@@ -36,9 +36,7 @@ dependencies:
   # SEULE arête Syncfusion de ce paquet (AD-8) — confinée aux impls concrètes.
   # `syncfusion_flutter_xlsio` est délibérément ABSENT : c'est tout l'objet de
   # CR-LEX-40.
-  # Même borne que `zcrud_list` : toute la pile partage `syncfusion_flutter_core`,
-  # qui lit le thème d'un autre Material à partir de 35.1.46.
-  syncfusion_flutter_pdf: ">=35.1.43 <35.1.46"
+  syncfusion_flutter_pdf: ^36.1.30
   # Téléchargement navigateur (ZFileSaver web) via `package:web` +
   # `dart:js_interop` (AD-12 : `dart:html` déprécié BANNI). Usage
   # web-CONDITIONNEL : ne remonte jamais dans une signature neutre.

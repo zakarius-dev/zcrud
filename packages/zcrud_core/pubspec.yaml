@@ -46,6 +46,7 @@ dependencies:
   # Maps) ; n'est PAS `zcrud_*` → n'ajoute AUCUNE arête (`CORE OUT=0` préservé,
   # `graph_proof.py` ne compte que les arêtes `zcrud_*`).
   form_builder_validators: ^11.3.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   # `flutter_test` : les tests `presentation/` (widgets) tournent sous `flutter

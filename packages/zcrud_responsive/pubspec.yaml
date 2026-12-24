@@ -46,3 +46,4 @@ dev_dependencies:
   # Tests widget (`of(context)` sous MediaQuery + Directionality.rtl) et pur-Dart.
   flutter_test:
     sdk: flutter
+  material_ui: ^1.14.0

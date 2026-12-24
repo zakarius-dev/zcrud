@@ -162,6 +162,7 @@ dependencies:
   zcrud_session: ^3.63.0
   zcrud_ui_kit: ^3.63.0
   zcrud_menu: ^3.63.0
+  material_ui: ^1.14.0
 
 # Package Flutter → tests golden via `flutter test` (R14). Aucun codegen
 # (aucun `@ZcrudModel` : pas de `*.g.dart`, gate `codegen-distribution` sans objet).

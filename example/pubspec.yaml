@@ -20,8 +20,8 @@ publish_to: none
 version: 0.0.1
 
 environment:
-  sdk: ^3.12.2
-  flutter: ">=3.24.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -117,6 +117,7 @@ dependencies:
   # sur `zcrud_firestore` (hive ^2.2.3 / hive_flutter ^1.1.0).
   hive: ^2.2.3
   hive_flutter: ^1.1.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
@@ -127,8 +128,7 @@ dev_dependencies:
   # est transitif ; on le déclare ici pour l'importer explicitement dans le test
   # (`depend_on_referenced_packages`). Runtime : Syncfusion reste tiré via
   # `zcrud_list` (SM-5), jamais `zcrud_core`.
-  # Même borne que `zcrud_list` (thème lu ailleurs à partir de 35.1.46).
-  syncfusion_flutter_datagrid: ">=35.1.43 <35.1.46"
+  syncfusion_flutter_datagrid: ^36.1.30
 
 # Icônes Material requises par l'app (AD-13) ET par le backend Syncfusion
 # (`zcrud_list`/`SfDataGrid` déclarent `uses-material-design: true`).

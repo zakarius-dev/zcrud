@@ -28,6 +28,7 @@ dependencies:
   zcrud_core: ^3.63.0
   zcrud_markdown: ^3.63.0
   graphite: ^1.2.1
+  material_ui: ^1.14.0
 
 # E10-2 : le package devient PORTEUR D'UI (vue `ZMindmapView`) : il tire le SDK
 # Flutter et l'arête AD-1 AUTORISÉE `zcrud_mindmap -> graphite` (auto-layout de

@@ -40,6 +40,7 @@ dependencies:
   zcrud_study_kernel: ^3.63.0
   zcrud_markdown: ^3.63.0
   zcrud_annotations: ^3.63.0
+  material_ui: ^1.14.0
 
 # E9-1 : toolchain codegen CONFINÉE en dev (AD-1/AD-3) — le builder `zcrud_model`
 # (`auto_apply: dependents`) émet `flashcard.g.dart`/`z_choice.g.dart`

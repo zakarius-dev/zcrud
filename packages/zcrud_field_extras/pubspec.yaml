@@ -39,10 +39,8 @@ dependencies:
   zcrud_core: ^3.63.0
   flutter:
     sdk: flutter
-  # 7.0.0 exige un ancêtre `package:material_ui` Material, type distinct du
-  # Material de Flutter : un Scaffold ordinaire lève en debug. C'est son
-  # seul changement : 6.0.2 est la dernière version utilisable ici.
-  pinput: ">=6.0.2 <7.0.0"
+  pinput: ^7.0.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

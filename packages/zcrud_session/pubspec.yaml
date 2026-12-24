@@ -110,6 +110,7 @@ dependencies:
   # `test/z_third_party_confinement_test.dart` (paquets TIERS) n'est donc pas
   # concernée.
   zcrud_ui_kit: ^3.63.0
+  material_ui: ^1.14.0
 
 # Package Flutter → tests via `flutter test` (R14 : ChangeNotifier ∈ flutter).
 # Aucun codegen (aucun `@ZcrudModel` : état de session runtime NON persisté ⇒

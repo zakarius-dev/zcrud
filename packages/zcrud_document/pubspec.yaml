@@ -64,6 +64,7 @@ dependencies:
   zcrud_core: ^3.63.0
   zcrud_study_kernel: ^3.63.0
   zcrud_annotations: ^3.63.0
+  material_ui: ^1.14.0
 
 # Toolchain codegen CONFINÉE en dev (AD-1/AD-3) — le builder `zcrud_model`
 # (`auto_apply: dependents`) émet `z_study_document.g.dart`,

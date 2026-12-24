@@ -75,6 +75,7 @@ dependencies:
   # N'est PAS un `zcrud_*` → aucune arête comptée par graph_proof (CORE OUT=0
   # inchangé). Le vrai `initializeReflectable()` vit dans l'app DODLP (E7-2).
   reflectable: ^5.2.3
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

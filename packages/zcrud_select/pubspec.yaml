@@ -49,6 +49,7 @@ dependencies:
   awesome_select: ">=6.1.0+zcrud.1 <6.1.1"
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

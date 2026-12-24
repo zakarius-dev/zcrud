@@ -33,26 +33,19 @@ dependencies:
   # SEULE arête Syncfusion du graphe (AD-8).
   # Le `syncfusion_flutter_core` partagé impose de bouger tout le stack ensemble
   # (pdf/xlsio/datagrid/chat).
-  # Bornée sous 35.1.46 : à partir de cette version (et encore en 36.1.30),
-  # Syncfusion lit son thème dans `package:material_ui`, un second Material qui
-  # ignore le `ThemeData` d'une application Flutter ordinaire. Sous un thème
-  # sombre, le texte de la grille sort sombre sur sombre (contraste mesuré :
-  # 1,08). 35.1.43 est la dernière version saine.
-  syncfusion_flutter_datagrid: ">=35.1.43 <35.1.46"
-  # Jamais importé : borné ici parce que datagrid 35.1.43 accepte
-  # `syncfusion_flutter_core ^35.1.43`, donc la 35.2.17, qui est déjà passée à
-  # `material_ui` et ramène à elle seule le défaut décrit ci-dessus.
-  syncfusion_flutter_core: ">=35.1.43 <35.1.46"
+  syncfusion_flutter_datagrid: ^36.1.30
   zcrud_core: ^3.63.0
   # Toaster INJECTÉ (`zToast`/`ZToasterScope`) du retour visuel de copie
   # (long-press d'une cellule). `zcrud_ui_kit` ne dépend QUE de `zcrud_core`
   # (+ flutter) : l'arête zcrud_list → zcrud_ui_kit reste ACYCLIQUE et laisse
   # `CORE OUT = 0` intact (AD-1, vérifié par scripts/dev/graph_proof.py).
   zcrud_ui_kit: ^3.63.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  cupertino_ui: ^1.1.8
 
 # Syncfusion (`SfDataGrid`) utilise les icônes Material : requis pour un rendu
 # correct côté app hôte (silence le warning de résolution `uses-material-design`).

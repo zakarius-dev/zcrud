@@ -45,6 +45,7 @@ dependencies:
   zcrud_core: ^3.63.0
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   # Tests widget (rendu light/dark, Directionality.rtl, cibles ≥ 48 dp) et

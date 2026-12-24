@@ -38,10 +38,8 @@ dependencies:
   # Stack de l'architecture — SEULES arêtes Syncfusion d'export du
   # graphe (AD-8). Confinées à `lib/src/data/z_{excel,pdf}_exporter.dart`.
   # Tout le stack Syncfusion partage `syncfusion_flutter_core`.
-  # Même borne que `zcrud_list` : toute la pile partage `syncfusion_flutter_core`,
-  # qui lit le thème d'un autre Material à partir de 35.1.46.
-  syncfusion_flutter_xlsio: ">=35.1.43 <35.1.46"
-  syncfusion_flutter_pdf: ">=35.1.43 <35.1.46"
+  syncfusion_flutter_xlsio: ^36.1.30
+  syncfusion_flutter_pdf: ^36.1.30
   # E11b-3 : téléchargement navigateur (ZFileSaver web) via `package:web` +
   # `dart:js_interop` (AD-12 : `dart:html` déprécié BANNI). Usage web-CONDITIONNEL
   # (`z_file_saver_web.dart`, chargé seulement si `dart.library.js_interop`) : ne

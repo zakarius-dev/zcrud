@@ -50,6 +50,7 @@ dependencies:
   zcrud_ui_kit: ^3.63.0
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
