@@ -31,9 +31,9 @@ import '../failures/z_failure.dart';
 /// - [softDelete]/[restore] basculent le drapeau `is_deleted` **hors-entité**
 ///   (`ZSyncMeta`, AD-16). La **portée de suppression** des lectures est
 ///   choisie par l'appelant via [ZDataRequest.deletedScope] (voir
-///   [ZDeletedScope]) : par défaut `aliveOnly` — les soft-deleted sont exclus,
-///   comportement historique — mais la corbeille reste lisible en
-///   `deletedOnly` sur les chemins porteurs d'un `ZDataRequest`.
+///   [ZDeletedScope]) : par défaut `aliveOnly` — les soft-deleted sont exclus
+///   — mais la corbeille reste lisible en `deletedOnly` sur les chemins
+///   porteurs d'un `ZDataRequest`.
 /// Surface **LECTURE SEULE** d'un dépôt.
 ///
 /// ## Pourquoi elle existe
@@ -58,6 +58,11 @@ import '../failures/z_failure.dart';
 abstract class ZReadOnlyRepository<T extends ZEntity> {
   /// Flux temps réel **nu** de tous les éléments **vivants**.
   ///
+  /// **La première émission de chaque abonnement est l'état courant**, remise
+  /// dès l'abonnement — une liste vide si la collection l'est —, puis chaque
+  /// mutation produit une émission. Le contrat est celui de [watch] : un
+  /// consommateur s'y fie pour distinguer l'état de départ d'une mutation.
+  ///
   /// Chemin **sans** `ZDataRequest` : la portée est **figée** à
   /// [ZDeletedScope.aliveOnly] (les soft-deleted n'apparaissent jamais ici).
   /// Pour lire la corbeille ou tout le parc, passer par [watch] avec un
@@ -66,9 +71,28 @@ abstract class ZReadOnlyRepository<T extends ZEntity> {
 
   /// Flux temps réel **nu** filtré/trié/paginé selon [request].
   ///
+  /// **La première émission de chaque abonnement est l'état courant** de la
+  /// requête, remise dès l'abonnement — une liste vide si rien n'y répond.
+  /// **Chaque émission suivante signale une mutation.**
+  ///
+  /// Ce contrat engage l'implémentation, pour chaque abonné et non une fois
+  /// pour le dépôt : un listing qui écoute ce flux pour savoir quand se relire
+  /// (`ZListController`) ignore la première émission. Un dépôt qui n'émettrait
+  /// rien à l'abonnement verrait donc sa **première mutation passée sous
+  /// silence**. Un flux de diffusion se sème ainsi :
+  ///
+  /// ```dart
+  /// @override
+  /// Stream<List<T>> watch(ZDataRequest request) =>
+  ///     Stream<List<T>>.multi((out) {
+  ///       out.add(_select(request)); // l'état courant, pour CET abonné
+  ///       final sub = _changes.stream.listen((_) => out.add(_select(request)));
+  ///       out.onCancel = sub.cancel;
+  ///     });
+  /// ```
+  ///
   /// La portée de suppression est choisie par [ZDataRequest.deletedScope]
-  /// (défaut [ZDeletedScope.aliveOnly] — comportement historique). Flux
-  /// corbeille en une ligne :
+  /// (défaut [ZDeletedScope.aliveOnly]). Flux corbeille en une ligne :
   /// `watch(request.copyWith(deletedScope: ZDeletedScope.deletedOnly))`.
   Stream<List<T>> watch(ZDataRequest request);
 
@@ -114,8 +138,9 @@ abstract class ZReadOnlyRepository<T extends ZEntity> {
 abstract class ZRepository<T extends ZEntity> implements ZReadOnlyRepository<T> {
   /// Flux temps réel **nu** de tous les éléments **vivants**.
   ///
-  /// Équivalent du `dataChanges` canonique : seed immédiat puis diffusion des
-  /// mutations (sémantique broadcast portée par l'implémentation). Jamais enveloppé
+  /// **La première émission de chaque abonnement est l'état courant**, remise
+  /// dès l'abonnement ; chaque émission suivante signale une mutation (voir
+  /// [ZReadOnlyRepository.watch], dont le contrat vaut ici). Jamais enveloppé
   /// dans un `Either` (invariant AD-11).
   ///
   /// Chemin **sans** `ZDataRequest` : portée **figée** à
@@ -126,9 +151,13 @@ abstract class ZRepository<T extends ZEntity> implements ZReadOnlyRepository<T> 
 
   /// Flux temps réel **nu** filtré/trié/paginé selon [request].
   ///
+  /// **La première émission de chaque abonnement est l'état courant** de la
+  /// requête, remise dès l'abonnement ; chaque émission suivante signale une
+  /// mutation. Contrat complet, et façon de le tenir sur un flux de diffusion :
+  /// [ZReadOnlyRepository.watch].
+  ///
   /// La portée de suppression est choisie par [ZDataRequest.deletedScope]
-  /// (défaut [ZDeletedScope.aliveOnly] — comportement historique). Flux
-  /// corbeille en une ligne :
+  /// (défaut [ZDeletedScope.aliveOnly]). Flux corbeille en une ligne :
   /// `watch(request.copyWith(deletedScope: ZDeletedScope.deletedOnly))`.
   @override
   Stream<List<T>> watch(ZDataRequest request);

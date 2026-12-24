@@ -33,9 +33,8 @@ enum ZSearchFolding {
   /// Casse abaissée et diacritiques repliés, **blancs conservés** : « SARL U »
   /// et « sarlu » restent deux textes différents.
   ///
-  /// C'est le comportement historique, et il reste le **défaut** : élargir la
-  /// normalisation élargit aussi les correspondances, ce qu'une application
-  /// doit demander.
+  /// C'est le **défaut** : élargir la normalisation élargit aussi les
+  /// correspondances, ce qu'une application doit demander.
   diacritics,
 
   /// Casse abaissée, diacritiques repliés **et tous les blancs supprimés** —
@@ -107,9 +106,8 @@ const Map<String, String> _foldTable = <String, String>{
 /// et total (chaîne vide → chaîne vide ; ne lève jamais).
 ///
 /// [folding] choisit la **profondeur** du pliage. Le défaut
-/// [ZSearchFolding.diacritics] conserve les blancs — comportement historique,
-/// inchangé pour tout appelant existant. [ZSearchFolding.diacriticsAndSpaces]
-/// supprime en plus **tous** les blancs :
+/// [ZSearchFolding.diacritics] conserve les blancs ;
+/// [ZSearchFolding.diacriticsAndSpaces] supprime en plus **tous** les blancs :
 /// `zFoldDiacritics('SARL U', folding: ZSearchFolding.diacriticsAndSpaces)`
 /// vaut `'sarlu'`. Les deux modes restent idempotents.
 String zFoldDiacritics(

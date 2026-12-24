@@ -47,6 +47,51 @@ class _ThrowingNumberFormatter extends ZNumberDisplayFormatter {
       throw StateError('port en panne');
 }
 
+/// Port MOINS PRÉCIS que la déclaration : trois décimales au plus, virgule,
+/// milliers groupés par une espace, zéros de fin tus.
+class _ThreeDecimalsFormatter extends ZNumberDisplayFormatter {
+  const _ThreeDecimalsFormatter();
+
+  @override
+  String? format(num value, {String? localeTag}) {
+    final parts = value.toStringAsFixed(3).split('.');
+    final grouped = parts[0].replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+$)'),
+      (match) => '${match[1]} ',
+    );
+    final fraction = parts[1].replaceFirst(RegExp(r'0+$'), '');
+    return fraction.isEmpty ? grouped : '$grouped,$fraction';
+  }
+}
+
+/// Le même port, qui sait rendre une précision IMPOSÉE.
+class _FixedFormatter extends _ThreeDecimalsFormatter
+    implements ZFixedNumberDisplayFormatter {
+  const _FixedFormatter({this.answer = _fixed});
+
+  final String? Function(num value, int digits) answer;
+
+  static String? _fixed(num value, int digits) =>
+      'F<${value.toStringAsFixed(digits)}>';
+
+  @override
+  String? formatFixed(
+    num value, {
+    required int fractionDigits,
+    String? localeTag,
+  }) =>
+      answer(value, fractionDigits);
+}
+
+/// Port qui ABRÈGE : la partie entière n'y est pas lisible en entier.
+class _CompactFormatter extends ZNumberDisplayFormatter {
+  const _CompactFormatter();
+
+  @override
+  String? format(num value, {String? localeTag}) =>
+      '${(value / 1e6).toStringAsFixed(1)} M';
+}
+
 const _fields = <ZFieldSpec>[
   ZFieldSpec(name: 'actif', type: EditionFieldType.boolean),
   ZFieldSpec(
@@ -285,6 +330,48 @@ void main() {
       );
     });
 
+    group('décimales déclarées au-delà de la précision du port', () {
+      const fourDigits = ZCurrencyFormat(fallbackCode: 'XOF', decimalDigits: 4);
+      String text(num value, ZNumberDisplayFormatter port) => fourDigits
+          .textFor(value, const <String, Object?>{}, numberFormatter: port);
+
+      test('port quelconque : ce qu\'il sait montrer lui reste confié', () {
+        const port = _ThreeDecimalsFormatter();
+        expect(text(1234.5, port), '1 234,5 XOF');
+        expect(text(1500000, port), '1 500 000 XOF');
+        expect(text(0.125, port), '0,125 XOF');
+        expect(text(-1234.5, port), '-1 234,5 XOF');
+      });
+
+      test('port quelconque : une décimale qu\'il perdrait fait rendre le '
+          'montant arrondi, brut', () {
+        const port = _ThreeDecimalsFormatter();
+        expect(text(1234.56789, port), '1234.5679 XOF');
+        expect(text(0.0004, port), '0.0004 XOF');
+        expect(text(-1.2346, port), '-1.2346 XOF');
+      });
+
+      test('port capable de précision : il reçoit le nombre de décimales', () {
+        expect(text(1234.56789, const _FixedFormatter()), 'F<1234.5679> XOF');
+        expect(text(1500, const _FixedFormatter()), 'F<1500.0000> XOF',
+            reason: 'zéros de fin compris');
+      });
+
+      test('port capable qui s\'abstient ou lève : règle commune', () {
+        expect(text(1234.5, _FixedFormatter(answer: (_, _) => null)),
+            '1 234,5 XOF');
+        expect(
+          text(1234.56789,
+              _FixedFormatter(answer: (_, _) => throw StateError('panne'))),
+          '1234.5679 XOF',
+        );
+      });
+
+      test('port qui abrège : son choix est gardé', () {
+        expect(text(1500000.25, const _CompactFormatter()), '1.5 M XOF');
+      });
+    });
+
     test('formatRow : la colonne monétaire lit le port de ses seams', () {
       final col = deriveColumns(
         _fields,
@@ -364,6 +451,23 @@ void main() {
         const ZListFormat(falseLabel: 'Non'),
         isNot(equals(const ZListFormat(falseLabel: 'No'))),
       );
+    });
+
+    test('libellés de booléen du CHAMP différents ⇒ colonnes inégales', () {
+      List<ZListColumn> columns(String trueLabel) => deriveColumns(
+            <ZFieldSpec>[
+              ZFieldSpec(
+                name: 'statut',
+                type: EditionFieldType.boolean,
+                config: ZBooleanConfig(trueLabel: trueLabel),
+              ),
+            ],
+            formatting: const ZListFormat(trueLabel: 'Oui', falseLabel: 'Non'),
+          );
+      expect(columns('Ouvert'), isNot(equals(columns('Clos'))));
+      expect(columns('Ouvert'), equals(columns('Ouvert')));
+      // Le libellé non déclaré reste celui de la liste.
+      expect(columns('Ouvert').single.format(false), 'Non');
     });
 
     test('seams identiques ⇒ colonnes égales (aucun rebuild parasite)', () {

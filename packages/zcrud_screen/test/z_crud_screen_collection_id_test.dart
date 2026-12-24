@@ -75,10 +75,21 @@ class CollectionPathRepo implements ZRepository<Item> {
   }
 
   @override
-  Stream<List<Item>> watchAll() => _changes.stream;
+  Stream<List<Item>> watchAll() => _seeded(_alive());
 
   @override
-  Stream<List<Item>> watch(ZDataRequest request) => _changes.stream;
+  Stream<List<Item>> watch(ZDataRequest request) =>
+      _seeded(_alive());
+
+  /// Contrat du port : la première émission de chaque abonnement est l'état
+  /// courant. Sans cette semence, l'écran prendrait la première mutation pour
+  /// elle et ne se relirait pas.
+  Stream<List<Item>> _seeded(List<Item> seed) =>
+      Stream<List<Item>>.multi((out) {
+        out.add(seed);
+        final sub = _changes.stream.listen(out.add);
+        out.onCancel = sub.cancel;
+      });
 
   @override
   Future<ZResult<Item>> save(Item item, {String? collectionId}) async {

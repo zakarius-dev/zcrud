@@ -32,12 +32,15 @@ import 'z_list_render_request.dart';
 /// ([zApplyListRequest]).
 enum ZSearchSubject {
   /// La valeur de la cellule, telle qu'elle est stockée (`true`, la clé d'un
-  /// choix, une date ISO-8601, `1500000.0`). Défaut : comportement historique.
+  /// choix, une date ISO-8601, `1500000.0`). C'est le défaut.
   rawValue,
 
   /// Le texte de la cellule, **tel que la liste l'affiche** (« Oui », le
   /// libellé d'un choix, la date mise en forme par le port, « 1 500 000 »),
   /// colonnes non rendues comprises.
+  ///
+  /// Tout blanc y vaut l'espace du clavier, dans le texte comme dans le terme :
+  /// un nombre groupé par des espaces insécables se trouve tel qu'il se lit.
   ///
   /// La comparaison se fait en mémoire : aucune source ne sait servir cette
   /// recherche, et un listing qui la déclare n'envoie pas le terme à sa source
@@ -166,8 +169,11 @@ class ZListPage {
 /// Sans [displayText], ou pour une cellule dont [displayText] lève, la valeur
 /// brute est comparée (AD-10) : la recherche ne lève jamais.
 ///
-/// Un nombre mis en forme par un port (« 1 500 000 ») n'est trouvé par
-/// « 1500000 » que si [folding] ignore aussi les blancs.
+/// Sur le texte affiché, **tout blanc Unicode vaut l'espace du clavier**, des
+/// deux côtés : un nombre que son port groupe par des espaces insécables ou
+/// fines (« 1 500 000 ») est trouvé par « 1 500 000 » tapé au clavier. Il n'est
+/// trouvé par « 1500000 » que si [folding] ignore aussi les blancs. La valeur
+/// brute, elle, est comparée telle quelle.
 bool zMatchesSearch(
   ZListRow row,
   String term, {
@@ -177,22 +183,32 @@ bool zMatchesSearch(
   ZSearchSubject subject = ZSearchSubject.rawValue,
   ZListDisplayText? displayText,
 }) {
-  final folded = zFoldDiacritics(term.trim(), folding: folding);
-  if (folded.isEmpty) return true;
-  final all = scope == ZSearchScope.allColumns;
   final display = subject == ZSearchSubject.displayedText ? displayText : null;
+  final foldedTerm = zFoldDiacritics(term.trim(), folding: folding);
+  if (foldedTerm.isEmpty) return true;
+  final folded = display == null ? foldedTerm : _unifySpaces(foldedTerm);
+  final all = scope == ZSearchScope.allColumns;
   for (final field in schema) {
     if (!all && !field.searchable) continue;
-    final text = zFoldDiacritics(
-      display == null
-          ? _coerceText(row.cells[field.name])
-          : _displayedOrRaw(display, field, row),
-      folding: folding,
-    );
+    final text = display == null
+        ? zFoldDiacritics(_coerceText(row.cells[field.name]), folding: folding)
+        : _unifySpaces(
+            zFoldDiacritics(
+              _displayedOrRaw(display, field, row),
+              folding: folding,
+            ),
+          );
     if (text.contains(folded)) return true;
   }
   return false;
 }
+
+/// Les blancs Unicode : `\s` les couvre tous (U+00A0, U+202F, U+2009, U+FEFF…)
+/// sauf U+0085, que `String.trim` compte pourtant comme blanc.
+final RegExp _anySpace = RegExp(r'[\s\u0085]');
+
+/// Ramène chaque blanc de [text] à l'espace du clavier, un pour un.
+String _unifySpaces(String text) => text.replaceAll(_anySpace, ' ');
 
 /// Texte affiché de [field] pour [row], ou sa valeur brute coercée si le
 /// formateur lève : un formateur d'application en défaut ne doit pas emporter
@@ -232,6 +248,13 @@ String _displayedOrRaw(
 /// ordre servi par un backend documentaire, dont l'`orderBy` exclut
 /// silencieusement les documents dépourvus du champ : le listing ordonné en
 /// mémoire garde tout ce qu'il a lu.
+///
+/// **Ex æquo** : hors pagination, le tri est stable — les lignes de mêmes clés
+/// gardent leur ordre d'entrée. Sous pagination ([ZDataRequest.limit] ou
+/// [ZDataRequest.startAfter]), elles se départagent par `id` croissant, quel
+/// que soit le sens du tri : c'est la règle du curseur, et la seule qui
+/// garantisse qu'aucune ligne n'est perdue ni répétée d'une page à l'autre.
+/// Sans clé de tri, l'ordre d'entrée est gardé dans les deux cas.
 ///
 /// La sémantique du curseur (comparaison positionnelle par
 /// `ZCursor.values` alignées sur `request.sorts`, `id` en départage,
@@ -305,9 +328,15 @@ ZListPage zApplyListRequest(
           row,
     ];
   }
-  // (3) Tri multi-clés STABLE (direction respectée ; `null` ordonné en dernier
-  // dans le sens ascendant).
-  result = _sortRows(result, request.sorts);
+  // (3) Tri multi-clés (direction respectée ; `null` ordonné en dernier dans le
+  // sens ascendant). Une requête PAGINÉE départage les ex æquo comme le fait le
+  // saut curseur (étape 4) : départagés autrement ici et là, ceux qui
+  // chevauchent une frontière de page seraient perdus ou répétés.
+  result = _sortRows(
+    result,
+    request.sorts,
+    tiesById: request.limit != null || request.startAfter != null,
+  );
   // (4) Saut curseur : ignore les lignes situées AVANT l'ancre dans l'ordre
   // courant. Ancre introuvable → simple position d'ordre, jamais
   // d'exception.
@@ -410,10 +439,16 @@ int? _tryCompare(Object? a, Object? b) {
 
 /// Tri **stable** multi-clés : applique [sorts] dans l'ordre (départage par la
 /// clé suivante), respecte `ZSortDirection`, et préserve l'ordre d'entrée pour
-/// les lignes égales (décoration par index d'origine → tie-break final). `null`
+/// les lignes égales (décoration par index d'origine → tie-break final).
+/// [tiesById] départage d'abord les lignes égales par `id` croissant, comme
+/// [_compareToAnchor]. `null`
 /// est traité comme la **plus grande** valeur (dernier en ascendant ; la
 /// négation `desc` le place donc en tête — comportement documenté et stable).
-List<ZListRow> _sortRows(List<ZListRow> rows, List<ZSort> sorts) {
+List<ZListRow> _sortRows(
+  List<ZListRow> rows,
+  List<ZSort> sorts, {
+  required bool tiesById,
+}) {
   if (sorts.isEmpty) return rows;
   final indexed = <MapEntry<int, ZListRow>>[
     for (var i = 0; i < rows.length; i++) MapEntry<int, ZListRow>(i, rows[i]),
@@ -426,6 +461,10 @@ List<ZListRow> _sortRows(List<ZListRow> rows, List<ZSort> sorts) {
       );
       if (sort.direction == ZSortDirection.desc) c = -c;
       if (c != 0) return c;
+    }
+    if (tiesById) {
+      final byId = a.value.id.compareTo(b.value.id);
+      if (byId != 0) return byId;
     }
     return a.key.compareTo(b.key); // stabilité : ordre d'entrée préservé
   });

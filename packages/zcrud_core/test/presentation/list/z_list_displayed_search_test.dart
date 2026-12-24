@@ -99,6 +99,40 @@ void main() {
       expect(_matching('NON', displayText: _display), <String>['b']);
     });
 
+    // Séquences d'échappement, jamais le caractère lui-même : à l'œil, rien ne
+    // distingue un blanc insécable d'une espace.
+    for (final (name, space) in <(String, String)>[
+      ('U+00A0', '\u00A0'),
+      ('U+202F', '\u202F'),
+      ('U+2009', '\u2009'),
+      ('U+0085', '\u0085'),
+      ('U+3000', '\u3000'),
+    ]) {
+      test('displayedText : $name vaut l\'espace du clavier, des deux côtés',
+          () {
+        String grouped(ZFieldSpec field, ZListRow row) =>
+            field.name == 'montant' ? '1${space}500${space}000' : '';
+        String plain(ZFieldSpec field, ZListRow row) =>
+            field.name == 'montant' ? '1 500 000' : '';
+        expect(_matching('1 500 000', displayText: grouped), hasLength(2));
+        expect(_matching('1${space}500', displayText: plain), hasLength(2),
+            reason: 'un terme collé depuis la liste se trouve aussi');
+        expect(_matching('1500', displayText: grouped), isEmpty,
+            reason: 'un blanc reste un blanc : il n\'est pas supprimé');
+      });
+    }
+
+    test('rawValue : un blanc insécable stocké n\'est PAS unifié', () {
+      const row = ZListRow(
+        id: 'n',
+        cells: <String, Object?>{'nom': 'Lot\u00A07'},
+      );
+      bool matches(String term) =>
+          zMatchesSearch(row, term, schema: _schema, displayText: _display);
+      expect(matches('lot 7'), isFalse);
+      expect(matches('lot\u00A07'), isTrue);
+    });
+
     test('displayedText : un choix se trouve par son LIBELLÉ', () {
       expect(_matching('lome', displayText: _display), <String>['a']);
       expect(_matching('kara', displayText: _display), <String>['b']);
