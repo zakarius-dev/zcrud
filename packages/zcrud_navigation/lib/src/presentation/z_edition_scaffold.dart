@@ -28,7 +28,7 @@
 /// ## Ce que ce fichier N'EST PAS
 ///
 /// * Il n'importe **aucun** gestionnaire d'état ni routeur (invariants
-///   AD-2/AD-15) — que `package:flutter/material.dart` + `zcrud_core`
+///   AD-2/AD-15) — que `package:material_ui` + `zcrud_core`
 ///   (dépendance **déjà** déclarée : aucune arête nouvelle ; en particulier
 ///   **pas** de `zcrud_ui_kit`, donc pas de `ZPageScaffold`).
 /// * Il ne code **aucune couleur** ni **aucun libellé** en dur : couleurs =

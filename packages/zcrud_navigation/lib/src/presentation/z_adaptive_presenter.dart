@@ -11,7 +11,7 @@
 ///
 /// **Aucun manager (invariants AD-2/AD-15)** : ce fichier n'importe **NI**
 /// `package:get/...` **NI** `go_router` **NI** aucun gestionnaire d'état — que
-/// `package:flutter/material.dart`.
+/// `package:material_ui`.
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -44,9 +44,14 @@ abstract final class ZAdaptivePresenterDefaults {
 /// | `page`   | `Navigator.push(MaterialPageRoute(fullscreenDialog: true))`  |
 /// | `sheet`  | `showModalBottomSheet(isScrollControlled: true, ...)`        |
 /// | `dialog` | `showDialog(→ Dialog + ConstrainedBox aux tailles max)`      |
-class ZAdaptivePresenter implements ZFormPresenter, ZImplicitDismissControl {
+class ZAdaptivePresenter implements ZFormPresenter, ZGuardedSheetDrag {
   /// Construit le présentateur par défaut. `const` — aucun champ mutable.
   const ZAdaptivePresenter();
+
+  /// `true` : la feuille de `material_ui` se ferme par `Navigator.maybePop`,
+  /// glissement compris.
+  @override
+  bool get guardsSheetDrag => true;
 
   @override
   Future<T?> present<T>(
@@ -128,11 +133,10 @@ class ZAdaptivePresenter implements ZFormPresenter, ZImplicitDismissControl {
           context: context,
           isScrollControlled: true,
           useSafeArea: useSafeArea,
-          // La fermeture par GLISSEMENT passe par `Navigator.pop` et
-          // COURT-CIRCUITE `PopScope` (donc `ZDiscardGuard`). Quand un garde
-          // d'abandon est armé, la voie est désactivée ; sinon `null` ⇒
-          // défaut SDK, arbre INCHANGÉ (`true` est le défaut du SDK ⇒ voie
-          // historique inchangée).
+          // Le glissement honore `PopScope` ici (cf. `guardsSheetDrag`) :
+          // `presentEdition` ne demande donc plus `false` pour protéger la
+          // saisie, seulement pour interdire toute sortie implicite. `true`
+          // est le défaut de `showModalBottomSheet`.
           enableDrag: allowImplicitDismiss,
           // Voie ORTHOGONALE au glissement : `isDismissible` alimente
           // `ModalBottomSheetRoute.barrierDismissible` (SDK). `false` ⇒ le

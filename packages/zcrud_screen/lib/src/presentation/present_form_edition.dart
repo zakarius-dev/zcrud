@@ -41,6 +41,7 @@ import 'package:zcrud_navigation/zcrud_navigation.dart'
         ZFormPresenter,
         ZFormPresenterScope,
         ZFormWeight,
+        ZGuardedSheetDrag,
         ZImplicitDismissControl,
         ZPresentationPolicy,
         ZSheetFrameSpec,
@@ -574,12 +575,19 @@ class _ZSlotPresenter implements ZFormPresenter {
 }
 
 class _ZSlotDismissPresenter extends _ZSlotPresenter
-    implements ZImplicitDismissControl {
+    implements ZGuardedSheetDrag {
   const _ZSlotDismissPresenter({
     required super.delegate,
     required super.onMode,
     required super.floatingActionButton,
   });
+
+  @override
+  bool get guardsSheetDrag {
+    final ZFormPresenter inner = delegate;
+    return inner is ZGuardedSheetDrag &&
+        (inner as ZGuardedSheetDrag).guardsSheetDrag;
+  }
 
   @override
   Future<T?> presentWithDismissControl<T>(

@@ -88,6 +88,7 @@ Future<T?> openForm<T>(BuildContext context, WidgetBuilder builder) {
 | `ZFormPresenter` / `ZAdaptivePresenter` | Port pluggable d'exécution du mode, et son implémentation par défaut pur-Flutter. |
 | `ZFormPresenterScope` | Seam d'injection du présentateur effectif. |
 | `ZImplicitDismissControl` | Capacité optionnelle de contrôle des fermetures implicites d'une feuille. |
+| `ZGuardedSheetDrag` | Capacité optionnelle : le glissement de la feuille consulte `PopScope`. |
 | `ZEditionChrome` / `ZEditionScaffold` | Descripteur et rendu du chrome interne opt-in (titre, actions, en-tête). |
 | `ZEditionBodyFit` | Déclare si le corps du chrome défile lui-même ou a une hauteur intrinsèque. |
 | `ZSheetFrameSpec` / `ZSheetFrameMode` | Surcharge et mode de la feuille contrainte et encadrée. |
@@ -106,6 +107,11 @@ Future<T?> openForm<T>(BuildContext context, WidgetBuilder builder) {
 - `allowImplicitDismiss: false` et `isDismissible: false` sont orthogonaux :
   le premier neutralise le glissement, le second la barrière ; ils se
   composent sans se contredire.
+- Sous un garde d'abandon (`ZEditionChrome.formController`) muni d'une
+  confirmation (`onConfirmDiscard`), glisser la feuille de `ZAdaptivePresenter`
+  pose la question, comme le tap sur la barrière. Le glissement est coupé si la
+  confirmation manque, ou si le presenter n'annonce pas `ZGuardedSheetDrag`
+  (cas de `ZGetFormPresenter`).
 
 ## Voir aussi {#voir-aussi}
 

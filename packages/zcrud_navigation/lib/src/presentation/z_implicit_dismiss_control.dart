@@ -1,24 +1,23 @@
 /// Port **additionnel** de contrôle des fermetures IMPLICITES —
 /// [ZImplicitDismissControl].
 ///
-/// ## Le défaut mesuré
+/// ## Ce qu'il protège
 ///
 /// `ZDiscardGuard` (`zcrud_core`) est un `PopScope`. Or **`PopScope` n'est
-/// consulté que par `Navigator.maybePop`** (bouton retour, geste système, tap
-/// sur la barrière modale), **jamais par `Navigator.pop`**. Et
-/// `showModalBottomSheet` ferme la feuille **par glissement** via
-/// `BottomSheet.onClosing → Navigator.pop(context)`.
+/// consulté que par `Navigator.maybePop`**, jamais par `Navigator.pop`. Selon la
+/// bibliothèque qui dessine la feuille, le **glissement** emprunte l'une ou
+/// l'autre voie :
 ///
-/// Mesuré en test widget, feuille *dirty* + `ZDiscardGuard` monté :
+/// | Feuille | Tap sur la barrière | Glissement |
+/// |---|---|---|
+/// | `showModalBottomSheet` (`material_ui`) | `maybePop` | `maybePop` |
+/// | `Get.bottomSheet` (GetX) | `maybePop` | **`pop`** |
 ///
-/// | Voie de fermeture      | Seam de confirmation appelé ? | Feuille fermée ? |
-/// |------------------------|-------------------------------|------------------|
-/// | tap sur la barrière    | **oui** (`maybePop`)          | non (refusé)     |
-/// | **glissement**         | **NON**                       | **OUI**          |
-///
-/// ⇒ **la saisie est perdue sans confirmation** sur la voie du glissement.
-/// Aucun widget placé *dans* la feuille ne peut intercepter cette voie : la
-/// décision appartient à la **route**, donc au **presenter**.
+/// Sur la voie `pop`, la feuille se ferme sans que la confirmation soit
+/// demandée : **la saisie est perdue**. Aucun widget placé *dans* la feuille ne
+/// peut l'intercepter : la décision appartient à la **route**, donc au
+/// **presenter**. Celui dont le glissement est sûr l'annonce par
+/// [ZGuardedSheetDrag].
 ///
 /// ## Pourquoi un port SÉPARÉ (invariant AD-4, et pas une signature élargie)
 ///
@@ -78,14 +77,14 @@ abstract interface class ZImplicitDismissControl {
   /// Conséquences **mesurées** de la combinaison (mode `sheet`) :
   ///
   /// * `allowImplicitDismiss: false` seul (ce que pose un `ZEditionChrome` qui
-  ///   garde l'abandon) ⇒ glissement mort, **tap barrière vivant** et passant
+  ///   garde l'abandon, sauf si le presenter est un [ZGuardedSheetDrag]) ⇒
+  ///   glissement mort, **tap barrière vivant** et passant
   ///   par `Navigator.maybePop`, donc par le garde d'abandon : l'utilisateur
   ///   peut renoncer, on lui demande confirmation. C'est le comportement par
   ///   défaut, **inchangé**.
-  /// * `isDismissible: false` seul ⇒ glissement vivant (et **non gardé** :
-  ///   `BottomSheet.onClosing` appelle `Navigator.pop`), barrière morte. Un
-  ///   hôte qui coupe la barrière **sans** couper le glissement se retire la
-  ///   voie sûre en laissant la voie non gardée : combinaison déconseillée.
+  /// * `isDismissible: false` seul ⇒ glissement vivant, barrière morte. Si le
+  ///   glissement du presenter n'est pas gardé, l'hôte se retire la voie sûre
+  ///   en laissant l'autre : combinaison déconseillée.
   /// * les deux à `false` ⇒ **aucune** sortie implicite : ni glissement, ni
   ///   barrière. La seule sortie est celle que le contenu offre (bouton
   ///   « Annuler », `Navigator.pop`). C'est la voie « interdire le
@@ -113,4 +112,19 @@ abstract interface class ZImplicitDismissControl {
     bool isDismissible = true,
     ZSheetFrameSpec? sheetFrame,
   });
+}
+
+/// Capacité **optionnelle** d'un [ZImplicitDismissControl] : annoncer que le
+/// glissement de sa feuille consulte `PopScope`, comme le tap sur la barrière.
+///
+/// `presentEdition` laisse alors le glissement actif sous un garde d'abandon qui
+/// porte une confirmation :
+/// l'utilisateur peut glisser, la confirmation lui est demandée, et la feuille
+/// revient en place s'il refuse. Sans cette annonce, le glissement est coupé.
+///
+/// N'implémentez ce port que si la feuille se ferme par `Navigator.maybePop`.
+/// Un presenter qui en enveloppe un autre relaie la réponse de celui-ci.
+abstract interface class ZGuardedSheetDrag implements ZImplicitDismissControl {
+  /// `true` si glisser la feuille passe par `Navigator.maybePop`.
+  bool get guardsSheetDrag;
 }

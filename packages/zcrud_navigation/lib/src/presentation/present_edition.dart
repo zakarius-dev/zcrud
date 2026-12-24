@@ -52,8 +52,11 @@ import 'z_sheet_frame.dart';
 /// De plus, si le chrome arme un garde d'abandon
 /// ([ZEditionChrome.guardsDiscard]) **et** que le presenter effectif implémente
 /// [ZImplicitDismissControl], les voies de fermeture qui **court-circuitent
-/// `PopScope`** sont neutralisées (en `sheet` : le **glissement**, qui
-/// perdrait sinon la saisie sans confirmation). Un presenter qui n'implémente
+/// `PopScope`** sont neutralisées. En `sheet`, c'est le **glissement**, qui
+/// perdrait sinon la saisie sans confirmation — sauf si le presenter annonce
+/// par [ZGuardedSheetDrag] que le sien est gardé, ce que fait celui par défaut,
+/// **et** que le chrome porte un [ZEditionChrome.onConfirmDiscard] : glisser
+/// demande alors confirmation. Un presenter qui n'implémente
 /// pas cette capacité optionnelle est utilisé **tel quel** (invariant AD-10 :
 /// repli, jamais d'exception) — il n'offrira simplement pas cette garantie.
 ///
@@ -253,7 +256,15 @@ Future<T?> presentEdition<T>(
       maxHeight: maxHeight,
       useSafeArea: useSafeArea,
       barrierDismissible: barrierDismissible,
-      allowImplicitDismiss: !chrome.guardsDiscard,
+      // Sous un garde d'abandon, le glissement reste actif si les trois sont
+      // réunis : le presenter consulte `PopScope`, l'hôte sait poser la
+      // question (sans `onConfirmDiscard`, `ZDiscardGuard` laisse fermer), et
+      // le renoncement n'est pas interdit (`isDismissible: false`).
+      allowImplicitDismiss: !chrome.guardsDiscard ||
+          (isDismissible &&
+              chrome.onConfirmDiscard != null &&
+              effective is ZGuardedSheetDrag &&
+              (effective as ZGuardedSheetDrag).guardsSheetDrag),
       isDismissible: isDismissible,
       sheetFrame: effectiveSheetFrame,
     );

@@ -185,10 +185,9 @@ ZEditionChromeMetrics zEditionChromeMetricsOf(
 /// * [formController] + [onConfirmDiscard] : `ZDiscardGuard` de `zcrud_core` —
 ///   quand [formController] est fourni, [ZEditionScaffold] enveloppe **tout**
 ///   le chrome dans un `ZDiscardGuard`, et `presentEdition` **neutralise les
-///   voies de fermeture implicites qui court-circuitent `PopScope`**
-///   (mesuré : la fermeture d'une feuille **par glissement** appelle
-///   `Navigator.pop` — jamais `maybePop` — et perd donc la saisie sans
-///   confirmation).
+///   voies de fermeture implicites qui court-circuitent `PopScope`** : le
+///   glissement d'une feuille qui se ferme par `Navigator.pop` perdrait la
+///   saisie sans confirmation (cf. `ZGuardedSheetDrag`).
 class ZEditionChrome {
   /// Construit un descripteur de chrome. Tout est optionnel (invariants
   /// AD-4/AD-10).
@@ -229,8 +228,7 @@ class ZEditionChrome {
   final ZEditionSubmitController<Object?>? submitController;
 
   /// Contrôleur de formulaire dont l'état *dirty* arme `ZDiscardGuard`.
-  /// `null` ⇒ **aucun** garde d'abandon (et aucune neutralisation du
-  /// glissement).
+  /// `null` ⇒ **aucun** garde d'abandon (et un glissement jamais coupé).
   final ZFormController? formController;
 
   /// Seam applicatif de confirmation d'abandon (dialogue fourni par l'app).
