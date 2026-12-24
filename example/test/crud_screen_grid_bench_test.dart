@@ -305,9 +305,7 @@ void main() {
         await openTab('Retards');
         expect(_references(tester), <String>['CMD-3']);
         expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
-        // TODO(écran): lever ce `skip` à la fusion du lot de `zcrud_screen`,
-        // qui réaffiche l'état du tri sur l'onglet rejoint.
-      }, skip: lane != _Lane.items);
+      });
 
       testWidgets('après un tri, la recherche garde le focus et reçoit chaque '
           'lettre', (tester) async {
