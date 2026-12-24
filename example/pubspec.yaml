@@ -77,7 +77,7 @@ dependencies:
   # FP-3.2 (parité totale) — les 4 satellites FORM-PARITY (fp-4/fp-5, tous `done`)
   # sont désormais consommés par la showcase EXHAUSTIVE + le harnais 6 formulaires
   # DODLP : sélection modale riche (`zcrud_select`/`ZSmartSelectPresenter`), média
-  # riche (`zcrud_media`), HTML WYSIWYG (`zcrud_html`) et champs spécialisés
+  # riche (`zcrud_media`), HTML riche (`zcrud_html`) et champs spécialisés
   # (`zcrud_field_extras` : pin/autocomplete/editableTable). CONSOMMATEUR only :
   # aucun `packages/*` modifié. AUCUN ne tire `zcrud_mindmap` (vérifié sur disque)
   # — la frontière `test/boundary_deps_test.dart` le prouve (mindmap reste interdit).
@@ -172,8 +172,8 @@ dependency_overrides:
   # FP-3.2 : les 4 satellites FORM-PARITY déclarent `resolution: workspace` +
   # épinglent `zcrud_core: ^0.4.5` hosted ; l'override `path:` réconcilie source
   # path↔hosted (voie standalone EX-1, aucun ajout au `workspace:` racine). Ils
-  # tirent leurs deps lourdes CONFINÉES (`awesome_select` / `html_editor_enhanced`+
-  # `flutter_html` / `image_picker`+`file_picker`… / `pinput`) dans le lock PROPRE
+  # tirent leurs deps lourdes CONFINÉES (`awesome_select` / `flutter_quill` /
+  # `image_picker`+`file_picker`… / `pinput`) dans le lock PROPRE
   # de l'app (jamais le lock racine des 14 — SM-5). AUCUN ne tire `zcrud_mindmap`.
   zcrud_select:
     path: ../packages/zcrud_select

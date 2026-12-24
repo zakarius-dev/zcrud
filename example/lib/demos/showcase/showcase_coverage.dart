@@ -111,10 +111,9 @@ abstract final class ShowcaseCoverage {
     EditionFieldType.richText:
         TypeCoverage(CoverageStatus.liveSatellite, 'ZMarkdownField (Delta)'),
     EditionFieldType.html: TypeCoverage(CoverageStatus.liveSatellite,
-        'ZHtmlView (lecture, fp-4-3 ; édition WYSIWYG ZHtmlEditorField runtime, '
-        'non montable en test — ET-5)'),
+        'ZHtmlView (lecture) et éditeur HTML natif'),
     EditionFieldType.inlineHtml: TypeCoverage(CoverageStatus.liveSatellite,
-        'ZHtmlView (lecture ; édition WYSIWYG ZHtmlEditorField runtime, ET-5)'),
+        'ZHtmlView (lecture) et éditeur HTML natif'),
     EditionFieldType.mediaImage: TypeCoverage(
         CoverageStatus.liveSatellite, 'ZMediaFieldWidget (image riche, fp-4-2)'),
     EditionFieldType.mediaFile: TypeCoverage(

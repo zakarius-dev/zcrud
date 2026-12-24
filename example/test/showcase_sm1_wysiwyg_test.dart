@@ -13,13 +13,9 @@ import 'support/pump_helpers.dart';
 /// Banc **SM-1 FALSIFIABLE incluant des voisins RICHES** (fp-3-2, AC6 — SM-1 /
 /// AD-2 / AD-50).
 ///
-/// ⚠️ **ET-5 (écart consigné)** : la WebView WYSIWYG `ZHtmlEditorField`
-/// (`html_editor_enhanced`) n'est **PAS montable** en VM `flutter_test` (aucun
-/// moteur WebView). Sa survivance de `State` est prouvée par CONCEPTION dans
-/// `zcrud_html` (`late final HtmlEditorController` + `ValueKey('z-html-<name>')`)
-/// et par les tests de fp-4-3 (`ZHtmlCommitDebouncer`). Ici on prouve la
-/// granularité SM-1 sur un champ intensif STANDARD entouré de **voisins riches
-/// montables** :
+/// On prouve la granularité SM-1 sur un champ intensif STANDARD entouré de
+/// **voisins riches** (la stabilité de l'éditeur HTML lui-même est prouvée dans
+/// `zcrud_html/test/z_html_editor_field_test.dart`) :
 ///  - un champ `html` en **lecture** (`ZHtmlView`) — voisin rich-text réel ;
 ///  - un champ `markdown` **STATEFUL** (`ZMarkdownField`) dont on prouve que le
 ///    `State` **SURVIT** aux rebuilds voisins (proxy du pattern d'isolation
@@ -39,8 +35,6 @@ void main() {
         ZFieldSpec(name: 'intense', type: EditionFieldType.text, label: 'Frappe intensive'),
         ZFieldSpec(name: 'quiet', type: EditionFieldType.text, label: 'Voisin texte'),
         ZFieldSpec(name: 'md', type: EditionFieldType.markdown, label: 'Voisin markdown'),
-        // ET-5 : voisin HTML en LECTURE (ZHtmlView) — montable, contrairement à
-        // l'éditeur WYSIWYG.
         ZFieldSpec(name: 'htmlRead', type: EditionFieldType.html, label: 'Voisin HTML (lecture)', readOnly: true),
       ],
       initialValues: <String, Object?>{

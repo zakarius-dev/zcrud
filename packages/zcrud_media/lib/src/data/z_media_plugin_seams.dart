@@ -75,7 +75,7 @@ class ZPluginFilePickSeam implements ZFilePickSeam {
   }) async {
     try {
       final hasExt = extensions.isNotEmpty;
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         allowMultiple: multiple,
         type: hasExt ? FileType.custom : FileType.any,
         allowedExtensions: hasExt ? extensions : null,

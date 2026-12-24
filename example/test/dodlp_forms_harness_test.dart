@@ -85,7 +85,7 @@ void main() {
     await _pumpForm(tester, DodlpForms.articleCotation);
     // markdown (bloc) + inlineMarkdown → 2 ZMarkdownField.
     expect(find.byType(ZMarkdownField), findsNWidgets(2));
-    // html + inlineHtml en lecture → 2 ZHtmlView (WYSIWYG runtime — ET-5).
+    // html + inlineHtml en lecture → 2 ZHtmlView.
     expect(find.byType(ZHtmlView), findsNWidgets(2));
     expect(find.byType(ZUnsupportedFieldWidget), findsNothing);
   });

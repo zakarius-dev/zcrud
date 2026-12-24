@@ -11,10 +11,9 @@ import 'axis_harness.dart';
 /// sont montés par le VRAI moteur (`DynamicEdition` → `ZFieldWidget`) via
 /// [AxisFormScreen] (présence ≠ association — preuve de parité bout-en-bout).
 ///
-/// **Note HTML (ET-5)** : les champs `html`/`inlineHtml` sont ici en **lecture**
-/// (`readOnly: true` ⇒ `ZHtmlView`) pour être montables en `flutter test` headless
-/// (la WebView WYSIWYG `html_editor_enhanced` n'est pas montable sans moteur —
-/// l'édition WYSIWYG reste exercée au RUNTIME). Le reste du formulaire est éditable.
+/// **Note HTML** : les champs `html`/`inlineHtml` sont ici en **lecture**
+/// (`readOnly: true` ⇒ `ZHtmlView`) ; l'édition est montrée dans la vitrine. Le
+/// reste du formulaire est éditable.
 abstract final class DodlpForms {
   // ── Axe 1 — Cargaison (module `pia`) : dense texte/nombre/date + relation +
   //    subItems conteneurs. ────────────────────────────────────────────────
@@ -159,7 +158,6 @@ abstract final class DodlpForms {
       ),
       ZFieldSpec(name: 'notes', type: EditionFieldType.markdown, label: 'Notes (markdown)'),
       ZFieldSpec(name: 'summaryInline', type: EditionFieldType.inlineMarkdown, label: 'Résumé (markdown inline)'),
-      // ET-5 : lecture HTML (ZHtmlView) montable ; l'édition WYSIWYG est runtime.
       ZFieldSpec(name: 'legalHtml', type: EditionFieldType.html, label: 'Mention légale (HTML, lecture)', readOnly: true),
       ZFieldSpec(name: 'tagInline', type: EditionFieldType.inlineHtml, label: 'Étiquette (HTML inline, lecture)', readOnly: true),
     ],

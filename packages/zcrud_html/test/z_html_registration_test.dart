@@ -1,4 +1,4 @@
-/// 🎯 fp-4-3 (AC2, AC6) — enrôlement `registerZHtmlFields` : EXACTEMENT
+/// Enrôlement `registerZHtmlFields` : EXACTEMENT
 /// `{html, inlineHtml}`, et **exclusivité md/html** prouvée CONTRE le contrat
 /// cœur `ZWidgetRegistry.register` (throw), SANS dépendre de `zcrud_markdown`
 /// (arête interdite AD-1).
