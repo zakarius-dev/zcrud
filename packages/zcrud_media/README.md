@@ -89,6 +89,13 @@ Widget buildApp(Widget child) {
 - Aucune implémentation de numérisation de document n'est fournie par
   défaut : `ZDocumentScanSeam` reste `null` sauf injection explicite par
   l'hôte, auquel cas `pick(source: scan)` rend une liste vide.
+- **Fichiers choisis sur le web** : `AppFile.localPath` porte une adresse
+  `blob:` au lieu d'un chemin. Elle se lit comme une URL
+  (`XFile(localPath).readAsBytes()`), jamais par `dart:io`, et ne vaut que
+  pour la page en cours : envoyez le fichier avant de persister la valeur.
+- **Mémoire sur le web** : `file_picker` charge par défaut chaque fichier de
+  moins de 2 Go pendant la sélection. Ces octets ne sont pas conservés dans
+  `AppFile`, mais une sélection volumineuse occupe la mémoire du navigateur.
 - **Limite connue sur la vidéo** : la drop-zone du mode vidéo acquiert via
   la galerie d'images (aucun chemin `pickVideo` dans le contrat cœur). Le
   champ vidéo gère pleinement la vignette d'un `AppFile` vidéo préexistant ;

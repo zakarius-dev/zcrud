@@ -67,6 +67,15 @@ class ZPluginImagePickSeam implements ZImagePickSeam {
 }
 
 /// Seam fichiers par défaut (`file_picker`).
+///
+/// [AppFile.localPath] porte le chemin du fichier choisi ou, sur le web où
+/// aucun chemin n'existe, son adresse `blob:`. Cette adresse se lit comme une
+/// URL (`XFile(localPath)`, requête HTTP du navigateur) et ne vaut que pour la
+/// page en cours : elle sert à l'envoi du fichier, pas à sa persistance.
+///
+/// [AppFile.sizeBytes] est renseigné quand la plateforme annonce la taille ;
+/// aucun contenu n'est lu pour l'obtenir. Un fichier sans chemin ni adresse
+/// `blob:` est ignoré.
 class ZPluginFilePickSeam implements ZFilePickSeam {
   @override
   Future<List<AppFile>> pickFiles({
@@ -75,21 +84,40 @@ class ZPluginFilePickSeam implements ZFilePickSeam {
   }) async {
     try {
       final hasExt = extensions.isNotEmpty;
-      final result = await FilePicker.pickFiles(
-        allowMultiple: multiple,
-        type: hasExt ? FileType.custom : FileType.any,
-        allowedExtensions: hasExt ? extensions : null,
-      );
-      final files = result?.files ?? const <PlatformFile>[];
+      final type = hasExt ? FileType.custom : FileType.any;
+      final allowed = hasExt ? extensions : null;
+      final List<PlatformFile> files;
+      if (multiple) {
+        files = await FilePicker.pickFiles(
+          type: type,
+          allowedExtensions: allowed,
+        );
+      } else {
+        final file = await FilePicker.pickFile(
+          type: type,
+          allowedExtensions: allowed,
+        );
+        files = <PlatformFile>[?file];
+      }
       return <AppFile>[
         for (final f in files)
-          if (f.path != null)
-            AppFile(name: f.name, localPath: f.path),
+          if (_readableLocation(f) case final location?)
+            AppFile(
+              name: f.name,
+              localPath: location,
+              sizeBytes: f.lengthSync(),
+            ),
       ];
     } catch (_) {
       return const <AppFile>[];
     }
   }
+
+  // Seul `blob:` est retenu hors du disque : une adresse `data:` contiendrait
+  // les octets eux-mêmes (AD-2), et `content:` ou `ph:` ne se lisent pas par
+  // l'adresse seule.
+  static String? _readableLocation(PlatformFile file) =>
+      file.path ?? (file.uri.isScheme('blob') ? file.uri.toString() : null);
 }
 
 /// Seam recadrage par défaut (`image_cropper`). Traduit [ZMediaCropOptions]
