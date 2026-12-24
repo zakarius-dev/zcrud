@@ -183,6 +183,21 @@ class ZIntlNumberDisplayFormatter implements ZNumberDisplayFormatter {
     if (_formats.length >= _cacheCap) _formats.clear();
     return _formats[key] = formatter;
   }
+
+  /// Égalité de **valeur** : deux formateurs de même précision rendent les
+  /// mêmes textes et sont interchangeables. Une instance recréée à chaque
+  /// `build` ne se présente donc pas comme un changement de format.
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ZIntlNumberDisplayFormatter &&
+          other.runtimeType == runtimeType &&
+          other.minimumFractionDigits == minimumFractionDigits &&
+          other.maximumFractionDigits == maximumFractionDigits;
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, minimumFractionDigits, maximumFractionDigits);
 }
 
 /// Nombre de constructions de `NumberFormat` tentées depuis le dernier

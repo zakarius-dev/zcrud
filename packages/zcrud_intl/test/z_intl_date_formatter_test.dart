@@ -341,4 +341,41 @@ void main() {
       expect(RegExp(r'^\s+intl:', multiLine: true).hasMatch(core), isFalse);
     });
   });
+
+  group('égalité de valeur', () {
+    test('mêmes patrons : égaux, même hashCode, sans être la même instance',
+        () {
+      // `String.fromCharCodes` empêche la canonicalisation `const`.
+      final pattern = String.fromCharCodes('EEE d MMM y'.codeUnits);
+      final a = ZIntlDateDisplayFormatter(datePattern: pattern);
+      final b = ZIntlDateDisplayFormatter(
+        datePattern: String.fromCharCodes(pattern.codeUnits),
+      );
+      expect(identical(a, b), isFalse);
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+    });
+
+    test('un patron différent, de l\'un ou l\'autre mode, les distingue', () {
+      const base = ZIntlDateDisplayFormatter(
+        datePattern: 'd MMM y',
+        dateTimePattern: 'd MMM y HH:mm',
+      );
+      expect(
+        base,
+        isNot(const ZIntlDateDisplayFormatter(
+          datePattern: 'd MMMM y',
+          dateTimePattern: 'd MMM y HH:mm',
+        )),
+      );
+      expect(
+        base,
+        isNot(const ZIntlDateDisplayFormatter(
+          datePattern: 'd MMM y',
+          dateTimePattern: 'd MMM y',
+        )),
+      );
+      expect(base, isNot(const ZIntlDateDisplayFormatter()));
+    });
+  });
 }

@@ -218,4 +218,27 @@ void main() {
       expect(zDebugIntlNumberFormatterCreations, 4);
     });
   });
+
+  group('égalité de valeur', () {
+    // Instances non `const` : deux `const` identiques seraient la MÊME.
+    ZIntlNumberDisplayFormatter of(int? minimum, int? maximum) =>
+        ZIntlNumberDisplayFormatter(
+          minimumFractionDigits: minimum,
+          maximumFractionDigits: maximum,
+        );
+
+    test('même précision : égaux, même hashCode, sans être la même instance',
+        () {
+      expect(identical(of(2, 4), of(2, 4)), isFalse);
+      expect(of(2, 4), of(2, 4));
+      expect(of(2, 4).hashCode, of(2, 4).hashCode);
+      expect(of(null, null), const ZIntlNumberDisplayFormatter());
+    });
+
+    test('une borne différente les distingue', () {
+      expect(of(2, 4), isNot(of(1, 4)));
+      expect(of(2, 4), isNot(of(2, 3)));
+      expect(of(2, null), isNot(of(null, null)));
+    });
+  });
 }
