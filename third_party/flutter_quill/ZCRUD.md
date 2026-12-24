@@ -13,6 +13,10 @@ Sans elle, le paquet lit le thème et les localisations de l'ancien Material, qu
 
 - Imports `package:flutter/material.dart` remplacés par `package:material_ui/material_ui.dart` et `package:flutter/cupertino.dart` par `package:cupertino_ui/cupertino_ui.dart`.
 - Les délégués de localisation de Material et Cupertino viennent des nouveaux paquets (`lib/src/l10n/generated/quill_localizations.dart`).
+- `lib/src/l10n/extensions/localizations_ext.dart` : sans
+  `FlutterQuillLocalizations.delegate` chez l'hôte, `context.loc` rend les
+  traductions livrées (langue ambiante, sinon anglais) au lieu de lever. Les
+  dialogues lien, couleur et recherche en dépendaient.
 - `flutter_colorpicker` est borné à notre copie.
 - Dossiers retirés : `doc`, `example`, `scripts`, `test`, `flutter_quill_extensions`, `flutter_quill_test`, fichiers `.arb`. `pubspec.yaml` : version, `publish_to: none`, sans `generate` ni captures, sans `dev_dependencies`.
 

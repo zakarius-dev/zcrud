@@ -1,23 +1,27 @@
-import 'package:flutter/widgets.dart' show BuildContext;
+import 'package:flutter/widgets.dart'
+    show BuildContext, Locale, Localizations;
 
 import '../generated/quill_localizations.dart';
 
-class MissingFlutterQuillLocalizationException extends UnimplementedError {
-  MissingFlutterQuillLocalizationException();
-  @override
-  String? get message =>
-      '$FlutterQuillLocalizations instance is required and could not found.\n'
-      'Add the delegate `FlutterQuillLocalizations.delegate` to your widget app (e.g., MaterialApp) to fix.\n'
-      'If the issue continues, consider reporting a bug.\n'
-      'See https://github.com/singerdmx/flutter-quill/blob/master/doc/translation.md';
-}
-
 extension LocalizationsExt on BuildContext {
-  /// Require the [FlutterQuillLocalizations] instance.
+  /// The [FlutterQuillLocalizations] of this context.
   ///
   /// `loc` is short for `localizations`
+  ///
+  /// zcrud : sans le délégué, les traductions livrées avec ce paquet dans la
+  /// langue ambiante, sinon l'anglais. L'original lève. Or les dialogues et les
+  /// menus partent du navigateur racine : un délégué posé autour de l'éditeur
+  /// seul ne les atteint pas.
   FlutterQuillLocalizations get loc {
-    return FlutterQuillLocalizations.of(this) ??
-        (throw MissingFlutterQuillLocalizationException());
+    return FlutterQuillLocalizations.of(this) ?? _livrees(this);
   }
+}
+
+FlutterQuillLocalizations _livrees(BuildContext context) {
+  final locale = Localizations.maybeLocaleOf(context);
+  return lookupFlutterQuillLocalizations(
+    locale != null && FlutterQuillLocalizations.delegate.isSupported(locale)
+        ? locale
+        : const Locale('en'),
+  );
 }
