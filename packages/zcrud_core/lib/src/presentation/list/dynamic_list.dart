@@ -61,8 +61,9 @@ import 'z_row_tint.dart';
 /// - En présence d'une [selection] et/ou de [rowActions], un
 ///   [ZListInteraction] neutre est construit (sélection keyée par `id`, actions
 ///   filtrées par `ZcrudScope.acl`) et passé au renderer / rendu dans le cœur.
-///   Un rappel de tri ([onSortChanged]) ou une teinte ([rowTint]) le font
-///   aussi construire, pour le seul renderer : ni le tri d'en-tête, ni la
+///   Un rappel de tri ([onSortChanged]), une teinte ([rowTint]) ou une
+///   identité de demande ([queryKey]) le font aussi construire, pour le seul
+///   renderer : ni le tri d'en-tête, ni la
 ///   teinte, ni le déclencheur replié des actions ([rowActionsTrigger]) ne
 ///   sont rendus par les vues du cœur (`builder`, `grid`, `custom`).
 class DynamicList<T extends ZEntity> extends StatelessWidget {
@@ -86,6 +87,7 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
     this.rowActionsTrigger,
     this.rowActionsCollapsed = false,
     this.rowTint,
+    this.queryKey,
     super.key,
   });
 
@@ -111,6 +113,7 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
     this.rowActionsTrigger,
     this.rowActionsCollapsed = false,
     this.rowTint,
+    this.queryKey,
     super.key,
   }) : state = ZListReady(rows);
 
@@ -229,19 +232,38 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
   /// appartient à la tuile — `DynamicList` ne la peint pas.
   final ZRowTint? Function(ZListRow row)? rowTint;
 
+  /// Identité de la **demande** (recherche, filtres, tri) à laquelle répondent
+  /// les lignes de [state], comparée par `==` d'une reconstruction à l'autre
+  /// (défaut `null` : non déclarée).
+  ///
+  /// Quand elle change, la liste revient au début : les vues rendues dans le
+  /// cœur (`builder`, `grid`) remontent en haut de leur défilement, et elle est
+  /// transmise telle quelle au renderer (`ZListInteraction.queryKey`), qui
+  /// revient à sa première page. Tant qu'elle reste égale — mutation,
+  /// rafraîchissement, page suivante —, rien ne bouge. Une vue personnalisée
+  /// (`custom`) gère son propre défilement.
+  ///
+  /// Avec un `ZListController`, passer `controller.displayedRequest` ; sinon,
+  /// toute valeur à égalité de valeur qui décrit la demande.
+  final Object? queryKey;
+
   /// Les vues rendues **dans le cœur** sont-elles actionnables (cases de
   /// sélection, boutons d'action) ?
   bool get _interactive => selection != null || rowActions != null;
 
   /// Le renderer reçoit-il une interaction ? Oui dès qu'un membre non neutre
-  /// la remplit : sélection, actions, rappel de tri ou teinte.
+  /// la remplit : sélection, actions, rappel de tri, teinte ou identité de la
+  /// demande.
   //
   // Distinct de `_interactive` : un tri ou une teinte seuls ne doivent pas
   // faire basculer une vue `builder` sur sa variante actionnable (cases et
   // boutons), qui n'a rien à en faire. `sorts` seul et le déclencheur seul ne
   // comptent pas : sans rappel ou sans actions, ils sont ignorés.
   bool get _buildsInteraction =>
-      _interactive || onSortChanged != null || rowTint != null;
+      _interactive ||
+      onSortChanged != null ||
+      rowTint != null ||
+      queryKey != null;
 
   @override
   Widget build(BuildContext context) {
@@ -351,6 +373,7 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
       sorts: sorts,
       onSortChanged: onSortChanged,
       tintFor: rowTint,
+      queryKey: queryKey,
     );
   }
 
@@ -424,7 +447,7 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
     return switch (layout) {
       ZListDataGridLayout() =>
         _renderViaBackend(context, request, interaction),
-      final ZListBuilderLayout list => _interactive
+      final ZListBuilderLayout list => _returningToTop(_interactive
           ? _ZListInteractiveBuilderView(
               request: request,
               itemBuilder: _tileBuilderOf(list.itemBuilder, list.entityBuilder),
@@ -442,8 +465,8 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
           : _ZListBuilderView(
               request: request,
               itemBuilder: _tileBuilderOf(list.itemBuilder, list.entityBuilder),
-            ),
-      final ZListGridLayout grid => _ZListGridView(
+            )),
+      final ZListGridLayout grid => _returningToTop(_ZListGridView(
           request: request,
           layout: grid,
           tileBuilder: _tileBuilderOf(grid.itemBuilder, grid.entityBuilder),
@@ -457,7 +480,7 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
                   onSelectionChanged?.call(selection!.selectedIds.value);
                 },
           actionsFor: interaction?.actionsFor,
-        ),
+        )),
       // Vue entière : le résolveur descend tel quel (le cast vers `T` est
       // l'affaire de `forEntity`). `entityFor` absent ⇒ résolveur nul partout.
       ZListCustomLayout(:final customView, :final entityView) =>
@@ -466,6 +489,12 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
             : customView!(context, request),
     };
   }
+
+  /// Enveloppe une vue à tuiles du retour en haut sur demande nouvelle. Sans
+  /// [queryKey], [view] est rendue telle quelle : pas un widget de plus.
+  Widget _returningToTop(Widget view) => queryKey == null
+      ? view
+      : _ZReturnToTop(queryKey: queryKey!, child: view);
 
   /// Résout le renderer (paramètre → seam) et lui délègue ; [ZScopeError]
   /// actionnable list-spécifique si aucun backend n'est disponible.
@@ -488,6 +517,64 @@ class DynamicList<T extends ZEntity> extends StatelessWidget {
     }
     return resolved.build(context, request, interaction: interaction);
   }
+}
+
+/// Ramène en haut la zone défilante de [child] quand [queryKey] change.
+///
+/// Sans `ScrollController` : en poser un détacherait la liste du
+/// `PrimaryScrollController` ambiant (retour en haut de la barre d'état, barre
+/// de défilement). La position est cherchée dans l'arbre, et seulement quand la
+/// clé change.
+class _ZReturnToTop extends StatefulWidget {
+  const _ZReturnToTop({required this.queryKey, required this.child});
+
+  final Object queryKey;
+  final Widget child;
+
+  @override
+  State<_ZReturnToTop> createState() => _ZReturnToTopState();
+}
+
+class _ZReturnToTopState extends State<_ZReturnToTop> {
+  @override
+  void didUpdateWidget(_ZReturnToTop oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.queryKey == widget.queryKey) return;
+    // Après la mise en page : un saut notifie des écouteurs qui peuvent se
+    // reconstruire, ce qu'une construction en cours interdit.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final position = _outermostPosition(context as Element);
+      if (position == null || !position.hasContentDimensions) return;
+      if (position.pixels > position.minScrollExtent) {
+        position.jumpTo(position.minScrollExtent);
+      }
+    });
+  }
+
+  /// Position de la première zone défilante verticale sous [root] — celle de
+  /// la liste, jamais celle d'une tuile.
+  static ScrollPosition? _outermostPosition(Element root) {
+    ScrollPosition? found;
+    void visit(Element element) {
+      if (found != null) return;
+      if (element is StatefulElement) {
+        final state = element.state;
+        if (state is ScrollableState &&
+            axisDirectionToAxis(state.axisDirection) == Axis.vertical) {
+          found = state.position;
+          return;
+        }
+      }
+      element.visitChildren(visit);
+    }
+
+    root.visitChildren(visit);
+    return found;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Vue d'état **chargement** : indicateur de progression centré + `Semantics`

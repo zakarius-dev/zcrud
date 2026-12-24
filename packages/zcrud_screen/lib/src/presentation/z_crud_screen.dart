@@ -720,7 +720,8 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   /// Le seam est appelé à chaque construction de ligne : il doit rester bon
   /// marché. Le contexte reçu est situé sous l'ACL de l'écran, sur les tuiles
   /// comme sur la grille. Une exception levée est signalée par
-  /// `FlutterError.reportError`, et la ligne est rendue **sans teinte**.
+  /// `FlutterError.reportError` — une fois pour un même jeu de données —, et la
+  /// ligne est rendue **sans teinte**.
   ///
   /// 🔴 **Doublez la couleur.** Une information portée par la seule couleur est
   /// perdue pour un usager daltonien, en plein soleil, à l'impression et pour
@@ -3136,15 +3137,14 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       widget.source.repository!,
       deletedOnly: trash,
     );
-    return repository.groupReads(() {
-      final controller = _newController(repository, policy ?? widget.query);
-      _align(controller, search: searched ? _search : '');
-      return controller;
-    });
+    final controller = _newController(repository, policy ?? widget.query);
+    // Né au repos : c'est cette demande qui lance la première lecture.
+    _align(controller, search: searched ? _search : '');
+    return controller;
   }
 
   _ZScreenListController<T> _newController(
-    _ZListingRepository<T> repository,
+    ZRepository<T> repository,
     ZListQueryPolicy policy,
   ) {
     final itemFilter = policy.itemFilter;
@@ -3184,8 +3184,10 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// rendu, il est construit sans seams (texte d'un rendu sans arbre) — un
   /// rendu le remplace aussitôt.
   String _displayTextFor(ZFieldSpec field, ZListRow row) {
-    final resolver = _displayText ??=
-        zListDisplayText(_listFields, policy: widget.columnPolicy);
+    final resolver = _displayText ??= zListDisplayText(
+      _listFields,
+      policy: widget.columnPolicy,
+    );
     return resolver(field, row);
   }
 
@@ -3227,8 +3229,11 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     _displayFields = fields;
     _displayPolicy = policy;
     _displayFormatting = formatting;
-    _displayText =
-        zListDisplayText(fields, policy: policy, formatting: formatting);
+    _displayText = zListDisplayText(
+      fields,
+      policy: policy,
+      formatting: formatting,
+    );
     if (textChanged) {
       // Après la trame : relancer une requête notifie (activité, puis état),
       // ce qui est interdit pendant la construction de l'écran.
@@ -3411,25 +3416,35 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       : (context, entity, columns) =>
             _paintTint(context, entity, builder(context, entity, columns));
 
+  /// `rowColor` a-t-il déjà levé, et été signalé, pour les données affichées ?
+  bool _tintFailureReported = false;
+
   /// Teinte déclarée pour [entity], ou `null` : aucune.
   ///
   /// Voie **unique** des tuiles et de la grille. Un `rowColor` qui lève est
   /// signalé et ne teinte rien : une couleur manquante ne vaut pas une liste
-  /// perdue (AD-10).
+  /// perdue (AD-10). Il l'est **une fois** par jeu de données, et non à chaque
+  /// ligne de chaque reconstruction.
   ZRowTint? _tintOf(BuildContext context, T entity) {
     final resolve = widget.rowColor;
     if (resolve == null) return null;
     try {
       return resolve(context, entity);
     } on Object catch (error, stackTrace) {
-      FlutterError.reportError(
-        FlutterErrorDetails(
-          exception: error,
-          stack: stackTrace,
-          library: 'zcrud_screen',
-          context: ErrorDescription('while resolving ZCrudScreen.rowColor'),
-        ),
-      );
+      if (!_tintFailureReported) {
+        _tintFailureReported = true;
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: error,
+            stack: stackTrace,
+            library: 'zcrud_screen',
+            context: ErrorDescription(
+              'while resolving ZCrudScreen.rowColor for '
+              '"${ZListRow.keyOf(entity)}"',
+            ),
+          ),
+        );
+      }
       return null;
     }
   }
@@ -3549,17 +3564,31 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// [sorts] : le tri **demandé** qui vaut pour ce listing, que l'en-tête
   /// indique — vide tant que personne n'en demande, même sous un tri par
   /// défaut.
+  ///
+  /// [request] : la requête à laquelle répondent les lignes de [state]. Quand
+  /// elle change, la liste revient au début ; une mutation ou un
+  /// rafraîchissement, qui la laissent égale, ne déplacent rien.
   Widget _buildList(
     BuildContext context,
     ZListViewState state, {
     required bool ordersInMemory,
     required List<ZSort> sorts,
+    required ZDataRequest? request,
     String? tabKey,
   }) {
     // Portée de « tout sélectionner » : les lignes RÉELLEMENT listées, relevées
     // au moment où elles le sont. Une simple lecture d'état — rien n'est
     // notifié ni reconstruit ici.
     final rows = state is ZListReady ? state.rows : const <ZListRow>[];
+    if (_tintFailureReported &&
+        !listEquals(
+          rows,
+          tabKey == null ? _visibleRows : _tabVisibleRows[tabKey],
+        )) {
+      // Jeu de données neuf : une teinte qui lève encore se signale de nouveau.
+      // La comparaison n'a lieu qu'après une défaillance.
+      _tintFailureReported = false;
+    }
     if (tabKey != null) {
       // Vide, sans résultat, en erreur, en chargement : il n'y a rien à
       // l'écran, donc rien à exporter (même règle que le listing d'écran).
@@ -3631,6 +3660,9 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
           : null,
       rowActionsCollapsed: !ownsTile && !_inlineActionsShown,
       sorts: sorts,
+      // La vue entre dans l'identité : la corbeille et les vivants se montrent
+      // au même endroit, et peuvent porter la même requête.
+      queryKey: request == null ? null : (_trashView, request),
       onSortChanged: _headerSortOffered(ordersInMemory: ordersInMemory)
           ? _sortFromHeaderGesture
           : null,
@@ -3710,6 +3742,7 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
           state,
           ordersInMemory: controller.ordersInMemory,
           sorts: sorts,
+          request: controller.displayedRequest,
           tabKey: tabKey,
         ),
       ),
@@ -3746,16 +3779,17 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     // sinon tri par défaut. La **taille de page** n'est pas appliquée ici :
     // cette voie rend une liste déjà en mémoire, d'un bloc, sans geste « page
     // suivante » — la tronquer masquerait des éléments sans recours.
+    final request = ZDataRequest(
+      filters: policy.filtersWith(_userFilters),
+      filterGroups: policy.baseFilterGroups,
+      sorts: _effectiveSortOn(ordersInMemory: true),
+      search: (!searched || _search.trim().isEmpty) ? null : _search,
+      searchScope: policy.searchScope,
+      searchFolding: policy.searchFolding,
+    );
     final page = zApplyListRequest(
       rows,
-      ZDataRequest(
-        filters: policy.filtersWith(_userFilters),
-        filterGroups: policy.baseFilterGroups,
-        sorts: _effectiveSortOn(ordersInMemory: true),
-        search: (!searched || _search.isEmpty) ? null : _search,
-        searchScope: policy.searchScope,
-        searchFolding: policy.searchFolding,
-      ),
+      request,
       schema: _listFields,
       // Même résolveur que la voie dépôt : le texte cherché est celui que la
       // liste peint.
@@ -3776,6 +3810,7 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       // Voie `items` : le socle ordonne toujours lui-même (`zApplyListRequest`).
       ordersInMemory: true,
       sorts: _sortRequestOn(ordersInMemory: true),
+      request: request,
       tabKey: tab == null ? null : _tabControllerKey(tab, trash: _trashView),
     );
   }
@@ -4512,14 +4547,14 @@ class _ZTabScrollMemoryState extends State<_ZTabScrollMemory> {
 }
 
 /// Contrôleur de listing **de l'écran** : un `ZListController` qui sait ce
-/// qu'on lui a demandé, et qui reçoit une demande composée en **une** lecture.
+/// qu'on lui a demandé, et n'en relit que ce qui change.
 ///
-/// Le contrôleur du cœur n'a pas de mutateur groupé — chaque mutateur relance
-/// sa requête — et ne rend public que son tri. Ce type ajoute les deux, sans
-/// rien changer à ce qui est lu ni affiché.
+/// Le contrôleur du cœur ne rend public que son tri effectif. Ce type retient
+/// aussi la recherche, les filtres et le tri **demandés**, sans rien changer à
+/// ce qui est lu ni affiché.
 class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
   _ZScreenListController({
-    required _ZListingRepository<T> super.repository,
+    required super.repository,
     required super.toRow,
     required super.schema,
     super.pageSize,
@@ -4533,9 +4568,10 @@ class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
     super.searchSubject,
     super.displayText,
     super.mutationScope,
-  }) : _reads = repository;
+  }) : super(autoStart: false);
 
-  final _ZListingRepository<T> _reads;
+  /// Une première demande a-t-elle été portée ([follow]) ?
+  bool _started = false;
 
   /// Terme de recherche porté par ce listing (vide : aucun).
   String get search => _search;
@@ -4544,8 +4580,9 @@ class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
   /// Filtres **demandés** portés par ce listing (hors socle permanent).
   List<ZFilter> _requestedFilters = const <ZFilter>[];
 
-  final ValueNotifier<List<ZSort>> _requestedSorts =
-      ValueNotifier<List<ZSort>>(const <ZSort>[]);
+  final ValueNotifier<List<ZSort>> _requestedSorts = ValueNotifier<List<ZSort>>(
+    const <ZSort>[],
+  );
 
   /// Tri **demandé** qui vaut pour ce listing — ce que l'en-tête indique.
   ///
@@ -4563,6 +4600,13 @@ class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
   void setFilters(List<ZFilter> filters) {
     _requestedFilters = filters;
     super.setFilters(filters);
+  }
+
+  @override
+  void setQuery({String? search, List<ZFilter>? filters, List<ZSort>? sorts}) {
+    if (search != null) _search = search;
+    if (filters != null) _requestedFilters = filters;
+    super.setQuery(search: search, filters: filters, sorts: sorts);
   }
 
   /// Demande de tri : [requested] est ce que l'en-tête indique, [effective] ce
@@ -4583,8 +4627,11 @@ class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
   }
 
   /// Porte sur ce listing une demande **composée**. Rien n'est lu si elle y est
-  /// déjà ; sinon **une** lecture suffit, quel que soit le nombre d'éléments
-  /// qui changent.
+  /// déjà ; sinon **une** lecture et **un** déplacement de l'écoute suffisent,
+  /// quel que soit le nombre d'éléments qui changent.
+  ///
+  /// Le premier appel lance le listing, qui naît au repos : la première lecture
+  /// porte donc la demande entière.
   void follow({
     required String search,
     required List<ZFilter> filters,
@@ -4592,13 +4639,13 @@ class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
     required List<ZSort> effectiveSorts,
   }) {
     _indicate(requestedSorts);
-    _reads.groupReads(() {
-      // La recherche d'abord : tant qu'un terme est actif, l'écoute du listing
-      // ne porte pas son tri, et le tri qui suit ne la déplace donc pas.
-      if (search != _search) setSearch(search);
-      if (!listEquals(filters, _requestedFilters)) setFilters(filters);
-      if (!listEquals(effectiveSorts, sorts)) setSort(effectiveSorts);
-    });
+    final keepsSorts = _started && listEquals(effectiveSorts, sorts);
+    _started = true;
+    setQuery(
+      search: search == _search ? null : search,
+      filters: listEquals(filters, _requestedFilters) ? null : filters,
+      sorts: keepsSorts ? null : effectiveSorts,
+    );
   }
 
   @override
@@ -4609,7 +4656,7 @@ class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
 }
 
 /// Dépôt **d'un listing** de l'écran : le dépôt déclaré, dans la portée de la
-/// vue (vivants ou corbeille), dont les lectures savent être **groupées**.
+/// vue (vivants ou corbeille).
 ///
 /// **Portée.** En corbeille ([deletedOnly]), `ZDeletedScope.deletedOnly` est
 /// forcé sur toutes les lectures porteuses d'un `ZDataRequest` — c'est ce qui
@@ -4621,11 +4668,6 @@ class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
 /// requête où poser une portée : il délègue tel quel et reste le flux des
 /// vivants — ce qu'écoute la corbeille en portée
 /// `ZListMutationScope.collection`.
-///
-/// **Groupement.** Pendant [groupReads], une lecture est **retenue** ; une
-/// seconde remplace la première, dont le contrôleur écarterait de toute façon
-/// la réponse (une requête plus récente a été lancée). Seule la dernière
-/// atteint la source, à la sortie du groupe et dans le même appel.
 ///
 /// Les écritures délèguent. [dispose] est un no-op : le décorateur ne possède
 /// pas le dépôt décoré.
@@ -4643,47 +4685,14 @@ class _ZListingRepository<T extends ZEntity> implements ZRepository<T> {
   /// Vue corbeille : toute lecture porte `ZDeletedScope.deletedOnly`.
   final bool deletedOnly;
 
-  bool _grouping = false;
-
-  /// Lecture retenue pendant un groupe, et le `Future` rendu à son appelant.
-  ({ZDataRequest? request, Completer<ZResult<List<T>>> reply})? _held;
-
-  /// Exécute [body] en ne laissant partir que sa **dernière** lecture.
-  R groupReads<R>(R Function() body) {
-    if (_grouping) return body();
-    _grouping = true;
-    try {
-      return body();
-    } finally {
-      _grouping = false;
-      final held = _held;
-      _held = null;
-      // `Future.sync` : un dépôt hors contrat qui lève au lieu de rendre un
-      // échec doit lever DANS le `Future`, où le contrôleur l'attend.
-      held?.reply.complete(Future.sync(() => _read(held.request)));
-    }
-  }
-
   ZDataRequest _scoped(ZDataRequest? request) =>
       (request ?? const ZDataRequest()).copyWith(
         deletedScope: ZDeletedScope.deletedOnly,
       );
 
-  Future<ZResult<List<T>>> _read(ZDataRequest? request) =>
-      _inner.getAll(request: deletedOnly ? _scoped(request) : request);
-
   @override
-  Future<ZResult<List<T>>> getAll({ZDataRequest? request}) {
-    if (!_grouping) return _read(request);
-    // La lecture remplacée se termine en échec : son `Future` ne doit pas
-    // rester en suspens, et cette réponse-là n'est jamais lue.
-    _held?.reply.complete(
-      Left<ZFailure, List<T>>(const ZDomainFailure('superseded read')),
-    );
-    final reply = Completer<ZResult<List<T>>>();
-    _held = (request: request, reply: reply);
-    return reply.future;
-  }
+  Future<ZResult<List<T>>> getAll({ZDataRequest? request}) =>
+      _inner.getAll(request: deletedOnly ? _scoped(request) : request);
 
   @override
   Future<ZResult<int>> count({ZDataRequest? request}) =>
@@ -4730,7 +4739,7 @@ class _ZDelegatingListingRepository<T extends ZEntity>
 /// Dépôt de listing de [inner], portant la **même** capacité de recherche que
 /// lui : décorer un dépôt qui ne sert pas la recherche ne lui apprend pas à
 /// chercher.
-_ZListingRepository<T> _listingRepository<T extends ZEntity>(
+ZRepository<T> _listingRepository<T extends ZEntity>(
   ZRepository<T> inner, {
   required bool deletedOnly,
 }) => zRepositoryServesSearch(inner)

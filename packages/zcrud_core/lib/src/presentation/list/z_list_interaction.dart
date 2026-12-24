@@ -5,7 +5,8 @@
 /// changement), le **résolveur d'actions par ligne** (`actionsFor`) — déjà
 /// filtrées/résolues par l'ACL dans `DynamicList` (le renderer ne voit ni `T` ni
 /// `ZAcl`) — et leur **déclencheur** replié, le **tri demandé** et son rappel,
-/// et la **teinte** de chaque ligne. Passé en **paramètre nommé optionnel** de
+/// la **teinte** de chaque ligne, et l'**identité de la demande** à laquelle
+/// les lignes répondent. Passé en **paramètre nommé optionnel** de
 /// `ZListRenderer.build`.
 ///
 /// **Pourquoi SÉPARÉ de `ZListRenderRequest`** : ce dernier a une **égalité de
@@ -59,7 +60,8 @@ typedef ZRowActionsTriggerBuilder = Widget Function(
 ///   d'une ligne, en un déclencheur unique ;
 /// - [sorts] / [onSortChanged] : tri demandé, affiché par le renderer, et
 ///   remontée d'une nouvelle demande ;
-/// - [tintFor] : teinte de chaque ligne.
+/// - [tintFor] : teinte de chaque ligne ;
+/// - [queryKey] : identité de la demande à laquelle les lignes répondent.
 ///
 /// Tous les membres ont un défaut **neutre** : une interaction qui ne les
 /// renseigne pas décrit exactement le rendu qu'on aurait sans eux.
@@ -82,6 +84,7 @@ class ZListInteraction {
     this.sorts = const <ZSort>[],
     this.onSortChanged,
     this.tintFor,
+    this.queryKey,
   });
 
   /// Mode de sélection demandé par l'hôte.
@@ -194,4 +197,22 @@ class ZListInteraction {
   /// construites les reconstruit alors, et rappelle la fonction pour celles
   /// qu'il peint.
   final ZRowTint? Function(ZListRow row)? tintFor;
+
+  /// Identité de la **demande** (recherche, filtres, tri) à laquelle répondent
+  /// les lignes reçues, ou `null` (défaut : non déclarée).
+  ///
+  /// Comparée par `==` à celle de l'interaction précédente. Quand deux clés non
+  /// nulles diffèrent, les lignes répondent à une demande **nouvelle** : le
+  /// renderer revient au début — première page s'il pagine, haut du défilement
+  /// vertical —, sans toucher au défilement horizontal. Une clé égale signifie
+  /// que la demande est la même : une mutation, un rafraîchissement ou une page
+  /// suivante ne déplacent rien.
+  ///
+  /// La clé doit changer **avec les lignes**, pas avec la saisie : c'est ce que
+  /// rend `ZListController.displayedRequest`. Sa valeur est opaque pour le
+  /// renderer.
+  ///
+  /// `null` : le renderer ne sait pas reconnaître une demande nouvelle à ses
+  /// lignes ; seul un changement de [sorts] le ramène au début.
+  final Object? queryKey;
 }

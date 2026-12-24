@@ -222,6 +222,8 @@ class _ZSubListScreenState<T extends ZEntity> extends State<ZSubListScreen<T>> {
         actionAclMode: widget.actionAclMode,
         selection: widget.selection,
         collectionId: widget.collectionId,
+        // Une recherche ramène en haut ; une mutation ne déplace rien.
+        queryKey: _controller.displayedRequest,
       ),
     );
     if (!widget.showSearch) return list;

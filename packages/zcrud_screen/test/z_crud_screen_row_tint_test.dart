@@ -14,7 +14,8 @@
 //     entrer ni dans la requête de rendu ni dans son `==`. Deux écrans qui ne
 //     diffèrent que par leur `rowColor` produisent la MÊME requête ;
 // (f) ACCESSIBILITÉ (AD-13) : le libellé qui double la couleur est annoncé ;
-// (g) un seam qui lève est signalé, et la ligne reste rendue sans teinte.
+// (g) un seam qui lève est signalé, et la ligne reste rendue sans teinte ;
+// (h) il l'est UNE fois par jeu de données, sur toutes les voies.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -39,6 +40,27 @@ Color? _tintOf(WidgetTester tester, String id) {
   if (finder.evaluate().isEmpty) return null;
   final box = tester.widget<DecoratedBox>(finder);
   return (box.decoration as BoxDecoration).color;
+}
+
+/// Renderer qui demande la teinte de chaque ligne, comme le fait une grille.
+class _TintingRenderer extends ZListRenderer {
+  const _TintingRenderer();
+
+  @override
+  Widget build(
+    BuildContext context,
+    ZListRenderRequest request, {
+    ZListInteraction? interaction,
+  }) =>
+      Column(
+        children: <Widget>[
+          for (final row in request.rows)
+            ColoredBox(
+              color: interaction?.tintFor?.call(row)?.color ?? _vert,
+              child: Text('${row.cells['name']}'),
+            ),
+        ],
+      );
 }
 
 void main() {
@@ -256,6 +278,75 @@ void main() {
     expect(_tintOf(tester, 'i1'), isNull);
     expect(_tintOf(tester, 'i2'), _vert);
   });
+
+  for (final lane in <String>['dépôt', 'items', 'onglets', 'grille']) {
+    testWidgets(
+        'garde (h) — un seam qui lève sur TOUTES les lignes est signalé UNE '
+        'fois par jeu de données ($lane), reconstructions comprises',
+        (tester) async {
+      final repo = FakeItemRepo(_deuxLignes);
+      addTearDown(repo.dispose);
+      final items = ValueNotifier<List<Item>>(_deuxLignes);
+      addTearDown(items.dispose);
+      // Restauré AVANT toute assertion : un échec serait sinon capté ici, et le
+      // test ne rendrait jamais la main.
+      final reported = <FlutterErrorDetails>[];
+      final previous = FlutterError.onError;
+      FlutterError.onError = reported.add;
+
+      late StateSetter rebuild;
+      await pumpScreen(
+        tester,
+        ZcrudScope(
+          acl: const ZAllowAllAcl(),
+          listRenderer: const _TintingRenderer(),
+          child: StatefulBuilder(builder: (context, setState) {
+            rebuild = setState;
+            return ValueListenableBuilder<List<Item>>(
+              valueListenable: items,
+              builder: (context, value, _) => ZCrudScreen<Item>(
+                title: 'Items',
+                source: lane == 'items'
+                    ? ZCrudSource<Item>.items(List<Item>.of(value))
+                    : ZCrudSource<Item>.repository(repo),
+                registry: buildItemRegistry(),
+                layout: lane == 'grille' ? const ZListDataGridLayout() : null,
+                tabs: lane == 'onglets'
+                    ? const <ZListTab>[ZListTab(labelKey: 'Tous')]
+                    : null,
+                rowColor: (context, item) => throw StateError('teinte'),
+              ),
+            );
+          }),
+        ),
+      );
+      for (var i = 0; i < 3; i++) {
+        rebuild(() {});
+        await tester.pumpAndSettle();
+      }
+      final first = List<FlutterErrorDetails>.of(reported);
+      final alpha = find.text('Alpha').evaluate().length;
+
+      // Données neuves : la défaillance se signale de nouveau, une fois.
+      const changed = Item(id: 'i1', name: 'Gamma');
+      if (lane == 'items') {
+        items.value = <Item>[changed, ..._deuxLignes.skip(1)];
+      } else {
+        await repo.save(changed);
+      }
+      await tester.pumpAndSettle();
+      rebuild(() {});
+      await tester.pumpAndSettle();
+      FlutterError.onError = previous;
+
+      expect(first, hasLength(1));
+      expect(first.single.library, 'zcrud_screen');
+      expect(first.single.context.toString(), contains('i1'));
+      expect(alpha, 1);
+      expect(find.text('Gamma'), findsOneWidget);
+      expect(reported, hasLength(2));
+    });
+  }
 
   testWidgets(
       'garde (f) — ACCESSIBILITÉ : le libellé qui double la couleur est '

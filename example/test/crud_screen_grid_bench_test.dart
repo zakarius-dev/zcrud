@@ -47,6 +47,18 @@ const List<DemoOrder> _seed = <DemoOrder>[
   ),
 ];
 
+/// Cent commandes : cinq pages de vingt. Une sur deux est d'« Atlas ».
+final List<DemoOrder> _hundred = <DemoOrder>[
+  for (var i = 0; i < 100; i++)
+    DemoOrder(
+      id: 'o$i',
+      reference: 'CMD-${i.toString().padLeft(3, '0')}',
+      client: '${i.isEven ? 'Atlas' : 'Boréal'} $_long',
+      status: 'confirmed',
+      amount: i,
+    ),
+];
+
 const Color _tint = Color(0xFF204060);
 
 /// Voie de données de l'écran.
@@ -67,7 +79,7 @@ const Duration _latency = Duration(milliseconds: 50);
 /// Dépôt dont la lecture prend du temps, comme une vraie source : l'attente
 /// est peinte, et ce qu'elle démonterait se verrait.
 class _SlowRepository extends DemoOrderRepository {
-  _SlowRepository() : super(_seed);
+  _SlowRepository(super.seed);
 
   @override
   Future<ZResult<List<DemoOrder>>> getAll({ZDataRequest? request}) =>
@@ -79,12 +91,13 @@ class _SlowRepository extends DemoOrderRepository {
 
 /// Monte l'écran sur une voie, et sait y provoquer une mutation.
 class _Bench {
-  _Bench(this.lane);
+  _Bench(this.lane, {this.seed = _seed});
 
   final _Lane lane;
-  final DemoOrderRepository repository = _SlowRepository();
-  final ValueNotifier<List<DemoOrder>> items =
-      ValueNotifier<List<DemoOrder>>(_seed);
+  final List<DemoOrder> seed;
+  late final DemoOrderRepository repository = _SlowRepository(seed);
+  late final ValueNotifier<List<DemoOrder>> items =
+      ValueNotifier<List<DemoOrder>>(seed);
   final ZcrudRegistry _registry = buildDemoOrderRegistry();
 
   /// Références des lignes atteintes par le geste « ping ».
@@ -112,6 +125,7 @@ class _Bench {
     ),
     ZRowTintBuilder<DemoOrder>? rowColor,
     List<ZListTab>? tabs,
+    ZListRenderer renderer = const ZSfDataGridRenderer(),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -157,7 +171,7 @@ class _Bench {
         supportedLocales: ZcrudLocalizationsDelegate.supportedLocales,
         builder: (context, child) => ZcrudScope(
           acl: const ZAllowAllAcl(),
-          listRenderer: const ZSfDataGridRenderer(),
+          listRenderer: renderer,
           child: child!,
         ),
         home: switch (lane) {
@@ -242,6 +256,25 @@ Future<void> _scrollBy(WidgetTester tester, double distance) async {
     expect(tester.getTopLeft(reference).dx, lessThan(before));
   }
 }
+
+Future<void> _tapPage(WidgetTester tester, String page) async {
+  await tester.tap(
+    find.descendant(of: find.byType(SfDataPager), matching: find.text(page)),
+  );
+  await _settle(tester);
+}
+
+/// Position de défilement de la grille dans le sens [direction].
+double _gridOffset(WidgetTester tester, AxisDirection direction) => tester
+    .stateList<ScrollableState>(
+      find.descendant(
+        of: find.byType(SfDataGrid),
+        matching: find.byType(Scrollable),
+      ),
+    )
+    .firstWhere((s) => s.axisDirection == direction)
+    .position
+    .pixels;
 
 void main() {
   for (final lane in _Lane.values) {
@@ -364,6 +397,54 @@ void main() {
         expect(find.text('99'), findsOneWidget, reason: 'mutation affichée');
         expect(find.text('20'), findsNothing);
         expect(tester.getTopLeft(find.text('Montant')).dx, scrolled);
+      });
+
+      testWidgets('recherche depuis la page 3 : première page des résultats, en '
+          'haut, défilement horizontal conservé ; une mutation ne déplace rien',
+          (tester) async {
+        final bench = _Bench(lane, seed: _hundred);
+        await bench.pump(
+          tester,
+          renderer: const ZSfDataGridRenderer(rowsPerPage: 20),
+        );
+        await _tapPage(tester, '3');
+        expect(_references(tester).first, 'CMD-040');
+        await tester.drag(find.byType(SfDataGrid), const Offset(0, -300));
+        await _settle(tester);
+        await _scrollBy(tester, 60);
+        final horizontal = _gridOffset(tester, AxisDirection.right);
+        final vertical = _gridOffset(tester, AxisDirection.down);
+        expect(horizontal, greaterThan(0));
+        expect(vertical, greaterThan(100));
+
+        await bench.mutate(
+          tester,
+          const DemoOrder(
+            id: 'o50',
+            reference: 'CMD-050 bis',
+            client: 'Atlas $_long',
+            status: 'confirmed',
+            amount: 50,
+          ),
+        );
+        expect(find.text('CMD-050 bis'), findsOneWidget,
+            reason: 'mutation affichée, toujours en page 3');
+        expect(_gridOffset(tester, AxisDirection.right), horizontal);
+        expect(_gridOffset(tester, AxisDirection.down), vertical);
+
+        // Cinquante résultats : la page 3 existe encore, rien d'autre que la
+        // demande ne ramène à la première.
+        await _openSearch(tester);
+        expect(_gridOffset(tester, AxisDirection.down), vertical,
+            reason: 'ouvrir la recherche ne demande rien');
+        await _type(tester, 'atlas');
+        expect(_references(tester).take(2), <String>['CMD-000', 'CMD-002']);
+        expect(_gridOffset(tester, AxisDirection.down), 0);
+        expect(_gridOffset(tester, AxisDirection.right), horizontal);
+
+        await _tapPage(tester, '2');
+        expect(_references(tester).first, 'CMD-040',
+            reason: 'le pager repart de la première page');
       });
 
       testWidgets('inline : le bouton de la ligne exécute le geste sur ELLE',

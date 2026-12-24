@@ -139,6 +139,14 @@ platform:, isWeb:)` — pour la rejouer ou la tester sans monter de widget.
   client** l'instantané déjà en mémoire. La virtualisation Syncfusion est
   conservée.
 
+La page courante et le défilement survivent à une mutation, à un
+rafraîchissement et à une page suivante. Une **demande nouvelle** — recherche,
+filtre, tri — ramène à la première page et en haut du défilement vertical, sans
+toucher au défilement horizontal. La grille la reconnaît à la clé que porte
+l'interaction, `ZListInteraction.queryKey` (`DynamicList.queryKey` ; `zcrud_screen`
+la fournit pour vous), ou à un tri reçu différent. Sans clé, une recherche ou un
+filtre ne la déplacent pas : passez `ZListController.displayedRequest`.
+
 Les deux peuvent coexister, mais un hôte qui pagine côté backend n'a
 normalement pas besoin du pager numéroté.
 
@@ -202,7 +210,8 @@ ZListRenderer emphasized(ColorScheme scheme) => ZSfDataGridRenderer(
 
 `cellColorBuilder` reste disponible et rétro-compatible : si les deux sont
 fournis, le fond de `cellStyleBuilder` est prioritaire et retombe sur celui de
-`cellColorBuilder` quand il n'en déclare pas.
+`cellColorBuilder` quand il n'en déclare pas. Une exception de l'un ou de l'autre
+ne fait tomber que sa cellule.
 
 ### Tri d'en-tête délégué {#tri-entete}
 
@@ -245,7 +254,8 @@ renderer.build(
   si cet ordre est celui d'une colonne affichée.
 - L'ordre peint est **toujours** celui de `request.rows`, et l'indicateur
   celui de `sorts` : un appelant qui ignore la demande laisse la grille
-  inchangée. Avec un pager, un nouveau tri reçu ramène à la première page.
+  inchangée. Un nouveau tri reçu ramène en haut, et à la première page s'il y a
+  un pager.
 - Une colonne `ZListColumn.sortable == false` (une valeur liste, par défaut),
   la colonne de numéro d'ordre et la colonne d'actions n'offrent jamais le
   geste. Si l'appelant trie une colonne non triable, elle montre sa flèche et
@@ -445,9 +455,9 @@ applicative ou backend) : il connaît alors son index et déclare
   `zcrud_core` : sans surcharge de libellés par l'hôte, le toast affiche le
   libellé générique « Copier ». Fournissez votre propre traduction pour un
   message dédié.
-- `cellColorBuilder` et `cellStyleBuilder` ne doivent jamais lever ; une
-  exception de l'appelant est propagée telle quelle, sans absorption
-  silencieuse.
+- Une exception de `cellColorBuilder` ou de `cellStyleBuilder` laisse sa cellule
+  à son rendu par défaut, et part à `FlutterError.reportError` — une fois par
+  colonne pour un même jeu de données.
 - Le redimensionnement interactif persiste les largeurs sans reconstruire la
   liste : la source mémoïsée et le contrôleur sont préservés, donc le scroll
   et la sélection aussi.

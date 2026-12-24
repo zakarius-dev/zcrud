@@ -79,7 +79,9 @@ abstract class ZReadOnlyRepository<T extends ZEntity> {
   /// pour le dépôt : un listing qui écoute ce flux pour savoir quand se relire
   /// (`ZListController`) ignore la première émission. Un dépôt qui n'émettrait
   /// rien à l'abonnement verrait donc sa **première mutation passée sous
-  /// silence**. Un flux de diffusion se sème ainsi :
+  /// silence**. Un état courant **inconnu** (source fermée, accès impossible)
+  /// se dit par une **erreur** du flux, jamais par son silence. Un flux de
+  /// diffusion se sème ainsi :
   ///
   /// ```dart
   /// @override

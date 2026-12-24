@@ -1043,6 +1043,13 @@ recherche, écriture —, les lignes affichées restent en place jusqu'à la ré
 défilement compris ; l'export et `entitiesInView` portent, pendant ce temps, sur
 ces lignes-là.
 
+**Une demande nouvelle ramène en haut.** Quand la réponse à une recherche, un
+filtre ou un tri paraît, la liste revient au début : première page d'une grille
+paginée, haut du défilement vertical, sur la grille comme sur les tuiles. Une
+écriture, un rafraîchissement ou une page suivante ne déplacent rien, et le
+défilement horizontal est toujours conservé. Une vue personnalisée
+(`ZListCustomLayout`) gère le sien.
+
 ### Présentation de l'édition
 
 Le formulaire est présenté via `presentEdition` : le mode (`page`/`sheet`/
@@ -1451,8 +1458,8 @@ elle-même. Sans `rowColor`, le rendu est strictement inchangé : pas un widget 
 plus dans l'arbre.
 
 Le contexte reçu lit le thème **et** l'ACL de l'écran, sur les tuiles comme sur
-la grille. Un `rowColor` qui lève est signalé (`FlutterError.reportError`) et sa
-ligne est rendue sans teinte.
+la grille. Un `rowColor` qui lève est signalé (`FlutterError.reportError`), une
+fois pour un même jeu de données, et sa ligne est rendue sans teinte.
 
 #### Gestes de ligne sur la grille de données
 

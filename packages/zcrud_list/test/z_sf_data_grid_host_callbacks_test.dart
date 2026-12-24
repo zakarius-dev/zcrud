@@ -363,6 +363,76 @@ void main() {
       expect(await paintedBeside(tester, 'nom 1'), color);
     });
 
+    testWidgets('cellColorBuilder : la cellule n\'est pas colorée, les autres le '
+        'sont', (tester) async {
+      const color = Color(0xFF112233);
+      await _mount(
+        tester,
+        request: _request(3),
+        interaction: () => const ZListInteraction(),
+        renderer: ZSfDataGridRenderer(
+          cellColorBuilder: (row, column) =>
+              row.id == 'r0' && column.name == 'name'
+                  ? throw StateError('seuil absent')
+                  : color,
+        ),
+      );
+
+      expect(tester.takeException(), isA<StateError>());
+      expect(find.text('nom 0'), findsOneWidget);
+      expect(await paintedBeside(tester, 'nom 0'), isNot(color));
+      expect(await paintedBeside(tester, 'simple 0'), color);
+      expect(await paintedBeside(tester, 'nom 1'), color);
+    });
+
+    testWidgets('cellStyleBuilder : la cellule garde son rendu par défaut — et '
+        'la couleur de cellColorBuilder —, les autres leur style',
+        (tester) async {
+      const styled = Color(0xFF112233);
+      const fallback = Color(0xFF445566);
+      await _mount(
+        tester,
+        request: _request(3),
+        interaction: () => const ZListInteraction(),
+        renderer: ZSfDataGridRenderer(
+          cellColorBuilder: (row, column) => fallback,
+          cellStyleBuilder: (row, column) =>
+              row.id == 'r0' && column.name == 'name'
+                  ? throw StateError('style illisible')
+                  : const ZSfCellStyle(backgroundColor: styled),
+        ),
+      );
+
+      expect(tester.takeException(), isA<StateError>());
+      expect(find.text('nom 0'), findsOneWidget);
+      expect(await paintedBeside(tester, 'nom 0'), fallback);
+      expect(await paintedBeside(tester, 'simple 0'), styled);
+      expect(await paintedBeside(tester, 'nom 1'), styled);
+    });
+
+    testWidgets('un style qui lève partout est signalé une fois PAR COLONNE, '
+        'reconstructions comprises', (tester) async {
+      final reported = <FlutterErrorDetails>[];
+      final previous = FlutterError.onError;
+      FlutterError.onError = reported.add;
+      final rebuild = await _mount(
+        tester,
+        request: _request(50),
+        interaction: () => const ZListInteraction(),
+        renderer: ZSfDataGridRenderer(
+          cellStyleBuilder: (row, column) => throw StateError('toujours'),
+        ),
+      );
+      await rebuild();
+      FlutterError.onError = previous;
+
+      expect(reported, hasLength(2));
+      expect(reported.first.context.toString(), contains('cellStyleBuilder'));
+      expect(reported.first.context.toString(), contains('name'));
+      expect(reported.last.context.toString(), contains('total'));
+      expect(find.text('nom 0'), findsOneWidget);
+    });
+
     testWidgets('une défaillance répétée sur toutes les lignes est signalée '
         'une fois, avec la ligne et la colonne', (tester) async {
       final reported = <FlutterErrorDetails>[];

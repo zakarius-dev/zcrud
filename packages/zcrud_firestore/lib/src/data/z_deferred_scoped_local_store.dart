@@ -41,8 +41,8 @@ class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
   final ValueListenable<String?> scope;
 
   /// `true` : une lecture sans scope rend une liste vide. `false` : le
-  /// contenu est inconnu — les lectures uniques échouent, le flux n'émet
-  /// rien.
+  /// contenu est inconnu — les lectures uniques échouent, et le flux rend la
+  /// même erreur.
   final bool unsignedReadsAreEmpty;
 
   final Future<ZLocalStore<T>> Function(String scope) _open;
@@ -131,6 +131,9 @@ class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
         final String? next = scope.value;
         if (next == null || next.isEmpty) {
           await _drop();
+          // L'échec d'ouverture d'un scope quitté ne dit rien de l'absence de
+          // scope : sans cela, les lectures sans scope échoueraient à sa place.
+          _openError = null;
           done.complete(null);
           return;
         }
@@ -209,30 +212,58 @@ class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
   ) async {
     final ZLocalStore<T>? store = await _ready();
     if (store == null) {
-      if (_openError != null) {
-        return Left<ZFailure, R>(
-          ZCacheFailure('local box open failed: $_openError'),
-        );
-      }
-      return ifAbsent();
+      final ZFailure? failure = _openFailure;
+      return failure == null ? ifAbsent() : Left<ZFailure, R>(failure);
     }
     return action(store);
   }
 
+  static const ZFailure _unknownContent = ZDomainFailure(
+    'signed out: the box content is unknown',
+  );
+
+  /// Échec de la dernière ouverture, ou `null`.
+  ZFailure? get _openFailure => _openError == null
+      ? null
+      : ZCacheFailure('local box open failed: $_openError');
+
+  /// Flux de la box du scope courant : il la suit quand le scope change.
+  ///
+  /// Chaque abonnement reçoit d'abord l'**état courant** : le contenu de la
+  /// box, ou une liste vide sans scope. Quand ce contenu est inconnu — box dont
+  /// l'ouverture échoue, ou absence de scope avec [unsignedReadsAreEmpty]
+  /// `false` —, le flux rend l'**erreur** ([ZFailure]) que [getAll] rendrait.
+  /// S'y abonner demande donc un `onError`.
+  ///
+  /// L'erreur ne ferme pas le flux : le contenu suit au prochain changement de
+  /// scope. Une ouverture qui a échoué n'est pas retentée par le flux lui-même ;
+  /// sans changement de scope, se réabonner.
   @override
   Stream<List<T>> watchAll() {
-    // Le flux suit la box courante. Un scope absent émet une liste vide.
     return Stream<List<T>>.multi((MultiStreamController<List<T>> controller) {
       StreamSubscription<List<T>>? innerSub;
+      var epoch = 0;
       void listen() {
+        final int current = ++epoch;
         unawaited(innerSub?.cancel());
         innerSub = null;
         unawaited(
           _ready().then((ZLocalStore<T>? store) {
-            if (controller.isClosed) return;
+            // Un scope changé deux fois de suite rend deux fois la DERNIÈRE
+            // box : n'en écouter qu'une, sans quoi son état courant serait émis
+            // deux fois et le second passerait pour une mutation.
+            if (controller.isClosed || current != epoch) return;
             if (store == null) {
-              if (unsignedReadsAreEmpty && _openError == null) {
+              // Jamais le silence : un abonné tient la première émission pour
+              // l'état courant. Sans rien ici, ce serait la box ouverte plus
+              // tard, prise à tort pour ce qu'il a déjà lu.
+              final ZFailure? failure =
+                  _openFailure ??
+                  (unsignedReadsAreEmpty ? null : _unknownContent);
+              if (failure == null) {
                 controller.add(<T>[]);
+              } else {
+                controller.addError(failure);
               }
               return;
             }
@@ -247,6 +278,7 @@ class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
       listen();
       scope.addListener(listen);
       controller.onCancel = () async {
+        epoch++;
         scope.removeListener(listen);
         await innerSub?.cancel();
       };
@@ -258,9 +290,7 @@ class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
     (ZLocalStore<T> store) => store.getAll(),
     () => unsignedReadsAreEmpty
         ? Right<ZFailure, List<T>>(<T>[])
-        : Left<ZFailure, List<T>>(
-            const ZDomainFailure('signed out: the box content is unknown'),
-          ),
+        : Left<ZFailure, List<T>>(_unknownContent),
   );
 
   @override
@@ -307,9 +337,7 @@ class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
     (ZLocalStore<T> store) => store.syncEntries(),
     () => unsignedReadsAreEmpty
         ? Right<ZFailure, List<ZSyncEntry<T>>>(<ZSyncEntry<T>>[])
-        : Left<ZFailure, List<ZSyncEntry<T>>>(
-            const ZDomainFailure('signed out: the box content is unknown'),
-          ),
+        : Left<ZFailure, List<ZSyncEntry<T>>>(_unknownContent),
   );
 
   @override

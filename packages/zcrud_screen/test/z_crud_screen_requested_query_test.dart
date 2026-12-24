@@ -36,6 +36,19 @@ class _Repo extends FakeItemRepo {
   Iterable<ZDataRequest> of(ZFilter category) =>
       requests.where((r) => r.filters.contains(category));
 
+  /// Requêtes ÉCOUTÉES, dans l'ordre d'ouverture : sur une source facturée à la
+  /// lecture, chacune coûte autant qu'une lecture.
+  final List<ZDataRequest> listened = <ZDataRequest>[];
+
+  Iterable<ZDataRequest> listenedOf(ZFilter category) =>
+      listened.where((r) => r.filters.contains(category));
+
+  @override
+  Stream<List<Item>> watch(ZDataRequest request) {
+    listened.add(request);
+    return super.watch(request);
+  }
+
   @override
   Future<ZResult<List<Item>>> getAll({ZDataRequest? request}) async {
     requests.add(request ?? const ZDataRequest());
@@ -350,6 +363,61 @@ void main() {
       attendreDemande(repo.of(_deux).last);
       expect(find.text('delta'), findsOneWidget);
       expect(find.text('charlie'), findsOneWidget);
+    });
+
+    // Paginé par la source : recherche et filtres déplacent chacun l'écoute.
+    testWidgets('une seule ÉCOUTE aussi : onglet déjà construit, et onglet '
+        'construit en le rejoignant', (tester) async {
+      const paged = ZListQueryPolicy(sort: <ZSort>[_parNom], pageSize: 5);
+      for (final alreadyBuilt in <bool>[true, false]) {
+        final repo = _Repo(_seed);
+        addTearDown(repo.dispose);
+        final probe = <ZCrudScreenActions?>[];
+        await tester.pumpWidget(const SizedBox());
+        await _pump(
+          tester,
+          _Grid(),
+          _screen(
+            repo,
+            tabs: _servis,
+            probe: probe,
+            grid: false,
+            query: paged,
+          ),
+        );
+        if (alreadyBuilt) {
+          await _tapTab(tester, 'Deux');
+          await _tapTab(tester, 'Un');
+        }
+        await demander(tester, probe);
+
+        final reads = repo.of(_deux).length;
+        final listenings = repo.listenedOf(_deux).length;
+        expect((reads, listenings), alreadyBuilt ? (1, 1) : (0, 0));
+        await _tapTab(tester, 'Deux');
+        expect(
+          (repo.of(_deux).length - reads, repo.listenedOf(_deux).length - listenings),
+          (1, 1),
+          reason: 'déjà construit : $alreadyBuilt',
+        );
+        attendreDemande(repo.of(_deux).last);
+        expect(
+          repo.listenedOf(_deux).last.filters.last.value,
+          'zoulou',
+          reason: 'l\'écoute porte les filtres demandés',
+        );
+      }
+    });
+
+    testWidgets('à l\'ouverture, sans demande en cours : une lecture, une '
+        'écoute, triées par défaut', (tester) async {
+      final repo = _Repo(_seed);
+      addTearDown(repo.dispose);
+      await _pump(tester, _Grid(), _screen(repo, grid: false));
+      expect((repo.requests.length, repo.listened.length), (1, 1));
+      expect(repo.requests.single.sorts, <ZSort>[_parNom]);
+      expect(repo.requests.single.search, isNull);
+      expect(find.text('alpha'), findsOneWidget);
     });
 
     testWidgets('onglet construit EN LE REJOIGNANT', (tester) async {

@@ -26,9 +26,10 @@
 /// de la ligne.
 ///
 /// **Rappels de l'appelant qui lèvent** : une exception de `formatWithRow`, de
-/// `ZListInteraction.actionsFor` ou de `ZListInteraction.tintFor` sur une ligne
-/// ne fait tomber ni la grille ni les autres lignes. La cellule prend son
-/// format simple, la ligne n'a aucune action ou aucune teinte, et l'erreur est
+/// `cellStyleBuilder`, de `cellColorBuilder`, de `ZListInteraction.actionsFor`
+/// ou de `ZListInteraction.tintFor` sur une ligne ne fait tomber ni la grille ni
+/// les autres lignes. La cellule prend son format simple ou son style par
+/// défaut, la ligne n'a aucune action ou aucune teinte, et l'erreur est
 /// signalée par `FlutterError.reportError` — une fois par rappel (et par
 /// colonne) pour un même jeu de données.
 ///
@@ -39,7 +40,11 @@
 /// **persistant**. La sélection Syncfusion est liée **bidirectionnellement**
 /// à `ZListInteraction` (init/sync depuis `selectedIds`, remontée via
 /// `onSelectionChanged`) et keyée par l'`id` STABLE de `ZListRow`. Résultat :
-/// scroll & sélection **persistants** au rebuild/scroll/pagination. Les
+/// scroll & sélection **persistants** au rebuild/scroll/pagination. Une
+/// **demande nouvelle** — clé `ZListInteraction.queryKey` différente, ou tri
+/// reçu différent — ramène à la première page et en haut du défilement
+/// vertical ; une mutation, un rafraîchissement ou une page suivante ne
+/// déplacent rien, et le défilement horizontal est toujours conservé. Les
 /// actions de ligne **déjà résolues** (`interaction.actionsFor`) sont rendues
 /// dans une colonne dédiée (le renderer ne voit ni `T` ni `ZAcl`).
 ///
@@ -343,10 +348,11 @@ class ZSfDataGridRenderer implements ZListRenderer {
   /// publics de `zcrud_core` ([ZListRow] complet de la ligne + [ZListColumn]
   /// courante), SANS exposer de type Syncfusion à l'appelant ni ajouter de
   /// champ à `ZListColumn`/`ZListRow` (`zcrud_core` intact). Défaut `null` :
-  /// aucune coloration, comportement inchangé. Ne doit jamais lever (invariant
-  /// AD-10) ; une exception de l'appelant est **propagée telle quelle** (pas
-  /// de `try/catch` silencieux ici — l'appelant reste responsable de son
-  /// builder).
+  /// aucune coloration, comportement inchangé.
+  ///
+  /// Une exception levée ici ne fait tomber que sa cellule, rendue sans
+  /// couleur : elle est signalée par `FlutterError.reportError`, une fois par
+  /// colonne pour un même jeu de données.
   final Color? Function(ZListRow row, ZListColumn column)? cellColorBuilder;
 
   /// Nombre de lignes par page du **pager numéroté** (`SfDataPager`), ou
@@ -362,6 +368,9 @@ class ZSfDataGridRenderer implements ZListRenderer {
   /// mémoire : il est **orthogonal** à [onLoadMore] (pagination backend par
   /// curseur). Les deux peuvent coexister, mais un hôte qui pagine côté
   /// backend n'a normalement pas besoin de celui-ci.
+  ///
+  /// La page courante survit aux mutations ; une demande nouvelle
+  /// (`ZListInteraction.queryKey` ou tri reçu différents) ramène à la première.
   final int? rowsPerPage;
 
   /// Long-press d'une cellule ⇒ copie de sa valeur **FORMATÉE** dans le
@@ -492,9 +501,11 @@ class ZSfDataGridRenderer implements ZListRenderer {
   /// ne déclare pas de fond.
   ///
   /// Aucun type Syncfusion n'est exposé à l'appelant et AUCUN champ n'est
-  /// ajouté à `zcrud_core`. Ne doit jamais lever (AD-10) ; une exception de
-  /// l'appelant est **propagée telle quelle** (l'appelant reste responsable de
-  /// son builder).
+  /// ajouté à `zcrud_core`.
+  ///
+  /// Une exception levée ici ne fait tomber que sa cellule, rendue comme sans
+  /// style conditionnel : elle est signalée par `FlutterError.reportError`, une
+  /// fois par colonne pour un même jeu de données.
   final ZSfCellStyle? Function(ZListRow row, ZListColumn column)?
       cellStyleBuilder;
 
@@ -768,7 +779,8 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
     // passe à la grille de nouvelles `GridColumn`, ce qui lui fait
     // reconstruire toutes ses lignes visibles : la teinte y est relue.
     _source.refreshTint(widget.interaction?.tintFor);
-    _updateSortMirror(old);
+    _updateSortMirror();
+    if (_answersNewRequest(old)) _returnToStart();
     // Re-synchronise la sélection Syncfusion depuis l'état neutre (source de
     // vérité = `ZListInteraction.selectedIds`, keyé par `id`).
     _syncControllerFromInteraction();
@@ -779,7 +791,7 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
   /// Hors délégation, rien n'est fait : Syncfusion vide lui-même ses colonnes
   /// triées quand le tri de la grille est retiré, et un tri local posé par
   /// programme reste possible.
-  void _updateSortMirror(_ZSfDataGrid old) {
+  void _updateSortMirror() {
     _source.delegatesSort = _delegatesSort;
     if (!_delegatesSort) return;
     if (_mirrorRequestedSorts()) {
@@ -788,27 +800,41 @@ class _ZSfDataGridState extends State<_ZSfDataGrid> {
       // neutre).
       unawaited(_source.sort());
     }
-    // Le tri REÇU a changé — que la grille sache l'indiquer ou non : la page
-    // courante d'un découpage d'une AUTRE séquence n'a plus de sens.
-    if (_hasPager &&
+  }
+
+  /// Les lignes reçues répondent-elles à une demande **nouvelle** ? La page et
+  /// la hauteur de défilement d'une AUTRE séquence n'ont alors plus de sens.
+  ///
+  /// La clé de demande en décide ; le tri REÇU aussi — que la grille sache
+  /// l'indiquer ou non —, seul signal d'un appelant qui ne déclare pas de clé.
+  bool _answersNewRequest(_ZSfDataGrid old) {
+    final before = old.interaction?.queryKey;
+    final after = widget.interaction?.queryKey;
+    if (before != null && after != null && before != after) return true;
+    return _delegatesSort &&
         !listEquals<ZSort>(
           old.interaction?.sorts ?? const <ZSort>[],
           widget.interaction?.sorts ?? const <ZSort>[],
-        )) {
-      _returnToFirstPage();
-    }
+        );
   }
 
-  /// Retour à la première page, après la construction en cours (le pager ne se
-  /// pilote pas pendant un build).
+  /// Retour au début : première page, haut du défilement vertical. Le
+  /// défilement horizontal n'est pas touché.
   ///
-  /// Par l'index, jamais par `firstPage()` : appelée alors que le pager montre
+  /// La source montre sa première page dès cette construction ; le pager et le
+  /// défilement suivent après elle, ni l'un ni l'autre ne se pilotant pendant
+  /// un build.
+  ///
+  /// Le pager se pilote par l'index, jamais par `firstPage()` : appelée alors que le pager montre
   /// déjà sa première page, cette méthode laisse levé un drapeau GLOBAL de
   /// Syncfusion (`_suspendDataPagerUpdate`), qui fige ensuite tous les pagers
   /// de l'application. L'affectation, elle, est sans effet dans ce cas.
-  void _returnToFirstPage() {
+  void _returnToStart() {
+    if (_hasPager) _source.showFirstPage();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _pagerController.selectedPageIndex = 0;
+      if (!mounted) return;
+      if (_hasPager) _pagerController.selectedPageIndex = 0;
+      unawaited(_controller.scrollToVerticalOffset(0));
     });
   }
 
@@ -1797,6 +1823,24 @@ class _ZListDataGridSource extends DataGridSource {
     return _guarded('tintFor', row, () => resolve(row), () => null);
   }
 
+  /// Résultat d'un rappel de cellule de l'hôte ; `null` — le rendu par défaut —
+  /// s'il est absent ou lève.
+  R? _resolveCell<R extends Object>(
+    String callback,
+    R? Function(ZListRow row, ZListColumn column)? resolve,
+    ZListRow row,
+    ZListColumn col,
+  ) {
+    if (resolve == null) return null;
+    return _guarded(
+      callback,
+      row,
+      () => resolve(row, col),
+      () => null,
+      column: col.name,
+    );
+  }
+
   /// Texte d'une cellule de données : `formatRow`, sinon — s'il lève — le
   /// format simple de la valeur, sinon rien.
   String _formattedText(ZListColumn col, ZListRow row) {
@@ -1955,6 +1999,15 @@ class _ZListDataGridSource extends DataGridSource {
     notifyDataSourceListeners();
     onPageShown?.call();
     return true;
+  }
+
+  /// Montre la première page sans attendre le pager. Ne prévient que la GRILLE :
+  /// avertir aussi le pager lui ferait redemander la page qu'il croit courante.
+  void showFirstPage() {
+    if (_pageIndex == 0) return;
+    _pageIndex = 0;
+    _recomputeVisibleRows();
+    notifyDataSourceListeners();
   }
 
   /// Bascule le **passage à la ligne** des cellules de données (hauteur
@@ -2212,10 +2265,12 @@ class _ZListDataGridSource extends DataGridSource {
   /// (fond uniquement, rétro-compat) > rendu par défaut. Un style `null` (ou
   /// un champ non déclaré) laisse EXACTEMENT le rendu historique.
   Widget _dataCell(DataGridRow row, ZListRow? source, ZListColumn col) {
-    final style =
-        source == null ? null : _cellStyleBuilder?.call(source, col);
-    final legacyColor =
-        source == null ? null : _cellColorBuilder?.call(source, col);
+    final style = source == null
+        ? null
+        : _resolveCell('cellStyleBuilder', _cellStyleBuilder, source, col);
+    final legacyColor = source == null
+        ? null
+        : _resolveCell('cellColorBuilder', _cellColorBuilder, source, col);
     final defaultPadding = _wrapCellText
         ? const EdgeInsetsDirectional.symmetric(horizontal: 12, vertical: 8)
         : const EdgeInsetsDirectional.symmetric(horizontal: 12);
