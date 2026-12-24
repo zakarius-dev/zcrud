@@ -44,6 +44,7 @@ import '../z_field_adornment_view.dart';
 import '../z_field_label.dart';
 import '../z_orphan_choice.dart';
 import '../z_select_presenter.dart';
+import 'z_dropdown_item_text.dart';
 
 /// Champ d'édition **relation** (sélecteur d'entité liée, source dynamique
 /// injectable + filtre cross-champ + multi + modal recherche).
@@ -279,6 +280,7 @@ class _ZRelationFieldWidgetState extends State<ZRelationFieldWidget> {
     // `enabled` reste calculé sur les options RÉELLES : une option synthétique
     // n'est pas une option offerte, elle ne doit pas rendre un champ vide actif.
     final enabled = !loading && rawChoices.isNotEmpty && !widget.field.readOnly;
+    final theme = Theme.of(context);
     return DropdownButtonFormField<Object?>(
       // Clé sur la valeur COURANTE → reflète un changement EXTERNE
       // (un `FormField` ne relit `initialValue` qu'à l'`initState`).
@@ -300,6 +302,17 @@ class _ZRelationFieldWidgetState extends State<ZRelationFieldWidget> {
             ? null
             : label(context, widget.field.helperText!,
                 fallback: widget.field.helperText!),
+        // Un menu désactivé atténue son aide, et l'efface en Material 2. Elle
+        // dit pourtant souvent pourquoi il l'est : elle garde le style du
+        // champ actif.
+        helperStyle: TextStyle(
+          color: theme.useMaterial3
+              ? theme.colorScheme.onSurfaceVariant
+              : theme.hintColor,
+        ).merge(WidgetStateProperty.resolveAs<TextStyle?>(
+          InputDecorationTheme.of(context).helperStyle,
+          const <WidgetState>{},
+        )),
       ),
       items: <DropdownMenuItem<Object?>>[
         for (final option in choices)
@@ -311,7 +324,11 @@ class _ZRelationFieldWidgetState extends State<ZRelationFieldWidget> {
             // suit la même règle, sans effet sur une option qui ne se
             // déclare pas désactivée.
             enabled: !option.disabled,
-            child: _dropdownItemChild(context, option),
+            child: zDropdownItemText(
+              context,
+              readOnly: widget.field.readOnly,
+              child: _dropdownItemChild(context, option),
+            ),
           ),
       ],
       onChanged: enabled ? widget.onChanged : null,

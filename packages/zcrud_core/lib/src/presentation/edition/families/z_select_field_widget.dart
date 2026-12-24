@@ -39,6 +39,7 @@ import '../../zcrud_scope.dart';
 import '../z_field_adornment_view.dart';
 import '../z_orphan_choice.dart';
 import '../z_select_presenter.dart';
+import 'z_dropdown_item_text.dart';
 
 /// Champ d'édition à **choix** (liste déroulante / modal recherche / chips /
 /// radios / cases).
@@ -296,7 +297,11 @@ class ZSelectFieldWidget extends StatelessWidget {
               DropdownMenuItem<Object?>(
                 value: choice.value,
                 enabled: !choice.disabled,
-                child: _dropdownItemChild(context, choice),
+                child: zDropdownItemText(
+                  context,
+                  readOnly: field.readOnly,
+                  child: _dropdownItemChild(context, choice),
+                ),
               ),
           ],
           onChanged: field.readOnly ? null : onChanged,
