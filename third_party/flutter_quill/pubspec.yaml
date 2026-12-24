@@ -1,21 +1,12 @@
 name: flutter_quill
 description: "A rich text editor built for Android, iOS, Web, and desktop platforms. It's the WYSIWYG editor and a Quill component for Flutter."
-version: 11.6.0
+version: 11.6.0+zcrud.1
+publish_to: none
 homepage: https://github.com/singerdmx/flutter-quill/
 repository: https://github.com/singerdmx/flutter-quill/
 issue_tracker: https://github.com/singerdmx/flutter-quill/issues/
 documentation: https://github.com/singerdmx/flutter-quill/
 topics: [editor, text, rich-text-editor, quill, flutter-quill]
-
-screenshots:
-  - description: "iOS Light Mode"
-    path: example/assets/images/screenshot_1.png
-  - description: "macOS Dark Mode"
-    path: example/assets/images/screenshot_2.png
-  - description: "Android Dark Mode Search Dialog"
-    path: example/assets/images/screenshot_3.png
-  - description: "Web Select Color Dialog"
-    path: example/assets/images/screenshot_4.png
 
 environment:
   sdk: ^3.12.0
@@ -42,7 +33,7 @@ dependencies:
   html: ^0.15.0
   intl: '>=0.19.0 <0.21.0'
 
-  flutter_colorpicker: ^1.1.0
+  flutter_colorpicker: ">=1.1.0+zcrud.1 <1.1.1"
 
   # For converting HTML to Quill delta
   flutter_quill_delta_from_html: ^1.4.1
@@ -53,20 +44,8 @@ dependencies:
   url_launcher: ^6.2.1
   flutter_keyboard_visibility_temp_fork: ^0.1.1
   quill_native_bridge: ^11.0.0
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
-dev_dependencies:
-  flutter_lints: ^5.0.0
-  flutter_test:
-    sdk: flutter
-  flutter_quill_test: ^11.1.0
-  test: ^1.24.3
-
-  # For scripts only
-  yaml_edit: ^2.2.1
-  yaml: ^3.1.2
-  http: ^1.2.1
-
-  path: any
 flutter:
   uses-material-design: true
-  generate: true

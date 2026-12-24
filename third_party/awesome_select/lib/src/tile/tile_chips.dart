@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../chip_theme.dart';
 
 /// Chips tile/trigger widget

@@ -1,6 +1,7 @@
 name: irondash_engine_context
 description: Easy access to FlutterView, FlutterBinaryMessenger and FlutterTextureRegistry for FFI.
-version: 0.5.5
+version: 0.5.5+zcrud.1
+publish_to: none
 homepage: https://github.com/irondash/irondash
 
 environment:
@@ -12,15 +13,6 @@ dependencies:
     sdk: flutter
   plugin_platform_interface: ^2.0.2
 
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  flutter_lints: ^2.0.0
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
 flutter:
   # This section identifies this Flutter project as a plugin project.
   # The 'pluginClass' specifies the class (in Java, Kotlin, Swift, Objective-C, etc.)

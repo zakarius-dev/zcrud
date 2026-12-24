@@ -1,6 +1,6 @@
 import 'package:awesome_select/awesome_select.dart';
 import 'package:collection/collection.dart' show IterableExtension;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// State for Single Choice
 class S2SingleState<T> extends S2State<T> {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget that wraps the child with refresher and/or pagination
 class S2Pagination extends StatelessWidget {

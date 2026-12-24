@@ -1,6 +1,7 @@
 name: flutter_colorpicker
 description: HSV(HSB)/HSL/RGB/Material color picker inspired by all the good design for your amazing flutter apps.
-version: 1.1.0
+version: 1.1.0+zcrud.1
+publish_to: none
 homepage: https://github.com/mchome/flutter_colorpicker
 
 environment:
@@ -10,8 +11,4 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  flutter_lints: ^4.0.0
+  material_ui: ^1.14.0

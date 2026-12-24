@@ -1,6 +1,6 @@
 import 'package:awesome_select/awesome_select.dart';
 import 'package:collection/collection.dart' show ListEquality;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../choices_empty.dart';
 import '../choices_list.dart';

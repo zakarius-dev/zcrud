@@ -1,5 +1,5 @@
 import 'package:awesome_select/awesome_select.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// State for Multiple Choice
 class S2MultiState<T> extends S2State<T> {

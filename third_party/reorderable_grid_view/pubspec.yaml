@@ -1,6 +1,7 @@
 name: reorderable_grid_view
 description: Reorderable Grid View
-version: 2.2.8
+version: 2.2.8+zcrud.1
+publish_to: none
 homepage: https://github.com/huhuang03/reorderable_grid_view
 repository: https://github.com/huhuang03/reorderable_grid_view
 issue_tracker: https://github.com/huhuang03/reorderable_grid_view/issues
@@ -12,16 +13,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  flutter_lints: ^2.0.1
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter.
 flutter:
 
   # To add assets to your package, add an assets section, like this:

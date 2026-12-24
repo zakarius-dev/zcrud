@@ -1,6 +1,6 @@
 import 'dart:ui' as ui show Image;
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/rendering.dart';
 
 const isDebug = false;

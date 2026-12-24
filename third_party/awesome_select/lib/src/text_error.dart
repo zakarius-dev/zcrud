@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Controller for [S2TextError]
 class S2TextErrorController extends ChangeNotifier {

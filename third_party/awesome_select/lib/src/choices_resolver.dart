@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'model/builder.dart';
 import 'model/choice_config.dart';
 import 'model/choice_theme.dart';

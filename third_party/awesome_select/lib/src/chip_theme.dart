@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Generate ChipTheme that supports outlined and raised chip
 class S2ChipTheme extends StatelessWidget {
