@@ -1,26 +1,9 @@
-/// 🎯 fp-4-3 (AC1) — garde de CONFINEMENT de l'adaptateur `zcrud_html`.
+/// Garde de CONFINEMENT de `zcrud_html` : dépendances déclarées, imports et
+/// surface publique.
 ///
-/// 🔴 **CE TEST EST LA SEULE PROTECTION** de l'allowlist de dépendances du
-/// satellite. `scripts/dev/graph_proof.py` ne connaît QUE les arêtes
-/// inter-`zcrud_*` : il ne verra JAMAIS une dépendance lourde interdite non
-/// `zcrud_*`. fp-4-3 ADMET `html_editor_enhanced`/`flutter_html` (confinées à
-/// `lib/src/`) dans l'allowlist ; le témoin R12 est donc DÉPLACÉ vers un intrus
-/// ENCORE interdit (`get`) pour que la garde continue de MORDRE (contre-preuve
-/// mutante toujours verte).
-///
-/// Patron : `zcrud_export_ui/test/z_export_ui_confinement_test.dart` (su-11) —
-/// dé-commentateur **YAML** (`#`), motifs **ANCRÉS**, allowlist **DÉRIVÉE**,
-/// contre-preuves **R12 mutantes**.
-///
-/// ## Deux volets FALSIFIABLES :
-///  1. **Allowlist pubspec** : clés de `dependencies:` ⊆
-///     `{flutter, zcrud_core, html_editor_enhanced, flutter_html}`.
-///  2. **Allowlist import** : aucun `import 'package:<X>/'` dans `lib/**` hors
-///     `{flutter, zcrud_core, zcrud_html, html_editor_enhanced, flutter_html}`.
-///
-/// 🔴 **AD-1 en négatif** : `zcrud_markdown` (l'AUTRE voie du `kind` `html`) est
-/// HORS allowlist — une arête vers lui casserait l'acyclicité ET l'exclusivité
-/// prouvée par le contrat cœur (jamais par une dépendance directe).
+/// `scripts/dev/graph_proof.py` ne connaît que les arêtes inter-`zcrud_*` : ce
+/// fichier est la seule protection contre une dépendance tierce non prévue. Il
+/// interdit aussi le retour des paquets que l'éditeur natif a remplacés.
 @TestOn('vm')
 library;
 
@@ -30,32 +13,20 @@ import 'package:flutter_test/flutter_test.dart';
 
 const String _self = 'zcrud_html';
 
-/// Allowlist des dépendances déclarables (bloc `dependencies:`). fp-4-3 ajoute
-/// les deux tierces lourdes CONFINÉES à `lib/src/` (aucun type public — AD-40).
+/// Dépendances déclarables (bloc `dependencies:`).
 const Set<String> _allowedDeps = <String>{
   'flutter',
   'zcrud_core',
-  'html_editor_enhanced',
-  'flutter_html',
-  // Déclarée pour BORNER la résolution d'une dépendance transitive de
-  // `flutter_html` (cf. le pubspec), jamais importée : elle est absente de
-  // l'allowlist d'import ci-dessous, qui reste la garde de ce que `lib/` voit.
   'html',
+  'flutter_quill',
+  'url_launcher',
 };
 
-/// Allowlist des préfixes d'import autorisés dans `lib/**` (+ le paquet lui-même).
-const Set<String> _allowedImportPkgs = <String>{
-  'flutter',
-  'zcrud_core',
-  _self,
-  'html_editor_enhanced',
-  'flutter_html',
-};
+/// Préfixes d'import autorisés dans `lib/**` (+ le paquet lui-même).
+const Set<String> _allowedImportPkgs = <String>{..._allowedDeps, _self};
 
-/// Un intrus témoin ENCORE interdit (gestionnaire d'état banni du cœur/satellite
-/// — AD-1). Remplace l'ancien témoin `html_editor_enhanced` désormais AUTORISÉ,
-/// pour que la contre-preuve R12 continue de mordre.
-const String _probeIntruder = 'get';
+/// Intrus témoin : la contre-preuve doit continuer de mordre.
+const String _probeIntruder = 'html_editor_enhanced';
 
 Directory _repoRoot() {
   for (final p in <String>['.', '../..']) {
@@ -159,25 +130,22 @@ Set<String> _shownSymbols(String rawDart) {
 /// Types TIERS lourds bannis de la surface publique (AD-40) — aucun ne doit
 /// apparaître comme symbole `show`é ni via un ré-export direct du barrel.
 const Set<String> _forbiddenPublicTypes = <String>{
-  // html_editor_enhanced
-  'HtmlEditor',
-  'HtmlEditorController',
-  'HtmlEditorOptions',
-  'OtherOptions',
-  'Callbacks',
-  'Toolbar',
-  // flutter_html
-  'Html',
-  'Style',
-  'Margins',
-  'Margin',
+  // flutter_quill
+  'QuillController',
+  'QuillEditor',
+  'Delta',
+  'Document',
+  // html
+  'Element',
+  'Node',
 };
 
 /// Préfixes de paquets TIERS interdits en ré-export DIRECT du barrel (AD-40 :
 /// aucun type tiers ne fuit en surface — ils restent confinés à `lib/src/`).
 const Set<String> _forbiddenExportPkgs = <String>{
-  'html_editor_enhanced',
-  'flutter_html',
+  'flutter_quill',
+  'html',
+  'url_launcher',
 };
 
 /// Détecte les fuites d'AD-40 dans un barrel : (a) ré-export direct d'un paquet
@@ -282,15 +250,15 @@ dependencies:
         () {
       // Fuite (a) : ré-export DIRECT d'un paquet tiers.
       const leakReexport =
-          "export 'package:html_editor_enhanced/html_editor.dart';";
+          "export 'package:flutter_quill/flutter_quill.dart';";
       expect(_barrelSurfaceLeaks(leakReexport), isNotEmpty,
           reason: '🔴 un ré-export direct de type tiers DOIT être vu');
 
       // Fuite (b) : symbole tiers listé en `show` (le témoin de la story).
       const leakShow =
-          "export 'src/x.dart' show ZHtmlView, HtmlEditorController;";
+          "export 'src/x.dart' show ZHtmlView, QuillController;";
       expect(_barrelSurfaceLeaks(leakShow),
-          contains('type tiers exposé en show: HtmlEditorController'),
+          contains('type tiers exposé en show: QuillController'),
           reason: '🔴 un type tiers `show`é DOIT ressortir');
 
       // Surface SAINE (l\'actuelle) : aucun faux positif.
@@ -305,7 +273,7 @@ export 'src/presentation/z_html_wysiwyg_registration.dart'
       // Un export tiers COMMENTÉ ne déclare rien (dé-commentateur Dart).
       expect(
         _barrelSurfaceLeaks(
-            "// export 'package:flutter_html/flutter_html.dart';"),
+            "// export 'package:html/dom.dart';"),
         isEmpty,
         reason: '🔴 un export commenté n\'expose rien',
       );

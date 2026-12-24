@@ -1,11 +1,9 @@
-/// `ZHtmlCommitDebouncer` — mécanique temporelle PURE (Dart, sans WebView) du
-/// champ HTML WYSIWYG. Invariants AD-50/AD-2.
+/// `ZHtmlCommitDebouncer` — mécanique temporelle PURE (Dart) du
+/// champ HTML. Invariants AD-50/AD-2.
 ///
-/// **Unité testée en isolation.** Le `State` de la WebView
-/// `html_editor_enhanced` n'est pas montable en `flutter_test` (VM, pas de
-/// moteur WebView) : toute la logique « débounce du commit hors-frappe » +
-/// « garde de re-sync hors focus » est donc EXTRAITE ici, en Dart pur,
-/// injectable (ordonnanceur/horloge), testable au caractère près.
+/// **Unité testée en isolation** : toute la logique « débounce du commit
+/// hors-frappe » + « garde de re-sync hors focus » est en Dart pur, à
+/// ordonnanceur injectable, testable au caractère près.
 ///
 /// INVARIANTS (NON-NÉGOCIABLES) :
 /// - **AD-2** : une frappe ne pousse **JAMAIS** de commit synchrone —
@@ -14,7 +12,7 @@
 /// - **AD-2 (re-sync guardée)** : une valeur EXTERNE entrante n'est acceptée
 ///   ([shouldAcceptExternal]) que **hors focus** — jamais pendant l'édition (aucun
 ///   écrasement de sélection/curseur).
-/// - Le format porté est **HTML `String`** (la voie WYSIWYG ne force pas de Delta).
+/// - Le format porté est **HTML `String`** (jamais de Delta).
 library;
 
 // Les deux propriétés ci-dessus sont gardées par mutation : injecter un « push
@@ -53,12 +51,12 @@ class ZTimerDebounceScheduler implements ZDebounceScheduler {
   void cancel(Object? handle) => (handle as Timer?)?.cancel();
 }
 
-/// Débouncer de commit + garde de focus du champ HTML WYSIWYG.
+/// Débouncer de commit + garde de focus du champ HTML.
 ///
-/// Le `State` de la WebView délègue ici : [onContentChanged] à chaque `onChange`
-/// Summernote, [onFocusChanged] aux `onFocus`/`onBlur`, [flush] au blur/dispose,
+/// L'éditeur délègue ici : [onContentEdited] à chaque modification,
+/// [onFocusChanged] aux changements de focus, [flush] au blur/dispose,
 /// et [shouldAcceptExternal] pour décider si une valeur `ctx.value` entrante doit
-/// être ré-injectée (`setText`) — jamais en focus.
+/// être rechargée dans l'éditeur — jamais en focus.
 class ZHtmlCommitDebouncer {
   /// Construit le débouncer. [onCommit] pousse la valeur HTML débouncée dans la
   /// tranche (`ctx.onChanged`). [debounce] est la fenêtre ; [scheduler] est
@@ -76,7 +74,7 @@ class ZHtmlCommitDebouncer {
   final ZDebounceScheduler _scheduler;
 
   Object? _handle;
-  String? _pending;
+  String Function()? _pending;
   String? _lastSynced;
   bool _hasFocus = false;
   int _commitCount = 0;
@@ -94,8 +92,12 @@ class ZHtmlCommitDebouncer {
 
   /// Reçoit un changement de contenu (une frappe). **Ne pousse JAMAIS de commit
   /// synchrone** : (re)programme un commit différé, annulant le précédent.
-  void onContentChanged(String html) {
-    _pending = html;
+  void onContentChanged(String html) => onContentEdited(() => html);
+
+  /// Comme [onContentChanged], pour un contenu coûteux à produire : [read] n'est
+  /// appelé qu'au moment de pousser, jamais à la frappe.
+  void onContentEdited(String Function() read) {
+    _pending = read;
     _scheduler.cancel(_handle);
     _handle = _scheduler.schedule(_debounce, _commitPending);
   }
@@ -117,7 +119,7 @@ class ZHtmlCommitDebouncer {
 
   void _commitPending() {
     _handle = null;
-    final String? value = _pending;
+    final String? value = _pending?.call();
     _pending = null;
     if (value == null) return;
     if (value == _lastSynced) return; // pas de commit redondant.
@@ -127,17 +129,17 @@ class ZHtmlCommitDebouncer {
   }
 
   /// Décide si une valeur EXTERNE ([value], venue de `ctx.value`) doit être
-  /// ré-injectée dans l'éditeur (`setText`). **Jamais en focus** (AD-2 : priorité
+  /// rechargée dans l'éditeur. **Jamais en focus** (AD-2 : priorité
   /// absolue à la saisie) ; jamais si elle est déjà synchronisée/en attente.
   bool shouldAcceptExternal(String value) {
     if (_hasFocus) return false; // édition en cours ⇒ aucun écrasement.
     if (value == _lastSynced) return false;
-    if (value == _pending) return false;
+    if (value == _pending?.call()) return false;
     return true;
   }
 
-  /// Enregistre [value] comme dernier contenu synchronisé (après un `setText`
-  /// entrant accepté, ou pour amorcer le contenu initial). Évite un commit/rebond
+  /// Enregistre [value] comme dernier contenu synchronisé (après un
+  /// rechargement accepté, ou pour amorcer le contenu initial). Évite un commit/rebond
   /// redondant sur cette même valeur.
   void markSynced(String value) {
     _lastSynced = value;

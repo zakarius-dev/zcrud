@@ -41,9 +41,16 @@ void main() {
     expect(find.byType(ZMediaFieldWidget), findsNWidgets(3));
     // Couleur multiple (fp-4-4).
     expect(find.byType(ZColorMultiFieldWidget), findsOneWidget);
-    // HTML en lecture (fp-4-3) : html + inlineHtml readOnly → ZHtmlView (WebView
-    // WYSIWYG non montable headless — ET-5).
+    // HTML en lecture : html + inlineHtml readOnly → ZHtmlView.
     expect(find.byType(ZHtmlView), findsNWidgets(2));
+    // HTML en édition : le tableau de la valeur s'affiche dans l'éditeur.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('z-html-sHtmlEdit')),
+        matching: find.text('Valeur', findRichText: true),
+      ),
+      findsOneWidget,
+    );
     // Champs spécialisés (fp-5-2).
     expect(find.byType(ZPinFieldWidget), findsOneWidget);
     expect(find.byType(ZAutocompleteFieldWidget), findsOneWidget);

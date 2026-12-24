@@ -223,11 +223,8 @@ abstract final class ShowcaseData {
   /// chacune rendue par son **VRAI adaptateur** (présence ≠ association) :
   ///  - `color` multiple → `ZColorMultiFieldWidget` (fp-4-4) ;
   ///  - `mediaImage`/`mediaFile`/`mediaVideo` → `ZMediaFieldWidget` (fp-4-2) ;
-  ///  - `html`/`inlineHtml` : registrar `registerZHtmlFields` câblé et rendu en
-  ///    **lecture** (`ZHtmlView`) démontré ; AUCUN champ html ÉDITABLE monté (tous
-  ///    `readOnly`) — l'éditeur WYSIWYG WebView (`ZHtmlEditorField`) n'est pas
-  ///    montable en `flutter test` (ET-5), l'édition au runtime reste hors démo
-  ///    test ;
+  ///  - `html`/`inlineHtml` : registrar `registerZHtmlFields`, en **lecture**
+  ///    (`ZHtmlView`) et en **édition** native (tableau conservé) ;
   ///  - `inlineMarkdown`/`richText` → `ZMarkdownField` (voies markdown restantes) ;
   ///  - `pin`/`autocomplete`/`editableTable` → `field_extras` (fp-5-2) ;
   ///  - `geoArea` → `ZGeoFieldWidget` (fp-5-3, coords-seules AD-12).
@@ -241,9 +238,8 @@ abstract final class ShowcaseData {
     ZFieldSpec(name: 'sMediaImage', type: EditionFieldType.mediaImage, label: 'Image riche (média)'),
     ZFieldSpec(name: 'sMediaFile', type: EditionFieldType.mediaFile, label: 'Fichier riche (média)'),
     ZFieldSpec(name: 'sMediaVideo', type: EditionFieldType.mediaVideo, label: 'Vidéo riche (média)'),
-    // ET-5 : lecture HTML montable (ZHtmlView), `readOnly` ⇒ aucun éditeur WYSIWYG
-    // WebView monté en test (non montable headless) ; édition au runtime hors démo.
     ZFieldSpec(name: 'sHtml', type: EditionFieldType.html, label: 'HTML (lecture, fp-4-3)', readOnly: true),
+    ZFieldSpec(name: 'sHtmlEdit', type: EditionFieldType.html, label: 'HTML (édition)'),
     ZFieldSpec(name: 'sInlineHtml', type: EditionFieldType.inlineHtml, label: 'HTML inline (lecture)', readOnly: true),
     ZFieldSpec(name: 'sInlineMarkdown', type: EditionFieldType.inlineMarkdown, label: 'Markdown inline'),
     ZFieldSpec(name: 'sRichText', type: EditionFieldType.richText, label: 'Texte riche (Delta)'),
@@ -369,6 +365,9 @@ abstract final class ShowcaseData {
         'sDisabled': 'Non modifiable',
         // Nouvelles capacités fp-4/fp-5 : contenu HTML/markdown fictif (lecture).
         'sHtml': '<p>Contenu <b>HTML</b> fictif (lecture — ZHtmlView).</p>',
+        'sHtmlEdit': '<p>Contenu <b>HTML</b> fictif à modifier.</p>'
+            '<table><tbody><tr><td>Article</td><td>Valeur</td></tr></tbody>'
+            '</table>',
         'sInlineHtml': '<i>Étiquette HTML</i>',
         'sInlineMarkdown': '_markdown_ inline',
         'sRichText': 'Texte riche de démonstration',
