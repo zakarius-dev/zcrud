@@ -233,6 +233,7 @@ void main() {
   var rc = 1;
   try {
     _prouverThirdParty(tmp);
+    _prouverRecette(tmp);
     _prouverMaterial(tmp);
 
     // ---- Gate reflectable (AD-3) ----
@@ -917,14 +918,14 @@ void main() {
   exit(rc);
 }
 
-/// `gate:third-party` : arbre réel vert, puis une fixture par règle. Chaque
-/// fixture part des manifestes RÉELS et n'en change qu'un point : un rouge ne
-/// peut venir que de la règle visée, dont le message est asserté.
-void _prouverThirdParty(Directory tmp) {
-  const gate = 'scripts/ci/gate_third_party.dart';
-  stdout.writeln('== gate:third-party ==');
+/// Arbre réel vert, puis une fixture par règle. Chaque fixture part des
+/// manifestes RÉELS et n'en change qu'un point : un rouge ne peut venir que de
+/// la règle visée, dont le message est asserté.
+void Function(String, String, String? Function(String), String) _bancManifestes(
+    Directory tmp, String nomGate, String gate) {
+  stdout.writeln('== gate:$nomGate ==');
   final reel = _dart([gate]);
-  _check('third-party/clean', reel.exitCode == 0,
+  _check('$nomGate/clean', reel.exitCode == 0,
       'exit=${reel.exitCode} (attendu 0) ${reel.stderr}');
 
   final copies = Directory('third_party')
@@ -937,15 +938,15 @@ void _prouverThirdParty(Directory tmp) {
     'example/pubspec.yaml',
     'tool/compat_check/pubspec.yaml',
     'docs/private-git-consumption.md',
+    'docs/site/demarrage-rapide.md',
     for (final d in Directory('packages').listSync().whereType<Directory>())
       '${d.path}/pubspec.yaml',
     for (final c in copies)
       for (final f in ['pubspec.yaml', 'LICENSE', 'ZCRUD.md']) '$c/$f',
   ];
   var n = 0;
-  void cas(String nom, String cible, String? Function(String) muter,
-      String message) {
-    final root = Directory('${tmp.path}/tp${n++}')..createSync();
+  return (nom, cible, muter, message) {
+    final root = Directory('${tmp.path}/$nomGate${n++}')..createSync();
     for (final f in fichiers) {
       final source = File(f);
       if (!source.existsSync()) continue;
@@ -954,7 +955,7 @@ void _prouverThirdParty(Directory tmp) {
         final mute = muter(texte);
         if (mute == null) continue; // fichier absent de la fixture
         if (mute == texte) {
-          _check('third-party/$nom', false, 'mutation sans effet sur $f');
+          _check('$nomGate/$nom', false, 'mutation sans effet sur $f');
           return;
         }
         texte = mute;
@@ -965,11 +966,15 @@ void _prouverThirdParty(Directory tmp) {
     }
     final r = _dart([gate, '--root', root.path]);
     _check(
-        'third-party/$nom',
+        '$nomGate/$nom',
         r.exitCode == 1 && '${r.stderr}'.contains(message),
         'exit=${r.exitCode} (attendu 1, « $message »)');
-  }
+  };
+}
 
+void _prouverThirdParty(Directory tmp) {
+  final cas = _bancManifestes(
+      tmp, 'third-party', 'scripts/ci/gate_third_party.dart');
   const quill = 'third_party/flutter_quill';
   cas('version-montée', '$quill/pubspec.yaml',
       (t) => t.replaceFirst('+zcrud.1', '+zcrud.2'), 'attendu `">=11.6.0+zcrud.2');
@@ -989,6 +994,40 @@ void _prouverThirdParty(Directory tmp) {
   cas('recette-incomplète', 'docs/private-git-consumption.md',
       (t) => t.replaceFirst('path: third_party/get }', 'path: get }'),
       'private-git-consumption.md : override de `get`');
+}
+
+void _prouverRecette(Directory tmp) {
+  final cas = _bancManifestes(
+      tmp, 'consumption-recipe', 'scripts/ci/gate_consumption_recipe.dart');
+  const recette = 'docs/private-git-consumption.md';
+  cas('paquet-non-listé', recette,
+      (t) => t.replaceAll('path: packages/zcrud_dnd }', 'path: zcrud_dnd }'),
+      'absent(s) de la recette de consommation :\n   zcrud_dnd');
+  cas('étiquette-périmée', recette,
+      (t) => t.replaceFirst(RegExp(r'ref: v[0-9.]+'), 'ref: v0.14.0'),
+      'v0.14.0');
+  const guide = 'docs/site/demarrage-rapide.md';
+  cas('étiquette-périmée-du-site', guide,
+      (t) => t.replaceFirst(RegExp(r'ref: v[0-9.]+'), 'ref: v3.3.0'),
+      'v3.3.0 dans $guide');
+  cas('exemple-incomplet-du-site', guide,
+      (t) => t.replaceFirst(
+          RegExp(r'(?<=dependency_overrides:\n)  zcrud_core:\n.*\n'), ''),
+      '$guide : exemple, override(s) manquant(s) : zcrud_core');
+  cas('ligne-de-tableau-retirée', recette,
+      (t) => t.replaceFirst(RegExp(r'\| `zcrud_list` \|.*\n'), ''),
+      '| `zcrud_list` | core, ui_kit | — |');
+  cas('dépendance-ajoutée', 'packages/zcrud_menu/pubspec.yaml',
+      (t) => t.replaceFirst('\n  zcrud_core:', '\n  zcrud_html: any\n  zcrud_core:'),
+      '| `zcrud_menu` | core, html | flutter_colorpicker, flutter_quill |');
+  cas('exemple-incomplet', recette,
+      (t) => t.replaceFirst(
+          RegExp(r'  flutter_quill:\n.*path: third_party/flutter_quill \}\n'), ''),
+      'exemple, override(s) manquant(s) : flutter_quill');
+  cas('exemple-trop-large', recette, (t) {
+    const entree = '  zcrud_study_kernel:\n';
+    return t.replaceFirst(entree, '  zcrud_export: any\n$entree');
+  }, 'exemple, override(s) en trop : zcrud_export');
 }
 
 /// `gate:material` : arbre réel vert, puis l'ancien import, sous ses deux formes,

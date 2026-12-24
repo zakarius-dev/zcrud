@@ -47,27 +47,14 @@ traite **sans** passer par `build-epic` ni le suivi BMAD. Déléguer un lot à u
 story, pas de transition de statut, pas de note de cadrage : le CR **est** la
 spécification, et il porte déjà ses constats mesurés côté hôte.
 
-**Exécution déléguée à Codex** : les lots exécutés en arrière-plan partent aux **sous-agents codex**
-(`subagent_type: 'codex:codex-rescue'`). L'orchestrateur reste celui qui vérifie
+**Exécution déléguée** : les lots exécutés en arrière-plan partent aux **sous-agents de la session**,
+jamais à Codex (consigne owner, v4.0.0). L'orchestrateur reste celui qui vérifie
 les constats du CR sur disque avant de déléguer, qui rejoue la vérif verte **au repos**, qui édite
-le suivi BMAD, qui rédige le handoff et qui publie. Un rapport d'agent codex n'est pas plus une
-preuve que celui d'un autre agent.
-Les garde-fous de concurrence sont **inchangés** et s'appliquent identiquement : un seul rédacteur
+le suivi BMAD, qui rédige le handoff et qui publie. Un rapport d'agent n'est pas une preuve ; un
+fichier modifié et un test rejoué en sont une.
+Les garde-fous de concurrence s'appliquent à chaque sous-agent : un seul rédacteur
 par paquet, scratchpads distincts, aucune mesure d'un paquet pendant qu'un agent y écrit
 (`.dart_tool/package_config` est partagé), health-check des agents en vol.
-
-⚠️ **Le sous-agent codex ne fait PAS le travail : il DISPATCHE.** Mesuré le 2026-08-17 : l'agent
-lance une tâche Codex de fond, rend la main en ~50 s, et le travail réel vit sous un
-**identifiant de tâche séparé** (`task-…`). Conséquence : **aucune notification de complétion
-n'arrive** par le canal habituel pour le travail réel.
-
-🔴 **Et `/codex:status` n'est PAS invocable par l'orchestrateur** (mesuré : `disable-model-invocation`
-— la commande est réservée à une invocation explicite du owner). La surveillance d'un lot codex
-repose donc **entièrement sur l'activité disque** : `git status <paquet>` et horodatages de
-`lib/`+`test/` (`find … -newermt`). C'est de toute façon la meilleure preuve — un rapport n'en est
-pas une, un fichier modifié si. Seuil d'inactivité ~5 min avant de considérer un lot planté ; en
-cas de doute, demander au owner de lancer `/codex:status <task-id>`. Toujours **retenir
-l'identifiant `task-…`** rendu au lancement : sans lui, ni statut ni annulation ne sont possibles.
 
 **Veille et publication (consigne owner, 2026-08-14, cadence révisée le 2026-08-22)** : cycle
 permanent — **toutes les 1 h 30**, vérifier si l'un des quatre dépôts hôtes a **émis ou modifié** un CR (un CR *modifié* compte
@@ -302,10 +289,14 @@ Les deux ont mordu sur des défauts **livrés**, parce que la vérif ne couvrait
 modifiés. `melos run analyze` et `melos run verify` verts ne disent **rien** d'un test rouge.
 Boucle de secours (`melos run test` pend) :
 ```bash
-cd packages; for p in */; do p=${p%/}; [ -d "$p/test" ] || continue; (cd "$p" && flutter test --no-pub -r compact 2>&1 | tail -1); done
+cd packages; for p in */; do p=${p%/}; [ -d "$p/test" ] || continue
+  if [ "$p" = zcrud_generator ]; then (cd "$p" && dart test 2>&1 | tail -1)  # après `melos run generate`
+  else (cd "$p" && flutter test --no-pub -r compact 2>&1 | tail -1); fi; done
 ```
-⚠️ `zcrud_generator` échoue de façon **environnementale** (`Unsupported operation:
-Isolate.packageConfig`, via `build_test`) : rouge attendu, à qualifier et non à imputer au code.
+⚠️ **`zcrud_generator` se vérifie par `dart test`**, après `melos run generate` : tout doit y être vert
+(214 tests à la v4.0.0, une dizaine de minutes, réseau requis). Sous `flutter test`, il échoue pour une
+raison d'environnement (`Unsupported operation: Isolate.packageConfig`, via `build_test`), qui ne dit
+rien du code.
 
 ---
 
@@ -437,6 +428,10 @@ par `ZcrudScope`, libellés par `ZcrudLocalizations`, cibles de 48 dp).
 - **Never** de `setState` à l'échelle d'un formulaire — cf. AD-2 (objectif produit n°1).
 - **Never** `reflectable` dans le moteur (sauf `ReflectableCodec` DODLP). **Never** imposer `freezed`.
 - **Never** faire dépendre `zcrud_core` de Firebase / Syncfusion / Quill / Google Maps (isolés dans `zcrud_firestore`/`zcrud_list`/`zcrud_export`/`zcrud_geo`/`zcrud_markdown`).
+- **Never** `package:flutter/material.dart` ni `package:flutter/cupertino.dart` dans un paquet, `example/`
+  ou un test : le Material du socle est `package:material_ui` (gate `material`). Un paquet tiers resté
+  sur l'ancien Material se remplace ou se copie corrigé sous `third_party/`, avec son `ZCRUD.md`
+  (gate `third-party`).
 - **Never** laisser fuiter un type `cloud_firestore` dans le domaine — passer par les ports neutres.
 - **Never** `try-catch` nu dans un repository — envelopper en `Either<ZFailure, T>`.
 - **Never** de secret dans un package (clé API Google Maps, endpoints) — config plateforme de l'app ; **never** `badCertificateCallback => true`.

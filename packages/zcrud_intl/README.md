@@ -33,10 +33,24 @@ pas ce paquet** si vous avez seulement besoin du formatage de date localisé
 (`package:zcrud_intl/date_formatter.dart`), qui évite de payer le poids
 des données de locale CLDR à un hôte qui ne l'utilise pas.
 
+Le barrel principal fournit aussi le formatage des **nombres** de toute
+l'application, en grille comme en fiche :
+
+```dart
+ZcrudScope(
+  numberDisplayFormatter: const ZIntlNumberDisplayFormatter(),
+  child: child,
+);
+```
+
+`1500000.5` s'affiche alors `1 500 000,5` en français. Un code à zéros de tête,
+une année ou un numéro déclarés `number` seraient groupés eux aussi :
+déclarez-les `text`.
+
 ## Installation {#installation}
 
-Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
+Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir [Consommer zcrud en dépendances git](../../docs/private-git-consumption.md)
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`.
 
@@ -114,6 +128,8 @@ void roundTrip() {
 | `ZNationalPhoneValidator` / `ZNationalPhoneError` | Validateur de numéro national paramétrable (longueur + préfixes), opt-in, sans politique codée en dur. |
 | `nationalPhoneErrorText` | Résout le message l10n d'un `ZNationalPhoneError` — repli français, surchargeable via `ZcrudScope`. |
 | `ZPlaceSearchProvider` / `ZPlacePrediction` | Port de recherche géographique injectable — l'implémentation (Google Places, OSM…) vit hors de ce paquet. |
+| **Formatage des nombres** | |
+| `ZIntlNumberDisplayFormatter` | Implémentation `intl` du port `ZNumberDisplayFormatter` : milliers groupés et séparateur décimal de la locale, précision réglable. |
 | **Formatage de date (point d'entrée séparé)** | |
 | `ZIntlDateDisplayFormatter` | Implémentation `intl` du port `ZDateDisplayFormatter` — `package:zcrud_intl/date_formatter.dart` uniquement. |
 

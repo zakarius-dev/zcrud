@@ -28,7 +28,7 @@ IFFD et lex_douane n'emploient ni l'écran assemblé ni le tableau : les points 
 ## Monter, étape par étape
 
 1. **Flutter 3.47 au moins**, donc Dart 3.13. Si vous montez jusqu'à 3.50, voir « Android ».
-2. `ref: v4.0.0` sur toutes les lignes `zcrud_*`, dans `dependencies` **et** `dependency_overrides`.
+2. `ref: v4.0.0` sur toutes les lignes `zcrud_*`, dans `dependencies` **et** `dependency_overrides`. La [recette](private-git-consumption.md#ce-que-chaque-paquet-entraîne) donne désormais, pour chaque paquet, les overrides exacts à poser.
 3. `material_ui: ^1.14.0` en dépendance, et `cupertino_ui: ^1.1.8` si vous l'employez.
 4. Les overrides des copies tierces (bloc ci-dessous), limités à votre colonne du tableau.
 5. Les lignes de votre section « Par hôte ».
@@ -647,3 +647,36 @@ Avant d'injecter le formateur de nombres : une colonne `number`, `integer` ou `f
 - **DODLP** : un test qui affirme `1500000.0` peint sur `codes_cst_screen` ; il rougira le jour où le formateur sera injecté.
 - **DODLP et DLCFTI** : l'action de ligne atteinte au tap sur une surface de 1400 dp ; un clic d'en-tête et l'ordre obtenu.
 - **Tous** : le test de contrat du dépôt ci-dessus ; un test de contraste d'un texte de grille et d'une icône de barre d'éditeur sous thème sombre, qui rougira si un paquet retombe sur l'ancien Material ; un test qui glisse une feuille modifiée et attend la question ; un test qui tape puis enregistre aussitôt, et vérifie que la valeur envoyée est celle de l'écran.
+
+## Vérification
+
+Rejouée le 2026-12-24 après la montée de version, sous Flutter 3.50.4 :
+
+- `melos run generate` : RC=0, aucun fichier généré modifié.
+- `melos run analyze` : RC=0 sur tout le dépôt, sans erreur ni avertissement.
+- `flutter test --no-pub` depuis le dossier de chaque paquet : 41 verts, 16 001 tests, aucun sauté. `example` : 197.
+- `zcrud_generator`, par `dart test` : 214 verts. Les guides précédents le donnaient rouge : c'était l'effet de `flutter test`.
+- `melos run verify` : RC=0. `scripts/ci/prove_gates.dart`, qui vérifie que chaque gate refuse une violation : 69 sur 69.
+
+**La recette, suivie à la lettre** dans trois applications neuves, en dépendances git sur une étiquette `v4.0.0` d'essai :
+
+- l'exemple `zcrud_flashcard` : résolu et analysé ;
+- le guide de démarrage : code généré, formulaire et liste joués en test ;
+- les 42 paquets ensemble : résolus, analysés, compilés pour le web. L'essai WebAssembly de Flutter passe aussi, sans exécution.
+
+**Les applications hôtes, sur des copies** :
+
+| Hôte | Analyse | Compilation web | Tests |
+|---|---|---|---|
+| DODLP | 0 erreur | réussie | 2 047 verts, 4 rouges |
+| DLCFTI | 0 erreur | réussie | pas de suite à jouer |
+| lex_douane | 0 erreur | pas essayée | en partie seulement |
+| IFFD | code pas migré : dépendances résolues seulement | — | — |
+
+Deux rouges de DODLP ont leur geste dans sa section (`dodlp_z_acl_test`, `agent_form_migrated_test`) ; les deux autres tiennent à des fichiers absents de la copie.
+
+**Ce qui n'a pas été fait** : aucun écran d'hôte n'a été ouvert à la main, aucune application hôte n'a été construite pour Android ou iOS, et la suite de `lex_ui` a été arrêtée à 461 fichiers sur 730.
+
+## Versions
+
+Les 42 paquets et leurs contraintes internes passent à `4.0.0`. La recette `docs/private-git-consumption.md` épingle `v4.0.0`, copies tierces comprises ; son exemple et son tableau sont calculés sur les `pubspec.yaml` et gardés par `melos run verify`. Une copie tierce porte sa version d'origine, suivie de `+zcrud.1`. Les outils de `tool/` restent en `0.0.1`. Pas de publication pub.dev, pas de site, aucun dépôt hôte modifié.

@@ -42,8 +42,8 @@ par `zcrud_chat_kernel`, qui n'a aucune dépendance Flutter.
 
 ## Installation {#installation}
 
-Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
+Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir [Consommer zcrud en dépendances git](../../docs/private-git-consumption.md)
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`.
 

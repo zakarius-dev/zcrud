@@ -197,10 +197,24 @@ rendue, inerte et motivée.
 
 `query` (`ZListQueryPolicy`) porte le **tri par défaut**, les **filtres
 permanents**, la **taille de page**, et la sémantique de la recherche —
-`searchScope` (les colonnes interrogées) et `searchFolding` (ce qui est ignoré
-en comparant). Sans déclaration, les requêtes émises sont exactement celles
-d'un écran non gouverné : aucun filtre, aucun tri, aucune limite, recherche sur
-les seuls champs `searchable`.
+`searchScope` (les colonnes interrogées), `searchFolding` (ce qui est ignoré
+en comparant) et `searchSubject` (la valeur stockée, ou le texte affiché). Sans
+déclaration, les requêtes émises sont exactement celles d'un écran non
+gouverné : aucun filtre, aucun tri, aucune limite, recherche sur les seuls
+champs `searchable`. `ZListQueryPolicy.legacySearch()` réunit les réglages d'une
+recherche large : toutes les colonnes, sans accents ni espaces, dans le texte
+affiché.
+
+`mutationScope` (`ZListMutationScope`) fixe ce que la liste **écoute** pour se
+relire : par défaut, sa propre requête ; `collection` l'étend à toute la
+collection, `none` la coupe. Avec une taille de page, l'écoute par défaut ne
+couvre que la première.
+
+Sur la grille de données, un clic d'**en-tête** trie la colonne, là où le socle
+ordonne lui-même la liste : voie `items`, ou dépôt lu en entier.
+`headerSort` (`ZHeaderSortMode`) l'étend à tous les listings (`always`, index à
+la charge de l'application) ou le retire (`never`). Une colonne qui affiche un
+libellé se trie sur une autre cellule par `ZColumnOverride(sortField:)`.
 
 En mode **onglets** (`tabs`, `ZListTab`), un onglet porte son filtre de
 catégorie, ses **droits** (`acl`), ses **intitulés de formulaire** (`titles`) et
@@ -213,7 +227,8 @@ via `ZListQueryPolicy.of(context)`, et se compose avec le filtre de catégorie
 Depuis n'importe quelle vue posée sous l'écran,
 `ZCrudScreenScope.maybeOf(context)` donne accès à `sortBy` et `filterBy` : un
 tri demandé remplace le tri par défaut, des filtres demandés s'**ajoutent** aux
-filtres permanents, qu'aucun appel ne peut lever.
+filtres permanents, qu'aucun appel ne peut lever. Ces deux demandes suivent
+l'usager d'un onglet à l'autre, et vers la corbeille.
 
 `tabsStore` (`ZListTabsStore`) fait **survivre l'onglet actif et le défilement
 de chaque onglet** à la fermeture de l'écran — deux choses, pas une : un onglet
@@ -302,8 +317,9 @@ de la **sélection multiple**, ou copie de cellule du backend de rendu. Un choix
 unique et déclaré, plutôt que trois réglages qui permettraient d'en désigner
 deux à la fois.
 
-`rowColor` teinte les lignes selon un état métier, la décision se prenant sur
-l'**entité typée** — jamais sur une cellule formatée :
+`rowColor` teinte les lignes selon un état métier, dans une vue à tuiles comme
+en tableau, la décision se prenant sur l'**entité typée** — jamais sur une
+cellule formatée :
 
 ```dart
 ZCrudScreen<Convocation>(
@@ -430,7 +446,8 @@ lui-même l'état courant projeté.
 | `ZCrudSource<T>` | Source déclarative : `.repository(…)` ou `.items(…)` (avec `onSave`/`onSoftDelete`/`onRestore`/`onPurge`). |
 | `ZScreenMode` | Portée de l'écran : `full` / `details` / `locked`. |
 | `ZTrashMode` / `ZTrashPolicy` | Existence de la corbeille / gestes qu'elle offre. |
-| `ZListQueryPolicy` | Tri, filtres permanents, pagination et sémantique de recherche du listing. |
+| `ZListQueryPolicy` | Tri, filtres permanents, pagination, sémantique de recherche et périmètre d'écoute du listing. |
+| `ZHeaderSortMode` | Où l'écran offre le tri au clic d'en-tête : `auto` / `always` / `never`. |
 | `ZListTabsStore` | Persistance de l'onglet actif **et** du défilement par onglet — port neutre, écriture par emplacement, clé de portée dérivée. `ZInMemoryListTabsStore` sert les tests. |
 | `ZAppBarActionsBuilder` / `ZAppBarActionsContext` | Actions d'app-bar dépendantes de l'état, rendues en données (`ZAppBarAction`). Exclusif avec `actions`. |
 | `ZRowAclResolver<T>` / `ZRowPermissions` | Droits effectifs d'une ligne, en intersection avec l'ACL de l'écran. |

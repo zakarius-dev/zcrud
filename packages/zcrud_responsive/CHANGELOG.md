@@ -4,6 +4,12 @@ Format « Keep a Changelog » (sections Ajouté / Modifié / Corrigé, versions
 antéchronologiques). Toutes les modifications notables de `zcrud_responsive`
 sont documentées ici.
 
+## 4.0.0 — 2026-12-24
+
+### Rupture
+
+- Dart 3.13 (Flutter 3.47) devient le minimum.
+
 ## 3.19.0 — 2026-08-24
 
 ### Ajouté

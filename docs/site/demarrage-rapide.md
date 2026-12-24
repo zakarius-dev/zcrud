@@ -14,31 +14,31 @@ barrels publics — vous pouvez copier chaque bloc tel quel.
 ## Ajouter la dépendance git {#ajouter-la-dependance}
 
 zcrud n'est pas publié sur pub.dev : il se consomme en **dépendance git**, épinglée sur
-un tag de release. La recette complète — y compris le piège des dépendances
-inter-`zcrud_*` qui exige un `dependency_overrides` pour **chaque** paquet transitif —
-est décrite dans la [recette de consommation](https://github.com/zakarius-dev/zcrud/blob/main/docs/private-git-consumption.md). Pour ce
+un tag de release. La recette complète — y compris le `dependency_overrides` qu'exige
+**chaque** paquet entraîné — est décrite dans la [recette de consommation](https://github.com/zakarius-dev/zcrud/blob/main/docs/private-git-consumption.md). Pour ce
 guide, votre `pubspec.yaml` a besoin au minimum de `zcrud_core` et `zcrud_annotations`
 en dépendance, et de `zcrud_generator` + `build_runner` en dev-dépendance :
 
 ```yaml
 dependencies:
   zcrud_core:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.3.0, path: packages/zcrud_core }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_core }
   zcrud_annotations:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.3.0, path: packages/zcrud_annotations }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_annotations }
 
 dev_dependencies:
   zcrud_generator:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.3.0, path: packages/zcrud_generator }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_generator }
   build_runner: ^2.4.0
 
-# OBLIGATOIRE dès qu'un paquet zcrud_* supplémentaire entre dans le graphe
-# (ex. zcrud_list plus bas dans ce guide) : voir la recette de consommation.
+# OBLIGATOIRE : zcrud_annotations et zcrud_generator exigent zcrud_core, que pub
+# chercherait sinon sur pub.dev. Chaque paquet zcrud_* ajouté s'inscrit ici aussi,
+# avec ceux qu'il entraîne : le tableau de la recette de consommation les donne.
 dependency_overrides:
   zcrud_core:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.3.0, path: packages/zcrud_core }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_core }
   zcrud_annotations:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.3.0, path: packages/zcrud_annotations }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_annotations }
 ```
 
 zcrud se dessine avec `package:material_ui`, le Material publié hors du SDK : ajoutez-le
@@ -115,6 +115,17 @@ dans l'ordre :
    [Concept : ZFieldSpec](concepts/zfieldspec.md)) ;
 4. `registerArticle(ZcrudRegistry registry)` — le câblage `kind → (fromMap, toMap,
    fieldSpecs)`.
+
+Excluez ces fichiers de l'analyse de votre application, comme zcrud le fait pour lui-même :
+le générateur y écrit toutes ses fonctions de lecture, et l'analyseur signale celles que
+votre modèle n'emploie pas (`unused_element`).
+
+```yaml
+# analysis_options.yaml
+analyzer:
+  exclude:
+    - '**/*.g.dart'
+```
 
 Si le monorepo lui-même est votre point de départ (contribution plutôt que
 consommation), l'équivalent multi-paquets est `dart run melos run generate`.
@@ -265,5 +276,5 @@ Syncfusion-free à part entière, pas un simple repli de démonstration.
 - [Architecture hexagonale](concepts/architecture-hexagonale.md) — où brancher un
   vrai dépôt (`ZRepository<T>`) derrière ce formulaire et cette liste, offline-first
   compris.
-- [Recette de consommation](https://github.com/zakarius-dev/zcrud/blob/main/docs/private-git-consumption.md) — la liste complète des
-  paquets `zcrud_*` à surcharger dès que votre graphe de dépendances grandit.
+- [Recette de consommation](https://github.com/zakarius-dev/zcrud/blob/main/docs/private-git-consumption.md) — pour chaque paquet
+  `zcrud_*`, les overrides exacts à poser.

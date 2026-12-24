@@ -40,8 +40,8 @@ Les suites Flutter d'un même répertoire de travail se lancent **l'une après l
   - `flutter test --no-pub` complet de chaque paquet touché, et de chaque paquet qui en dépend directement (inutile si la vérification lourde ci-dessous suit dans la même passe : elle les couvre) ;
   - `dart run melos run verify` (gates : codegen et distribution du code généré, secrets, `reflectable`, clés réservées, recette de consommation, déterminisme web, rétro-compatibilité de sérialisation).
 - **Lourde** (une seule fois, à la clôture de la revue) : la suite de **tous** les paquets, des gardes inter-paquets vivant ailleurs que le code qu'elles surveillent. Avant, vérifier `/tmp` (`df -h /tmp` ; nettoyer les `flutter_tools.*` de plus d'une heure s'il est plein). Boucle :
-  `cd packages; for p in */; do p=${p%/}; [ -d "$p/test" ] || continue; (cd "$p" && flutter test --no-pub -r compact 2>&1 | tail -1); done`
-  `zcrud_generator` y rougit pour une raison d'environnement (`Isolate.packageConfig`) : à qualifier, pas à imputer au code. Une suite qui passe de secondes à plusieurs minutes est un défaut même verte.
+  `cd packages; for p in */; do p=${p%/}; [ -d "$p/test" ] || continue; if [ "$p" = zcrud_generator ]; then (cd "$p" && dart test 2>&1 | tail -1); else (cd "$p" && flutter test --no-pub -r compact 2>&1 | tail -1); fi; done`
+  `zcrud_generator` se vérifie par `dart test`, après `melos run generate` et avec le réseau (une dizaine de minutes, tout vert) ; sous `flutter test` il rougit pour une raison d'environnement (`Isolate.packageConfig`). Une suite qui passe de secondes à plusieurs minutes est un défaut même verte.
 - **Arbre propre :** `git status --porcelain` vide, hors les `pubspec.lock` (racine, `example/`, `tool/compat_check/`) qui ne se committent pas.
 
 ## Revue renforcée

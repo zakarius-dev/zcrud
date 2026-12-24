@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_chat_study` sont documentées
 dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.0.0 — 2026-12-24
+
+### Rupture
+
+- Dart 3.13 (Flutter 3.47) devient le minimum.
+
 ## 3.30.0 — 2026-08-29
 
 ### Ajouté

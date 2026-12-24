@@ -24,8 +24,8 @@ qu'au moment du codegen.
 
 ## Installation {#installation}
 
-Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
+Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir [Consommer zcrud en dépendances git](../../docs/private-git-consumption.md)
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`. Ajoutez aussi `zcrud_generator` en
 `dev_dependency` : sans lui, ces annotations ne produisent rien.

@@ -1,32 +1,36 @@
 ---
 title: zcrud_html
-description: Champ HTML WYSIWYG pour zcrud — édition via WebView à controller isolé, lecture native, format persisté en String HTML.
+description: Champ HTML riche pour zcrud — édition et lecture natives, sans moteur web, format persisté en String HTML.
 ---
 
 # zcrud_html
 
 ## Rôle
 
-`zcrud_html` est le satellite **HTML WYSIWYG** de zcrud : une 2ᵉ voie
-rich-text, exclusive de celle de `zcrud_markdown`. L'édition passe par une
-WebView (`html_editor_enhanced`) à controller isolé ; la lecture par un rendu
-HTML natif (`flutter_html`). Le format persisté est directement une `String`
-HTML — aucun intermédiaire Delta.
+`zcrud_html` est la voie **HTML** du texte riche de zcrud, exclusive de celle
+de `zcrud_markdown`. L'éditeur est natif (`flutter_quill`) : il fonctionne sur
+toutes les plateformes, bureau compris, et aucun script ne s'exécute. Le format
+persisté est directement une `String` HTML.
+
+Sa règle : **ne jamais perdre de HTML existant**. Un contenu non modifié n'est
+jamais réécrit ; dans un contenu modifié, seuls les blocs touchés le sont. Un
+tableau se modifie cellule par cellule ; une image, une vidéo ou tout élément
+que l'éditeur ne sait pas présenter se modifie par son code HTML.
 
 ## Quand l'utiliser
 
 - Quand le format persisté doit rester du HTML `String` sans conversion, par
   exemple pour interopérer avec un système existant qui attend du HTML.
-- Quand l'édition WYSIWYG (rendu final visible pendant la frappe) est un
-  besoin explicite.
+- Quand des contenus HTML existent déjà et doivent ressortir intacts là où
+  l'usager n'a rien changé.
 
 ## Quand ne pas l'utiliser
 
-- Si un round-trip Markdown ou Delta suffit : `zcrud_markdown` offre un
-  éditeur nativement accessible et un `ZCodec` pluggable, sans WebView.
-- Si l'accessibilité fine de l'édition est prioritaire : la WebView de ce
-  paquet reste hors du contrôle `Semantics` du socle côté édition (le rendu
-  de lecture, lui, reste pleinement accessible).
+- Si le format est libre : `zcrud_markdown` offre un `ZCodec` pluggable
+  (Markdown, Delta, HTML).
+- Pour des formules mathématiques : elles s'affichent ici comme du texte.
+- Pour publier ce HTML sur le web sans précaution : un script déjà présent dans
+  une valeur est conservé, jamais exécuté. L'application qui le publie l'assainit.
 
 ## Types clés
 
@@ -35,8 +39,8 @@ HTML — aucun intermédiaire Delta.
 | `ZHtmlView` | Rendu de lecture HTML natif, défensif sur un contenu malformé. |
 | `registerZHtmlFields` | Enregistre les `kind` `html`/`inlineHtml` dans un `ZWidgetRegistry` injecté. |
 
-Ce sont les **deux seuls** symboles du barrel. Le champ d'édition WYSIWYG à controller
-WebView isolé (invariant [AD-2](../concepts/invariants.md#ad-2)) reste une
+Ce sont les **deux seuls** symboles du barrel. Le champ d'édition, à contrôleurs
+stables (invariant [AD-2](../concepts/invariants.md#ad-2)), reste une
 implémentation interne : on ne le construit pas soi-même, on l'atteint en enregistrant
 les `kind` `html` (pleine hauteur) et `inlineHtml` (compact) par
 `registerZHtmlFields`.

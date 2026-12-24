@@ -10,7 +10,7 @@
 # restent à la charge de l'app hôte (cf. README).
 name: zcrud_geo_location
 description: "Ready-made ZGeoLocationResolver for zcrud_geo backed by geolocator: my-position resolution with distinct failure causes, no geolocator type in the public API."
-version: 3.63.0
+version: 4.0.0
 publish_to: none
 resolution: workspace
 
@@ -35,7 +35,7 @@ dependencies:
   # CONFINÉ à `lib/src/geolocator_gateway_impl.dart` (jamais exporté).
   # 14.2 exige `win32` 6 : ne se résout pas avec un greffon resté en `win32` 5.
   geolocator: ^14.2.0
-  zcrud_geo: ^3.63.0
+  zcrud_geo: ^4.0.0
 
 dev_dependencies:
   flutter_test:

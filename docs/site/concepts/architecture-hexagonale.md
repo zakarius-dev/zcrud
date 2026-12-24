@@ -45,6 +45,12 @@ opérations qui peuvent échouer retournent `ZResult<T>`, l'alias de
 `Either<ZFailure, T>` (invariant [AD-11](invariants.md#ad-11)) ; les flux temps réel
 sont des `Stream<List<T>>` **nus**, jamais enveloppés.
 
+`watchAll` et `watch` tiennent deux promesses, pour **chaque** abonné : la première
+émission est l'**état courant**, liste vide comprise, dès l'abonnement ; un état
+inconnu se dit par une **erreur** du flux, jamais par son silence. Une liste ignore
+cette première émission et se relit aux suivantes : un dépôt qui n'émet rien à
+l'abonnement perd donc sa première mutation.
+
 ```dart
 import 'package:flutter/foundation.dart';
 import 'package:zcrud_core/zcrud_core.dart';

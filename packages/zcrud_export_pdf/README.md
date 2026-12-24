@@ -33,8 +33,8 @@ réexporte celui-ci intégralement.
 
 ## Installation {#installation}
 
-Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
+Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir [Consommer zcrud en dépendances git](../../docs/private-git-consumption.md)
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`.
 
@@ -69,12 +69,15 @@ Uint8List exportTablePdf() {
   `ZPdfHeaderSpec`) est un ajout purement additif : `options == null` ou
   `options.header == null` reproduit bit pour bit le rendu historique
   (titre seul, sans logo).
-- **Chaîne de polices pour l'Unicode** — sans `fontProvider`, seule la
-  police WinAnsi standard est utilisée (latin-1 seulement, tout autre
-  caractère devient `?`, visible plutôt qu'un `.notdef` silencieux). Une
-  chaîne de `ZPdfFontProvider` (`fontProvider` + `fallbackFontProviders`)
-  couvre plusieurs écritures dans un même document, chaque suite de
-  caractères étant peinte avec la première police qui la porte.
+- **Caractères hors latin-1** — sans police fournie, les documents utilisent
+  Helvetica, qui n'écrit que le latin-1. Un caractère courant y prend un
+  équivalent (`€` devient `EUR`, `’` devient `'`, `œ` devient `oe`) ; tout autre
+  devient `?`, une perte visible plutôt qu'un caractère effacé en silence.
+- **Fournir une police** — le tableau et le Markdown prennent
+  `ZPdfExportOptions.fontBytes`. Les flashcards prennent une chaîne de
+  `ZPdfFontProvider` (`fontProvider` + `fallbackFontProviders`), qui couvre
+  plusieurs écritures dans un même document : chaque suite de caractères est
+  peinte avec la première police qui la porte.
 - **Aucune perte silencieuse de contenu** — la composition inline
   texte/LaTeX réémet toujours les délimiteurs `$` en repli, et un saut de
   ligne dans un mot produit un véritable retour à la ligne plutôt que de

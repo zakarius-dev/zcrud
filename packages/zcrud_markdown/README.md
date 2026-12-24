@@ -34,13 +34,13 @@ Ce paquet fournit :
 rich-text (notes, descriptions, contenu structuré) qui doit rester
 interopérable au format Markdown ou HTML. **N'utilisez pas ce paquet** si vous
 avez seulement besoin d'un champ texte simple (`EditionFieldType.text` du
-cœur suffit), ou si vous voulez un éditeur HTML **WYSIWYG** natif (WebView) :
+cœur suffit), ou si vous avez des contenus HTML à conserver tels quels :
 c'est le rôle de `zcrud_html`, une voie exclusive de celle-ci.
 
 ## Installation {#installation}
 
-Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
+Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir [Consommer zcrud en dépendances git](../../docs/private-git-consumption.md)
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`.
 
@@ -136,7 +136,7 @@ Widget buildPreview(List<Map<String, dynamic>> ops) =>
   partout dans le chrome et la toolbar.
 - **`html`/`inlineHtml` sont exclusifs avec `zcrud_html`** — les deux paquets
   peuvent enregistrer les mêmes `kind` sur des voies différentes (Delta ici,
-  WYSIWYG WebView côté `zcrud_html`) ; une application choisit une seule voie
+  HTML d'origine conservé côté `zcrud_html`) ; une application choisit une seule voie
   au démarrage, la collision d'enregistrement est détectée explicitement.
 
 ## Voir aussi {#voir-aussi}

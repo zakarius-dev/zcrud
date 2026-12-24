@@ -55,8 +55,9 @@ import 'package:flutter/widgets.dart';
 /// (`Theme.of(context).colorScheme`, `ZcrudTheme`, `ThemeExtension`).
 ///
 /// **Égalité de valeur** sur [color] et [semanticLabel] : deux teintes égales
-/// décrivent le même rendu. Un rendu peut donc comparer la teinte résolue
-/// d'une ligne à celle qu'il a déjà peinte et ne repeindre que sur écart.
+/// décrivent le même rendu. Comparer deux teintes ne dispense pas de les
+/// redemander : celle d'une ligne peut changer sans que ses données changent
+/// (voir la fraîcheur décrite par `ZListInteraction.tintFor`).
 @immutable
 class ZRowTint {
   /// Déclare la teinte [color] d'une ligne, doublée par [semanticLabel].

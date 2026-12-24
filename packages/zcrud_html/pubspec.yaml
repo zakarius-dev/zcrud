@@ -10,7 +10,7 @@
 # tierces sont CONFINÉES à `lib/src/`, garde `test/z_html_confinement_test.dart`.
 name: zcrud_html
 description: "Rich HTML field for zcrud: native visual editing that never loses existing HTML, and native reading. html/inlineHtml kinds, exclusive with zcrud_markdown."
-version: 3.63.0
+version: 4.0.0
 publish_to: none
 resolution: workspace
 
@@ -28,7 +28,7 @@ environment:
 
 # ⛔ Aucun autre `zcrud_*` que `zcrud_core` (surtout PAS `zcrud_markdown`).
 dependencies:
-  zcrud_core: ^3.63.0
+  zcrud_core: ^4.0.0
   # Lecture et arbre du HTML. La borne basse reste sous 0.15.7 pour les hôtes qui
   # utilisent `flutter_html` 3.0.0, qui ne compile plus contre 0.15.7 et
   # suivantes. La faille de sérialisation que 0.15.7 corrige ne nous atteint

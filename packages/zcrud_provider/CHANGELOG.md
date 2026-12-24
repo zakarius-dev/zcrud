@@ -2,6 +2,12 @@
 
 All notable changes to `zcrud_provider` are documented in this file.
 
+## 4.0.0 — 2026-12-24
+
+### Rupture
+
+- Dart 3.13 (Flutter 3.47) devient le minimum. `provider` passe à `^6.1.6`.
+
 ## 3.1.0 — 2026-08-18
 
 ### Modifié — le binding COMPLÈTE le scope ambiant au lieu de le masquer

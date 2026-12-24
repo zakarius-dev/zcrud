@@ -33,8 +33,8 @@ propre binding, et le cœur n'importe jamais aucun d'entre eux.
 
 ## Installation {#installation}
 
-Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
+Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir [Consommer zcrud en dépendances git](../../docs/private-git-consumption.md)
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`.
 
@@ -80,7 +80,7 @@ Widget wrap(Widget child) => ZcrudGetScope(child: child);
 | `ZcrudGetUiScope` | Monte présentateur et toaster GetX en un seul widget. |
 | `registerZcrudFormFields` | Point de composition unique des widgets d'édition des satellites dans un `ZWidgetRegistry`. |
 | `ReflectableCodec` / `ZReflectionCapability` | Adaptateur d'un modèle `reflectable` vers le `ZcrudRegistry`, via une capacité de réflexion injectée. |
-| `ZStudyWatchController` / `zPutStudySessionSelector` | Binding study générique GetX, paramétré par l'entité de l'application hôte. |
+| `ZStudyWatchController` / `zPutStudySessionSelector` | Binding study générique GetX, paramétré par l'entité de l'application hôte. `ZStudyWatchController.error` porte la dernière erreur du flux (un contenu encore inconnu) sans vider `items`. |
 
 ## Cas limites et invariants {#cas-limites}
 

@@ -43,7 +43,7 @@ membre casserait la résolution pur-Dart et le graphe AD-1. Ce package vit donc
 > Note de divergence SDK (documentée, non bloquante) : l'artefact `lex_douane_core`
 > présent localement est un **CLI pur-Dart** (`sdk: ^3.10.4`, sans Flutter ni les 3
 > dépendances). Ce n'est **pas** le « workspace lex_douane » (app Flutter) dont la
-> Stack tire ses versions. **Autorité = architecture/PRD → Dart `^3.12.2`.**
+> Stack tire ses versions. **Autorité : la contrainte SDK des paquets, Dart `^3.13.0`.**
 
 ## Deux voies du gate
 

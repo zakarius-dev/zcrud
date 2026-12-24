@@ -3,6 +3,13 @@
 Toutes les modifications notables de `zcrud_mindmap` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.0.0 — 2026-12-24
+
+### Rupture
+
+- Dart 3.13 (Flutter 3.47) devient le minimum.
+- Le paquet se dessine avec `package:material_ui` : l'application doit y être passée aussi. Sous l'ancien `MaterialApp`, ses widgets ne trouvent ni thème, ni `Material`, ni localisations.
+
 ## 3.37.0 — 2026-08-30
 
 ### Ajouté

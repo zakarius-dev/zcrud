@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_chat_firestore` sont documentées
 dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.0.0 — 2026-12-24
+
+### Rupture
+
+- Dart 3.13 (Flutter 3.47) devient le minimum. `cloud_firestore` passe à `^7.3.0`, donc Firebase génération 5 (Android minSdk 24, iOS 15).
+
 ## 3.61.0 — 2026-10-25
 
 ### Adaptation

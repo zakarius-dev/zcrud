@@ -36,8 +36,8 @@ grille `SfDataGrid` (→ `zcrud_list`), des flashcards/mindmaps (→
 
 ## Installation {#installation}
 
-Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
+Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir [Consommer zcrud en dépendances git](../../docs/private-git-consumption.md)
 pour la recette d'épinglage par tag et de `dependency_overrides`.
 
 L'application hôte utilise `package:material_ui`, le Material publié hors du SDK :

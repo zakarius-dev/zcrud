@@ -22,7 +22,12 @@ consommateur qui ne l'importe pas ne tire aucune dépendance Syncfusion.
 - Pour rendre les tableaux de `DynamicList` (ou de `zcrud_screen` en layout
   tableau) avec la grille de données Syncfusion, avec persistance de scroll et
   de sélection au rebuild.
-- Pour les capacités tabulaires riches, toutes opt-in : pagination automatique
+- Pour ce qu'elle fait d'elle-même : colonne d'actions large de ce qu'il faut et
+  figée en fin de grille tant qu'elle tient dans la moitié de la largeur
+  (`freezeActionsColumn`), actions repliées en un bouton quand elles ne tiennent
+  pas, fond des lignes teintées, en-têtes triables au clic et au clavier dès que
+  l'appelant écoute le tri.
+- Pour ses capacités à déclarer : pagination automatique
   au scroll (`onLoadMore`), pager numéroté (`rowsPerPage`), copie de cellule
   au long-press, actions révélées au swipe, en-têtes empilés
   (`stackedHeaders`), dimensionnement par colonne (`columnSizing`),

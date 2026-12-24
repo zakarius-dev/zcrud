@@ -2,6 +2,12 @@
 
 All notable changes to `zcrud_geo_location` are documented in this file.
 
+## 4.0.0 — 2026-12-24
+
+### Rupture
+
+- Dart 3.13 (Flutter 3.47) devient le minimum. `geolocator` passe à `^14.2.0`, qui demande `win32` 6.
+
 ## 0.81.0
 
 Initial release (G10 — CR geo parité legacy 2026-08-11).

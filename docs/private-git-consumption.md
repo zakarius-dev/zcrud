@@ -1,21 +1,23 @@
-# Consommation privée des packages zcrud via dépendances git
+# Consommer les packages zcrud en dépendances git
 
-Les packages zcrud sont distribués **en privé** depuis ce monorepo GitHub
-(`zakarius-dev/zcrud`) — **pas** sur pub.dev. Les apps consommatrices (DODLP,
+Les packages zcrud sont distribués depuis ce monorepo GitHub
+(`zakarius-dev/zcrud`), **pas** sur pub.dev. Les apps consommatrices (DODLP,
 lex_douane, …) les référencent via des **dépendances git** épinglées sur un tag.
 
 > Artifact Registry ne propose pas de format Dart/pub natif ; les dépendances git
-> sont l'option privée sans infrastructure ni coût.
+> ne demandent ni infrastructure ni coût.
 
 ## Prérequis
 
-L'environnement qui fait `dart pub get` (poste dev **et** CI) doit avoir accès au
-repo privé `zakarius-dev/zcrud` :
+L'environnement qui fait `dart pub get` (poste dev **et** CI) doit pouvoir lire
+`zakarius-dev/zcrud`. Le dépôt est public :
 
-- **SSH** (recommandé) : clé SSH ajoutée à GitHub → utiliser l'URL
-  `git@github.com:zakarius-dev/zcrud.git`.
-- **HTTPS + token** : un Personal Access Token avec accès `repo` →
-  `https://<TOKEN>@github.com/zakarius-dev/zcrud.git` (ne jamais committer le token).
+- **SSH**, la forme des blocs ci-dessous : `git@github.com:zakarius-dev/zcrud.git`.
+  Demande une clé SSH enregistrée sur GitHub, même pour un dépôt public.
+- **HTTPS** : `https://github.com/zakarius-dev/zcrud.git`, sans clé ni jeton.
+
+Prenez la même forme sur toutes les lignes. Ne mettez jamais de jeton dans une URL
+committée.
 
 ### Planchers
 
@@ -36,9 +38,31 @@ copies ci-dessous. Montage vérifié : application d'essai portant
 les deux (et `zcrud_geo_location`), APK `arm64` en debug et en release, Gradle 9.3.1,
 Android Gradle Plugin 9.1.1, Kotlin 2.4.20, JDK 21. Jamais lancée sur un appareil.
 
+### Lignes à accorder avec votre application
+
+Déclarées aussi par votre application, ces dépendances doivent admettre la version
+des paquets que vous prenez :
+
+| Dépendance | Version | Prise par |
+|---|---|---|
+| `material_ui` | `^1.14.0` | tout paquet d'interface |
+| `firebase_core`, `cloud_firestore` | `^5.3.0`, `^7.3.0` | `zcrud_firestore`, `zcrud_chat_firestore` ; toute la famille Firebase monte ensemble |
+| `syncfusion_*` | `^36.1.30`, la même pour toutes vos lignes | `zcrud_list`, `zcrud_export`, `zcrud_export_pdf`, `zcrud_chat_syncfusion` |
+| `flutter_riverpod` | `^3.5.0` | `zcrud_riverpod` |
+| `google_maps_flutter` | `^2.20.1` | `zcrud_geo`, donc `zcrud_get` |
+| `file_picker`, `image_cropper`, `open_file` | `^13.6.3`, `^14.1.0`, `^4.0.0` | `zcrud_media` |
+| `geolocator` ; `pinput` ; `printing` ; `get_it` | `^14.2.0` ; `^7.0.0` ; `^6.0.0` ; `^9.3.0` | `zcrud_geo_location` ; `zcrud_field_extras` ; `zcrud_export_ui` ; `zcrud_get` |
+
+Deux désaccords **ne se voient pas à `pub get`**, seulement à la compilation :
+
+- un `dependency_overrides` qui retient `file_picker` sous la 13 : `zcrud_media` ne
+  compile plus. Ne forcez ni `file_picker`, ni `device_info_plus`, ni `win32` ;
+- `flutter_html` 3.0.0 à côté de `html` 0.15.7 ou plus : déclarez
+  `html: ">=0.15.6 <0.15.7"`.
+
 ## Épinglage
 
-Utiliser un **tag de release** (ex. `v3.63.0`) comme `ref`, jamais `main` (stabilité
+Utiliser un **tag de release** (ex. `v4.0.0`) comme `ref`, jamais `main` (stabilité
 et reproductibilité). Le versionnage se fait **par tag git**, pas par contrainte
 `^0.4.5`.
 
@@ -50,7 +74,7 @@ et reproductibilité). Le versionnage se fait **par tag git**, pas par contraint
 > `dependency_overrides` est **obligatoire**. Détail ci-dessous.
 
 ⚠️ **Règle importante** : les dépendances **inter-`zcrud_*`** du monorepo sont des
-contraintes **hosted** (`zcrud_core: ^0.14.0`). Or **pub exige que la SOURCE d'une
+contraintes **hosted** (`zcrud_core: ^4.0.0`). Or **pub exige que la SOURCE d'une
 dépendance soit identique dans tout le graphe** : déclarer `zcrud_core` en `git` côté
 app ne satisfait pas une arête interne qui l'attend en `hosted`. La résolution échoue :
 
@@ -65,30 +89,33 @@ Il faut donc déclarer chaque package `zcrud_*` requis **DEUX FOIS** : dans
 `dependencies:` (pour l'utiliser) **et** dans `dependency_overrides:` (pour imposer la
 source git à tout le graphe).
 
-Exemple vérifié (`pubspec.yaml` de l'app) — `zcrud_flashcard` tire core + markdown +
-export + annotations :
+Exemple complet (`pubspec.yaml` de l'app), pour `zcrud_flashcard` :
 
 ```yaml
 dependencies:
   zcrud_flashcard:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_flashcard }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_flashcard }
   # … les autres packages RÉELLEMENT importés par ton code
 
-# OBLIGATOIRE : impose la source git à TOUTE la fermeture transitive `zcrud_*`.
-# Doit lister les packages transitifs même si tu ne les importes jamais toi-même.
+# OBLIGATOIRE : impose la source git au paquet lui-même et à tout ce qu'il entraîne,
+# même ce que tu n'importes jamais. Voir le tableau « Ce que chaque paquet entraîne ».
 dependency_overrides:
-  zcrud_core:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_core }
   zcrud_annotations:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_annotations }
-  zcrud_themes:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_themes }
-  zcrud_study_kernel:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_study_kernel }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_annotations }
+  zcrud_core:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_core }
+  zcrud_flashcard:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_flashcard }
   zcrud_markdown:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_markdown }
-  zcrud_export:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_export }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_markdown }
+  zcrud_study_kernel:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_study_kernel }
+  flutter_colorpicker:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/flutter_colorpicker }
+  flutter_math_fork:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/flutter_math_fork }
+  flutter_quill:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/flutter_quill }
 ```
 
 ---
@@ -152,89 +179,89 @@ graphe atteint — pas seulement ceux que vous importez.
 ```yaml
 dependency_overrides:
   zcrud_annotations:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_annotations }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_annotations }
   zcrud_chat:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_chat }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_chat }
   zcrud_chat_kernel:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_chat_kernel }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_chat_kernel }
   zcrud_chat_syncfusion:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_chat_syncfusion }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_chat_syncfusion }
   zcrud_chat_study:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_chat_study }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_chat_study }
   zcrud_chat_markdown:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_chat_markdown }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_chat_markdown }
   zcrud_chat_firestore:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_chat_firestore }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_chat_firestore }
   zcrud_chat_material:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_chat_material }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_chat_material }
   zcrud_core:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_core }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_core }
   zcrud_dnd:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_dnd }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_dnd }
   zcrud_document:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_document }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_document }
   zcrud_exam:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_exam }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_exam }
   zcrud_export:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_export }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_export }
   zcrud_export_pdf:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_export_pdf }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_export_pdf }
   zcrud_export_ui:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_export_ui }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_export_ui }
   zcrud_field_extras:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_field_extras }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_field_extras }
   zcrud_firestore:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_firestore }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_firestore }
   zcrud_flashcard:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_flashcard }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_flashcard }
   zcrud_generator:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_generator }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_generator }
   zcrud_geo:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_geo }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_geo }
   zcrud_geo_location:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_geo_location }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_geo_location }
   zcrud_get:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_get }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_get }
   zcrud_html:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_html }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_html }
   zcrud_intl:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_intl }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_intl }
   zcrud_list:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_list }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_list }
   zcrud_markdown:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_markdown }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_markdown }
   zcrud_media:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_media }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_media }
   zcrud_menu:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_menu }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_menu }
   zcrud_mindmap:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_mindmap }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_mindmap }
   zcrud_navigation:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_navigation }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_navigation }
   zcrud_note:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_note }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_note }
   zcrud_provider:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_provider }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_provider }
   zcrud_reorder:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_reorder }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_reorder }
   zcrud_responsive:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_responsive }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_responsive }
   zcrud_riverpod:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_riverpod }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_riverpod }
   zcrud_screen:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_screen }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_screen }
   zcrud_select:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_select }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_select }
   zcrud_session:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_session }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_session }
   zcrud_study:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_study }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_study }
   zcrud_themes:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_themes }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_themes }
   zcrud_study_kernel:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_study_kernel }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_study_kernel }
   zcrud_ui_kit:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: packages/zcrud_ui_kit }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_ui_kit }
 ```
 
 ### Où placer le bloc — deux cas, à ne pas confondre (CR-LEX-5)
@@ -265,25 +292,63 @@ bien tous les membres.
 La sortie de fond (supprimer la duplication entre apps mono-package) serait de publier les
 packages sur un registre privé ; non retenu à ce jour (cf. en-tête de ce document).
 
-### Graphe de dépendances (à déclarer selon ce qu'on utilise)
+### Ce que chaque paquet entraîne
 
-Tout dépend de `zcrud_core` (puits du graphe). Arêtes utiles :
+Pour chaque paquet que vous importez, posez en override le paquet lui-même et toute sa
+ligne. Rien de plus : un override est une arête directe (piège 2), un paquet en trop est
+tiré pour rien. Tableau calculé sur les `pubspec.yaml`, vérifié par gate.
 
-| Package | Dépend de (`zcrud_*`) |
-|---|---|
-| `zcrud_core` | — |
-| `zcrud_annotations` | zcrud_core |
-| `zcrud_generator` (dev) | zcrud_core, zcrud_annotations |
-| `zcrud_markdown`, `zcrud_list`, `zcrud_firestore`, `zcrud_geo`, `zcrud_intl`, `zcrud_export`, `zcrud_riverpod`, `zcrud_get`, `zcrud_provider` | zcrud_core |
-| `zcrud_mindmap` | zcrud_core, zcrud_markdown |
-| `zcrud_flashcard` | zcrud_core, zcrud_markdown, zcrud_export, zcrud_annotations |
+| Paquet | Paquets `zcrud_*` entraînés, sans leur préfixe | Copies de `third_party/` |
+|---|---|---|
+| `zcrud_annotations` | core | — |
+| `zcrud_chat` | chat_kernel, core | — |
+| `zcrud_chat_firestore` | annotations, chat_kernel, core, firestore, study_kernel | — |
+| `zcrud_chat_kernel` | core | — |
+| `zcrud_chat_markdown` | chat, chat_kernel, core, markdown | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_chat_material` | chat, chat_kernel, core | — |
+| `zcrud_chat_study` | annotations, chat_kernel, core, exam, flashcard, markdown, menu, mindmap, responsive, session, study, study_kernel, ui_kit | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_chat_syncfusion` | chat, chat_kernel, core | — |
+| `zcrud_core` | — | — |
+| `zcrud_dnd` | core | irondash_engine_context, super_native_extensions |
+| `zcrud_document` | annotations, core, study_kernel | — |
+| `zcrud_exam` | annotations, core | — |
+| `zcrud_export` | core, export_pdf | — |
+| `zcrud_export_pdf` | core | — |
+| `zcrud_export_ui` | core, export, export_pdf | flutter_math_fork |
+| `zcrud_field_extras` | core | — |
+| `zcrud_firestore` | annotations, core, study_kernel | — |
+| `zcrud_flashcard` | annotations, core, markdown, study_kernel | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_generator` | annotations, core | — |
+| `zcrud_geo` | core | — |
+| `zcrud_geo_location` | core, geo | — |
+| `zcrud_get` | annotations, core, geo, intl, markdown, navigation, responsive, study_kernel, ui_kit | flutter_colorpicker, flutter_math_fork, flutter_quill, get, intl_phone_number_input |
+| `zcrud_html` | core | flutter_colorpicker, flutter_quill |
+| `zcrud_intl` | core | intl_phone_number_input |
+| `zcrud_list` | core, ui_kit | — |
+| `zcrud_markdown` | core | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_media` | core | video_thumbnail |
+| `zcrud_menu` | core | — |
+| `zcrud_mindmap` | core, markdown | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_navigation` | core, responsive | — |
+| `zcrud_note` | annotations, core, markdown | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_provider` | core | — |
+| `zcrud_reorder` | core, responsive | reorderable_grid_view |
+| `zcrud_responsive` | core | — |
+| `zcrud_riverpod` | annotations, core, study_kernel | — |
+| `zcrud_screen` | core, menu, navigation, responsive, ui_kit | — |
+| `zcrud_select` | core | awesome_select |
+| `zcrud_session` | annotations, core, flashcard, markdown, study_kernel, ui_kit | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_study` | annotations, core, exam, flashcard, markdown, menu, mindmap, responsive, session, study_kernel, ui_kit | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_study_kernel` | annotations, core | — |
+| `zcrud_themes` | annotations, core, flashcard, markdown, session, study_kernel, ui_kit | flutter_colorpicker, flutter_math_fork, flutter_quill |
+| `zcrud_ui_kit` | core | — |
 
 ### ⚠️ Les packages d'ENTITÉ ne sont tirés par AUCUN binding (CR-IFFD-9)
 
 Les entités study concrètes — **`zcrud_document`** (`ZStudyDocument`), **`zcrud_note`**
-(`ZSmartNote`), **`zcrud_exam`** (`ZExam`) — ne sont dépendues par **aucun** package du
-graphe : ni par les bindings (`zcrud_riverpod`/`zcrud_get`/`zcrud_provider`), ni par
-`zcrud_flashcard`, ni par `zcrud_study_kernel`.
+(`ZSmartNote`), **`zcrud_exam`** (`ZExam`) — ne sont tirées ni par les bindings
+(`zcrud_riverpod`/`zcrud_get`/`zcrud_provider`), ni par `zcrud_flashcard`, ni par
+`zcrud_study_kernel`. Seul `zcrud_study` en tire une, `zcrud_exam`.
 
 **C'est un invariant d'architecture délibéré (AD-24), pas un oubli.** Le binding générique
 reste **thin** : il expose les seams et fabriques (`zStudyRepositoryProvider<T>`,
@@ -335,25 +400,25 @@ tranche.
 ```yaml
 dependency_overrides:
   awesome_select:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/awesome_select }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/awesome_select }
   flutter_colorpicker:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/flutter_colorpicker }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/flutter_colorpicker }
   flutter_math_fork:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/flutter_math_fork }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/flutter_math_fork }
   flutter_quill:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/flutter_quill }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/flutter_quill }
   get:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/get }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/get }
   intl_phone_number_input:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/intl_phone_number_input }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/intl_phone_number_input }
   irondash_engine_context:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/irondash_engine_context }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/irondash_engine_context }
   reorderable_grid_view:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/reorderable_grid_view }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/reorderable_grid_view }
   super_native_extensions:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/super_native_extensions }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/super_native_extensions }
   video_thumbnail:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/video_thumbnail }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: third_party/video_thumbnail }
 ```
 
 **Un oubli échoue à `pub get`.** Les paquets exigent une version suffixée
@@ -374,7 +439,7 @@ la copie, donc au nouveau Material.
 
 ## Riverpod 3 — deux pièges au câblage des seams
 
-Depuis `v0.3.0`, `zcrud_riverpod` est en **Riverpod 3.3.x**. Deux comportements
+`zcrud_riverpod` demande **Riverpod 3.5** au moins. Deux comportements
 surprennent au premier branchement :
 
 **1. Les exceptions de provider sont ENCAPSULÉES.** Un seam non surchargé

@@ -31,8 +31,8 @@ tirerait `analyzer`/`build` dans votre application.
 
 ## Installation {#installation}
 
-Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
+Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir [Consommer zcrud en dépendances git](../../docs/private-git-consumption.md)
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`. Déclarez-le en `dev_dependency`, aux côtés de
 `build_runner`.
@@ -43,13 +43,18 @@ les arêtes inter-`zcrud_*`. Déclarez-le en `dev_dependency`, aux côtés de
 # pubspec.yaml
 dev_dependencies:
   build_runner: ^2.5.0
-  zcrud_generator: ^0.1.0
+  zcrud_generator:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_generator }
 ```
 
 ```bash
 # Régénère les compagnons *.g.dart :
 dart run build_runner build --delete-conflicting-outputs
 ```
+
+Excluez `**/*.g.dart` de l'analyse de votre application (`analyzer: exclude:` dans
+`analysis_options.yaml`) : le fichier généré porte toutes les fonctions de lecture, et
+l'analyseur signale celles que votre modèle n'emploie pas.
 
 ## Concepts clés {#concepts-cles}
 

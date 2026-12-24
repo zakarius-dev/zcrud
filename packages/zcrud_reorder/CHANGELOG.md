@@ -3,6 +3,13 @@
 Toutes les modifications notables de `zcrud_reorder` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.0.0 — 2026-12-24
+
+### Rupture
+
+- Dart 3.13 (Flutter 3.47) devient le minimum.
+- `reorderable_grid_view` vient de la copie corrigée du dépôt (`third_party/`) : l'application pose son override (`docs/private-git-consumption.md`), sinon `pub get` échoue.
+
 ## 3.19.0 — 2026-08-24
 
 ### Modifié

@@ -32,7 +32,7 @@ image/vidéo, filet horizontal), un habillage de champ (chrome carte, plein
 
 - Pour un champ texte simple : `EditionFieldType.text` du cœur suffit, sans
   tirer Quill.
-- Pour une édition HTML **WYSIWYG** native (WebView) : c'est le rôle de
+- Pour des contenus HTML existants à conserver tels quels : c'est le rôle de
   `zcrud_html`, une voie exclusive de celle-ci — les deux paquets ne
   s'utilisent jamais ensemble sur le même champ.
 

@@ -45,7 +45,7 @@ Les liens ci-dessous pointent vers la fiche dédiée de chaque paquet (gabarit d
 | Paquet | Rôle |
 |---|---|
 | [`zcrud_markdown`](./zcrud_markdown.md) | Édition/lecture Markdown riche (Quill) avec `ZCodec` pluggable et embeds LaTeX/tableaux. |
-| [`zcrud_html`](./zcrud_html.md) | Champ HTML riche via WebView à contrôleur isolé — exclusif de `zcrud_markdown`. |
+| [`zcrud_html`](./zcrud_html.md) | Champ HTML riche, édition et lecture natives — exclusif de `zcrud_markdown`. |
 
 ## Étude {#etude}
 
