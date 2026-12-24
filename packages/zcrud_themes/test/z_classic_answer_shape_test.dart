@@ -1,6 +1,7 @@
 @TestOn('vm')
 library;
 
+import 'package:flutter_test/flutter_test.dart';
 // LES FORMES DE LA SURFACE DE SAISIE, mesurées au RENDU.
 //
 // Trois formes sont posées par le thème (tuile, contrôles côte à côte,
@@ -19,7 +20,6 @@ library;
 // paramètre : une absence mesurée sur un sujet inatteignable ne mesure rien.
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart'
     show
         ZAnswerActionsLayout,

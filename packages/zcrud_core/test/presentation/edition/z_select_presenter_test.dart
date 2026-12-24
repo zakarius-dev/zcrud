@@ -1,8 +1,8 @@
 // AD-48 — Seam `ZSelectPresenter` : DÉLÉGATION des familles `select`/`relation`
 // au présentateur injecté au scope (via DTO NEUTRE `ZSelectPresentation`, jamais
 // le controller — AD-2) ; défaut `null` → rendu natif STRICTEMENT conservé.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Présentateur ESPION : capture les présentations reçues et rend un marqueur.

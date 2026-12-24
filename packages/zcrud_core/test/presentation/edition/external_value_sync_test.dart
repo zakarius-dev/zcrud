@@ -5,8 +5,8 @@
 //       curseur ET texte en cours PRÉSERVÉS INTACTS — AUCUN write-back (la
 //       réflexion différée à la perte de focus est acceptable ; le clobber
 //       pendant le focus est INTERDIT). Voisins jamais touchés.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '_reference_form.dart';
 

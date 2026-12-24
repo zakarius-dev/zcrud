@@ -1,8 +1,8 @@
 // AC4/AC7/AC8/AC9/AC10 — ZCurrencyField : sélection → tranche (code / ZMoney),
 // catalogue injecté, défensif, SM-1 (contrôleur non recréé + focus), anti-fuite,
 // thème/RTL/a11y opérable (helpers AI-E10-1).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_intl/zcrud_intl.dart';
 

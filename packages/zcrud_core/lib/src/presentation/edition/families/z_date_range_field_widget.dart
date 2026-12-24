@@ -28,8 +28,8 @@
 /// bornes paresseuses `firstDate`/`lastDate` évaluées au tap — invariant AD-2).
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart' show SemanticsService;
+import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/edition/z_condition_evaluator.dart' show ZValueOf;
 import '../../../domain/edition/z_date_range.dart';

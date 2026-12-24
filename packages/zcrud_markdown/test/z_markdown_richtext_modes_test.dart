@@ -12,10 +12,10 @@
 // Le contenu Quill est piloté via son `QuillController` PUBLIC (mêmes membres
 // que les tests E6) — Quill rend via un `RenderEditor` maison (ni `Text` ni
 // `EditableText`), donc `find.text` ne matche pas le contenu du document.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart'
     show ChangeSource, QuillController, QuillEditor, QuillSimpleToolbar;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 

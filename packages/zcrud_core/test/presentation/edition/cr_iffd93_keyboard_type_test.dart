@@ -10,8 +10,8 @@
 //   jamais une exception (AD-10) ;
 // - un rendu MULTI-LIGNE garde le clavier multi-ligne, même face à une
 //   déclaration contraire (la touche retour est nécessaire à la saisie).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 Widget _host(ZFormController c, ZFieldSpec field) => MaterialApp(

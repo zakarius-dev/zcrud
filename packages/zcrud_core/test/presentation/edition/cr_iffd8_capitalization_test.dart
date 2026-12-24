@@ -6,8 +6,8 @@
 // bruts qui feraient fuiter Flutter dans le domaine), et — point clé — de façon
 // DÉTERMINISTE : `TextCapitalization` de Flutter n'est qu'un indice clavier
 // logiciel, il ne couvre ni le collage ni la saisie programmatique.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 ZFormController _controller(Map<String, Object?> values) => ZFormController(

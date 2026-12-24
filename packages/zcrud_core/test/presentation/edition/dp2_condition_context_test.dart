@@ -5,8 +5,8 @@
 // `persisted` insensible à la saisie sur le champ homonyme, condition de forme
 // `isNotEmpty` réactive, et non-régression SM-1 (frappe hors garde state = 0
 // build structurel).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 Finder _key(String name) => find.byKey(ValueKey<String>(name));

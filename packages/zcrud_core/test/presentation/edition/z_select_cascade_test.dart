@@ -21,8 +21,8 @@
 //  6. cascade sur un `select` **multiple** (la forme majoritaire chez DODLP).
 //
 // Aucun backend : les sources de test vivent DANS le test (AD-1).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Population d'agents « présents à la date » — reproduit

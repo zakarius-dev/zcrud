@@ -8,9 +8,9 @@
 // `Table` provient du framework Flutter (zéro dépendance ajoutée — AD-1).
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 // Import CIBLÉ de l'impl (même package) : le barrel n'exporte pas
 // `ZTableEmbedBuilder`/`kTableInvalidLabel` (isolation AD-1). Un test INTERNE au

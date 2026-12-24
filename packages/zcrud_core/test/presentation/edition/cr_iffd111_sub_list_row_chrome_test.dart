@@ -30,8 +30,8 @@
 // `ZcrudTheme.fieldBorderColor`. Les valeurs sont ÉCRITES EN DUR
 // volontairement : c'est ce qui rend la garde mordante. Un `??` mal replié dans
 // un résolveur les fait rougir par assertion.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _itemFields = <ZFieldSpec>[

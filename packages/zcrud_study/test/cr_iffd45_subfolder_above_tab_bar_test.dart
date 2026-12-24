@@ -23,8 +23,8 @@
 ///   parallèle ferait rougir.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart'
     show ZDisplayStateOwnerMixin, ZcrudScope, ZcrudTheme;
 import 'package:zcrud_study/zcrud_study.dart';

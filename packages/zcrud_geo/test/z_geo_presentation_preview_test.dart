@@ -6,8 +6,8 @@
 // `if (isFullscreen)`) ; `gff:1668,1683` (`onMapTap: isFullscreen &&
 // !_isStylingMode ? _onMapTapped : (_) {}` — tap désarmé hors plein écran,
 // `isInteractive` conservé : le pan/zoom n'est PAS gelé).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';
 

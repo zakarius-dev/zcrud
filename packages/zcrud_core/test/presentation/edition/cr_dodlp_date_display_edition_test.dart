@@ -31,8 +31,8 @@
 // séparateur commun avec `2026-08-09T14:35:00.000`). Une garde écrite avec un
 // formateur qui renverrait « 2026-08-09 » serait VACANTE : elle passerait aussi
 // sans projection.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 // ── Constantes de discrimination ─────────────────────────────────────────────

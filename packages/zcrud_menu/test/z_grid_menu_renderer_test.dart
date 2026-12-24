@@ -11,8 +11,8 @@
 //   * le renderer employé est celui du scope ambiant, y compris pour le geste
 //     contextuel.
 import 'package:flutter/gestures.dart' show kSecondaryButton;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_menu/zcrud_menu.dart';
 
 /// Monte [child] dans une app Material minimale.

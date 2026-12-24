@@ -2,8 +2,8 @@
 // ≥ 30 champs / ≥ 3 sections, dont au moins un champ conditionnel, une section
 // repliable et une ligne de grille multi-colonnes. Taper 100 caractères ne
 // provoque AUCUN build structurel (compteur inchangé) ni perte de focus.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Formulaire composite : 3 sections × 12 champs = 36 (≥ 30). Section 0 est

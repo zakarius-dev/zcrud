@@ -21,8 +21,8 @@
 // **structure** : compte et types de widgets, à l'identique, quand rien n'est
 // déclaré. Sans lui, un canal qui ajouterait silencieusement un nœud à chaque
 // ligne resterait vert.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _itemFields = <ZFieldSpec>[

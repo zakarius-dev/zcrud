@@ -3,8 +3,8 @@
 // (CR-IFFD-96) : sans résolveur, rendu inchangé au pixel ; avec résolveur,
 // la couleur appliquée est NORMALISÉE (`zReadableTintOn`, plancher non-texte
 // WCAG §1.4.11) contre la surface du champ.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const ZFieldSpec _field = ZFieldSpec(

@@ -8,8 +8,8 @@
 //     et menu) et les DEUX vues (vivants et corbeille) ;
 //   * une action inerte en menu porte son motif et n'est pas invocable ;
 //   * sans résolveur déclaré, le comportement est strictement inchangé.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';
 

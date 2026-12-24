@@ -4,8 +4,8 @@
 // SANS suppression dure ; restore ré-inclut ; suppression EN LOT sur sélection ;
 // `Left(ZServerFailure)` → onFailure, 0 throw. Wiring via `DynamicList` (layout
 // `builder`, SM-5) : tap sur l'action delete appelle le port.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 class _FakeEntity extends ZEntity {

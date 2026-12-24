@@ -11,9 +11,9 @@
 //      déclaré qui gagne. C'est la règle, et elle est gardée ici, pas seulement
 //      écrite.
 //   4. ROBUSTESSE (AD-10) — un rendu déclaré qui LÈVE ne casse pas le document.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 // Import CIBLÉ de l'impl (même package) : la constante du socle n'est pas
 // publique (isolation AD-1).

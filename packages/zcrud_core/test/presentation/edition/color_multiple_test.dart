@@ -6,8 +6,8 @@
 //  (c) parent multi-champ à valeur corrompue survit (autres champs rendus) ;
 //  (d) non-régression : le mode par défaut (mono) émet un `int`, pas une List ;
 //  (e) a11y ≥ 48 dp + Semantics sur les swatches.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 ZFormController _controller(

@@ -3,8 +3,8 @@
 // discriminant le repli `type.name` est bit-à-bit inchangé (contre-témoin) ;
 // la MÊME mécanique sert la famille `custom` (registryOrFallback) ; un
 // discriminant non enregistré retombe sur `type.name` (défensif AD-10).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 class _Host extends StatelessWidget {

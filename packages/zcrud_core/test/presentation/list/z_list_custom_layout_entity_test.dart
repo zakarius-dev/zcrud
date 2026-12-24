@@ -20,8 +20,8 @@
 //    entière n'a pas de tuile à recevoir) ;
 // 7. constructeur : ni `customView` ni `entityView` ⇒ assertion (la variante
 //    ne peut pas être muette).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 class _Person extends ZEntity {

@@ -22,9 +22,9 @@ library;
 
 import 'dart:ui' show Tristate;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart' show SemanticsNode;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudScope, ZcrudTheme;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart' show ZSrsConfig;
 import 'package:zcrud_session/zcrud_session.dart';

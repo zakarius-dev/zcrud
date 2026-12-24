@@ -16,8 +16,8 @@
 // La garde de NON-DÉBORDEMENT (trois libellés longs à 600 dp) vit dans
 // `zcrud_core` (`z_tabbed_list_tab_alignment_test.dart`), là où la barre est
 // mesurable sans le reste de l'écran.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';
 

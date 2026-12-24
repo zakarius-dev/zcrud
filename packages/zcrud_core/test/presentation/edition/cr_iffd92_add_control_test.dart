@@ -6,8 +6,8 @@
 //  - jetons déclarés : dégradé, rayon, taille, couleur d'icône appliqués —
 //    et le geste d'ajout (dialog) reste intact ;
 //  - fond uni : appliqué quand aucun dégradé ne prime.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _itemFields = <ZFieldSpec>[

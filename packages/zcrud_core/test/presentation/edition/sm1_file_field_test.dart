@@ -2,8 +2,8 @@
 // caractères dans un champ TEXTE ne reconstruit QUE ce champ ; le compteur de
 // build du champ fichier (et des voisins) reste inchangé ; 0 rebuild global
 // (structurel == 1) ; aucun `Form` global monté (AD-2, objectif produit n°1).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 void main() {

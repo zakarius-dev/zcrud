@@ -4,9 +4,9 @@
 // (2) `buildMap` produit une surface neutre rendue sans exception, le SDK
 // `flutter_map` restant confiné à l'adaptateur (aucun type SDK ne fuit dans
 // l'API). Atteint via l'entrée dédiée `package:zcrud_geo/adapters/osm.dart`.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_geo/adapters/osm.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';
 

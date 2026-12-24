@@ -12,8 +12,8 @@
 //
 // Discipline R3 : chaque garde a été prouvée mordante en réinjectant la
 // régression exacte (cf. rapport de story).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 
 Widget _host(Widget child, {double width = 600}) => MaterialApp(

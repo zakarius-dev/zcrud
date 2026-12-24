@@ -25,8 +25,8 @@
 //   TEXT (cœur) 12→788 = 776 dp · devise 24→776 = 752 dp · état 24→776 = 752 dp
 // ⇒ le `Padding(ZcrudTheme.fieldPadding)` rendait ces champs 24 dp plus étroits
 //   que leurs voisins ; APRÈS : 12→788 pour les trois.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_intl/zcrud_intl.dart';
 

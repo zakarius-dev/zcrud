@@ -4,8 +4,8 @@
 // défensif (Future null/erreur → no-op). Aucun backend : sources DANS le test.
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Source dynamique de test : émet une liste fixe.

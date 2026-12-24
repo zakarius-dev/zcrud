@@ -5,8 +5,8 @@
 // Toutes les assertions portent sur les `ZDataRequest` RÉELLEMENT émises vers
 // le dépôt (dépôt enregistreur), pas sur la déclaration : c'est la requête qui
 // décide de ce que l'usager voit.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';
 

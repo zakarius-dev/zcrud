@@ -3,9 +3,9 @@
 // ligne et d'une colonne via les menus, préservation du texte des cellules
 // conservées, bornes min respectées (pas de suppression sous le minimum),
 // round-trip de la structure JSON-safe.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 

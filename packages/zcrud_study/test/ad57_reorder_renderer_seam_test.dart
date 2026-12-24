@@ -8,8 +8,8 @@
 //       paquet de l'écosystème est branchable sans toucher le socle) ;
 //   (2) sans injection, un repli ZÉRO-DÉPENDANCE fonctionne — la capacité n'est
 //       jamais absente.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_responsive/zcrud_responsive.dart';
 import 'package:zcrud_study/zcrud_study.dart';

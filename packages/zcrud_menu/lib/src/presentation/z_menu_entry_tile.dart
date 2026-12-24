@@ -17,8 +17,8 @@ library;
 
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 
 import '../domain/z_menu_entry.dart';

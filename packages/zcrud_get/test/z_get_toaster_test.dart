@@ -9,9 +9,9 @@
 // `elapsedInSeconds >= 0.0`, on (1) pompe une frame nue AVANT la frame temporisée
 // (démarre l'animation à t=0), puis (2) referme le snackbar et `pumpAndSettle`
 // en fin de test (dispose propre du ticker).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_get/zcrud_get.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart';

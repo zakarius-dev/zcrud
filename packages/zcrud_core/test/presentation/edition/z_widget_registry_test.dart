@@ -3,8 +3,8 @@
 // registre / avec un `kind` non enregistré ; (c) un widget de DÉMO (faux `kind`,
 // défini DANS le test — le cœur ne le connaît pas) est rendu par le dispatcher,
 // lit `value` et écrit la tranche via `onChanged`, sans aucune exception.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Widget de DÉMO servi via le registre (prouve le seam) — le cœur `zcrud_core`

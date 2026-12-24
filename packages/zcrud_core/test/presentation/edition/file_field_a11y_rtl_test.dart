@@ -1,6 +1,6 @@
 // AC11/AC12 (E3-3c) — a11y (Semantics + cibles ≥ 48 dp) et RTL du champ fichier.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../../support/fake_file_picker.dart';

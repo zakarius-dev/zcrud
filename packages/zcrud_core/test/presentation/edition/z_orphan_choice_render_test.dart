@@ -18,8 +18,8 @@
 // attendu est donc `'Option unavailable'` (cf. `_family_form.dart`).
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Libellé l10n `en` d'une valeur orpheline (table intégrée, sans delegate).

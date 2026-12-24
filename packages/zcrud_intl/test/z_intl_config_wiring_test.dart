@@ -2,8 +2,8 @@
 // (défaut national surchargeable) + intégration adresse (région → sélecteur
 // d'état si subdivisions). Rétro-compat E11a-2 STRICTE : config == null → chemins
 // et rendu identiques.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_intl/zcrud_intl.dart';
 

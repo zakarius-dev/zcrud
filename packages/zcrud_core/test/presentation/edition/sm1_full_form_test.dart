@@ -12,8 +12,8 @@
 // curseur ; on saisit donc une chaîne CUMULATIVE (substring 0..i) pour simuler
 // une frappe incrémentale et prouver « zéro perte de curseur » côté NOTRE code
 // (aucune ré-injection `.text=`).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '_reference_form.dart';
 

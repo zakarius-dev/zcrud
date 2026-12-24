@@ -25,8 +25,8 @@
 /// descendante de la barre (c'est CR-IFFD-41 qui le mesure).
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 
 import 'support/suf3_harness.dart';

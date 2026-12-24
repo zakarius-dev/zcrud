@@ -16,8 +16,8 @@
 //    ⇒ rendu dégradé DÉFINI et VISIBLE, jamais une exception, jamais un champ
 //    bloqué sans issue ;
 //  - les références non résolues sont PRÉSERVÉES dans la tranche à l'écriture.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../../support/fake_app_file_resolver.dart';

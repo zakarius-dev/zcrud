@@ -3,8 +3,8 @@
 // même si la map porte un bloc `extension` de partage (aucune activation
 // implicite, AD-10). Complété par graph_proof (delta = 0, orchestrateur).
 // Runner R14.
-import 'package:zcrud_core/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zcrud_core/domain.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 import 'package:zcrud_study_kernel/zcrud_study_kernel.dart';
 

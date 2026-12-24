@@ -3,10 +3,10 @@
 // `latexBlock` (MathStyle.display), builder câblé en édition ET lecture,
 // insertion via bascule, pré-remplissage de la bascule à l'édition, rétro-compat
 // de l'embed `latex` inline (INCHANGÉ), défensif (AD-10).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 

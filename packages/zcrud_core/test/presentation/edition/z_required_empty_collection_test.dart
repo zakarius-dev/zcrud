@@ -14,8 +14,8 @@
 //  - `false`, `0`, `'0'` restent des valeurs PRÉSENTES (règle déjà en vigueur
 //    dans le dépôt pour l'affichage — une seule règle, pas deux) ;
 //  - une collection NON vide passe.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 ZFieldSpec _required(String name, EditionFieldType type,

@@ -2,8 +2,8 @@
 // `inputFormatters` PURS (`FilteringTextInputFormatter`) qui FILTRENT la saisie
 // non numérique (aucun caractère non-numérique transitoire), en plus du parsing
 // typé défensif de la tranche.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 ZFormController _controller(String name) => ZFormController(

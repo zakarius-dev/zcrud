@@ -5,8 +5,8 @@
 //
 // C'est le défaut AD-2 que ce socle existe pour éliminer — dans l'un de ses
 // propres widgets.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_mindmap/zcrud_mindmap.dart';
 
 Widget _app(Widget child) => MaterialApp(

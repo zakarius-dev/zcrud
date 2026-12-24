@@ -14,8 +14,8 @@
 /// une raison qui n'est pas la sienne (chemin, refactor, paquet absent).
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Les 7 teintes attendues, dans l'ordre — table FIGÉE.

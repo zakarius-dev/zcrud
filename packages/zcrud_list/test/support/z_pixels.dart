@@ -1,8 +1,8 @@
 import 'dart:ui' as ui;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Couleur **réellement peinte** à droite du texte [text], dans la même ligne :
 /// le fond de la ligne, et non une propriété de widget.

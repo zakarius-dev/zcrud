@@ -22,8 +22,8 @@
 // L'import `material` est celui du TEST : il fournit le `TextField` qui a levé
 // et l'hôte qui lui manquait. Le paquet mesuré, lui, n'en importe rien.
 import 'package:flutter/gestures.dart' show kLongPressTimeout;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_responsive/zcrud_responsive.dart';
 

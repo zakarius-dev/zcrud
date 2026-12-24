@@ -2,8 +2,8 @@
 // et DISTINCTS (`loading`/`empty`/`noResults`/`error`). `empty` ≠ `noResults`
 // (clés + textes distincts) ; `loading` et `error` portent `liveRegion: true`.
 // Aucun import `zcrud_list`/Syncfusion (SM-5).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _fields = [ZFieldSpec(name: 'name', type: EditionFieldType.text)];

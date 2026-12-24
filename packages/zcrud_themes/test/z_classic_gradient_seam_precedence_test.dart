@@ -1,5 +1,6 @@
 library;
 
+import 'package:flutter_test/flutter_test.dart';
 // PRÉCÉDENCE `seam > jeton` sur les dégradés par type de carte.
 //
 // Le jeton `ZcrudTheme.flashcardTypeGradients` que le thème pose est un REPLI :
@@ -18,7 +19,6 @@ library;
 // verte pour rien.
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_themes/zcrud_themes.dart';

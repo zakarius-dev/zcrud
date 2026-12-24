@@ -8,8 +8,8 @@
 //  - adversariale : montré = permis ET préféré — une préférence `true` ne
 //    peut pas MONTRER une action que l'ACL refuse ;
 //  - jetons : couleurs et taille des actions pilotées par `ZcrudTheme`.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// ACL qui refuse UNIQUEMENT `update` — tout le reste est permis.

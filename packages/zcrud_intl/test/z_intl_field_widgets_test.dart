@@ -1,9 +1,9 @@
 // AC2/AC3/AC4/AC5/AC6/AC7/AC8 — champs intl servis via `ZWidgetRegistry` :
 // édition → tranche NEUTRE (E.164 / code ISO / adresse), catalogue paresseux
 // injecté, défensif, SM-1 (rebuild ciblé + focus), anti-fuite, thème/RTL/a11y.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 // CR-DODLP-PHONE-NATIF : import INTERNE du pont — les gardes pilotent le
 // sélecteur du paquet par des `Key` NEUTRES, sans jamais importer le paquet

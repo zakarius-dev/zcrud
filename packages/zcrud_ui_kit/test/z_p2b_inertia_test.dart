@@ -16,8 +16,8 @@
 /// alors de re-figer l'empreinte, jamais de relâcher la comparaison.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart';
 
 import 'support/z_tree_signature.dart';

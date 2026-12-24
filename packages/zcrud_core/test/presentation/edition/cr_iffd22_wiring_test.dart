@@ -6,8 +6,8 @@
 //    CR-IFFD-18 a sanctionné.
 // 2. `visible` sous `ZStepperEdition` : non appliquée. Le stepper est le seul
 //    écrivain de `visibleFields` ; la limite est SIGNALÉE plutôt que masquée.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 Widget _app(ZFormController c, List<ZFieldSpec> fields) => MaterialApp(

@@ -25,8 +25,8 @@
 /// (`ZcrudTheme`/`Theme`), zéro couleur codée en dur, cibles ≥ 48 dp au dialogue.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Clé/type Delta de l'embed image — op `{"insert": {"image": "<source>"}}`.

@@ -23,10 +23,10 @@ library;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_export/zcrud_export.dart';
 
 /// Rasteriseur LaTeX concret : rend une formule hors écran en PNG.

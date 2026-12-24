@@ -6,8 +6,8 @@
 /// test ci-dessous nomme donc ce qui doit **rester possible** pour l'apprenant.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/domain.dart' show ZDomainFailure;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart'
     show ZFlashcard, ZFlashcardType;

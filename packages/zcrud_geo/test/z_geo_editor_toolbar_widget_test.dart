@@ -2,8 +2,8 @@
 // `ZGeoFieldWidget` : rendu conditionnel gated par toggles, actions câblées
 // (undo/clear/ma-position/type-carte), options carte neutres plombées à
 // l'adaptateur, rétro-compat (pas de barre si null), SM-1, readOnly, RTL/thème.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';
 

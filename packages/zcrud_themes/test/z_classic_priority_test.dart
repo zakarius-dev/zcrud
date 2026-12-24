@@ -1,5 +1,6 @@
 library;
 
+import 'package:flutter_test/flutter_test.dart';
 // PRIORITÉ paramètre > jeton > référence, prouvée sur le champ
 // `signaturePalette` — le seul des trois maillons à être observable de bout en
 // bout depuis ce paquet (la chaîne complète vit dans `zResolveGradient`).
@@ -10,7 +11,6 @@ library;
 // les trois niveaux rendent par hasard la même chose — et ne mesurerait rien.
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_themes/zcrud_themes.dart';
 

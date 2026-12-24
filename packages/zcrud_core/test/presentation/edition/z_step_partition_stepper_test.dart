@@ -14,8 +14,8 @@
 /// le 1:1 que G1 réclamait.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Déclaration **plate**, façon DODLP — l'ordre de déclaration entrelace

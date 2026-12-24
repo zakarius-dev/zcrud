@@ -3,8 +3,8 @@
 // subItemsFormFieldsBuilder(state).
 //
 // Additionne SANS régresser DP-6 (mode compact/ACL/dialog) ni l'inline E3-3b-2.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _itemFields = <ZFieldSpec>[

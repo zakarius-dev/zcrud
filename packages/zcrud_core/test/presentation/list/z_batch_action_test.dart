@@ -6,9 +6,9 @@
 // test prouve qu'après mutation de la source (suppression + décalage de
 // positions), le lot vise les BONS `id`, jamais un item réoccupant une position
 // (RISQUE N°1). Aucun Syncfusion : pur cœur (SM-5).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 // `Left`/`Right`/`Unit`/`unit`/`Either` sont re-exportés par le barrel
 // `zcrud_core` (domain.dart) — pas d'import `dartz` direct (unnecessary_import).
 import 'package:zcrud_core/zcrud_core.dart';

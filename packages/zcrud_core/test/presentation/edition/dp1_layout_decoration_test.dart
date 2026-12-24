@@ -1,8 +1,8 @@
 // DP-1 (parité DODLP B1 + B2 + M2) : variante `large` en Card, `minLines`/
 // `maxLines` réellement lus, fabrique `ZcrudTheme.inputDecoration` dérivée de
 // tokens + override app effectivement consommé. AD-2/SM-1 non régressé (large).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Pompe un unique [ZFieldWidget] lié à un [ZFormController] jetable.

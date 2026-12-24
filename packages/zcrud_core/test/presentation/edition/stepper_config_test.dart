@@ -1,8 +1,8 @@
 // DP-9 (AC1, AC2, AC3, AC7) — `ZStepperConfig` + enums + presets ; `ZEditionStep`
 // enrichi (icon/subtitle) : construction `const`, égalité/hashCode/copyWith,
 // additivité (les descripteurs restent constructibles à l'identique).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 void main() {

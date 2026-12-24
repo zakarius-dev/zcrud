@@ -25,9 +25,9 @@
 /// zéro couleur codée en dur.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../data/z_latex_normalize.dart';

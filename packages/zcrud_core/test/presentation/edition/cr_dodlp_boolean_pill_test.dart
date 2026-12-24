@@ -25,9 +25,9 @@
 //    et dans les deux états.
 //  * PRIORITÉ DU REGISTRE (voie B) — dans les DEUX sens : builder enregistré ⇒
 //    il gagne ; aucun builder (ou builder d'un AUTRE `kind`) ⇒ natif.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const String _fieldLabel = 'Magasin du bord visité ?';

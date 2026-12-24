@@ -12,9 +12,9 @@
 // sous-chaîne, pas les nœuds). Assert == 1. Falsifiable : réintroduire
 // `label: resolvedLabel` sur le `Semantics(container:true)` ferait apparaître le
 // libellé DEUX fois (== 2) → le test rougit. Aucun changement visuel/fonctionnel.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../../support/fake_file_picker.dart';

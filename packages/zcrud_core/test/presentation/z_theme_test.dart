@@ -1,7 +1,7 @@
 // AC5/AC6 : `ZcrudTheme` (ThemeExtension) résolu via scope > extension >
 // fallback dérivé ; copyWith/lerp ; repli dérivé de ColorScheme (light≠dark).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 ZcrudTheme _custom() => const ZcrudTheme(

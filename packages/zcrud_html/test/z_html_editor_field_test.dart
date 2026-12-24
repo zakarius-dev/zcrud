@@ -5,12 +5,12 @@ library;
 // ignore_for_file: experimental_member_use
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations, DefaultCupertinoLocalizations;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_quill/internal.dart'
     show ClipboardService, ClipboardServiceProvider;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_html/src/data/z_html_document.dart';
 import 'package:zcrud_html/zcrud_html.dart';

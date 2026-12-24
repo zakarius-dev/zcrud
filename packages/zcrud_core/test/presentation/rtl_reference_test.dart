@@ -1,7 +1,7 @@
 // AC7 : RTL — variantes directionnelles ; widget de référence (libellé + thème)
 // rend sous Directionality.rtl ET .ltr ; résolution EdgeInsetsDirectional.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Widget de référence minimal : consomme `label()` ET `ZcrudTheme.of` ; padding

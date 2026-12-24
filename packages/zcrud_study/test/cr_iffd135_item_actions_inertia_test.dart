@@ -9,8 +9,8 @@
 // Les deux signatures figées ci-dessous ont été capturées sur le code ANTÉRIEUR
 // à la factorisation (base v3.45.0, d42529f1d) et sont comparées en ÉGALITÉ
 // STRICTE — jamais `contains`, jamais `<=`.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_menu/zcrud_menu.dart' show ZMenuPanelEntry;
 import 'package:zcrud_study/zcrud_study.dart';
 

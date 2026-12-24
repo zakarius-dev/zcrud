@@ -8,9 +8,9 @@
 //
 // Le format persisté ne change pas d'un octet : ce mode change la LECTURE d'une
 // cellule, pas son stockage. La bascule est donc réversible dans les deux sens.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 
 /// Monte un tableau dont les cellules sont [cells], sous le mode [content].

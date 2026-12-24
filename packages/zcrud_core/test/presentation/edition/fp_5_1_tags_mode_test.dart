@@ -7,8 +7,8 @@
 //    `inline` (aucun sous-champ éditable inline) ni en `compact` ;
 //  - AC-B3 : `inline` (défaut) strictement préservé (config sans displayMode) ;
 //  - a11y/RTL : rendu directionnel sans overflow, cible d'ajout ≥ 48 dp.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _itemFields = <ZFieldSpec>[

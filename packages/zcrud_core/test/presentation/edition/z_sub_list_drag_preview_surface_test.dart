@@ -21,8 +21,8 @@
 //      aucune trace ;
 //  (d) inertie du contrat — une requête qui ne remplit pas le canal le laisse à
 //      `null`, c'est-à-dire à l'identité.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _itemFields = <ZFieldSpec>[

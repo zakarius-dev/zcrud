@@ -7,13 +7,13 @@
 //
 // Pouvoir discriminant (R12) : chaque AC rougit sous l'injection R3 correspondante.
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart';
+import 'package:zcrud_study_kernel/zcrud_study_kernel.dart';
 
 import 'support/z_sources.dart';
-import 'package:zcrud_study_kernel/zcrud_study_kernel.dart';
 
 /// Enveloppe déterministe : `MaterialApp` (thème), direction fixe, `ZcrudScope`
 /// (injection zéro-config AD-15), taille bornée.

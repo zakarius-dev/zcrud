@@ -11,8 +11,8 @@
 //   3. le mode sliver+onglets ne DUPLIQUE pas les slots (un seul `Scaffold`,
 //      un seul FAB, un seul tiroir) — le `NestedScrollView` n'est pas un
 //      `Scaffold` imbriqué.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart';
 
 /// Les trois branches de construction du shell, nommées pour les rapports.

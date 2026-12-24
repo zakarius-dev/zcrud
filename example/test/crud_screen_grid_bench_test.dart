@@ -7,9 +7,9 @@
 // Chaque comportement est joué par de vrais gestes, sur chaque voie de
 // données, et mesuré sur ce qui est à l'écran : position des textes, champ qui
 // a le focus, pixel peint.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_example/demos/erp_demo_data.dart';

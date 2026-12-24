@@ -5,8 +5,8 @@
 // COMPOSE `ZMarkdownReader` de zcrud_markdown TEL QUEL, avec la valeur NEUTRE
 // `note.content` et le codec IDENTITÉ `ZDeltaCodec` — sans transformer le
 // contenu, sans réimplémenter un lecteur, sans exposer un type Quill (AC8).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 import 'package:zcrud_note/zcrud_note.dart';
 

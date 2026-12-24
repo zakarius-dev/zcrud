@@ -50,7 +50,6 @@
 /// production.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart' as ipni;
 // Import d'implémentation DÉLIBÉRÉ et épinglé (`^0.7.5`): le catalogue pays du
 // paquet n'est PAS ré-exporté par son barrel, et sans lui on ne peut pas
@@ -59,6 +58,7 @@ import 'package:intl_phone_number_input/intl_phone_number_input.dart' as ipni;
 // ignore: implementation_imports
 import 'package:intl_phone_number_input/src/models/country_list.dart'
     as ipni_countries;
+import 'package:material_ui/material_ui.dart';
 
 /// Changement émis par le champ de rendu, en termes **neutres** (aucun type du
 /// paquet). [number] est la chaîne telle que le paquet la produit — E.164

@@ -6,8 +6,8 @@
 //   titre vide (et sans icône) ne monte NI chrome, NI padding, NI nœud
 //   sémantique — ses champs seulement ; `collapsible` y est sans effet (pas
 //   de déclencheur : la section reste dépliée).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _fields = <ZFieldSpec>[

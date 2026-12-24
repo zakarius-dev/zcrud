@@ -10,8 +10,8 @@
 // saisie, géométrie libellé-au-dessus-de-la-valeur, hauteur minimale de fiche),
 // jamais un nom de classe : un rendu qui redeviendrait un `TextField` habillé
 // en fiche les ferait rougir.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const ZFieldSpec _editable =

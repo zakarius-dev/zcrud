@@ -9,8 +9,8 @@
 //      (un formulaire sans résolveur d'hôte ne se teinte pas) ;
 //  (c) le profil `legacy` est l'OPT-IN : lui seul allume (a), sans toucher
 //      au seam de l'hôte ni aux jetons posés explicitement.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Dégradé témoin, distinct de toute valeur de référence.

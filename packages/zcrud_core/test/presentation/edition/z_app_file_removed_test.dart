@@ -13,8 +13,8 @@
 //  - un formulaire sans champ fichier rend exactement les mêmes clés
 //    qu'auparavant (contre-témoin) ;
 //  - une transition d'état d'upload n'est PAS un retrait.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../../support/fake_app_file_resolver.dart';

@@ -6,8 +6,8 @@
 //     n'affiche RIEN ; corriger fait DISPARAÎTRE le message ;
 //   - la (dé)validation d'un champ ne reconstruit QUE ce champ (isolation SM-1) ;
 //   - le `validator` mémoïsé a une IDENTITÉ STABLE entre builds (`identical`).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '_reference_form.dart';

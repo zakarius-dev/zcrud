@@ -23,9 +23,9 @@
 /// * ⑧ échelle de texte ×1/×1.5/×2 et RTL.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart' show SemanticsNode;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 

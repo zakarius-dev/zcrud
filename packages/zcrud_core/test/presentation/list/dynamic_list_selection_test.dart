@@ -7,8 +7,8 @@
 // CONTRÔLE NÉGATIF (documenté) : sans le correctif (état dans la vue, recréé à
 // chaque build / keyé par index), la sélection serait remise à zéro au rebuild —
 // ces tests échoueraient.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _fields = [ZFieldSpec(name: 'name', type: EditionFieldType.text)];

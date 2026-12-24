@@ -5,8 +5,8 @@
 /// présentation, mes fichiers inclus).
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 
 import 'support/suf3_harness.dart';

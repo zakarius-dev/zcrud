@@ -21,8 +21,8 @@
 library;
 
 import 'package:flutter/gestures.dart' show kTouchSlop;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_session/zcrud_session.dart';
 
 import 'z_swiper_harness.dart';

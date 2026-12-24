@@ -4,8 +4,8 @@
 // `zcrud_list`/Syncfusion). Fake `ZAcl` refusant `delete` → action `delete`
 // masquée (mode hide) puis grisée (mode disable) ; `ZAllowAllAcl` → toutes
 // présentes ; action custom (sans permission) toujours présente ; a11y Semantics.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 class _FakeEntity extends ZEntity {

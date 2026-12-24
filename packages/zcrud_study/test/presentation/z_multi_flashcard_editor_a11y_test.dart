@@ -1,8 +1,8 @@
 // me-2 — a11y : cibles ≥ 48 dp + canal Semantics (pas seulement le rendu) + pas
 // de double annonce. Leçon su-6 : balayer TOUS les contrôles, pas un échantillon.
 import 'package:dartz/dartz.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/domain.dart'
     show EditionFieldType, Unit, ZFieldSpec, ZResult;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';

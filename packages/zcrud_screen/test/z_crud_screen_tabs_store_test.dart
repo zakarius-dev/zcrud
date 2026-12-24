@@ -28,8 +28,8 @@
 //   (f) la clé de portée est dérivée de l'identité de l'écran ET du jeu
 //       d'onglets : deux écrans ne se marchent pas dessus, et un changement de
 //       jeu d'onglets invalide naturellement l'ancienne préférence.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';
 

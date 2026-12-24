@@ -13,9 +13,9 @@
 // `Image.network`.
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 // Import CIBLÉ de l'impl (même package) : le barrel n'exporte pas les embeds
 // Quill-étendus (`ZMediaEmbedBuilder`/`ZImageEmbed`) — isolation AD-1. Un test

@@ -11,8 +11,8 @@
 // ⚠️ Piège mesuré sur CR-LEX-77 : la surface de test fait 800 dp par défaut, donc
 // un `SizedBox(width: 1400)` y serait ÉCRASÉ et le plafond ne mordrait JAMAIS. On
 // pompe donc une VRAIE fenêtre et on compte les colonnes par ORDONNÉES RÉELLES.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_responsive/zcrud_responsive.dart';
 import 'package:zcrud_study/zcrud_study.dart';

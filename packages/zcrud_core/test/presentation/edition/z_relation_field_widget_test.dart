@@ -4,8 +4,8 @@
 // états défensifs (AD-10). Aucun backend : la source de test vit DANS le test.
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Source de test : émet ce que lui envoie [controller] et ENREGISTRE chaque

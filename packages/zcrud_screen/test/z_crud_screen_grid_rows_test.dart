@@ -22,8 +22,8 @@
 // Aucune grille réelle ici (ce paquet ne dépend pas de `zcrud_list`) : un
 // renderer capteur héberge le déclencheur reçu dans la « cellule » de chaque
 // ligne, comme le ferait le backend.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_menu/zcrud_menu.dart' show ZActionMenu;
 import 'package:zcrud_screen/zcrud_screen.dart';

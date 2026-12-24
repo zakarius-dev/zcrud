@@ -7,13 +7,13 @@
 // (re-tester `orphanTagIds([b],[a])=={b}` serait POWERLESS), NI sur un libellé qui
 // survivrait à une purge incomplète.
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart';
+import 'package:zcrud_study_kernel/zcrud_study_kernel.dart';
 
 import 'support/z_sources.dart';
-import 'package:zcrud_study_kernel/zcrud_study_kernel.dart';
 
 Widget _host(
   Widget child, {

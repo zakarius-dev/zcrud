@@ -7,8 +7,8 @@
 // CR-18 : l'indice STOCKÉ n'était servi qu'au tap. Adopter la surface faisait
 //         donc DISPARAÎTRE de l'écran un contenu que l'hôte affichait toujours,
 //         et en rendait l'obtention payante (plafond AD-36).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_session/zcrud_session.dart';
 

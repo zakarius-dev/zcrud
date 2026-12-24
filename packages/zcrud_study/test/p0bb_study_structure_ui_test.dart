@@ -16,8 +16,8 @@
 // * l'inertie est ABSOLUE : sans `scopeFilter`, `zFilterByScope` rend
 //   l'INSTANCE reçue (`same`, pas `equals`) et la liste de flashcards rend le
 //   MÊME ensemble de cartes.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart'
     show ZReferenceProfile, ZcrudScope, ZcrudTheme;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';

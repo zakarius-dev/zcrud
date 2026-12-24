@@ -15,8 +15,8 @@
 //     seule » resterait cliquable ;
 // (e) `locked` est l'exact équivalent de l'ancien `readOnly: true` ;
 // (f) le titre affiché en `details` est celui de la consultation.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';
 

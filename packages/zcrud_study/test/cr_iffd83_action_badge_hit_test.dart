@@ -10,8 +10,8 @@
 // calculé comme le centre de l'intersection « tuile ∩ nombre », et son
 // appartenance à la pastille est ASSERTÉE, jamais supposée. Une garde qui
 // taperait à côté de la pastille serait verte pour la mauvaise raison.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 

@@ -3,8 +3,8 @@
 // état `loading`/`empty`/`noResults`/`error` n'invoque JAMAIS le renderer ; il
 // n'est appelé que pour `ready` + `ZListDataGridLayout`. Aucun import
 // `zcrud_list`/Syncfusion (le cœur rend états ET vue liste sans backend).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 class _CountingRenderer extends ZListRenderer {

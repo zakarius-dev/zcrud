@@ -12,8 +12,8 @@
 // Les TROIS chemins de grille sont gardés SÉPARÉMENT (eager / virtualisé /
 // réordonnable) : couper le câblage d'un seul doit faire rougir SA garde et elle
 // seule — c'est exactement l'écart « qui ne se verrait qu'à l'usage ».
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 
 /// Mesure lex : `minItemWidth: 220`, plafond `3`. À 1200 dp ⇒ 3 colonnes avec

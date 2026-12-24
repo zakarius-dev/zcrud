@@ -8,8 +8,8 @@
 @TestOn('vm')
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 
 const String _kTitre = 'Notes de la tâche';

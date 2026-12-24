@@ -2,8 +2,8 @@
 // `Directionality(textDirection: rtl)` — aucun overflow, aucune exception, les
 // contrôles restent montés. (AC6b — 0 usage non directionnel — est prouvé par
 // `style_purity_test.dart`.)
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '_family_form.dart';

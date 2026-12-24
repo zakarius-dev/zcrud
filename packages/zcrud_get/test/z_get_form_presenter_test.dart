@@ -3,9 +3,9 @@
 // + `GetMaterialApp` (fournit le Navigator/overlay GetX), un bouton capture un
 // vrai `BuildContext` puis appelle `present(context, …)`. Assertions via l'état
 // global `Get` (isDialogOpen/isBottomSheetOpen) + `find.byType(Dialog)`/find.byKey.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_get/zcrud_get.dart';
 import 'package:zcrud_navigation/zcrud_navigation.dart';
 

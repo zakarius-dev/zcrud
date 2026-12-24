@@ -7,8 +7,8 @@
 // `null` explicite — est autoritaire et n'est jamais remplacée (le
 // discriminant est la présence de la clé, comme la sentinelle du `copyWith`
 // généré). Le générateur reste inchangé.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const List<ZFieldSpec> _fields = <ZFieldSpec>[

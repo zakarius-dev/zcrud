@@ -6,10 +6,10 @@
 //    INTERNE au socle, pas une préférence d'hôte.
 // §2 La hauteur venait du REGISTRE, donc d'un sous-arbre : un formulaire portant
 //    deux éditeurs de hauteurs différentes n'était pas portable.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 

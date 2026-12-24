@@ -6,8 +6,8 @@
 // `_text.text =` ; le seul write-back `_text.value =` est GARDÉ par `!hasFocus`).
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../support/z_sources.dart' as sources;
 import '_reference_form.dart';

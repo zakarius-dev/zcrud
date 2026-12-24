@@ -9,8 +9,8 @@
 // Sonde du CR : le nombre d'`InputDecorator` montés. C'est le widget que
 // Material monte pour la bordure et le libellé flottant — donc la signature
 // exacte d'un « formulaire désactivé » là où une fiche est attendue.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _texte = ZFieldSpec(

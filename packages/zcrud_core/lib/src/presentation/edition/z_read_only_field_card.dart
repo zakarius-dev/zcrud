@@ -60,10 +60,10 @@
 /// gestionnaire d'état, aucune dépendance lourde).
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart'
     show CustomSemanticsAction, SemanticsService;
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/edition/z_read_field_layout.dart';
 // Préfixé : le helper l10n `label(...)` est masqué par le champ `label` de la

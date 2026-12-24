@@ -2,8 +2,8 @@
 // croix d'effacement date, reset select mono, radio en modal, sous-titre rowChips,
 // mapping text→multiline, fallback image, helpers layout (cohérence clés + gap
 // type-dépendant), persistance du repli de sections via seam neutre.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const List<ZFieldChoice> _choices = <ZFieldChoice>[

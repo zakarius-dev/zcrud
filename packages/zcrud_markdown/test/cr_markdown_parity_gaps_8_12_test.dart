@@ -13,11 +13,11 @@
 //          défaut HISTORIQUE strictement gardé.
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 // Traduction interne toolbar (légitime : tests du package porteur de Quill).
 import 'package:zcrud_markdown/src/presentation/z_rich_text_core.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';

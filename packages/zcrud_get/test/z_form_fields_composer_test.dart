@@ -11,8 +11,8 @@
 //
 // Exclusivité html ⇄ markdown (AD-50) : double composition et double câblage
 // d'un `kind` déjà pris throw `ZDuplicateRegistrationError`.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';
 import 'package:zcrud_get/zcrud_get.dart';

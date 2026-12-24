@@ -1,8 +1,8 @@
 // E3-6 — Révélation d'erreur pour TOUTES les familles (AC2 / report a, MEDIUM-1
 // E3-5) : à l'échec de validation agrégée, les familles NON-texte (select/date/
 // tags) affichent aussi leur message, sans Form global.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const List<ZFieldChoice> _choices = <ZFieldChoice>[

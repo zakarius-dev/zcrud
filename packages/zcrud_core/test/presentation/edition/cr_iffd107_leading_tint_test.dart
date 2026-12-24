@@ -7,8 +7,8 @@
 //  - `zResolveTintedAdornment` rend à un présentateur la teinte NORMALISÉE et
 //    l'icône en pastille prêtes à poser sur une tuile, sans dupliquer ni la
 //    résolution de clé ni la normalisation.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const ZFieldSpec _field = ZFieldSpec(

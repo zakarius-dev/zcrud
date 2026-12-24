@@ -14,8 +14,8 @@
 // `#B8B8B8`. Le contenu était du Markdown NU : aucune couleur dans la donnée,
 // tout le rendu coloré vient de la feuille de style — qu'aucun canal ne
 // permettait de déclarer depuis un hôte.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_chat_markdown/zcrud_chat_markdown.dart';

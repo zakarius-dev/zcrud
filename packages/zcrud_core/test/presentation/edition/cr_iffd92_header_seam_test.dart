@@ -8,8 +8,8 @@
 //    contrôle d'ajout `SizedBox.shrink()` ;
 //  - l'ANCIEN seam (`captionBuilder`) marche toujours, seul ;
 //  - précédence : `headerBuilder` PRIME quand les deux sont déclarés.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// ACL qui refuse UNIQUEMENT `create`.

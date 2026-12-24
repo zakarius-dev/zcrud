@@ -27,8 +27,8 @@
 //  * SM-1 : le compteur de builds de champ est comparé à un changement de config
 //    dont on VÉRIFIE l'effet visuel (le titre d'étape disparaît). Un compteur
 //    stable parce que rien n'a changé ne prouverait rien.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 Finder _editable(String name) => find.descendant(

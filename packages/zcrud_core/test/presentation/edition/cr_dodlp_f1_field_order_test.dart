@@ -6,8 +6,8 @@
 // RENDU À L'ÉCRAN (positions verticales réelles), pas la seule présence d'un
 // champ — et sur un cas où l'ordre de la Map DIFFÈRE de celui du schéma (sinon la
 // garde serait vacante : valeur attendue == valeur ambiante).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Schéma canonique : ordre `alpha, beta, gamma, delta`.

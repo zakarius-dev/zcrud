@@ -18,8 +18,8 @@
 //
 //  * SM-1 — mesuré avec BEAUCOUP de champs montés simultanément, ce que le mode
 //    paginé ne produit jamais.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 Finder _key(String name) => find.byKey(ValueKey<String>(name));

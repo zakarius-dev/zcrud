@@ -1,7 +1,7 @@
 // Le menu du déclencheur `+` s'ouvre AU-DESSUS du déclencheur, ancré côté
 // début, et ne quitte cette place que s'il sortirait de l'écran.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 
 import 'support/z_chat_render_harness.dart';

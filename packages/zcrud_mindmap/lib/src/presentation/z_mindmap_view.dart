@@ -34,8 +34,8 @@
 ///   reconstruit pas** les nœuds.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:graphite/graphite.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../domain/z_mindmap.dart';

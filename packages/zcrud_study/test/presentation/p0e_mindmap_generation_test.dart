@@ -15,8 +15,8 @@
 // * NŒUDS ÉDITÉS (G5) — la validation est déclenchée APRÈS une mutation réelle
 //   dans la revue. Valider sans éditer laisserait passer une implémentation qui
 //   persiste la forêt d'origine.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/domain.dart';
 import 'package:zcrud_mindmap/zcrud_mindmap.dart';
 import 'package:zcrud_study/zcrud_study.dart';

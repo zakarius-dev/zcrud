@@ -10,10 +10,10 @@
 // Les gardes mesurent le RENDU (géométrie, exceptions du harnais), jamais la
 // seule valeur d'un paramètre : le harnais de test capte les overflows par
 // `FlutterError.onError` → `tester.takeException()`.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 
 /// Hôte minimal — délégués Quill requis par le lecteur, LTR explicite.

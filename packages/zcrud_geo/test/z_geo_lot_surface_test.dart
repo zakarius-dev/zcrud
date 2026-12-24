@@ -4,10 +4,10 @@
 // localisé/hauteur 300 — gff:1404-1597), G20 (compaction < 600 — gff:776,880),
 // G21/G22 (options plombées), G23 (zoom min/max plombés ; step = donnée sans
 // consommateur, documenté).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmap;
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_geo/adapters/google.dart';
 import 'package:zcrud_geo/adapters/osm.dart';

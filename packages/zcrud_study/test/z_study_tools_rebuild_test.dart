@@ -8,8 +8,8 @@
 // `zcrud_core/test/presentation/sm1_granular_rebuild_test.dart` sur la surface
 // study-tools réelle. Pouvoir discriminant : cf. injections R3-I1..I4 (story).
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 

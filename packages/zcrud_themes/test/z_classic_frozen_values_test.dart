@@ -1,5 +1,6 @@
 library;
 
+import 'package:flutter_test/flutter_test.dart';
 // TABLE FIGÉE. Les valeurs attendues sont écrites ICI, recopiées à la main
 // depuis le code de référence avec leur `fichier:ligne` d'origine. Elles ne
 // sont JAMAIS relues depuis les fichiers de référence du paquet : une garde
@@ -27,7 +28,6 @@ library;
 // valeur figée ici est la valeur CORRIGÉE, et le commentaire porte l'originale.
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZGradientSpec;
 import 'package:zcrud_themes/zcrud_themes.dart';
 

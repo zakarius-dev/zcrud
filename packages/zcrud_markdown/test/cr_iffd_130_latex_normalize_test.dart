@@ -12,8 +12,8 @@
 //      héritée).
 //   4. NIVEAUX — l'auto-délimitation est une réparation de TEXTE, pas de source
 //      de formule : elle n'est jamais appliquée à une source nue.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 
 Widget _host(Widget child) => MaterialApp(home: Scaffold(body: child));

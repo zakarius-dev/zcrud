@@ -4,8 +4,8 @@
 // route du formulaire d'item, lecture seule propagée, compte rendu par
 // `summaryFields`, AD-2 (éditer au niveau 2 ne reconstruit ni le formulaire
 // de niveau 1 ni la racine), AD-10 (sous-liste absente/corrompue ⇒ vide).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _modelRefFields = <ZFieldSpec>[

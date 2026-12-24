@@ -6,9 +6,9 @@
 /// sémantiques. Déterministe sous `flutter_test` à surface fixée.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Sérialise le sous-arbre de widgets sous [root].
 String zSerializeTree(WidgetTester tester, Finder root) {

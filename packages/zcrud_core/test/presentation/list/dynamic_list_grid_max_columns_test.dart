@@ -8,8 +8,8 @@
 // 2. contre-témoin : SANS plafond, même largeur → le nombre de colonnes
 //    responsive natif est INCHANGÉ (4 colonnes, tuiles ≤ extent) ;
 // 3. `maxColumns` invalide (< 1) refusé par assert au constructeur.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const _fields = [ZFieldSpec(name: 'name', type: EditionFieldType.text)];

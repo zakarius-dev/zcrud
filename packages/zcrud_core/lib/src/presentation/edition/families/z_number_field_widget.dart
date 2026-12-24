@@ -21,9 +21,9 @@
 /// non directionnel en dur (invariant FR-26). Validateur mémoïsé réutilisé.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart'
     show FilteringTextInputFormatter, TextInputFormatter;
+import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/edition/edition_field_type.dart';
 import '../../../domain/edition/z_condition_evaluator.dart' show ZValueOf;

@@ -1,8 +1,8 @@
 import 'dart:ui' as ui;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Textes peints qui commencent par [prefix], **de haut en bas de l'écran** :
 /// l'ordre que l'usager voit, et non celui d'une source de données.

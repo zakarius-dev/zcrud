@@ -7,8 +7,8 @@
 //   • `value`   → tranche du champ (widget rebuild CIBLÉ) ;
 //   • SM-1 (AD-2) — une dérivation ne reconstruit QUE les champs concernés :
 //     un champ tiers n'est ni reconstruit ni ré-initialisé.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 Finder _key(String name) => find.byKey(ValueKey<String>(name));

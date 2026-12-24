@@ -1,5 +1,6 @@
 library;
 
+import 'package:flutter_test/flutter_test.dart';
 // INERTIE ABSOLUE. Brancher les résolveurs de ce paquet ne doit RIEN changer
 // tant qu'aucune clé du thème n'est demandée : un écran du socle rend le même
 // arbre et les mêmes couleurs peintes, avec ou sans eux.
@@ -13,7 +14,6 @@ library;
 // « au moins autant de couleurs qu'avant » n'est pas une inertie.
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_session/zcrud_session.dart';

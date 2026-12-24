@@ -13,8 +13,8 @@
 /// la figer transformerait la garde en test du SDK.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Types dont on n'explore pas l'expansion interne.
 bool _isLeaf(Widget w) =>

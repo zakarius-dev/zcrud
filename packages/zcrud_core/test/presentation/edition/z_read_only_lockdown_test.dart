@@ -13,8 +13,8 @@
 //
 // Les actions de LECTURE (consulter, historique, réessai de RÉSOLUTION) restent
 // disponibles : la lecture seule coupe l'écriture, pas la consultation.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../../support/fake_app_file_resolver.dart';

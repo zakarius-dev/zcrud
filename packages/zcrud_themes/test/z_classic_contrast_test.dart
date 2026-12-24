@@ -1,5 +1,6 @@
 library;
 
+import 'package:flutter_test/flutter_test.dart';
 // CONTRASTE RECALCULÉ, jamais recopié. La garde n'affirme pas « la valeur est
 // celle du fichier » : elle refait le calcul WCAG avec `zContrastRatio` du
 // socle et compare aux DEUX planchers (3.0:1 élément graphique, 4.5:1 texte).
@@ -10,7 +11,6 @@ library;
 // mauvais candidat mais assez contrasté par chance.
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart'
     show
         ZGradientSpec,

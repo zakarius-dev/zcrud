@@ -19,8 +19,8 @@
 //     `onEditingComplete` du `TextField`. Un widget injecté ne notifiait donc
 //     rien, et la saisie de l'hôte était perdue silencieusement au commit.
 import 'package:dartz/dartz.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/domain.dart' show Unit, ZResult;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_study/zcrud_study.dart';

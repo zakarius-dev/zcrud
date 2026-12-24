@@ -3,8 +3,8 @@
 // `KeyedSubtree(key: ValueKey(field.name))`. Un `fieldBuilder` custom qui
 // OMET la clé reste tout de même keyé sur `field.name` (place stable NON
 // contournable → rebuild externe ⇒ Element/State réutilisés, préserve UJ-2).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Sonde stateful SANS clé explicite : compte ses `initState` par nom de champ.

@@ -1,8 +1,8 @@
 // CR-IFFD-95 — `ZTextCapitalization.lowercase` (formateur DÉTERMINISTE) et
 // défauts de configuration à l'échelle du scope
 // (`ZcrudScope.defaultTextConfig`), la déclaration du champ gagnant toujours.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 Widget _host(Widget child, {ZTextConfig? defaultTextConfig}) => MaterialApp(

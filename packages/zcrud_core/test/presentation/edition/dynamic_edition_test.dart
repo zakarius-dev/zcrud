@@ -2,8 +2,8 @@
 // sa tranche ; en-têtes de section visuels ; changement de `visibleFields`
 // (canal STRUCTUREL) reflété sans toucher les tranches de valeur des champs
 // restants.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '_reference_form.dart';

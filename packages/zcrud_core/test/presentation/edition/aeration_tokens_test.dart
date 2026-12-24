@@ -2,8 +2,8 @@
 // par `DynamicEdition` (repli du thème, jamais un littéral), `ZResponsiveGrid.
 // runGutter` additif (gouttière inter-rangées), relayé par `DynamicEdition.
 // gridRunGutter`. API additive NON-CASSANTE (défauts = comportement d'avant).
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 void main() {

@@ -12,9 +12,9 @@
 /// faux seam, avant ET après la continuation.
 library;
 
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:dartz/dartz.dart' show Left, Right;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/domain.dart'
     show ZDomainFailure, ZFailure;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart'

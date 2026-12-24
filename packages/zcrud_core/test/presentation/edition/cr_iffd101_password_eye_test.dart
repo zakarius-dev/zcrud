@@ -4,8 +4,8 @@
 // Contrat gardé : masqué PAR DÉFAUT ; la bascule affiche/masque ; l'état ne
 // survit pas au démontage du champ ; cible ≥ 48 dp et sémantique à état
 // (AD-13). Adversarial : un adornment SANS `onTap` reste purement décoratif.
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const ZFieldSpec _password =

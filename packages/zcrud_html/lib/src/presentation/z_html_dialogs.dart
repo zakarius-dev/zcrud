@@ -1,8 +1,8 @@
 /// Dialogues de l'éditeur HTML : tableau, image, code source.
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:html/dom.dart' as dom;
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../data/z_html_dom.dart';

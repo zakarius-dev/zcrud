@@ -6,12 +6,11 @@
 // `selected`, ≥ 48 dp). Chrome pur-Flutter Material + listes en layout `builder`
 // (SM-5 exécutable SANS `zcrud_list`/Syncfusion).
 import 'dart:async';
-
 import 'dart:ui' show Tristate;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Collecte les `SemanticsData` du sous-arbre satisfaisant [test] (racine non

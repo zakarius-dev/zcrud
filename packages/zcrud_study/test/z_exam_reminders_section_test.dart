@@ -5,8 +5,8 @@
 // serait POWERLESS). PRÉSERVATION EXACTE de la SÉLECTION et de l'ORDRE (R26), pas
 // « liste non vide ». Injections R3-I4/I4b prouvées à rouge sous mutation.
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_exam/zcrud_exam.dart';
 import 'package:zcrud_study/zcrud_study.dart';
