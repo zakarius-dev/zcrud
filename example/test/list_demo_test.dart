@@ -2,6 +2,8 @@
 // que `DynamicList` monte end-to-end sur une source in-memory avec le backend
 // Syncfusion injecté au scope racine (SM-5), colonnes dérivées, recherche/filtre/
 // tri/pagination, actions/sélection/corbeille, onglets, parité binding.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -169,6 +171,55 @@ void main() {
       expect(afterIds, contains('rec-1'));
       expect(afterIds, hasLength(before));
     });
+
+    // Contrat du port : l'état courant d'abord, pour CHAQUE abonné, puis une
+    // émission par mutation.
+    test('watch / watchAll sèment l\'état courant à chaque abonnement',
+        () async {
+      final store = DemoStore(seedCount: 4);
+      addTearDown(store.dispose);
+      final repo = DemoRepository(store);
+      const active = ZDataRequest(
+        filters: <ZFilter>[ZFilter('active', ZFilterOp.eq, true)],
+      );
+      for (final (open, atStart, afterDelete) in <(
+        Stream<List<DemoRecord>> Function(),
+        List<String>,
+        List<String>
+      )>[
+        (
+          repo.watchAll,
+          <String>['rec-0', 'rec-1', 'rec-2', 'rec-3'],
+          <String>['rec-0', 'rec-2', 'rec-3'],
+        ),
+        (
+          () => repo.watch(active),
+          <String>['rec-1', 'rec-2', 'rec-3'],
+          <String>['rec-2', 'rec-3'],
+        ),
+      ]) {
+        final first = <List<String>>[];
+        final second = <List<String>>[];
+        final subs = <StreamSubscription<List<DemoRecord>>>[
+          for (final sink in <List<List<String>>>[first, second])
+            open().listen(
+              (rows) => sink.add(<String>[for (final r in rows) r.recordId]),
+            ),
+        ];
+        await pumpEventQueue();
+        expect(first, <List<String>>[atStart]);
+        expect(second, <List<String>>[atStart]);
+
+        store.softDelete('rec-1');
+        await pumpEventQueue();
+        expect(first, <List<String>>[atStart, afterDelete]);
+        expect(second, <List<String>>[atStart, afterDelete]);
+        for (final sub in subs) {
+          await sub.cancel();
+        }
+        store.restore('rec-1');
+      }
+    });
   });
 
   // ─────────────── Écran LISTE : rendu Syncfusion + colonnes (AC3/SM-5) ─────
@@ -217,6 +268,23 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(seen, isA<ZSfDataGridRenderer>());
+  });
+
+  // ─────────────── Une suppression rafraîchit la liste ─────────────────────
+  testWidgets('la PREMIÈRE suppression retire la ligne de la grille',
+      (tester) async {
+    _bigSurface(tester);
+    await tester.pumpWidget(_wrap(const ListDemoScreen()));
+    await tester.pumpAndSettle();
+
+    // Tri par désignation : « Audit sécurité #10 » est la première ligne.
+    expect(find.text('Audit sécurité #10'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Audit sécurité #10'), findsNothing);
+    expect(find.text('Audit sécurité #20'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   // ─────────────── Pagination navigable dans l'UI (MEDIUM-1 / AC4(d)) ───────

@@ -104,6 +104,12 @@ dependencies:
   # (`depend_on_referenced_packages`). Barrel PUBLIC, jamais un import `/src/`.
   zcrud_study_kernel:
     path: ../packages/zcrud_study_kernel
+  # Écran CRUD assemblé (`ZCrudScreen`) : l'app est le seul endroit du dépôt où
+  # il rencontre la VRAIE grille — `zcrud_screen` ne dépend pas de `zcrud_list`.
+  # Il tire `zcrud_menu`, `zcrud_navigation` et `zcrud_ui_kit`, jamais
+  # `zcrud_mindmap`.
+  zcrud_screen:
+    path: ../packages/zcrud_screen
   # Transitifs via `zcrud_firestore` mais RÉFÉRENCÉS DIRECTEMENT par l'app
   # (`depend_on_referenced_packages`) : `Hive.initFlutter()` (main.dart, démo
   # offline AC7) et `Hive.init`/`Box` (test hermétique temp-dir). Aucun autre
@@ -216,3 +222,9 @@ dependency_overrides:
     path: ../packages/zcrud_session
   zcrud_flashcard:
     path: ../packages/zcrud_flashcard
+  # Écran CRUD assemblé, et le menu d'actions de ligne qu'il tire : overrides
+  # path↔hosted pour la même raison (voie standalone).
+  zcrud_screen:
+    path: ../packages/zcrud_screen
+  zcrud_menu:
+    path: ../packages/zcrud_menu

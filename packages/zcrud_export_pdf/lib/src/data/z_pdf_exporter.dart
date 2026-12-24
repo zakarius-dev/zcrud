@@ -20,7 +20,6 @@ import 'dart:ui' show Rect;
 
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
-import '../domain/z_font_coverage.dart';
 import 'z_export_table.dart';
 import 'z_pdf_drawable_text.dart';
 import 'z_pdf_export_options.dart';
@@ -54,7 +53,7 @@ import 'z_pdf_export_options.dart';
 /// table vide.
 Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
   final opts = options ?? const ZPdfExportOptions();
-  final fonts = _DocumentFonts(opts.fontBytes);
+  final fonts = ZPdfDocumentFonts(opts.fontBytes);
   final document = PdfDocument();
   try {
     if (opts.orientation == ZPdfOrientation.landscape) {
@@ -180,55 +179,5 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
     return Uint8List.fromList(document.saveSync());
   } finally {
     document.dispose();
-  }
-}
-
-/// Polices du document : la TrueType fournie par l'hôte, sinon Helvetica.
-///
-/// Les deux familles échouent différemment sur un caractère absent, d'où deux
-/// règles de mise en conformité ([drawable]) : une police standard **lève**,
-/// une TrueType dessine une case vide sans rien signaler — sa couverture se
-/// lit alors dans sa table `cmap`.
-class _DocumentFonts {
-  _DocumentFonts(Uint8List? bytes)
-      : _bytes = bytes == null || bytes.isEmpty ? null : bytes;
-
-  final Uint8List? _bytes;
-  late final ZFontCoverage? _coverage =
-      _bytes == null ? null : ZFontCoverage.parse(_bytes);
-
-  /// Police de taille [size]. Des octets illisibles retombent sur Helvetica :
-  /// le document reste produit.
-  PdfFont of(double size, {PdfFontStyle style = PdfFontStyle.regular}) {
-    final bytes = _bytes;
-    if (bytes != null) {
-      try {
-        return PdfTrueTypeFont(bytes, size, style: style);
-      } on Object {
-        // Repli ci-dessous.
-      }
-    }
-    return PdfStandardFont(PdfFontFamily.helvetica, size, style: style);
-  }
-
-  /// [text] tel que [font] sait le dessiner.
-  String drawable(PdfFont font, String text) {
-    if (font is PdfStandardFont) return zDrawableWithStandardFont(font, text);
-    final coverage = _coverage;
-    // Couverture illisible : la police de l'hôte garde le bénéfice du doute.
-    if (coverage == null || coverage.coversAll(text)) return text;
-    final sb = StringBuffer();
-    for (final rune in text.runes) {
-      if (ZFontCoverage.isLayoutCodePoint(rune) || coverage.covers(rune)) {
-        sb.writeCharCode(rune);
-      } else if (rune == 0x202F || rune == 0x2007 || rune == 0xA0) {
-        // Blanc insécable absent de la police : l'insécable ordinaire s'il y
-        // est, sinon une espace.
-        sb.writeCharCode(coverage.covers(0xA0) ? 0xA0 : 0x20);
-      } else {
-        sb.write('?');
-      }
-    }
-    return sb.toString();
   }
 }

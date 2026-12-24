@@ -236,18 +236,28 @@ class DemoRepository implements ZRepository<DemoRecord> {
         _applyRequest(request ?? const ZDataRequest()),
       );
 
-  // Les flux relaient CHAQUE mutation du magasin (le controller ne s'en sert que
-  // comme déclencheur, `watchMutations: true`, puis relit via `getAll`). On
-  // recalcule néanmoins la vue courante à chaque émission pour qu'un consommateur
-  // lisant DIRECTEMENT le flux reçoive la vue correcte (`includeDeleted` honoré
-  // par `_data` ; filtres/tri/curseur honorés par `zApplyListRequest`).
+  // Contrat du port : la première émission de CHAQUE abonnement est l'état
+  // courant, chaque émission suivante signale une mutation. Le
+  // `ZListController` ignore la première : sans cette semence, il prendrait la
+  // première suppression pour elle et la ligne resterait à l'écran.
   @override
-  Stream<List<DemoRecord>> watchAll() =>
-      store.changes.map((_) => _data);
+  Stream<List<DemoRecord>> watchAll() => _seeded(() => _data);
 
   @override
   Stream<List<DemoRecord>> watch(ZDataRequest request) =>
-      store.changes.map((_) => _applyRequest(request));
+      _seeded(() => _applyRequest(request));
+
+  /// [select] à l'abonnement, puis à chaque mutation du magasin : la vue est
+  /// recalculée, un consommateur qui lit directement le flux la reçoit juste.
+  Stream<List<DemoRecord>> _seeded(List<DemoRecord> Function() select) =>
+      Stream<List<DemoRecord>>.multi((out) {
+        out.add(select());
+        final sub = store.changes.listen(
+          (_) => out.add(select()),
+          onDone: out.close,
+        );
+        out.onCancel = sub.cancel;
+      });
 
   /// Applique [request] (filtres/tri/recherche/curseur) à la vue courante
   /// (`_data`, déjà filtrée par `includeDeleted`) via `zApplyListRequest`.

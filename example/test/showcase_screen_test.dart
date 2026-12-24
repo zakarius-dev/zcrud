@@ -87,19 +87,37 @@ void main() {
     expect(editable.controller.text, 'Valeur initiale');
   });
 
-  // AC3 — champ désactivé : `sDisabled` est en lecture seule (readOnly par champ).
+  // AC3 — champ désactivé : `sDisabled` est en lecture seule (readOnly par
+  // champ). Un champ que le schéma déclare non modifiable se présente en FICHE
+  // (libellé + valeur, aucune saisie), jamais en champ de saisie verrouillé.
   testWidgets('AC3 — champ désactivé (readOnly par champ)', (tester) async {
     useTallSurface(tester);
     await tester.pumpWidget(wrapForTest(const ShowcaseScreen()));
     await tester.pumpAndSettle();
 
-    final editable = tester.widget<EditableText>(
+    final disabled = find.byKey(const ValueKey<String>('sDisabled'));
+    expect(
+      find.descendant(of: disabled, matching: find.byType(ZReadOnlyFieldCard)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: disabled, matching: find.text('Non modifiable')),
+      findsOneWidget,
+      reason: 'la valeur reste lisible',
+    );
+    expect(
+      find.descendant(of: disabled, matching: find.byType(EditableText)),
+      findsNothing,
+      reason: 'rien ne promet une saisie que le champ refuse',
+    );
+    // Témoin : le champ modifiable voisin, lui, est bien une saisie.
+    expect(
       find.descendant(
-        of: find.byKey(const ValueKey<String>('sDisabled')),
+        of: find.byKey(const ValueKey<String>('sRequired')),
         matching: find.byType(EditableText),
       ),
+      findsOneWidget,
     );
-    expect(editable.readOnly, isTrue);
   });
 
   // AC3 — erreur de validation : « Valider » révèle le message du champ requis.

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'demos/edition_demo_screen.dart';
+import 'demos/erp_demo_screen.dart';
 import 'demos/export_demo_screen.dart';
 import 'demos/geo_demo_screen.dart';
 import 'demos/intl_demo_screen.dart';
@@ -83,6 +84,14 @@ class HomeScreen extends StatelessWidget {
           icon: Icons.table_rows,
           available: true,
           onOpen: (_) => const ListDemoScreen(),
+        ),
+        _DemoEntry(
+          title: 'Écran ERP',
+          subtitle: 'ZCrudScreen dérivé d\'un schéma : grille, onglets, tri '
+              'd\'en-tête, gestes de ligne, teinte',
+          icon: Icons.inventory_2_outlined,
+          available: true,
+          onOpen: (_) => const ErpDemoScreen(),
         ),
         _DemoEntry(
           title: 'Markdown',
