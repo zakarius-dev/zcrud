@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# FORK MAINTENU de `awesome_select` — Dart 3 / Flutter M3.
+#
+# Amont : https://github.com/akbarpulatov/flutter_awesome_select
+#         (pub.dev `awesome_select` 6.0.0, MIT, © 2021 Akbar Pulatov)
+# Licence : MIT, CONSERVÉE À L'IDENTIQUE (voir `LICENSE`). Toute la logique et
+#           la documentation restent l'œuvre de l'auteur amont.
+#
+# POURQUOI CE FORK : l'amont est figé sur Dart 2 (`sdk: '>=2.17.0 <3.0.0'`) et
+# n'est plus publié. Il est donc IMPOSSIBLE de le résoudre depuis un projet
+# Dart 3. Ce fork ne fait que rendre le paquet consommable aujourd'hui.
+#
+# `publish_to: none` est DÉLIBÉRÉ : ce fork n'a pas vocation à être publié sur
+# pub.dev sous le nom d'un paquet tiers. Il se consomme en dépendance git.
+#
+# Consommation :
+#   dependencies:
+#     awesome_select:
+#       git:
+#         url: https://github.com/zakarius-dev/awesome_select.git
+#         ref: v6.1.0
+# ─────────────────────────────────────────────────────────────────────────────
+name: awesome_select
+description: Easily convert your usual single/multiple select or dropdown into page, dialog, or bottom sheet with various choice input such as radio, checkbox, switch, chips, or custom widget. Dart 3 / Flutter M3 maintained fork.
+repository: https://github.com/zakarius-dev/awesome_select
+version: 6.1.0
+publish_to: none
+
+# Volontairement PERMISSIF : tout Dart 3 convient. Le plancher 3.0.0 est imposé
+# par `abstract mixin class` (cf. `lib/src/model/chosen.dart`).
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  collection: ^1.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
