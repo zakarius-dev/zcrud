@@ -2,7 +2,8 @@
 
 ### Rupture
 
-- Dart 3.13 (Flutter 3.47) devient le minimum. `syncfusion_flutter_pdf` est borné à `>=35.1.43 <35.1.46` et `web` passe à `^1.1.2`. Un hôte met toutes ses lignes `syncfusion_*` à cette fenêtre.
+- Dart 3.13 (Flutter 3.47) devient le minimum. `web` passe à `^1.1.2`.
+- `syncfusion_flutter_pdf` passe à `^36.1.30`. Une application aligne toutes ses lignes `syncfusion_*` sur la 36.
 
 ### Modifié
 

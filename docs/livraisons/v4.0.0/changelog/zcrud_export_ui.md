@@ -2,8 +2,10 @@
 
 ### Rupture
 
-- Dart 3.13 (Flutter 3.47) devient le minimum. `printing` passe à `^6.0.0`. Un `PdfPreview` posé directement par l'application ne suit plus son thème : lui passer `actionBarTheme` et `loadingWidget`.
+- Dart 3.13 (Flutter 3.47) devient le minimum. `printing` passe à `^6.0.0`.
+- Le paquet se dessine avec `package:material_ui` : l'application doit y être passée aussi. Sous l'ancien `MaterialApp`, ses widgets ne trouvent ni thème, ni `Material`, ni localisations.
+- `flutter_math_fork` vient de la copie corrigée du dépôt (`third_party/`) : l'application pose son override (`docs/private-git-consumption.md`), sinon `pub get` échoue.
 
 ### Modifié
 
-- `ZPdfPreview` transmet à `printing` les couleurs du thème de l'application, et affiche l'indicateur de chargement déclaré par `ZcrudScope.loadingIndicatorBuilder`.
+- `ZPdfPreview` affiche l'indicateur de chargement déclaré par `ZcrudScope.loadingIndicatorBuilder`.

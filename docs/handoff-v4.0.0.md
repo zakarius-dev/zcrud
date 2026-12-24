@@ -21,6 +21,7 @@ Un hôte qui n'est pas prêt reste en 3.x : ses étiquettes restent consommables
 3. **Le tableau change** : en-têtes triables, booléens « Oui » / « Non », colonne d'actions figée en fin de grille.
 4. **Une relecture ne vide plus l'écran** : les lignes restent affichées jusqu'à la réponse. Un écran qui guettait l'état de chargement ne le voit plus passer.
 5. **Un dépôt doit émettre son état courant dès l'abonnement** : la première émission n'est plus prise pour une mutation.
+6. **Le texte affiché n'est plus perdu** : une saisie que le formulaire n'avait pas encore reçue retient la fermeture et part avec l'enregistrement.
 
 IFFD et lex_douane n'emploient ni l'écran assemblé ni le tableau : les points 3 à 5 ne les concernent pas.
 
@@ -190,6 +191,7 @@ Compilé, pas exécuté. Sur le web, `authenticate` n'existe pas : le paquet y i
 ### Vos tests
 
 - Chaque `MaterialApp` d'essai prend les nouveaux délégués (étape 8) et, si l'écran emploie un paquet resté sur l'ancien Material, le pont.
+- **Flutter 3.50** : un test qui charge une police (`FontLoader.load()`) **dans** le corps d'un `testWidgets` peut finir par « An animation is still running even after the widget tree was disposed ». Le même test échoue sans zcrud 4 : ce n'est pas un effet de la montée. Aucun remède essayé ici ; charger la police avant (`setUpAll`, `flutter_test_config.dart`) est la piste à suivre.
 - `find.byTooltip` ne trouve plus une infobulle qui porte `excludeFromSemantics: true` : `flutter_test` ne reconnaît que l'ancien `Tooltip`. Écrivez `find.byWidgetPredicate((w) => w is Tooltip && w.message == '…')`.
 
 ## Par hôte
@@ -198,7 +200,7 @@ Mesuré le 2026-12-24 sur les dépôts GitHub, dans des copies isolées, sous Fl
 
 | Hôte | Dépendances résolues | Code de l'application |
 |---|---|---|
-| lex_douane | oui, outils de développement compris | @@LEX_TABLE@@ |
+| lex_douane | oui, outils de développement compris | migré, analysé, tests joués ; pas compilé |
 | DODLP | oui, outils de développement compris | migré, analysé, compilé jusqu'au web, tests joués |
 | DLCFTI | oui | migré, analysé, compilé jusqu'au web ; **le pilote zcrud n'est pas dans le dépôt** |
 | IFFD | oui | non compilé : le dépôt est en retard sur votre poste |
@@ -222,7 +224,10 @@ Aucun paquet à retirer, aucun override à forcer. Ces lignes suffisent, outils 
 - **`material_ui: ^1.14.0`** se déclare dans `lex_core`, `lex_ui`, l'application **et `lex_localizations`**. Pour ce dernier, relancez ensuite `flutter gen-l10n` : c'est ce qui fait écrire les nouveaux délégués dans `app_localizations.dart`, et règle d'un coup les 527 lectures d'`AppLocalizations.localizationsDelegates`. Régénérez aussi le code des quatre paquets.
 - **Le pont vers l'ancien Material est nécessaire** : sans lui, les réponses de l'assistant (`gpt_markdown`), le champ de téléphone de la connexion et le calendrier des plans de lecture lèvent à l'affichage. À poser dans `apps/lex_douane/lib/main.dart:328`.
 - **Trois sites** restent à reprendre après `dart fix` : `phone_login_screen.dart:239-249` (`ancien.InputDecoration`, `ancien.OutlineInputBorder`), `update_changelog_view.dart:44` (`MarkdownStyleSheet.fromTheme(ancien.Theme.of(context))`), et les délégués de `search_skeleton_list_test.dart:13`.
-@@LEX_TESTS@@
+- **Les transitions de page reviennent.** `go_router` 18 cherche le nouveau `MaterialApp` : sous l'ancien, vos routes à `builder` s'ouvrent aujourd'hui sans transition. Un test qui attend 400 ms après un retour voit alors encore l'écran quitté ; 100 ms de plus suffisent (vérifié sur les dix cas de `reading_fiches_states_test.dart`).
+- **Quatre tests** changent de recherche d'infobulle (`find.byTooltip`, voir « Vos tests ») : `article_screen_sliver_test.dart`, `valuation_detail_sliver_test.dart` et deux dans l'application.
+- **Flutter 3.50, sans rapport avec zcrud** : les tests qui chargent une police dans leur propre corps échouent, sur votre code actuel aussi (voir « Vos tests »).
+
 ### DODLP — `v2.5.0`, dépôt au 2026-10-29
 
 Lire d'abord les handoffs `v3.0.0` à `v3.63.0`.
@@ -363,13 +368,13 @@ Minimums des plateformes : Android `minSdk` 24 (Firebase, Google Maps), iOS 15 e
 | **`awesome_select`** vient de `third_party/`, plus de son dépôt séparé | `zcrud_select` | remplacer votre override : pub refuse deux sources pour un même paquet |
 | **`analyzer >=13.3.0 <15.0.0`** | `zcrud_generator` | rafraîchir le verrou |
 | Sous-classe de `ZCurrencyFormat` qui redéfinit `textFor` | cas rare | ajouter `numberFormatter` et `localeTag`, nommés et facultatifs |
-| Classe qui **implémente** `ZListController`, `ZListColumn`, `ZColumnOverride`, `ZListFormat` ou `ZListInteraction` | cas rare | ajouter les nouveaux membres ; hériter ou construire ne casse pas |
+| Classe qui **implémente** `ZFormController`, `ZListController`, `ZListColumn`, `ZColumnOverride`, `ZListFormat` ou `ZListInteraction` | cas rare | ajouter les nouveaux membres ; hériter ou construire ne casse pas |
 
 ## Hôte passif : ce qui change sans rien demander
 
 ### Toute l'application, par le nouveau Material
 
-- **Voile derrière dialogues et feuilles** : 54 % → 32 %, le défaut de `material_ui`.
+- **Voile derrière dialogues et feuilles** : 54 % → 32 %, le défaut de `material_ui`. Les feuilles et dialogues ouverts par `ZGetFormPresenter` suivent ; vos propres `Get.dialog` et `Get.bottomSheet` gardent 54 %, sauf `barrierColor`.
 - **Une feuille consulte `PopScope` au glissement**, les vôtres comme celles de `ZCrudScreen`. Avant, glisser fermait une feuille même sous `canPop: false`. Désormais elle revient en place et `onPopInvokedWithResult` reçoit `didPop: false`. Piège : une feuille à `canPop: false` dont le glissement était la seule sortie ne se ferme plus.
 - **Indicateur d'onglets** : au moins 24 dp de large sous un `TabBar` primaire sans indicateur déclaré. Visible sous un libellé très court. Un indicateur à vous rend l'ancienne largeur.
 - **Écran pliant** : une feuille ne retranche plus la marge de sécurité de l'autre moitié.
@@ -377,6 +382,20 @@ Minimums des plateformes : Android `minSdk` 24 (Firebase, Google Maps), iOS 15 e
 ### Formulaires
 
 - **Feuille d'édition gardée** : si vous fournissez une confirmation d'abandon (`onConfirmDiscard`), glisser la feuille pose maintenant la question. Le geste était coupé ; sans confirmation, il le reste. Touchés : `presentFormEdition` et `presentEdition(chrome:)` en mode feuille. Les feuilles de `ZCrudScreen` n'ont pas de garde d'abandon : inchangées.
+- **Saisie affichée, pas encore écrite.** Certains champs montrent un texte que le formulaire n'a pas encore : étiquette tapée sans « Ajouter », coordonnée à moitié remplie, nombre inachevé, HTML tapé depuis moins de 400 ms, Markdown à écriture différée.
+  - **Fermer** : votre confirmation d'abandon se déclenche aussi pour elles. Elles partaient sans question.
+  - **Enregistrer, changer d'étape, replier une section** : elles sont écrites d'abord. Une étiquette tapée sans « Ajouter » est donc **ajoutée**.
+  - Ce qui ne peut pas s'écrire (coordonnée incomplète, nombre illisible) part vide, comme avant. `controller.pendingInputNames` nomme ces champs, si vous voulez refuser l'envoi.
+- **Virgule décimale** : « 12,5 » est lu `12.5` dans les champs nombre, montant et coordonnées ; le champ affiche le point. Un champ nombre donnait `125`, les autres partaient vides. Sous une application en anglais, la virgule groupe toujours les milliers.
+- **Pendant un enregistrement** : ce que l'utilisateur change entre l'envoi et la réponse reste à enregistrer, et retient la fermeture. Le formulaire se croyait enregistré en entier.
+- **Valeur chargée pendant la saisie** (géo, téléphone, adresse, région, devise, HTML, Markdown différé) : elle s'affiche à la sortie du champ. Elle restait cachée, ou recouvrait la saisie.
+- **Ouvrir sans rien taper ne modifie plus le formulaire.** Trois cas le rendaient « modifié » dès l'ouverture, et fermer posait la question : un texte riche stocké en Markdown ou en chaîne JSON, un numéro de téléphone stocké avec des espaces, un champ dont les options, les bornes ou la lecture seule dépendent d'un autre champ.
+- **Texte riche** : un Delta sans saut de ligne final est lu en entier. Il s'ouvrait vide, et sa valeur était écrasée. Une valeur illisible reste dans le formulaire tant que rien n'est tapé.
+- **`values`**, et donc ce que reçoit `onSubmit`, ne contient plus les clés internes `$zderived…` d'un champ dérivé.
+- **Menu `relation`** : une option à sous-titre agrandit le menu, elle le faisait déborder.
+- **Éditeur de plusieurs cartes** (`zcrud_study`) : tourner l'écran garde ce qui est tapé, et une valeur commune s'affiche dans la carte ouverte.
+- **Message d'erreur et défilement** : un message qui paraît ne recrée plus le champ, et un champ dont la saisie n'est pas écrite reste en vie hors de l'écran.
+- **Éditeur Markdown plein écran** : fermer un texte modifié, par le voile ou le retour système, pose la question. Libellés `z.markdown.discard`, `z.markdown.discardConfirm`, `z.markdown.keepEditing`.
 - **Dialogues Quill** (lien, couleur, recherche) : ils ne lèvent plus si `FlutterQuillLocalizations.delegate` manque.
 
 ### Champ HTML (`zcrud_html`)
@@ -412,6 +431,31 @@ L'API ne change pas : `registerZHtmlFields`, `ZHtmlView`, et une valeur `String`
 | Une exception dans `rowColor`, `formatWithRow`, `cellStyleBuilder`, `cellColorBuilder` ou les actions ne fait plus tomber la grille : elle est signalée une fois | tableau | — |
 | Tab passe par les en-têtes triables et les actions avant la grille | tableau | — |
 
+### Vos propres champs et vos propres gardes
+
+- **Un champ à vous** qui n'écrit pas à chaque frappe le dit par `ctx.setPendingInput` ; sans cela, son texte se perd comme avant. `commit` écrit la valeur affichée, `discard` relit celle du formulaire, et `null` retire le signal :
+
+  ```dart
+  ctx.setPendingInput?.call(ZPendingInput(
+    commit: () => ctx.onChanged(_valeurAffichee),
+    discard: _relireLaValeur,
+  ));
+  ```
+
+- **Un champ à vous qui convertit sa valeur à l'ouverture** (ancien format, numéro remis en forme) l'écrit par `ctx.normalizeValue`, et non par `ctx.onChanged` : le formulaire ne se croit pas modifié.
+- **Une garde de fermeture à vous** (`PopScope`, bouton « Annuler », `ZDiscardChangesGuard(isDirty: …)`) écoute `controller.hasUnsavedChanges` au lieu de `isDirty`, dont le sens ne change pas.
+- **Un enregistrement à vous**, sans `ZEditionSubmitController`, `ZFormOnlyController` ni `presentEdition` :
+
+  ```dart
+  controller.commitPendingInputs();
+  final ZFormSnapshot envoi = controller.snapshot();
+  await service.enregistrer(envoi.values);
+  // Ce qui a été tapé pendant l'envoi reste à enregistrer.
+  controller.markPristine(saved: envoi);
+  ```
+
+- **La réponse du serveur** (un identifiant créé, un texte normalisé) s'écrit par `controller.reseed(…)`, dans `onSubmit`. Écrite par `setValue`, elle passe pour une saisie : le formulaire reste « modifié ». Un `reseed` déclare **tout** le formulaire non modifié, même s'il ne porte que sur un champ.
+
 ### Exports et stockage
 
 - **PDF à police standard** (`zcrud_export_pdf`) : `€` s'écrit `EUR`, `’` devient `'`, `œ` devient `oe`, tout autre caractère absent devient `?`. Ils étaient effacés, ou faisaient échouer l'export du tableau. `fontBytes` est enfin honoré par le tableau. Le gras et l'italique du Markdown s'impriment (il sortait `$1`). Pour garder tous les caractères, fournissez une police (`fontBytes`, ou `fontProvider` pour les flashcards).
@@ -431,6 +475,8 @@ Une compensation gardée s'additionne au correctif ou le **masque**.
 | Bornes hautes sur Syncfusion, `pinput` ou `html` posées pour garder l'ancien thème | sans objet une fois l'application migrée. Exception : `html`, tant que vous employez `flutter_html` | à vérifier |
 | `FlutterQuillLocalizations.delegate` posé pour éviter l'exception | devenu facultatif ; le garder ne nuit pas | DODLP (`lib/main.dart:160`), IFFD |
 | `Theme`, `Directionality` ou pont autour d'un champ Quill, téléphone ou `ZPdfPreview` | ils lisent le thème de l'application | à vérifier |
+| `FocusScope.of(context).unfocus()` ou délai posé avant d'enregistrer, pour forcer l'écriture d'un champ | l'enregistrement écrit lui-même ce qui est affiché | aucun hôte lu |
+| `markPristine()` appelé juste après l'ouverture, ou comparaison maison des valeurs, contre un formulaire « modifié » sans saisie | l'ouverture ne modifie plus rien | aucun hôte lu |
 | Présentateur maison qui coupe `enableDrag` sur une feuille `material_ui` | le glissement passe par `PopScope`. Annoncez-le par `ZGuardedSheetDrag` | à vérifier |
 
 ### DODLP
@@ -443,9 +489,11 @@ Une compensation gardée s'additionne au correctif ou le **masque**.
 | `columnWidthMode: auto` posé parce que `fill` écrasait les données | même fichier, `:69` | facultatif : `null` rend la règle du socle |
 | Surfaces d'essai de 2400 dp pour atteindre les actions | `pia_voie_depot_test.dart:467`, `agents_onglets_cablage_test.dart:466` | revenir à une largeur ordinaire : le test prouve alors le figeage |
 | Garde « `inline`, seule présentation qui rende les gestes » | `demandes_depotage_cablage_test.dart:215-222` | le motif n'est plus vrai ; `menu` et `auto` sont possibles en tableau |
+| `choicesResolver` choisi parce que `ZDerivation.options` rendait le formulaire « modifié » dès l'ouverture | `invitations_export_forms_migrated.dart:46-62`, `invitations_export_forms_test.dart:22` et `:277` | facultatif : les deux conviennent. Corriger au moins les commentaires |
 
 À relire chez DODLP :
 
+- **Abandon** : vos formulaires passent déjà `formController` et votre confirmation (`dodlp_z_legacy_form.dart:235`). Ils sont protégés sans rien changer.
 - **Teintes** : elles apparaissent sur quatre écrans tableau, `demandes_depotage_screen.dart:1033`, `organigramme.dart:282`, `agents_screens.dart:1004`, `convocations_screen.dart:722`.
 - **Tri** : cinq écrans tableau lisent la source sans politique et n'offrent donc pas le tri : `users_roles_screen.dart:115`, `organigramme.dart:260`, `vido/…/settings_screen.dart:105`, `capri_settings_screen.dart:97`, `convocations_screen.dart:690`. Pour l'avoir : `paginationMode: inMemory`, ou `headerSort: always` avec les index Firestore à votre charge.
 - **Clé de tri** : vos colonnes sont souvent des libellés déjà mis en texte. Sans `sortField`, le tri est alphabétique. La cellule-pont existe déjà, par exemple `kCelluleTriDate` à côté de `dateString` (`agents_screens.dart:1442-1453`).
@@ -539,10 +587,11 @@ Une liste absorbe l'erreur du flux et se réabonne à la relecture suivante. **V
   - Tri : `ZListColumn.sortable`, `sortField`, `sortKey` ; `ZColumnOverride.sortable`, `sortField` ; `ZListInteraction.sorts`, `onSortChanged` ; mêmes paramètres sur `DynamicList`.
   - Contrôleur : `ZListMutationScope`, `mutationScope` (aussi sur `ZSubListScreen`), `refreshing`, `displayedRequest`, `setQuery`, `sorts`, `ordersInMemory`, `autoStart`.
   - Recherche : `ZSearchSubject`, `zListDisplayText`. Nombres : `ZListFormat.numberFormatter`, `trueLabel`, `falseLabel` ; `ZFixedNumberDisplayFormatter`.
+  - Saisie : `ZPendingInput`, `ZFieldWidgetContext.setPendingInput` ; sur `ZFormController`, `setPendingInput`, `hasUnsavedChanges`, `hasPendingInput`, `isInputPending`, `pendingInputNames`, `commitPendingInputs`. `snapshot()` et `markPristine(saved:)` pour un enregistrement qui dure. `normalizeValue`, sur le contrôleur et sur `ZFieldWidgetContext`, pour réécrire la même valeur dans un autre format. `zRunOutsideBuild` pour écrire depuis `dispose`, `zDecimalCommaFormatters` pour un champ nombre à vous.
   - Grille : `ZListActionsColumn.columnName`, `actionsTrigger`, `actionsCollapsed`, `tintFor`, `queryKey` sur `ZListInteraction`. `ZRowTint` vient du cœur ; `zcrud_screen` le réexporte.
-- **`zcrud_screen`** : `ZCrudScreen.headerSort` et `ZHeaderSortMode`, `ZRowActionsTrigger`, `ZListQueryPolicy.mutationScope` et `searchSubject`.
+- **`zcrud_screen`** : `ZFormOnlyController.hasUnsavedChanges`, `ZCrudScreen.headerSort` et `ZHeaderSortMode`, `ZRowActionsTrigger`, `ZListQueryPolicy.mutationScope` et `searchSubject`.
 - **`zcrud_list`** : `ZSfDataGridRenderer.freezeActionsColumn`.
-- **`zcrud_navigation`** : `ZGuardedSheetDrag`.
+- **`zcrud_navigation`** : `ZGuardedSheetDrag`, `ZAdaptivePresenterDefaults.barrierOpacity`.
 - **`zcrud_intl`** : `ZIntlNumberDisplayFormatter` ; égalité de valeur sur les formateurs de dates et de nombres.
 - **`zcrud_get`** : `ZStudyWatchController.error`.
 
@@ -587,6 +636,9 @@ Avant d'injecter le formateur de nombres : une colonne `number`, `integer` ou `f
 - Grille avec pager et sélection multiple : sélectionner en page 2 perd la sélection de la page 1 (lu dans le code, non testé).
 - PDF Markdown : une ligne plus large que la page est coupée, et un long tableau déborde au lieu de changer de page. Le tableau PDF ignore `rightToLeft`.
 - `ZSubListScreen` n'offre pas la recherche sur le texte affiché.
+- Une coordonnée incomplète ou un nombre illisible (« 1.2.3 ») part vide à l'enregistrement, sans message. Dans un assistant à étapes, « Suivant » l'efface.
+- Un formulaire qui se ferme dès que l'enregistrement réussit, comme celui de `ZCrudScreen`, emporte ce qui a été tapé pendant l'envoi.
+- Les dialogues du socle qui ne sont pas des champs (lien, image et tableau HTML, formule, ligne de sous-liste, partage, examen) n'ont pas de confirmation d'abandon.
 - `Localizations.override` rend l'éditeur riche de gauche à droite sous une direction forcée.
 
 ## Tripwires recommandés
@@ -594,4 +646,4 @@ Avant d'injecter le formateur de nombres : une colonne `number`, `integer` ou `f
 - **DODLP, avant de monter** : un test qui affirme qu'un `ZCrudScreen` sur dépôt **nu** appelle `watchAll()`. Il rougira à `v4.0.0` et désignera `dodlpZDepotBorne`.
 - **DODLP** : un test qui affirme `1500000.0` peint sur `codes_cst_screen` ; il rougira le jour où le formateur sera injecté.
 - **DODLP et DLCFTI** : l'action de ligne atteinte au tap sur une surface de 1400 dp ; un clic d'en-tête et l'ordre obtenu.
-- **Tous** : le test de contrat du dépôt ci-dessus ; un test de contraste d'un texte de grille et d'une icône de barre d'éditeur sous thème sombre, qui rougira si un paquet retombe sur l'ancien Material ; un test qui glisse une feuille modifiée et attend la question.
+- **Tous** : le test de contrat du dépôt ci-dessus ; un test de contraste d'un texte de grille et d'une icône de barre d'éditeur sous thème sombre, qui rougira si un paquet retombe sur l'ancien Material ; un test qui glisse une feuille modifiée et attend la question ; un test qui tape puis enregistre aussitôt, et vérifie que la valeur envoyée est celle de l'écran.

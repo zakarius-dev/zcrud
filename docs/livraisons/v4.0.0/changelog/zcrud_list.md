@@ -3,7 +3,8 @@
 ### Rupture
 
 - Dart 3.13 (Flutter 3.47) devient le minimum.
-- Syncfusion est borné à `>=35.1.43 <35.1.46`, `syncfusion_flutter_core` compris : au-delà, Syncfusion ignore le thème de l'application. Un hôte met toutes ses lignes `syncfusion_*` à cette fenêtre.
+- Le paquet se dessine avec `package:material_ui` : l'application doit y être passée aussi. Sous l'ancien `MaterialApp`, ses widgets ne trouvent ni thème, ni `Material`, ni localisations.
+- `syncfusion_flutter_datagrid` passe à `^36.1.30`. Il se dessine avec `material_ui`. Une application aligne toutes ses lignes `syncfusion_*` sur la 36.
 - La colonne d'actions prend une largeur déduite du nombre d'actions (48 dp chacune, plus 16) et reste figée en fin de grille tant qu'elle tient dans la moitié de la largeur. Une largeur déclarée dans `columnSizing` prime toujours : une largeur fixe posée pour rendre les boutons visibles est à retirer.
 
 ### Ajouté

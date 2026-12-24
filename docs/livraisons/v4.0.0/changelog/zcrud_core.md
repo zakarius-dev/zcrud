@@ -3,6 +3,8 @@
 ### Rupture
 
 - Dart 3.13 (Flutter 3.47) devient le minimum.
+- Le paquet se dessine avec `package:material_ui` : l'application doit y être passée aussi. Sous l'ancien `MaterialApp`, ses widgets ne trouvent ni thème, ni `Material`, ni localisations.
+- `ZcrudTheme` étend la `ThemeExtension` de `material_ui`, et elle seule : elle ne se pose plus dans un `ThemeData` de `package:flutter/material.dart`.
 - Un vrai `bool` s'affiche « Oui » / « Non » dans une liste (« Yes » / « No » en anglais) au lieu de `true` / `false`, à l'écran comme dans un export lancé depuis l'écran. Libellés : clés `yes` et `no`, ou `ZBooleanConfig` pour un seul champ. Une chaîne n'est jamais retraduite.
 - `ZListController.state` ne repasse plus par `ZListLoading` pendant une relecture : les lignes affichées restent en place. `ZListLoading` ne paraît qu'au premier chargement et après une erreur. Pour montrer une activité, écouter `refreshing`.
 - `ZRepository.watch` et `watchAll` : la première émission de **chaque** abonnement est l'état courant, chaque émission suivante une mutation, et un état inconnu se dit par une erreur du flux. Un dépôt qui n'émet rien à l'abonnement perd sa première mutation.
@@ -20,6 +22,12 @@
 - `ZFixedNumberDisplayFormatter` et `zFixedNumberDisplayTextOf` : un formateur de nombres peut recevoir le nombre de décimales déclaré.
 - `ZListActionsColumn.columnName`, `ZRowActionsTriggerBuilder`, `ZListInteraction.actionsTrigger`, `actionsCollapsed` et `tintFor`, avec les paramètres correspondants de `DynamicList`.
 - `ZRowTint` est défini ici ; `zcrud_screen` le réexporte.
+- `ZPendingInput` et `ZFormController.setPendingInput` : un champ signale une saisie affichée et pas encore écrite. `hasUnsavedChanges`, `hasPendingInput`, `isInputPending` et `pendingInputNames` la montrent, `commitPendingInputs` l'écrit. `isDirty` ne change pas.
+- `ZFieldWidgetContext.setPendingInput` : le même signal pour un widget de l'application.
+- `zDecimalCommaFormatters` : la virgule décimale dans un champ de l'application.
+- `zRunOutsideBuild` : écrire dans un formulaire depuis `dispose` sans casser l'arbre.
+- `ZFormController.snapshot()` et `markPristine(saved:)` : ce qui a réellement été envoyé devient la référence, et ce qui a changé depuis reste à enregistrer. La réponse du serveur s'écrit par `reseed`, dans `onSubmit`.
+- `ZFormController.normalizeValue` et `ZFieldWidgetContext.normalizeValue` : réécrire la même valeur dans un autre format sans rendre le formulaire modifié.
 
 ### Modifié
 
@@ -27,6 +35,9 @@
 - En mémoire, les booléens se trient (`false` avant `true`), et une liste paginée départage les ex æquo par `id` : aucune ligne n'est perdue ni répétée d'une page à l'autre.
 - Une colonne dont le socle ne sait pas ordonner la valeur (liste, fichier, position, `custom`, `widget`…) naît non triable. `ZColumnOverride(sortable: true)` l'impose.
 - `setFilters` et `setSort` copient la liste reçue.
+- `ZFormController.values`, et donc ce que reçoit `onSubmit`, ne contient plus les clés internes d'un champ dérivé (`ZDerivationChannels`).
+- `ZDiscardGuard` écoute `hasUnsavedChanges` : une saisie affichée et pas encore écrite retient aussi la fermeture.
+- Enregistrer, changer d'étape et replier une section écrivent d'abord les saisies affichées. Une étiquette tapée sans appuyer sur « Ajouter » est donc ajoutée.
 
 ### Corrigé
 
@@ -34,3 +45,11 @@
 - Une écoute en erreur ou terminée se rouvre à la relecture suivante. Un dépôt, un `toRow` ou un `itemFilter` qui lève mène à `ZListError` au lieu d'un chargement sans fin.
 - Les signaux reçus pendant une lecture ne la relancent qu'une fois, et `await refresh()` attend cette relance.
 - Les décimales déclarées par `ZCurrencyFormat` ne se perdent plus derrière un formateur moins précis.
+- Ce que l'utilisateur change pendant un enregistrement reste à enregistrer : le formulaire ne se croit plus enregistré en entier.
+- Un message d'erreur qui paraît ou disparaît ne recrée plus le champ, et un champ dont la saisie n'est pas écrite reste monté au défilement : le texte affiché n'est plus perdu.
+- Des options, des bornes ou une lecture seule dérivées d'un autre champ ne rendent plus le formulaire modifié à l'ouverture, et survivent à `reset()`.
+- Un nombre illisible n'est plus effacé quand le focus part vers un dialogue.
+- Glisser une ligne de sous-liste ne vide plus ce qui y est tapé.
+- Champ nombre : la virgule vaut le point décimal, sauf dans les langues où elle groupe les milliers. « 12,5 » donnait `125`.
+- Un menu déroulant en lecture seule (`relation`, `select`) garde la couleur du champ modifiable.
+- Un menu `relation` dont une option porte un sous-titre s'agrandit pour le montrer ; il débordait.

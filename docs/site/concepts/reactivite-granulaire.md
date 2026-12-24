@@ -52,11 +52,13 @@ Deux garanties portent toute la granularité :
   (utile aux champs conditionnels). Une saisie ne touche jamais ce canal.
 
 Le contrôleur porte aussi des canaux dédiés qui n'élargissent jamais leur portée :
-`isDirty` (un champ s'écarte-t-il de sa valeur d'origine), `reveal` (révélation des
-erreurs de validation à la soumission) et `reseedRevision` (re-amorçage des widgets à
-buffer interne après `reset`/`reseed`, toujours **hors focus**). Chacun est un
-`ValueListenable` séparé : un widget « bannière dirty » n'observe que `isDirty`, sans
-jamais écouter les tranches de champs.
+`isDirty` (un champ s'écarte-t-il de sa valeur d'origine), `hasUnsavedChanges` (le même,
+plus ce qui est affiché et pas encore écrit : une étiquette tapée, un texte riche),
+`reveal` (révélation des erreurs de validation à la soumission) et `reseedRevision`
+(re-amorçage des widgets à buffer interne après `reset`/`reseed`, toujours **hors
+focus**). Chacun est un `ValueListenable` séparé : une bannière « modifications non
+enregistrées » ou un garde de fermeture n'observe que `hasUnsavedChanges`, sans jamais
+écouter les tranches de champs.
 
 ## Le widget de frontière : `ZFieldListenableBuilder` {#le-widget-de-frontiere}
 

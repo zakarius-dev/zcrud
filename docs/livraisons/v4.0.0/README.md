@@ -1,18 +1,20 @@
-# Préparation de la v4.0.0 : point de reprise
+# Préparation de la v4.0.0 : notes de travail
 
-Notes de travail, à supprimer ou archiver à la publication. Branche : `chantier/v4`. Rien n'est étiqueté ni publié.
+Archive. Le document à lire est `docs/handoff-v4.0.0.md` ; ces notes disent comment on y est arrivé.
 
-## Où en est la branche
-Quatre correctifs du socle, corrections de leur revue, dépendances au maximum, Flutter 3.50, éditeur HTML natif, `file_picker` 13, `geolocator` 14.2, nouveau Material (`material_ui`), Syncfusion 36, `pinput` 7, dix copies tierces sous `third_party/`.
-Les identifiants de commit cités dans ces notes sont ceux des branches locales d'avant le passage au cloud : retrouver un commit par son titre.
+## Contenu
+- `annexes/` : rapports des lots (dépendances, Flutter 3.50, éditeur HTML, Material, glisser-déposer, saisie) et relecture K6.
+- `consigne-k7-saisie.md` et `annexes/k7.md` : le dernier lot, la saisie affichée et pas encore écrite.
+- `changelog/` : un fragment par paquet, repris dans chaque `CHANGELOG.md`.
+- `journal.md`, `points-douteux.md` : au fil de l'eau. `handoff-brouillon.md` précède les lots K1 à K6 et dit encore que `file_picker` reste en 10.x : c'est faux.
 
-## Reste à faire, dans l'ordre
-1. **Lot K7** (`consigne-k7-saisie.md`) : perte de saisie non encore écrite (HIGH), et quatre MEDIUM de la relecture (`annexes/k6-relecture.md`). Non commencé. `_orch/…` y désigne ce dossier ; le chemin de l'arbre local est à remplacer par le dépôt.
-2. Vérification complète : chaque suite depuis le dossier de son paquet, `zcrud_generator` par `dart test`, `example`, `melos run analyze`, `melos run verify`. `balayage.sh` montre la méthode (chemins locaux à adapter).
-3. Essai de DLCFTI sur une COPIE, sous Flutter 3.50 et le nouveau Material (dépôt privé `zakarius-dev/dlcfti-otr`, lecture seule).
-4. Préparer la v4.0.0 : version des paquets et de `tool/*`, `ref:` de `docs/private-git-consumption.md` (copies tierces comprises), CHANGELOG depuis `changelog/`, `docs/handoff-v4.0.0.md` depuis `handoff-brouillon.md` et `handoff-material.md`, points périmés de `points-douteux.md`, `CLAUDE.md` (générateur par `dart test`, fin de Codex). Le brouillon précède K1 à K6 : il dit encore que `file_picker` reste en 10.x, c'est faux.
-5. Fusion dans `main` (avance simple), étiquette et publication : **seulement sur accord explicite du product owner**.
-6. Ensuite : refonte de performance (WebAssembly, chargement différé sur le web), mesures d'abord.
+## Déroulé
+1. Lot K7, relu par deux relecteurs neufs, puis corrigé.
+2. Essais sur des copies des applications hôtes : DLCFTI, DODLP et lex_douane migrés et analysés ; suites de DODLP et de lex_douane jouées. IFFD : dépendances résolues seulement.
+3. Vérification complète : chiffres dans le handoff.
+4. Versions, recette, CHANGELOG, documentation périmée.
+
+Reste après la publication : la refonte de performance (WebAssembly, chargement différé sur le web), mesures d'abord.
 
 ## Décisions du product owner
 - Changements visibles d'office en v4.0.0 ; ne pas ménager les hôtes, qui s'aligneront après.
