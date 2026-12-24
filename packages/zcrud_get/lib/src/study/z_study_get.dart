@@ -53,6 +53,11 @@ class ZStudyWatchController<T extends ZEntity> extends GetxController {
   /// Observable GetX des éléments courants — ré-émission **exacte** du flux nu.
   final RxList<T> items = <T>[].obs;
 
+  /// Dernière erreur signalée par le flux du dépôt (par exemple un stockage
+  /// local ouvert avant la connexion), ou `null`. Elle laisse [items]
+  /// inchangé, n'interrompt pas l'écoute, et s'efface à l'émission suivante.
+  final Rxn<Object> error = Rxn<Object>();
+
   StreamSubscription<List<T>>? _sub;
 
   /// Le repo sous-jacent (accès aux écritures brutes du port — `Future<ZResult>`
@@ -63,7 +68,15 @@ class ZStudyWatchController<T extends ZEntity> extends GetxController {
   void onInit() {
     super.onInit();
     // Ré-émission EXACTE : aucune transformation/filtrage/réordonnancement.
-    _sub = _repo.watchAll().listen(items.assignAll);
+    _sub = _repo.watchAll().listen(
+      (values) {
+        error.value = null;
+        items.assignAll(values);
+      },
+      // Sans ce rappel, une erreur du flux deviendrait une exception
+      // asynchrone non interceptée chez l'hôte.
+      onError: (Object e) => error.value = e,
+    );
   }
 
   @override

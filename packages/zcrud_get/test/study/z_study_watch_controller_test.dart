@@ -98,6 +98,33 @@ void main() {
     ]);
   });
 
+  test('une erreur du flux est portée par `error`, sans exception non '
+      'interceptée ni perte des éléments, et s\'efface à l\'émission suivante',
+      () async {
+    final controller = StreamController<List<_FakeEntity>>();
+    addTearDown(controller.close);
+    final escaped = <Object>[];
+    late ZStudyWatchController<_FakeEntity> ctrl;
+    await runZonedGuarded(() async {
+      ctrl = ZStudyWatchController<_FakeEntity>(_FakeRepo(controller))
+        ..onInit();
+      controller.add(const <_FakeEntity>[_FakeEntity('a')]);
+      await Future<void>.delayed(Duration.zero);
+      controller.addError(StateError('non connecté'));
+      await Future<void>.delayed(Duration.zero);
+    }, (e, _) => escaped.add(e));
+    addTearDown(ctrl.onClose);
+
+    expect(escaped, isEmpty);
+    expect(ctrl.error.value, isA<StateError>());
+    expect(ctrl.items.map((e) => e.id), <String?>['a']);
+
+    controller.add(const <_FakeEntity>[_FakeEntity('b')]);
+    await Future<void>.delayed(Duration.zero);
+    expect(ctrl.error.value, isNull);
+    expect(ctrl.items.map((e) => e.id), <String?>['b']);
+  });
+
   test('AC1 — les écritures du port restent NON enveloppées (Future<ZResult<T>>)',
       () async {
     // Broadcast : jamais écouté ici ⇒ close() ne bloque pas la fin de test.
