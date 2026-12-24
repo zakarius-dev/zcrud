@@ -124,13 +124,19 @@ class _ZStateFieldState extends State<ZStateField> {
   /// Focus du repli texte — oracle de la sync guardée.
   late final FocusNode _freeFocus;
 
-  bool get _hasFreeFocus => _freeFocus.hasFocus;
+  /// Valeur affichée : la dernière émise, ou la dernière reçue du formulaire.
+  late String _shown;
+
+  /// Une valeur externe a remplacé le texte affiché pendant que le champ avait
+  /// le foyer : la tranche est relue à la sortie du champ.
+  bool _reloadOnBlur = false;
 
   @override
   void initState() {
     super.initState();
-    _freeController = TextEditingController(text: _valueOf(widget.ctx.value));
-    _freeFocus = FocusNode();
+    _shown = _valueOf(widget.ctx.value);
+    _freeController = TextEditingController(text: _shown);
+    _freeFocus = FocusNode()..addListener(_onFocusChanged);
     final iso = _countryIso;
     if (iso != null && !widget.catalog.isLoaded) {
       widget.catalog.load().then((_) {
@@ -149,10 +155,26 @@ class _ZStateFieldState extends State<ZStateField> {
         if (mounted) setState(() {});
       });
     }
-    // SYNC GUARDÉE (AD-2): reflet d'une valeur EXTERNE hors focus uniquement.
-    if (_hasFreeFocus) return;
     final external = _valueOf(widget.ctx.value);
-    if (_freeController.text != external) _freeController.text = external;
+    if (external == _shown) return;
+    // SYNC GUARDÉE (AD-2): reflet d'une valeur EXTERNE hors focus uniquement.
+    if (_freeFocus.hasFocus) {
+      _reloadOnBlur = true;
+    } else {
+      _show(external);
+    }
+  }
+
+  void _show(String value) {
+    _shown = value;
+    _reloadOnBlur = false;
+    if (_freeController.text != value) _freeController.text = value;
+  }
+
+  void _onFocusChanged() {
+    if (_reloadOnBlur && !_freeFocus.hasFocus) {
+      _show(_valueOf(widget.ctx.value));
+    }
   }
 
   @override
@@ -182,13 +204,14 @@ class _ZStateFieldState extends State<ZStateField> {
   }
 
   void _onSubdivisionSelected(ZSubdivision s) {
-    _freeController.text = s.code;
+    _show(s.code);
     widget.ctx.onChanged(s.code);
   }
 
   void _emitFree() {
-    final v = _freeController.text.trim();
-    widget.ctx.onChanged(v.isEmpty ? null : _freeController.text);
+    final String text = _freeController.text;
+    _shown = text.trim().isEmpty ? '' : text;
+    widget.ctx.onChanged(_shown.isEmpty ? null : _shown);
   }
 
   /// Rendu `bare` — dérivé de la spec **exactement comme le dispatcher du cœur**

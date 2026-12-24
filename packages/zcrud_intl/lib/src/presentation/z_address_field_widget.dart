@@ -182,23 +182,26 @@ class _ZAddressFieldWidgetState extends State<ZAddressFieldWidget> {
   /// l'absence de rendu formaté (rétro-compat).
   String? _formatted;
 
+  /// Adresse affichée : la dernière émise, ou la dernière reçue du formulaire.
+  ZPostalAddress? _shown;
+
+  /// Une valeur externe a remplacé l'adresse affichée pendant que le champ avait
+  /// le foyer : la tranche est relue à la sortie du champ.
+  bool _reloadOnBlur = false;
+
   bool get _hasFocus => _focusNodes.any((f) => f.hasFocus);
 
   @override
   void initState() {
     super.initState();
-    final addr = _addressOf(widget.ctx.value);
-    _line1 = TextEditingController(text: addr?.line1 ?? '');
-    _line2 = TextEditingController(text: addr?.line2 ?? '');
-    _city = TextEditingController(text: addr?.city ?? '');
-    _region = TextEditingController(text: addr?.region ?? '');
-    _postal = TextEditingController(text: addr?.postalCode ?? '');
-    _focusNodes = List<FocusNode>.generate(5, (_) => FocusNode());
-    // Pays initial: `addr?.countryCode ?? cfg?.defaultCountryIso` (rétro-
-    // compat: cfg == null → addr?.countryCode identique).
-    _countryIso = addr?.countryCode ?? _config?.defaultCountryIso;
-    // Rendu formaté initial (String legacy → `formatted`, sinon `null`).
-    _formatted = addr?.formatted;
+    _line1 = TextEditingController();
+    _line2 = TextEditingController();
+    _city = TextEditingController();
+    _region = TextEditingController();
+    _postal = TextEditingController();
+    _focusNodes = List<FocusNode>.generate(
+        5, (_) => FocusNode()..addListener(_onFocusChanged));
+    _show(_addressOf(widget.ctx.value));
     _ensureSubdivisionsLoaded();
     widget.onInit?.call();
   }
@@ -234,19 +237,33 @@ class _ZAddressFieldWidgetState extends State<ZAddressFieldWidget> {
   @override
   void didUpdateWidget(covariant ZAddressFieldWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // SYNC GUARDÉE (AD-2): reflet d'une valeur EXTERNE hors focus uniquement.
-    if (_hasFocus) return;
     final addr = _addressOf(widget.ctx.value);
+    if (addr == _shown) return;
+    // SYNC GUARDÉE (AD-2): reflet d'une valeur EXTERNE hors focus uniquement.
+    if (_hasFocus) {
+      _reloadOnBlur = true;
+    } else {
+      _show(addr);
+    }
+  }
+
+  void _show(ZPostalAddress? addr) {
+    _shown = addr;
+    _reloadOnBlur = false;
     _syncField(_line1, addr?.line1 ?? '');
     _syncField(_line2, addr?.line2 ?? '');
     _syncField(_city, addr?.city ?? '');
     _syncField(_region, addr?.region ?? '');
     _syncField(_postal, addr?.postalCode ?? '');
-    if (addr?.countryCode != null && addr!.countryCode != _countryIso) {
-      _countryIso = addr.countryCode;
-    }
-    // Refléter le rendu formaté externe (String legacy ré-ingérée).
+    _countryIso = addr?.countryCode ?? _config?.defaultCountryIso;
+    // Rendu formaté (String legacy → `formatted`, sinon `null`).
     _formatted = addr?.formatted;
+  }
+
+  void _onFocusChanged() {
+    if (_reloadOnBlur && !_hasFocus) {
+      setState(() => _show(_addressOf(widget.ctx.value)));
+    }
   }
 
   static void _syncField(TextEditingController c, String v) {
@@ -291,7 +308,8 @@ class _ZAddressFieldWidgetState extends State<ZAddressFieldWidget> {
       countryCode: _countryIso,
       formatted: _nullable(_formatted ?? ''),
     );
-    widget.ctx.onChanged(addr.isEmpty ? null : addr);
+    _shown = addr.isEmpty ? null : addr;
+    widget.ctx.onChanged(_shown);
   }
 
   /// Édition **manuelle** d'un sous-champ: le rendu formaté n'est plus

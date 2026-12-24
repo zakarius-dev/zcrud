@@ -175,6 +175,26 @@ void main() {
       expect(pinBuilds, 2);
     });
 
+    testWidgets('PIN : reset() ne réécrit rien, et ne laisse pas le formulaire '
+        'modifié', (t) async {
+      final reg = ZWidgetRegistry();
+      registerZFieldExtrasFields(reg);
+      final field = _field(EditionFieldType.pin, name: 'pin');
+      final c = _controllerFor(field);
+      addTearDown(c.dispose);
+      await t.pumpWidget(_mount(c, <ZFieldSpec>[field], reg));
+      await t.enterText(find.byType(EditableText), '12');
+      await t.pump();
+      expect(c.valueOf('pin'), '12');
+      c.reset();
+      await t.pump();
+      expect(t.takeException(), isNull);
+      expect(t.widget<EditableText>(find.byType(EditableText)).controller.text,
+          '');
+      expect(c.valueOf('pin'), isNull);
+      expect(c.hasUnsavedChanges.value, isFalse);
+    });
+
     testWidgets('valeur externe non-String ⇒ champ VIDE, aucun crash (AD-10)',
         (t) async {
       final reg = ZWidgetRegistry();

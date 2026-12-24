@@ -18,6 +18,10 @@
 /// (sync guardée hors focus). Le sélecteur de code réutilise le picker
 /// inline générique (a11y/RTL factorisés).
 ///
+/// **Montant illisible** (« 12, ») : la tranche ne porte aucun montant. Le texte
+/// reste à l'écran et le champ le signale au formulaire
+/// (`ZFieldWidgetContext.setPendingInput`) : fermer demande confirmation.
+///
 /// **Invariant AD-4** : catalogue capturé par closure ; défaut de devise
 /// lu **par champ** via `ctx.field.config`
 /// ([ZIntlFieldConfig.defaultCurrencyCode]).
@@ -131,17 +135,24 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
   /// Code devise sélectionné (état local possédé).
   String? _code;
 
-  bool get _hasAmountFocus => _amountFocus.hasFocus;
+  /// Devise et montant affichés : les derniers émis, ou les derniers reçus du
+  /// formulaire. Le montant est `null` tant que le texte n'en est pas un.
+  (String?, num?) _shown = (null, null);
+
+  /// Le texte affiché n'est pas un montant : il n'est pas dans la valeur.
+  bool _pending = false;
+
+  /// Le montant affiché ne vaut plus : abandonné, ou remplacé de l'extérieur,
+  /// pendant que le champ avait le foyer. Relu à la sortie du champ, sauf si
+  /// l'usager reprend sa saisie d'ici là.
+  bool _reloadOnBlur = false;
 
   @override
   void initState() {
     super.initState();
     _amountController = TextEditingController();
-    _amountFocus = FocusNode();
-    final cfg = _config;
-    _code = _codeOf(widget.ctx.value) ?? cfg?.defaultCurrencyCode;
-    final amount = _amountOf(widget.ctx.value);
-    if (amount != null) _amountController.text = _fmt(amount);
+    _amountFocus = FocusNode()..addListener(_onFocusChanged);
+    _show(_decode(widget.ctx.value));
     // Chargement paresseux du catalogue: rebuild LOCAL une fois résolu.
     if (!widget.catalog.isLoaded) {
       widget.catalog.load().then((_) {
@@ -154,19 +165,57 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
   @override
   void didUpdateWidget(covariant ZCurrencyField oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final external = _decode(widget.ctx.value);
+    // Notre propre écho, ou une simple reconstruction : réécrire le montant
+    // effacerait un texte illisible.
+    if (external == _shown) return;
     // SYNC GUARDÉE (AD-2): reflet d'une valeur EXTERNE hors focus uniquement.
-    if (_hasAmountFocus) return;
-    final code = _codeOf(widget.ctx.value);
-    if (code != null && code != _code) _code = code;
-    final amount = _amountOf(widget.ctx.value);
-    final external = amount == null ? '' : _fmt(amount);
-    if (widget.showAmount && _amountController.text != external) {
-      _amountController.text = external;
+    if (_amountFocus.hasFocus) {
+      _reloadOnBlur = true;
+    } else {
+      _show(external);
+    }
+  }
+
+  void _show((String?, num?) value) {
+    _shown = value;
+    _reloadOnBlur = false;
+    final (String? code, num? amount) = value;
+    _code = code ?? _config?.defaultCurrencyCode;
+    final text = amount == null ? '' : _fmt(amount);
+    if (_amountController.text != text) _amountController.text = text;
+    _setPending(false);
+  }
+
+  /// Signale au formulaire que le montant affiché n'est pas écrit, ou ne l'est
+  /// plus. Sans `commit` : ce qui n'est pas un nombre ne s'écrit pas.
+  void _setPending(bool value) {
+    if (value == _pending) return;
+    _pending = value;
+    widget.ctx.setPendingInput
+        ?.call(value ? ZPendingInput(discard: _discard) : null);
+  }
+
+  /// Abandonne le texte non écrit. Un champ qui a le foyer garde son texte et
+  /// reprend la valeur du formulaire quand il le perd.
+  void _discard() {
+    if (_amountFocus.hasFocus) {
+      _reloadOnBlur = true;
+      _setPending(false);
+    } else {
+      _show(_decode(widget.ctx.value));
+    }
+  }
+
+  void _onFocusChanged() {
+    if (_reloadOnBlur && !_amountFocus.hasFocus) {
+      setState(() => _show(_decode(widget.ctx.value)));
     }
   }
 
   @override
   void dispose() {
+    _setPending(false); // le texte part avec le champ.
     // Anti-fuite (learning E5).
     _amountController.dispose();
     _amountFocus.dispose();
@@ -190,6 +239,8 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
     return ZMoney.fromMapSafe(value)?.amount;
   }
 
+  (String?, num?) _decode(Object? value) => (_codeOf(value), _amountOf(value));
+
   static String _fmt(num v) => v == v.roundToDouble() && v.abs() < 1e15
       ? v.toInt().toString()
       : v.toString();
@@ -197,14 +248,24 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
   /// Voie unique (AD-2): émet le code devise (ou un [ZMoney] si [showAmount]).
   void _emit() {
     final code = _code;
+    final Object? value;
     if (widget.showAmount) {
       final parsed = num.tryParse(_amountController.text.trim());
       final amount = (parsed != null && parsed.isFinite) ? parsed : null;
       final money = ZMoney(currencyCode: code, amount: amount);
-      widget.ctx.onChanged(money.isEmpty ? null : money);
+      value = money.isEmpty ? null : money;
     } else {
-      widget.ctx.onChanged((code == null || code.isEmpty) ? null : code);
+      value = (code == null || code.isEmpty) ? null : code;
     }
+    _shown = _decode(value);
+    _reloadOnBlur = false;
+    // Signaler AVANT d'écrire sans montant, retirer APRÈS l'avoir écrit : le
+    // formulaire ne paraît jamais enregistré entre les deux.
+    final bool pending =
+        _shown.$2 == null && _amountController.text.trim().isNotEmpty;
+    if (pending) _setPending(true);
+    widget.ctx.onChanged(value);
+    if (!pending) _setPending(false);
   }
 
   void _onCurrencySelected(ZCurrencyInfo info) {

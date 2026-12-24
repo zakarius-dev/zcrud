@@ -194,6 +194,11 @@ class _ZPhoneFieldWidgetState extends State<ZPhoneFieldWidget> {
   /// sert d'oracle à la sync guardée.
   String? _lastEmitted;
 
+  /// Une valeur externe a remplacé le numéro affiché pendant que le champ avait
+  /// le foyer. Relue à la sortie du champ, sauf si l'usager reprend sa saisie
+  /// d'ici là.
+  bool _reloadOnBlur = false;
+
   bool get _hasNumberFocus => _numberFocus.hasFocus;
 
   /// Config additive intl du champ (`null` → chemin historique inchangé).
@@ -206,7 +211,7 @@ class _ZPhoneFieldWidgetState extends State<ZPhoneFieldWidget> {
   void initState() {
     super.initState();
     _numberController = TextEditingController();
-    _numberFocus = FocusNode();
+    _numberFocus = FocusNode()..addListener(_onFocusChanged);
     widget.onInit?.call();
   }
 
@@ -287,14 +292,26 @@ class _ZPhoneFieldWidgetState extends State<ZPhoneFieldWidget> {
   @override
   void didUpdateWidget(covariant ZPhoneFieldWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (_storedOf(widget.ctx.value) == _lastEmitted) return;
     // SYNC GUARDÉE (AD-2): refléter une valeur EXTERNE UNIQUEMENT hors focus.
     // Pendant la frappe, priorité absolue au curseur.
-    if (_hasNumberFocus) return;
+    if (_hasNumberFocus) {
+      _reloadOnBlur = true;
+    } else {
+      _reload();
+    }
+  }
+
+  void _reload() {
+    _reloadOnBlur = false;
     final stored = _storedOf(widget.ctx.value);
-    if (stored == _lastEmitted) return;
     _lastEmitted = stored;
     final national = ZPhoneCodec.nationalDigitsOf(stored, iso: _iso);
     if (_numberController.text != national) _numberController.text = national;
+  }
+
+  void _onFocusChanged() {
+    if (_reloadOnBlur && !_hasNumberFocus) _reload();
   }
 
   @override
@@ -327,6 +344,7 @@ class _ZPhoneFieldWidgetState extends State<ZPhoneFieldWidget> {
   /// n'écrit la tranche que si la valeur a **réellement** changé.
   void _onInputChanged(ZPhoneInputChange change) {
     if (!mounted) return;
+    _reloadOnBlur = false;
     _iso = change.isoCode ?? _iso;
     final next = ZPhoneCodec.toInternationalString(
       change.number,

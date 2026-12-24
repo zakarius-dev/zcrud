@@ -80,6 +80,9 @@ class _ZPinFieldWidgetState extends State<ZPinFieldWidget> {
   /// rebuild.
   late final TextEditingController _controller;
 
+  /// Le texte suit la tranche : ce n'est pas une saisie, il ne s'écrit pas.
+  bool _syncing = false;
+
   /// Valeur `String` défensive de la tranche (invariant AD-10) : non-`String`/`null` ⇒ ''.
   String get _sliceValue {
     final v = widget.ctx.value;
@@ -99,10 +102,12 @@ class _ZPinFieldWidgetState extends State<ZPinFieldWidget> {
     // réellement de la tranche (ré-injection externe), jamais à chaque frappe.
     final slice = _sliceValue;
     if (_controller.text != slice) {
+      _syncing = true;
       _controller.value = TextEditingValue(
         text: slice,
         selection: TextSelection.collapsed(offset: slice.length),
       );
+      _syncing = false;
     }
   }
 
@@ -172,7 +177,9 @@ class _ZPinFieldWidgetState extends State<ZPinFieldWidget> {
               pinAnimationType:
                   reduceMotion ? PinAnimationType.none : PinAnimationType.scale,
               keyboardType: TextInputType.number,
-              onChanged: widget.ctx.onChanged,
+              onChanged: (String value) {
+                if (!_syncing) widget.ctx.onChanged(value);
+              },
             ),
           ),
         ],
