@@ -42,6 +42,23 @@ Future<void> _settle(WidgetTester tester) async {
   await tester.pump();
 }
 
+/// [ZMarkdownCodec] qui compte ses lectures et ses écritures.
+class _CountingCodec implements ZCodec {
+  int calls = 0;
+
+  @override
+  Object? encode(List<Map<String, dynamic>> deltaOps) {
+    calls++;
+    return const ZMarkdownCodec().encode(deltaOps);
+  }
+
+  @override
+  List<Map<String, dynamic>> decode(Object? persisted) {
+    calls++;
+    return const ZMarkdownCodec().decode(persisted);
+  }
+}
+
 void main() {
   const fieldA = ZFieldSpec(name: 'notes', type: EditionFieldType.text);
   const fieldB = ZFieldSpec(name: 'autre', type: EditionFieldType.text);
@@ -217,6 +234,7 @@ void main() {
 
       var initA = 0;
       var buildB = 0;
+      final codec = _CountingCodec();
 
       await tester.pumpWidget(_host(
         Column(
@@ -225,7 +243,7 @@ void main() {
               key: ValueKey(fieldA.name),
               controller: controller,
               field: fieldA,
-              codec: const ZMarkdownCodec(),
+              codec: codec,
               onInit: () => initA++,
             ),
             ZMarkdownField(
@@ -250,6 +268,7 @@ void main() {
       await tester.pump();
 
       final buildBBefore = buildB;
+      final callsBefore = codec.calls;
 
       for (var i = 0; i < 100; i++) {
         final at = quill.selection.baseOffset;
@@ -267,6 +286,7 @@ void main() {
       expect(focus.hasFocus, isTrue);
       expect(quill.selection.baseOffset, 101);
 
+      expect(codec.calls, callsBefore, reason: 'codec appelé à la frappe');
       // Codec HORS chemin chaud : la tranche pushée par la frappe est du Delta
       // NEUTRE (List<Map>), pas le format persisté du codec (String Markdown).
       final slice = controller.valueOf('notes');

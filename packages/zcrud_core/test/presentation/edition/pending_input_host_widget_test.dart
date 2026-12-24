@@ -181,6 +181,7 @@ void main() {
       );
       expect(find.text('SUFFIXE'), findsOneWidget);
       expect(recu!.setPendingInput, isNull);
+      expect(recu!.normalizeValue, isNull);
     });
   });
 

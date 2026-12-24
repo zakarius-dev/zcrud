@@ -21,6 +21,7 @@
 //     affiche ; absents, le repli du socle (`ZDiscardChangesGuard`) s'applique
 //     inchangé.
 import 'package:dartz/dartz.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/domain.dart'
@@ -745,6 +746,33 @@ void main() {
     });
   });
 
+  testWidgets('annuler (Ctrl+Z) ne ramène pas le texte de la carte précédente',
+      (tester) async {
+    _bigScreen(tester);
+    await tester.pumpWidget(_harness(ZMultiFlashcardEditor(
+      initialCards: const <ZFlashcard>[
+        ZFlashcard(id: 'a', question: 'Q0', answer: 'R0'),
+        ZFlashcard(id: 'b', question: 'Q1', answer: 'R1'),
+      ],
+      onCommit: _CommitSpy().call,
+      labels: _labels(),
+    )));
+    final Finder question =
+        find.byKey(const ValueKey<String>('z-card-question'));
+    await _focusCard(tester, 'Q0');
+    await tester.enterText(question, 'Q0 bis');
+    // L'historique d'un champ de texte s'enregistre avec un délai.
+    await tester.pump(const Duration(seconds: 1));
+    await _focusCard(tester, 'Q1');
+    await tester.tap(question);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(question).controller!.text, 'Q1');
+  });
+
   group('valeur commune appliquée à la carte ouverte', () {
     final Finder etiquette = find.descendant(
         of: find.byType(ZTagsFieldWidget), matching: find.byType(EditableText));
@@ -825,25 +853,35 @@ void main() {
           ('Q0 bis', ZFlashcardType.exercise, 'commun'));
     });
 
-    testWidgets('un champ de texte fourni par l’application la montre aussi',
-        (tester) async {
-      final spy = await appliquer(
-        tester,
-        (ZFlashcard card, String valeur) => card.copyWith(hint: valeur),
-        champs: <ZFlashcardEditorField, ZFlashcardFieldBuilder>{
-          ZFlashcardEditorField.hint: (_, ZFlashcardFieldSlot slot) => TextField(
-              key: const ValueKey<String>('indice'),
-              controller: slot.controller),
-        },
-      );
-      expect(tester.takeException(), isNull);
-      final Finder indice = find.byKey(const ValueKey<String>('indice'));
-      expect(tester.widget<TextField>(indice).controller!.text, 'commun');
-      await tester.enterText(indice, 'commun, puis le mien');
-      await _commit(tester);
-      expect(spy.payloads.single.map((c) => c.hint),
-          <String>['commun, puis le mien', 'commun']);
-    });
+    for (final (String nom, String? suite) in <(String, String?)>[
+      ('elle est écrite telle quelle', null),
+      ('la saisie y continue', 'commun, puis le mien'),
+    ]) {
+      testWidgets('un champ de texte fourni par l’application la montre : $nom',
+          (tester) async {
+        final spy = await appliquer(
+          tester,
+          (ZFlashcard card, String valeur) =>
+              card.copyWith(type: ZFlashcardType.exercise, hint: valeur),
+          champs: <ZFlashcardEditorField, ZFlashcardFieldBuilder>{
+            ZFlashcardEditorField.hint: (_, ZFlashcardFieldSlot slot) =>
+                TextField(
+                    key: const ValueKey<String>('indice'),
+                    controller: slot.controller),
+          },
+        );
+        expect(tester.takeException(), isNull);
+        final Finder indice = find.byKey(const ValueKey<String>('indice'));
+        expect(tester.widget<TextField>(indice).controller!.text, 'commun');
+        if (suite != null) await tester.enterText(indice, suite);
+        await _commit(tester);
+        expect(spy.payloads.single.map((c) => (c.type, c.hint)),
+            <(ZFlashcardType, String)>[
+              (ZFlashcardType.exercise, suite ?? 'commun'),
+              (ZFlashcardType.exercise, 'commun'),
+            ]);
+      });
+    }
 
     for (final (String nom, ZFlashcard Function(ZFlashcard) poser)
         in <(String, ZFlashcard Function(ZFlashcard))>[

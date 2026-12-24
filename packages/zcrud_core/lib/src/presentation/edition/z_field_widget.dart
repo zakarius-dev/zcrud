@@ -1116,6 +1116,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
           valueOf: _tracedValueOf,
           onChanged: (v) => widget.controller.setValue(field.name, v),
           setPendingInput: _setPendingInput,
+          normalizeValue: (v) => widget.controller.normalizeValue(field.name, v),
         );
       case EditionFamily.file:
         // Famille fichier : value-in-slice, seams picker/storage injectés
@@ -1240,6 +1241,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
         valueOf: _tracedValueOf,
         onChanged: (v) => widget.controller.setValue(field.name, v),
         setPendingInput: _setPendingInput,
+        normalizeValue: (v) => widget.controller.normalizeValue(field.name, v),
       ),
     );
   }

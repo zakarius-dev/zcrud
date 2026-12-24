@@ -297,6 +297,22 @@ class ZFormController extends ChangeNotifier {
     _updateDirty(name, value);
   }
 
+  /// Remplace la valeur de [name] par **la même, écrite autrement** : un texte
+  /// Markdown devenu Delta, un numéro mis au format international.
+  ///
+  /// Personne n'a rien saisi, donc un champ intact le reste : [isDirty] et
+  /// [isTouched] ne changent pas, et sa valeur d'origine ([baselineValueOf])
+  /// prend la nouvelle écriture. Un champ déjà modifié reste modifié et garde
+  /// son origine.
+  ///
+  /// Sans effet une fois le contrôleur détruit ([dispose]).
+  void normalizeValue(String name, Object? value) {
+    if (_disposed) return;
+    if (!_dirtyFields.contains(name)) _baseline[name] = value;
+    _slice(name).value = value;
+    _updateDirty(name, value);
+  }
+
   /// Met à jour le suivi *dirty* pour le champ [name] passé à [value] et ne
   /// **toggle** [_isDirty] que si le booléen agrégé **change**. N'émet
   /// aucun `notifyListeners()` global ni notification de tranche tierce.

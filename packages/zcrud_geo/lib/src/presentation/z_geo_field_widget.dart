@@ -366,9 +366,6 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
   /// pas partie : il reste.
   void _show(Object? value) {
     _shown = value;
-    // Un sommet abandonné le reste jusqu'à la sortie du champ.
-    final bool abandoned = _reloadOnBlur && _hasFieldFocus && _collectsVertices;
-    _reloadOnBlur = abandoned;
     if (!_collectsVertices) {
       final ZGeoPoint? point =
           value is ZGeoCircle ? value.center : value as ZGeoPoint?;
@@ -377,7 +374,8 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
       _setText(
           _radiusController, value is ZGeoCircle ? value.radiusMeters : null);
     }
-    if (!abandoned) _setPending(_hasUnwrittenText);
+    // Un sommet abandonné le reste jusqu'à la sortie du champ.
+    if (!_reloadOnBlur) _setPending(_hasUnwrittenText);
   }
 
   static void _setText(TextEditingController controller, double? value) {
@@ -420,6 +418,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
   }
 
   void _reload() {
+    _reloadOnBlur = false;
     _clearTexts();
     _show(_decode(widget.ctx.value));
   }

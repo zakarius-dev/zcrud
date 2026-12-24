@@ -71,19 +71,32 @@ abstract final class DeltaNeutralOps {
   /// (`insert` manquant, type non-`List`, …) → [Document] VIDE utilisable,
   /// **jamais** de throw (log non-fatal en debug). Parité stricte avec
   /// `_decodeDefensive`.
-  static Document decodeDefensiveDocument(Object? sliceValue) {
-    if (sliceValue == null) return Document();
+  static Document decodeDefensiveDocument(Object? sliceValue) =>
+      tryDecodeDocument(sliceValue) ?? Document();
+
+  /// Comme [decodeDefensiveDocument], mais rend `null` quand il n'y a rien à
+  /// lire ou que la valeur est illisible : l'appelant sait alors qu'il ne montre
+  /// pas ce qui est stocké, et ne l'écrase pas.
+  static Document? tryDecodeDocument(Object? sliceValue) {
+    if (sliceValue == null) return null;
     try {
       final ops = asDeltaOps(sliceValue);
-      if (ops == null || ops.isEmpty) return Document();
-      return Document.fromJson(ops);
+      if (ops == null || ops.isEmpty) return null;
+      final Object? end = ops.last['insert'];
+      return Document.fromJson(<Map<String, dynamic>>[
+        ...ops,
+        // Quill refuse un document sans saut final (un import, un texte généré) :
+        // il n'y manque que ce saut, le contenu est bon.
+        if (end is! String || !end.endsWith('\n'))
+          <String, dynamic>{'insert': '\n'},
+      ]);
     } on Object catch (error, stack) {
       // AD-10 : ne JAMAIS casser le parent — document vide + log non-fatal.
       assert(() {
         debugPrint('DeltaNeutralOps: Delta corrompu ignoré ($error)\n$stack');
         return true;
       }());
-      return Document();
+      return null;
     }
   }
 

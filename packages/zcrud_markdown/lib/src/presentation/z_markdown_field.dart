@@ -473,19 +473,22 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
       : widget.ctx!.value;
 
   /// Écrit une nouvelle valeur (sens unique — voie `controller` OU `ctx`).
+  /// [normalized] : la même valeur, écrite autrement ; ce n'est pas une saisie.
   ///
   /// Le champ s'écrit aussi depuis `dispose` : prévenir alors un widget resté
   /// monté lèverait, arbre verrouillé.
-  void _write(Object? value) {
+  void _write(Object? value, {bool normalized = false}) {
     _knownValue = value;
     final ZFormController? controller = widget.controller;
     final ZFieldWidgetContext? ctx = widget.ctx;
     final String name = _name;
     zRunOutsideBuild(() {
-      if (controller != null) {
-        controller.setValue(name, value);
+      if (controller == null) {
+        ((normalized ? ctx!.normalizeValue : null) ?? ctx!.onChanged)(value);
+      } else if (normalized) {
+        controller.normalizeValue(name, value);
       } else {
-        ctx!.onChanged(value);
+        controller.setValue(name, value);
       }
     });
   }
@@ -638,7 +641,8 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
   void _initEditingController() {
     final initial = _readValue();
     final seededOps = _codec.decode(initial);
-    final document = DeltaNeutralOps.decodeDefensiveDocument(seededOps);
+    final Document? read = DeltaNeutralOps.tryDecodeDocument(seededOps);
+    final document = read ?? Document();
     final quill = QuillController(
       document: document,
       selection: const TextSelection.collapsed(offset: 0),
@@ -657,7 +661,8 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
     _knownValue = initial;
     _markSynced(document, jsonEncode(neutralSeed));
     _subscribeToDocumentChanges();
-    _normalizeSliceIfNeeded(seededOps, neutralSeed, initial);
+    // Une valeur illisible s'affiche vide : la garder tant que rien n'est tapé.
+    if (read != null) _normalizeSliceIfNeeded(neutralSeed, initial);
     _toolbarConfig = buildZToolbarConfig(
       onInsertLatex: () =>
           insertZLatex(context, quill, isMounted: () => mounted),
@@ -680,18 +685,16 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
 
   /// MEDIUM-1 — Normalise la tranche vers la forme Delta NEUTRE (`List<Map>`).
   void _normalizeSliceIfNeeded(
-    List<Map<String, dynamic>> seededOps,
     List<Map<String, dynamic>> neutralSeed,
     Object? initial,
   ) {
-    if (seededOps.isEmpty) return;
     final alreadyNeutral = initial is List &&
         jsonEncode(DeltaNeutralOps.decodeDefensiveOps(initial)) ==
             jsonEncode(neutralSeed);
     if (alreadyNeutral) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _write(neutralSeed);
+      _write(neutralSeed, normalized: true);
     });
   }
 

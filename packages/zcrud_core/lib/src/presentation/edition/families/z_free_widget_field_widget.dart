@@ -50,6 +50,7 @@ class ZFreeWidgetFieldWidget extends StatelessWidget {
     required this.onChanged,
     this.valueOf,
     this.setPendingInput,
+    this.normalizeValue,
     super.key,
   });
 
@@ -73,6 +74,10 @@ class ZFreeWidgetFieldWidget extends StatelessWidget {
   /// formulaire.
   final ValueChanged<ZPendingInput?>? setPendingInput;
 
+  /// Réécrit la valeur sans la modifier, remis tel quel au builder hôte
+  /// (`ZFieldWidgetContext.normalizeValue`). `null` hors formulaire.
+  final ValueChanged<Object?>? normalizeValue;
+
   @override
   Widget build(BuildContext context) {
     final registry = ZcrudScope.maybeOf(context)?.widgetRegistry;
@@ -94,6 +99,7 @@ class ZFreeWidgetFieldWidget extends StatelessWidget {
         onChanged: onChanged,
         valueOf: valueOf,
         setPendingInput: setPendingInput,
+        normalizeValue: normalizeValue,
       ),
     );
   }

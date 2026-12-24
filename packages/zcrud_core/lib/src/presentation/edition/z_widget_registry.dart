@@ -104,8 +104,9 @@ import '../z_pending_input.dart';
 ///
 /// Le même contexte sert les ornements `leading`/`prefix`/`suffix` de type
 /// `.widget`. Ils reçoivent [value] (la valeur du champ qu'ils ornent) et
-/// [valueOf], mais leur [onChanged] est **inerte** et leur [setPendingInput]
-/// vaut `null` : un ornement est un affichage. Lire n'est pas écrire.
+/// [valueOf], mais leur [onChanged] est **inerte**, et leurs [setPendingInput]
+/// et [normalizeValue] valent `null` : un ornement est un affichage. Lire n'est
+/// pas écrire.
 ///
 /// ## Champ custom à valeur **STRUCTURÉE**
 ///
@@ -157,6 +158,7 @@ class ZFieldWidgetContext {
     required this.onChanged,
     this.valueOf,
     this.setPendingInput,
+    this.normalizeValue,
   });
 
   /// Spécification `const` du champ rendu (`name`/`type`/`label`/`config`…).
@@ -193,6 +195,14 @@ class ZFieldWidgetContext {
   /// `null` hors d'un formulaire et pour un ornement : l'appeler par
   /// `?.call(...)`. Voir la documentation de [ZFieldWidgetContext].
   final ValueChanged<ZPendingInput?>? setPendingInput;
+
+  /// Remplace [value] par **la même, écrite autrement**, sans que le champ
+  /// compte comme modifié : un éditeur qui convertit à l'ouverture ce qu'il
+  /// reçoit (un texte Markdown en Delta) passe par ici, pas par [onChanged].
+  ///
+  /// `null` hors d'un formulaire et pour un ornement. Voir
+  /// `ZFormController.normalizeValue`.
+  final ValueChanged<Object?>? normalizeValue;
 }
 
 /// Construit le widget d'édition d'un champ à partir de son [ZFieldWidgetContext].

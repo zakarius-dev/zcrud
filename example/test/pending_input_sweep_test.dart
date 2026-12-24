@@ -115,7 +115,9 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       tester.view.physicalSize = const Size(900, 1400);
       addTearDown(tester.view.reset);
-      await _monter(tester, champ, valeur);
+      final ZFormController ouvert = await _monter(tester, champ, valeur);
+      expect(ouvert.hasUnsavedChanges.value, isFalse,
+          reason: 'rien n’a été saisi');
       final int nombre = _textes.evaluate().length;
       if (nombre > 0) balayes.add(champ.name);
       for (int i = 0; i < nombre; i++) {
