@@ -33,10 +33,8 @@ dependencies:
     sdk: flutter
   # SDK de géolocalisation (parité legacy DODLP `geolocator: ^14.0.2`) —
   # CONFINÉ à `lib/src/geolocator_gateway_impl.dart` (jamais exporté).
-  # Éprouvé en 14.0.2 (résolue ici) et en 14.2.0. Le plancher ne peut pas monter :
-  # dès 14.0.3, `win32` 6 est exigé, que `file_picker` 11 (zcrud_media) et
-  # `super_drag_and_drop` 0.9.1 (zcrud_dnd) refusent.
-  geolocator: ^14.0.2
+  # 14.2 exige `win32` 6 : ne se résout pas avec un greffon resté en `win32` 5.
+  geolocator: ^14.2.0
   zcrud_geo: ^3.63.0
 
 dev_dependencies:

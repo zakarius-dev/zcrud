@@ -233,6 +233,15 @@ dev_dependencies:
   # ne gagne `analyzer` (il reste confiné à `zcrud_generator`, seul autorisé).
   analyzer: ^14.8.0
 
+# `super_native_extensions` 0.9.1 (tiré par `super_drag_and_drop`, zcrud_dnd)
+# borne `device_info_plus` à `<12.0.0`, donc `win32` à 5, alors que `file_picker`
+# 12+ et `geolocator` 14.2 exigent `win32` 6. Il n'en lit que
+# `DeviceInfoPlugin().deviceInfo` et `AndroidDeviceInfo.version.sdkInt`,
+# inchangés en 13. Non transitif : un hôte dans le même cas le pose chez lui
+# (README de zcrud_dnd). À retirer quand la borne amont montera.
+dependency_overrides:
+  device_info_plus: ^13.3.0
+
 # Configuration melos (melos >= 6 / pub workspaces la lit depuis le root
 # pubspec.yaml). ⚠️ CE BLOC EST LA SOURCE DE VÉRITÉ DES SCRIPTS melos : le
 # `melos.yaml` racine en contient une copie identique (conservée pour AC 3)
