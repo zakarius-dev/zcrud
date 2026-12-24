@@ -33,9 +33,9 @@ ZListRow _toRow(_Child c) => ZListRow(
     );
 
 /// Fake `ZRepository` NEUTRE : applique les filtres/recherche du `ZDataRequest`
-/// via `zApplyListRequest`, exclut les soft-deleted, et émet sur son flux
-/// unique — rendu par `watch` comme par `watchAll` — à chaque mutation (pilote
-/// `watchMutations`).
+/// via `zApplyListRequest`, exclut les soft-deleted, et émet — par `watch`
+/// comme par `watchAll` — l'état courant à chaque abonnement (contrat du port),
+/// puis à chaque mutation (pilote `watchMutations`).
 class _FakeChildRepo implements ZRepository<_Child> {
   _FakeChildRepo(this._data);
 
@@ -57,9 +57,15 @@ class _FakeChildRepo implements ZRepository<_Child> {
   }
 
   @override
-  Stream<List<_Child>> watchAll() => _changes.stream;
+  Stream<List<_Child>> watchAll() => Stream<List<_Child>>.multi((out) {
+        // Semence : sans elle, le contrôleur prendrait la première mutation
+        // pour l'état courant et ne se relirait pas.
+        out.add(_live);
+        final sub = _changes.stream.listen(out.add);
+        out.onCancel = sub.cancel;
+      });
   @override
-  Stream<List<_Child>> watch(ZDataRequest request) => _changes.stream;
+  Stream<List<_Child>> watch(ZDataRequest request) => watchAll();
   @override
   Future<ZResult<_Child>> getById(String id) async {
     for (final c in _live) {

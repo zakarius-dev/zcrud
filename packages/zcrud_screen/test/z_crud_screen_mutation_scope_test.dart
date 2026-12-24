@@ -14,8 +14,10 @@
 // Instrument : un dépôt ESPION propre à ce fichier (les doubles partagés de
 // `support/fixtures.dart` rendent le même flux pour `watch` et `watchAll` et
 // ignorent la requête — ils ne voient pas le bornage). Il rend un flux par
-// appel et y pousse un signal seulement quand l'écriture entre dans la requête
-// écoutée : c'est le comportement d'un flux filtré par la source.
+// appel, y SÈME l'état courant à l'abonnement (contrat du port : l'écran ne le
+// prend pas pour une mutation) et y pousse un signal seulement quand l'écriture
+// entre dans la requête écoutée : c'est le comportement d'un flux filtré par la
+// source.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -120,10 +122,17 @@ class _SpyItemRepo implements ZRepository<Item> {
     return Right(_select(req));
   }
 
+  StreamController<List<Item>> _seeded(List<Item> Function() current) {
+    late final StreamController<List<Item>> controller;
+    return controller = StreamController<List<Item>>(
+      onListen: () => controller.add(current()),
+    );
+  }
+
   @override
   Stream<List<Item>> watch(ZDataRequest request) {
     watchRequests.add(request);
-    final controller = StreamController<List<Item>>();
+    final controller = _seeded(() => _select(request));
     _watch.add(controller);
     return controller.stream;
   }
@@ -131,7 +140,7 @@ class _SpyItemRepo implements ZRepository<Item> {
   @override
   Stream<List<Item>> watchAll() {
     watchAllCalls++;
-    final controller = StreamController<List<Item>>();
+    final controller = _seeded(() => _select(const ZDataRequest()));
     _watchAll.add(controller);
     return controller.stream;
   }
@@ -265,6 +274,8 @@ void main() {
     expect(repo.watchRequests, hasLength(1));
     expect(repo.watchRequests.single, repo.getAllRequests.first,
         reason: 'le listing écoute exactement la requête qu\'il lit');
+    expect(repo.getAllRequests, hasLength(1),
+        reason: 'l\'état courant remis à l\'abonnement ne fait rien relire');
   });
 
   testWidgets('mutationScope: collection rétablit l\'écoute de la collection',

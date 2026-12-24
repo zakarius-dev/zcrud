@@ -53,6 +53,99 @@ abstract class ZNumberDisplayFormatter {
   String? format(num value, {String? localeTag});
 }
 
+/// Capacité **optionnelle** d'un [ZNumberDisplayFormatter] : rendre un nombre
+/// avec un nombre de décimales **imposé par l'appelant**.
+///
+/// Un port a sa propre précision (trois décimales au plus, par exemple). Une
+/// déclaration plus précise que lui — un montant à quatre décimales — y serait
+/// arrondie. Un port qui implémente cette interface reçoit la précision voulue
+/// et la rend, zéros de fin compris ; [zFixedNumberDisplayTextOf] l'appelle à
+/// la place de [ZNumberDisplayFormatter.format].
+///
+/// ```dart
+/// class MonPort implements ZNumberDisplayFormatter, ZFixedNumberDisplayFormatter {
+///   const MonPort();
+///   @override
+///   String? format(num value, {String? localeTag}) => …;
+///   @override
+///   String? formatFixed(num value,
+///           {required int fractionDigits, String? localeTag}) => …;
+/// }
+/// ```
+abstract interface class ZFixedNumberDisplayFormatter {
+  /// Rend [value] avec exactement [fractionDigits] décimales.
+  ///
+  /// Même contrat de repli que [ZNumberDisplayFormatter.format] : `null` (ou
+  /// une chaîne vide) délègue au socle, et une implémentation ne lève pas.
+  String? formatFixed(
+    num value, {
+    required int fractionDigits,
+    String? localeTag,
+  });
+}
+
+/// Rend [value] à [fractionDigits] décimales **déclarées**, en passant par le
+/// port [formatter] sans jamais y perdre de décimale.
+///
+/// 1. [formatter] `null` ⇒ le nombre arrondi, brut (`1500.50`).
+/// 2. Port capable de précision ([ZFixedNumberDisplayFormatter]) ⇒ son texte.
+/// 3. Autre port ⇒ il reçoit le nombre **déjà arrondi**. Lui seul décide de
+///    montrer ou non les zéros de fin (`1 500,5` pour `1500.50`).
+/// 4. **Repli** : si le texte de ce port ne porte plus une décimale non nulle
+///    déclarée (`1,235` pour `1.2346`), le nombre arrondi est rendu brut
+///    (`1.2346`) — exact, mais sans groupement ni séparateur de la locale. Un
+///    port qui veut garder sa mise en forme implémente
+///    [ZFixedNumberDisplayFormatter].
+///
+/// Le repli ne juge que ce qu'il sait lire. Il fait confiance au port quand son
+/// texte abrège la partie entière (`1,5 M`) ou n'emploie pas les chiffres
+/// `0`–`9`. Ne lève pas pour [fractionDigits] entre 0 et 20 (AD-10).
+String zFixedNumberDisplayTextOf(
+  ZNumberDisplayFormatter? formatter,
+  num value, {
+  required int fractionDigits,
+  String? localeTag,
+}) {
+  final fixed = value.toStringAsFixed(fractionDigits);
+  if (formatter == null) return fixed;
+  if (formatter is ZFixedNumberDisplayFormatter) {
+    try {
+      final text = (formatter as ZFixedNumberDisplayFormatter).formatFixed(
+        value,
+        fractionDigits: fractionDigits,
+        localeTag: localeTag,
+      );
+      if (text != null && text.isNotEmpty) return text;
+    } catch (_) {
+      // AD-10 : une capacité qui lève est une capacité absente.
+    }
+  }
+  final text = zNumberDisplayTextOf(formatter, fixed, localeTag: localeTag);
+  return _losesDecimals(text, fixed) ? fixed : text;
+}
+
+/// [text] a-t-il perdu une décimale NON NULLE de [fixed] (`toStringAsFixed`) ?
+///
+/// La comparaison porte sur la suite des chiffres : elle ignore séparateurs et
+/// groupement, donc ne suppose aucune locale. Les zéros de fin ne comptent pas
+/// (le port est libre de les taire), ceux de tête non plus (`,5` vaut `0,5`).
+bool _losesDecimals(String text, String fixed) {
+  final parts = fixed.split('.');
+  if (parts.length != 2) return false;
+  final fraction = parts[1].replaceFirst(RegExp(r'0+$'), '');
+  if (fraction.isEmpty) return false;
+  final notDigit = RegExp('[^0-9]');
+  final integer =
+      parts[0].replaceAll(notDigit, '').replaceFirst(RegExp('^0+'), '');
+  final shown = text.replaceAll(notDigit, '');
+  // Rien de lisible, ou moins de chiffres que la seule partie entière : autre
+  // système de chiffres, ou nombre abrégé. C'est un choix du port, pas une
+  // perte de précision.
+  if (shown.isEmpty || shown.length < integer.length) return false;
+  final expected = '$integer$fraction'.replaceFirst(RegExp('^0+'), '');
+  return !shown.contains(expected);
+}
+
 /// Applique le port [formatter] à [value] et **replie sur la chaîne brute**
 /// dans tous les chemins dégradés (cf. dartdoc de bibliothèque, AD-10).
 ///

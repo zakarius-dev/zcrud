@@ -138,10 +138,21 @@ class SourceRepo implements ZRepository<Dossier> {
   }
 
   @override
-  Stream<List<Dossier>> watchAll() => _changes.stream;
+  Stream<List<Dossier>> watchAll() => _seeded(_data);
 
   @override
-  Stream<List<Dossier>> watch(ZDataRequest request) => _changes.stream;
+  Stream<List<Dossier>> watch(ZDataRequest request) =>
+      _seeded(_data);
+
+  /// Contrat du port : la première émission de chaque abonnement est l'état
+  /// courant. Sans cette semence, l'écran prendrait la première mutation pour
+  /// elle et ne se relirait pas.
+  Stream<List<Dossier>> _seeded(List<Dossier> seed) =>
+      Stream<List<Dossier>>.multi((out) {
+        out.add(seed);
+        final sub = _changes.stream.listen(out.add);
+        out.onCancel = sub.cancel;
+      });
 
   @override
   Future<ZResult<int>> count({ZDataRequest? request}) async =>

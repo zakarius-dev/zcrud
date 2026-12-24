@@ -162,8 +162,7 @@ class ZListOrdinal {
   ///
   /// [pageIndex]/[pageSize] ne sont lus que si [continuousAcrossPages] est
   /// `true` ; un rendu non paginé les omet (défauts `0`), et le numéro vaut
-  /// alors `pageOffset + displayIndex + 1` — la règle historique, à
-  /// l'identique.
+  /// alors `pageOffset + displayIndex + 1`.
   String textAt(int displayIndex, {int pageIndex = 0, int pageSize = 0}) {
     final paged = continuousAcrossPages ? pageIndex * pageSize : 0;
     return '${pageOffset + paged + displayIndex + 1}';
@@ -277,11 +276,16 @@ class ZCurrencyFormat {
   /// Nombre de décimales imposé au montant. `null` ⇒ le montant est rendu tel
   /// quel, sans arrondi ni complétion.
   ///
-  /// Avec un port de nombres (voir [textFor]), le montant est d'abord arrondi
-  /// à ce nombre de décimales, puis confié au port : le port n'affiche donc
-  /// jamais plus de décimales que déclaré. C'est en revanche lui qui décide de
-  /// montrer ou non les zéros de fin (`1500.50` peut devenir « 1 500,5 ») ;
-  /// un port réglé avec un minimum de décimales les garde.
+  /// Entre 0 et 20. Avec un port de nombres (voir [textFor]), aucune décimale
+  /// déclarée n'est perdue, même au-delà de la précision du port :
+  /// - un port qui sait rendre une précision imposée
+  ///   ([ZFixedNumberDisplayFormatter]) affiche exactement ce nombre de
+  ///   décimales, zéros de fin compris ;
+  /// - un autre port reçoit le montant déjà arrondi, et décide seul de montrer
+  ///   ou non les zéros de fin (`1500.50` peut devenir « 1 500,5 ») ;
+  /// - si le texte de ce port a perdu une décimale non nulle (trois affichées
+  ///   pour quatre déclarées), le montant arrondi est rendu **brut**
+  ///   (`1.2346`), sans groupement ni séparateur localisé.
   final int? decimalDigits;
 
   /// Place du code par rapport au montant (défaut : après).
@@ -325,15 +329,16 @@ class ZCurrencyFormat {
     if (raw == null) return '';
     final digits = decimalDigits;
     final number = raw is num ? raw : num.tryParse(raw.toString());
-    // Le montant ARRONDI est confié au port sous sa forme textuelle : le port
-    // reçoit le nombre arrondi (la règle commune reparse la chaîne), et son
-    // repli rend cette même chaîne — donc exactement le texte d'avant le port,
-    // zéros de fin compris (`1500.50`, pas `1500.5`).
-    final Object source = (number != null && digits != null)
-        ? number.toStringAsFixed(digits)
-        : raw;
-    final amount =
-        zNumberDisplayTextOf(numberFormatter, source, localeTag: localeTag);
+    // Décimales déclarées : règle commune qui n'en perd aucune, et dont le repli
+    // est le montant arrondi, zéros de fin compris (`1500.50`, pas `1500.5`).
+    final amount = (number != null && digits != null)
+        ? zFixedNumberDisplayTextOf(
+            numberFormatter,
+            number,
+            fractionDigits: digits,
+            localeTag: localeTag,
+          )
+        : zNumberDisplayTextOf(numberFormatter, raw, localeTag: localeTag);
     final code = codeFor(row);
     return placement == ZCurrencyPlacement.prefix
         ? '$code$separator$amount'
@@ -441,7 +446,9 @@ class ZColumnOverride {
   /// [ZListColumn.sortable]). `null` ⇒ valeur dérivée du type du champ.
   ///
   /// `false` retire l'offre de tri de la colonne ; `true` l'impose, y compris
-  /// pour une colonne à valeur liste, que le socle n'ordonne pas.
+  /// pour un type que le socle n'ordonne pas (une liste, une position…) ou dont
+  /// il ignore la valeur (`custom`, `widget`) : à déclarer quand la cellule
+  /// projetée est un nombre, un texte, un booléen ou une date.
   final bool? sortable;
 
   /// Clé à trier quand la colonne est triée (cf. [ZListColumn.sortField]).
@@ -566,7 +573,7 @@ class ZColumnPolicy {
 /// signature publique du port de liste ET serait impossible à honorer côté
 /// export. La projection **capture** donc, au moment de la dérivation (qui, elle,
 /// a un contexte : `DynamicList._buildReady`), les seules valeurs dont elle a
-/// besoin. Cf. `ZListFormat.of` (fabrique contextuelle, dans `dynamic_list.dart`).
+/// besoin. Cf. `zListFormatOf`, la fabrique contextuelle.
 ///
 /// ## Ce que chaque seam change, et son repli (AD-10)
 ///
@@ -781,6 +788,10 @@ class ZListColumn {
 
   /// Seams d'affichage capturés dont [format] dépend (cf. [ZListFormat]).
   /// Par défaut vide ⇒ rendu locale-neutre non enrichi.
+  ///
+  /// Ce sont les seams **effectifs de la colonne** : [deriveColumns] y remplace
+  /// les libellés de booléen par ceux que le champ déclare
+  /// (`ZBooleanConfig.trueLabel` / `falseLabel`).
   final ZListFormat formatting;
 
   /// La colonne **peut-elle être triée** (défaut `true`) ?
@@ -790,9 +801,12 @@ class ZListColumn {
   /// tri (`ZListInteraction.onSortChanged`). `false` : l'en-tête de la colonne
   /// n'est jamais actionnable pour trier.
   ///
-  /// [deriveColumns] la met à `false` pour une colonne à **valeur liste**
-  /// (champ `multiple`, `checkbox`, `tags`, `rowChips`), que le moteur en
-  /// mémoire du socle n'ordonne pas ; `ZColumnOverride.sortable` la remplace.
+  /// [deriveColumns] la met à `false` pour un champ dont le moteur en mémoire
+  /// du socle ne sait pas ordonner la valeur : une liste (champ `multiple`,
+  /// `checkbox`, `tags`, `rowChips`), une structure (sous-listes, tables,
+  /// fichiers, images, positions, adresses, plages de dates…) ou une valeur
+  /// que seule l'application connaît (`custom`, `widget`).
+  /// `ZColumnOverride.sortable` la remplace.
   final bool sortable;
 
   /// Nom de la cellule qui porte la valeur à **ordonner**, ou `null` (défaut)
@@ -926,8 +940,9 @@ class ZListColumn {
 /// trier (cf. [ZColumnOverride]). Une entrée sans colonne correspondante est
 /// sans effet.
 ///
-/// [ZListColumn.sortable] est dérivé du champ : `false` pour une valeur liste
-/// (champ `multiple`, `checkbox`, `tags`, `rowChips`), `true` sinon ;
+/// [ZListColumn.sortable] est dérivé du champ : `true` quand sa valeur est un
+/// scalaire que le moteur en mémoire ordonne (texte, nombre, booléen, date,
+/// choix unique…), `false` sinon (voir [ZListColumn.sortable]) ;
 /// [ZListColumn.sortField] reste `null` (la colonne se trie sur sa propre
 /// cellule) sauf déclaration.
 ///
@@ -945,6 +960,7 @@ List<ZListColumn> deriveColumns(
     final field = schema[index];
     if (!_isVisible(field, policy)) continue;
     final override = policy?.overrides[field.name];
+    final effective = _formattingFor(field, formatting);
     columns.add(
       ZListColumn(
         name: field.name,
@@ -956,9 +972,9 @@ List<ZListColumn> deriveColumns(
         maxWidth: override?.maxWidth,
         currency: override?.currency,
         formatWithRow: override?.formatWithRow,
-        format: _formatterFor(field, formatting),
-        formatting: formatting,
-        sortable: override?.sortable ?? !_isListValued(field),
+        format: _formatterFor(field, effective),
+        formatting: effective,
+        sortable: override?.sortable ?? _isOrderable(field),
         sortField: override?.sortField,
       ),
     );
@@ -966,16 +982,98 @@ List<ZListColumn> deriveColumns(
   return columns;
 }
 
-/// Le champ porte-t-il une **valeur liste** ?
+/// Le moteur en mémoire du socle sait-il **ordonner** la valeur de [field] ?
 ///
-/// Même règle que le formateur (`multiple`, `tags`, `rowChips`), plus
-/// `checkbox` (choix multiple par nature). Le moteur en mémoire du socle
-/// n'ordonne pas une liste : une telle colonne naît non triable.
-bool _isListValued(ZFieldSpec field) =>
-    field.multiple ||
-    field.type == EditionFieldType.checkbox ||
-    field.type == EditionFieldType.tags ||
-    field.type == EditionFieldType.rowChips;
+/// Il ordonne `num`, `bool` et ce qui est `Comparable` entre valeurs de même
+/// type (`String`, `DateTime`) ; tout le reste y est « égal », donc un en-tête
+/// triable y serait inerte. `switch` exhaustif SANS `default` : un type ajouté
+/// au catalogue doit être classé ici pour compiler.
+bool _isOrderable(ZFieldSpec field) {
+  // Une valeur multiple est une liste, quel que soit le type de ses éléments.
+  if (field.multiple) return false;
+  switch (field.type) {
+    // Texte.
+    case EditionFieldType.text:
+    case EditionFieldType.multiline:
+    case EditionFieldType.password:
+    case EditionFieldType.pin:
+    case EditionFieldType.autocomplete:
+    case EditionFieldType.phoneNumber: // forme internationale, en texte
+    case EditionFieldType.country: // code ISO
+    case EditionFieldType.markdown:
+    case EditionFieldType.inlineMarkdown:
+    case EditionFieldType.html:
+    case EditionFieldType.inlineHtml:
+    // Nombre (la couleur est un entier ARGB).
+    case EditionFieldType.number:
+    case EditionFieldType.integer:
+    case EditionFieldType.float:
+    case EditionFieldType.rating:
+    case EditionFieldType.slider:
+    case EditionFieldType.color:
+    // Booléen, date, heure.
+    case EditionFieldType.boolean:
+    case EditionFieldType.dateTime:
+    case EditionFieldType.time:
+    // Choix unique : la clé stockée, un scalaire.
+    case EditionFieldType.select:
+    case EditionFieldType.radio:
+    case EditionFieldType.relation:
+    // Valeur conservée mais non éditée : identifiants, clés, horodatages.
+    case EditionFieldType.hidden:
+      return true;
+
+    // Listes par nature.
+    case EditionFieldType.checkbox:
+    case EditionFieldType.tags:
+    case EditionFieldType.rowChips:
+    case EditionFieldType.subItems:
+    case EditionFieldType.editableTable:
+    // Structures.
+    case EditionFieldType.dynamicItem:
+    case EditionFieldType.dateRange:
+    case EditionFieldType.file:
+    case EditionFieldType.image:
+    case EditionFieldType.document:
+    case EditionFieldType.mediaImage:
+    case EditionFieldType.mediaFile:
+    case EditionFieldType.mediaVideo:
+    case EditionFieldType.location:
+    case EditionFieldType.geoArea:
+    case EditionFieldType.address:
+    case EditionFieldType.signature:
+    case EditionFieldType.richText: // opérations Delta
+    // Aucune valeur propre, ou une valeur que seule l'application connaît.
+    case EditionFieldType.stepper:
+    case EditionFieldType.icon:
+    case EditionFieldType.widget:
+    case EditionFieldType.custom:
+      return false;
+  }
+}
+
+/// Seams **effectifs** de la colonne de [field] : ceux de la liste, où les
+/// libellés de booléen déclarés sur le champ priment (ils lui sont propres).
+///
+/// Résolus ICI et portés par la colonne, ils entrent dans son égalité : deux
+/// colonnes qui ne diffèrent que par ces libellés peignent des textes
+/// différents, le renderer doit le voir. Un libellé vide est un libellé absent
+/// — même règle que la fiche de lecture.
+ZListFormat _formattingFor(ZFieldSpec field, ZListFormat formatting) {
+  final config = field.config;
+  if (config is! ZBooleanConfig) return formatting;
+  final trueLabel = _presentOrNull(config.trueLabel);
+  final falseLabel = _presentOrNull(config.falseLabel);
+  if (trueLabel == null && falseLabel == null) return formatting;
+  return ZListFormat(
+    orphanChoiceLabel: formatting.orphanChoiceLabel,
+    dateFormatter: formatting.dateFormatter,
+    localeTag: formatting.localeTag,
+    numberFormatter: formatting.numberFormatter,
+    trueLabel: trueLabel ?? formatting.trueLabel,
+    falseLabel: falseLabel ?? formatting.falseLabel,
+  );
+}
 
 /// Décide de la visibilité d'un champ selon la [policy] et sa nature.
 bool _isVisible(ZFieldSpec field, ZColumnPolicy? policy) {
@@ -1011,7 +1109,8 @@ double? _widthFor(EditionFieldType type) {
 }
 
 /// Fabrique la fonction de format `raw → String` pour [field], sous les
-/// seams [formatting] **capturés** (cf. [ZListFormat]).
+/// seams [formatting] **capturés**, déjà effectifs pour ce champ
+/// ([_formattingFor]).
 ///
 /// **Ne lève jamais** (désérialisation défensive, AD-10) :
 /// - `null` → `''` ;
@@ -1026,10 +1125,9 @@ double? _widthFor(EditionFieldType type) {
 ///   sinon `raw.toString()` ;
 /// - `number`/`integer`/`float` → `formatting.numberFormatter` s'il est fourni
 ///   (règle de repli partagée `zNumberDisplayTextOf`), sinon `raw.toString()` ;
-/// - une valeur `bool` (dans toute autre colonne) → libellé du champ
-///   (`ZBooleanConfig.trueLabel`/`falseLabel`), sinon libellé capturé
-///   (`formatting.trueLabel`/`falseLabel`), sinon `raw.toString()`. Seul un
-///   vrai `bool` est traduit : une chaîne déjà projetée reste intacte ;
+/// - une valeur `bool` (dans toute autre colonne) →
+///   `formatting.trueLabel`/`falseLabel`, sinon `raw.toString()`. Seul un vrai
+///   `bool` est traduit : une chaîne déjà projetée reste intacte ;
 /// - défaut → `raw?.toString() ?? ''`.
 String Function(Object? raw) _formatterFor(
   ZFieldSpec field,
@@ -1041,19 +1139,8 @@ String Function(Object? raw) _formatterFor(
     field.config,
     isTimeType: type == EditionFieldType.time,
   );
-  // Libellés d'un booléen, résolus UNE fois par colonne : le libellé déclaré
-  // sur le champ prime (il est propre à ce champ), puis celui capturé pour
-  // toute la liste. Un libellé vide est un libellé absent — même règle que la
-  // fiche de lecture.
-  final config = field.config;
-  final trueText = _presentOrNull(
-        config is ZBooleanConfig ? config.trueLabel : null,
-      ) ??
-      _presentOrNull(formatting.trueLabel);
-  final falseText = _presentOrNull(
-        config is ZBooleanConfig ? config.falseLabel : null,
-      ) ??
-      _presentOrNull(formatting.falseLabel);
+  final trueText = _presentOrNull(formatting.trueLabel);
+  final falseText = _presentOrNull(formatting.falseLabel);
 
   // Format d'un élément SCALAIRE (résolution de choix / date), jamais d'Iterable.
   String scalar(Object? value) {

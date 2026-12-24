@@ -42,15 +42,12 @@ enum ZFilterOp {
 /// Sélection de **suppression logique** d'une requête de lecture (listing
 /// corbeille). Valeurs en **camelCase** (canonique §5).
 ///
-/// Étend `ZDataRequest` de façon **additive** : le défaut [aliveOnly] reproduit
-/// le comportement historique (exclusion des soft-deleted, invariant AD-9) —
-/// aucun appelant existant n'est affecté. La sémantique exacte de « supprimé »
-/// (drapeau `is_deleted` hors-entité `ZSyncMeta`, éventuelle clé préexistante
-/// côté hôte) est tranchée par l'**adaptateur** backend : ce membre reste
+/// Le défaut [aliveOnly] exclut les soft-deleted (invariant AD-9). La
+/// sémantique exacte de « supprimé » (drapeau `is_deleted` hors-entité
+/// `ZSyncMeta`, éventuelle clé préexistante côté hôte) est tranchée par l'**adaptateur** backend : ce membre reste
 /// backend-agnostique (invariant AD-5).
 enum ZDeletedScope {
-  /// Seuls les documents **vivants** (non soft-deleted) — défaut, comportement
-  /// historique inchangé.
+  /// Seuls les documents **vivants** (non soft-deleted) — défaut.
   aliveOnly,
 
   /// Vivants **et** soft-deleted (vue « tout », badge corbeille).
@@ -63,12 +60,9 @@ enum ZDeletedScope {
 /// **Domaine de colonnes** interrogé par la recherche plein-texte d'une
 /// requête. Valeurs en **camelCase** (canonique §5).
 ///
-/// Étend `ZDataRequest` de façon **additive** : le défaut [searchableFields]
-/// reproduit le comportement historique — aucune requête existante n'est
-/// affectée.
+/// Par défaut, seuls les champs déclarés cherchables ([searchableFields]).
 enum ZSearchScope {
-  /// Seuls les champs déclarés `searchable: true` — défaut, comportement
-  /// historique inchangé.
+  /// Seuls les champs déclarés `searchable: true` — défaut.
   ///
   /// Domaine **choisi** : la recherche ne coûte que ce que le schéma a
   /// désigné, et ne peut pas exposer un champ technique.
@@ -77,8 +71,8 @@ enum ZSearchScope {
   /// **Toutes** les colonnes du schéma, `searchable` ou non.
   ///
   /// Domaine **large** : tout ce qui est déclaré est trouvable. C'est le
-  /// domaine des moteurs de liste historiques, et le réglage à poser quand une
-  /// application constate qu'une valeur affichée n'est pas cherchable.
+  /// réglage à poser quand une application constate qu'une valeur affichée
+  /// n'est pas cherchable.
   allColumns,
 }
 
@@ -333,13 +327,12 @@ class ZDataRequest {
   final ZCursor? startAfter;
 
   /// Sélection de suppression logique (corbeille). Par défaut :
-  /// [ZDeletedScope.aliveOnly] — comportement historique **inchangé**
-  /// (exclusion des soft-deleted). Champ additif.
+  /// [ZDeletedScope.aliveOnly] (exclusion des soft-deleted).
   final ZDeletedScope deletedScope;
 
   /// **Domaine de colonnes** de la recherche [search]. Par défaut :
-  /// [ZSearchScope.searchableFields] — comportement historique **inchangé**
-  /// (seuls les champs déclarés `searchable`). Champ additif.
+  /// [ZSearchScope.searchableFields] (seuls les champs déclarés
+  /// `searchable`).
   ///
   /// Servi par le moteur in-memory (`zApplyListRequest`). Un adaptateur qui
   /// exécute la recherche côté serveur reste libre de ne pas l'honorer : il
@@ -348,8 +341,7 @@ class ZDataRequest {
   final ZSearchScope searchScope;
 
   /// **Profondeur de normalisation** de la recherche [search], appliquée au
-  /// terme comme aux valeurs. Par défaut : [ZSearchFolding.diacritics] —
-  /// comportement historique **inchangé**. Champ additif.
+  /// terme comme aux valeurs. Par défaut : [ZSearchFolding.diacritics].
   final ZSearchFolding searchFolding;
 
   /// Sentinelle interne : distingue « argument omis » de « mis explicitement à

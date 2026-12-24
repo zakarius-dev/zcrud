@@ -116,10 +116,21 @@ class _ServingLotRepo implements ZRepository<_Lot> {
   }
 
   @override
-  Stream<List<_Lot>> watchAll() => _changes.stream;
+  Stream<List<_Lot>> watchAll() => _seeded(_data);
 
   @override
-  Stream<List<_Lot>> watch(ZDataRequest request) => _changes.stream;
+  Stream<List<_Lot>> watch(ZDataRequest request) =>
+      _seeded(_data);
+
+  /// Contrat du port : la première émission de chaque abonnement est l'état
+  /// courant. Sans cette semence, l'écran prendrait la première mutation pour
+  /// elle et ne se relirait pas.
+  Stream<List<_Lot>> _seeded(List<_Lot> seed) =>
+      Stream<List<_Lot>>.multi((out) {
+        out.add(seed);
+        final sub = _changes.stream.listen(out.add);
+        out.onCancel = sub.cancel;
+      });
 
   @override
   Future<ZResult<_Lot>> getById(String id) async =>
