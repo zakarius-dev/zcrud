@@ -34,8 +34,6 @@ class _VraiDialogue extends Question {
 
 const ZFieldSpec _montant = ZFieldSpec(
     name: 'montant', type: EditionFieldType.number, label: 'Montant');
-const ZFieldSpec _note =
-    ZFieldSpec(name: 'note', type: EditionFieldType.text, label: 'Note');
 const ZFieldSpec _mots =
     ZFieldSpec(name: 'mots', type: EditionFieldType.tags, label: 'Mots');
 
@@ -62,19 +60,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(_lu(tester, find.byType(TextField)), '1.2.3');
       expect(form.pendingInputNames, <String>['montant']);
-    });
-
-    testWidgets('passer au champ suivant l’efface toujours',
-        (WidgetTester tester) async {
-      final ZFormController form = await ouvrirFeuille(tester, Question(),
-          champs: const <ZFieldSpec>[_montant, _note],
-          valeurs: const <String, Object?>{'montant': 5, 'note': ''});
-      await tester.enterText(find.byType(TextField).first, '1.2.3');
-      await tester.pump();
-      await tester.tap(find.byType(TextField).last);
-      await tester.pumpAndSettle();
-      expect(_lu(tester, find.byType(TextField).first), isEmpty);
-      expect(form.hasPendingInput.value, isFalse);
     });
   });
 
@@ -284,7 +269,7 @@ void main() {
         );
     await tester.pumpWidget(page(true));
     await tester.pumpWidget(page(false));
-    garde.setPendingInput!(const ZPendingInput());
+    garde.setPendingInput!(const ZPendingInput.invalid('à compléter'));
     await tester.pump();
     expect(form.hasUnsavedChanges.value, isFalse);
   });

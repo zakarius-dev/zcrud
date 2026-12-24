@@ -17,7 +17,7 @@ class _RestaureState extends State<_Restaure> {
   void initState() {
     super.initState();
     // Un brouillon restauré : affiché dès le montage, pas encore écrit.
-    widget.ctx.setPendingInput?.call(const ZPendingInput());
+    widget.ctx.setPendingInput?.call(ZPendingInput(commit: () {}));
   }
 
   @override

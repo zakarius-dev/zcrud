@@ -218,8 +218,8 @@ class ZEditionSubmitController<T> {
   ///   montrent sans les avoir encore écrites le sont d'abord
   ///   (`controller.commitPendingInputs()`), avant la validation. Il n'est pas
   ///   nécessaire de faire perdre le focus au champ en cours. Celles qui ne
-  ///   peuvent pas être écrites (coordonnée incomplète, nombre invalide) sont
-  ///   envoyées vides : `controller.pendingInputNames` les nomme.
+  ///   peuvent pas être écrites (coordonnée incomplète, nombre illisible)
+  ///   comptent comme des erreurs de validation.
   /// - Invalide ⇒ [controller.revealErrors] (révèle TOUTES les familles),
   ///   état `failure(ZValidationFailure)`, `onSubmit` **NON** appelé.
   /// - Valide ⇒ `inProgress` (bouton désactivé), snapshot, `await onSubmit` ;

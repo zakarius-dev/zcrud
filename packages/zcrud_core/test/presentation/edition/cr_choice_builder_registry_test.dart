@@ -159,9 +159,11 @@ void main() {
     ) async {
       await tester.pumpWidget(_form(field: _plain));
       final before = tester.allElements.length;
+      // Dont un `KeyedSubtree` autour du contrôle : son état survit au message
+      // qui apparaît sous lui.
       expect(
         before,
-        228,
+        229,
         reason: '🔴 contre-témoin absolu : ce témoin fige l’arbre historique.',
       );
       await tester.pumpWidget(
@@ -177,7 +179,7 @@ void main() {
       );
       expect(
         tester.allElements.length,
-        228,
+        229,
         reason:
             '🔴 une config sans clé ne doit ajouter aucun nœud à tous les hôtes.',
       );

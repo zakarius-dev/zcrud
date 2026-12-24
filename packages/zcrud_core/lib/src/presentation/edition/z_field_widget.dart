@@ -33,7 +33,8 @@
 /// - **Saisie en attente** : un champ peut afficher un texte que sa tranche ne
 ///   contient pas encore ([ZPendingInput]). Le dispatcher relaie ce signal au
 ///   contrôleur, garde le champ monté tant qu'il dure (même défilé hors de
-///   l'écran) et le retire au démontage.
+///   l'écran) et le retire au démontage. Une saisie qui ne peut pas être écrite
+///   porte son message, affiché ici comme une erreur de validation.
 ///
 /// Aucun gestionnaire d'état (invariant AD-15) : primitives Flutter uniquement.
 library;
@@ -204,10 +205,11 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
   final List<Listenable> _refListenables = <Listenable>[];
 
   /// Listenable fusionné observé PAR-DESSUS la tranche du champ : canal de
-  /// révélation ([controller.reveal]) + tranches référencées ([_refListenables]).
-  /// Ne change QUE sur une soumission (révélation) ou un changement de champ
-  /// référencé — jamais sur une frappe dans CE champ ou un champ tiers
-  /// (invariant AD-2).
+  /// révélation ([controller.reveal]), message de la saisie qui ne peut pas être
+  /// écrite ([_inputError]) et tranches référencées ([_refListenables]).
+  /// Ne change QUE sur une soumission (révélation), quand la saisie devient
+  /// illisible ou cesse de l'être, ou sur un changement de champ référencé —
+  /// jamais à chaque frappe, dans CE champ ou un champ tiers (invariant AD-2).
   late final Listenable _revealAndRefs;
 
   /// Tranches VOISINES qu'un widget hôte (champ `widget`/`custom`/`boolean`
@@ -243,6 +245,9 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
   /// aucune.
   ZPendingInput? _pendingInput;
 
+  /// Message de [_pendingInput] si elle ne peut pas être écrite.
+  final ValueNotifier<String?> _inputError = ValueNotifier<String?>(null);
+
   /// Place stable du contrôle : son état survit à l'apparition et à la
   /// disparition du message d'erreur, qui le changent de parent ([_wrapError]).
   final GlobalKey _controlKey = GlobalKey();
@@ -259,7 +264,9 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
         if (!mounted && input != null) return;
         _pendingInput = input;
         widget.controller.setPendingInput(widget.field.name, this, input);
-        if (mounted) updateKeepAlive();
+        if (!mounted) return;
+        _inputError.value = input?.error;
+        updateKeepAlive();
       });
 
   /// Lit la tranche [name] et, au passage, **abonne ce champ — et lui seul** —
@@ -459,6 +466,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
     }
     _revealAndRefs = Listenable.merge(<Listenable>[
       widget.controller.reveal,
+      _inputError,
       ..._refListenables,
     ]);
     // Invariant AD-2 : aucun `TextEditingController`/`FocusNode` alloué pour un
@@ -495,6 +503,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
     // Après les écritures différées du contrôle, démonté avant ce champ : le
     // formulaire ne paraît jamais enregistré entre les deux.
     if (_pendingInput != null) _setPendingInput(null);
+    _inputError.dispose();
     for (final entry in _readWatchers.entries) {
       widget.controller.fieldListenable(entry.key).removeListener(entry.value);
     }
@@ -507,34 +516,65 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
 
   /// À la perte de focus d'un champ clavier : reflète une éventuelle valeur
   /// EXTERNE (write-back différé) sans jamais toucher une saisie en cours
-  /// (ce handler n'agit qu'une fois `hasFocus == false`).
+  /// (ce handler n'agit qu'une fois `hasFocus == false`). Un nombre illisible
+  /// reste affiché ; le champ se reconstruit pour dire pourquoi
+  /// ([_validateNumber]).
   void _onFocusChange() {
     if (_focus == null || _text == null || _focus!.hasFocus) return;
-    // Focus parti hors de la page (une question posée, une autre fenêtre) : il
-    // reviendra ici. Un nombre illisible n'est effacé qu'en passant à la suite.
-    if (_pendingInput != null &&
-        !(_focus!.enclosingScope?.hasFocus ?? true)) {
-      return;
-    }
-    final s = _stringOf(widget.controller.valueOf(widget.field.name));
-    if (_text!.text != s) {
-      _text!.value = TextEditingValue(
-        text: s,
-        selection: TextSelection.collapsed(offset: s.length),
-      );
-    }
-    if (_pendingInput != null) _setPendingInput(null);
+    _syncText(widget.controller.valueOf(widget.field.name));
+    if (_pendingInput != null) setState(() {});
   }
 
-  /// Écrit le nombre saisi ; un texte qui n'en est pas un (« - », « 1.2.3 »)
-  /// écrit `null` et reste affiché tant que le champ a le focus.
+  /// Écrit le nombre saisi. Un texte qui n'en est pas un (« - », « 1.2.3 »)
+  /// écrit `null` et reste affiché jusqu'à ce que l'utilisateur le corrige.
   void _onNumberChanged(String name, Object? parsed) {
     widget.controller.setValue(name, parsed);
     final bool invalid = parsed == null && _text!.text.trim().isNotEmpty;
-    // Ni `commit` (rien à écrire), ni `discard` (le focus perdu suffit).
-    if (invalid || _pendingInput != null) {
-      _setPendingInput(invalid ? const ZPendingInput() : null);
-    }
+    if (!invalid && _pendingInput == null) return;
+    _setPendingInput(
+      invalid
+          ? ZPendingInput.invalid(
+              label(context, 'invalidNumber'),
+              discard: _discardText,
+            )
+          : null,
+    );
+  }
+
+  /// Abandonne un nombre illisible : le champ remontre la valeur écrite.
+  void _discardText() {
+    _pendingInput = null;
+    _setPendingInput(null);
+    _syncText(widget.controller.valueOf(widget.field.name));
+  }
+
+  /// Validateur du champ de nombre. L'illisible y passe avant les règles
+  /// déclarées, qui le jugeraient comme un nombre (« ≥ 3 » sous « 1.2.3 »), mais
+  /// seulement une fois le champ quitté : « - » est le début d'un nombre.
+  String? _validateNumber(String? text) {
+    final String? error = _pendingInput?.error;
+    if (error != null && (_revealed || !_focus!.hasFocus)) return error;
+    return _validator?.call(text);
+  }
+
+  /// [_validateNumber], **mémoïsé** (identité stable, comme [_validator]).
+  late final FormFieldValidator<String> _numberValidator = _validateNumber;
+
+  /// `true` quand les erreurs doivent se voir : étape ou enregistrement refusé.
+  bool get _revealed =>
+      widget.autovalidateMode == AutovalidateMode.always ||
+      widget.controller.reveal.value > 0;
+
+  /// Verrouillé pendant sa saisie, un champ ne se corrige plus : ce qui ne peut
+  /// pas être écrit retiendrait l'enregistrement pour toujours.
+  void _abandonInvalidInput() {
+    final ZPendingInput? input = _pendingInput;
+    if (input?.error == null) return;
+    zRunOutsideBuild(() {
+      if (!mounted || !identical(_pendingInput, input)) return;
+      input!.discard?.call();
+      if (identical(_pendingInput, input)) _setPendingInput(null);
+    });
   }
 
   /// Représentation textuelle stable d'une valeur de tranche (`null → ''`).
@@ -620,8 +660,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
     final reactive = ListenableBuilder(
       listenable: _revealAndRefs,
       builder: (context, _) {
-        final revealed = widget.autovalidateMode == AutovalidateMode.always ||
-            widget.controller.reveal.value > 0;
+        final revealed = _revealed;
         return ZFieldListenableBuilder(
           controller: widget.controller,
           name: widget.field.name,
@@ -782,8 +821,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
     return ListenableBuilder(
       listenable: _revealAndRefs,
       builder: (context, _) {
-        final revealed = widget.autovalidateMode == AutovalidateMode.always ||
-            widget.controller.reveal.value > 0;
+        final revealed = _revealed;
         return ZFieldListenableBuilder(
           controller: widget.controller,
           name: widget.field.name,
@@ -823,18 +861,17 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
   }
 
   /// Adjoint une surface d'erreur **accessible** (`Semantics(liveRegion)` + `Text`)
-  /// sous [child] lorsque la révélation est active et que le validateur combiné
-  /// (champ-local + inter-champs) échoue — sans jamais monter de `Form` global
-  /// (AD-2). Message uniforme issu du validateur mémoïsé.
+  /// sous [child] lorsque la révélation est active et que la saisie ne peut pas
+  /// être écrite ([_inputError]) ou que le validateur combiné (champ-local +
+  /// inter-champs) échoue — sans jamais monter de `Form` global (AD-2).
   Widget _wrapError(Widget child, Object? value, bool revealed) {
-    // Sans validateur, aucun message : le contrôle ne change jamais de parent.
-    if (_validator == null) return child;
     final Widget control = KeyedSubtree(key: _controlKey, child: child);
     if (!revealed) return control;
     // Projection de VALIDATION (une collection/map VIDE ⇒ `''`), et non
     // `_stringOf` (qui rendrait `"[]"`, non vide ⇒ `required` accepterait un
     // champ obligatoire NON rempli).
-    final error = _validator!(zValidationText(value));
+    final error =
+        _inputError.value ?? _validator?.call(zValidationText(value));
     if (error == null) return control;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -874,6 +911,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
             true) {
       field = field.copyWith(readOnly: true);
     }
+    if (field.readOnly) _abandonInvalidInput();
     // En `large`, les familles décor-portantes rendent leur `InputDecoration`
     // en mode « bare » (le décor est porté par la Card).
     final bare = field.fieldSize == ZFieldSize.large;
@@ -907,7 +945,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
           field: field,
           controller: _text!,
           focusNode: _focus!,
-          validator: _validator,
+          validator: _numberValidator,
           autovalidateMode: autovalidate,
           bare: bare,
           valueOf: _tracedValueOf,
@@ -1249,13 +1287,21 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
   /// SYNC GUARDÉE : refléter une valeur EXTERNE dans le champ clavier
   /// UNIQUEMENT hors focus. Pendant l'édition (`hasFocus`), priorité
   /// ABSOLUE à la saisie/au curseur — aucun write-back (sinon caret sauté).
+  ///
+  /// La tranche d'un nombre illisible est vide : son texte reste, sauf si une
+  /// valeur arrive d'ailleurs, qui le remplace.
   void _syncText(Object? value) {
+    if (_focus!.hasFocus || (value == null && _pendingInput != null)) return;
     final s = _stringOf(value);
-    if (!_focus!.hasFocus && _text!.text != s) {
+    if (_text!.text != s) {
       _text!.value = TextEditingValue(
         text: s,
         selection: TextSelection.collapsed(offset: s.length),
       );
     }
+    if (_pendingInput == null) return;
+    // Tout de suite : ce rendu ne doit plus montrer le message de l'illisible.
+    _pendingInput = null;
+    _setPendingInput(null);
   }
 }

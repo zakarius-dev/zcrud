@@ -137,8 +137,8 @@ void main() {
     });
   }
 
-  testWidgets('un nombre invalide disparaît à la sortie du champ, et la '
-      'fermeture redevient libre', (WidgetTester tester) async {
+  testWidgets('un nombre illisible reste à la sortie du champ, et la fermeture '
+      'demande confirmation', (WidgetTester tester) async {
     final Question question = Question();
     await ouvrirFeuille(tester, question,
         champs: const <ZFieldSpec>[_montant],
@@ -147,11 +147,11 @@ void main() {
     await tester.pump();
     FocusManager.instance.primaryFocus!.unfocus();
     await tester.pump();
-    expect(_texte(tester, find.byType(TextField)), '');
+    expect(_texte(tester, find.byType(TextField)), '1.2.3');
     await retourSysteme(tester);
     await reposer(tester);
-    expect(question.demandes, 0);
-    expect(find.text('EN-TETE'), findsNothing);
+    expect(question.demandes, 1);
+    expect(find.text('EN-TETE'), findsOneWidget);
   });
 
   testWidgets('enregistrer ajoute l’étiquette tapée, par la règle du bouton',

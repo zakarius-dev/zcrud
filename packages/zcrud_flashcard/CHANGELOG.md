@@ -12,7 +12,7 @@ ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.
 
 ### Modifié
 
-- `ZFlashcardEditionValidator.validateAndReveal` écrit les saisies affichées avant de juger la carte.
+- `ZFlashcardEditionValidator.validateAndReveal` écrit les saisies affichées avant de juger la carte, et refuse celle qu'un champ ne sait pas écrire.
 
 ## 3.52.0 — 2026-09-09
 

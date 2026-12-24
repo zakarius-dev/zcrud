@@ -189,13 +189,26 @@ void main() {
       expect(_affiche(tester), '12,5');
       expect(form.valueOf('prix'), const ZMoney(currencyCode: 'EUR'));
       expect(form.pendingInputNames, <String>['prix']);
-      form.commitPendingInputs();
-      expect(form.pendingInputNames, <String>['prix'],
-          reason: 'l’hôte sait qu’un montant part vide');
       await tester.enterText(_montant, '12.5');
       expect(form.valueOf('prix'),
           const ZMoney(currencyCode: 'EUR', amount: 12.5));
       expect(form.pendingInputNames, isEmpty);
+    });
+
+    testWidgets('il retient l’enregistrement, et le champ dit pourquoi',
+        (WidgetTester tester) async {
+      final ZFormController form = await _ouvrir(tester, _Question(),
+          valeur: const ZMoney(currencyCode: 'XOF', amount: 30));
+      await tester.enterText(_montant, '12,5');
+      expect(form.commitPendingInputs(), isFalse);
+      form.revealErrors();
+      await tester.pump();
+      expect(find.text('Invalid number'), findsOneWidget);
+      expect(_affiche(tester), '12,5');
+      await tester.enterText(_montant, '12.5');
+      await tester.pump();
+      expect(form.commitPendingInputs(), isTrue);
+      expect(find.text('Invalid number'), findsNothing);
     });
 
     testWidgets('remplacer un montant écrit par un montant illisible ne passe '

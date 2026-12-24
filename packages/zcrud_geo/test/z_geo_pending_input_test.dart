@@ -1,6 +1,6 @@
 /// Saisie géographique incomplète : affichée, impossible à écrire dans la
-/// tranche, et pourtant jamais perdue en silence — ni à la fermeture, ni sur un
-/// enregistrement refusé, ni à une reconstruction, ni au défilement.
+/// tranche, et pourtant jamais perdue en silence — ni à la fermeture, ni à
+/// l'enregistrement (refusé), ni à une reconstruction, ni au défilement.
 @TestOn('vm')
 library;
 
@@ -299,23 +299,55 @@ void main() {
     expect(question.demandes, 1);
   });
 
-  testWidgets('une coordonnée incomplète reste signalée à l’enregistrement, '
-      'qui envoie null', (WidgetTester tester) async {
+  testWidgets('une coordonnée incomplète retient l’enregistrement, et le champ '
+      'dit pourquoi', (WidgetTester tester) async {
     final List<ZFieldSpec> champs = <ZFieldSpec>[_lieu()];
     final ZFormController form =
         await _ouvrir(tester, _Question(), champs: champs);
     await tester.enterText(_champ('latitude'), '6.13');
     await tester.pump();
-    Map<String, Object?>? envoye;
-    await _envoi(form, champs, (Map<String, Object?> v) => envoye = v).submit();
-    expect(envoye, containsPair('lieu', null));
-    expect(form.pendingInputNames, <String>['lieu'],
-        reason: 'l’hôte sait ce qui part vide');
-    // Complétée, elle s’écrit et le signal tombe.
+    int envois = 0;
+    final ZEditionSubmitController<void> envoi =
+        _envoi(form, champs, (_) => envois++);
+    await envoi.submit();
+    await _reposer(tester);
+    expect(envois, 0);
+    expect(find.text('Coordonnée incomplète ou invalide.'), findsOneWidget);
+    expect(_texte(tester, 'latitude'), '6.13');
     await tester.enterText(_champ('longitude'), '1.22');
     await tester.pump();
+    expect(find.text('Coordonnée incomplète ou invalide.'), findsNothing);
     expect(form.valueOf('lieu'), const ZGeoPoint(lat: 6.13, lng: 1.22));
-    expect(form.pendingInputNames, isEmpty);
+    await envoi.submit();
+    expect(envois, 1);
+    await _reposer(tester);
+  });
+
+  testWidgets('un sommet tapé et pas ajouté retient l’enregistrement d’une aire '
+      'valide', (WidgetTester tester) async {
+    const String message =
+        "Ajoutez le point saisi, ou effacez-le, avant d'enregistrer.";
+    final List<ZFieldSpec> champs = <ZFieldSpec>[
+      _lieu(geometrie: ZGeoGeometry.polygon),
+    ];
+    final ZFormController form = await _ouvrir(tester, _Question(),
+        champs: champs, valeurs: <String, Object?>{'lieu': _triangle});
+    await tester.enterText(_champ('latitude'), '6.13');
+    await tester.enterText(_champ('longitude'), '1.22');
+    await tester.pump();
+    int envois = 0;
+    final ZEditionSubmitController<void> envoi =
+        _envoi(form, champs, (_) => envois++);
+    await envoi.submit();
+    await _reposer(tester);
+    expect(envois, 0);
+    expect(find.text(message), findsOneWidget);
+    await tester.tap(find.byKey(const Key('z-geo-add-vertex')));
+    await tester.pump();
+    expect(find.text(message), findsNothing);
+    expect((form.valueOf('lieu')! as ZGeoShape).vertices, hasLength(4));
+    await envoi.submit();
+    expect(envois, 1);
     await _reposer(tester);
   });
 
@@ -358,8 +390,8 @@ void main() {
       await tester.pump();
     }
     expect(rendus, 0);
-    expect(signaux.single, isNotNull);
     expect(signaux.single!.commit, isNull);
+    expect(signaux.single!.error, 'Coordonnée incomplète ou invalide.');
   });
 
   testWidgets('contrôle remplacé par un autre dans le même champ : son signal '

@@ -94,10 +94,11 @@ abstract final class ZFlashcardEditionValidator {
   }
 
   /// Écrit les saisies en attente de [controller]
-  /// (`ZFormController.commitPendingInputs`), valide ses valeurs et, si invalide,
-  /// déclenche [ZFormController.revealErrors] (révélation de toutes les
-  /// familles sans `Form` global) puis retourne `false` (soumission à
-  /// bloquer). Valide → `true` (aucune révélation superflue).
+  /// (`ZFormController.commitPendingInputs`), valide ses valeurs et, si l'une est
+  /// invalide ou ne peut pas être écrite, déclenche
+  /// [ZFormController.revealErrors] (révélation de toutes les familles sans
+  /// `Form` global) puis retourne `false` (soumission à bloquer). Valide →
+  /// `true` (aucune révélation superflue).
   ///
   /// C'est la brique d'intégration soumission : l'application la branche
   /// dans son propre seam `onSubmit`/bouton (le SRS et la persistance
@@ -110,7 +111,7 @@ abstract final class ZFlashcardEditionValidator {
     String choicesKey = 'choices',
     ZFlashcardEditionMessages messages = defaultMessages,
   }) {
-    controller.commitPendingInputs();
+    final written = controller.commitPendingInputs();
     final errors = validate(
       controller.values,
       questionKey: questionKey,
@@ -118,7 +119,7 @@ abstract final class ZFlashcardEditionValidator {
       choicesKey: choicesKey,
       messages: messages,
     );
-    if (errors.isEmpty) return true;
+    if (written && errors.isEmpty) return true;
     controller.revealErrors();
     return false;
   }

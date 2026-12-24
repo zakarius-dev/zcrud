@@ -82,10 +82,10 @@ import '../z_pending_input.dart';
 ///
 /// ```dart
 /// void _surFrappe(String texte) {
-///   ctx.setPendingInput?.call(ZPendingInput(
-///     commit: _ecrire,          // null si la saisie est incomplète
-///     discard: _relireLaValeur, // appelé par un reset() du formulaire
-///   ));
+///   ctx.setPendingInput?.call(_estComplet(texte)
+///       ? ZPendingInput(commit: _ecrire, discard: _relireLaValeur)
+///       : ZPendingInput.invalid('Référence incomplète',
+///           discard: _relireLaValeur));
 /// }
 ///
 /// void _ecrire() {
@@ -95,10 +95,12 @@ import '../z_pending_input.dart';
 /// ```
 ///
 /// Le socle fait le reste : la garde demande confirmation, l'enregistrement et
-/// le changement d'étape écrivent la saisie avant de valider, et le champ reste
-/// monté tant qu'elle est en attente, même défilé hors de l'écran. Le signal est
-/// retiré d'office quand le champ est démonté ; pour ne pas perdre la saisie à
-/// ce moment-là, l'écrire depuis `dispose` par `zRunOutsideBuild`.
+/// le changement d'étape écrivent la saisie avant de valider, ou s'arrêtent et
+/// affichent son message sous le champ si elle ne peut pas l'être. Le champ
+/// reste monté tant qu'elle est en attente, même défilé hors de l'écran, et
+/// `reset()` l'abandonne par `discard`. Le signal est retiré d'office quand le
+/// champ est démonté ; pour ne pas perdre la saisie à ce moment-là, l'écrire
+/// depuis `dispose` par `zRunOutsideBuild`.
 ///
 /// ## Ornements (`ZFieldAdornment.widget`)
 ///

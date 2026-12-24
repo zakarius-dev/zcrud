@@ -1,5 +1,6 @@
 /// Enregistrer envoie ce qui est affiché, et fermer ne le perd pas en silence :
-/// une étiquette tapée et pas encore ajoutée est à l'écran, donc elle compte.
+/// une étiquette tapée et pas encore ajoutée est à l'écran, donc elle compte. Ce
+/// qui est illisible retient l'enregistrement.
 library;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +16,9 @@ const ZFieldSpec _mots = ZFieldSpec(
 
 final Finder _saisie = find.descendant(
     of: find.byType(ZTagsFieldWidget), matching: find.byType(EditableText));
+
+final Finder _nombre = find.descendant(
+    of: find.byType(ZNumberFieldWidget), matching: find.byType(EditableText));
 
 /// Registre d'un article portant des étiquettes ; chaque map remise au décodage
 /// est retenue dans [decodees].
@@ -46,6 +50,26 @@ void main() {
     expect(form.values['mots'], isNull);
     expect(form.submit()!['mots'], <String>['mer']);
     expect(form.isDirty.value, isTrue);
+  });
+
+  testWidgets('ZFormOnlyController : un nombre illisible retient la soumission',
+      (WidgetTester tester) async {
+    final ZFormOnlyController form = ZFormOnlyController(
+      fields: const <ZFieldSpec>[
+        ZFieldSpec(name: 'n', type: EditionFieldType.number),
+      ],
+    );
+    addTearDown(form.dispose);
+    await tester.pumpWidget(
+        MaterialApp(home: Scaffold(body: ZFormOnly(controller: form))));
+    expect(form.isValid, isTrue);
+    await tester.enterText(_nombre, '1.2.3');
+    expect(form.validate(), <String, String>{'n': 'Invalid number'});
+    expect(form.submit(), isNull);
+    await tester.pump();
+    expect(find.text('Invalid number'), findsOneWidget);
+    await tester.enterText(_nombre, '12');
+    expect(form.submit(), containsPair('n', 12));
   });
 
   group('presentFormEdition', () {
@@ -142,6 +166,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(depot.saved, hasLength(1));
     expect(decodees.last['mots'], <String>['mer']);
+  });
+
+  testWidgets('ZCrudScreen : un entier trop grand retient « Enregistrer », et '
+      'le champ dit pourquoi', (WidgetTester tester) async {
+    final FakeItemRepo depot = FakeItemRepo(const <Item>[]);
+    addTearDown(depot.dispose);
+    await pumpScreen(
+      tester,
+      ZCrudScreen<Item>(
+        title: 'Articles',
+        source: ZCrudSource<Item>.repository(depot),
+        registry: buildItemRegistry(),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey<String>('zCrudCreate')));
+    await tester.pumpAndSettle();
+    await tester.enterText(_nombre, '9' * 25);
+    final Finder enregistrer =
+        find.byKey(const ValueKey<String>('zCrudFormSave'));
+    await tester.tap(enregistrer);
+    await tester.pumpAndSettle();
+    expect(depot.saved, isEmpty);
+    expect(find.text('Invalid number'), findsOneWidget);
+    await tester.enterText(_nombre, '9');
+    await tester.tap(enregistrer);
+    await tester.pumpAndSettle();
+    expect(depot.saved.single.qty, 9);
   });
 
   testWidgets('ZDiscardChangesGuard sur hasUnsavedChanges : une étiquette tapée '

@@ -118,8 +118,8 @@ typedef ZCrudEditionBuilder<T> =
 typedef ZCrudItemBuilder<T> =
     Widget Function(BuildContext context, T item, List<ZListColumn> columns);
 
-/// Transformation de la map de valeurs **validée**, appliquée avant sa
-/// reconstruction en entité (`decode` du registre).
+/// Transformation de la map de valeurs, appliquée avant sa reconstruction en
+/// entité (`decode` du registre).
 ///
 /// [values] est la map complète destinée à la reconstruction : les valeurs
 /// initiales encodées, recouvertes par la saisie normalisée du formulaire.
@@ -768,8 +768,13 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   /// `repository.save`.
   final ZCrudSave<T>? onSave;
 
-  /// Transformation de la map validée, appliquée **après** la validation du
-  /// formulaire dérivé et **avant** sa reconstruction en entité.
+  /// Transformation de la map saisie dans le formulaire dérivé, appliquée
+  /// **avant** sa reconstruction en entité.
+  ///
+  /// Le formulaire dérivé n'exécute pas les validateurs des champs à
+  /// l'enregistrement : une exception levée ici retient l'enregistrement et
+  /// s'affiche dans le formulaire. Pour valider champ par champ, fournir un
+  /// [editionBuilder].
   ///
   /// Couvre **tous** les chemins d'enregistrement du formulaire dérivé —
   /// création, duplication, édition (cf. [ZCrudBeforeSubmit]). Absente, la
@@ -1853,7 +1858,7 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
               final merged = <String, Object?>{...baseValues, ...values};
               final T entity;
               try {
-                // Crochet de transformation, entre validation et
+                // Crochet de transformation, avant la
                 // reconstruction : `original` est l'entité d'ouverture de la
                 // surface (null en création, la copie éphémère en
                 // duplication). Une levée du crochet emprunte le même canal
@@ -4888,9 +4893,12 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
 
   Future<void> _submit() async {
     if (_busy.value) return;
-    _busy.value = true;
     _error.value = null;
-    _controller.commitPendingInputs();
+    if (!_controller.commitPendingInputs()) {
+      _controller.revealErrors();
+      return;
+    }
+    _busy.value = true;
     // Voie de normalisation UNIQUE du socle (`zNormalizeFormValues`) : la même
     // que celle du formulaire seul. Les champs en lecture seule et ceux qu'une
     // condition masque n'en sortent pas — leur valeur d'origine, elle, reste

@@ -28,6 +28,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - `ZListActionsColumn.columnName`, `ZRowActionsTriggerBuilder`, `ZListInteraction.actionsTrigger`, `actionsCollapsed` et `tintFor`, avec les paramètres correspondants de `DynamicList`.
 - `ZRowTint` est défini ici ; `zcrud_screen` le réexporte.
 - `ZPendingInput` et `ZFormController.setPendingInput` : un champ signale une saisie affichée et pas encore écrite. `hasUnsavedChanges`, `hasPendingInput`, `isInputPending` et `pendingInputNames` la montrent, `commitPendingInputs` l'écrit. `isDirty` ne change pas.
+- `ZPendingInput.invalid` : une saisie qui ne peut pas être écrite (incomplète, illisible) porte son message et retient l'enregistrement. `commitPendingInputs` rend alors `false`, et `ZFormController.pendingInputErrors` donne le message de chaque champ.
 - `ZFieldWidgetContext.setPendingInput` : le même signal pour un widget de l'application.
 - `zDecimalCommaFormatters` : la virgule décimale dans un champ de l'application.
 - `zRunOutsideBuild` : écrire dans un formulaire depuis `dispose` sans casser l'arbre.
@@ -43,6 +44,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - `ZFormController.values`, et donc ce que reçoit `onSubmit`, ne contient plus les clés internes d'un champ dérivé (`ZDerivationChannels`).
 - `ZDiscardGuard` écoute `hasUnsavedChanges` : une saisie affichée et pas encore écrite retient aussi la fermeture.
 - Enregistrer, changer d'étape et replier une section écrivent d'abord les saisies affichées. Une étiquette tapée sans appuyer sur « Ajouter » est donc ajoutée.
+- Un nombre illisible (« 1.2.3 ») arrête l'enregistrement et « Suivant », et sa section ne se replie plus : le champ garde son texte et montre « Nombre invalide » (clé `invalidNumber`). Il partait vide, sans rien dire. « Précédent » reste libre et l'abandonne.
 
 ### Corrigé
 

@@ -220,7 +220,9 @@ class ZEditionChrome {
   ///
   /// Quand [formController] est fourni, ses saisies en attente (affichées et pas
   /// encore écrites) sont écrites juste avant l'appel : les valeurs lues ici
-  /// sont celles de l'écran.
+  /// sont celles de l'écran. Si l'une d'elles ne peut pas être écrite (nombre
+  /// illisible, coordonnée incomplète), l'appel n'a pas lieu et le champ affiche
+  /// son message.
   final VoidCallback? onSubmit;
 
   /// Callback d'abandon. `null` ⇒ repli `Navigator.maybePop` (voie qui honore

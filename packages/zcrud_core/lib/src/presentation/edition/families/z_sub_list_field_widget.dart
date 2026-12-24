@@ -808,11 +808,13 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
   void _attach(_SubItem item) {
     _attachFields(item, _itemFields);
     item.controller.hasPendingInput.addListener(_syncPendingInput);
+    item.controller.pendingInputErrors.addListener(_syncPendingInput);
   }
 
   void _detach(_SubItem item) {
     _detachFields(item, _itemFields);
     item.controller.hasPendingInput.removeListener(_syncPendingInput);
+    item.controller.pendingInputErrors.removeListener(_syncPendingInput);
   }
 
   /// Abonnement/désabonnement sur un jeu de champs **explicite** — nécessaire
@@ -851,20 +853,29 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
     ]);
   }
 
-  /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite ».
+  /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite »,
+  /// et le message de celle qui ne peut pas l'être.
   ///
   /// Toujours une NOUVELLE instance : le contrôleur parent retire la saisie
   /// qu'il vient d'écrire, sauf si une autre l'a remplacée entre-temps — ce qui
-  /// est le cas quand un sous-champ garde une saisie incomplète.
+  /// est le cas quand un sous-champ garde une saisie illisible.
   void _syncPendingInput() => widget.setPendingInput?.call(
         _items.any((item) => item.controller.hasPendingInput.value)
-            ? ZPendingInput(commit: _commitPendingInputs)
+            ? ZPendingInput(
+                commit: _commitPendingInputs,
+                error: _items
+                    .expand((i) => i.controller.pendingInputErrors.value.values)
+                    .firstOrNull,
+              )
             : null,
       );
 
   void _commitPendingInputs() {
     for (final item in _items) {
-      item.controller.commitPendingInputs();
+      // Le message s'affiche sous le sous-champ : c'est lui qu'il faut corriger.
+      if (!item.controller.commitPendingInputs()) {
+        item.controller.revealErrors();
+      }
     }
     _syncPendingInput();
   }
@@ -3683,8 +3694,12 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
   /// et leur ordre sont ceux du sous-schéma — ni le chrome, ni la route, ni la
   /// hauteur de la surface n'entrent dans cette carte. Les saisies affichées et
   /// pas encore écrites le sont d'abord : le texte à l'écran est celui qui part.
+  /// Si l'une d'elles ne peut pas l'être, le formulaire reste ouvert et le dit.
   void _save() {
-    _controller.commitPendingInputs();
+    if (!_controller.commitPendingInputs()) {
+      _controller.revealErrors();
+      return;
+    }
     Navigator.of(context).pop(<String, dynamic>{
       for (final f in widget.itemFields) f.name: _controller.valueOf(f.name),
     });

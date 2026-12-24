@@ -214,6 +214,11 @@ void main() {
           ZPendingInput(commit: () => c.setValue('question', 'Capitale ?')));
       expect(ZFlashcardEditionValidator.validateAndReveal(c), isTrue);
       expect(c.valueOf('question'), 'Capitale ?');
+      // Une carte valide, mais un champ montre ce qu'il ne peut pas écrire.
+      c.setPendingInput(
+          'points', Object(), const ZPendingInput.invalid('illisible'));
+      expect(ZFlashcardEditionValidator.validateAndReveal(c), isFalse);
+      expect(c.reveal.value, 1);
     });
 
     testWidgets('avant toute soumission : aucun message (reveal == 0)', (t) async {

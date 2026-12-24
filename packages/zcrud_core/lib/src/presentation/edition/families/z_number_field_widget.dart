@@ -4,10 +4,10 @@
 /// sur un `TextEditingController`/`FocusNode` **stables** détenus par l'hôte
 /// (`ZFieldWidget`) — STATELESS, comme la famille texte (stabilité non
 /// dupliquée). Le clavier numérique (`keyboardType`) oriente la saisie ;
-/// l'`onChanged` remonte une **valeur TYPÉE** (`int`/`num`, `null` si vide/
-/// incomplet/non numérique) : une saisie non numérique n'atteint donc jamais
-/// la tranche (elle y écrit `null`), et le validateur numérique mémoïsé la
-/// signale.
+/// l'`onChanged` remonte une **valeur TYPÉE** (`int`/`num`, `null` si vide ou
+/// illisible, comme « - » ou « 1.2.3 ») : une saisie illisible n'atteint donc
+/// jamais la tranche (elle y écrit `null`). `ZFieldWidget` la garde affichée,
+/// et la signale : l'enregistrement est refusé tant qu'elle n'est pas corrigée.
 ///
 /// `inputFormatters`/`FilteringTextInputFormatter` (transformateurs **purs,
 /// sans état** — vivant dans `package:flutter/services.dart`) sont autorisés
@@ -133,7 +133,7 @@ class ZNumberFieldWidget extends StatelessWidget {
   }
 
   /// Projette la saisie brute en valeur **typée** (`int`/`num`), `null` si vide
-  /// ou incomplète (p. ex. `"3."`) — pas de throw, la tranche reçoit `null`.
+  /// ou illisible (`"-"`, `"1.2.3"`) — pas de throw, la tranche reçoit `null`.
   Object? _parse(String raw) {
     if (raw.isEmpty) return null;
     return _isInteger ? int.tryParse(raw) : num.tryParse(raw);

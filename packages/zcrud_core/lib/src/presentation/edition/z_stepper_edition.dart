@@ -42,6 +42,9 @@
 ///   terminer écrivent d'abord les saisies que des champs montrent sans les avoir
 ///   encore écrites (`controller.commitPendingInputs()`), puis jugent l'étape.
 ///   Quitter une étape démonte ses champs : rien d'écrivable n'est perdu.
+///   Ce qui ne peut pas être écrit (nombre illisible, coordonnée incomplète)
+///   retient suivant, saut en avant et terminer, quels que soient
+///   `validateOnNext` et `ZEditionStep.optional`. « Précédent » l'abandonne.
 /// - **Chrome = canaux STRUCTURELS only** (invariant AD-2) : la barre d'étapes +
 ///   la navigation + la zone d'étape n'observent QUE l'index courant
 ///   ([_currentStep]), le canal de révélation ([_reveal]) et
@@ -1049,15 +1052,21 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
 
   /// Écrit les saisies affichées et pas encore écrites, AVANT de juger ou de
   /// quitter une étape : changer d'étape démonte ses champs, et le gate ne lit
-  /// que les valeurs écrites.
-  void _commitPendingInputs() => widget.controller.commitPendingInputs();
+  /// que les valeurs écrites. Rend `false` si l'étape courante en garde une qui
+  /// ne peut pas être écrite, et partirait donc avec elle.
+  bool _commitPendingInputs() {
+    widget.controller.commitPendingInputs();
+    final errors = widget.controller.pendingInputErrors.value;
+    return errors.isEmpty || !_contribution().any(errors.containsKey);
+  }
 
   /// « Suivant » : gate configurable. Bloqué ⇒ erreurs révélées. Sur la
   /// dernière étape ⇒ délègue à [onComplete] (soumission de l'hôte).
   void _next() {
-    _commitPendingInputs();
+    final written = _commitPendingInputs();
     final current = _currentStep.value;
-    final passes = !_config.validateOnNext || _validateGate(current);
+    final passes =
+        written && (!_config.validateOnNext || _validateGate(current));
     if (current >= _lastStep) {
       if (passes) {
         widget.onComplete?.call();
@@ -1085,9 +1094,13 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
   void _jumpTo(int target) {
     final current = _currentStep.value;
     if (target < 0 || target > _lastStep || target == current) return;
-    _commitPendingInputs();
+    final written = _commitPendingInputs();
     if (target < current) {
       _goTo(target); // retour arrière inconditionnel.
+      return;
+    }
+    if (!written) {
+      _revealBlock();
       return;
     }
     if (_config.validateOnNext) {
@@ -1264,8 +1277,11 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
                       const BoxConstraints(minHeight: 48, minWidth: 48),
                   child: FilledButton(
                     onPressed: () {
-                      _commitPendingInputs();
-                      onComplete?.call();
+                      if (_commitPendingInputs()) {
+                        onComplete?.call();
+                      } else {
+                        _revealBlock();
+                      }
                     },
                     child: Text(
                       widget.finishLabel ??

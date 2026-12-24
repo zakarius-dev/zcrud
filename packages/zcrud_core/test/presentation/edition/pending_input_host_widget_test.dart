@@ -62,7 +62,7 @@ class _BavardState extends State<_Bavard> {
   @override
   void initState() {
     super.initState();
-    widget.ctx.setPendingInput?.call(const ZPendingInput());
+    widget.ctx.setPendingInput?.call(const ZPendingInput.invalid('incomplet'));
   }
 
   @override
@@ -519,7 +519,8 @@ void main() {
       expect(form.hasUnsavedChanges.value, isFalse);
     });
 
-    testWidgets('une saisie imbriquée incomplète reste nommée après l’écriture',
+    testWidgets('une saisie imbriquée illisible n’empêche pas d’écrire l’autre, '
+        'et refuse l’enregistrement',
         (WidgetTester tester) async {
       const ZFieldSpec montant = ZFieldSpec(
           name: 'montant', type: EditionFieldType.number, label: 'Montant');
@@ -531,8 +532,9 @@ void main() {
           registre: _registre());
       await tester.enterText(_saisie, 'tapé');
       await tester.enterText(find.byType(TextField).last, '1.2.3');
-      form.commitPendingInputs();
-      expect(form.pendingInputNames, <String>['lignes']);
+      expect(form.commitPendingInputs(), isFalse);
+      expect(form.pendingInputErrors.value,
+          <String, String>{'lignes': 'Invalid number'});
       expect(form.valueOf('lignes'), <Map<String, dynamic>>[
         <String, dynamic>{'note': 'tapé', 'montant': null},
       ]);

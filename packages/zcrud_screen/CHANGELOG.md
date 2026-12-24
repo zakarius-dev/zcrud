@@ -26,7 +26,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - `sortBy` et `filterBy` suivent l'onglet et la corbeille rejoints, en une lecture au plus. Un tri demandé par un en-tête ne suit que là où l'en-tête l'offre.
 - `ZRowTint` vient de `zcrud_core` et reste exporté ici.
 - `presentFormEdition` en feuille : si l'application fournit une confirmation d'abandon, glisser une feuille modifiée pose la question. Le geste était coupé ; sans confirmation, il le reste.
-- `ZFormOnlyController.submit()` et le formulaire dérivé de `ZCrudScreen` écrivent les saisies en attente avant de valider.
+- `ZFormOnlyController.submit()` et le formulaire dérivé de `ZCrudScreen` écrivent les saisies en attente avant d'enregistrer. S'il en reste une impossible à écrire (nombre illisible, coordonnée incomplète), son message s'affiche et rien n'est enregistré.
 
 ### Corrigé
 

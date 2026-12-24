@@ -20,7 +20,8 @@
 ///
 /// **Montant illisible** (« 12, ») : la tranche ne porte aucun montant. Le texte
 /// reste à l'écran et le champ le signale au formulaire
-/// (`ZFieldWidgetContext.setPendingInput`) : fermer demande confirmation.
+/// (`ZFieldWidgetContext.setPendingInput`) : fermer demande confirmation, et
+/// l'enregistrement est refusé avec un message sous le champ.
 ///
 /// **Invariant AD-4** : catalogue capturé par closure ; défaut de devise
 /// lu **par champ** via `ctx.field.config`
@@ -188,12 +189,18 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
   }
 
   /// Signale au formulaire que le montant affiché n'est pas écrit, ou ne l'est
-  /// plus. Sans `commit` : ce qui n'est pas un nombre ne s'écrit pas.
+  /// plus. Il ne peut pas l'être : ce n'est pas un nombre.
   void _setPending(bool value) {
     if (value == _pending) return;
     _pending = value;
-    widget.ctx.setPendingInput
-        ?.call(value ? ZPendingInput(discard: _discard) : null);
+    widget.ctx.setPendingInput?.call(
+      value
+          ? ZPendingInput.invalid(
+              label(context, 'invalidNumber'),
+              discard: _discard,
+            )
+          : null,
+    );
   }
 
   /// Abandonne le texte non écrit. Un champ qui a le foyer garde son texte et

@@ -275,6 +275,9 @@ class ZEditionSection {
   final List<String> fields;
 
   /// La section est-elle repliable (en-tête accordéon accessible) ?
+  ///
+  /// Une section dont un champ affiche une saisie impossible à écrire (nombre
+  /// illisible, coordonnée incomplète) reste ouverte, et le champ dit pourquoi.
   final bool collapsible;
 
   /// État de repli initial d'une section repliable (`true` = dépliée).
@@ -1300,11 +1303,17 @@ class _DynamicEditionState extends State<DynamicEdition> {
 
   void _toggleSection(String title) {
     // Replier démonte les champs de la section : ce qu'ils affichent sans
-    // l'avoir encore écrit l'est d'abord.
-    widget.controller.commitPendingInputs(names: <String>[
+    // l'avoir encore écrit l'est d'abord. Ce qui ne peut pas l'être partirait
+    // avec son champ, et l'enregistrement suivant se ferait sans lui.
+    final bool written =
+        widget.controller.commitPendingInputs(names: <String>[
       for (final MapEntry<String, String> e in _sectionByField.entries)
         if (e.value == title) e.key,
     ]);
+    if (!written) {
+      widget.controller.revealErrors();
+      return;
+    }
     final next = Set<String>.of(_collapsed.value);
     if (!next.remove(title)) next.add(title);
     _collapsed.value = next; // notifie → rebuild STRUCTUREL (jamais une frappe).

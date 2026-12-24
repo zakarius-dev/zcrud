@@ -7,4 +7,4 @@
 
 ### Modifié
 
-- `ZFlashcardEditionValidator.validateAndReveal` écrit les saisies affichées avant de juger la carte.
+- `ZFlashcardEditionValidator.validateAndReveal` écrit les saisies affichées avant de juger la carte, et refuse celle qu'un champ ne sait pas écrire.

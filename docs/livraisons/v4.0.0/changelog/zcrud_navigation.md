@@ -13,4 +13,4 @@
 ### Modifié
 
 - `presentEdition` en feuille : si l'application fournit `onConfirmDiscard`, glisser une feuille modifiée pose la question. Le geste était coupé ; sans confirmation, il le reste.
-- `presentEdition` écrit les saisies en attente de son `formController` avant d'appeler `onSubmit`.
+- `presentEdition` écrit les saisies en attente de son `formController` avant d'appeler `onSubmit`. S'il en reste une impossible à écrire (nombre illisible, coordonnée incomplète), son message s'affiche et `onSubmit` n'est pas appelé.

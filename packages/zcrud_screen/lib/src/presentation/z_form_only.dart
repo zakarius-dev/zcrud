@@ -101,6 +101,9 @@ class ZFormOnlyController {
   /// Valide tous les champs **visibles** et retourne la table
   /// `nom du champ → message` (vide ⇒ formulaire valide).
   ///
+  /// Une saisie qui ne peut pas être écrite (nombre illisible, coordonnée
+  /// incomplète) est une erreur, même sur un champ sans validateur.
+  ///
   /// Lecture **pure** : aucun message n'est affiché, aucune saisie en attente
   /// n'est écrite (`form.commitPendingInputs()` le fait). Pour faire apparaître
   /// les erreurs à l'écran, utilisez [revealErrors] ou [submit].

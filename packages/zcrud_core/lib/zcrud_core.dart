@@ -283,7 +283,9 @@ export 'src/presentation/z_form_controller.dart';
 export 'src/presentation/z_loading_indicator.dart';
 // Saisie affichée et pas encore écrite : `ZPendingInput`, signalée par
 // `ZFieldWidgetContext.setPendingInput` ou `ZFormController.setPendingInput`,
-// comptée par `hasUnsavedChanges`, écrite par `commitPendingInputs()`.
+// comptée par `hasUnsavedChanges`, écrite par `commitPendingInputs()`. Celle qui
+// ne peut pas l'être (`ZPendingInput.invalid`) porte son message et retient
+// l'enregistrement.
 // `zRunOutsideBuild` : écrire dans un formulaire depuis `dispose` sans prévenir
 // un arbre en cours de construction.
 export 'src/presentation/z_pending_input.dart';

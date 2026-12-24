@@ -1,5 +1,6 @@
-/// Le chrome d'édition voit une saisie affichée et pas encore écrite : fermer la
-/// demande, « Enregistrer » l'écrit avant d'appeler l'hôte.
+/// Le chrome d'édition voit une saisie affichée et pas encore écrite : fermer
+/// pose la question, « Enregistrer » l'écrit avant d'appeler l'hôte, ou ne
+/// l'appelle pas si elle est illisible.
 library;
 
 import 'dart:async';
@@ -11,9 +12,13 @@ import 'package:zcrud_navigation/zcrud_navigation.dart';
 
 final Finder _saisie = find.byType(EditableText);
 
-/// Ouvre une feuille portant un champ d'étiquettes, « mer » tapé et non ajouté.
+/// Ouvre une feuille portant [champ], où [texte] est tapé et pas écrit : par
+/// défaut l'étiquette « mer », pas encore ajoutée.
 Future<ZFormController> _ouvrir(
   WidgetTester tester, {
+  ZFieldSpec champ =
+      const ZFieldSpec(name: 'mots', type: EditionFieldType.tags),
+  String texte = 'mer',
   required ZConfirmDiscard onConfirmDiscard,
   void Function(ZFormController form)? onSubmit,
 }) async {
@@ -30,9 +35,7 @@ Future<ZFormController> _ouvrir(
     builder: (_) => DynamicEdition(
       controller: form,
       shrinkWrap: true,
-      fields: const <ZFieldSpec>[
-        ZFieldSpec(name: 'mots', type: EditionFieldType.tags),
-      ],
+      fields: <ZFieldSpec>[champ],
     ),
     chrome: ZEditionChrome(
       title: 'EN-TETE',
@@ -43,7 +46,7 @@ Future<ZFormController> _ouvrir(
     ),
   ));
   await tester.pumpAndSettle();
-  await tester.enterText(_saisie, 'mer');
+  await tester.enterText(_saisie, texte);
   await tester.pump();
   return form;
 }
@@ -104,5 +107,25 @@ void main() {
     await tester.tap(find.text('Enregistrer'));
     await tester.pump();
     expect(recu, <String>['mer']);
+  });
+
+  testWidgets('un nombre illisible n’atteint pas `onSubmit`, et le champ dit '
+      'pourquoi', (WidgetTester tester) async {
+    final List<Object?> recus = <Object?>[];
+    await _ouvrir(
+      tester,
+      champ: const ZFieldSpec(name: 'n', type: EditionFieldType.number),
+      texte: '1.2.3',
+      onConfirmDiscard: () async => false,
+      onSubmit: (ZFormController form) => recus.add(form.valueOf('n')),
+    );
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pump();
+    expect(recus, isEmpty);
+    expect(find.text('Invalid number'), findsOneWidget);
+    await tester.enterText(_saisie, '12');
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pump();
+    expect(recus, <Object?>[12]);
   });
 }

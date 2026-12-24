@@ -338,7 +338,11 @@ class ZEditionScaffold extends StatelessWidget {
     final VoidCallback? submit = onSubmit == null
         ? null
         : () {
-            chrome.formController?.commitPendingInputs();
+            final form = chrome.formController;
+            if (form != null && !form.commitPendingInputs()) {
+              form.revealErrors();
+              return;
+            }
             onSubmit();
           };
     if (submitController == null) {

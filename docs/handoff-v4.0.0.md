@@ -385,7 +385,7 @@ Minimums des plateformes : Android `minSdk` 24 (Firebase, Google Maps), iOS 15 e
 - **Saisie affichée, pas encore écrite.** Certains champs montrent un texte que le formulaire n'a pas encore : étiquette tapée sans « Ajouter », coordonnée à moitié remplie, nombre inachevé, HTML tapé depuis moins de 400 ms, Markdown à écriture différée.
   - **Fermer** : votre confirmation d'abandon se déclenche aussi pour elles. Elles partaient sans question.
   - **Enregistrer, changer d'étape, replier une section** : elles sont écrites d'abord. Une étiquette tapée sans « Ajouter » est donc **ajoutée**.
-  - Ce qui ne peut pas s'écrire (coordonnée incomplète, nombre illisible) part vide, comme avant. `controller.pendingInputNames` nomme ces champs, si vous voulez refuser l'envoi.
+  - **Ce qui ne peut pas s'écrire** (nombre illisible comme « 1.2.3 », latitude sans longitude, cercle sans rayon) **arrête l'enregistrement et « Suivant »**, avec un message sous le champ : « Nombre invalide », « Coordonnée incomplète ou invalide. ». Il partait vide, sans rien dire, et « Suivant » l'effaçait. Corriger ou effacer le texte libère le formulaire. Une section ne se replie pas dessus. « Précédent » reste libre et l'abandonne.
 - **Virgule décimale** : « 12,5 » est lu `12.5` dans les champs nombre, montant et coordonnées ; le champ affiche le point. Un champ nombre donnait `125`, les autres partaient vides. Sous une application en anglais, la virgule groupe toujours les milliers.
 - **Pendant un enregistrement** : ce que l'utilisateur change entre l'envoi et la réponse reste à enregistrer, et retient la fermeture. Le formulaire se croyait enregistré en entier.
 - **Valeur chargée pendant la saisie** (géo, téléphone, adresse, région, devise, HTML, Markdown différé) : elle s'affiche à la sortie du champ. Elle restait cachée, ou recouvrait la saisie.
@@ -442,12 +442,17 @@ L'API ne change pas : `registerZHtmlFields`, `ZHtmlView`, et une valeur `String`
   ));
   ```
 
+  Une saisie que votre champ ne sait pas écrire se déclare par `ZPendingInput.invalid('Heure incomplète', discard: _relireLaValeur)` : elle retient l'enregistrement et son message paraît sous le champ. Votre widget n'affiche rien lui-même.
+
 - **Un champ à vous qui convertit sa valeur à l'ouverture** (ancien format, numéro remis en forme) l'écrit par `ctx.normalizeValue`, et non par `ctx.onChanged` : le formulaire ne se croit pas modifié.
 - **Une garde de fermeture à vous** (`PopScope`, bouton « Annuler », `ZDiscardChangesGuard(isDirty: …)`) écoute `controller.hasUnsavedChanges` au lieu de `isDirty`, dont le sens ne change pas.
 - **Un enregistrement à vous**, sans `ZEditionSubmitController`, `ZFormOnlyController` ni `presentEdition` :
 
   ```dart
-  controller.commitPendingInputs();
+  if (!controller.commitPendingInputs()) {
+    controller.revealErrors(); // une saisie illisible : son message s'affiche
+    return;
+  }
   final ZFormSnapshot envoi = controller.snapshot();
   await service.enregistrer(envoi.values);
   // Ce qui a été tapé pendant l'envoi reste à enregistrer.
@@ -587,7 +592,7 @@ Une liste absorbe l'erreur du flux et se réabonne à la relecture suivante. **V
   - Tri : `ZListColumn.sortable`, `sortField`, `sortKey` ; `ZColumnOverride.sortable`, `sortField` ; `ZListInteraction.sorts`, `onSortChanged` ; mêmes paramètres sur `DynamicList`.
   - Contrôleur : `ZListMutationScope`, `mutationScope` (aussi sur `ZSubListScreen`), `refreshing`, `displayedRequest`, `setQuery`, `sorts`, `ordersInMemory`, `autoStart`.
   - Recherche : `ZSearchSubject`, `zListDisplayText`. Nombres : `ZListFormat.numberFormatter`, `trueLabel`, `falseLabel` ; `ZFixedNumberDisplayFormatter`.
-  - Saisie : `ZPendingInput`, `ZFieldWidgetContext.setPendingInput` ; sur `ZFormController`, `setPendingInput`, `hasUnsavedChanges`, `hasPendingInput`, `isInputPending`, `pendingInputNames`, `commitPendingInputs`. `snapshot()` et `markPristine(saved:)` pour un enregistrement qui dure. `normalizeValue`, sur le contrôleur et sur `ZFieldWidgetContext`, pour réécrire la même valeur dans un autre format. `zRunOutsideBuild` pour écrire depuis `dispose`, `zDecimalCommaFormatters` pour un champ nombre à vous.
+  - Saisie : `ZPendingInput`, `ZFieldWidgetContext.setPendingInput` ; sur `ZFormController`, `setPendingInput`, `hasUnsavedChanges`, `hasPendingInput`, `isInputPending`, `pendingInputNames`, `commitPendingInputs`, qui rend `false` s'il reste une saisie impossible à écrire, et `pendingInputErrors`, leurs messages. `ZPendingInput.invalid` pour en déclarer une. `snapshot()` et `markPristine(saved:)` pour un enregistrement qui dure. `normalizeValue`, sur le contrôleur et sur `ZFieldWidgetContext`, pour réécrire la même valeur dans un autre format. `zRunOutsideBuild` pour écrire depuis `dispose`, `zDecimalCommaFormatters` pour un champ nombre à vous.
   - Grille : `ZListActionsColumn.columnName`, `actionsTrigger`, `actionsCollapsed`, `tintFor`, `queryKey` sur `ZListInteraction`. `ZRowTint` vient du cœur ; `zcrud_screen` le réexporte.
 - **`zcrud_screen`** : `ZFormOnlyController.hasUnsavedChanges`, `ZCrudScreen.headerSort` et `ZHeaderSortMode`, `ZRowActionsTrigger`, `ZListQueryPolicy.mutationScope` et `searchSubject`.
 - **`zcrud_list`** : `ZSfDataGridRenderer.freezeActionsColumn`.
@@ -636,7 +641,8 @@ Avant d'injecter le formateur de nombres : une colonne `number`, `integer` ou `f
 - Grille avec pager et sélection multiple : sélectionner en page 2 perd la sélection de la page 1 (lu dans le code, non testé).
 - PDF Markdown : une ligne plus large que la page est coupée, et un long tableau déborde au lieu de changer de page. Le tableau PDF ignore `rightToLeft`.
 - `ZSubListScreen` n'offre pas la recherche sur le texte affiché.
-- Une coordonnée incomplète ou un nombre illisible (« 1.2.3 ») part vide à l'enregistrement, sans message. Dans un assistant à étapes, « Suivant » l'efface.
+- Dans un assistant à étapes, « Précédent » abandonne une saisie illisible, sans question.
+- Le formulaire dérivé de `ZCrudScreen` enregistre malgré un champ requis vide : il n'applique pas les validateurs, comme avant. Une saisie illisible, elle, le retient.
 - Un formulaire qui se ferme dès que l'enregistrement réussit, comme celui de `ZCrudScreen`, emporte ce qui a été tapé pendant l'envoi.
 - Les dialogues du socle qui ne sont pas des champs (lien, image et tableau HTML, formule, ligne de sous-liste, partage, examen) n'ont pas de confirmation d'abandon.
 - `Localizations.override` rend l'éditeur riche de gauche à droite sous une direction forcée.

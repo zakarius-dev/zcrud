@@ -12,7 +12,8 @@
 /// **Saisie incomplète** : une latitude sans sa longitude, un cercle sans rayon
 /// ou un sommet tapé et pas encore ajouté ne s'écrit pas dans la tranche. Le
 /// texte reste à l'écran et le champ le signale au formulaire
-/// (`ZFieldWidgetContext.setPendingInput`) : fermer demande confirmation.
+/// (`ZFieldWidgetContext.setPendingInput`) : fermer demande confirmation, et
+/// l'enregistrement est refusé avec un message sous le champ.
 ///
 /// **Géométrie résolue par config (invariant AD-4)** : la géométrie du champ
 /// est résolue dans l'ordre — valeur initiale (champs **multi-géométries**
@@ -397,14 +398,27 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
           _radiusController.text.trim().isNotEmpty);
 
   /// Signale au formulaire que le texte affiché n'est pas écrit, ou ne l'est
-  /// plus. Sans `commit` : une coordonnée incomplète ne s'écrit pas, et un
-  /// sommet ne s'ajoute jamais d'office.
+  /// plus. Il ne peut pas l'être : une coordonnée est incomplète, et un sommet
+  /// ne s'ajoute jamais d'office.
   void _setPending(bool value) {
     if (value == _pending) return;
     _pending = value;
-    widget.ctx.setPendingInput
-        ?.call(value ? ZPendingInput(discard: _discard) : null);
+    widget.ctx.setPendingInput?.call(
+      value ? ZPendingInput.invalid(_pendingError, discard: _discard) : null,
+    );
   }
+
+  String get _pendingError => _collectsVertices
+      ? label(
+          context,
+          'geo.pendingVertex',
+          fallback: "Ajoutez le point saisi, ou effacez-le, avant d'enregistrer.",
+        )
+      : label(
+          context,
+          'geo.incomplete',
+          fallback: 'Coordonnée incomplète ou invalide.',
+        );
 
   /// Abandonne le texte non écrit. Un champ qui a le foyer garde son texte et
   /// reprend la valeur du formulaire quand il le perd.
@@ -2020,8 +2034,9 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
   /// `true` dès la première émission de l'éditeur immersif (garde d'abandon).
   bool _dirty = false;
 
-  /// L'éditeur immersif montre une saisie incomplète, absente du brouillon.
-  bool _incomplete = false;
+  /// Message de la saisie que l'éditeur immersif montre et que le brouillon ne
+  /// contient pas ; `null` si aucune.
+  String? _pendingError;
 
   /// Accès à l'état de l'éditeur immersif (géométrie courante + saisie
   /// partielle), possible car même bibliothèque.
@@ -2085,7 +2100,8 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
         invalidKey = 'geo.fullscreen.invalid.polyline';
         invalidFallback = 'La ligne doit avoir au moins 2 points.';
     }
-    if (valid && !_incomplete) {
+    final String? pendingError = _pendingError;
+    if (valid && pendingError == null) {
       Navigator.of(context)
           .pop(_ZGeoFullscreenResult(value: v, geometry: g));
       return;
@@ -2093,12 +2109,7 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
     // Contenu partiel (ou mode point) → message d'erreur de la géométrie ;
     // brouillon vide hors point → « aucune donnée ».
     final String msg = valid
-        ? label(
-            context,
-            'geo.fullscreen.pendingVertex',
-            fallback:
-                "Ajoutez le point saisi, ou effacez-le, avant d'enregistrer.",
-          )
+        ? pendingError!
         : (_hasPartialContent(v) || g == ZGeoGeometry.point)
             ? label(context, invalidKey, fallback: invalidFallback)
             : label(
@@ -2171,7 +2182,7 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
     final String saveText = label(context, 'geo.save', fallback: 'Enregistrer');
     return PopScope(
       // Rien à perdre → fermeture directe ; sinon → garde.
-      canPop: !_dirty && !_incomplete,
+      canPop: !_dirty && _pendingError == null,
       onPopInvokedWithResult: (bool didPop, Object? _) {
         if (didPop) return;
         _confirmDiscard();
@@ -2225,7 +2236,7 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
               });
             },
             setPendingInput: (ZPendingInput? input) => zRunOutsideBuild(() {
-              if (mounted) setState(() => _incomplete = input != null);
+              if (mounted) setState(() => _pendingError = input?.error);
             }),
           ),
           adapterFactory: widget.adapterFactory,

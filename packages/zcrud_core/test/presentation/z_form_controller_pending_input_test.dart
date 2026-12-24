@@ -5,9 +5,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
+const ZPendingInput _illisible = ZPendingInput.invalid('illisible');
+
 /// Note chaque valeur prise par [canal].
-List<bool> _suivre(ValueListenable<bool> canal) {
-  final List<bool> vu = <bool>[];
+List<T> _suivre<T>(ValueListenable<T> canal) {
+  final List<T> vu = <T>[];
   canal.addListener(() => vu.add(canal.value));
   return vu;
 }
@@ -45,7 +47,7 @@ void main() {
 
       final Object champ = Object();
       for (int i = 0; i < 100; i++) {
-        form.setPendingInput('a', champ, const ZPendingInput());
+        form.setPendingInput('a', champ, ZPendingInput(commit: () {}));
       }
       expect(form.isInputPending('a'), isTrue);
       expect(form.isInputPending('b'), isFalse);
@@ -65,7 +67,7 @@ void main() {
       final Object champ = Object();
       final List<bool> nonEnregistre = _suivre(form.hasUnsavedChanges);
       form
-        ..setPendingInput('a', champ, const ZPendingInput())
+        ..setPendingInput('a', champ, _illisible)
         ..setValue('a', 'nouveau')
         ..setPendingInput('a', champ, null);
       expect(nonEnregistre, <bool>[true]);
@@ -77,8 +79,8 @@ void main() {
       final Object premier = Object();
       final Object second = Object();
       form
-        ..setPendingInput('a', premier, const ZPendingInput())
-        ..setPendingInput('a', second, const ZPendingInput())
+        ..setPendingInput('a', premier, _illisible)
+        ..setPendingInput('a', second, _illisible)
         ..setPendingInput('a', premier, null);
       expect(form.isInputPending('a'), isTrue);
       expect(form.hasUnsavedChanges.value, isTrue);
@@ -99,11 +101,13 @@ void main() {
       form
         ..setPendingInput('a', 1,
             ZPendingInput(commit: () => form.setValue('a', 'tapé')))
-        ..setPendingInput('b', 2, const ZPendingInput());
-      form.commitPendingInputs();
+        ..setPendingInput('b', 2, _illisible);
+      expect(form.commitPendingInputs(), isFalse);
       expect(form.valueOf('a'), 'tapé');
       expect(form.pendingInputNames, <String>['b']);
       expect(form.hasUnsavedChanges.value, isTrue);
+      form.setPendingInput('b', 2, null);
+      expect(form.commitPendingInputs(), isTrue);
     });
 
     test('names n’écrit que les champs cités', () {
@@ -118,6 +122,22 @@ void main() {
       expect(form.pendingInputNames, <String>['a']);
     });
 
+    test('names ne juge que les champs cités', () {
+      form.setPendingInput('b', 2, _illisible);
+      expect(form.commitPendingInputs(names: const <String>['a']), isTrue);
+      expect(form.commitPendingInputs(names: const <String>['a', 'b']), isFalse);
+    });
+
+    test('ce qu’un champ composé ne peut pas écrire reste en attente', () {
+      int ecritures = 0;
+      form.setPendingInput('a', 1,
+          ZPendingInput(commit: () => ecritures++, error: 'ligne 2 illisible'));
+      expect(form.commitPendingInputs(), isFalse);
+      expect(ecritures, 1);
+      expect(form.pendingInputErrors.value,
+          <String, String>{'a': 'ligne 2 illisible'});
+    });
+
     test('une écriture qui échoue est rapportée, garde sa saisie, et n’empêche '
         'pas les autres', () {
       form
@@ -125,8 +145,11 @@ void main() {
             'a', 1, ZPendingInput(commit: () => throw StateError('échec')))
         ..setPendingInput(
             'b', 2, ZPendingInput(commit: () => form.setValue('b', 'B')));
-      final List<Object> erreurs = _erreurs(form.commitPendingInputs);
+      late final bool ecrit;
+      final List<Object> erreurs =
+          _erreurs(() => ecrit = form.commitPendingInputs());
       expect(erreurs.single, isA<StateError>());
+      expect(ecrit, isTrue, reason: 'aucune n’était impossible à écrire');
       expect(form.valueOf('b'), 'B');
       expect(form.pendingInputNames, <String>['a']);
     });
@@ -136,7 +159,6 @@ void main() {
       // Compté, pas `fail` : le contrôleur rapporte une erreur, il ne la lève pas.
       int tardives = 0;
       final Object owner = Object();
-      const ZPendingInput incomplete = ZPendingInput();
       form
         ..setPendingInput('a', owner, ZPendingInput(commit: () {
           form
@@ -146,7 +168,7 @@ void main() {
                 'c', owner, ZPendingInput(commit: () => tardives++));
         }))
         ..setPendingInput('b', owner,
-            ZPendingInput(commit: () => form.setPendingInput('b', owner, incomplete)));
+            ZPendingInput(commit: () => form.setPendingInput('b', owner, _illisible)));
       form.commitPendingInputs();
       expect(form.valueOf('a'), 'A');
       expect(form.pendingInputNames, unorderedEquals(<String>['b', 'c']));
@@ -166,6 +188,64 @@ void main() {
     });
   });
 
+  group('pendingInputErrors', () {
+    tearDown(() => form.dispose());
+
+    test('nomme ce qui ne peut pas être écrit, sans notifier à chaque frappe',
+        () {
+      final List<Map<String, String>> vu = _suivre(form.pendingInputErrors);
+      final Object champ = Object();
+      for (int i = 0; i < 100; i++) {
+        form.setPendingInput(
+            'a', champ, ZPendingInput.invalid('illisible', discard: () {}));
+      }
+      form
+        ..setPendingInput('b', 2, const ZPendingInput.invalid('incomplet'))
+        ..setPendingInput('a', champ, ZPendingInput(commit: () {}));
+      expect(vu, <Map<String, String>>[
+        <String, String>{'a': 'illisible'},
+        <String, String>{'a': 'illisible', 'b': 'incomplet'},
+        <String, String>{'b': 'incomplet'},
+      ]);
+      expect(form.isInputPending('a'), isTrue, reason: 'mais peut être écrite');
+      expect(() => vu.last['c'] = 'x', throwsUnsupportedError);
+    });
+
+    test('deux montages du même champ : le second message prend le relais', () {
+      form
+        ..setPendingInput('a', 1, _illisible)
+        ..setPendingInput('a', 2, const ZPendingInput.invalid('incomplet'));
+      expect(form.pendingInputErrors.value, <String, String>{'a': 'illisible'});
+      form.setPendingInput('a', 1, null);
+      expect(form.pendingInputErrors.value, <String, String>{'a': 'incomplet'});
+    });
+
+    test('zValidateFormFields les compte, sauf pour un champ masqué', () {
+      const List<ZFieldSpec> champs = <ZFieldSpec>[
+        ZFieldSpec(
+          name: 'a',
+          type: EditionFieldType.number,
+          validators: <ZValidatorSpec>[ZValidatorSpec.required()],
+        ),
+        ZFieldSpec(
+          name: 'b',
+          type: EditionFieldType.number,
+          condition: ZCondition.equals('a', 'jamais'),
+        ),
+      ];
+      form
+        ..setValue('a', null)
+        ..setPendingInput('a', 1, _illisible)
+        ..setPendingInput('b', 1, _illisible)
+        ..setPendingInput('hors schéma', 1, _illisible);
+      expect(
+        zValidateFormFields(fields: champs, controller: form),
+        <String, String>{'a': 'illisible', 'hors schéma': 'illisible'},
+        reason: 'le message de la saisie passe avant « requis »',
+      );
+    });
+  });
+
   group('cycle de vie', () {
     test('reset() restaure les tranches, PUIS fait abandonner chaque saisie', () {
       final List<Object?> lus = <Object?>[];
@@ -173,9 +253,13 @@ void main() {
       form
         ..setValue('a', 'modifié')
         ..setPendingInput('a', 1,
-            ZPendingInput(discard: () => lus.add(form.valueOf('a'))))
+            ZPendingInput.invalid('illisible',
+                discard: () => lus.add(form.valueOf('a'))))
         ..setPendingInput(
-            'b', 2, ZPendingInput(discard: () => throw StateError('échec')))
+            'b',
+            2,
+            ZPendingInput.invalid('illisible',
+                discard: () => throw StateError('échec')))
         ..setPendingInput('c', 3, ZPendingInput(commit: () => ecritures++));
       final List<bool> nonEnregistre = _suivre(form.hasUnsavedChanges);
       final List<Object> erreurs = _erreurs(form.reset);
@@ -183,12 +267,13 @@ void main() {
       expect(erreurs.single, isA<StateError>());
       expect(ecritures, 0, reason: 'abandonner n’écrit rien');
       expect(form.pendingInputNames, isEmpty);
+      expect(form.pendingInputErrors.value, isEmpty);
       expect(nonEnregistre, <bool>[false]);
       form.dispose();
     });
 
     test('ni reseed() ni markPristine() n’oublient une saisie en attente', () {
-      form.setPendingInput('a', 1, const ZPendingInput());
+      form.setPendingInput('a', 1, _illisible);
       form
         ..setValue('b', 'B')
         ..markPristine();
@@ -204,12 +289,12 @@ void main() {
       int ecritures = 0;
       form
         ..setPendingInput('a', 1, ZPendingInput(commit: () => ecritures++))
+        ..setPendingInput('b', 1, _illisible)
         ..dispose();
       expect(() => form.setValue('a', 'tard'), returnsNormally);
-      expect(() => form.setPendingInput('a', 1, const ZPendingInput()),
-          returnsNormally);
+      expect(() => form.setPendingInput('a', 1, _illisible), returnsNormally);
       expect(() => form.setPendingInput('a', 1, null), returnsNormally);
-      expect(form.commitPendingInputs, returnsNormally);
+      expect(form.commitPendingInputs(), isTrue, reason: 'plus rien à refuser');
       expect(form.pendingInputNames, isEmpty);
       expect(ecritures, 0);
     });

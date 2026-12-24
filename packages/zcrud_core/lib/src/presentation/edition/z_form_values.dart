@@ -70,12 +70,18 @@ bool zIsFieldActive(
 /// sur une collection vide). Un champ dont la condition d'affichage est fausse
 /// est **ignoré** : il ne peut pas bloquer une soumission.
 ///
+/// Un champ dont la saisie **ne peut pas être écrite**
+/// (`ZFormController.pendingInputErrors` : nombre illisible, coordonnée
+/// incomplète) est en erreur, même sans validateur : sa valeur est vide alors
+/// que l'utilisateur voit son texte. Son message passe avant celui du
+/// validateur, et compte aussi pour un nom que [fields] ne déclare pas.
+///
 /// Aucune révélation d'erreur ici : la fonction est pure. C'est à l'appelant
 /// d'appeler `ZFormController.revealErrors` s'il veut afficher les messages.
 ///
-/// Elle ne juge que les valeurs **écrites** : avant un enregistrement, appeler
-/// `ZFormController.commitPendingInputs()` pour y verser ce que des champs
-/// affichent sans l'avoir encore écrit.
+/// Les autres saisies en attente ne sont pas jugées : avant un enregistrement,
+/// appeler `ZFormController.commitPendingInputs()` pour verser dans les valeurs
+/// ce que des champs affichent sans l'avoir encore écrit.
 Map<String, String> zValidateFormFields({
   required List<ZFieldSpec> fields,
   required ZFormController controller,
@@ -83,7 +89,9 @@ Map<String, String> zValidateFormFields({
   ZValueOf? contextValueOf,
 }) {
   final errors = <String, String>{};
+  final unwritable = Map<String, String>.of(controller.pendingInputErrors.value);
   for (final field in fields) {
+    final inputError = unwritable.remove(field.name);
     if (!zIsFieldActive(
       field,
       controller.valueOf,
@@ -92,12 +100,12 @@ Map<String, String> zValidateFormFields({
     )) {
       continue;
     }
-    final validator = ZCrossFieldValidator.compileField(field, controller);
-    if (validator == null) continue;
-    final error = validator(zValidationText(controller.valueOf(field.name)));
+    final error = inputError ??
+        ZCrossFieldValidator.compileField(field, controller)
+            ?.call(zValidationText(controller.valueOf(field.name)));
     if (error != null) errors[field.name] = error;
   }
-  return errors;
+  return errors..addAll(unwritable);
 }
 
 /// Projette la valeur brute [value] du champ [spec] vers sa forme de

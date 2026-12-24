@@ -41,6 +41,8 @@ const _enLabels = <String, String>{
   'search': 'Search',
   'required': 'This field is required',
   'invalidValue': 'Invalid value',
+  // Texte qui n'est pas un nombre (« 1.2.3 ») dans un champ numérique.
+  'invalidNumber': 'Invalid number',
   // Message générique de politique mot de passe (repli défensif).
   'invalidPassword': 'Invalid password',
   'loading': 'Loading…',
@@ -235,6 +237,8 @@ const _frLabels = <String, String>{
   'search': 'Rechercher',
   'required': 'Ce champ est requis',
   'invalidValue': 'Valeur invalide',
+  // Texte qui n'est pas un nombre (« 1.2.3 ») dans un champ numérique.
+  'invalidNumber': 'Nombre invalide',
   // Message générique de politique mot de passe (repli défensif).
   'invalidPassword': 'Mot de passe invalide',
   'loading': 'Chargement…',

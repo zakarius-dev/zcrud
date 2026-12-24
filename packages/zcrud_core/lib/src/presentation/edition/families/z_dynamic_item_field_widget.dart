@@ -282,6 +282,7 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
       controller.fieldListenable(f.name).addListener(_syncToParent);
     }
     controller.hasPendingInput.addListener(_syncPendingInput);
+    controller.pendingInputErrors.addListener(_syncPendingInput);
     return controller;
   }
 
@@ -292,6 +293,7 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
       controller.fieldListenable(f.name).removeListener(_syncToParent);
     }
     controller.hasPendingInput.removeListener(_syncPendingInput);
+    controller.pendingInputErrors.removeListener(_syncPendingInput);
     controller.dispose();
     _controller = null;
     _itemId = null;
@@ -315,19 +317,27 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
           });
   }
 
-  /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite ».
+  /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite »,
+  /// et le message de celle qui ne peut pas l'être.
   ///
   /// Toujours une NOUVELLE instance : le contrôleur parent retire la saisie
   /// qu'il vient d'écrire, sauf si une autre l'a remplacée entre-temps — ce qui
-  /// est le cas quand un sous-champ garde une saisie incomplète.
+  /// est le cas quand un sous-champ garde une saisie illisible.
   void _syncPendingInput() => widget.setPendingInput?.call(
         (_controller?.hasPendingInput.value ?? false)
-            ? ZPendingInput(commit: _commitPendingInputs)
+            ? ZPendingInput(
+                commit: _commitPendingInputs,
+                error: _controller!.pendingInputErrors.value.values.firstOrNull,
+              )
             : null,
       );
 
   void _commitPendingInputs() {
-    _controller?.commitPendingInputs();
+    final controller = _controller;
+    // Le message s'affiche sous le sous-champ : c'est lui qu'il faut corriger.
+    if (controller != null && !controller.commitPendingInputs()) {
+      controller.revealErrors();
+    }
     _syncPendingInput();
   }
 
