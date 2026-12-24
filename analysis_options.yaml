@@ -23,6 +23,9 @@ analyzer:
     # des 14 membres pur-Dart. Jamais analysé par la baseline pur-Dart (défensif :
     # `melos run analyze` cible packages/** ; ceci couvre un `dart analyze .` racine).
     - "tool/**"
+    # Copies corrigées de paquets tiers : code amont, gardé au plus près de
+    # l'original (`third_party/<paquet>/ZCRUD.md`).
+    - "third_party/**"
   language:
     strict-casts: true
     strict-raw-types: true

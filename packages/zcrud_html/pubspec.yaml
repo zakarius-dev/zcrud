@@ -35,7 +35,9 @@ dependencies:
   # dans aucun des deux cas : le paquet écrit son HTML par `zSerializeHtml`.
   html: '>=0.15.6 <0.16.0'
   # Éditeur natif, controller isolé (AD-2).
-  flutter_quill: ^11.6.0
+  # Copie corrigée du dépôt (`third_party/flutter_quill/ZCRUD.md`) : la borne exige
+  # `+zcrud.1`, absente de pub.dev, pour qu'un hôte sans override échoue.
+  flutter_quill: ">=11.6.0+zcrud.1 <11.6.1"
   # Ouverture d'un lien depuis l'éditeur, limitée aux adresses sûres.
   url_launcher: ^6.3.3
   flutter:

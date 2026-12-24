@@ -29,7 +29,10 @@ bool _estIgnore(String name) =>
     name == 'build' ||
     name == '.git' ||
     name == '.pub-cache' ||
-    name == 'pub-cache';
+    name == 'pub-cache' ||
+    // Copies de paquets tiers : code amont, exclu de l'analyse par décision
+    // (`analysis_options.yaml`), gardé par `gate:third-party`.
+    name == 'third_party';
 
 Set<String> _pubspecsDecouverts(Directory root) {
   final trouves = <String>{};

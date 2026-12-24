@@ -114,4 +114,6 @@ dev_dependencies:
   # arête de TEST : elle n'apparaît PAS dans `dependencies:` (la surface publique
   # de `zcrud_note` n'expose AUCUN type Quill — AC8) et n'est PAS scannée par les
   # gardes de pureté (qui ne lisent que `lib/`).
-  flutter_quill: ^11.6.0
+  # Copie corrigée du dépôt (`third_party/flutter_quill/ZCRUD.md`) : la borne exige
+  # `+zcrud.1`, absente de pub.dev, pour qu'un hôte sans override échoue.
+  flutter_quill: ">=11.6.0+zcrud.1 <11.6.1"

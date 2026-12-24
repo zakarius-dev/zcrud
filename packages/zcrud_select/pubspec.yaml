@@ -7,7 +7,7 @@
 # `awesome_select`. Aucun type `awesome_select` ne fuitera en signature publique
 # (AD-40) — trivialement vrai au stade squelette (rien n'est encore importé).
 #
-# AD-49 : `awesome_select` (fork MIT vendorisé sous `packages/awesome_select/`)
+# AD-49 : `awesome_select` (fork MIT copié sous `third_party/awesome_select/`)
 # est une FEUILLE PRIVÉE dépendue du SEUL `zcrud_select`. L'arête
 # `zcrud_select -> awesome_select` est POSÉE ICI (écart tranché ET-1) pour rendre
 # le graphe acyclique dès la naissance et donner un sens à la garde « déclarer ».
@@ -36,21 +36,17 @@ environment:
   sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : UNIQUEMENT zcrud_core.
-# `awesome_select` (fork MIT vendorisé) est un TIERS PRIVÉ (non-`zcrud_*`) :
+# `awesome_select` (copie sous `third_party/`) est un TIERS PRIVÉ (non-`zcrud_*`) :
 # invisible pour graph_proof, gardé « exactement zcrud_select » par le test de
 # confinement. Déclaré-mais-pas-encore-importé = licite pour un squelette
 # (l'adaptateur qui l'importera est fp-4-1). ⛔ AUCUN autre `zcrud_*`.
 dependencies:
   zcrud_core: ^3.63.0
-  # AD-49 révisé (2026-07-20) : le vendoring workspace rendait `zcrud_select`
-  # INCONSOMMABLE de l'extérieur — la contrainte hosted `^6.0.0` résolvait vers
-  # la 6.0.0 de pub.dev, figée en Dart 2 (`sdk: <3.0.0`) ⇒ `pub get` d'une app
-  # tierce (lex_douane) échouait. Le fork est désormais publié et référencé en
-  # dépendance git : l'app et le monorepo résolvent EXACTEMENT le même code.
-  awesome_select:
-    git:
-      url: https://github.com/zakarius-dev/awesome_select.git
-      ref: v6.1.0
+  # Copie corrigée du dépôt (`third_party/awesome_select/ZCRUD.md`) : la borne exige
+  # `+zcrud.1`, absente de pub.dev, pour qu'un hôte sans override échoue.
+  # Une contrainte ordinaire (`^6.0.0`) se résoudrait en silence vers la 6.0.0 de
+  # pub.dev, figée en Dart 2.
+  awesome_select: ">=6.1.0+zcrud.1 <6.1.1"
   flutter:
     sdk: flutter
 

@@ -97,6 +97,14 @@ scripts:
     description: "Gate AD-19.1 (ES-1.4) : clés de sync réservées — volet (A) comportemental (tool/reserved_keys_gate) + volet (B) syntaxique + contrôle de couverture. PRÉSUPPOSE le codegen (lit les *.g.dart)."
     run: dart run scripts/ci/gate_reserved_keys.dart
 
+  gate:third-party:
+    description: "Gate AD-49 : accord des copies corrigées de `third_party/` (version `+zcrud.N`, borne exigée par les paquets, overrides, LICENSE, ZCRUD.md, recette de consommation)."
+    run: dart run scripts/ci/gate_third_party.dart
+
+  gate:material:
+    description: "Gate : l'ancien Material et l'ancien Cupertino de Flutter sont interdits dans les paquets, l'exemple, les outils et les copies tierces ; `material_ui` et `cupertino_ui` les remplacent."
+    run: dart run scripts/ci/gate_material.dart
+
   verify:serialization:
     description: "Slot E2-10/ES-3.5 (AD-10) : rétro-compat de sérialisation. SKIP BRUYANT tant qu'aucun test taggé `serialization-compat` n'existe ; ZCRUD_REQUIRE_SERIALIZATION_COMPAT=1 le transforme en ÉCHEC."
     run: dart run scripts/ci/verify_serialization.dart
@@ -114,6 +122,8 @@ scripts:
       dart run scripts/ci/gate_codegen_distribution.dart && \
       dart run scripts/ci/gate_compat_resolution.dart && \
       dart run scripts/ci/gate_consumption_recipe.dart && \
+      dart run scripts/ci/gate_third_party.dart && \
+      dart run scripts/ci/gate_material.dart && \
       dart run scripts/ci/gate_web_determinism.dart && \
       dart run scripts/ci/gate_reserved_keys.dart && \
       ZCRUD_REQUIRE_SERIALIZATION_COMPAT=1 dart run scripts/ci/verify_serialization.dart

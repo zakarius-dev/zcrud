@@ -183,14 +183,22 @@ dependency_overrides:
     path: ../packages/zcrud_media
   zcrud_field_extras:
     path: ../packages/zcrud_field_extras
-  # `awesome_select` : PLUS AUCUN OVERRIDE NÉCESSAIRE (AD-49 révisé, 2026-07-20).
-  # Le fork n'est plus vendorisé sous `packages/awesome_select` : `zcrud_select`
-  # le déclare directement en DÉPENDANCE GIT (zakarius-dev/awesome_select
-  # `ref: v6.1.0`), qui se résout à l'identique depuis le workspace ET depuis une
-  # app standalone. C'est précisément ce que l'override path contournait — et ce
-  # qu'une app tierce (lex_douane) ne pouvait PAS contourner, faute d'avoir le
-  # dossier vendorisé : sa contrainte hosted `^6.0.0` tombait sur la 6.0.0 de
-  # pub.dev, figée en Dart 2, et son `pub get` échouait.
+  # Copies corrigées de paquets tiers : seulement celles que l'app atteint (ni
+  # `zcrud_reorder` ni `zcrud_dnd` ici).
+  awesome_select:
+    path: ../third_party/awesome_select
+  flutter_colorpicker:
+    path: ../third_party/flutter_colorpicker
+  flutter_math_fork:
+    path: ../third_party/flutter_math_fork
+  flutter_quill:
+    path: ../third_party/flutter_quill
+  get:
+    path: ../third_party/get
+  intl_phone_number_input:
+    path: ../third_party/intl_phone_number_input
+  video_thumbnail:
+    path: ../third_party/video_thumbnail
   # ES-3.2 : `zcrud_firestore` gagne une arête vers `zcrud_study_kernel` (base
   # offline-first `ZOfflineFirstBoxRepository` étendant `ZStudyRepository`, ES-3.1).
   # Override CONSOMMATEUR path↔hosted (voie standalone EX-1, aucun ajout au

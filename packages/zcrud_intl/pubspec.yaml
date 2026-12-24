@@ -49,7 +49,9 @@ dependencies:
   # barrel, ni dans une signature publique, ni dans la valeur de tranche
   # (désormais une `String` internationale neutre).
   # AD-12 : métadonnées + drapeaux BUNDLÉS dans le paquet, ZÉRO réseau, ZÉRO clé.
-  intl_phone_number_input: ^0.7.6
+  # Copie corrigée du dépôt (`third_party/intl_phone_number_input/ZCRUD.md`) : la borne exige
+  # `+zcrud.1`, absente de pub.dev, pour qu'un hôte sans override échoue.
+  intl_phone_number_input: ">=0.7.6+zcrud.1 <0.7.7"
   # CR-DODLP-GAP3BIS : SEULE arête `intl` du graphe (AD-1). Elle sert
   # EXCLUSIVEMENT les impls des deux ports d'affichage de `zcrud_core` :
   # `ZDateDisplayFormatter` (`src/presentation/z_intl_date_formatter.dart`) et

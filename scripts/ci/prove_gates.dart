@@ -232,6 +232,9 @@ void main() {
   // nettoyage), jamais VERT.
   var rc = 1;
   try {
+    _prouverThirdParty(tmp);
+    _prouverMaterial(tmp);
+
     // ---- Gate reflectable (AD-3) ----
     stdout.writeln('== gate:reflectable ==');
     final rClean = _dart(['scripts/ci/gate_reflectable.dart']);
@@ -912,6 +915,105 @@ void main() {
   // chaque exécution). Le patron anti-résidu de la story était lui-même un faux
   // vert (constaté en remédiation ES-1.4).
   exit(rc);
+}
+
+/// `gate:third-party` : arbre réel vert, puis une fixture par règle. Chaque
+/// fixture part des manifestes RÉELS et n'en change qu'un point : un rouge ne
+/// peut venir que de la règle visée, dont le message est asserté.
+void _prouverThirdParty(Directory tmp) {
+  const gate = 'scripts/ci/gate_third_party.dart';
+  stdout.writeln('== gate:third-party ==');
+  final reel = _dart([gate]);
+  _check('third-party/clean', reel.exitCode == 0,
+      'exit=${reel.exitCode} (attendu 0) ${reel.stderr}');
+
+  final copies = Directory('third_party')
+      .listSync()
+      .whereType<Directory>()
+      .map((d) => d.path)
+      .toList();
+  final fichiers = <String>[
+    'pubspec.yaml',
+    'example/pubspec.yaml',
+    'tool/compat_check/pubspec.yaml',
+    'docs/private-git-consumption.md',
+    for (final d in Directory('packages').listSync().whereType<Directory>())
+      '${d.path}/pubspec.yaml',
+    for (final c in copies)
+      for (final f in ['pubspec.yaml', 'LICENSE', 'ZCRUD.md']) '$c/$f',
+  ];
+  var n = 0;
+  void cas(String nom, String cible, String? Function(String) muter,
+      String message) {
+    final root = Directory('${tmp.path}/tp${n++}')..createSync();
+    for (final f in fichiers) {
+      final source = File(f);
+      if (!source.existsSync()) continue;
+      var texte = source.readAsStringSync();
+      if (f == cible) {
+        final mute = muter(texte);
+        if (mute == null) continue; // fichier absent de la fixture
+        if (mute == texte) {
+          _check('third-party/$nom', false, 'mutation sans effet sur $f');
+          return;
+        }
+        texte = mute;
+      }
+      File('${root.path}/$f')
+        ..createSync(recursive: true)
+        ..writeAsStringSync(texte);
+    }
+    final r = _dart([gate, '--root', root.path]);
+    _check(
+        'third-party/$nom',
+        r.exitCode == 1 && '${r.stderr}'.contains(message),
+        'exit=${r.exitCode} (attendu 1, « $message »)');
+  }
+
+  const quill = 'third_party/flutter_quill';
+  cas('version-montée', '$quill/pubspec.yaml',
+      (t) => t.replaceFirst('+zcrud.1', '+zcrud.2'), 'attendu `">=11.6.0+zcrud.2');
+  cas('version-sans-suffixe', '$quill/pubspec.yaml',
+      (t) => t.replaceFirst('+zcrud.1', ''), 'attendu `X.Y.Z+zcrud.N`');
+  cas('borne-relâchée', 'packages/zcrud_markdown/pubspec.yaml',
+      (t) => t.replaceFirst('">=11.6.0+zcrud.1 <11.6.1"', '^11.6.0'),
+      'packages/zcrud_markdown/pubspec.yaml : `flutter_quill');
+  cas('borne-transitive-retirée', 'packages/zcrud_dnd/pubspec.yaml',
+      (t) => t.replaceFirst(RegExp(r'  super_native_extensions: .*\n'), ''),
+      'super_native_extensions : aucun paquet ne l\'exige');
+  cas('licence-absente', '$quill/LICENSE', (_) => null, 'LICENSE absente');
+  cas('notice-absente', '$quill/ZCRUD.md', (_) => null, 'ZCRUD.md absent');
+  cas('override-racine-absent', 'pubspec.yaml',
+      (t) => t.replaceFirst('    path: third_party/get\n', '    path: ailleurs\n'),
+      'override de `get`');
+  cas('recette-incomplète', 'docs/private-git-consumption.md',
+      (t) => t.replaceFirst('path: third_party/get }', 'path: get }'),
+      'private-git-consumption.md : override de `get`');
+}
+
+/// `gate:material` : arbre réel vert, puis l'ancien import, sous ses deux formes,
+/// à côté d'un fichier migré (sans lequel le contrôle positif rougirait seul).
+void _prouverMaterial(Directory tmp) {
+  const gate = 'scripts/ci/gate_material.dart';
+  stdout.writeln('== gate:material ==');
+  final reel = _dart([gate]);
+  _check('material/clean', reel.exitCode == 0,
+      'exit=${reel.exitCode} (attendu 0)');
+  const interdits = {
+    'import-material': "import 'package:flutter/material.dart' show Colors;\n",
+    'export-cupertino': 'export "package:flutter/cupertino.dart";\n',
+  };
+  interdits.forEach((nom, ligne) {
+    final lib = Directory('${tmp.path}/mat-$nom/packages/p/lib')
+      ..createSync(recursive: true);
+    File('${lib.path}/ok.dart')
+        .writeAsStringSync("import 'package:material_ui/material_ui.dart';\n");
+    File('${lib.path}/ko.dart').writeAsStringSync('// en-tête\n$ligne');
+    final r = _dart([gate, '--root', '${tmp.path}/mat-$nom']);
+    _check('material/$nom',
+        r.exitCode == 1 && '${r.stderr}'.contains('ko.dart:2'),
+        'exit=${r.exitCode} (attendu 1, ko.dart:2)');
+  });
 }
 
 /// Supprime [fixture] puis son répertoire parent **s'il est VIDE**.

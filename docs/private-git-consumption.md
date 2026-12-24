@@ -285,52 +285,71 @@ le détecte, le type concret n'étant pas importé. Importer réellement l'entit
 changement de schéma une **erreur de compilation**, pas une corruption de données
 silencieuse. Préfère l'import dès que l'entité est au cœur du flux.
 
-## ⚠️ Overrides tiers OBLIGATOIRES selon la cible
+## Copies corrigées de paquets tiers — overrides OBLIGATOIRES
 
-Deux dépendances tierces imposent un `dependency_overrides` **côté app**. Ce ne sont pas
-des défauts de zcrud : les chaînes amont sont **déjà à leur dernière version publiée** et
-il n'existe, à ce jour, aucun correctif possible côté zcrud.
+Dix paquets tiers sont livrés dans ce dépôt, corrigés, sous `third_party/`. Sept
+n'existent sur pub.dev que pour l'ancien Material de Flutter ; trois greffons
+Android ne s'y construisent pas sous Gradle 9. Le `ZCRUD.md` de chaque dossier dit
+l'origine, les modifications et la condition de retrait.
 
-### `win32` — requis dès que l'hôte est en `file_picker` ≥ 11 (CR-2)
+Posez dans le `dependency_overrides` racine ceux que votre graphe atteint :
 
-Chaîne en cause :
+| Copie | Tirée par |
+|---|---|
+| `awesome_select` | `zcrud_select` |
+| `flutter_colorpicker` | `zcrud_markdown`, `zcrud_html` (par `flutter_quill`) |
+| `flutter_math_fork` | `zcrud_markdown`, `zcrud_export_ui` |
+| `flutter_quill` | `zcrud_markdown`, `zcrud_html` |
+| `get` | `zcrud_get` |
+| `intl_phone_number_input` | `zcrud_intl` |
+| `irondash_engine_context` | `zcrud_dnd` (par `super_native_extensions`) |
+| `reorderable_grid_view` | `zcrud_reorder` |
+| `super_native_extensions` | `zcrud_dnd` (par `super_drag_and_drop`) |
+| `video_thumbnail` | `zcrud_media` |
 
-```
-zcrud_markdown → flutter_quill 11.5.1 (DERNIÈRE version publiée)
-               → quill_native_bridge 11.1.0 (DERNIÈRE)
-               → quill_native_bridge_windows ^0.0.1 → résout 0.0.2 → win32 ^5.5.0
-app hôte       → file_picker ≥ 11                                  → win32 ^6.2.0
-```
-
-**Portée large** : `zcrud_markdown` est tiré par `zcrud_mindmap`, `zcrud_note`,
-`zcrud_flashcard` et `zcrud_get`. Le conflit frappe donc mindmaps, notes et flashcards —
-pas seulement les champs média/HTML.
-
-**Aucun correctif zcrud possible** : toute la chaîne est en bout de course. La seule
-version acceptant `win32 ^6.2.0` est **`quill_native_bridge_windows 0.1.0-beta.1`**
-(prerelease publiée le 2026-06-29), et la contrainte `^0.0.1` de `quill_native_bridge` ne
-l'accepterait pas sans override.
+`zcrud_markdown` est lui-même tiré par `zcrud_flashcard`, `zcrud_mindmap`,
+`zcrud_note`, `zcrud_session`, `zcrud_study`, `zcrud_get` et d'autres : `dart pub deps`
+tranche.
 
 ```yaml
 dependency_overrides:
-  quill_native_bridge_windows: 0.1.0-beta.1
+  awesome_select:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/awesome_select }
+  flutter_colorpicker:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/flutter_colorpicker }
+  flutter_math_fork:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/flutter_math_fork }
+  flutter_quill:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/flutter_quill }
+  get:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/get }
+  intl_phone_number_input:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/intl_phone_number_input }
+  irondash_engine_context:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/irondash_engine_context }
+  reorderable_grid_view:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/reorderable_grid_view }
+  super_native_extensions:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/super_native_extensions }
+  video_thumbnail:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.63.0, path: third_party/video_thumbnail }
 ```
 
-⚠️ **Fragilité assumée** : c'est une prerelease d'un plugin tiers, forcée par override.
-Le risque est **circonscrit à la cible Windows**. À retirer dès qu'une version stable de
-la chaîne accepte `win32 ^6`.
+**Un oubli échoue à `pub get`.** Les paquets exigent une version suffixée
+`+zcrud.N`, absente de pub.dev :
 
-### `file_picker` — `zcrud_html` et `zcrud_media` sont HORS PÉRIMÈTRE (CR-3)
+```
+Because every version of zcrud_markdown from git depends on flutter_quill
+>=11.6.0+zcrud.1 <11.6.1 which doesn't match any versions, zcrud_markdown from git
+is forbidden.
+```
 
-`html_editor_enhanced` 2.7.1 (dernière version, projet abandonné) épingle
-`file_picker ^10.2.0`, et `file_picker` 11 a **supprimé `FilePicker.platform`** : la
-contrainte traduit une vraie rupture d'API, **non contournable par override** (testé — la
-résolution passe, la compilation casse).
+La même `ref:` vaut pour les paquets `zcrud_*` et pour les copies : ne mélangez pas
+deux étiquettes.
 
-Ces deux packages sont des **feuilles** (aucun autre `zcrud_*` n'en dépend) : ne pas les
-consommer suffit à éviter le problème. Décision owner du 2026-07-20 : ils sont hors
-périmètre d'intégration tant que `html_editor_enhanced` n'est pas remplacé par un éditeur
-rich-text unique servant markdown ET html.
+⚠️ Un override s'applique à **toute** l'application. Si votre code emploie
+directement `get`, `flutter_quill` ou `intl_phone_number_input`, il passe lui aussi à
+la copie, donc au nouveau Material.
 
 ## Riverpod 3 — deux pièges au câblage des seams
 

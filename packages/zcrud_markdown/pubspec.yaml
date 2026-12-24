@@ -32,7 +32,9 @@ dependencies:
   flutter:
     sdk: flutter
   # Stack de l'architecture (^11.5.x) — SEULE arête Quill du graphe (AD-1/AD-7).
-  flutter_quill: ^11.6.0
+  # Copie corrigée du dépôt (`third_party/flutter_quill/ZCRUD.md`) : la borne exige
+  # `+zcrud.1`, absente de pub.dev, pour qu'un hôte sans override échoue.
+  flutter_quill: ">=11.6.0+zcrud.1 <11.6.1"
   # E6-2 (AD-7) : libs de conversion Delta↔Markdown du `ZMarkdownCodec`.
   # ISOLÉES au SEUL pubspec zcrud_markdown (AD-1) — aucune ne fuit en signature
   # publique (types de conversion cantonnés à l'implémentation).
@@ -61,7 +63,9 @@ dependencies:
   # valeur de tranche (Delta JSON neutre). Absente de la fermeture de zcrud_core
   # (gate `math_lib_isolation_graph_test.dart`). Compat E1-4 : SDK `>=3.0.0 <4.0.0`
   # (satisfait par ^3.12.2) ; résolution workspace VERTE (`dart pub get --dry-run`).
-  flutter_math_fork: ^0.7.4
+  # Copie corrigée du dépôt (`third_party/flutter_math_fork/ZCRUD.md`) : la borne exige
+  # `+zcrud.1`, absente de pub.dev, pour qu'un hôte sans override échoue.
+  flutter_math_fork: ">=0.7.4+zcrud.1 <0.7.5"
   url_launcher: ^6.3.3
   zcrud_core: ^3.63.0
 

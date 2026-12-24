@@ -177,17 +177,9 @@ workspace:
   - packages/zcrud_html
   - packages/zcrud_media
   - packages/zcrud_field_extras
-  # AD-49 RÉVISÉ (2026-07-20) — `awesome_select` n'est PLUS un membre vendorisé
-  # du workspace. Le vendoring rendait `zcrud_select` inconsommable de
-  # l'extérieur : la contrainte hosted `^6.0.0` résolvait, chez une app tierce,
-  # vers la 6.0.0 de pub.dev — figée en Dart 2 (`sdk: <3.0.0`) — et faisait
-  # ÉCHOUER son `pub get`. Le fork (correctifs Dart 3 / Flutter M3 + bug amont
-  # `task = task`) est désormais publié sous
-  # https://github.com/zakarius-dev/awesome_select (MIT, © Akbar Pulatov) et
-  # référencé en dépendance git `ref: v6.1.0` par le SEUL `zcrud_select`.
-  # Monorepo et apps consommatrices résolvent ainsi EXACTEMENT le même code.
-  # Confinement toujours gardé par
-  # packages/zcrud_select/test/z_select_confinement_test.dart.
+  # AD-49 : les copies corrigées de paquets tiers vivent sous `third_party/`, hors
+  # de ce bloc et hors de la vue melos. Elles sont résolues par les
+  # `dependency_overrides` plus bas.
   # CHAT-4 : couture de MENU contextuel (`ZMenuRenderer`) — le déclencheur ET le
   # contenu sont découplés du socle ; repli SDK zéro-dépendance (AD-57).
   # Foyer NEUTRE et ATTEIGNABLE que `ZItemActionsMenu` (`zcrud_study`, satellite
@@ -233,14 +225,34 @@ dev_dependencies:
   # ne gagne `analyzer` (il reste confiné à `zcrud_generator`, seul autorisé).
   analyzer: ^14.8.0
 
-# `super_native_extensions` 0.9.1 (tiré par `super_drag_and_drop`, zcrud_dnd)
-# borne `device_info_plus` à `<12.0.0`, donc `win32` à 5, alors que `file_picker`
-# 12+ et `geolocator` 14.2 exigent `win32` 6. Il n'en lit que
-# `DeviceInfoPlugin().deviceInfo` et `AndroidDeviceInfo.version.sdkInt`,
-# inchangés en 13. Non transitif : un hôte dans le même cas le pose chez lui
-# (README de zcrud_dnd). À retirer quand la borne amont montera.
+# Copies corrigées de paquets tiers (AD-49). Chaque dossier porte un `ZCRUD.md` :
+# origine, modifications, condition de retrait. Leur version finit par
+# `+zcrud.N`, absente de pub.dev, et les paquets qui les emploient exigent cette
+# version : sans override, `pub get` échoue au lieu de retomber en silence sur
+# l'original. Les overrides n'étant pas transitifs, chaque application pose les
+# siens (docs/private-git-consumption.md). Accord versions/bornes/overrides
+# gardé par `gate:third-party`.
 dependency_overrides:
-  device_info_plus: ^13.3.0
+  awesome_select:
+    path: third_party/awesome_select
+  flutter_colorpicker:
+    path: third_party/flutter_colorpicker
+  flutter_math_fork:
+    path: third_party/flutter_math_fork
+  flutter_quill:
+    path: third_party/flutter_quill
+  get:
+    path: third_party/get
+  intl_phone_number_input:
+    path: third_party/intl_phone_number_input
+  irondash_engine_context:
+    path: third_party/irondash_engine_context
+  reorderable_grid_view:
+    path: third_party/reorderable_grid_view
+  super_native_extensions:
+    path: third_party/super_native_extensions
+  video_thumbnail:
+    path: third_party/video_thumbnail
 
 # Configuration melos (melos >= 6 / pub workspaces la lit depuis le root
 # pubspec.yaml). ⚠️ CE BLOC EST LA SOURCE DE VÉRITÉ DES SCRIPTS melos : le
@@ -315,6 +327,12 @@ melos:
     gate:reserved-keys:
       description: "Gate AD-19.1 (ES-1.4) : clés de sync réservées — volet (A) comportemental (tool/reserved_keys_gate) + volet (B) syntaxique + contrôle de couverture. PRÉSUPPOSE le codegen (lit les *.g.dart)."
       run: dart run scripts/ci/gate_reserved_keys.dart
+    gate:third-party:
+      description: "Gate AD-49 : accord des copies corrigées de `third_party/` (version `+zcrud.N`, borne exigée par les paquets, overrides, LICENSE, ZCRUD.md, recette de consommation)."
+      run: dart run scripts/ci/gate_third_party.dart
+    gate:material:
+      description: "Gate : l'ancien Material et l'ancien Cupertino de Flutter sont interdits dans les paquets, l'exemple, les outils et les copies tierces ; `material_ui` et `cupertino_ui` les remplacent."
+      run: dart run scripts/ci/gate_material.dart
     verify:serialization:
       description: "Slot E2-10/ES-3.5 (AD-10) : rétro-compat de sérialisation. SKIP BRUYANT tant qu'aucun test taggé `serialization-compat` n'existe ; ZCRUD_REQUIRE_SERIALIZATION_COMPAT=1 le transforme en ÉCHEC."
       run: dart run scripts/ci/verify_serialization.dart
@@ -331,6 +349,8 @@ melos:
         dart run scripts/ci/gate_codegen_distribution.dart && \
         dart run scripts/ci/gate_compat_resolution.dart && \
         dart run scripts/ci/gate_consumption_recipe.dart && \
+        dart run scripts/ci/gate_third_party.dart && \
+        dart run scripts/ci/gate_material.dart && \
         dart run scripts/ci/gate_web_determinism.dart && \
         dart run scripts/ci/gate_reserved_keys.dart && \
         ZCRUD_REQUIRE_SERIALIZATION_COMPAT=1 dart run scripts/ci/verify_serialization.dart

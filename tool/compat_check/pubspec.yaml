@@ -17,17 +17,10 @@
 # package vit hors des 14 membres pur-Dart et se résout via `flutter pub get`.
 #
 # VERSIONS RETENUES (source + justification détaillées dans README.md) :
-#   - flutter_quill: ^11.6.0  → aligné sur la résolution du workspace.
-#   - awesome_select: DÉP. GIT → AD-49 RÉVISÉ (2026-07-20). La contrainte hosted
-#                                `^6.0.0` prouvait la MAUVAISE chose : la 6.0.0 de
-#                                pub.dev est figée en Dart 2 (`sdk: '>=2.17.0
-#                                <3.0.0'`) et AUCUN consommateur Dart 3 ne peut
-#                                l'installer. Le gate validait donc une chaîne
-#                                inutilisable en pratique (FR-25 malhonnête).
-#                                On pointe désormais le fork RÉELLEMENT livré
-#                                (zakarius-dev/awesome_select v6.1.0, MIT © Akbar
-#                                Pulatov, correctifs Dart 3 / Flutter M3), c.-à-d.
-#                                exactement ce que `zcrud_select` déclare.
+#   - flutter_quill, awesome_select → copies corrigées du dépôt
+#                                (`third_party/`), avec la borne qu'exigent les
+#                                paquets qui les emploient : c'est ce qu'un hôte
+#                                résout réellement.
 #   - analyzer: ^14.8.0       → HAUT de la fenêtre de zcrud_generator (<15),
 #                                celui que résout aussi le workspace depuis
 #                                Flutter 3.50.
@@ -42,20 +35,25 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_quill: ^11.6.0
-  awesome_select:
-    git:
-      url: https://github.com/zakarius-dev/awesome_select.git
-      ref: v6.1.0
+  flutter_quill: ">=11.6.0+zcrud.1 <11.6.1"
+  awesome_select: ">=6.1.0+zcrud.1 <6.1.1"
   analyzer: ^14.8.0
 
 # Remédiation code-review E2-5 (M1) : le manifeste doit prouver la co-résolution
 # de la chaîne de codegen RÉELLEMENT utilisée par `packages/zcrud_generator`
 # (analyzer 14 + source_gen 4.3 + build 5 + build_runner), sous Dart ^3.12.2 et
-# co-résolue avec flutter_quill ^11.6 + awesome_select ^6. On matérialise donc le
+# co-résolue avec les copies de flutter_quill et d'awesome_select. On matérialise donc le
 # triplet pour que `gate:compat` le PROUVE (au lieu d'un simple claim README).
 dev_dependencies:
   build_runner: ^2.17.2
   build: ^5.0.0
   source_gen: ^4.3.1
   json_serializable: ^6.15.2
+
+dependency_overrides:
+  awesome_select:
+    path: ../../third_party/awesome_select
+  flutter_colorpicker:
+    path: ../../third_party/flutter_colorpicker
+  flutter_quill:
+    path: ../../third_party/flutter_quill

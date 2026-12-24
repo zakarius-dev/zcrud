@@ -55,7 +55,9 @@ dependencies:
   # `ZPluginFilePickSeam`).
   file_picker: ^13.6.3
   image_cropper: ^14.1.0
-  video_thumbnail: ^0.5.6
+  # Copie corrigée du dépôt (`third_party/video_thumbnail/ZCRUD.md`) : la borne exige
+  # `+zcrud.1`, absente de pub.dev, pour qu'un hôte sans override échoue.
+  video_thumbnail: ">=0.5.6+zcrud.1 <0.5.7"
   open_file: ^4.0.0
   dotted_border: ^3.1.0
 
