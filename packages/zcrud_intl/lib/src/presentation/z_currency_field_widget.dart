@@ -365,6 +365,7 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
           readOnly: readOnly,
           textAlign: TextAlign.start,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: zDecimalCommaFormatters(context),
           decoration: _subDecoration(
             theme,
             label(context, 'intl.currency.amount', fallback: 'Montant'),

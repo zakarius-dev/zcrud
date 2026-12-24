@@ -1336,6 +1336,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
           decimal: true,
           signed: true,
         ),
+        inputFormatters: zDecimalCommaFormatters(context),
         // `labelText` porte le libellé sémantique (rôle champ de saisie natif,
         // AD-13) — aucune Semantics redondante.
         decoration: InputDecoration(
@@ -1356,6 +1357,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
         readOnly: widget.ctx.field.readOnly,
         textAlign: TextAlign.start,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: zDecimalCommaFormatters(context),
         decoration: InputDecoration(
           labelText: label(context, 'geo.radius', fallback: 'Rayon (m)'),
           isDense: true,

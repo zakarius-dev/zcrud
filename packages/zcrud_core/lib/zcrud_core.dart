@@ -70,6 +70,7 @@ export 'src/presentation/edition/families/z_unsupported_field_widget.dart';
 // `ZCrossFieldValidator` (validation inter-champs `match`/`minKey`/`maxKey` en
 // closures capturant le controller).
 export 'src/presentation/edition/z_cross_field_validator.dart';
+export 'src/presentation/edition/z_decimal_comma.dart';
 export 'src/presentation/edition/z_derivation_engine.dart';
 export 'src/presentation/edition/z_discard_guard.dart';
 export 'src/presentation/edition/z_edition_field.dart';

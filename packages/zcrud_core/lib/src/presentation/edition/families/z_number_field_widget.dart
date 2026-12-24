@@ -31,6 +31,7 @@ import '../../../domain/edition/z_field_config.dart';
 import '../../../domain/edition/z_field_spec.dart';
 import '../../l10n/z_localizations.dart';
 import '../../theme/z_theme.dart';
+import '../z_decimal_comma.dart';
 import '../z_field_adornment_view.dart';
 
 /// Champ d'édition **numérique** (générique / entier / décimal).
@@ -101,10 +102,12 @@ class ZNumberFieldWidget extends StatelessWidget {
   }
 
   /// Formatters PURS filtrant la saisie non numérique : entiers →
-  /// chiffres seuls ; décimaux → chiffres + `.` + signe `-`.
-  List<TextInputFormatter> get _formatters => _isInteger
+  /// chiffres seuls ; décimaux → chiffres + `.` + signe `-`, la virgule
+  /// décimale valant le point.
+  List<TextInputFormatter> _formatters(BuildContext context) => _isInteger
       ? <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly]
       : <TextInputFormatter>[
+          ...zDecimalCommaFormatters(context),
           FilteringTextInputFormatter.allow(RegExp(r'[0-9.\-]')),
         ];
 
@@ -117,7 +120,7 @@ class ZNumberFieldWidget extends StatelessWidget {
       keyboardType: _isInteger
           ? const TextInputType.numberWithOptions(signed: true)
           : const TextInputType.numberWithOptions(signed: true, decimal: true),
-      inputFormatters: _formatters,
+      inputFormatters: _formatters(context),
       style: ZcrudTheme.of(context).inputTextStyle,
       autovalidateMode: autovalidateMode,
       validator: validator,
