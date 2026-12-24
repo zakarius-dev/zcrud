@@ -2,15 +2,19 @@
 // et assemble la sortie sous `website/static/api/<pkg>/` (servie en `/api`
 // par le site Docusaurus). Produit aussi `website/static/api/index.html` :
 // un index autonome, en français, sans dépendance externe, thème
-// clair/sombre via `prefers-color-scheme`, groupant les paquets par
-// capacité (même découpage que `docs/site/paquets/index.md`).
+// clair/sombre via `prefers-color-scheme`. Groupes et rôles sont LUS dans
+// `docs/site/paquets/index.md` : une seconde liste, tenue ici à la main,
+// avait dérivé (trois paquets absents, des rôles périmés).
 //
 // Usage :
-//   dart run scripts/doc/build_api_docs.dart
+//   dart run scripts/doc/build_api_docs.dart [--jobs=N]
 //
 // Comportement :
+//   - un paquet absent de cette page, ou une ligne qui ne vise aucun paquet,
+//     arrête le script AVANT toute génération (RC=2).
 //   - `dart doc` tourne pour CHAQUE paquet, dans son propre dossier (cwd),
 //     avec sortie directe sous `website/static/api/<pkg>` (pas de copie).
+//     `--jobs` paquets à la fois, 3 au plus par défaut.
 //   - Un échec sur un paquet est CONSIGNÉ et n'interrompt PAS la boucle
 //     (best-effort — un paquet en échec reste listé dans l'index, non
 //     cliquable, avec la mention « documentation indisponible »).
@@ -22,6 +26,7 @@
 // cf. CLAUDE.md) — cet index est donc reconstruit à chaque exécution à partir
 // des résultats RÉELS de la boucle courante, jamais d'une liste figée.
 import 'dart:io';
+import 'dart:math';
 
 void _info(String message) => stdout.writeln(message);
 
@@ -117,9 +122,8 @@ Future<_PackageResult> _buildPackageDoc(Directory pkgDir, Directory apiDir, Stri
 }
 
 // ---------------------------------------------------------------------------
-// Index HTML — mêmes 9 catégories et mêmes rôles en une ligne que la fiche
-// docs/site/paquets/index.md (source validée par la charte documentaire) ;
-// ce script n'écrit AUCUN fichier sous docs/site/ (interdiction du périmètre).
+// Index HTML — groupes et rôles de docs/site/paquets/index.md. Ce script lit
+// cette page et n'écrit AUCUN fichier sous docs/site/.
 // ---------------------------------------------------------------------------
 
 class _CatEntry {
@@ -134,139 +138,32 @@ class _Category {
   const _Category(this.title, this.entries);
 }
 
-const List<_Category> _categories = [
-  _Category('Cœur', [
-    _CatEntry(
-      'zcrud_core',
-      "Domaine pur et moteur d'édition Flutter-natif : ZFieldSpec, ports, thème, l10n, ZcrudScope.",
-    ),
-    _CatEntry('zcrud_annotations', 'Annotations @ZcrudModel/@ZcrudField/@ZcrudId, lues par le générateur.'),
-    _CatEntry(
-      'zcrud_generator',
-      "Générateur build_runner : (dé)sérialisation, ZFieldSpec[] et enregistrement au registre.",
-    ),
-  ]),
-  _Category('Bindings d\'état', [
-    _CatEntry('zcrud_riverpod', 'Binding état/injection Riverpod (optionnel) — cible lex_douane/IFFD.'),
-    _CatEntry('zcrud_get', 'Binding état/injection GetX + get_it (optionnel) — cible DODLP.'),
-    _CatEntry('zcrud_provider', "Binding état/injection provider (optionnel)."),
-  ]),
-  _Category('Liste & données', [
-    _CatEntry('zcrud_list', 'Backend de liste Syncfusion (SfDataGrid) derrière le port ZListRenderer du cœur.'),
-    _CatEntry('zcrud_firestore', 'Adaptateurs Firestore/Hive offline-first derrière les ports neutres du cœur.'),
-    _CatEntry(
-      'zcrud_select',
-      "Présentateur de sélection (page/dialogue/feuille) au-dessus d'un fork vendored d'awesome_select.",
-    ),
-  ]),
-  _Category('Rich-text', [
-    _CatEntry(
-      'zcrud_markdown',
-      'Édition/lecture Markdown riche (Quill) avec ZCodec pluggable et embeds LaTeX/tableaux.',
-    ),
-    _CatEntry(
-      'zcrud_html',
-      'Champ HTML riche via WebView à contrôleur isolé — exclusif de zcrud_markdown.',
-    ),
-  ]),
-  _Category('Étude', [
-    _CatEntry(
-      'zcrud_study',
-      "Orchestration de présentation des outils d'étude (sections paramétriques, layout sectionné).",
-    ),
-    _CatEntry(
-      'zcrud_study_kernel',
-      "Noyau bas niveau de l'étude : dossiers, hiérarchie à 2 niveaux, modes de révision, sélecteur de session.",
-    ),
-    _CatEntry(
-      'zcrud_session',
-      "Moteur de session (ZStudySessionEngine) : file SRS cyclique, écriture par seam reviewCard unique.",
-    ),
-    _CatEntry(
-      'zcrud_flashcard',
-      "Flashcards en répétition espacée : modèle, planificateur SuperMemo-2, dossiers/sessions, repository offline-first.",
-    ),
-    _CatEntry('zcrud_exam', 'Domaine des examens datés (rappels, calcul de proximité par horloge injectée).'),
-    _CatEntry('zcrud_mindmap', 'Cartes mentales : arbre immuable, vue à disposition automatique, éditeur en plan.'),
-    _CatEntry(
-      'zcrud_note',
-      "Domaine des notes intelligentes à contenu Delta typé, avec extension audio optionnelle.",
-    ),
-    _CatEntry(
-      'zcrud_document',
-      "Domaine des documents d'étude partageables et de leur état de lecture personnel.",
-    ),
-  ]),
-  _Category('Chat', [
-    _CatEntry('zcrud_chat', "Contrôleur de conversation Flutter-natif (tranches ValueListenable, flux reprenables)."),
-    _CatEntry(
-      'zcrud_chat_kernel',
-      "Noyau neutre de conversation IA (messages, blocs de contenu, sources, quotas).",
-    ),
-    _CatEntry('zcrud_chat_markdown', 'Rendu Markdown/LaTeX du chat, derrière le seam ZChatRenderer.'),
-    _CatEntry(
-      'zcrud_chat_material',
-      "Builders Material calqués sur la référence lex_douane pour le composeur et les réglages de chat.",
-    ),
-    _CatEntry(
-      'zcrud_chat_study',
-      "Pont chat → SRS : cartes générées depuis les conversations, pool d'étude dédupliqué.",
-    ),
-    _CatEntry(
-      'zcrud_chat_syncfusion',
-      "Coquille Syncfusion AI AssistView et normalisation de flux texte, derrière ZChatRenderer.",
-    ),
-  ]),
-  _Category('Champs spécialisés', [
-    _CatEntry('zcrud_geo', 'Champs géo (point/aire/cercle/tracé) avec adaptateur carte OpenStreetMap optionnel.'),
-    _CatEntry(
-      'zcrud_geo_location',
-      "Résolveur de position courante (geolocator) pour zcrud_geo, sans fuite de type SDK.",
-    ),
-    _CatEntry('zcrud_intl', 'Champs téléphone/pays/adresse avec métadonnées embarquées hors-ligne.'),
-    _CatEntry(
-      'zcrud_media',
-      "Champ média (dépôt/aperçu/vignette vidéo) au-dessus du port ZFilePicker du cœur.",
-    ),
-    _CatEntry('zcrud_field_extras', 'Champs spécialisés PIN / autocomplétion / tableau éditable / icône.'),
-  ]),
-  _Category('Export', [
-    _CatEntry('zcrud_export', 'Export tabulaire Excel/PDF (Syncfusion) derrière une API neutre en octets.'),
-    _CatEntry(
-      'zcrud_export_pdf',
-      "Export PDF (gabarits de flashcards et documents tabulaires), sans dépendance tableur.",
-    ),
-    _CatEntry(
-      'zcrud_export_ui',
-      "Destinations d'export plateforme : aperçu/impression/partage PDF et rastérisation LaTeX.",
-    ),
-  ]),
-  _Category('UI & navigation', [
-    _CatEntry(
-      'zcrud_ui_kit',
-      "Widgets d'état de contenu (vide/chargement/erreur) et boîte de dialogue de confirmation thémée.",
-    ),
-    _CatEntry('zcrud_responsive', 'Classes de largeur de fenêtre (Material 3) et valeurs par point de rupture.'),
-    _CatEntry(
-      'zcrud_menu',
-      "Menus contextuels découplés derrière un seam neutre, avec repli Material sans dépendance tierce.",
-    ),
-    _CatEntry(
-      'zcrud_navigation',
-      "Politique de présentation d'édition (page/feuille/dialogue) dérivée du point de rupture.",
-    ),
-    _CatEntry('zcrud_dnd', "Glisser-déposer natif opt-in (dépôts fichiers OS, échange inter-applications)."),
-    _CatEntry(
-      'zcrud_reorder',
-      "Backend de réordonnancement opt-in, avec repli zéro-dépendance si non installé.",
-    ),
-  ]),
-];
+final RegExp _headingRe = RegExp(r'^## (.+?)(?: \{#[^}]*\})?$');
+final RegExp _rowRe = RegExp(r'^\| \[`(zcrud_\w+)`\]\([^)]*\) \| (.+) \|$');
+
+/// Les groupes de la page « Catalogue des paquets », dans son ordre.
+List<_Category> _readCategories(File page) {
+  final categories = <_Category>[];
+  for (final line in page.readAsLinesSync()) {
+    final heading = _headingRe.firstMatch(line);
+    if (heading != null) categories.add(_Category(heading.group(1)!, <_CatEntry>[]));
+    final row = _rowRe.firstMatch(line);
+    if (row != null && categories.isNotEmpty) {
+      categories.last.entries.add(_CatEntry(row.group(1)!, row.group(2)!));
+    }
+  }
+  return [for (final c in categories) if (c.entries.isNotEmpty) c];
+}
+
+/// Le Markdown d'un rôle (gras et code seulement) en HTML.
+String _roleHtml(String role) => _escape(role)
+    .replaceAllMapped(RegExp(r'`([^`]+)`'), (m) => '<code>${m.group(1)}</code>')
+    .replaceAllMapped(RegExp(r'\*\*([^*]+)\*\*'), (m) => '<strong>${m.group(1)}</strong>');
 
 String _escape(String s) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-String _buildIndexHtml(List<_PackageResult> results) {
+String _buildIndexHtml(List<_Category> categories, List<_PackageResult> results) {
   final byName = {for (final r in results) r.name: r};
   final okCount = results.where((r) => r.ok).length;
 
@@ -374,7 +271,7 @@ footer a { color: var(--accent); }
   }
   buf.writeln('</div>');
 
-  for (final category in _categories) {
+  for (final category in categories) {
     buf.writeln('<section class="category">');
     buf.writeln('<h2>${_escape(category.title)}</h2>');
     buf.writeln('<ul class="pkg-list">');
@@ -391,7 +288,7 @@ footer a { color: var(--accent); }
         buf.writeln('<span class="badge ko">indisponible</span>');
       }
       buf.writeln('</div>');
-      buf.writeln('<p class="role">${_escape(entry.role)}</p>');
+      buf.writeln('<p class="role">${_roleHtml(entry.role)}</p>');
       buf.writeln('</li>');
     }
     buf.writeln('</ul>');
@@ -428,25 +325,49 @@ Future<void> main(List<String> args) async {
     exit(2);
   }
 
-  _info('[doc:api] génération de la référence d\'API pour ${packageDirs.length} paquets\n');
+  final names = {for (final d in packageDirs) d.path.split(Platform.pathSeparator).last};
+  final page = File('${repoRoot.path}/docs/site/paquets/index.md');
+  final categories = _readCategories(page);
+  final listed = [for (final c in categories) for (final e in c.entries) e.pkg];
+  final missing = names.difference(listed.toSet());
+  final unknown = listed.toSet().difference(names);
+  if (missing.isNotEmpty || unknown.isNotEmpty || listed.length != listed.toSet().length) {
+    stderr.writeln(
+      '[doc:api] ÉCHEC — ${page.path} ne liste pas exactement les paquets du dépôt.\n'
+      '  absents de la page : ${missing.join(', ')}\n'
+      '  sans paquet : ${unknown.join(', ')}',
+    );
+    exit(2);
+  }
+
+  final jobsArg = args.where((a) => a.startsWith('--jobs=')).firstOrNull;
+  final jobs = jobsArg == null
+      ? max(1, min(3, Platform.numberOfProcessors - 1))
+      : max(1, int.parse(jobsArg.substring('--jobs='.length)));
+
+  _info('[doc:api] génération de la référence d\'API pour ${packageDirs.length} paquets, $jobs à la fois\n');
 
   final results = <_PackageResult>[];
   final totalStopwatch = Stopwatch()..start();
 
-  for (var i = 0; i < packageDirs.length; i++) {
-    final dir = packageDirs[i];
-    final name = dir.path.split(Platform.pathSeparator).last;
-    final progress = '[${i + 1}/${packageDirs.length}]';
-    stdout.write('$progress $name... ');
-    final result = await _buildPackageDoc(dir, apiDir, name);
-    results.add(result);
-    if (result.ok) {
-      final warn = result.warnings != null ? ', ${result.warnings} avertissement(s)' : '';
-      _info('OK (${result.duration.inSeconds}s$warn)');
-    } else {
-      _info('ÉCHEC (${result.duration.inSeconds}s) — ${result.error}');
+  final queue = List<Directory>.of(packageDirs);
+  Future<void> worker() async {
+    while (queue.isNotEmpty) {
+      final dir = queue.removeAt(0);
+      final name = dir.path.split(Platform.pathSeparator).last;
+      final result = await _buildPackageDoc(dir, apiDir, name);
+      results.add(result);
+      final progress = '[${results.length}/${packageDirs.length}]';
+      if (result.ok) {
+        final warn = result.warnings != null ? ', ${result.warnings} avertissement(s)' : '';
+        _info('$progress $name... OK (${result.duration.inSeconds}s$warn)');
+      } else {
+        _info('$progress $name... ÉCHEC (${result.duration.inSeconds}s) — ${result.error}');
+      }
     }
   }
+
+  await Future.wait([for (var i = 0; i < jobs; i++) worker()]);
 
   totalStopwatch.stop();
 
@@ -463,7 +384,7 @@ Future<void> main(List<String> args) async {
   }
 
   final indexFile = File('${apiDir.path}/index.html');
-  indexFile.writeAsStringSync(_buildIndexHtml(results));
+  indexFile.writeAsStringSync(_buildIndexHtml(categories, results));
   _info('[doc:api] Index écrit : ${indexFile.path}');
 
   if (okCount == 0) {

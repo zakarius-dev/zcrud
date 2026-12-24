@@ -49,7 +49,7 @@ dev_dependencies:
 
 ```bash
 # Régénère les compagnons *.g.dart :
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 Excluez `**/*.g.dart` de l'analyse de votre application (`analyzer: exclude:` dans

@@ -1,6 +1,6 @@
 ---
 title: "Concept : architecture hexagonale"
-description: Couches domain/data/presentation, ports neutres, adaptateurs et carte des 41 paquets.
+description: Couches domain/data/presentation, ports neutres, adaptateurs et carte des 42 paquets.
 sidebar_position: 4
 ---
 
@@ -17,13 +17,13 @@ Chaque paquet organise son code sous `lib/src/` en (au plus) trois couches :
 
 | Couche | Contenu | Contrainte |
 |---|---|---|
-| `domain/` | Entités, ports abstraits, échecs (`ZFailure`), value objects | Dart **pur** — jamais `flutter:`, jamais un SDK backend |
+| `domain/` | Entités, ports abstraits, échecs (`ZFailure`), value objects | Jamais un SDK backend. Dart **pur** dans le cœur et les kernels ; un satellite visuel peut y employer un type Flutter |
 | `data/` | Adaptateurs concrets d'un port (Firestore, Hive, HTTP…) | Vit dans le paquet satellite, jamais dans le cœur |
-| `presentation/` | Widgets, contrôleurs Flutter (`ChangeNotifier`), rendu | Flutter autorisé, aucun gestionnaire d'état tiers |
+| `presentation/` | Widgets, contrôleurs Flutter (`ChangeNotifier`), rendu | Flutter autorisé, aucun gestionnaire d'état tiers hors des paquets de binding |
 
 Cette séparation est l'invariant [AD-14](invariants.md#ad-14) : la pureté du `domain/`
-est vérifiable mécaniquement (aucun import `flutter`/`cloud_firestore`/`hive` dans ces
-fichiers), alors que le paquet `zcrud_core` dans son ensemble **autorise** Flutter — le
+du cœur est vérifiable mécaniquement (aucun import `flutter`/`cloud_firestore`/`hive`
+dans ces fichiers), alors que le paquet `zcrud_core` dans son ensemble **autorise** Flutter — le
 moteur d'édition (`presentation/`) en a besoin.
 
 ## Les ports du domaine {#les-ports-du-domaine}
@@ -75,13 +75,13 @@ rend l'écriture inexprimable à la compilation, sans décorateur à écrire ni 
 
 `zcrud_firestore` fournit les implémentations concrètes des ports data : un
 `ZLocalStore` adossé à Hive (stockage JSON) et un `ZRemoteStore` adossé à Cloud
-Firestore. C'est le **seul** endroit du monorepo où `cloud_firestore` et `hive`
-apparaissent en dépendance directe d'un port du domaine. La traduction d'un
+Firestore. `hive` n'apparaît que là ; `cloud_firestore`, là et dans
+`zcrud_chat_firestore`, qui range le catalogue de routeurs du chat. La traduction d'un
 `ZDataRequest` en requête Firestore concrète (curseur `startAfter`, opérateurs de
 filtre) est un détail d'implémentation de cet adaptateur — le contrat neutre ne la
 décrit pas.
 
-Un consommateur qui n'importe pas `zcrud_firestore` n'a donc **aucune** dépendance
+Un consommateur qui n'importe aucun de ces deux paquets n'a donc **aucune** dépendance
 Firebase transitive : `zcrud_core` seul suffit pour écrire ses propres adaptateurs
 (un backend REST, Isar, Drift…) contre les mêmes ports.
 
@@ -98,16 +98,18 @@ temps :
 `zcrud_study_kernel` (dépend uniquement de `zcrud_core` et `zcrud_annotations`, plus
 `meta` pour un point d'extension `@protected`) porte le modèle d'étude ; `zcrud_study`
 (Flutter) l'assemble avec `zcrud_mindmap`, `zcrud_flashcard`, `zcrud_exam`,
-`zcrud_session` et `zcrud_responsive` pour livrer l'écran complet. De même,
+`zcrud_session`, `zcrud_menu`, `zcrud_ui_kit` et `zcrud_responsive` pour livrer
+l'écran complet. De même,
 `zcrud_chat_kernel` (Dart pur, dépendant uniquement de `zcrud_core`) porte le modèle
-de conversation ; `zcrud_chat` (Flutter) l'assemble avec les rendus riches
-(`zcrud_chat_markdown`, `zcrud_chat_material`, `zcrud_chat_study`,
-`zcrud_chat_syncfusion`) ; `zcrud_chat_firestore` persiste le catalogue de
+de conversation ; `zcrud_chat` (Flutter) l'affiche, et ne dépend d'aucun des rendus
+riches que vous lui ajoutez (`zcrud_chat_markdown`, `zcrud_chat_material`,
+`zcrud_chat_study`, `zcrud_chat_syncfusion`) ; `zcrud_chat_firestore` persiste le catalogue de
 routeurs du kernel sans que celui-ci n'en sache rien.
 
 Ce découpage a un effet concret : un consommateur qui n'a besoin que du modèle
 (migration de données, traitement serveur, test unitaire hors Flutter) importe le
-kernel seul et fait tourner sa suite sous `dart test`, sans jamais tirer Flutter.
+kernel seul et fait tourner sa suite sous `dart test`, sans importer Flutter. Le SDK
+Flutter reste nécessaire pour résoudre les dépendances : `zcrud_core` le déclare.
 
 ## `Either<ZFailure, T>` {#either-zfailure-t}
 
@@ -123,12 +125,14 @@ cœur :
 | `ZCacheFailure` | Échec du store local (lecture/écriture offline) |
 | `ZNotFoundFailure` | Entité introuvable (porte `id`/`entity` optionnels) |
 | `ZServerFailure` | Échec du store distant |
+| `ZQuotaExceededFailure` | Quota épuisé : réessayer ne sert à rien avant `retryAfter`, s'il est connu |
+| `ZUnsupportedOperationFailure` | Opération que l'implémentation ne prend pas en charge (nommée par `operation`) |
 
 Le traitement se fait par `fold`/`is`/`message`, jamais par un `switch` exhaustif sur
 `ZFailure` — l'exhaustivité compilateur est explicitement sacrifiée pour permettre
 l'extension inter-paquet.
 
-## La carte des 41 paquets {#la-carte-des-paquets}
+## La carte des 42 paquets {#la-carte-des-paquets}
 
 | Capacité | Paquets |
 |---|---|
@@ -140,20 +144,21 @@ l'extension inter-paquet.
 | **Chat** | `zcrud_chat` · `zcrud_chat_kernel` · `zcrud_chat_markdown` · `zcrud_chat_material` · `zcrud_chat_study` · `zcrud_chat_syncfusion` · `zcrud_chat_firestore` |
 | **Champs spécialisés** | `zcrud_geo` · `zcrud_geo_location` · `zcrud_intl` (téléphone/pays/devise) · `zcrud_media` · `zcrud_field_extras` |
 | **Export** | `zcrud_export` · `zcrud_export_pdf` · `zcrud_export_ui` |
-| **UI & navigation** | `zcrud_ui_kit` · `zcrud_responsive` · `zcrud_menu` · `zcrud_navigation` · `zcrud_screen` (écran CRUD assemblé) · `zcrud_dnd` · `zcrud_reorder` |
+| **UI & navigation** | `zcrud_ui_kit` · `zcrud_responsive` · `zcrud_menu` · `zcrud_navigation` · `zcrud_screen` (écran CRUD assemblé) · `zcrud_dnd` · `zcrud_reorder` · `zcrud_themes` (thèmes nommés) |
 
-Chaque paquet expose son API par un barrel unique (`lib/<pkg>.dart`) ; le code sous
-`lib/src/` n'est pas un contrat et peut changer sans préavis.
+Chaque paquet expose son API par un barrel (`lib/<pkg>.dart`) ; `zcrud_core` offre aussi
+`domain.dart` et `edition.dart`, sans Flutter. Le code sous `lib/src/` n'est pas un
+contrat et peut changer sans préavis.
 
 ## Le graphe acyclique vérifié par gate {#le-graphe-acyclique-verifie-par-gate}
 
 L'invariant [AD-1](invariants.md#ad-1) — `zcrud_core` en puits du graphe, aucune
-dépendance circulaire — n'est pas qu'une convention : un gate de CI construit le
+dépendance circulaire — n'est pas qu'une convention : un gate de `melos run verify` construit le
 graphe d'adjacence à partir de tous les `pubspec.yaml` (dépendances directes,
 dev-dépendances et `dependency_overrides`), prouve son acyclicité par un tri
 topologique et vérifie que le degré sortant de `zcrud_core` vers un autre paquet
 `zcrud_*` est nul. Toute arête qui romprait l'acyclicité — y compris une dépendance
-de développement ou un override temporaire — fait échouer le gate avant merge.
+de développement ou un override temporaire — fait échouer le gate.
 
 ## Voir aussi
 

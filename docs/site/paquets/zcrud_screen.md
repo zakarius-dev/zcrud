@@ -31,10 +31,11 @@ erreur du listing restent ceux de `DynamicList` (aucun état doublé).
   le câblage écran par écran.
 - Pour les variantes en consultation, **par déclaration** :
   `mode: ZScreenMode.details`, `canCreate: false`,
-  `trash: ZTrashMode.none`, ou une source `ZCrudSource.items(rows)` sans
-  rappels d'écriture.
+  `trash: ZTrashMode.none`, une source `ZCrudSource.items(rows)` sans rappels
+  d'écriture, ou `ZCrudSource.readOnlyRepository(repo)` quand un tiers écrit la
+  donnée (aucun geste d'écriture, quelle que soit l'ACL).
 - En cohabitation avec un chemin de données hôte (`ZCrudSource.items` +
-  rappels `onSave`/`onSoftDelete`/`onRestore`).
+  rappels `onSave`/`onSoftDelete`/`onRestore`/`onPurge`).
 
 ## Quand ne pas l'utiliser
 
@@ -67,8 +68,8 @@ l'assemblage, c'est le prix de ce qu'il ne peut plus dériver.
 
 | Condition | Ce qui est dérivé | Si elle n'est pas remplie |
 |---|---|---|
-| Le modèle est **enregistré au registre** (`@ZcrudModel` + registrar appelé au bootstrap) | champs de liste et de formulaire, projection en cellules, reconstruction d'entité | déclarer `listFields`/`formFields`, `cellsOf` à la main |
-| La source est un **`ZRepository`** | lecture paginée, recherche, corbeille, observation des mutations | `ZCrudSource.items` + les rappels d'écriture correspondants |
+| Le modèle est **enregistré au registre** (`@ZcrudModel` + registrar appelé au bootstrap) | champs de liste et de formulaire, projection en cellules, reconstruction d'entité | déclarer `listFields` et `cellsOf`, et fournir un `editionBuilder` : sans registre, l'écran ne sait pas reconstruire l'entité saisie |
+| La source est un **`ZRepository`** | lecture, tri, recherche, corbeille, observation des mutations | `ZCrudSource.items` + les rappels d'écriture correspondants |
 | Les lignes sont rendues par la **tuile générique** | l'affichage d'une ligne | un `itemBuilder` — c'est-à-dire tout le code de votre carte métier |
 
 Deux conséquences à connaître avant de compter les lignes gagnées :
@@ -76,11 +77,12 @@ Deux conséquences à connaître avant de compter les lignes gagnées :
 - une **carte métier** reste du code de l'application ; sur un écran à carte,
   l'assemblage n'apporte pas la brièveté mais le **cycle** (édition, corbeille,
   recherche, gouvernance, notifications) qu'il n'y a plus à recoudre ;
-- le layout par défaut délègue à un **backend de rendu** que le cœur
-  n'embarque pas : sans renderer injecté
+- sans `layout`, l'écran rend une **liste verticale**, sans backend à fournir.
+  La **grille de données** (`layout: const ZListDataGridLayout()`) passe par un
+  backend de rendu que le cœur n'embarque pas : injectez-le une fois
   (`ZcrudScope(listRenderer: const ZSfDataGridRenderer())`, paquet
-  [zcrud_list](zcrud_list.md)), l'écran lève une `ZScopeError` explicite au
-  premier rendu de la liste.
+  [zcrud_list](zcrud_list.md)). Sans lui, la liste lève une `ZScopeError`
+  explicite au premier rendu de ses lignes.
 
 ## Autorisation : refus par défaut
 
@@ -90,6 +92,10 @@ il rend un état « accès refusé », sans bouton ni recherche, et **n'interrog
 pas le dépôt**. L'ouverture totale reste possible, mais **déclarée** :
 `ZCrudScreen(acl: const ZAllowAllAcl())`. Le paramètre de l'écran l'emporte sur
 le scope ([invariant AD-16](../concepts/invariants.md#ad-16)).
+
+`ZCrudScreen(acl:)` ne gouverne que l'écran : les sous-listes de son formulaire
+lisent l'ACL du `ZcrudScope`. `collectionId` est la clé remise à l'ACL ; elle ne
+change pas l'endroit où le dépôt écrit.
 
 ## Modes d'écran et fiche de détail
 
@@ -111,12 +117,32 @@ aucune route n'est fermée ni rouverte, l'état du formulaire de l'application
 survit, seul le titre change. Un formulaire applicatif lit
 `ZCrudEditionScope.readOnlyOf(context)` pour se rendre lui-même en lecture.
 
+## Enregistrer et fermer : ce que le formulaire dérivé ne fait pas {#formulaire-derive}
+
+Le formulaire dérivé du registre couvre le cas simple. Deux protections restent
+à la charge de l'application :
+
+- **Il n'exécute pas les validateurs au moment d'enregistrer.** Un message
+  d'erreur s'affiche sous un champ que l'usager a touché, mais « Enregistrer »
+  écrit la saisie sans la vérifier, champ requis vide compris. Seule une saisie
+  illisible, comme « 1.2.3 » dans un nombre, l'arrête.
+- **Il se ferme sans question.** « Annuler », le retour, un appui sur le voile
+  ou un glissement de la feuille abandonnent la saisie en cours.
+
+Un `editionBuilder` apporte les deux : `ZEditionSubmitController` valide tous les
+champs visibles, affiche les erreurs et n'enregistre qu'une saisie valide ;
+`ZDiscardChangesGuard`, branché sur `hasUnsavedChanges`, demande confirmation
+avant de fermer. La recette complète est dans le
+[cookbook](../guides/cookbook.md#formulaire-valide). Pour une seule règle métier,
+une exception levée dans `beforeSubmit` suffit.
+
 ## Retoucher les valeurs avant l'enregistrement {#before-submit}
 
-Le formulaire dérivé valide la saisie, puis la **reconstruit en entité** par le
-registre. `beforeSubmit` est le seul point où l'application s'intercale entre
-ces deux moments — pour y verser un état qu'aucun champ ne porte (droits,
-pièces jointes, horodatage métier) sans redéclarer un formulaire complet.
+Le formulaire dérivé normalise la saisie (types convertis, dates en ISO-8601),
+puis la **reconstruit en entité** par le registre. `beforeSubmit` est le seul
+point où l'application s'intercale entre ces deux moments — pour y verser un état
+qu'aucun champ ne porte (droits, pièces jointes, horodatage métier) sans
+redéclarer un formulaire complet.
 
 ```dart
 ZCrudScreen<Dossier>(
@@ -145,7 +171,11 @@ ZCrudScreen<Dossier>(
   d'enregistrement : ce qu'on y recopie est persisté avec l'entité.
 - **Une exception échoue proprement** : l'enregistrement emprunte le canal
   d'échec de la surface — message affiché dans le formulaire, **aucune
-  écriture** — et ne remonte jamais à l'appelant.
+  écriture** — et ne remonte jamais à l'appelant. Le texte affiché est le
+  `toString()` de l'objet levé : levez un type dont `toString()` est votre
+  message.
+- **Un champ fichier dit ce qu'il a perdu** : `values[zRemovedFilesKey('photos')]`
+  liste les fichiers que l'usager a retirés du champ `photos`.
 - **Sans crochet, le chemin est strictement inchangé** : c'est la même instance
   de map qui poursuit sa route.
 - **Sans effet sous `editionBuilder`** : un formulaire applicatif maîtrise déjà
@@ -167,7 +197,12 @@ déclare les actions de ligne propres à la vue corbeille — `rowActions` ne
 s'applique qu'à la vue vivante. `trashCount` (`ValueListenable<int>?`) affiche
 une pastille de comptage sur le bouton d'accès, et
 `ZTrashPolicy(visibleWhenEmpty: false)` évite un bouton qui mène à une
-corbeille vide.
+corbeille vide. Sur une source `items` qui déclare `isDeleted`, l'écran compte
+seul.
+
+L'accès à la corbeille est offert à qui peut y agir : restaurer ou supprimer
+définitivement. `ZTrashPolicy(viewAccess:)` remplace ce critère d'entrée, sans
+ouvrir aucun geste.
 
 ## Gouvernance par ligne
 
@@ -205,16 +240,47 @@ champs `searchable`. `ZListQueryPolicy.legacySearch()` réunit les réglages d'u
 recherche large : toutes les colonnes, sans accents ni espaces, dans le texte
 affiché.
 
+Sur un dépôt, trois réglages coûtent la lecture du jeu entier : `itemFilter`
+(prédicat Dart sur l'entité) et `baseFilterGroups` (« cette valeur **ou** un champ
+jamais renseigné ») à chaque requête, `legacySearch()` tant qu'un terme est saisi.
+Un dépôt qui déclare `ZDelegatesSearch`, comme ceux de
+[zcrud_firestore](zcrud_firestore.md), lit aussi son jeu entier pendant une
+recherche. Réservez ces voies aux listes qui tiennent en mémoire.
+
+**Une taille de page borne la liste.** Sur un dépôt, avec `pageSize`, l'écran
+affiche la première page et n'en charge pas d'autre ; sans elle, il lit tout le jeu
+filtré. Pour une liste qui charge la suite, descendez à `DynamicList` et
+`ZListController.loadMore()`
+([recette](../guides/cookbook.md#liste-recherche-tri)).
+
 `mutationScope` (`ZListMutationScope`) fixe ce que la liste **écoute** pour se
 relire : par défaut, sa propre requête ; `collection` l'étend à toute la
 collection, `none` la coupe. Avec une taille de page, l'écoute par défaut ne
-couvre que la première.
+couvre que la première. Une relecture garde les lignes affichées jusqu'à
+l'arrivée des nouvelles.
+
+**Ce que l'écoute attend du dépôt** : `watch` remet l'état courant à chaque abonné,
+dès l'abonnement, liste vide comprise. La liste ignore cette première émission et
+se relit à chacune des suivantes. Un dépôt qui n'émet rien à l'abonnement voit donc
+sa première écriture passer inaperçue. Sur un flux de diffusion :
+
+```dart
+@override
+Stream<List<Dossier>> watch(ZDataRequest request) =>
+    Stream<List<Dossier>>.multi((out) {
+      out.add(_select(request)); // l'état courant, pour CET abonné
+      final sub = _changes.stream.listen((_) => out.add(_select(request)));
+      out.onCancel = sub.cancel;
+    });
+```
 
 Sur la grille de données, un clic d'**en-tête** trie la colonne, là où le socle
 ordonne lui-même la liste : voie `items`, ou dépôt lu en entier.
 `headerSort` (`ZHeaderSortMode`) l'étend à tous les listings (`always`, index à
 la charge de l'application) ou le retire (`never`). Une colonne qui affiche un
-libellé se trie sur une autre cellule par `ZColumnOverride(sortField:)`.
+libellé se trie sur une autre cellule par `ZColumnOverride(sortField:)`. Un tri
+**par défaut** ordonne la liste sans flèche dans l'en-tête : la flèche signale un
+tri demandé par l'usager.
 
 En mode **onglets** (`tabs`, `ZListTab`), un onglet porte son filtre de
 catégorie, ses **droits** (`acl`), ses **intitulés de formulaire** (`titles`) et
@@ -223,6 +289,11 @@ son **compteur** (`countOf`), appliqués à l'onglet actif. La cascade
 un geste refusé plus haut. La politique de requête reste lisible par les pages
 via `ZListQueryPolicy.of(context)`, et se compose avec le filtre de catégorie
 — jamais à sa place.
+
+Un onglet a deux formes. **Assemblé** (sans `builder`), il partage le schéma, les
+tuiles, les actions de ligne et la recherche de l'écran. **À builder**, il rend
+votre widget : l'écran n'y accroche ni action ni recherche. Un seul onglet à
+builder retire à toute la barre la recherche partagée et la corbeille par onglet.
 
 Depuis n'importe quelle vue posée sous l'écran,
 `ZCrudScreenScope.maybeOf(context)` donne accès à `sortBy` et `filterBy` : un
@@ -279,6 +350,9 @@ toute écriture**. Un lot partiellement en échec le dit — succès, échecs,
 est remis à l'application par `ZSelectionPolicy.onReport`. `batchActions`
 ajoute les actions de masse de l'application après les actions assemblées.
 
+La sélection porte sur la liste que l'écran possède : elle n'est pas offerte
+quand il rend des onglets.
+
 ## Export du listing
 
 `export` (`ZExportPolicy`) offre l'export de la liste : un format déclaré = une
@@ -305,17 +379,31 @@ cases à cocher, boutons — n'entrent jamais dans le fichier. Une sélection en
 cours restreint l'export aux seuls éléments cochés. Le fichier va où
 l'application décide (`onExported` reçoit octets, nom suggéré et type MIME).
 Les exporteurs concrets vivent dans [zcrud_export](zcrud_export.md) (CSV,
-Excel) et [zcrud_export_pdf](zcrud_export_pdf.md) (PDF).
+Excel) et [zcrud_export_pdf](zcrud_export_pdf.md) (PDF). L'export est gouverné par
+la permission `ZCrudAction.view`.
 
 ## Menus, appui long et coloration
 
-Les actions de ligne se rendent en boutons ou en menu
-(`rowActionsPresentation`, `inlineActionLimit`). L'appui long étant réclamé par
-plusieurs fonctions, son propriétaire se **déclare** une fois pour l'écran —
-`longPressOwner` (`ZRowLongPressOwner`) : menu contextuel (défaut), ouverture
-de la **sélection multiple**, ou copie de cellule du backend de rendu. Un choix
-unique et déclaré, plutôt que trois réglages qui permettraient d'en désigner
-deux à la fois.
+Les actions de ligne se rendent en boutons ou en menu, selon
+`rowActionsPresentation` :
+
+| Valeur | Rendu |
+|---|---|
+| `inline` (défaut) | un bouton par action |
+| `menu` | un déclencheur de menu par ligne, à la place des boutons |
+| `contextMenu` | le déclencheur, plus le clic droit et l'appui long |
+| `auto` | des boutons jusqu'à `inlineActionLimit` actions (2 par défaut), le déclencheur au-delà ; le geste contextuel dans les deux cas |
+
+Sur la grille de données, le déclencheur prend place dans la cellule d'actions et
+le geste contextuel n'est pas posé. Une vue `ZListCustomLayout` ne reçoit aucune
+action. Dans votre propre tuile, `ZRowActionsTrigger` rend le même déclencheur et
+`ZRowActionsMenu` y ajoute les gestes.
+
+L'appui long étant réclamé par plusieurs fonctions, son propriétaire se
+**déclare** une fois pour l'écran — `longPressOwner` (`ZRowLongPressOwner`) : menu
+contextuel (défaut), ouverture de la **sélection multiple**, ou copie de cellule du
+backend de rendu. Un choix unique et déclaré, plutôt que trois réglages qui
+permettraient d'en désigner deux à la fois. Le clic droit reste au menu.
 
 `rowColor` teinte les lignes selon un état métier, dans une vue à tuiles comme
 en tableau, la décision se prenant sur l'**entité typée** — jamais sur une
@@ -375,8 +463,7 @@ réimplémenté ici).
 La règle de la corbeille est **figée et gardée** : sortir de la corbeille prime
 sur changer de module. L'état **« accès refusé » porte lui aussi le tiroir** —
 c'est l'écran où la navigation manque le plus, l'usager n'y ayant ni contenu ni
-sortie. Sans `drawer`/`endDrawer` déclarés, le rendu est strictement celui
-d'avant leur introduction : aucun tiroir, aucun bouton.
+sortie. Sans `drawer`/`endDrawer` déclarés : aucun tiroir, aucun bouton.
 
 ## Journal d'une entité {#journal}
 
@@ -443,7 +530,7 @@ lui-même l'état courant projeté.
 | Type | Rôle |
 |---|---|
 | `ZCrudScreen<T>` | Écran CRUD assemblé et déclaratif. |
-| `ZCrudSource<T>` | Source déclarative : `.repository(…)` ou `.items(…)` (avec `onSave`/`onSoftDelete`/`onRestore`/`onPurge`). |
+| `ZCrudSource<T>` | Source déclarative : `.repository(…)`, `.readOnlyRepository(…)` ou `.items(…)` (avec `onSave`/`onSoftDelete`/`onRestore`/`onPurge`). |
 | `ZScreenMode` | Portée de l'écran : `full` / `details` / `locked`. |
 | `ZTrashMode` / `ZTrashPolicy` | Existence de la corbeille / gestes qu'elle offre. |
 | `ZListQueryPolicy` | Tri, filtres permanents, pagination, sémantique de recherche et périmètre d'écoute du listing. |
@@ -452,6 +539,8 @@ lui-même l'état courant projeté.
 | `ZAppBarActionsBuilder` / `ZAppBarActionsContext` | Actions d'app-bar dépendantes de l'état, rendues en données (`ZAppBarAction`). Exclusif avec `actions`. |
 | `ZRowAclResolver<T>` / `ZRowPermissions` | Droits effectifs d'une ligne, en intersection avec l'ACL de l'écran. |
 | `ZEntityHistorySource<T>` / `ZHistoryEntry` | Port de lecture du journal d'une entité et ses entrées. Ordre **antichronologique à la charge de l'hôte** — le socle ne trie pas. |
+| `ZRowActionsPresentation` / `ZRowLongPressOwner` | Rendu des actions de ligne / propriétaire de l'appui long. |
+| `ZRowActionsTrigger` / `ZRowActionsMenu` | Déclencheur de menu et gestes contextuels, à poser dans une tuile de l'application. |
 | `ZSelectionPolicy` | Sélection multiple et barre d'actions de masse. |
 | `ZExportPolicy` | Formats d'export offerts et remise du fichier à l'application. |
 | `ZRowTint` | Teinte d'une ligne, doublée d'un libellé annoncé. |
@@ -459,7 +548,9 @@ lui-même l'état courant projeté.
 | `ZCrudScreenScope` / `ZCrudScreenActions` | Accès, depuis une tuile, au cycle d'édition et de consultation **de l'écran**. |
 | `ZCrudEditionScope` | Transport de la lecture seule et du retour vers l'édition jusqu'au formulaire applicatif. |
 | `ZCrudEditionBuilder<T>` | Formulaire applicatif, voie d'échappement de l'édition dérivée. |
-| `ZCrudBeforeSubmit<T>` | Transformation de la map validée, entre validation et reconstruction en entité — création, édition et duplication. |
+| `ZCrudBeforeSubmit<T>` | Transformation de la map normalisée, avant reconstruction en entité — création, édition et duplication. |
+| `presentFormEdition` | Présente un formulaire hors de tout écran CRUD, le valide et rend ses valeurs, ou `null` à l'abandon. |
+| `ZFormOnly` / `ZFormOnlyController` | Le formulaire seul, dans votre page, et son pilotage : `validate()`, `submit()`, `hasUnsavedChanges`. |
 | `ZCrudItemBuilder<T>` | Tuile de liste (reçoit l'entité `T`), voie d'échappement du rendu par défaut. |
 
 ## Cas limites
@@ -478,9 +569,22 @@ lui-même l'état courant projeté.
 - **Le champ « widget libre » n'est pas dispensé.** Un widget hôte servi par le
   `ZWidgetRegistry` dessine ses propres contrôles : le socle lui transmet bien
   `ctx.field.readOnly`, mais c'est au widget de l'honorer, sinon la fiche
-  « lecture seule » reste cliquable. Le registre doit par ailleurs être posé
-  **au-dessus du `Navigator`** pour servir une surface présentée en route, et
-  un champ vide n'apparaît en lecture que s'il déclare `showIfNull: true`.
+  « lecture seule » reste cliquable.
+- **Un champ vide disparaît de la fiche.** En lecture, il n'apparaît que s'il
+  déclare `showIfNull: true`.
+- **La page pleine est nue.** Une fenêtre d'au moins 840 dp avec
+  `formWeight: ZFormWeight.heavy` ouvre le formulaire en page pleine. Cette route
+  n'apporte ni `Scaffold` ni `Material` : fournissez un `editionBuilder` qui rend
+  son `Scaffold`. Elle ne reprend pas non plus le `ZcrudScope` posé sur l'écran, là
+  où la feuille et le dialogue le reprennent. Posez le scope au-dessus du
+  `Navigator` : autour de `MaterialApp`, ou dans son `builder` ; sinon le
+  formulaire s'ouvre sans registre de widgets, sans vos libellés et avec l'ACL
+  refusante.
+- **`emptyStateBuilder` parle d'une source vide**, pas d'une recherche sans
+  résultat, qui garde son propre état.
+- **Le `MaterialApp` attendu est celui de `package:material_ui`.** Sous celui de
+  `package:flutter/material.dart`, les widgets de zcrud ne trouvent ni thème, ni
+  localisations, et lèvent.
 
 ## Voir aussi
 

@@ -1,6 +1,6 @@
 ---
 title: zcrud_list
-description: Backend de rendu Syncfusion SfDataGrid du port ZListRenderer, seule arête Syncfusion du graphe.
+description: Backend de rendu Syncfusion SfDataGrid du port ZListRenderer de zcrud_core.
 ---
 
 # zcrud_list
@@ -14,8 +14,9 @@ grille `SfDataGrid` — sans barre d'application, sans recherche, sans
 navigation vers l'édition. Pour un écran CRUD complet et assemblé, voir
 [zcrud_screen](zcrud_screen.md), derrière lequel ce renderer s'injecte.
 
-C'est la seule arête Syncfusion du graphe zcrud pour la liste : un
-consommateur qui ne l'importe pas ne tire aucune dépendance Syncfusion.
+C'est la seule arête Syncfusion du graphe zcrud pour la liste. Trois autres
+paquets tirent Syncfusion pour un autre usage : `zcrud_export`,
+`zcrud_export_pdf` et `zcrud_chat_syncfusion`.
 
 ## Quand l'utiliser
 

@@ -108,13 +108,13 @@ export default function Home() {
         </section>
         <section className={styles.ecosystem}>
           <div className="container">
-            <Heading as="h2">39 paquets, un seul socle</Heading>
+            <Heading as="h2">42 paquets, un seul socle</Heading>
             <p>
               Le graphe de dépendances est acyclique et vérifié : formulaires,
               listes, Markdown riche, géolocalisation, téléphone/pays,
               flashcards, mindmaps, chat, export PDF/Excel, synchronisation
-              Firestore offline-first — vous n'embarquez que ce que vous
-              importez.
+              Firestore offline-first. Vous n'embarquez que les paquets que
+              vous déclarez et ceux dont ils dépendent.
             </p>
             <div className={styles.buttons}>
               <Link className="button button--secondary button--lg" to="/docs/demarrage-rapide">

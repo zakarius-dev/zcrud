@@ -17,6 +17,10 @@ deçà — un critère mesuré, jamais un détecteur de plateforme. Les formes f
 référence est entièrement personnalisable via une chaîne
 paramètre/jeton/référence.
 
+Déclarez aussi dans `dependency_overrides` la copie corrigée d'`awesome_select`
+([copies tierces](https://github.com/zakarius-dev/zcrud/blob/main/docs/private-git-consumption.md#copies-tierces)) : sans
+elle, `pub get` échoue.
+
 ## Quand l'utiliser
 
 - Pour un rendu de sélection riche (modal, recherche) sur les champs de type
@@ -69,12 +73,12 @@ de clé d'icône, ni la normalisation de contraste, ni la gouvernance des jetons
 de pastille. L'ornement lui arrive **déjà teinté** — elle ne le recolore jamais.
 
 - **Opt-in strict, dans les deux directions.** Sans résolveur de teinte et sans
-  jetons, c'est l'icône nue d'avant ; sans ornement `leading`, le slot est
+  jetons, l'icône reste nue ; sans ornement `leading`, le slot est
   **absent** de l'arbre, pas vide.
 - **Le slot est rendu non contraint**, si bien que la pastille prend sa taille
   intrinsèque (glyphe + retraits) au lieu de s'étendre à toute la largeur de la
   tuile.
-- **Aucun signal existant n'est écrasé** : le sous-titre (valeur, puces, mention
+- **Aucun signal existant n'est écrasé** : le sous-titre (valeur, étiquettes, mention
   d'indisponibilité), le texte d'attente d'un chargement et la disparition de la
   tuile en lecture seule vide restent ce qu'ils étaient — `leading` est un slot
   indépendant.

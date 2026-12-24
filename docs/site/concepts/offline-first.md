@@ -40,7 +40,7 @@ propagation par lot (`applyMergedAll`) est **bornée** — la limite (≤ 450 é
 sûre sous le plafond Firestore de 500) est un détail d'adaptateur et ne vit **jamais**
 dans ce port neutre.
 
-## Le dépôt qui compose : local d'abord, distant en fire-and-forget
+## Le dépôt qui compose : local d'abord, distant en fire-and-forget {#un-store-par-compte}
 
 Le sur-port `ZSyncableRepository<T>` (`zcrud_core`) ajoute une seule méthode,
 `sync()`, à un `ZRepository<T>` classique. `ZOfflineFirstRepository<T>`
@@ -52,7 +52,7 @@ Le sur-port `ZSyncableRepository<T>` (`zcrud_core`) ajoute une seule méthode,
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_firestore/zcrud_firestore.dart';
 
-class InventoryItem implements ZEntity {
+class InventoryItem extends ZEntity {
   const InventoryItem({required this.itemId, required this.label});
 
   @override
@@ -67,19 +67,32 @@ class InventoryItem implements ZEntity {
       );
 
   Map<String, dynamic> toMap() => <String, dynamic>{'id': itemId, 'label': label};
+
+  @override
+  bool operator ==(Object other) =>
+      other is InventoryItem && other.itemId == itemId && other.label == label;
+
+  @override
+  int get hashCode => Object.hash(itemId, label);
 }
 
 Future<ZOfflineFirstRepository<InventoryItem>> buildInventoryRepository(
   ZRemoteStore<InventoryItem> remote,
+  String uid,
 ) async {
   final local = await HiveZLocalStore.openBox<InventoryItem>(
     kind: 'inventoryItem',
+    scope: uid,
     fromMap: InventoryItem.fromMap,
     toMap: (item) => item.toMap(),
   );
   return ZOfflineFirstRepository<InventoryItem>(local: local, remote: remote);
 }
 ```
+
+`scope` donne une box à chaque compte ; sans lui, tous les comptes de l'appareil
+partagent la même. Quand le compte n'est pas encore connu, ou change en cours de
+route, `ZDeferredScopedLocalStore` ouvre la box au premier usage et suit le compte.
 
 Une fois composé, le dépôt lit **exclusivement** le local (`watchAll`/`getAll`/
 `getById` délèguent tous à `ZLocalStore`, jamais au distant) et écrit **local
@@ -98,7 +111,8 @@ lue — qui décide, pour un `id` donné, quel côté doit gagner :
   le plus ancien) ;
 - égalité stricte de `updatedAt` (y compris deux `null`) → **le local fait foi** :
   aucune écriture si les états sont déjà identiques, sinon le local réaligne le
-  distant.
+  distant. Les entités se comparent par `==` : le code généré ne l'écrit pas, et
+  sans lui chaque `sync()` renvoie tout le contenu local.
 
 Ce merge s'applique aussi aux tombstones : un `ZSyncEntry` porte l'entité **et**
 son état de soft-delete, donc une suppression se propage exactement comme une
@@ -113,7 +127,7 @@ snake_case :
 
 | Clé persistée | Rôle |
 |---|---|
-| `updated_at` | horodatage Last-Write-Wins (ISO-8601, jamais un `Timestamp`) |
+| `updated_at` | horodatage Last-Write-Wins, lu en ISO-8601 |
 | `is_deleted` | drapeau de soft-delete — jamais de purge physique par défaut |
 
 `ZSyncMeta.reservedKeys` est la **définition machine** de ces deux clés : une
@@ -193,13 +207,13 @@ Future<void> submitReview(
 
 `reviewCard` est la **seule** méthode publique qui fait progresser un état SRS —
 elle délègue exactement à `scheduler.apply` (par défaut `ZSm2Scheduler`,
-l'algorithme SuperMemo-2). `initRepetition`/`resetRepetition` sont les deux
-seules autres écritures SRS autorisées, et elles n'appellent **jamais**
-`scheduler.apply` : `initRepetition` crée un état neuf via `scheduler.initial`
-uniquement s'il est absent (idempotent — un double-appel ne détruit pas
-l'historique), `resetRepetition` réinitialise **inconditionnellement**. Aucune
-de ces trois méthodes ne touche jamais le port carte : la carte et son SRS
-progressent par deux voies d'écriture strictement disjointes.
+l'algorithme SuperMemo-2). `initRepetition` et `resetRepetition` écrivent aussi
+l'état SRS, sans **jamais** appeler `scheduler.apply` : `initRepetition` crée un
+état neuf via `scheduler.initial` uniquement s'il est absent (idempotent — un
+double-appel ne détruit pas l'historique), `resetRepetition` réinitialise
+**inconditionnellement**. Aucune de ces trois méthodes ne touche le port carte.
+`moveCard`, elle, déplace la carte et recopie le nouveau dossier dans l'état SRS,
+sans changer l'échéance.
 
 Le planificateur lui-même est **remplaçable** : `ZSrsScheduler` est une
 interface pure et sans état (`apply`/`simulate`/`initial`), jamais scellée —

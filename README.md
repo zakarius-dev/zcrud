@@ -6,7 +6,7 @@
 le champ courant), une couche data **offline-first** et des familles de champs riches :
 Markdown (Quill + LaTeX/tables), géo, téléphone/pays/devise, sous-listes, stepper…
 
-Le monorepo compte **39 paquets** consommés en dépendance git par plusieurs applications de
+Le monorepo compte **42 paquets** consommés en dépendance git par plusieurs applications de
 production. La documentation complète vit dans [`docs/site/`](docs/site/index.md).
 
 ## Les piliers
@@ -27,16 +27,18 @@ production. La documentation complète vit dans [`docs/site/`](docs/site/index.m
 | Capacité | Paquets |
 |---|---|
 | **Cœur** | `zcrud_core` (schéma, moteur d'édition, ports, thème, l10n) · `zcrud_annotations` · `zcrud_generator` |
+| **Écran assemblé** | `zcrud_screen` (liste, recherche, formulaire et suppression en un widget) |
 | **Bindings d'état** | `zcrud_riverpod` · `zcrud_get` · `zcrud_provider` |
 | **Liste & données** | `zcrud_list` (Syncfusion) · `zcrud_firestore` (offline-first) · `zcrud_select` |
 | **Rich-text** | `zcrud_markdown` (Quill, LaTeX, tables) · `zcrud_html` |
 | **Étude** | `zcrud_study` · `zcrud_study_kernel` · `zcrud_session` · `zcrud_flashcard` · `zcrud_exam` · `zcrud_mindmap` · `zcrud_note` · `zcrud_document` |
-| **Chat** | `zcrud_chat` · `zcrud_chat_kernel` · `zcrud_chat_markdown` · `zcrud_chat_material` · `zcrud_chat_study` · `zcrud_chat_syncfusion` |
+| **Chat** | `zcrud_chat` · `zcrud_chat_kernel` · `zcrud_chat_markdown` · `zcrud_chat_material` · `zcrud_chat_study` · `zcrud_chat_syncfusion` · `zcrud_chat_firestore` |
 | **Champs spécialisés** | `zcrud_geo` · `zcrud_geo_location` · `zcrud_intl` (téléphone/pays/devise) · `zcrud_media` · `zcrud_field_extras` |
 | **Export** | `zcrud_export` · `zcrud_export_pdf` · `zcrud_export_ui` |
-| **UI & navigation** | `zcrud_ui_kit` · `zcrud_responsive` · `zcrud_menu` · `zcrud_navigation` · `zcrud_dnd` · `zcrud_reorder` |
+| **UI & navigation** | `zcrud_ui_kit` · `zcrud_responsive` · `zcrud_menu` · `zcrud_navigation` · `zcrud_dnd` · `zcrud_reorder` · `zcrud_themes` |
 
-Chaque paquet expose son API par un barrel unique (`lib/<pkg>.dart`) et porte son README.
+Chaque paquet expose son API par un barrel (`lib/<pkg>.dart`), que complètent parfois des
+entrées plus étroites, et porte son README.
 
 ## Démarrer
 

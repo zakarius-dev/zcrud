@@ -15,21 +15,24 @@ type de champ nu : la configuration par famille et les sous-schémas.
 ## Anatomie d'un `ZFieldSpec` {#anatomie}
 
 `ZFieldSpec` (`zcrud_core`, couche `domain/`) est une classe **pur-données `const`** :
-aucune closure, aucun widget, aucune dépendance Flutter — c'est ce qui la rend lisible
-statiquement par le générateur et stable en égalité de valeur (`==`/`hashCode`) pour la
-mémoïsation runtime. Elle ne fait que **porter la donnée** ; l'interprétation (type →
-widget, validateurs → `FormBuilderValidators`, condition → visibilité) appartient à la
-couche présentation.
+aucun widget, aucune dépendance Flutter. Elle ne fait que **porter la donnée** ;
+l'interprétation (type → widget, validateurs → `FormBuilderValidators`, condition →
+visibilité) appartient à la couche présentation.
+
+Le schéma que produit le générateur ne contient que des constantes, lues dans vos
+annotations. Deux membres portent une **fonction** de l'hôte, `derivedFrom` et
+`choicesResolver`. Le générateur ne les émet pas : posez-les par `copyWith`. L'égalité de
+valeur (`==`/`hashCode`) les ignore.
 
 | Champ | Rôle |
 |---|---|
-| `name` | Clé persistée du champ (snake_case par défaut, invariant [AD-3](invariants.md#ad-3)). |
+| `name` | Clé persistée du champ (snake_case par défaut, invariant [AD-3](invariants.md#ad-3)). Un nom **pointé** (`adresse.ville`) désigne un champ imbriqué : `ZCrudScreen` aplatit puis regroupe la donnée ; ailleurs, appelez `zFlattenPaths` et `zRegroupPaths`. |
 | `type` | `EditionFieldType` — fourni par `@ZcrudField.type` ou **inféré** du type Dart statique. |
 | `label` | Libellé d'affichage (clé l10n ou littéral, résolu côté UI). |
 | `validators` | `List<ZValidatorSpec>` déclaratifs, composés en validateurs exécutables. |
 | `config` | Configuration spécialisée par type (`ZFieldConfig` — voir plus bas). |
-| `choices` | `List<ZFieldChoice>` — options statiques pour `select`/`radio`/`checkbox`. |
-| `condition` | `ZCondition?` — visibilité conditionnelle **déclarative**, jamais une closure. |
+| `choices` | `List<ZFieldChoice>` — options statiques pour `select`/`radio`/`checkbox`/`rowChips`. |
+| `condition` | `ZCondition?` — visibilité conditionnelle **déclarative**, jamais une fonction. |
 | `searchable` | Participation du champ à la recherche/filtre de la liste. |
 | `defaultValue` | Valeur appliquée par `fromMap` si la clé est absente — **et amorcée par le moteur d'édition** sur toute tranche que les valeurs initiales n'ont pas fournie. |
 | `readOnly` / `showIfNull` | Champ non éditable / visible même vide en mode lecture global. La lecture seule peut aussi être **dérivée** ; le statique prime toujours. |
@@ -37,18 +40,29 @@ couche présentation.
 | `isId` | `true` si le champ porte `@ZcrudId`. |
 | `leading` / `prefix` / `suffix` | Ornements (`ZFieldAdornment`) — texte, icône ou widget nommé ; décoratifs par défaut, **interactifs** dès qu'un `onTap` est posé. |
 | `hintText` / `helperText` | Texte indicatif / texte d'aide sous le champ. |
-| `derivedFrom` | Seule surcharge **runtime** (porte des closures) — posée par l'hôte via `copyWith`, jamais émise par le générateur. Cinq cibles : valeur, options, visibilité, bornes, lecture seule. |
+| `derivedFrom` | Dérivation à partir d'autres champs — cinq cibles : valeur, options, visibilité, bornes, lecture seule. |
+| `choicesResolver` | Fonction qui calcule les options au rendu à partir d'autres champs, toujours les mêmes. Prioritaire sur `choices`. |
+| `widgetKind` | Nom du widget enregistré à utiliser pour **ce** champ, consulté avant celui de son type. |
+| `fieldSize` | `ZFieldSize.large` rend le champ dans une carte, libellé au-dessus. |
+| `readLayout` | Forme de ce champ en consultation (`ZReadFieldLayout`) ; sans effet pendant la saisie. |
+
+Les cinq dernières lignes n'ont pas d'équivalent dans `@ZcrudField` : posez-les par
+`copyWith` sur le schéma généré.
 
 `isRequired` (accesseur calculé) est vrai dès que `validators` contient un
 `ZValidatorKind.required` — c'est lui qui alimente l'astérisque « requis » du libellé,
 sans dépendance Flutter dans le domaine.
 
+Un validateur de **forme** (`minLength`, `email`, `pattern`, `min`…) laisse passer un champ
+vide : ajoutez `required` pour exiger une valeur. `requiredIf` ne l'exige que lorsque sa
+condition tient, et ne pose pas l'astérisque. `address` et `percentage` ne contrôlent rien
+sans `enforceFormat: true` ou `enforceRange: true`.
+
 ## Une condition, en données {#condition-en-donnees}
 
-`ZCondition` illustre la discipline générale : là où un moteur legacy accepterait une
-closure `(item, state, crud) → bool`, `ZFieldSpec.condition` reste une **structure**
-comparable et composable — `equals`/`notEquals`/`truthy`/`isEmpty`/`and`/`or`/`not`,
-etc. :
+`ZCondition` illustre la discipline générale : `ZFieldSpec.condition` n'est pas une
+fonction qui rend un booléen, c'est une **structure** comparable et composable —
+`equals`/`notEquals`/`truthy`/`isEmpty`/`contains`/`lengthGte`/`and`/`or`/`not`, etc. :
 
 ```dart
 import 'package:zcrud_core/edition.dart';
@@ -56,10 +70,15 @@ import 'package:zcrud_core/edition.dart';
 const condition = ZCondition.equals('status', 'published');
 ```
 
+Une condition lit par défaut la valeur **courante** du champ. Son paramètre `source` change
+l'origine : `ZValueSource.persisted` lit la valeur d'origine du champ, et
+`ZValueSource.context` une clé que l'écran fournit par
+`DynamicEdition(conditionContext: …)` — absente, elle vaut `null`.
+
 L'**évaluation** contre l'état du formulaire vit dans `DynamicEdition`, abonnée
-uniquement aux champs référencés par la condition — jamais un canal global. C'est la
-même discipline « donnée, pas closure » qui rend `ZFieldSpec` entier lisible par
-`ConstantReader` (invariant [AD-3](invariants.md#ad-3)).
+uniquement aux champs référencés par la condition — jamais un canal global. C'est parce
+qu'elle est une donnée que le générateur peut lire la condition dans l'annotation
+(`ConstantReader`, invariant [AD-3](invariants.md#ad-3)).
 
 ## Du modèle au widget : le trajet complet {#du-modele-au-widget}
 
@@ -86,17 +105,28 @@ $XxxFieldSpecs : List<ZFieldSpec>   (runtime, pur-données)
 | `DateTime` | `dateTime` |
 | `ZDateRange` | `dateRange` |
 | `enum` | `select` |
-| classe annotée `@ZcrudModel` | schéma imbriqué (voir [Sous-schémas](#sous-schemas)) |
+| `Map<K, V>` | `dynamicItem` |
+| classe annotée `@ZcrudModel` | `subItems` (voir [Sous-schémas](#sous-schemas)) |
+| `List<T>` | le type inféré de `T`, avec `multiple: true` |
 
-Un type Dart non couvert par cette table (ni scalaire, ni enum, ni `@ZcrudModel`) fait
-échouer la génération **explicitement**, jamais par un cast silencieux — cohérent avec
-la désérialisation défensive de l'invariant [AD-10](invariants.md#ad-10), qui protège le
-runtime, pas la génération.
+Un type Dart non couvert par cette table fait échouer la génération **explicitement**,
+jamais par un cast silencieux — cohérent avec la désérialisation défensive de l'invariant
+[AD-10](invariants.md#ad-10), qui protège le runtime, pas la génération.
+
+Le `type` déclaré dans l'annotation prime sur l'inférence. Trois types Dart demandent une
+déclaration de plus :
+
+- `List<String>` devient un champ `text`, qui affiche la liste brute. Déclarez
+  `EditionFieldType.tags`, ou `EditionFieldType.select` avec des `choices`.
+- `List<Map<String, dynamic>>` devient `dynamicItem`, qui n'édite qu'un seul objet. Déclarez
+  `EditionFieldType.subItems`.
+- Un `enum` devient un `select` **sans options**. Déclarez `choices`, avec pour valeur le
+  `name` de chaque constante : c'est ce qu'écrit `toMap`.
 
 ## Familles de champs {#familles-de-champs}
 
-`EditionFieldType` est le catalogue **canonique** — plus de trente valeurs, de `text` à
-`mediaVideo`. Pour piloter le rendu, `familyOf(EditionFieldType) → EditionFamily` les
+`EditionFieldType` est le catalogue **canonique** — plus de quarante valeurs, de `text` à
+`custom`. Pour piloter le rendu, `familyOf(EditionFieldType) → EditionFamily` les
 classe en un nombre réduit de familles de rendu, via un `switch` exhaustif **sans
 clause `default`** : ajouter un `EditionFieldType` sans le classer casse la compilation
 plutôt que de retomber silencieusement dans un repli.
@@ -107,28 +137,29 @@ plutôt que de retomber silencieusement dans un repli.
 | `number` | `number`, `integer`, `float` | Champ numérique typé, contrôleur stable. |
 | `date` | `dateTime`, `time` | Déclencheur de picker, valeur ISO-8601. |
 | `dateRange` | `dateRange` | Déclencheur de picker de **plage**, valeur `ZDateRange`. |
-| `boolean` | `boolean` | Interrupteur (`Switch`) avec état sémantique. |
+| `boolean` | `boolean` | Interrupteur (`Switch`) avec état sémantique. Un widget enregistré sous `boolean` est servi d'abord. |
 | `select` | `select`, `radio`, `checkbox` | Options depuis `ZFieldSpec.choices`. |
 | `relation` | `relation` | Sélecteur d'entité liée, source injectable au runtime. |
 | `tags` | `tags` | Saisie multi-valeur à puces (`List<String>`). |
-| `rowChips` | `rowChips` | Rangée de puces mono-choix depuis `choices`. |
+| `rowChips` | `rowChips` | Rangée de puces depuis `choices`, à choix simple ou `multiple`. |
 | `rating` | `rating` | Note en étoiles/segments. |
 | `slider` | `slider` | Curseur borné. |
-| `color` | `color` | Sélecteur de couleur (`int` ARGB, ou `List<int>` en `multiple`). |
+| `color` | `color` | Sélecteur de couleur (`int` ARGB, ou `List<int>` avec `ZColorConfig.multiple`). |
 | `subList` | `subItems` | Mini-CRUD imbriqué — voir [Sous-schémas](#sous-schemas). |
 | `dynamicItem` | `dynamicItem` | Sous-formulaire dynamique à cardinalité ≤ 1. |
 | `signature` | `signature` | Capture gestuelle, valeur en tranche. |
 | `freeWidget` | `widget` | Widget libre fourni par l'hôte via un registre injecté. |
-| `registryOrFallback` | `markdown`, `richText`, `location`, `geoArea`, `phoneNumber`, `country`, `pin`, `custom`, … | Type **nommé** au cœur ; widget servi par un satellite (`zcrud_markdown`, `zcrud_geo`, `zcrud_intl`…) via un registre injecté — repli contrôlé si non enregistré. |
+| `registryOrFallback` | `markdown`, `richText`, `location`, `geoArea`, `phoneNumber`, `country`, `pin`, `custom`, … | Type **nommé** au cœur ; widget servi par un satellite (`zcrud_markdown`, `zcrud_geo`, `zcrud_intl`…) via un registre injecté — repli contrôlé si non enregistré. Aucun paquet ne sert `icon` : enregistrez le vôtre. |
 | `file` | `file`, `image`, `document` | Champ fichier, seams picker/stockage injectés. |
 | `hidden` | `hidden` | Valeur conservée, aucun rendu. |
-| `unsupported` | `stepper` | Repli contrôlé (`ZUnsupportedFieldWidget`) — jamais une exception. |
+| `unsupported` | `stepper` | Repli contrôlé (`ZUnsupportedFieldWidget`) — jamais une exception. Un assistant se monte avec `ZStepperEdition`, pas avec un champ ([recette](../guides/cookbook.md#stepper)). |
 
 Cette classification explique pourquoi zcrud reste modulaire par construction :
 `registryOrFallback` **nomme** un type au cœur (`markdown`, `phoneNumber`, `geoArea`…)
 sans jamais y importer le paquet qui le rend — invariant
-[AD-1](invariants.md#ad-1). Tant que l'hôte n'importe pas `zcrud_markdown`, un champ
-`markdown` dégrade proprement en repli plutôt que de tirer Quill.
+[AD-1](invariants.md#ad-1). Tant que l'hôte n'enregistre pas le widget de
+`zcrud_markdown`, un champ `markdown` dégrade proprement en repli plutôt que de tirer
+Quill.
 
 ## Configuration par famille {#configuration-par-famille}
 
@@ -140,19 +171,20 @@ configurations triviales, pur-cœur, vivent directement dans `zcrud_core` :
 | Config | Champ ciblé | Porte |
 |---|---|---|
 | `ZTextConfig` | `text`/`multiline`/`password` | Lignes min/max, indice de clavier neutre **honoré** (table fermée, repli sur le rendu), capitalisation — `lowercase` compris —, transformation de saisie injectable. |
-| `ZNumberConfig` | `number`/`integer`/`float` | Bornes littérales ou **clé d'un autre champ**, revalidées quand ce champ change ; formatage monnaie/pourcentage. |
-| `ZDateConfig` | `dateTime`/`time`/`dateRange` | Bornes ISO-8601 ou clé d'un autre champ, mode de sélection, amplitude min/max d'une plage. |
+| `ZNumberConfig` | `number`/`integer`/`float` | Bornes lues dans **un autre champ**, revalidées quand ce champ change ; formatage monnaie/pourcentage. Une borne fixe se déclare par `ZValidatorSpec.min`/`max`. |
+| `ZDateConfig` | `dateTime`/`time`/`dateRange` | Bornes **du sélecteur** (ISO-8601 ou clé d'un autre champ), mode de sélection, nombre de jours min/max d'une plage. |
 | `ZColorConfig` | `color` | Canal alpha, palette, couleurs récentes, variante `.multiple`. |
 | `ZSliderConfig` | `slider` | Bornes `min`/`max` (défaut `0..100`), `divisions`. |
-| `ZBooleanConfig` | `boolean` | Variante d'affichage (interrupteur/encart). |
-| `ZSelectConfig` | `select`/`radio`/`checkbox` | Recherche modale, seuil de bascule en modal, choix calculés cross-champ. |
-| `ZRelationConfig` | `relation` | Clé de source dynamique résolue au runtime (`ZRelationSourceRegistry`), filtres cross-champ. |
+| `ZRatingConfig` | `rating` | Note maximale (`max`, défaut `5`). |
+| `ZBooleanConfig` | `boolean` | Forme (interrupteur ou pilule), encadré, libellés d'état — repris par la liste. |
+| `ZSelectConfig` | `select`/`radio`/`checkbox` | Recherche modale, seuil de bascule en modal, options lues dans un autre champ ou dans une source enregistrée (`rowChips` lit aussi ces options). |
+| `ZRelationConfig` | `relation` | Clé de source dynamique résolue au runtime (`ZRelationSourceRegistry`), filtres cross-champ, clé du [CRUD inline](../paquets/zcrud_core.md#relation-crud) de l'entité liée. |
+| `FileFieldConfig` | `file`/`image`/`document` | Sources proposées et nombre de fichiers. Extensions, types MIME et taille maximale vont au `ZFilePicker` de l'hôte, qui les applique. |
 | `ZSubListConfig` | `subItems`/`dynamicItem` | Le **sous-schéma** de l'item — voir ci-dessous. |
 
-Une config est `const` pur-données au même titre que `ZFieldSpec` : les configurations
-**lourdes** (géolocalisation, fichiers riches, barre d'outils rich-text, assistant
-multi-étapes) appartiennent à leurs paquets satellites respectifs et n'entrent jamais
-dans `zcrud_core`.
+Une config est `const` au même titre que `ZFieldSpec`, et un champ n'en porte qu'une. Celles
+d'un satellite vivent chez lui : `ZGeoFieldConfig` dans `zcrud_geo`, `ZIntlFieldConfig` dans
+`zcrud_intl`.
 
 ```dart
 import 'package:zcrud_core/edition.dart';
@@ -167,9 +199,9 @@ jamais membre à membre.
 
 ## Ce que la déclaration décide au-delà du type {#au-dela-du-type}
 
-Une `ZFieldSpec` ne choisit pas seulement un widget. Quatre familles de comportements en
-découlent sans qu'une ligne de plus soit écrite côté hôte ; le contrat détaillé de chacune
-vit sur la [fiche de `zcrud_core`](../paquets/zcrud_core.md).
+Une `ZFieldSpec` ne choisit pas seulement un widget. Six familles de comportements en
+découlent ; le contrat détaillé de chacune vit sur la
+[fiche de `zcrud_core`](../paquets/zcrud_core.md).
 
 **Les dérivations.** `derivedFrom` (`ZDerivation`) observe une liste de champs **sources**
 et pilote cinq cibles du champ porteur : `value`, `options`, `visible`, `bounds` et
@@ -180,11 +212,49 @@ déclaré `readOnly: true`. Un cycle de dérivation reste **exprimable** — il 
 la fonction pure `zDerivationCycles(fields)`, appelable avant même que le formulaire soit
 monté.
 
-**Les valeurs par défaut.** `defaultValue` n'est plus seulement lu par le code généré : le
-moteur d'édition amorce toute tranche que les valeurs initiales n'ont **pas** fournie. Le
-discriminant est la **présence de la clé**, jamais la valeur — une clé fournie à `null`
-explicite est autoritaire. Un défaut amorcé n'est pas une modification : le champ reste
-vierge.
+`overwrite` est obligatoire, et ne concerne que `value` : `always` remplace la saisie,
+`ifPristine` ne touche pas un champ déjà modifié par l'utilisateur. `value` n'est recalculée
+qu'au **changement** d'une source, pour ne pas écraser une donnée chargée ; les quatre autres
+cibles le sont dès l'ouverture. Rendez `zUnchanged` pour laisser la valeur en place :
+
+```dart
+import 'package:zcrud_core/edition.dart';
+
+List<ZFieldSpec> avecDevise(List<ZFieldSpec> champs) => <ZFieldSpec>[
+      for (final champ in champs)
+        champ.name == 'devise'
+            ? champ.copyWith(
+                derivedFrom: ZDerivation(
+                  sources: const <String>['pays'],
+                  overwrite: ZDerivationOverwrite.ifPristine,
+                  value: (v) async => v['pays'] == 'TG' ? 'XOF' : zUnchanged,
+                ),
+              )
+            : champ,
+    ];
+```
+
+`bounds` publie des bornes, elle ne valide rien seule. Branchez-les sur le champ par
+`ZValidatorSpec.minKey(ZDerivationChannels.minKey('montant'))` et `maxKey`.
+
+**Les valeurs par défaut.** `defaultValue` sert deux fois : `fromMap` l'applique quand la clé
+manque, et le moteur d'édition amorce toute tranche que les valeurs initiales n'ont **pas**
+fournie. Le discriminant est la **présence de la clé**, jamais la valeur — une clé fournie à
+`null` explicite est autoritaire. Un défaut amorcé n'est pas une modification : le champ
+reste vierge.
+
+Le défaut d'un `enum` est amorcé tel quel, comme constante Dart, alors que ses `choices`
+portent des noms. Dans le schéma du formulaire, remplacez-le par son nom
+(`copyWith(defaultValue: 'draft')`) : sinon, le champ affiche « Option indisponible » à la
+création.
+
+**La consultation.** Un champ `readOnly` s'affiche en fiche, libellé et valeur, et non en
+zone de saisie grisée. `DynamicEdition(readOnly: true)` présente ainsi tout le formulaire et
+masque les champs vides, sauf ceux qui déclarent `showIfNull`.
+
+**La colonne de liste.** Dix-huit types ont une colonne d'office ; les autres, dont
+`relation`, sont omis sans message. `ZColumnPolicy` corrige ce choix — voir
+[la liste](../paquets/zcrud_core.md#liste).
 
 **Les ornements.** `leading`, `prefix` et `suffix` portent un `ZFieldAdornment` — texte,
 icône ou widget nommé. Un `onTap` optionnel le rend **interactif** : la présentation
@@ -253,10 +323,32 @@ Quel que soit le mode, chaque item est édité par un `ZFormController` **propre
 l'item**, qui réutilise le même dispatcher de champ que le formulaire racine. La
 granularité de rebuild reste imbriquée : taper dans le champ d'un
 item ne reconstruit que ce champ, jamais le conteneur ni les items voisins (même
-discipline que l'invariant [AD-2](invariants.md#ad-2) au niveau racine). Un modèle
-`@ZcrudModel` imbriqué (`List<Author> coauthors`, `Author? author`) obtient
-automatiquement ce sous-schéma par inférence — le générateur projette le
-`@ZcrudModel` cible en `ZFieldSpec` imbriqués sans configuration manuelle.
+discipline que l'invariant [AD-2](invariants.md#ad-2) au niveau racine).
+
+**Un modèle imbriqué n'apporte pas son sous-schéma.** Le générateur infère `subItems` pour
+`List<Author> coauthors`, sans `ZSubListConfig` : le formulaire d'un item reste vide tant que
+vous ne lui donnez pas les champs du modèle cible.
+
+```dart
+import 'package:zcrud_core/domain.dart';
+
+List<ZFieldSpec> avecSousSchema(
+  List<ZFieldSpec> champs, {
+  required String nom,
+  required List<ZFieldSpec> champsItem,
+}) =>
+    <ZFieldSpec>[
+      for (final champ in champs)
+        champ.name == nom
+            ? champ.copyWith(config: ZSubListConfig(itemFields: champsItem))
+            : champ,
+    ];
+```
+
+Pour un article et ses co-auteurs, l'appel est
+`avecSousSchema($ArticleFieldSpecs, nom: 'coauthors', champsItem: $AuthorFieldSpecs)`. Un
+sous-modèle **unique** (`Author? author`) demande en plus `type: EditionFieldType.dynamicItem`
+dans son annotation : `subItems`, inféré pour lui aussi, ne lit qu'une liste.
 
 ## Voir aussi
 

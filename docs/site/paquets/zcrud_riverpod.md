@@ -16,6 +16,9 @@ celle du cœur — un `ChangeNotifier` pur Flutter (invariant
 l'idiome Riverpod (invariant [AD-15](../concepts/invariants.md#ad-15)). Il
 fournit aussi des providers génériques pour le domaine study.
 
+Il demande `flutter_riverpod` 3.5 au moins. Si vous générez vos providers,
+prenez avec lui `riverpod_annotation` 4.0.8 et `riverpod_generator` 4.0.10.
+
 ## Quand l'utiliser
 
 - Application déjà organisée autour de Riverpod, qui veut que l'injection
@@ -31,6 +34,42 @@ fournit aussi des providers génériques pour le domaine study.
   `zcrud_provider`.
 - Pour des providers typés concrets adossés à une entité applicative — ils
   s'instancient côté application, ce paquet reste générique.
+
+## Monter le scope {#monter-le-scope}
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:zcrud_core/zcrud_core.dart';
+import 'package:zcrud_riverpod/zcrud_riverpod.dart';
+import 'package:zcrud_study_kernel/zcrud_study_kernel.dart';
+
+// Un dépôt à fournir, puis la liste qu'il émet.
+final depotDossiers = zStudyRepositoryProvider<ZStudyFolder>();
+final dossiers = zStudyWatchAllProvider<ZStudyFolder>(repo: depotDossiers);
+
+Widget racine({
+  required Widget application,
+  required ZAcl droits,
+  required ZStudyRepository<ZStudyFolder> depot,
+}) => ZcrudRiverpodScope(
+  acl: droits,
+  overrides: [depotDossiers.overrideWithValue(depot)],
+  seams: {ZStudyRepository<ZStudyFolder>: depotDossiers},
+  child: application,
+);
+```
+
+- **Le scope a son propre conteneur.** Il ne voit ni l'état ni les surcharges d'un
+  `ProviderScope` placé au-dessus : donnez-lui vos surcharges dans `overrides`,
+  lues une seule fois au montage.
+- **Passez `acl` ici.** Par défaut tout est refusé, même si un `ZcrudScope` placé
+  au-dessus accorde des droits. Le reste de ce `ZcrudScope` (thème, registres,
+  libellés) est hérité.
+- **`seams`** sert `ZcrudScope.of(context).resolver.resolve<T>()`. Un type absent
+  lève `ZScopeError`.
+- **Un dépôt non fourni lève aussi `ZScopeError`**, que Riverpod enveloppe dans
+  `ProviderException` (`package:flutter_riverpod/misc.dart`) : lisez son champ
+  `exception`.
 
 ## Types clés
 

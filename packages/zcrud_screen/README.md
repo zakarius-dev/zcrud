@@ -112,7 +112,7 @@ de l'assemblage, c'est le prix de ce qu'il ne peut plus dériver.
 
 | Condition | Ce qui est dérivé | Si elle n'est pas remplie |
 |---|---|---|
-| Le modèle est **enregistré au registre** (`@ZcrudModel` + registrar appelé au bootstrap) | champs de liste et de formulaire, projection en cellules, reconstruction d'entité | déclarer `listFields`/`formFields`, `toCells`, `fromValues` à la main |
+| Le modèle est **enregistré au registre** (`@ZcrudModel` + registrar appelé au bootstrap) | champs de liste et de formulaire, projection en cellules, reconstruction d'entité | déclarer `listFields` et `cellsOf`, et fournir un `editionBuilder` : sans registre, l'écran ne sait pas reconstruire l'entité saisie |
 | La source est un **`ZRepository`** | lecture paginée, recherche, corbeille, observation des mutations | `ZCrudSource.items` + les rappels d'écriture correspondants |
 | Les lignes sont rendues par la **tuile générique** | l'affichage d'une ligne | un `itemBuilder`/`entityBuilder` — c'est-à-dire tout le code de votre carte métier |
 
@@ -129,26 +129,25 @@ générique**. Annoncer ce chiffre pour un écran à carte métier serait faux.
 
 #### La grille de données exige `zcrud_list`
 
-Le layout par défaut est `ZListDataGridLayout` : il **délègue à un backend de
+Sans `layout`, l'écran rend une **liste verticale**, sans backend à fournir. La
+grille se demande par `ZListDataGridLayout` : il **délègue à un backend de
 rendu**, et le cœur n'en embarque aucun (`zcrud_core` ne dépend ni de Syncfusion
-ni d'aucune bibliothèque de grille). Sans renderer injecté, l'écran lève une
-`ZScopeError` explicite au premier rendu de la liste.
-
-Deux façons de le brancher :
+ni d'aucune bibliothèque de grille). Sans renderer injecté, la liste lève une
+`ZScopeError` explicite au premier rendu de ses lignes.
 
 ```dart
-// 1. Par le scope, une fois pour toute l'application (recommandé).
+// Une fois pour toute l'application.
 ZcrudScope(
   listRenderer: const ZSfDataGridRenderer(),
   child: MonApplication(),
 );
 
-// 2. Ou en choisissant un layout rendu DANS le cœur, sans backend :
+// Puis, écran par écran.
 ZCrudScreen<Consignee>(
   title: 'Consignataires',
   source: ZCrudSource<Consignee>.repository(repo),
   registry: registry,
-  layout: ZListBuilderLayout(itemBuilder: ...), // ou ZListGridLayout
+  layout: const ZListDataGridLayout(),
 );
 ```
 

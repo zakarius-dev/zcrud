@@ -1,20 +1,20 @@
 ---
 title: Catalogue des paquets
-description: Les 41 paquets zcrud, groupés par capacité — rôle en une ligne et fiche dédiée.
+description: Les 42 paquets zcrud, groupés par capacité — rôle en une ligne et fiche dédiée.
 sidebar_position: 1
 ---
 
 # Catalogue des paquets
 
-zcrud compte **41 paquets**, groupés ci-dessous par capacité — le même découpage que la
-carte des paquets du dépôt. Chaque paquet expose son API par un barrel unique
-(`lib/<pkg>.dart`) ; l'implémentation sous `lib/src/` n'est pas un contrat. Le graphe de
+zcrud compte **42 paquets**, groupés ci-dessous par capacité. Chaque paquet expose son API
+par un barrel (`lib/<pkg>.dart`), que complètent parfois des entrées plus étroites ;
+l'implémentation sous `lib/src/` n'est pas un contrat. Le graphe de
 dépendances entre paquets est acyclique et vérifié par gate
 ([invariant AD-1](../concepts/invariants.md#ad-1)) : `zcrud_core` ne dépend d'aucun
 satellite, chaque satellite dépend du cœur.
 
 Les liens ci-dessous pointent vers la fiche dédiée de chaque paquet (gabarit défini par la
-[charte documentaire](../charte.md)) — les 41 paquets en ont une.
+[charte documentaire](../charte.md)) — les 42 paquets en ont une.
 
 ## Cœur {#coeur}
 
@@ -28,8 +28,8 @@ Les liens ci-dessous pointent vers la fiche dédiée de chaque paquet (gabarit d
 
 | Paquet | Rôle |
 |---|---|
-| [`zcrud_riverpod`](./zcrud_riverpod.md) | Binding état/injection Riverpod (optionnel) — cible lex_douane/IFFD. |
-| [`zcrud_get`](./zcrud_get.md) | Binding état/injection GetX + get_it (optionnel) — cible DODLP. |
+| [`zcrud_riverpod`](./zcrud_riverpod.md) | Binding état/injection Riverpod (optionnel). |
+| [`zcrud_get`](./zcrud_get.md) | Binding état/injection GetX + get_it (optionnel). |
 | [`zcrud_provider`](./zcrud_provider.md) | Binding état/injection `provider` (optionnel). |
 
 ## Liste & données {#liste-donnees}
@@ -70,17 +70,17 @@ Les liens ci-dessous pointent vers la fiche dédiée de chaque paquet (gabarit d
 | [`zcrud_chat_material`](./zcrud_chat_material.md) | Habillage Material du composer, de la feuille de réglages (riche par défaut) et de la feuille d'outils du chat. |
 | [`zcrud_chat_firestore`](./zcrud_chat_firestore.md) | Dépôt Firestore des routeurs IA (`ZChatRouter`) : fabrique sur le repository générique, codec legacy, sémantique de suppression au choix. |
 | [`zcrud_chat_study`](./zcrud_chat_study.md) | Pont chat → SRS : cartes générées depuis les conversations, pool d'étude dédupliqué. |
-| [`zcrud_chat_syncfusion`](./zcrud_chat_syncfusion.md) | Coquille Syncfusion AI AssistView et normalisation de flux texte, derrière `ZChatRenderer`. |
+| [`zcrud_chat_syncfusion`](./zcrud_chat_syncfusion.md) | Coquille Syncfusion AI AssistView, derrière `ZChatShellRenderer`, et lecture d'un fil de texte balisé. |
 
 ## Champs spécialisés {#champs-specialises}
 
 | Paquet | Rôle |
 |---|---|
-| [`zcrud_geo`](./zcrud_geo.md) | Champs géo (point/aire/cercle/tracé) avec adaptateur carte OpenStreetMap optionnel. |
+| [`zcrud_geo`](./zcrud_geo.md) | Champs géo (point/aire/cercle/tracé) avec adaptateurs carte OpenStreetMap et Google au choix. |
 | [`zcrud_geo_location`](./zcrud_geo_location.md) | Résolveur de position courante (`geolocator`) pour `zcrud_geo`, sans fuite de type SDK. |
-| [`zcrud_intl`](./zcrud_intl.md) | Champs téléphone/pays/adresse avec métadonnées embarquées hors-ligne. |
+| [`zcrud_intl`](./zcrud_intl.md) | Champs téléphone/pays/adresse/devise/état avec métadonnées embarquées hors-ligne. |
 | [`zcrud_media`](./zcrud_media.md) | Champ média (dépôt/aperçu/vignette vidéo) au-dessus du port `ZFilePicker` du cœur. |
-| [`zcrud_field_extras`](./zcrud_field_extras.md) | Champs spécialisés PIN / autocomplétion / tableau éditable / icône. |
+| [`zcrud_field_extras`](./zcrud_field_extras.md) | Champs spécialisés PIN / autocomplétion / tableau éditable. |
 
 ## Export {#export}
 
@@ -101,6 +101,7 @@ Les liens ci-dessous pointent vers la fiche dédiée de chaque paquet (gabarit d
 | [`zcrud_screen`](./zcrud_screen.md) | Écran CRUD assemblé et déclaratif : liste, recherche, onglets, création/édition, fiche de détail, corbeille à trois gestes, gouvernance par ligne, sélection multiple et export. |
 | [`zcrud_dnd`](./zcrud_dnd.md) | Glisser-déposer natif opt-in (dépôts fichiers OS, échange inter-applications). |
 | [`zcrud_reorder`](./zcrud_reorder.md) | Backend de réordonnancement opt-in, avec repli zéro-dépendance si non installé. |
+| [`zcrud_themes`](./zcrud_themes.md) | Thèmes nommés : palettes auditées et fabriques de `ZcrudTheme` prêtes à l'emploi, sans widget propre. |
 
 ## Voir aussi
 

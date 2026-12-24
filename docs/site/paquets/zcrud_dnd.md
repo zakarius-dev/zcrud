@@ -14,6 +14,11 @@ déposée depuis un navigateur). Il est adossé au paquet tiers
 `super_drag_and_drop`, dont le code natif et les binaires précompilés ne sont
 téléchargés que si ce paquet est ajouté.
 
+Déclarez dans `dependency_overrides` les copies corrigées de
+`super_native_extensions` et d'`irondash_engine_context`, que
+`super_drag_and_drop` tire ([copies tierces](https://github.com/zakarius-dev/zcrud/blob/main/docs/private-git-consumption.md#copies-tierces)) :
+sans elles, `pub get` échoue. N'y ajoutez ni `device_info_plus` ni `win32`.
+
 ## Quand l'utiliser
 
 - Pour recevoir des fichiers, images, adresses ou textes déposés depuis le
@@ -29,6 +34,51 @@ téléchargés que si ce paquet est ajouté.
 - Si l'application n'a besoin d'aucun dépôt : le port a un défaut
   zéro-dépendance dans `zcrud_core` (`ZNoDropRegionRenderer`).
 
+## Poser une zone de dépôt {#zone-de-depot}
+
+Injecter le rendu ne suffit pas : aucun écran de zcrud ne pose de zone de dépôt.
+Vous la placez autour du contenu de votre choix.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:zcrud_core/zcrud_core.dart';
+import 'package:zcrud_dnd/zcrud_dnd.dart';
+
+Widget racine(Widget application) => ZcrudScope(
+      dropRegionRenderer: const ZNativeDropRegionRenderer(),
+      child: application,
+    );
+
+class ZoneDeDepot extends StatelessWidget {
+  const ZoneDeDepot({required this.onDrop, required this.child, super.key});
+
+  final void Function(List<ZDroppedItem> elements) onDrop;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final ZDropRegionRenderer rendu =
+        ZcrudScope.maybeOf(context)?.dropRegionRenderer ??
+            const ZNoDropRegionRenderer();
+    return rendu.build(
+      context,
+      ZDropRegionRequest(
+        accepts: const <ZDropKind>{ZDropKind.file, ZDropKind.image},
+        onDrop: onDrop,
+        child: child,
+      ),
+    );
+  }
+}
+```
+
+- **Une nature absente d'`accepts` est ignorée**, sans erreur. Par défaut, seuls
+  les fichiers sont acceptés.
+- **Rien n'est dessiné au survol** : `onHoverChanged` vous dit quand un élément
+  acceptable entre ou sort, à vous de le montrer.
+- **Les octets ne sont lus qu'à votre appel de `ZDroppedItem.readBytes`**, la
+  seule opération qui peut échouer (`ZDropReadFailure`).
+
 ## Types clés
 
 | Type | Rôle |
@@ -41,4 +91,5 @@ téléchargés que si ce paquet est ajouté.
 ## Voir aussi
 
 - [README du paquet](https://github.com/zakarius-dev/zcrud/blob/main/packages/zcrud_dnd/README.md) — installation, démarrage rapide, API complète.
+- [`zcrud_reorder`](./zcrud_reorder.md) — réordonner une collection interne.
 - [Invariants d'architecture](../concepts/invariants.md) — définitions canoniques AD-1 à AD-16.

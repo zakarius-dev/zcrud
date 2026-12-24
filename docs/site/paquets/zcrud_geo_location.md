@@ -32,14 +32,48 @@ paquet, jamais dans `zcrud_geo`).
 - Si votre application n'a pas besoin de géolocalisation : le seam du champ
   géo est optionnel, laissez-le simplement absent.
 
+## Brancher « ma position » {#brancher}
+
+```dart
+import 'package:zcrud_core/zcrud_core.dart';
+import 'package:zcrud_geo/adapters/osm.dart';
+import 'package:zcrud_geo/zcrud_geo.dart';
+import 'package:zcrud_geo_location/zcrud_geo_location.dart';
+
+void enregistrerPosition(
+  ZWidgetRegistry registre,
+  void Function(ZGeoLocationFailureCause cause) signaler,
+) {
+  registre.register(
+    'location',
+    ZGeoFieldWidget.builder(
+      adapterFactory: ZOsmMapAdapter.new,
+      locationResolver: zcrudGeolocatorResolver(onFailure: signaler),
+    ),
+  );
+}
+```
+
+- **Les permissions sont à votre charge.** Le paquet n'en déclare aucune :
+  ajoutez `ACCESS_FINE_LOCATION` au manifeste Android et
+  `NSLocationWhenInUseUsageDescription` à l'`Info.plist` iOS. Sans elles, chaque
+  essai échoue.
+- **Un échec n'est jamais une exception.** Le bouton reste sans effet et
+  `onFailure` reçoit la cause ; le message à afficher est le vôtre.
+- La lecture est limitée à 10 secondes.
+- `geolocator` 14.2 demande `win32` 6 : `pub get` échoue si un autre greffon de
+  votre application s'en tient à `win32` 5.
+
 ## Types clés
 
 | Type | Rôle |
 |---|---|
 | `zcrudGeolocatorResolver({onFailure, gateway})` | Fabrique du `ZGeoLocationResolver` clé en main. |
 | `ZGeoLocationFailureCause` | Cause distincte d'un échec (`serviceDisabled`, `permissionDenied`, `permissionDeniedForever`, `error`). |
-| `ZGeoLocationGateway` | Port neutre injectable vers la couche plugin, pour fake en test. |
-| `GeolocatorGateway` | Implémentation réelle du port, adossée à `geolocator`. |
+| `ZGeoLocationGateway` / `ZGeoLocationPermission` | Port neutre injectable vers la couche plugin et son état de permission : écrivez-en un faux pour vos tests. |
+
+L'implémentation réelle du port, adossée à `geolocator`, reste interne : elle
+sert quand vous ne passez pas de `gateway`.
 
 ## Voir aussi
 

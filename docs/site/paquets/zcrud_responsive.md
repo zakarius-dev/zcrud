@@ -8,15 +8,15 @@ description: Infrastructure UI responsive transverse — classe de fenêtre Mate
 ## Rôle
 
 `zcrud_responsive` fournit les primitives responsives que le reste de la
-couche UI construit ensuite : [ZWindowSizeClass] (classe de fenêtre
+couche UI construit ensuite : `ZWindowSizeClass` (classe de fenêtre
 Material 3 en enum, 3 paliers) pour un choix de présentation, et
-[ZBreakpointValue] (valeur générique par breakpoint fin, cascade
+`ZBreakpointValue` (valeur générique par breakpoint fin, cascade
 mobile-first) bâtie sur l'enum `ZBreakpoint` déjà fourni par `zcrud_core`.
 Il fournit aussi deux widgets qui consomment ces primitives :
-[ZResponsiveLayout] (aiguilleur de disposition à 3 builders) et
-[ZAdaptiveGrid] / [ZReorderableAdaptiveGrid] (grille d'items adaptative,
+`ZResponsiveLayout` (aiguilleur de disposition à 3 builders) et
+`ZAdaptiveGrid` / `ZReorderableAdaptiveGrid` (grille d'items adaptative,
 éventuellement réordonnable par glisser-déposer, bâtie uniquement sur le
-SDK Flutter). Sur cette dernière est bâti [ZDefaultReorderRenderer], le
+SDK Flutter). Sur cette dernière est bâti `ZDefaultReorderRenderer`, le
 **défaut zéro-dépendance** du port de réordonnancement de `zcrud_core`.
 
 ## Quand l'utiliser
@@ -30,7 +30,7 @@ SDK Flutter). Sur cette dernière est bâti [ZDefaultReorderRenderer], le
   réordonnancement par appui long — dont le nombre de colonnes découle de
   la largeur **locale** du conteneur, jamais de l'écran entier.
 - Pour donner au port `ZReorderRenderer` une implémentation **sans dépendance
-  tierce** — y compris pour les sous-listes du moteur d'édition.
+  tierce**.
 
 ## Quand ne pas l'utiliser
 
@@ -44,21 +44,22 @@ SDK Flutter). Sur cette dernière est bâti [ZDefaultReorderRenderer], le
 `ZDefaultReorderRenderer` est l'implémentation de repli du port
 `ZReorderRenderer` de `zcrud_core` : bâtie sur le seul SDK Flutter, elle donne
 une capacité de réordonnancement **fonctionnelle** à un hôte qui n'installe
-aucun satellite dédié. Elle réordonne par **appui long**, autoscroll compris
-près des bords du `Scrollable` englobant (`autoScrollEdgeExtent`,
+aucun satellite dédié. Elle réordonne dès le contact de la poignée, ou par
+**appui long** sur la cellule, autoscroll compris près des bords du `Scrollable` englobant (`autoScrollEdgeExtent`,
 `autoScrollStep`), tient un ordre optimiste local resynchronisé sur la liste
 reçue, et expose les **actions sémantiques de déplacement** qu'exige le contrat
 du port — la voie non gestuelle n'est jamais facultative.
 
-Ce port a désormais un consommateur de premier plan : la **sous-liste du moteur
-d'édition** (`subItems`) rend son glisser-déposer à travers lui. L'injecter à la
-racine change donc le rendu de toutes les sous-listes réordonnables du
-sous-arbre :
+La **sous-liste du moteur d'édition** (`subItems`) rend son glisser-déposer à
+travers ce port. L'injecter à la racine change donc toutes les sous-listes
+réordonnables, dont chaque ligne devient une cellule carrée, aussi haute que
+large. Injectez-le au plus près de votre grille :
 
 ```dart
-ZcrudScope(
+ZcrudScope.derive(
+  context,
   reorderRenderer: const ZDefaultReorderRenderer(),
-  child: monFormulaire,
+  child: maGrille,
 );
 ```
 

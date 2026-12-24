@@ -9,9 +9,13 @@ description: Réordonnancement interne opt-in par glisser-déposer pour zcrud, a
 
 `zcrud_reorder` est l'implémentation opt-in du port `ZReorderRenderer` de
 `zcrud_core` : il réordonne une collection **interne** à l'application par
-glisser-déposer, adossé au paquet tiers `reorderable_grid_view`. Le port a un
-défaut zéro-dépendance dans `zcrud_responsive` ; les deux implémentations
+glisser-déposer, adossé à une copie corrigée de `reorderable_grid_view`. Le port
+a un défaut zéro-dépendance dans `zcrud_responsive` ; les deux implémentations
 sont interchangeables.
+
+Déclarez aussi dans `dependency_overrides` la copie corrigée de `reorderable_grid_view`
+([copies tierces](https://github.com/zakarius-dev/zcrud/blob/main/docs/private-git-consumption.md#copies-tierces)) : sans
+elle, `pub get` échoue.
 
 ## Quand l'utiliser
 
@@ -19,8 +23,6 @@ sont interchangeables.
   accessible non gestuelle intégrée.
 - Quand le rendu de `reorderable_grid_view` est préféré au repli par défaut
   de `zcrud_responsive`.
-- Pour **enrichir le réordonnancement des sous-listes du moteur d'édition**
-  sans toucher au schéma : l'injection au scope suffit (voir ci-dessous).
 
 ## Quand ne pas l'utiliser
 
@@ -28,6 +30,8 @@ sont interchangeables.
   le rôle de `zcrud_dnd`, une capacité distincte.
 - Si le repli zéro-dépendance de `zcrud_responsive` suffit déjà : ce paquet
   reste un choix, jamais une obligation.
+- Pour les **sous-listes du moteur d'édition** : leurs lignes deviendraient des
+  cellules carrées (voir ci-dessous).
 
 ## Le port a un consommateur de premier plan : la sous-liste {#sous-liste}
 
@@ -35,12 +39,16 @@ Le champ `subItems` du moteur d'édition réordonne ses lignes par
 **glisser-déposer** — poignée de tête ≥ 48 dp, doublée d'**actions sémantiques
 de déplacement** par ligne, qui restent la voie non gestuelle. C'est le port
 `ZReorderRenderer` qui rend cette liste, donc **votre implémentation** dès
-qu'elle est injectée :
+qu'elle est injectée au-dessus du formulaire. La sous-liste demande une seule
+colonne sans donner de hauteur : les deux satellites en font des cellules
+carrées, aussi hautes que larges. Injectez donc le renderer au plus près de votre
+grille, pas à la racine :
 
 ```dart
-ZcrudScope(
+ZcrudScope.derive(
+  context,
   reorderRenderer: const ZPackageReorderRenderer(),
-  child: monFormulaire,
+  child: maGrille,
 );
 ```
 
@@ -55,22 +63,22 @@ Ce que l'injection apporte, implémentation par implémentation :
 | | Repli interne du cœur | `ZDefaultReorderRenderer` (`zcrud_responsive`) | `ZPackageReorderRenderer` (ce paquet) |
 |---|---|---|---|
 | Dépendance tirée | aucune | aucune (SDK seul) | `reorderable_grid_view` |
-| Disposition | une colonne | colonnes adaptatives | colonnes adaptatives |
-| Geste de glissement | dès le contact de la poignée | appui long | appui long, délai réglable (`dragStartDelay`), voie gestuelle débrayable (`dragEnabled`) |
+| Disposition | une colonne, à la hauteur du contenu | colonnes adaptatives, carrées sans `itemHeight` ni `aspectRatio` | colonnes adaptatives, carrées sans `itemHeight` ni `aspectRatio` |
+| Geste de glissement | dès le contact de la poignée | dès le contact de la poignée, ou appui long sur la cellule | appui long, délai réglable (`dragStartDelay`), voie gestuelle débrayable (`dragEnabled`) |
 | Autoscroll pendant le glissement | non | oui, sur le `Scrollable` englobant, seuils réglables | assuré par le paquet tiers |
 | Ordre optimiste, restauré si l'écriture échoue | non — l'ordre affiché reste celui de l'appelant | oui | oui |
 | Animations de déplacement des cellules | non | non | oui |
 
-Autrement dit : **quitter le repli interne** se paie surtout en autoscroll et en
-disposition adaptative, et les deux satellites y répondent. **Choisir celui-ci
+Autrement dit : les deux satellites apportent surtout l'autoscroll et la
+disposition en grille, utiles à votre propre collection plus qu'à une sous-liste.
+**Choisir celui-ci
 plutôt que le défaut zéro-dépendance** s'achète en animations de déplacement et
 en réglages de geste, contre une dépendance tierce de plus — un arbitrage, pas
 une montée en gamme automatique.
 
-**Le geste change avec le renderer, la voie accessible non.** Le repli interne
-démarre le glissement au contact de la poignée ; les deux satellites apportent
-leur propre châssis, dont le geste est l'**appui long sur la ligne** — la
-poignée y reste l'affordance visible. Les **actions sémantiques de déplacement**,
+**Le geste change avec le renderer, la voie accessible non.** Le repli interne et
+`ZDefaultReorderRenderer` démarrent le glissement au contact de la poignée. Avec
+`ZPackageReorderRenderer`, le geste est l'**appui long**, poignée comprise. Les **actions sémantiques de déplacement**,
 elles, sont exigées par le contrat du port : elles sont présentes dans les trois
 cas, et c'est ce qui rend les implémentations interchangeables sans régression
 d'accessibilité.

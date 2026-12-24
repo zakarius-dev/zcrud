@@ -8,13 +8,13 @@ description: Kit de widgets UI transverses — états de contenu, confirmation, 
 ## Rôle
 
 `zcrud_ui_kit` factorise les patterns UI génériques d'une application CRUD
-Flutter : l'état d'un contenu asynchrone en enum ([ZContentState]) plutôt
+Flutter : l'état d'un contenu asynchrone en enum (`ZContentState`) plutôt
 qu'en combinaisons de `bool`, la tonalité d'une confirmation
-([ZConfirmTone]), la sévérité d'un toast servie par un port pluggable
-([ZToaster]), une garde anti-perte de saisie ([ZDiscardChangesGuard]), un
+(`ZConfirmTone`), la sévérité d'un toast servie par un port pluggable
+(`ZToaster`), une garde anti-perte de saisie (`ZDiscardChangesGuard`), un
 index alphabétique cliquable, des transitions de route RTL-aware, et un
-**page-shell déclaratif** ([ZPageScaffold] / [ZPageShellBody] /
-[ZSearchableAppBar]) qui factorise l'app-bar recherchable, repliable et à
+**page-shell déclaratif** (`ZPageScaffold` / `ZPageShellBody` /
+`ZSearchableAppBar`) qui factorise l'app-bar recherchable, repliable et à
 onglets. Il dépend uniquement de `zcrud_core` et consomme ses seams en
 lecture seule, sans jamais importer de gestionnaire d'état ni de bibliothèque
 UI tierce.

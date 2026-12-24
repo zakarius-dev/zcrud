@@ -163,6 +163,8 @@ const config = {
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
+        // Absents du jeu de langages par défaut.
+        additionalLanguages: ['dart', 'bash'],
       },
     }),
 

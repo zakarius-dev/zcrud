@@ -18,15 +18,16 @@ paquets du dépôt en dépendent.
 
 Sa couche `domain/` est pur-Dart et exposée seule par
 `package:zcrud_core/domain.dart`, pour les satellites dont seuls les modèles
-ont besoin de rester transitivement pur-Dart.
+ont besoin de rester transitivement pur-Dart. `package:zcrud_core/edition.dart`
+n'en garde que la déclaration des champs (types, validateurs, conditions,
+configurations) et `ZcrudRegistry` : c'est l'import d'un modèle annoté.
 
 ## Quand l'utiliser
 
 - Pour tout **formulaire d'édition** ou **tableau de liste** de l'écosystème
   zcrud : `ZFieldSpec` pilote les deux depuis une seule déclaration.
 - Pour un état de formulaire qui ne reconstruit **jamais** l'écran entier à la
-  frappe (invariant [AD-2](../concepts/invariants.md#ad-2)) — l'objectif
-  produit historique de l'extraction du moteur.
+  frappe (invariant [AD-2](../concepts/invariants.md#ad-2)).
 - Pour un **contrat repository backend-agnostique** (`ZRepository<T>`) que
   n'importe quel adaptateur (`zcrud_firestore` ou un autre) peut implémenter.
 
@@ -36,6 +37,8 @@ ont besoin de rester transitivement pur-Dart.
   `zcrud_core` et se branche via `ZWidgetRegistry`.
 - Pour une grille de données `SfDataGrid` : c'est `zcrud_list`, qui implémente
   le port neutre `ZListRenderer` exposé ici.
+- Pour un écran CRUD déjà assemblé (liste, formulaire, corbeille) : c'est
+  [zcrud_screen](zcrud_screen.md), posé sur les briques décrites ici.
 - Pour la persistance Firestore/Hive concrète : ce sont les adaptateurs de
   `zcrud_firestore`, qui implémentent les ports neutres `ZRepository`/
   `ZLocalStore`/`ZRemoteStore`.
@@ -43,16 +46,236 @@ ont besoin de rester transitivement pur-Dart.
   ce sont les paquets de binding (`zcrud_riverpod`/`zcrud_get`/`zcrud_provider`),
   qui injectent le cycle de vie sans que le cœur en dépende.
 
+## Ce que `ZcrudScope` injecte {#zcrud-scope}
+
+`ZcrudScope` se pose une fois, au-dessus de `MaterialApp`. Il porte ce que l'application
+fournit au paquet : droits, libellés, thème, registres de champs et ports de rendu.
+
+```dart
+import 'package:material_ui/material_ui.dart';
+import 'package:zcrud_core/zcrud_core.dart';
+
+// Hors de `build` : le scope compare ce qu'il porte par identité.
+final ZcrudLabels mesLibelles =
+    ZcrudLabels(<String, String>{'save': 'Publier'});
+
+Widget monAttente(BuildContext context, ZLoadingIndicatorSize size) =>
+    switch (size) {
+      ZLoadingIndicatorSize.page => const LinearProgressIndicator(),
+      ZLoadingIndicatorSize.inline =>
+        const CircularProgressIndicator(strokeWidth: 2),
+    };
+
+Widget monApplication({required ZAcl acl, required Widget accueil}) =>
+    ZcrudScope(
+      acl: acl,
+      labels: mesLibelles,
+      loadingIndicatorBuilder: monAttente,
+      child: MaterialApp(
+        supportedLocales: const <Locale>[Locale('fr'), Locale('en')],
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          ZcrudLocalizationsDelegate(),
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        home: accueil,
+      ),
+    );
+```
+
+| Point | Ce qu'il faut savoir |
+|---|---|
+| **Droits** | Sans `acl`, tout est refusé (`ZDenyAllAcl`) : aucun geste soumis à un droit n'apparaît. `const ZAllowAllAcl()` ouvre tout, pour un prototype. Un geste propre à l'application se nomme `ZActionKey('monGeste')` ; seule une ACL qui implémente `ZKeyedAcl` peut l'accorder. |
+| **Surcharge par écran** | `ZcrudScope.derive(context, acl: …, child: …)` ne change que ce qu'il nomme. Un `ZcrudScope(…)` imbriqué ne reprend **rien** de celui du dessus, droits compris. |
+| **Binding** | `ZcrudRiverpodScope`, `ZcrudGetScope` et `ZcrudProviderScope` reprennent le scope ambiant **sauf son ACL** : la leur le remplace, et elle refuse tout si vous ne la passez pas. |
+| **Routes poussées** | `showDialog`, `showModalBottomSheet` et `showMenu` transmettent le scope de l'écran appelant. Un `Navigator.push` ne voit que celui posé au-dessus du `Navigator` : pour lui transmettre celui de l'écran, enveloppez la page poussée par `InheritedTheme.capture(from: context, to: navigator.context).wrap(…)`. |
+| **Libellés** | `labels` d'abord, puis la langue de l'application, puis l'anglais. `ZcrudLocalizationsDelegate` livre l'anglais et le français ; sans lui, les textes du paquet sont en anglais. `label(context, 'save')` applique la même règle dans vos widgets. |
+| **Material** | Le paquet se dessine avec `material_ui`, et toute l'application doit l'employer : sous le `MaterialApp` du SDK Flutter, ses widgets ne trouvent ni thème ni textes. Même règle pour `GlobalMaterialLocalizations` : avec celui de `flutter_localizations`, toute langue autre que l'anglais lève une erreur à l'affichage. |
+| **Attente** | `loadingIndicatorBuilder` dessine les attentes du paquet : chargement d'une liste (`page`), envoi d'un formulaire ou d'un fichier (`inline`, dans une petite boîte carrée). Sans lui, un `CircularProgressIndicator`. |
+
+## L'état du formulaire et l'enregistrement {#etat-du-formulaire}
+
+Un champ peut **afficher** une saisie que le formulaire ne contient pas encore : une
+étiquette tapée et pas ajoutée, une latitude sans longitude, un texte riche en cours de
+frappe. `ZFormController` la compte à part, pour que ni la fermeture ni l'enregistrement
+ne la perdent.
+
+| Membre | Effet |
+|---|---|
+| `hasUnsavedChanges` | `true` quand une valeur écrite a changé **ou** qu'une saisie attend. C'est le canal à écouter avant de fermer. |
+| `isDirty` | `true` quand une valeur écrite a changé. Il ne voit pas les saisies en attente. |
+| `hasPendingInput`, `pendingInputNames`, `isInputPending(nom)` | Les saisies en attente, et les champs qui les portent. |
+| `commitPendingInputs()` | Écrit celles qui peuvent l'être, et rend `false` s'il en reste une impossible à écrire. À appeler avant de lire `values` ou de valider. `ZStepperEdition`, au changement d'étape, et le repli d'une section le font déjà. |
+| `pendingInputErrors` | Le message de chaque champ dont la saisie ne peut pas être écrite. |
+| `revealErrors()` | Affiche les messages de tout le formulaire, ceux des champs jamais touchés compris. |
+| `snapshot()` | Fige ce qui part : `values`, et `removedFiles`, les fichiers retirés d'un champ, à effacer du stockage. |
+| `markPristine(saved: …)` | Tient l'instantané pour enregistré : ce que l'utilisateur a changé pendant l'envoi reste à enregistrer. Sans argument, tout l'état courant est tenu pour enregistré. |
+| `reseed(valeurs)` | Charge des valeurs venues d'ailleurs et en fait la nouvelle référence. **Tout** le formulaire redevient non modifié, même si la map ne porte qu'un champ. |
+| `reset()` | Revient à la référence et abandonne les saisies en attente. |
+| `normalizeValue(nom, valeur)` | Remplace une valeur par la même, écrite autrement (un Markdown converti en Delta), sans compter de modification. |
+
+```dart
+import 'package:zcrud_core/zcrud_core.dart';
+
+Future<void> enregistrer(
+  ZFormController controller,
+  Future<void> Function(Map<String, Object?> valeurs) envoyer,
+) async {
+  if (!controller.commitPendingInputs()) {
+    controller.revealErrors();
+    return;
+  }
+  final ZFormSnapshot envoi = controller.snapshot();
+  await envoyer(envoi.values);
+  controller.markPristine(saved: envoi);
+}
+```
+
+**Ce qui ne peut pas s'écrire arrête l'enregistrement.** Un nombre illisible (« 1.2.3 ») ou
+une coordonnée incomplète garde son texte à l'écran et montre un message sous le champ, à la
+sortie du champ ou à la première tentative d'enregistrement. Dans un formulaire à étapes,
+« Suivant » et « Terminer » s'arrêtent de la même façon, et une section ne se replie pas.
+Corriger ou effacer le texte libère le formulaire. « Précédent » reste libre et abandonne
+cette saisie, comme une condition qui masque son champ.
+
+`ZEditionSubmitController` et son bouton `ZSubmitButton` suivent cette séquence, avec la
+validation en plus : un formulaire invalide révèle ses erreurs sans appeler `onSubmit`. Si
+le serveur renvoie des valeurs, écrivez-les dans `onSubmit` par `reseed`, jamais par
+`setValue` : une valeur posée par `setValue` pendant l'envoi compte comme une modification
+de l'utilisateur.
+
+**Avant de fermer.** `ZDiscardGuard(controller: …, onConfirmDiscard: …, child: …)` retient
+la sortie tant que `hasUnsavedChanges` vaut `true` et appelle votre confirmation ; sans
+`onConfirmDiscard`, il laisse sortir. [zcrud_ui_kit](zcrud_ui_kit.md) fournit la même
+garde avec son dialogue, `ZDiscardChangesGuard(isDirty: controller.hasUnsavedChanges, …)` :
+donnez-lui vos textes, ceux par défaut sont en anglais.
+
+**Dans votre propre champ.** Un widget servi par `ZWidgetRegistry` qui appelle
+`ctx.onChanged` à chaque frappe n'a rien à signaler. S'il attend avant d'écrire, il passe
+un `ZPendingInput` à `ctx.setPendingInput`, et le retire **après** avoir écrit :
+
+```dart
+import 'package:flutter/foundation.dart';
+import 'package:zcrud_core/zcrud_core.dart';
+
+void surFrappe(
+  ZFieldWidgetContext ctx, {
+  required VoidCallback valider,
+  required VoidCallback abandonner,
+}) =>
+    ctx.setPendingInput
+        ?.call(ZPendingInput(commit: valider, discard: abandonner));
+
+void ecrire(ZFieldWidgetContext ctx, Object? valeur) {
+  ctx.onChanged(valeur); // la valeur d'abord…
+  ctx.setPendingInput?.call(null); // …le signal ensuite
+}
+```
+
+Une saisie que votre champ ne sait pas écrire se déclare par
+`ZPendingInput.invalid('Heure incomplète')` : elle retient la fermeture et l'enregistrement,
+et le formulaire affiche ce message sous le champ. Un champ retiré de l'écran perd son signal d'office ; s'il doit écrire depuis
+`dispose`, il passe par `zRunOutsideBuild`.
+
+## La liste {#liste}
+
+`ZListController` interroge un `ZRepository` et publie un état ; `DynamicList` dessine cet
+état.
+
+```dart
+import 'package:material_ui/material_ui.dart';
+import 'package:zcrud_core/zcrud_core.dart';
+
+Widget listeDe<T extends ZEntity>(
+  ZListController<T> controller,
+  List<ZFieldSpec> fields,
+) =>
+    ValueListenableBuilder<ZListViewState>(
+      valueListenable: controller.state,
+      builder: (context, state, _) => DynamicList<T>(
+        fields: fields,
+        state: state,
+        sorts: controller.sorts,
+        onSortChanged: controller.setSort,
+        queryKey: controller.displayedRequest,
+      ),
+    );
+```
+
+| Sujet | Comportement |
+|---|---|
+| **Mise en page** | `ZListDataGridLayout`, le défaut, demande un renderer : celui de [zcrud_list](zcrud_list.md), par `ZcrudScope(listRenderer: …)` ou `DynamicList(renderer: …)`. `ZListBuilderLayout`, `ZListGridLayout` et `ZListCustomLayout` sont dessinées par le cœur. |
+| **Tri** | `DynamicList` ne trie pas : il montre les lignes dans l'ordre reçu et remonte la demande par `onSortChanged`, depuis les en-têtes de la grille. Le contrôleur la transmet à la source, ou trie lui-même s'il lit en mémoire. Une base documentaire écarte les éléments qui n'ont pas le champ trié ; le tri en mémoire les garde. |
+| **Recherche** | `setSearch` compare la valeur **stockée** des champs `searchable`, sans tenir compte de la casse ni des accents : un choix se trouve par sa clé, pas par son libellé. Pour chercher ce que la liste affiche, déclarez `searchSubject: ZSearchSubject.displayedText` et `displayText: zListDisplayText(fields, formatting: zListFormatOf(context))`. |
+| **Pages** | `pageSize` lit par pages. `loadMore()` ajoute la suivante, et ne fait rien s'il n'y en a plus. **Rien ne l'appelle à votre place** : c'est à l'écran de le faire, ou à la grille par `ZSfDataGridRenderer(onLoadMore: controller.loadMore)`. |
+| **Relecture** | Les lignes affichées restent à l'écran pendant une relecture, que `refreshing` signale. `ZListLoading` ne revient qu'après une erreur. Un dépôt, un `toRow` ou un `itemFilter` qui lève donne `ZListError`. |
+| **Lecture en mémoire** | `ZListPaginationMode.inMemory`, `itemFilter` et `baseFilterGroups` lisent le jeu **entier** avant de filtrer et de paginer. Une recherche aussi, quand elle porte sur le texte affiché ou que le dépôt la délègue (`ZDelegatesSearch`), ce que font ceux de `zcrud_firestore`. |
+| **Écritures faites ailleurs** | `watchMutations: true` relit la liste quand le dépôt signale une écriture. Un listing servi par pages n'écoute alors que la première ; `mutationScope: ZListMutationScope.collection` écoute tout, au prix d'une lecture de la collection entière. Sans écoute, la liste ne se relit que sur une nouvelle demande ou sur `refresh()`. |
+
+**Les colonnes** viennent du schéma. Dix-huit types en ont une d'office : textes, nombres,
+booléen, dates, choix, étiquettes, pays, téléphone, note, curseur et couleur. Les autres —
+dont `relation` — et l'identifiant sont omis **sans message**. `ZColumnPolicy`, passée par
+`columnPolicy`, corrige ce choix : `forceInclude` ajoute, `forceExclude` retire, et
+`overrides` règle une colonne (en-tête, largeur, clé de tri, devise lue dans la ligne par
+`ZCurrencyFormat`, texte calculé sur la ligne entière par `formatWithRow`).
+
+**Une cellule** montre le libellé d'un choix, « Oui » ou « Non » pour un booléen, et passe
+les nombres et les dates par les ports du scope (`numberDisplayFormatter`,
+`dateDisplayFormatter`) ; sans port, le nombre brut et la date ISO. Elle ne connaît que les
+`choices` déclarés sur le champ : pour des options calculées ou servies par un registre,
+fournissez le texte par `formatWithRow`, sinon la cellule affiche « Option indisponible ».
+
+La recette [Afficher une liste avec recherche, tri et pagination](../guides/cookbook.md#liste-recherche-tri)
+montre l'écran entier.
+
+## Le contrat d'un dépôt {#contrat-de-depot}
+
+Chaque méthode de `ZRepository<T>` rend un `Either<ZFailure, T>` ; `watchAll` et `watch`
+rendent un flux nu ([AD-11](../concepts/invariants.md#ad-11)). Un code qui ne fait que lire
+déclare `ZReadOnlyRepository<T>` : écrire n'y compile pas.
+
+**La première émission de chaque abonnement est l'état courant**, liste vide comprise ;
+chaque émission suivante signale une écriture. Si l'état courant est inconnu, le flux émet
+une erreur : il ne se tait jamais. Un flux muet à l'abonnement laisse sur son chargement
+l'écran qui le dessine, et `ZListController`, qui prend la première émission pour ce qu'il
+vient de lire, peut manquer la première écriture.
+
+```dart
+import 'package:zcrud_core/domain.dart';
+
+Stream<List<T>> observer<T extends ZEntity>(
+  List<T> Function() etatCourant,
+  Stream<void> ecritures,
+) =>
+    Stream<List<T>>.multi((abonne) {
+      abonne.add(etatCourant()); // l'état courant, pour cet abonné
+      final suite = ecritures.listen((_) => abonne.add(etatCourant()));
+      abonne.onCancel = suite.cancel;
+    });
+```
+
+Deux points surprennent :
+
+- `watchAll` et `getById` ne voient jamais la corbeille. Elle se lit par `watch`, `getAll`
+  ou `count`, avec `ZDataRequest(deletedScope: ZDeletedScope.deletedOnly)`.
+- `save(item, collectionId: …)` **change l'emplacement d'écriture**. Ce n'est pas le
+  `collectionId` de `ZAcl.can` : y passer une clé de droits écrit les données ailleurs,
+  sans erreur.
+
 ## Le thème et la couleur {#theme-couleur}
 
-Au-delà des jetons de `ZcrudTheme`, le cœur porte les **primitives de couleur**
-partagées par tous les satellites. Elles vivent ici — et pas dans le paquet qui
-les a fait naître — parce qu'un calculateur de contraste est unique par
-construction : deux copies finissent toujours par diverger, et une arête
-`zcrud_chat → zcrud_study` violerait l'invariant
-[AD-1](../concepts/invariants.md#ad-1). `zcrud_study` continue de les exposer
-**sous les mêmes noms** par ré-export : un hôte qui les importait de là n'a rien
-à changer.
+`ZcrudTheme` porte les jetons visuels du paquet. `ZcrudTheme.of(context)` rend le premier
+trouvé, **sans fusion** : celui du `ZcrudScope`, puis l'extension du `ThemeData` de
+`material_ui`, puis un repli dérivé du `ColorScheme`. Un `ZcrudTheme(…)` posé pour un seul
+jeton remplace donc tous ceux de l'application ; pour n'en changer que quelques-uns, partez
+de `ZcrudTheme.of(context).copyWith(…)`. Par défaut, le cœur ne peint aucune couleur de
+référence : `referenceProfile: ZReferenceProfile.legacy` les active.
+[zcrud_themes](zcrud_themes.md) fournit des thèmes prêts.
+
+Le cœur porte aussi les **primitives de couleur** partagées par tous les satellites. Elles
+vivent ici parce qu'un calculateur de contraste est unique par construction : deux copies
+finissent toujours par diverger, et le cœur est le seul paquet dont tous dépendent
+([AD-1](../concepts/invariants.md#ad-1)). `zcrud_study` les ré-exporte **sous les mêmes
+noms**.
 
 ### Une teinte lisible sur la surface courante
 
@@ -150,7 +373,7 @@ La **pastille** — l'aplat arrondi peint sous un glyphe d'ornement décoratif �
 par trois jetons : `adornmentIconBackgroundAlpha` (l'opacité, seul jeton déclencheur),
 `adornmentIconBackgroundRadius` et `adornmentIconSize`. Sans l'alpha, aucun conteneur
 n'est ajouté à l'arbre ; sans teinte résolue non plus, car le fond d'une pastille n'a pas
-d'autre source de couleur qu'elle, et le paquet n'en invente aucune (FR-26). Un ornement
+d'autre source de couleur qu'elle, et le paquet n'en invente aucune. Un ornement
 **interactif** (`ZFieldAdornment.onTap`) n'est jamais pastillé : il garde sa cible de
 48 dp et son affordance de bouton.
 
@@ -194,16 +417,18 @@ l'inventaire de ce que le socle lui soumet, cœur et satellites confondus.
 |---|---|---|
 | `zcrud.fieldType.<type>` | `zFieldTypeTintKey(EditionFieldType)` | la décoration d'un champ (ci-dessus) |
 | `zcrud.fieldAccent.<nom du champ>` | `zFieldAccentKey(String)` | l'accent supérieur d'un champ nommé (ci-dessus) |
-| `zcrud.signature.<identité>` | `zSignatureKey(String)` | tout ce qui se colore par **identité libre** : en-tête de section d'un formulaire groupé, carte et barre de progression de dossier, app-bar et bouton flottant d'une page, puce d'identité, résumé de session |
+| `zcrud.signature.<identité>` | `zSignatureKey(String)` | tout ce qui se colore par **identité libre** : en-tête de section d'un formulaire ou d'une page d'étude, carte et barre de progression de dossier, app-bar et bouton flottant d'une page, puce d'identité, résumé de session |
 | `flashcard.type.<type de carte>` | `kZFlashcardTypeGradientKeyPrefix` (`zcrud_study`) et `kZFlashcardReviewTypeGradientKeyPrefix` (`zcrud_flashcard`), même valeur | la bande d'accent de la carte de flashcard par défaut **et** le liseré de la carte de révision |
-| le **nom nu** d'un type de carte (`openQuestion`…) | — | dernier recours de la carte de révision, pour les résolveurs antérieurs à la clé préfixée |
+| le **nom nu** d'un type de carte (`openQuestion`…) | — | la carte de révision, quand la clé préfixée reste sans réponse |
 | la clé que **vous** passez | — | les paramètres `gradientKey` de l'app-bar, du bouton flottant, de la carte de dossier et du chrome Markdown — ce dernier valant le **nom du champ** quand vous ne le déclarez pas |
 
 `zcrud.signature.*` est la seule famille à porter une **valeur de référence** : quand
 aucun résolveur ne répond, elle retombe sur `ZcrudTheme.signaturePalette`, puis sur la
 palette auditée du socle — cette dernière uniquement sous le profil de référence `legacy`
-(`ZcrudTheme.referenceProfile`, neutre par défaut). Les autres familles restent
-**seam-only** : sans résolveur, `null`, et rien n'est peint.
+(`ZcrudTheme.referenceProfile`, neutre par défaut). Les clés de champ n'ont **aucun
+repli** : sans résolveur, rien n'est peint. Les clés de type de carte se replient dans leur
+satellite : le jeton `ZcrudTheme.flashcardTypeGradients`, puis, pour la carte de liste de
+`zcrud_study`, sa propre table de référence.
 
 La recette [Teinter les cartes de flashcard par type](../guides/cookbook.md#degrade-flashcard-type)
 montre un résolveur complet, du `ZcrudScope` jusqu'à la bande peinte.
@@ -216,8 +441,11 @@ connaît ni le chat, ni les flashcards, ni la carte mentale, si bien que le mêm
 signal sert partout où quelque chose se génère.
 
 `palette` et `period` sont **requis, par principe** : le cœur n'invente ni
-couleur ni tempo (FR-26). Les deux appartiennent à la table de référence du
+couleur ni tempo. Les deux appartiennent à la table de référence du
 module appelant, elle-même remplaçable par jeton et par paramètre.
+`ZColorCycle.busy(context, builder: …)` les lit dans le thème (`busyPalette`,
+`busyCycleInterval`) ; sans palette déclarée ni profil `legacy`, il rend une seule
+teinte fixe, `ColorScheme.primary`.
 
 | Paramètre | Rôle et défaut |
 |---|---|
@@ -259,10 +487,9 @@ est capté défensivement — aucune écriture, aucun crash
 ([AD-10](../concepts/invariants.md#ad-10)).
 
 **Les trois gestes se gouvernent séparément.** `canCreate`, `canEdit` et
-`canCopy` valent `true` par défaut : un handler écrit avant cette capacité se
-comporte exactement comme avant. Enregistrer un handler n'ouvre donc plus
-forcément les trois boutons — un utilisateur peut avoir le droit de *modifier*
-sans avoir celui de *créer*.
+`canCopy` valent `true` par défaut : un handler qui ne les redéfinit pas ouvre
+les trois boutons. Redéfinissez-les pour en fermer : un utilisateur peut avoir
+le droit de *modifier* sans avoir celui de *créer*.
 
 | Point du contrat | Ce qu'un appelant doit savoir |
 |---|---|
@@ -283,9 +510,14 @@ présentateur riche enrôlé via `ZcrudScope.selectPresenter`, dont
 ## Le formulaire groupé : sections, ordre et en-têtes {#formulaire-groupe}
 
 `DynamicEdition` dispose de deux voies de rendu. La voie **plate** aligne les champs les
-uns sous les autres, dans l'ordre de `fields`. La voie **groupée** — la seule qui décore —
-s'active dès qu'une mise en page responsive est déclarée (`layout`) ou qu'une des
+uns sous les autres, dans l'ordre de `fields`, et pose le titre d'une section à chaque
+changement de section. La voie **groupée** y ajoute la grille, l'habillage et le repli ;
+elle s'active dès qu'une mise en page responsive est déclarée (`layout`) ou qu'une des
 `sections` est `collapsible`, porte une `icon` ou un `style`.
+
+**Le titre identifie la section.** Donnez-en un différent à chacune : dans la voie
+groupée, deux sections de même titre — deux titres vides compris — n'en font qu'une, et
+les champs de la seconde ne sont pas rendus.
 
 **L'ordre déclaré de `fields` fait loi.** Une section est émise à la position de son
 **premier membre visible** ; les champs qui n'appartiennent à aucune section forment des
@@ -297,6 +529,15 @@ d'une section, les membres suivent l'ordre de la déclaration de la section.
 nœud sémantique. C'est la règle générale du paquet — rien de déclaré, rien d'ajouté à
 l'arbre. Le corollaire mérite d'être connu : une section `collapsible` sans en-tête n'a
 aucun déclencheur de repli, et **reste dépliée**.
+
+**Une section repliée garde ses valeurs.** Ses champs quittent l'écran, pas le contrôleur.
+
+**Deux champs empilés sont séparés de 12 dp.** `DynamicEdition(interFieldGap: …)` règle cet
+écart pour un formulaire, `ZcrudTheme.fieldGap` pour toute l'application ; `0` le supprime.
+Une grille (`layout`) a ses propres gouttières.
+
+**`DynamicEdition(readOnly: true)` affiche une fiche de consultation** : chaque champ montre
+sa valeur, et un champ vide disparaît, sauf s'il déclare `showIfNull: true`.
 
 `ZEditionSection` porte deux canaux d'habillage, `null` par défaut l'un comme l'autre :
 `icon`, le glyphe de préfixe rendu avant le titre, et `style`, un `ZEditionSectionStyle`.
@@ -375,6 +616,12 @@ geste que l'ACL refuse, seulement retirer un geste qu'elle autorise. L'action
 « restaurer » d'une ligne en soft-delete échappe à `showDeleteAction` — sans elle, la ligne
 serait un cul-de-sac.
 
+L'ACL lue est celle du `ZcrudScope`, sauf si `ZSubListSeams.acl` en déclare une pour ce
+champ. **Sans ACL, le mode `compact` n'offre aucun geste, pas même l'ajout** : c'est le refus
+par défaut du scope. `ZSubListConfig.aclCollectionId` n'est que le nom de collection transmis
+à `ZAcl.can`. Les modes `inline` et `tags` ne consultent pas l'ACL : pour les fermer,
+déclarez le champ `readOnly`.
+
 ### L'en-tête
 
 `ZSubListSeams.headerBuilder` reçoit une `ZSubListHeaderView` : le `field` conteneur, le
@@ -383,8 +630,7 @@ déjà filtré par l'ACL, et `onAdd` — le rappel qui ouvre le formulaire de cr
 `null` quand la création n'est pas autorisée. C'est ce rappel qui permet d'**habiller**
 l'ajout, et pas seulement de le positionner, sans renoncer à la machinerie native.
 
-`headerBuilder` prime sur `captionBuilder` quand les deux sont déclarés ; `captionBuilder`
-reste honoré à l'identique pour un seam déjà écrit.
+`headerBuilder` prime sur `captionBuilder` quand les deux sont déclarés.
 
 ### Six jetons pour l'aération verticale
 
@@ -401,14 +647,17 @@ exactement celle du rendu natif.
 | `subListTableVerticalMargin` | au-dessus et au-dessous de la table de résumé | 4 |
 | `subListBlockEndPadding` | fin de bloc, sous le contrôle d'ajout des modes `inline` et `tags` | 8 |
 
-La recette la plus compacte pose les six à la fois :
+La recette la plus compacte pose les six à la fois. `derive` et `copyWith` gardent les
+droits et les autres jetons de l'application :
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
-Widget compactSubLists(Widget child) => ZcrudScope(
-      theme: const ZcrudTheme(
+Widget compactSubLists(BuildContext context, {required Widget child}) =>
+    ZcrudScope.derive(
+      context,
+      theme: ZcrudTheme.of(context).copyWith(
         subListCaptionTopPadding: 0,
         subListHeaderTopPadding: 0,
         subListRowVerticalPadding: 0,
@@ -419,6 +668,12 @@ Widget compactSubLists(Widget child) => ZcrudScope(
       child: child,
     );
 ```
+
+Deux autres jetons règlent l'horizontale des lignes hors table :
+`subListRowHorizontalPadding` (16), la marge externe, qui compte aussi dans la largeur sous
+laquelle la table s'empile, et `subListRowInnerPadding` (12), l'intérieur du cadre en mode
+`compact`. Trois habillent la poignée : `subListDragHandleIcon`, `subListDragHandleSize` et
+`subListDragHandleColor`.
 
 Un poste **n'est délibérément pas réglable** : le jeu qui porte la cible tactile de 48 dp
 d'une poignée de réordonnancement. C'est un plancher d'accessibilité
@@ -453,6 +708,11 @@ champ multi-ligne, texte sinon — jamais une exception. Et un champ **rendu** m
 garde le clavier multi-ligne quelle que soit la déclaration : la touche retour lui est
 nécessaire, la déclaration ne porte que sur les champs mono-ligne.
 
+Un champ nombre choisit son clavier lui-même. La virgule tapée ou collée y vaut le point
+décimal, sauf dans les langues où elle groupe les milliers, comme l'anglais ;
+`zDecimalCommaFormatters(context)` donne la même règle à vos propres champs. Un champ
+`integer` n'accepte que des chiffres : ni séparateur, ni signe.
+
 ### Une règle de texte pour tout un formulaire
 
 `ZcrudScope(defaultTextConfig: …)` pose une `ZTextConfig` **par défaut**, appliquée à tout
@@ -462,18 +722,20 @@ fusion membre à membre. C'est le canal qui évite de re-déclarer la même capi
 le même clavier champ par champ sur un formulaire entier.
 
 `ZTextCapitalization` compte un mode `lowercase` en plus des trois modes conventionnels.
-Comme les autres, la garantie est portée par un formateur déterministe : elle tient au
-collage, à la saisie programmatique et au clavier physique, là où l'indice de clavier
-logiciel du système ne dit rien. `ZTextConfig.textTransform` couvre le reste — une fonction
-pure et totale, appliquée **après** la capitalisation, donc le dernier mot revient à l'hôte.
+Comme les autres, la garantie est portée par un formateur de saisie : elle tient au collage
+et au clavier physique, là où l'indice de clavier logiciel du système ne dit rien. Elle ne
+touche ni une valeur préremplie, ni une valeur écrite par programme.
+`ZTextConfig.textTransform` couvre le reste — une fonction pure et totale, appliquée
+**après** la capitalisation, donc le dernier mot revient à l'hôte.
 
 ### Le formatage d'affichage des nombres
 
 `ZNumberDisplayFormatter` est le port de **projection** d'un nombre, jumeau du port de
 dates : injecté par `ZcrudScope(numberDisplayFormatter: …)`, consommé par la fiche de
-lecture d'un champ numérique et par le résumé d'une sous-liste. Le paquet n'invente aucun
-format — un rendu localisé exige `intl`, dont le cœur ne dépend pas
-([AD-1](../concepts/invariants.md#ad-1)).
+lecture d'un champ numérique, par le résumé d'une sous-liste et par les cellules d'une
+liste. Le cœur n'invente aucun format — un rendu localisé exige `intl`, dont il ne dépend
+pas ([AD-1](../concepts/invariants.md#ad-1)). [zcrud_intl](zcrud_intl.md) fournit une
+implémentation prête, `ZIntlNumberDisplayFormatter`.
 
 Le repli est **défini et total** ([AD-10](../concepts/invariants.md#ad-10)) : la chaîne
 brute, dans tous les chemins dégradés — aucun port injecté, valeur non numérique, port qui
@@ -487,8 +749,13 @@ restent apposés **après** ce formatage : le port n'a pas à les connaître.
 borne. Elle est lue **à la validation**, et le champ borné est **revalidé quand le champ
 référencé change** — par un abonnement ciblé à sa tranche, jamais par un rebuild du
 formulaire ([AD-2](../concepts/invariants.md#ad-2)). Une référence absente ou non numérique
-est non bloquante, jamais une exception. `ZDateConfig.firstDateKey`/`lastDateKey` suivent
-exactement la même mécanique.
+est non bloquante, jamais une exception.
+
+**Une date se borne autrement.** `ZDateConfig.firstDateKey` et `lastDateKey` sont lues à
+l'**ouverture du sélecteur** : elles limitent les jours proposés, elles ne valident rien. Si
+la date de début change ensuite, la date de fin déjà choisie reste acceptée. Pour refuser une
+plage inversée, ajoutez `ZValidatorSpec.minKey('date_debut')` au champ de fin : ce validateur
+compare aussi les dates ISO, et son message se règle par `errorText`.
 
 ### La lecture seule conditionnelle
 
@@ -500,6 +767,11 @@ spec — toutes familles comprises, champs servis par un registre inclus.
 Une règle à retenir : **le statique prime**. Une dérivation qui rend `false`, ou qui lève,
 laisse le `readOnly` déclaré sur la spec reprendre seul la main ; elle ne rend jamais
 éditable un champ déclaré `readOnly: true`.
+
+Les deux n'ont pas le même aspect. Un champ **déclaré** `readOnly` s'affiche en fiche de
+lecture, libellé et valeur, au lieu d'une zone de saisie grisée ;
+`ZcrudScope(readOnlyFieldsAsCards: false)` rétablit la zone grisée. Une lecture seule
+**dérivée** verrouille le champ sans changer sa forme.
 
 ### L'œil du mot de passe, et l'ornement qui répond au tap
 
@@ -534,15 +806,24 @@ d'entrée est `ZFormController.seedDefaultValue(name, value)`, idempotent.
 |---|---|
 | `ZFieldSpec` / `EditionFieldType` | Schéma déclaratif `const` d'un champ, source unique pour l'édition et la liste. |
 | `ZFormController` | Contrôleur `ChangeNotifier` du formulaire — une `ValueListenable` par champ (invariant [AD-2](../concepts/invariants.md#ad-2)). |
+| `ZFormSnapshot` / `ZPendingInput` | Ce qui part à l'enregistrement, et une saisie affichée mais pas encore écrite ([l'état du formulaire](#etat-du-formulaire)). |
+| `ZEditionSubmitController` / `ZSubmitButton` | Validation, envoi et état de l'envoi, avec le bouton qui les montre. |
+| `ZDiscardGuard` | Retient la fermeture d'un formulaire qui a quelque chose à perdre. |
 | `DynamicEdition` / `DynamicList` | Formulaire et liste de référence, dispatchés par type de champ / mise en page. |
+| `ZListController` / `ZColumnPolicy` | Requête, état et relecture d'une liste ; choix et réglage de ses colonnes ([la liste](#liste)). |
+| `ZWidgetRegistry` / `ZFieldWidgetContext` | Branche le widget d'un type de champ, ou celui d'un `widgetKind` propre à l'application (`ZcrudScope(widgetRegistry: …)`). |
 | `ZRelationCrudHandler` / `ZRelationCrudOffer` | Port du CRUD inline d'une entité liée, et la lecture **défensive et fermante** des trois droits (`offersCreate`/`offersEdit`/`offersCopy`). |
-| `ZRepository<T>` / `ZFailure` | Contrat repository backend-agnostique et hiérarchie d'erreurs maison (invariant [AD-5](../concepts/invariants.md#ad-5)/[AD-11](../concepts/invariants.md#ad-11)). |
-| `ZcrudScope` / `ZcrudTheme` | Injection zéro-dépendance (resolver, l10n, thème) et jetons visuels thémés. |
+| `ZRepository<T>` / `ZReadOnlyRepository<T>` / `ZFailure` | Contrat repository backend-agnostique, sa moitié en lecture seule et la hiérarchie d'erreurs maison (invariant [AD-5](../concepts/invariants.md#ad-5)/[AD-11](../concepts/invariants.md#ad-11)). |
+| `ZcrudScope` / `ZcrudTheme` | Injection zéro-dépendance (droits, libellés, thème, registres, ports de rendu) et jetons visuels thémés. |
+| `ZAcl` / `ZKeyedAcl` | Port des droits, refusant par défaut ([AD-16](../concepts/invariants.md#ad-16)) ; la seconde décide aussi des gestes propres à l'application. |
+| `ZLoadingIndicator` | L'indicateur d'attente de l'application, à poser aussi dans vos propres écrans. |
+| `ZTextInput` / `showZChoiceSheet` | Champ de texte et feuille de choix au style du paquet, utilisables hors de tout formulaire. |
 | `zReadableTintOn` / `ZColorCycle` | Teinte portée à un plancher de contraste **mesuré sur la surface passée**, et cycle de teintes « tâche en cours » (palette et tempo requis). |
 | `zResolveFieldTint` / `zResolveFieldAccent` / `zResolveTintedAdornment` | Chaîne publique de la teinte par type de champ : teinte normalisée, couleur d'accent, ornement prêt à poser pour un présentateur riche. |
 | `ZReorderRenderer` | Port neutre de rendu réordonnable — injecté par `ZcrudScope`, repli interne zéro-injection, voie non gestuelle garantie par le contrat. |
 | `ZEditionSection` / `ZEditionSectionStyle` | Section visuelle d'un formulaire et son habillage déclaré (icône, filets, chevrons) — tout nullable, rendu natif à défaut. |
 | `ZNumberDisplayFormatter` | Port neutre de formatage d'affichage d'un nombre, à repli total sur la chaîne brute. |
+| `ZAudioPlaybackPort` | Port de lecture audio, consommé par [zcrud_note](zcrud_note.md) et [zcrud_study](zcrud_study.md) ; l'application fournit le moteur. |
 
 ## Voir aussi
 

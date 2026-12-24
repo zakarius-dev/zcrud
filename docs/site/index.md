@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # zcrud
 
-**zcrud** est un écosystème de 41 paquets Flutter qui transforme un **schéma déclaratif de
+**zcrud** est un écosystème de 42 paquets Flutter qui transforme un **schéma déclaratif de
 champs** (`ZFieldSpec`) en applications CRUD complètes : formulaires d'édition, tableaux de
 liste, export PDF/Excel, synchronisation offline-first — avec des champs riches (Markdown,
 géo, téléphone, sous-listes, flashcards, mindmaps, chat).
@@ -24,7 +24,8 @@ géo, téléphone, sous-listes, flashcards, mindmaps, chat).
 - **Offline-first par contrat.** Store local source de vérité, sync différée,
   Last-Write-Wins, soft-delete ([AD-9](concepts/invariants.md#ad-9)).
 - **Modulaire par construction.** Le graphe de dépendances est acyclique et vérifié :
-  vous n'embarquez que ce que vous importez ([AD-1](concepts/invariants.md#ad-1)).
+  vous n'embarquez que les paquets que vous déclarez et ceux dont ils dépendent
+  ([AD-1](concepts/invariants.md#ad-1)).
 
 ## Par où commencer
 
@@ -53,8 +54,9 @@ géo, téléphone, sous-listes, flashcards, mindmaps, chat).
    zcrud_screen ← l'écran CRUD assemblé, au-dessus des briques ci-dessus
 ```
 
-Chaque paquet expose son API par un barrel unique (`lib/<pkg>.dart`) ; l'implémentation
-vit sous `lib/src/` et n'est pas un contrat.
+Chaque paquet expose son API par un barrel (`lib/<pkg>.dart`), que complètent parfois des
+entrées plus étroites (`package:zcrud_core/domain.dart`) ; l'implémentation vit sous
+`lib/src/` et n'est pas un contrat.
 
 ## Documentation
 

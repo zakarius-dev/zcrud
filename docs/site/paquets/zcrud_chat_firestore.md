@@ -15,13 +15,15 @@ spécifique** : la fabrique `buildChatRouterFirestoreRepository` construit un
 forme sur le fil est la forme canonique. Le paquet est un **puits du
 graphe** : il dépend de `zcrud_core`, `zcrud_chat_kernel` et
 `zcrud_firestore`, et aucun de ces trois ne dépend de lui
-([AD-1](../concepts/invariants.md#ad-1)).
+([AD-1](../concepts/invariants.md#ad-1)). Il attend `cloud_firestore` 7 :
+votre application monte toute la famille Firebase à la même génération.
 
 Ce qu'il apporte en propre est le **point d'accroche** dont un hôte a besoin
 pour une collection qui lui préexiste : un codec legacy optionnel, la
 sémantique de suppression au choix de l'hôte, et un tri **défensif** des
-documents — un document étranger ou illisible est écarté et journalisé,
-jamais décodé en routeur vide actif.
+documents — un document étranger ou illisible est écarté, jamais décodé en
+routeur vide actif. Passez `logger:` pour savoir lesquels : sans lui, l'écart
+est silencieux.
 
 ## Quand l'utiliser
 
@@ -43,16 +45,20 @@ jamais décodé en routeur vide actif.
 ## La recette
 
 ```dart
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:zcrud_chat_firestore/zcrud_chat_firestore.dart';
+import 'package:zcrud_firestore/zcrud_firestore.dart'; // ZDeletionSemantics
 
 final routeurs = buildChatRouterFirestoreRepository(
   firestore: FirebaseFirestore.instance,
   collectionPath: 'ai_routers',        // le nom appartient à l'hôte
   deletionSemantics: ZDeletionSemantics.absentMeansAlive, // collection legacy
-  toCanonical: maFormeVersCanonique,   // optionnel — codec legacy, lecture
-  toLegacy: canoniqueVersMaForme,      // optionnel — codec legacy, écriture
+  toCanonical: maFormeVersCanonique,   // optionnel : codec legacy, lecture
+  toLegacy: canoniqueVersMaForme,      // optionnel : codec legacy, écriture
 );
 ```
+
+Sur une collection neuve, les deux premiers arguments suffisent.
 
 ## Collection legacy : `absentMeansAlive` {#collection-legacy}
 
@@ -63,8 +69,13 @@ routeur n'est lu** : la sémantique `strict` (le défaut) exige le drapeau
 `is_deleted` sur chaque document, côté serveur. Chaque `save` pose
 `is_deleted: false` et `updated_at` : la collection converge vers la forme
 stricte au fil des écritures, et l'hôte bascule sur `strict` une fois tous
-les documents réécrits. `legacyDeletedKey` déclare, en plus, un drapeau de
-suppression historique propre à l'hôte.
+les documents réécrits.
+
+En attendant, le tri des documents supprimés se fait côté client : une page
+lit aussi ces documents avant de les écarter, et `count()` compte côté client.
+
+`legacyDeletedKey` déclare, en plus, un drapeau de suppression propre à
+l'hôte. Il n'est accepté qu'avec `absentMeansAlive`.
 
 ## Le codec legacy {#codec-legacy}
 

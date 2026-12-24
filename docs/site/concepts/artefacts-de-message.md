@@ -11,16 +11,55 @@ peut produire — une carte mentale, un jeu de flashcards, un résumé, une note
 **artefacts** s'affichent sous le message : un glyphe par artefact, teinté quand le
 contenu existe, avec un compte et un menu de verbes.
 
-zcrud rend cette rangée à partir d'une **déclaration** (`ZChatArtifactSpec`) et
-n'introduit ni modèle d'artefact, ni chemin d'exécution : l'hôte dit *quoi* montrer et
-*comment lire l'état sur son propre message* ; le socle rend, teinte, annonce, confirme.
+zcrud rend cette rangée à partir d'une **déclaration** : l'hôte dit *quoi* montrer et
+*comment lire l'état* ; le socle rend, teinte, annonce, confirme. Il ne connaît aucun type
+d'artefact.
+
+## Deux façons de déclarer {#deux-voies}
+
+| Vous montez | Vous déclarez | Qui exécute les verbes |
+|---|---|---|
+| une vue : `ZChatNotebookView` ou `ZChatConversationView` | des `ZChatArtifactSpec`, avec vos lectures d'état et vos rappels | vous, dans `onSelected` |
+| l'écran assemblé `ZChatNotebookScreen` | un `ZChatArtifactRegistry`, et des `ZChatArtifactResolvers` qui traduisent ses jetons en icônes, libellés et couleurs | le contrôleur : il crée, régénère et supprime par vos ports de génération et de stockage, et transmet tout autre verbe à votre `actionExecutor` |
+
+Le registre est une donnée pure, sans Flutter :
+
+```dart
+final ZChatArtifactRegistry registre = ZChatArtifactRegistry(
+  <ZChatArtifactDeclaration>[
+    ZChatArtifactDeclaration(
+      key: 'mindmap',
+      iconKey: 'mindmap',
+      labelToken: 'mindmap',
+      verbs: <ZChatArtifactVerb>[
+        ZChatArtifactVerb.create(labelToken: 'create'),
+        ZChatArtifactVerb.open(labelToken: 'open'),
+        ZChatArtifactVerb.regenerate(labelToken: 'regenerate'),
+        ZChatArtifactVerb.delete(labelToken: 'delete'),
+      ],
+    ),
+  ],
+);
+
+final ZChatArtifactResolvers resolveurs = ZChatArtifactResolvers(
+  icon: (cle) => mesIcones[cle],
+  label: (jeton) => mesLibelles[jeton],
+);
+```
+
+Le socle n'invente rien : un jeton d'icône non résolu donne un glyphe absent, un jeton de
+libellé non résolu donne un libellé vide. Donnez donc un `labelToken` à l'artefact **et** à
+chacun de ses verbes.
+
+La suite décrit `ZChatArtifactSpec`. Un registre produit la même rangée ; ce qui change
+avec lui est signalé au passage.
 
 ## Une clé opaque, jamais une identité {#cle-opaque}
 
-`ZChatArtifactSpec.key` est un `String` que le socle **n'interprète pas**. Il ne connaît
-ni « carte mentale » ni « flashcards » : la clé ne sert qu'à deux choses — retrouver un
-accent dans la chaîne de teinte, et distinguer deux entrées dans l'arbre de widgets
-(`ValueKey(spec.key)`).
+`ZChatArtifactSpec.key` est un `String` que le socle **n'interprète pas**. La clé sert à
+retrouver un accent dans la chaîne de teinte et à distinguer deux entrées dans l'arbre de
+widgets (`ValueKey(spec.key)`). Avec un registre, elle nomme aussi l'artefact auprès de vos
+ports de génération et de stockage.
 
 C'est la même discipline que `ZChatCustomAction.verb` : les identités, le stockage et le
 vocabulaire métier restent chez l'hôte. Une clé `classroom` peut parfaitement désigner
@@ -31,7 +70,7 @@ ZChatArtifactSpec(
   key: 'mindmap',                       // opaque, choisie par l'hôte
   icon: Icons.map_outlined,
   label: l10n.mindmap,                  // DÉJÀ localisé par l'hôte
-  presence: (m) => m.mindmapId != null,
+  presence: (m) => aUneCarte(m.id),
   count: (m) => compterNoeuds(m),        // null ⇒ aucune pastille
   busy: (m) => generationEnCours(m.id),
   actions: <ZChatArtifactAction>[
@@ -43,8 +82,9 @@ ZChatArtifactSpec(
 )
 ```
 
-`key`, `icon`, `label` et `presence` sont les seuls champs requis : un artefact **sans
-aucun verbe** est un indicateur d'état, et c'est une déclaration légitime.
+`key`, `label` et `presence` sont les seuls champs requis. Sans `icon`, le `label` teinté
+tient lieu de glyphe. Un artefact **sans aucun verbe** est un indicateur d'état, et c'est
+une déclaration légitime.
 
 ## Trois lectures d'état, sur le message brut {#lectures-etat}
 
@@ -67,13 +107,32 @@ absent, compte nul, occupation fausse, verbe masqué — et l'échec est relayé
 Les méthodes publiques `isPresent`, `countOf`, `isBusy` et `visibleActions` exposent
 exactement ces replis, et sont testables sans monter de widget.
 
+Les lectures sont refaites quand la vue se reconstruit, pas avant. Si votre état change
+**hors du message** — une génération en cours dans votre dépôt —, reconstruisez la vue, ou
+passez par un registre : sa rangée écoute l'état de chaque artefact.
+
 ### Un artefact n'est rendu que s'il a quelque chose à dire
 
 Une entrée n'apparaît que si l'artefact est **présent**, **occupé**, ou porte **au moins
-un verbe visible**. Conséquence utile : un hôte déclare ses artefacts **une fois pour
-tout le fil** — sur un message d'utilisateur, aucune condition ne tient, donc aucun
-glyphe n'apparaît. Aucune affordance inerte n'est jamais rendue
+un verbe visible**. Aucune affordance inerte n'est jamais rendue
 ([AD-4](invariants.md#ad-4)).
+
+La rangée ne regarde ni le rôle du message, ni son avancement. `create` est visible dès que
+l'artefact est absent : son glyphe apparaît donc aussi sous une question de l'utilisateur,
+et sous une réponse en cours d'arrivée, que le socle représente par un message provisoire
+sans contenu. Portez la condition dans le verbe :
+
+```dart
+ZChatArtifactAction(
+  labelKey: kZChatLabelArtifactCreate,
+  visible: (m, present) =>
+      !present && m.role == ZChatRole.assistant && m.contentBlocks.isNotEmpty,
+  onSelected: creer,
+)
+```
+
+Avec un registre, le contrôleur l'écarte lui-même : il n'offre aucun verbe sur un message
+d'utilisateur, ni sur une réponse qui n'est pas encore entrée dans le fil.
 
 ## Des verbes ordonnés, avec leurs conditions {#verbes}
 
@@ -100,22 +159,72 @@ de `labelKey`, résolu par les libellés injectés au `ZcrudScope` puis par la t
 repli du socle. Les cinq constructeurs nommés posent la clé correspondante : un hôte
 obtient un menu libellé sans rien alimenter.
 
-**Toucher le glyphe ouvre un menu** — jamais une régénération silencieuse. C'est le rôle
-du verbe `open`.
+**Toucher le glyphe ouvre un menu**, même pour un seul verbe visible : rien ne part d'un
+simple toucher. `activation` change ce choix quand **un seul** verbe est visible :
+
+| `ZChatArtifactActivation` | Au toucher, avec un verbe unique |
+|---|---|
+| `menu` (défaut) | le menu s'ouvre |
+| `direct` | le verbe s'exécute ; un verbe destructeur pose d'abord sa question |
+| `confirm` | une question (`activationPrompt`), puis le verbe |
+
+Dès que deux verbes sont visibles, le menu s'ouvre toujours.
+
+### Présenter le menu {#menu}
+
+Le menu par défaut est une grille de trois colonnes (`artifactMenuCrossAxisCount`, `1` pour
+une colonne). Il s'ouvre vers le bas, ou vers le haut quand la place manque dans la liste
+(`artifactMenuAnchor`).
+
+Il ne peint **aucun fond** : ses libellés se posent sur ce qu'il recouvre. Fournissez
+`artifactMenuBuilder` pour le rendre dans une surface de votre application. Le builder
+reçoit les verbes visibles et `select`, qui garde la confirmation et la fermeture :
+
+```dart
+Widget menuDArtefact(
+  BuildContext context,
+  List<ZChatArtifactAction> actions,
+  void Function(ZChatArtifactAction action) select,
+) => Material(
+  elevation: 3,
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: <Widget>[
+      for (final ZChatArtifactAction action in actions)
+        TextButton(
+          onPressed: () => select(action),
+          child: Text(action.label ?? zChatLabel(context, action.labelKey!)),
+        ),
+    ],
+  ),
+);
+```
+
+`ZChatNotebookView` et `ZChatNotebookScreen` prennent ces trois paramètres.
+`ZChatArtifactBar.slot` les nomme `menuBuilder`, `menuCrossAxisCount` et `menuAnchor`.
+
+Les glyphes répondent au toucher, à la souris et aux lecteurs d'écran, mais **ne prennent
+pas le focus clavier**. Sur bureau et sur le Web, proposez aussi ces verbes par vos propres
+boutons, dans `actionsBuilder`.
 
 ### Confirmation d'un verbe destructeur
 
 `destructive: true` fait demander une confirmation **avant** d'appeler `onSelected`.
 Deux chemins :
 
-- sans couture, le socle confirme **en place**, dans le menu lui-même — il ne dépend
-  d'aucune surface stylée et ne peut donc pas pousser un dialogue Material ;
+- sans couture, le socle confirme **en place**, à l'endroit du menu et sans fond lui non
+  plus — il ne dépend d'aucune surface stylée et ne peut donc pas pousser un dialogue
+  Material ;
 - avec `ZChatArtifactConfirm` (passé en `confirm` / `confirmArtifactAction`), l'hôte rend
   sa propre confirmation. Elle reçoit un `ZChatArtifactConfirmRequest` (message, artefact,
   verbe) et rend `Future<bool>` ; `false` n'exécute rien.
 
 `confirmMessage` porte un texte **déjà localisé** ; `null` laisse le socle poser sa
 question générique.
+
+Avec un registre, le contrôleur pose la question, une seule fois, par le paramètre
+`confirmArtifactVerb` de l'écran. Son défaut **refuse** : tant que vous ne branchez pas
+votre dialogue, « supprimer » n'a aucun effet.
 
 ## La chaîne de résolution de l'accent {#accent}
 
@@ -134,7 +243,13 @@ ZChatNotebookReference                ← valeurs de référence auditées
 
 Les deux tables du milieu sont lues **par clé** : un accent déclaré pour une clé que la
 référence ne connaît pas est honoré — c'est ainsi qu'un hôte teinte un artefact qu'il
-invente.
+invente. La référence connaît neuf clés, publiées en constantes `kZChatCapability…`
+(`mindmap`, `flashcards`, `summary`…). Toute autre clé garde la couleur ambiante tant que
+vous ne déclarez rien.
+
+Pour remplacer d'un coup les neuf couleurs de référence par le rôle `primary` de votre
+thème, déclarez `ZcrudTheme(referenceProfile: ZReferenceProfile.neutral)`. Le profil doit
+être **déclaré** : laissé à `null`, le carnet garde ses couleurs de référence.
 
 Deux règles à connaître avant de choisir une couleur :
 
@@ -164,14 +279,15 @@ Trois propriétés structurelles :
   est inexprimable.
 - **L'animation prime sur la teinte de présence**, et la teinte d'état revient dès que
   l'occupation retombe (elle est passée en `idle` au cycle).
-- **Additif strict.** Le cycle n'est monté que si la spec **déclare** une lecture `busy`.
-  Sans elle : aucun `ZColorCycle`, aucun contrôleur, aucune animation — l'arbre est
-  exactement celui d'un hôte qui n'a rien déclaré.
+- **Montée seulement si elle est déclarée.** Sans lecture `busy` sur la spec : aucun
+  `ZColorCycle`, aucun contrôleur, aucune animation.
 
-La palette vient de la même chaîne à trois niveaux (`ZChatNotebookSkin.busyPalette` >
-`ZcrudTheme.chatBusyPalette` > `ZChatNotebookReference.busyPalette`, sept teintes), et le
-tempo de `ZChatNotebookReference.busyCycleDuration` — la durée d'un **tour complet**, pas
-d'un segment.
+La palette est cherchée dans cet ordre : `ZChatNotebookSkin.busyPalette` >
+`ZcrudTheme.chatBusyPalette` > `ZcrudTheme.busyPalette` >
+`ZChatNotebookReference.busyPalette` (sept teintes). Sous le profil neutre déclaré, le
+glyphe occupé prend une seule teinte, le rôle `primary`, sans animation. Le tempo vient de
+`ZChatNotebookReference.busyCycleDuration` : deux secondes pour un **tour complet**, pas
+pour un segment.
 
 ### Sous « Réduire les animations »
 
@@ -184,17 +300,19 @@ serait un défaut d'accessibilité, pas une simplification
 
 ## Où la rangée se monte {#montage}
 
-Deux points d'entrée, selon la surface :
+Un point d'entrée par surface :
 
 | Surface | Déclaration |
 |---|---|
 | `ZChatNotebookView` | paramètre `artifacts` (+ `skin`, `confirmArtifactAction`) — le socle monte la rangée lui-même |
 | `ZChatConversationView` | `ZChatArtifactBar.slot(artifacts: …, host: …)` passé en `actionsBuilder` |
+| `ZChatNotebookScreen` | paramètres `registry` et `resolvers` — l'écran monte la rangée et la branche sur son contrôleur |
+| votre propre écran, avec un `ZChatNotebookController` | `zChatNotebookArtifactsSlot(controller: …, resolvers: …)` passé en `actionsBuilder` |
 
-Dans les deux cas, le créneau d'actions que l'hôte avait déjà **cohabite** avec la
-rangée : son contenu est rendu au-dessus, jamais remplacé. Avec `artifacts` vide — le
-défaut — le créneau de l'hôte est relayé **à l'identique** (même référence, `null`
-compris) : l'ajout est strictement additif.
+Votre propre créneau d'actions **cohabite** avec la rangée, jamais remplacé par elle. Il est
+rendu au-dessus. Avec des `ZChatArtifactSpec`, `artifactHostPosition` (`hostPosition` sur
+`ZChatArtifactBar.slot`) le place aussi en dessous, ou dans la même grille que les glyphes.
+Sans artefact déclaré, seul votre créneau est rendu.
 
 Les glyphes sont disposés en `Wrap`, pas en `Row` : quel que soit le nombre d'artefacts,
 chaque cible garde ses 48 dp et reste dans l'écran — la rangée passe à la ligne au lieu
@@ -205,27 +323,28 @@ derrière une affordance de plus. `spacing` règle l'écartement dans les deux a
 ## Coiffer une réponse de sa question {#coquille}
 
 `ZChatTileShell` est la **coquille déclarée** d'une tuile : carte, filet, coiffe, style du
-bouton de dépli, format d'horodatage. Elle est un **interrupteur**, pas un réglage de
-plus : tant qu'aucune coquille n'est déclarée, la tuile rend exactement l'arbre qu'elle
-rendait sans elle — aucun conteneur, aucun filet, aucune coiffe, aucun horodatage.
-Déclarer `const ZChatTileShell()` demande le rendu **de référence** ; chaque champ
-renseigné le corrige.
+bouton de dépli, format d'horodatage. Elle est un **interrupteur** : tant qu'aucune coquille
+n'est déclarée, la tuile n'a ni conteneur, ni filet, ni coiffe, ni horodatage. Déclarer
+`const ZChatTileShell()` demande le rendu **de référence** ; chaque champ renseigné le
+corrige. Le filet borne le contenu du message : la rangée d'artefacts et vos actions restent
+sous la carte.
 
 `topicOf` (`ZChatTurnTopicResolver`) choisit le **sujet du tour** qui coiffe un message.
 Ce n'est **pas** l'identité de l'interlocuteur — celle-ci a son propre créneau
 (`ZChatMessageTile.identityBuilder`) et reste structurellement absente de la surface
 notebook. Le résolveur prêt à l'emploi `zChatPrecedingRequestTopic` coiffe une réponse du
 texte de la question qui l'a produite ; rendre `null` (ou une chaîne vide) signifie
-« aucune coiffe pour ce message ».
+« aucune coiffe pour ce message ». `topicTrailing` place les commandes de la carte en fin de
+coiffe.
 
 `timestampFormatter` (`ZChatTimestampFormatter`) est l'échappatoire du format : le socle
 n'a aucune dépendance de date et ne connaît donc ni locale ni calendrier. Un formateur
 qui **lève** ne casse rien — l'horodatage retombe sur `zChatReferenceTimestamp` et
 l'échec est relayé à `FlutterError`.
 
-La coquille se déclare sur `ZChatNotebookSkin.tile`, qui la fait traverser la racine
-commune jusqu'à la fabrique de tuile unique : les deux surfaces ne peuvent donc pas
-diverger.
+La coquille se déclare sur `ZChatNotebookSkin.tile` pour un carnet, et par le paramètre
+`shell` de `ZChatConversationView` et `ZChatConversationScreen` pour une conversation. Les
+deux surfaces partagent la même fabrique de tuile.
 
 ## Actions par groupe dans la liste de conversations {#actions-de-groupe}
 
@@ -236,21 +355,22 @@ Le builder reçoit un `ZChatConversationGroup` — la **clé opaque** produite p
 d'accessibilité, info-bulle, rappel), tous fournis par l'hôte : le socle ne fabrique ni
 glyphe, ni libellé.
 
-Quatre conditions font que rien ne bouge pour un hôte passif :
+Un groupe n'a aucune action dans ces quatre cas :
 
-- `groupActionsBuilder` nul ⇒ rendu historique, sans conteneur ni action ;
-- sans `groupKeyOf`, sans `groupHeaderBuilder`, ou quand l'en-tête rend `null`, le builder
+- `groupActionsBuilder` est nul ;
+- il n'y a ni `groupKeyOf`, ni `groupHeaderBuilder`, ou l'en-tête rend `null` : le builder
   **n'est pas appelé** ;
-- une liste vide rend l'en-tête tel quel ;
-- un builder qui **lève** replie ce **seul** groupe sur aucune action — la liste n'est
-  jamais cassée ([AD-10](invariants.md#ad-10)).
+- le builder rend une liste vide : l'en-tête est rendu seul ;
+- le builder **lève** : ce **seul** groupe est rendu sans action, la liste n'est jamais
+  cassée ([AD-10](invariants.md#ad-10)).
 
 Chaque bouton est neutre et complet : `Semantics(button:)`, cible de 48 dp, activation au
 clavier.
 
 ## Voir aussi
 
-- [zcrud_chat](../paquets/zcrud_chat.md) — le paquet qui porte ces types.
+- [zcrud_chat](../paquets/zcrud_chat.md) — le paquet qui porte le rendu, le contrôleur et l'écran de carnet.
+- [zcrud_chat_kernel](../paquets/zcrud_chat_kernel.md#notebook) — le registre et les ports de génération et de stockage.
 - [zcrud_core](../paquets/zcrud_core.md#theme-couleur) — `ZColorCycle` et `zReadableTintOn`.
 - [Réactivité granulaire](reactivite-granulaire.md) — pourquoi le menu et l'animation ne reconstruisent pas la tuile.
 - [Invariants d'architecture](invariants.md) — définitions canoniques AD-1 à AD-16.

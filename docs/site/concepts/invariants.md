@@ -30,21 +30,22 @@ rebuild, ré-injection de valeur écrasant la sélection.
 ## AD-3 — Le modèle est la source unique de vérité (codegen) {#ad-3}
 
 `zcrud_generator` produit depuis `@ZcrudModel`/`@ZcrudField` : `toMap`/`fromMap`/`copyWith`,
-le `ZFieldSpec[]` et l'enregistrement au `ZcrudRegistry`. Jamais de `reflectable` ;
-`freezed` n'est pas imposé. Un type non enregistré échoue **explicitement**.
+le `ZFieldSpec[]` et l'enregistrement au `ZcrudRegistry`. Jamais de `reflectable`, hors
+de l'adaptateur `ReflectableCodec` de `zcrud_get` ; `freezed` n'est pas imposé. Un type non enregistré échoue **explicitement**.
 
 ## AD-4 — Extension par composition, jamais par héritage {#ad-4}
 
 Chaque entité canonique s'étend par (1) un slot `ZExtension?` versionné
 (`formatVersion`, `fromJsonSafe`), (2) une `Map<String, dynamic> extra`, (3) des registres
 ouverts (`ZTypeRegistry`/`ZSourceRegistry`). L'héritage de classes sérialisées et `sealed`
-inter-paquet sont rejetés. Tout enum public porte `@JsonKey(unknownEnumValue:)`.
+inter-paquet sont rejetés. Une valeur d'enum inconnue prend une valeur de repli.
 
 ## AD-5 — Domaine backend-agnostique (ports & adapters) {#ad-5}
 
 Les ports (`ZRepository<T>`, `ZLocalStore`, `ZRemoteStore`, `ZDataRequest`) vivent dans le
 cœur sans aucun type backend ; `Timestamp`, `Filter` ou `FirebaseException` n'y entrent
-jamais. Les adaptateurs concrets vivent dans `zcrud_firestore`.
+jamais. Les adaptateurs concrets vivent dans `zcrud_firestore` et, pour le routage du
+chat, dans `zcrud_chat_firestore`.
 
 ## AD-6 — Injection et cycle de vie pluggables {#ad-6}
 
@@ -56,26 +57,26 @@ jamais `WidgetRef`, `Get.find` ni `Provider.of`.
 ## AD-7 — Rich-text : Delta interne, codec pluggable {#ad-7}
 
 L'éditeur travaille en Delta (Quill) ; le format **persisté** passe par un `ZCodec`
-pluggable (Delta / Markdown / HTML) choisi par l'application. Le round-trip est testé,
-embeds compris (formules, tables).
+pluggable (Delta / Markdown / HTML) choisi par l'application. Le Delta conserve tout ;
+Markdown et HTML perdent ce que leur format n'exprime pas, et ces pertes sont testées.
 
 ## AD-8 — Liste : abstraction dans le cœur, Syncfusion en satellite {#ad-8}
 
 Le cœur n'expose que `ZListRenderer` et les modèles de liste ; le rendu `SfDataGrid` par
-défaut vit dans `zcrud_list`. Sans `zcrud_list`, aucun octet Syncfusion n'entre dans
-votre build.
+défaut vit dans `zcrud_list`. Syncfusion n'entre dans votre build que par `zcrud_list`,
+`zcrud_export`, `zcrud_export_pdf`, `zcrud_chat_syncfusion` ou un paquet qui en dépend.
 
 ## AD-9 — Offline-first : local d'abord, écriture SRS unique {#ad-9}
 
 Le store local est la source de vérité ; le distant est fire-and-forget ; le merge est
 Last-Write-Wins sur `updatedAt` ; la suppression est un soft-delete (`ZSyncMeta`,
-`is_deleted`). L'état de répétition espacée est séparé de la carte ; sa seule voie
-d'écriture est `reviewCard() → ZSrsScheduler.apply`.
+`is_deleted`). L'état de répétition espacée est séparé de la carte ; seul
+`reviewCard() → ZSrsScheduler.apply` le fait progresser.
 
 ## AD-10 — Schéma additif, désérialisation défensive {#ad-10}
 
 Entre versions mineures : **ajout seulement** (nullable ou `defaultValue`). Un champ
-absent, inconnu ou corrompu ne fait **jamais** échouer le parent (`unknownEnumValue`,
+absent, inconnu ou corrompu ne fait **jamais** échouer le parent (valeur de repli,
 `fromJsonSafe → null`). Un document écrit il y a deux ans se relit aujourd'hui.
 
 ## AD-11 — Either sur les contrats, Stream nu {#ad-11}

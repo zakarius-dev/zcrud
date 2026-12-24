@@ -97,7 +97,7 @@ utilisables sur toute instance (`article.toMap()`).
 ## Générer le code {#generer-le-code}
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 Cette commande produit `article.g.dart` (le `part` déclaré ci-dessus) à partir de
@@ -202,12 +202,22 @@ class _ArticleFormScreenState extends State<ArticleFormScreen> {
 
 Taper dans le champ « Titre » ne reconstruit **que** ce champ — c'est l'objectif produit
 n°1 de zcrud, garanti par l'invariant [AD-2](concepts/invariants.md#ad-2) et détaillé
-dans [Réactivité granulaire](concepts/reactivite-granulaire.md). À la soumission, lisez
-un instantané immuable via `_controller.values`, puis reconstruisez le modèle :
+dans [Réactivité granulaire](concepts/reactivite-granulaire.md). À la soumission,
+écrivez d'abord les saisies encore en attente, puis reconstruisez le modèle depuis
+`_controller.values`, un instantané immuable :
 
 ```dart
+if (!_controller.commitPendingInputs()) {
+  // Un texte illisible, comme « 1.2.3 » dans un nombre : son message s'affiche.
+  _controller.revealErrors();
+  return;
+}
 final article = Article.fromMap(_controller.values);
 ```
+
+Ce code n'exécute pas les validateurs déclarés sur les champs. `ZEditionSubmitController`
+le fait, et enchaîne ces étapes : voir
+[l'état du formulaire](paquets/zcrud_core.md#etat-du-formulaire).
 
 `DynamicEdition` fonctionne sans aucun gestionnaire d'état injecté (défaut
 `ZcrudScope`, invariant [AD-6](concepts/invariants.md#ad-6)) ; sous Riverpod, GetX ou
