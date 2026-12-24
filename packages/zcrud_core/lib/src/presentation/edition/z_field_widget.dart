@@ -30,6 +30,10 @@
 ///   n'est pas donné. Un champ monté par un builder de remplacement, dans une
 ///   étape ou au fond d'une sous-liste, obtient donc le bon rendu sans que
 ///   personne ait à recopier le drapeau.
+/// - **Saisie en attente** : un champ peut afficher un texte que sa tranche ne
+///   contient pas encore ([ZPendingInput]). Le dispatcher relaie ce signal au
+///   contrôleur, garde le champ monté tant qu'il dure (même défilé hors de
+///   l'écran) et le retire au démontage.
 ///
 /// Aucun gestionnaire d'état (invariant AD-15) : primitives Flutter uniquement.
 library;
@@ -48,6 +52,8 @@ import '../l10n/z_localizations.dart';
 import '../theme/z_theme.dart';
 import '../z_field_listenable_builder.dart';
 import '../z_form_controller.dart';
+import '../z_pending_input.dart';
+import '../z_run_outside_build.dart';
 import '../zcrud_scope.dart';
 import 'edition_field_family.dart';
 import 'families/z_app_file_field_widget.dart';
@@ -154,7 +160,8 @@ class ZFieldWidget extends StatefulWidget {
   State<ZFieldWidget> createState() => _ZFieldWidgetState();
 }
 
-class _ZFieldWidgetState extends State<ZFieldWidget> {
+class _ZFieldWidgetState extends State<ZFieldWidget>
+    with AutomaticKeepAliveClientMixin<ZFieldWidget> {
   /// Famille de rendu résolue UNE FOIS (le `type` d'un champ ne change pas).
   late final EditionFamily _family;
 
@@ -231,6 +238,29 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
   /// valeur figée.
   Object? _hoistedValueOf(String name) =>
       _traceRead(name, ownSliceCovered: false);
+
+  /// Dernière saisie en attente signalée par le contrôle monté, `null` si
+  /// aucune.
+  ZPendingInput? _pendingInput;
+
+  /// Place stable du contrôle : son état survit à l'apparition et à la
+  /// disparition du message d'erreur, qui le changent de parent ([_wrapError]).
+  final GlobalKey _controlKey = GlobalKey();
+
+  /// Une liste paresseuse démonte ce qui sort de l'écran : le texte affiché et
+  /// pas encore écrit partirait avec.
+  @override
+  bool get wantKeepAlive => _pendingInput != null;
+
+  /// Relaie le signal du contrôle monté. Appelable à tout moment, y compris
+  /// pendant une construction ou depuis le `dispose` du contrôle.
+  void _setPendingInput(ZPendingInput? input) => zRunOutsideBuild(() {
+        // Le champ a quitté l'écran : plus personne ne retirerait le signal.
+        if (!mounted && input != null) return;
+        _pendingInput = input;
+        widget.controller.setPendingInput(widget.field.name, this, input);
+        if (mounted) updateKeepAlive();
+      });
 
   /// Lit la tranche [name] et, au passage, **abonne ce champ — et lui seul** —
   /// à cette tranche si ce n'est pas déjà fait (invariant AD-2 : abonnement
@@ -445,7 +475,26 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
   }
 
   @override
+  void didUpdateWidget(ZFieldWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final ZPendingInput? input = _pendingInput;
+    if (input == null ||
+        (identical(oldWidget.controller, widget.controller) &&
+            oldWidget.field.name == widget.field.name)) {
+      return;
+    }
+    // Le même champ sert désormais un autre formulaire (ou un autre nom) : son
+    // signal le suit, l'ancien n'est plus retiré par personne.
+    zRunOutsideBuild(() => oldWidget.controller
+        .setPendingInput(oldWidget.field.name, this, null));
+    _setPendingInput(input);
+  }
+
+  @override
   void dispose() {
+    // Après les écritures différées du contrôle, démonté avant ce champ : le
+    // formulaire ne paraît jamais enregistré entre les deux.
+    if (_pendingInput != null) _setPendingInput(null);
     for (final entry in _readWatchers.entries) {
       widget.controller.fieldListenable(entry.key).removeListener(entry.value);
     }
@@ -468,6 +517,18 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
         selection: TextSelection.collapsed(offset: s.length),
       );
     }
+    if (_pendingInput != null) _setPendingInput(null);
+  }
+
+  /// Écrit le nombre saisi ; un texte qui n'en est pas un (« - », « 1.2.3 »)
+  /// écrit `null` et reste affiché tant que le champ a le focus.
+  void _onNumberChanged(String name, Object? parsed) {
+    widget.controller.setValue(name, parsed);
+    final bool invalid = parsed == null && _text!.text.trim().isNotEmpty;
+    // Ni `commit` (rien à écrire), ni `discard` (le focus perdu suffit).
+    if (invalid || _pendingInput != null) {
+      _setPendingInput(invalid ? const ZPendingInput() : null);
+    }
   }
 
   /// Représentation textuelle stable d'une valeur de tranche (`null → ''`).
@@ -475,6 +536,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context); // maintien en vie ([wantKeepAlive]).
     // `hidden` : widget zéro-taille, aucune souscription de tranche.
     if (_family == EditionFamily.hidden) {
       widget.onBuild?.call();
@@ -509,7 +571,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
     // `reseedRevision` (re-clé) — jamais pendant une frappe (le canal ne
     // change que sur reset/reseed).
     if (_family == EditionFamily.subList) {
-      return _withCollectionError(_reseedable((context) {
+      return _withCollectionError(_reseedable((context, write) {
         widget.onBuild?.call();
         // ACL de ligne : l'ACL du `ZcrudScope` ambiant gouverne les actions
         // d'item du mode compact, avec ou sans `aclCollectionId` déclaré (ce
@@ -529,19 +591,19 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
           // lisent. Aucun `InheritedWidget` ne publie le contrôleur d'édition,
           // et la sous-liste n'y écrit jamais — l'agrégation reste `onChanged`.
           parentController: widget.controller,
-          onChanged: (list) =>
-              widget.controller.setValue(widget.field.name, list),
+          onChanged: write,
+          setPendingInput: _setPendingInput,
         );
       }));
     }
     if (_family == EditionFamily.dynamicItem) {
-      return _withCollectionError(_reseedable((context) {
+      return _withCollectionError(_reseedable((context, write) {
         widget.onBuild?.call();
         return ZDynamicItemFieldWidget(
           field: widget.field,
           initialValue: widget.controller.valueOf(widget.field.name),
-          onChanged: (item) =>
-              widget.controller.setValue(widget.field.name, item),
+          onChanged: write,
+          setPendingInput: _setPendingInput,
         );
       }));
     }
@@ -657,11 +719,22 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
   /// re-amorçage clé-de-révision : sur incrément de [ZFormController.reseedRevision]
   /// (reset/reseed), le sous-arbre est re-clé ⇒ re-lit `valueOf`. Le canal
   /// ne change JAMAIS sur une frappe (invariant AD-2 préservé).
-  Widget _reseedable(WidgetBuilder builder) => ValueListenableBuilder<int>(
+  ///
+  /// [builder] reçoit la voie d'écriture de la tranche, valable pour CETTE
+  /// révision : un sous-arbre remplacé par un rechargement n'écrit plus. Ses
+  /// champs se vident en se démontant, et leur agrégat, bâti sur l'ancien
+  /// contenu, écraserait les valeurs rechargées.
+  Widget _reseedable(
+    Widget Function(BuildContext context, ValueChanged<Object?> write) builder,
+  ) =>
+      ValueListenableBuilder<int>(
         valueListenable: widget.controller.reseedRevision,
         builder: (context, rev, _) => KeyedSubtree(
           key: ValueKey<String>('reseed:${widget.field.name}:$rev'),
-          child: builder(context),
+          child: builder(context, (value) {
+            if (widget.controller.reseedRevision.value != rev) return;
+            widget.controller.setValue(widget.field.name, value);
+          }),
         ),
       );
 
@@ -748,17 +821,20 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
   /// (champ-local + inter-champs) échoue — sans jamais monter de `Form` global
   /// (AD-2). Message uniforme issu du validateur mémoïsé.
   Widget _wrapError(Widget child, Object? value, bool revealed) {
-    if (!revealed || _validator == null) return child;
+    // Sans validateur, aucun message : le contrôle ne change jamais de parent.
+    if (_validator == null) return child;
+    final Widget control = KeyedSubtree(key: _controlKey, child: child);
+    if (!revealed) return control;
     // Projection de VALIDATION (une collection/map VIDE ⇒ `''`), et non
     // `_stringOf` (qui rendrait `"[]"`, non vide ⇒ `required` accepterait un
     // champ obligatoire NON rempli).
     final error = _validator!(zValidationText(value));
-    if (error == null) return child;
+    if (error == null) return control;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        child,
+        control,
         Semantics(
           liveRegion: true,
           container: true,
@@ -829,7 +905,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
           autovalidateMode: autovalidate,
           bare: bare,
           valueOf: _tracedValueOf,
-          onChanged: (parsed) => widget.controller.setValue(field.name, parsed),
+          onChanged: (parsed) => _onNumberChanged(field.name, parsed),
         );
       case EditionFamily.date:
         // Seul point du cœur détenant le `ZFormController` : il résout les
@@ -965,6 +1041,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
           field: field,
           value: value,
           onChanged: (tags) => widget.controller.setValue(field.name, tags),
+          setPendingInput: _setPendingInput,
         );
       case EditionFamily.rowChips:
         // `rowChips` EST le « select en mode chips ». Il reçoit donc la MÊME
@@ -1031,6 +1108,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
           value: value,
           valueOf: _tracedValueOf,
           onChanged: (v) => widget.controller.setValue(field.name, v),
+          setPendingInput: _setPendingInput,
         );
       case EditionFamily.file:
         // Famille fichier : value-in-slice, seams picker/storage injectés
@@ -1154,6 +1232,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget> {
         value: value,
         valueOf: _tracedValueOf,
         onChanged: (v) => widget.controller.setValue(field.name, v),
+        setPendingInput: _setPendingInput,
       ),
     );
   }

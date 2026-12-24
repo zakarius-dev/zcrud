@@ -208,6 +208,12 @@ class ZEditionSubmitController<T> {
   /// Valide **tous les champs visibles** (conditionnels honorés) puis, si valide,
   /// délègue à [onSubmit] avec un snapshot immuable des valeurs.
   ///
+  /// - **Le texte affiché est celui qui part** : les saisies que des champs
+  ///   montrent sans les avoir encore écrites le sont d'abord
+  ///   (`controller.commitPendingInputs()`), avant la validation. Il n'est pas
+  ///   nécessaire de faire perdre le focus au champ en cours. Celles qui ne
+  ///   peuvent pas être écrites (coordonnée incomplète, nombre invalide) sont
+  ///   envoyées vides : `controller.pendingInputNames` les nomme.
   /// - Invalide ⇒ [controller.revealErrors] (révèle TOUTES les familles),
   ///   état `failure(ZValidationFailure)`, `onSubmit` **NON** appelé.
   /// - Valide ⇒ `inProgress` (bouton désactivé), snapshot, `await onSubmit` ;
@@ -220,6 +226,7 @@ class ZEditionSubmitController<T> {
       return ZSubmissionOutcome<T>.ignored();
     }
 
+    controller.commitPendingInputs();
     final errors = _aggregateValidate();
     if (errors.isNotEmpty) {
       controller.revealErrors();

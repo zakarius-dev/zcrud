@@ -11,6 +11,10 @@
 /// rebuild de tranche tant qu'aucune étiquette n'est validée) ; valider une
 /// étiquette écrit la `List` via `onChanged` (rebuild de la seule tranche).
 ///
+/// Une étiquette **tapée et pas encore validée** est une saisie en attente
+/// ([ZPendingInput]) : fermer le formulaire demande confirmation, et
+/// l'enregistrer l'ajoute comme l'aurait fait le bouton.
+///
 /// a11y/RTL (invariant AD-13) : chaque puce supprimable expose une action
 /// sémantique via un `IconButton` (cible ≥ 48 dp garantie) ; la saisie et le
 /// bouton d'ajout sont ≥ 48 dp ; `Wrap` respecte la `Directionality`. Aucune
@@ -23,6 +27,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/edition/z_field_spec.dart';
 import '../../l10n/z_localizations.dart';
 import '../../theme/z_theme.dart';
+import '../../z_pending_input.dart';
 
 /// Champ d'édition à **étiquettes** (`List<String>` en tranche, add/remove).
 class ZTagsFieldWidget extends StatefulWidget {
@@ -32,6 +37,7 @@ class ZTagsFieldWidget extends StatefulWidget {
     required this.field,
     required this.value,
     required this.onChanged,
+    this.setPendingInput,
     super.key,
   });
 
@@ -44,6 +50,9 @@ class ZTagsFieldWidget extends StatefulWidget {
   /// Notifié avec la nouvelle `List<String>` d'étiquettes.
   final ValueChanged<List<String>> onChanged;
 
+  /// Signale l'étiquette tapée et pas encore ajoutée. `null` hors formulaire.
+  final ValueChanged<ZPendingInput?>? setPendingInput;
+
   @override
   State<ZTagsFieldWidget> createState() => _ZTagsFieldWidgetState();
 }
@@ -52,6 +61,9 @@ class _ZTagsFieldWidgetState extends State<ZTagsFieldWidget> {
   /// Saisie d'ajout **éphémère** (état local, PAS la valeur du champ) — stable.
   late final TextEditingController _add;
   late final FocusNode _addFocus;
+
+  late final ZPendingInput _pendingTag =
+      ZPendingInput(commit: _commitTag, discard: _discardTag);
 
   @override
   void initState() {
@@ -76,16 +88,30 @@ class _ZTagsFieldWidgetState extends State<ZTagsFieldWidget> {
     return const <String>[];
   }
 
+  void _onAddChanged(String text) => widget.setPendingInput
+      ?.call(text.trim().isEmpty ? null : _pendingTag);
+
   void _addTag() {
-    final raw = _add.text.trim();
-    if (raw.isEmpty) return;
-    final next = List<String>.of(_tags);
-    if (!next.contains(raw)) {
-      next.add(raw);
-      widget.onChanged(next);
-    }
-    _add.clear();
+    if (_add.text.trim().isEmpty) return;
+    _commitTag();
     _addFocus.requestFocus();
+  }
+
+  /// Ajoute l'étiquette tapée (un doublon est écarté) et vide la saisie, sans
+  /// prendre le focus : c'est aussi la voie de l'enregistrement.
+  void _commitTag() {
+    final raw = _add.text.trim();
+    final tags = _tags;
+    if (raw.isNotEmpty && !tags.contains(raw)) {
+      widget.onChanged(<String>[...tags, raw]);
+    }
+    _discardTag();
+  }
+
+  void _discardTag() {
+    // Un champ démonté a libéré son contrôleur ; son signal peut encore servir.
+    if (mounted) _add.clear();
+    widget.setPendingInput?.call(null);
   }
 
   void _removeAt(int index) {
@@ -142,6 +168,7 @@ class _ZTagsFieldWidgetState extends State<ZTagsFieldWidget> {
                       focusNode: _addFocus,
                       decoration:
                           InputDecoration(labelText: label(context, 'addTag')),
+                      onChanged: _onAddChanged,
                       onSubmitted: (_) => _addTag(),
                     ),
                   ),

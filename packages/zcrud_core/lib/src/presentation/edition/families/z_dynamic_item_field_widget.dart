@@ -12,6 +12,10 @@
 ///   sur chaque slice imbriqué → `onChanged` (→ `setValue` parent) ;
 /// - le `ZFormController` de l'item effacé est **`dispose`** (aucune fuite).
 ///
+/// Une saisie affichée et pas encore écrite dans un sous-champ ([ZPendingInput])
+/// est relayée au formulaire parent : le fermer demande confirmation,
+/// l'enregistrer l'écrit d'abord.
+///
 /// a11y/RTL (invariant AD-13) : boutons add/clear = `IconButton`/`TextButton`
 /// (≥ 48 dp) + `Semantics`/tooltips ; insets **directionnels** ; bordure
 /// dérivée du `ZcrudTheme` (invariant FR-26).
@@ -41,6 +45,8 @@ import '../../../domain/edition/z_sub_list_config.dart';
 import '../../l10n/z_localizations.dart';
 import '../../theme/z_theme.dart';
 import '../../z_form_controller.dart';
+import '../../z_pending_input.dart';
+import '../../z_run_outside_build.dart';
 import '../../zcrud_scope.dart';
 import '../z_field_widget.dart';
 import '../z_sub_list_seams.dart';
@@ -67,6 +73,7 @@ class ZDynamicItemFieldWidget extends StatefulWidget {
     required this.field,
     required this.initialValue,
     required this.onChanged,
+    this.setPendingInput,
     this.itemFieldBuilder,
     this.fieldsResolver,
     super.key,
@@ -82,6 +89,10 @@ class ZDynamicItemFieldWidget extends StatefulWidget {
   /// Notifié avec le `Map<String, dynamic>?` agrégé (`null` si effacé) — branché
   /// sur `setValue` parent.
   final ValueChanged<Map<String, dynamic>?> onChanged;
+
+  /// Relaie au formulaire parent la saisie en attente d'un sous-champ. `null`
+  /// hors formulaire.
+  final ValueChanged<ZPendingInput?>? setPendingInput;
 
   /// Seam de test (voir [ZSubItemFieldBuilder]) ; `null` en production.
   @visibleForTesting
@@ -144,7 +155,9 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
 
   @override
   void dispose() {
-    _disposeController();
+    // Les sous-champs, démontés avant ce widget, écrivent leur saisie en attente
+    // après la trame : l'agrégation doit encore être branchée à ce moment-là.
+    zRunOutsideBuild(_disposeController);
     super.dispose();
   }
 
@@ -268,6 +281,7 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
     for (final f in _itemFields) {
       controller.fieldListenable(f.name).addListener(_syncToParent);
     }
+    controller.hasPendingInput.addListener(_syncPendingInput);
     return controller;
   }
 
@@ -277,6 +291,7 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
     for (final f in _itemFields) {
       controller.fieldListenable(f.name).removeListener(_syncToParent);
     }
+    controller.hasPendingInput.removeListener(_syncPendingInput);
     controller.dispose();
     _controller = null;
     _itemId = null;
@@ -300,6 +315,22 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
           });
   }
 
+  /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite ».
+  ///
+  /// Toujours une NOUVELLE instance : le contrôleur parent retire la saisie
+  /// qu'il vient d'écrire, sauf si une autre l'a remplacée entre-temps — ce qui
+  /// est le cas quand un sous-champ garde une saisie incomplète.
+  void _syncPendingInput() => widget.setPendingInput?.call(
+        (_controller?.hasPendingInput.value ?? false)
+            ? ZPendingInput(commit: _commitPendingInputs)
+            : null,
+      );
+
+  void _commitPendingInputs() {
+    _controller?.commitPendingInputs();
+    _syncPendingInput();
+  }
+
   void _addItem() {
     setState(() {
       // Amorce le nouvel item avec `defaultNewItem` (défensif).
@@ -314,6 +345,7 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
   void _clearItem() {
     setState(_disposeController);
     _syncToParent();
+    _syncPendingInput();
   }
 
   /// **La lecture seule DESCEND dans les sous-champs.**

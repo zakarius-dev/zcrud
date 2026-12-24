@@ -72,6 +72,18 @@ const _allowedSemanticsSymbols = <String>[
   'SemanticsService',
 ];
 
+/// URI de `scheduler.dart` — traité comme `services.dart` : autorisé UNIQUEMENT
+/// avec une clause `show` restreinte à [_allowedSchedulerSymbols].
+const _schedulerUri = 'package:flutter/scheduler.dart';
+
+/// Symboles PURS autorisés en `show` sur `scheduler.dart`.
+///
+/// `SchedulerPhase` : l'énumération des phases d'une trame. `widgets.dart` donne
+/// déjà la phase courante (`WidgetsBinding.instance.schedulerPhase`), pas le nom
+/// auquel la comparer (`zRunOutsideBuild`). Le reste de la bibliothèque
+/// (`SchedulerBinding`, `Ticker`, `timeDilation`…) reste banni.
+const _allowedSchedulerSymbols = <String>['SchedulerPhase'];
+
 /// Motifs d'import INTERDITS même sous `presentation/` (regex sur la ligne).
 /// `material_ui` n'y figure pas (E2-8, FR-26) ; l'ancien Material et Cupertino oui. `services.dart`
 /// est géré à part (L-2, allowlist par symbole via [_servicesImportAllowed]).
@@ -192,6 +204,16 @@ bool? _semanticsImportAllowed(String rawLine) {
   return symbols.every(_allowedSemanticsSymbols.contains);
 }
 
+/// Décide si une ligne important `scheduler.dart` est CONFORME : autorisée
+/// UNIQUEMENT avec une clause `show` restreinte à [_allowedSchedulerSymbols].
+/// `null` si non concernée ; `true`/`false` sinon.
+bool? _schedulerImportAllowed(String rawLine) {
+  if (_importUri(rawLine) != _schedulerUri) return null;
+  final symbols = _showSymbols(rawLine);
+  if (symbols == null || symbols.isEmpty) return false; // nu → rejeté
+  return symbols.every(_allowedSchedulerSymbols.contains);
+}
+
 /// Reconstruit l'instruction d'import complète à partir de [lines] et de
 /// l'index [start], en concaténant les lignes jusqu'au `;` terminal (une
 /// directive peut porter sa clause `show` sur la ligne suivante).
@@ -235,6 +257,16 @@ void main() {
           final statement = _joinStatement(lines, i);
           if (!(_semanticsImportAllowed(statement) ?? false)) {
             offenders.add('${file.path}:$lineNo: INTERDIT (semantics.dart sans '
+                '`show` pur ou symbole hors allowlist) → ${statement.trim()}');
+          }
+          continue;
+        }
+
+        // `scheduler.dart` traité comme `services.dart` (`SchedulerPhase` seul).
+        if (uri == _schedulerUri) {
+          final statement = _joinStatement(lines, i);
+          if (!(_schedulerImportAllowed(statement) ?? false)) {
+            offenders.add('${file.path}:$lineNo: INTERDIT (scheduler.dart sans '
                 '`show` pur ou symbole hors allowlist) → ${statement.trim()}');
           }
           continue;
@@ -376,6 +408,28 @@ void main() {
     // Un import NON-semantics n'est pas concerné (null).
     expect(
       _semanticsImportAllowed("import 'package:material_ui/material_ui.dart';"),
+      isNull,
+    );
+  });
+
+  test('scheduler.dart : SchedulerPhase AUTORISÉ en show ; nu/hors-allowlist '
+      'REJETÉ', () {
+    expect(
+      _schedulerImportAllowed(
+          "import 'package:flutter/scheduler.dart' show SchedulerPhase;"),
+      isTrue,
+    );
+    expect(
+      _schedulerImportAllowed("import 'package:flutter/scheduler.dart';"),
+      isFalse,
+    );
+    expect(
+      _schedulerImportAllowed("import 'package:flutter/scheduler.dart' "
+          'show SchedulerPhase, SchedulerBinding;'),
+      isFalse,
+    );
+    expect(
+      _schedulerImportAllowed("import 'package:material_ui/material_ui.dart';"),
       isNull,
     );
   });

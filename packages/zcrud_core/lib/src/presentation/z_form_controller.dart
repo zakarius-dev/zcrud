@@ -9,6 +9,8 @@ library;
 
 import 'package:flutter/foundation.dart';
 
+import 'z_pending_input.dart';
+
 /// Contrôleur d'un formulaire d'édition, réactif **par tranche de champ**.
 ///
 /// Invariants (AD-2 — NON-NÉGOCIABLES) :
@@ -97,6 +99,21 @@ class ZFormController extends ChangeNotifier {
   /// le `notifyListeners()` global — un widget « bannière dirty » / « bouton
   /// enregistrer » n'écoute QUE ce `ValueListenable<bool>` (rebuild ciblé).
   final ValueNotifier<bool> _isDirty = ValueNotifier<bool>(false);
+
+  /// Saisies affichées et pas encore écrites : `nom → propriétaire → saisie`.
+  /// Le propriétaire est comparé par identité : deux montages du même champ ne
+  /// s'effacent pas l'un l'autre.
+  final Map<String, Map<Object, ZPendingInput>> _pendingInputs =
+      <String, Map<Object, ZPendingInput>>{};
+
+  /// `_pendingInputs.isNotEmpty`, en canal dédié.
+  final ValueNotifier<bool> _hasPendingInput = ValueNotifier<bool>(false);
+
+  /// `_isDirty || _hasPendingInput`, en canal dédié.
+  final ValueNotifier<bool> _hasUnsavedChanges = ValueNotifier<bool>(false);
+
+  /// Une écriture tardive (champ démonté après son formulaire) est sans effet.
+  bool _disposed = false;
 
   /// Canal de **révélation d'erreurs** : époque incrémentée par la
   /// soumission agrégée en échec de validation pour révéler les messages de
@@ -240,7 +257,10 @@ class ZFormController extends ChangeNotifier {
   /// écriture **du moteur de dérivation**, pas de l'utilisateur : elle ne rend
   /// pas le champ *touché* (voir [isTouched]). Les widgets d'édition appellent
   /// toujours la forme par défaut (`onChanged → setValue`).
+  ///
+  /// Sans effet une fois le contrôleur détruit ([dispose]).
   void setValue(String name, Object? value, {bool derived = false}) {
+    if (_disposed) return;
     if (!derived) _touched.add(name);
     _slice(name).value = value;
     _updateDirty(name, value);
@@ -259,6 +279,17 @@ class ZFormController extends ChangeNotifier {
     }
     final now = _dirtyFields.isNotEmpty;
     if (now != _isDirty.value) _isDirty.value = now;
+    _updateUnsavedChanges();
+  }
+
+  /// [ValueNotifier] ne notifie que si la valeur change : une frappe ne fait
+  /// basculer ce canal qu'une fois.
+  void _updateUnsavedChanges() =>
+      _hasUnsavedChanges.value = _isDirty.value || _hasPendingInput.value;
+
+  void _updatePendingInputs() {
+    _hasPendingInput.value = _pendingInputs.isNotEmpty;
+    _updateUnsavedChanges();
   }
 
   /// Snapshot **immuable** des valeurs de toutes les tranches (`name → valeur`).
@@ -266,6 +297,9 @@ class ZFormController extends ChangeNotifier {
   /// Données **pures** (jamais un `Widget`/`callback`/`BuildContext` — AD-3) :
   /// c'est cet objet qui est transmis au seam `onSubmit` (voir
   /// `ZEditionSubmitController`), jamais le contrôleur ni une tranche.
+  ///
+  /// Lecture **pure** : une saisie affichée et pas encore écrite n'y figure
+  /// pas. Une voie d'enregistrement appelle d'abord [commitPendingInputs].
   Map<String, Object?> get values => Map<String, Object?>.unmodifiable(
         <String, Object?>{
           for (final e in _slices.entries) e.key: e.value.value,
@@ -275,7 +309,115 @@ class ZFormController extends ChangeNotifier {
   /// `ValueListenable<bool>` *dirty* **dédié** : `true` dès qu'au moins un
   /// champ s'écarte de la baseline ; revient à `false` quand tous y reviennent
   /// (ou après [reset]/[markPristine]). Écoute CIBLÉE (jamais le canal global).
+  ///
+  /// Ne regarde que les valeurs **écrites** : pour décider d'une fermeture,
+  /// écouter [hasUnsavedChanges], qui compte aussi les saisies en attente.
   ValueListenable<bool> get isDirty => _isDirty;
+
+  /// `true` tant qu'il y a quelque chose à perdre : une valeur écrite qui
+  /// s'écarte de la baseline ([isDirty]) **ou** une saisie affichée et pas
+  /// encore écrite ([hasPendingInput]).
+  ///
+  /// C'est le canal à écouter pour décider d'une fermeture (`PopScope`, bouton
+  /// « Annuler », bannière « non enregistré »). Il ne notifie que lorsque sa
+  /// valeur bascule, jamais à chaque frappe.
+  ValueListenable<bool> get hasUnsavedChanges => _hasUnsavedChanges;
+
+  /// `true` tant qu'au moins un champ signale une saisie en attente
+  /// ([setPendingInput]). Ne notifie que lorsque sa valeur bascule.
+  ValueListenable<bool> get hasPendingInput => _hasPendingInput;
+
+  /// Noms des champs qui signalent une saisie en attente, dans l'ordre où ils
+  /// l'ont signalée. Liste immuable, vide si aucun.
+  ///
+  /// Après [commitPendingInputs], il n'y reste que ce qui ne pouvait pas être
+  /// écrit : une saisie incomplète ou invalide, que l'enregistrement laisserait
+  /// partir vide.
+  List<String> get pendingInputNames =>
+      List<String>.unmodifiable(_pendingInputs.keys);
+
+  /// `true` si le champ [name] signale une saisie en attente.
+  bool isInputPending(String name) => _pendingInputs.containsKey(name);
+
+  /// Signale que le champ [name] **affiche** une saisie que sa tranche ne
+  /// contient pas encore ; [input] `null` retire ce signal.
+  ///
+  /// [owner] identifie le widget qui signale (son `State`) : deux montages du
+  /// même champ ont chacun leur signal, et aucun n'efface celui de l'autre.
+  ///
+  /// Un widget servi par le registre passe par
+  /// `ZFieldWidgetContext.setPendingInput`, déjà lié à son champ et retiré à son
+  /// démontage. Un widget qui détient le contrôleur appelle cette méthode et
+  /// retire lui-même son signal dans `dispose`, hors construction de l'arbre
+  /// (`zRunOutsideBuild`).
+  ///
+  /// Coût constant, idempotent, sans exception ; sans effet une fois le
+  /// contrôleur détruit. Aucune tranche n'est notifiée.
+  void setPendingInput(String name, Object owner, ZPendingInput? input) {
+    if (_disposed) return;
+    if (input != null) {
+      (_pendingInputs[name] ??= Map<Object, ZPendingInput>.identity())[owner] =
+          input;
+    } else {
+      final owners = _pendingInputs[name];
+      if (owners == null || owners.remove(owner) == null) return;
+      if (owners.isEmpty) _pendingInputs.remove(name);
+    }
+    _updatePendingInputs();
+  }
+
+  /// Écrit dans leurs tranches les saisies en attente qui peuvent l'être :
+  /// toutes, ou celles des seuls champs [names].
+  ///
+  /// À appeler **avant** de lire [values], de valider ou de quitter une étape :
+  /// le texte que l'utilisateur voit est alors celui qui part.
+  /// `ZEditionSubmitController`, `ZFormOnlyController`, `ZStepperEdition` et le
+  /// repli d'une section de `DynamicEdition` le font déjà.
+  ///
+  /// - Une saisie sans `commit` (incomplète, invalide) **reste en attente** :
+  ///   la retrouver par [pendingInputNames].
+  /// - Un `commit` qui lève est rapporté (`FlutterError.reportError`), sa saisie
+  ///   reste en attente et les autres sont écrites.
+  /// - Une saisie écrite est retirée, sauf si son champ en a signalé une autre
+  ///   entre-temps.
+  void commitPendingInputs({Iterable<String>? names}) {
+    // Une COPIE : un `commit` retire son signal, et peut en changer d'autres.
+    for (final (String name, Object owner, ZPendingInput input)
+        in _pendingInputsCopy()) {
+      if (names != null && !names.contains(name)) continue;
+      final commit = input.commit;
+      if (commit == null || !identical(_pendingInputs[name]?[owner], input)) {
+        continue;
+      }
+      if (!_guarded(commit, 'commitPendingInputs', name)) continue;
+      if (identical(_pendingInputs[name]?[owner], input)) {
+        setPendingInput(name, owner, null);
+      }
+    }
+  }
+
+  List<(String, Object, ZPendingInput)> _pendingInputsCopy() =>
+      <(String, Object, ZPendingInput)>[
+        for (final byName in _pendingInputs.entries)
+          for (final byOwner in byName.value.entries)
+            (byName.key, byOwner.key, byOwner.value),
+      ];
+
+  /// Exécute [action] ; `false` si elle a levé (l'erreur est rapportée).
+  static bool _guarded(VoidCallback action, String during, String name) {
+    try {
+      action();
+      return true;
+    } catch (error, stack) {
+      FlutterError.reportError(FlutterErrorDetails(
+        exception: error,
+        stack: stack,
+        library: 'zcrud_core',
+        context: ErrorDescription('during $during of field "$name"'),
+      ));
+      return false;
+    }
+  }
 
   /// Canal de révélation d'erreurs (époque). Les champs l'observent pour révéler
   /// leur message à une soumission agrégée en échec, texte comme non-texte.
@@ -293,6 +435,9 @@ class ZFormController extends ChangeNotifier {
   /// à `false`. Appelé après une soumission réussie (`onSubmit` → `Right`).
   /// N'affecte NI la révélation NI la révision de re-seed. Les retraits de
   /// fichiers ([removedFilesOf]) sont **oubliés** : ils ont été soumis.
+  ///
+  /// Une saisie encore en attente ([hasPendingInput]) n'entre pas dans la
+  /// baseline : elle reste signalée, et [hasUnsavedChanges] reste `true`.
   void markPristine() {
     _baseline
       ..clear()
@@ -303,6 +448,7 @@ class ZFormController extends ChangeNotifier {
     _touched.clear();
     _removedFiles.clear();
     if (_isDirty.value) _isDirty.value = false;
+    _updateUnsavedChanges();
   }
 
   /// **Réinitialise** le formulaire à sa baseline courante : restaure la
@@ -311,6 +457,10 @@ class ZFormController extends ChangeNotifier {
   /// puis incrémente [reseedRevision] pour re-amorcer les widgets bufferisés
   /// **hors focus**. Une saisie en cours (champ focalisé) n'est pas écrasée : le
   /// re-amorçage est différé à la perte de focus par le widget.
+  ///
+  /// Les saisies affichées et pas encore écrites sont **abandonnées** : chaque
+  /// champ concerné remet son affichage sur la valeur restaurée
+  /// (`ZPendingInput.discard`), puis leurs signaux sont oubliés.
   void reset() {
     for (final entry in _slices.entries) {
       entry.value.value = _baseline[entry.key];
@@ -319,6 +469,12 @@ class ZFormController extends ChangeNotifier {
     _touched.clear();
     _removedFiles.clear();
     if (_isDirty.value) _isDirty.value = false;
+    for (final (String name, _, ZPendingInput input) in _pendingInputsCopy()) {
+      final discard = input.discard;
+      if (discard != null) _guarded(discard, 'reset', name);
+    }
+    _pendingInputs.clear();
+    _updatePendingInputs();
     _reveal.value = 0;
     _reseedRevision.value = _reseedRevision.value + 1;
   }
@@ -329,6 +485,10 @@ class ZFormController extends ChangeNotifier {
   /// bufferisés hors focus. Sert le chargement asynchrone d'un enregistrement.
   /// Les retraits de fichiers en attente ([removedFilesOf]) sont effacés : ils
   /// portaient sur l'état remplacé.
+  ///
+  /// Une saisie affichée et pas encore écrite **reste signalée** : elle n'est
+  /// pas dans les valeurs rechargées, et l'utilisateur la voit toujours. C'est
+  /// son champ qui la retire quand il remplace son texte.
   void reseed(Map<String, Object?> values) {
     values.forEach((name, value) {
       _slice(name).value = value;
@@ -338,6 +498,7 @@ class ZFormController extends ChangeNotifier {
     _touched.clear();
     _removedFiles.clear();
     if (_isDirty.value) _isDirty.value = false;
+    _updateUnsavedChanges();
     _reseedRevision.value = _reseedRevision.value + 1;
   }
 
@@ -361,13 +522,17 @@ class ZFormController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     for (final slice in _slices.values) {
       slice.dispose();
     }
     _slices.clear();
     _removedFiles.clear();
+    _pendingInputs.clear();
     _visibleFields.dispose();
     _isDirty.dispose();
+    _hasPendingInput.dispose();
+    _hasUnsavedChanges.dispose();
     _reveal.dispose();
     _reseedRevision.dispose();
     super.dispose();

@@ -163,6 +163,8 @@ import '../../reorder/z_reorder_renderer.dart';
 import '../../theme/z_color_key_resolver.dart';
 import '../../theme/z_theme.dart';
 import '../../z_form_controller.dart';
+import '../../z_pending_input.dart';
+import '../../z_run_outside_build.dart';
 import '../../zcrud_scope.dart';
 import '../edition_field_family.dart';
 import '../z_field_widget.dart';
@@ -207,6 +209,7 @@ class ZSubListFieldWidget extends StatefulWidget {
     required this.field,
     required this.initialValue,
     required this.onChanged,
+    this.setPendingInput,
     this.itemFieldBuilder,
     this.acl,
     this.collectionId,
@@ -226,6 +229,11 @@ class ZSubListFieldWidget extends StatefulWidget {
   /// Notifié avec la `List<Map<String, dynamic>>` agrégée à chaque mutation
   /// (structurelle OU valeur d'un sous-champ) — branché sur `setValue` parent.
   final ValueChanged<List<Map<String, dynamic>>> onChanged;
+
+  /// Relaie au formulaire parent les saisies affichées et pas encore écrites des
+  /// sous-champs (mode `inline`) : le fermer demande confirmation, l'enregistrer
+  /// les écrit d'abord. `null` hors formulaire.
+  final ValueChanged<ZPendingInput?>? setPendingInput;
 
   /// Seam de test (voir [ZSubItemFieldBuilder]) ; `null` en production.
   @visibleForTesting
@@ -376,10 +384,14 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
   @override
   void dispose() {
     _dropParentSubscription();
-    for (final item in _items) {
-      _detach(item);
-      item.controller.dispose();
-    }
+    // Les sous-champs, démontés avant ce widget, écrivent leur saisie en attente
+    // après la trame : l'agrégation doit encore être branchée à ce moment-là.
+    zRunOutsideBuild(() {
+      for (final item in _items) {
+        _detach(item);
+        item.controller.dispose();
+      }
+    });
     super.dispose();
   }
 
@@ -793,9 +805,15 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
   /// de valeur d'un sous-champ ne reconstruit PAS le conteneur (non souscrit à
   /// la tranche parente) — il se contente d'agréger vers le parent (invariant
   /// AD-2 préservé).
-  void _attach(_SubItem item) => _attachFields(item, _itemFields);
+  void _attach(_SubItem item) {
+    _attachFields(item, _itemFields);
+    item.controller.hasPendingInput.addListener(_syncPendingInput);
+  }
 
-  void _detach(_SubItem item) => _detachFields(item, _itemFields);
+  void _detach(_SubItem item) {
+    _detachFields(item, _itemFields);
+    item.controller.hasPendingInput.removeListener(_syncPendingInput);
+  }
 
   /// Abonnement/désabonnement sur un jeu de champs **explicite** — nécessaire
   /// dès lors que le sous-schéma peut changer : se désabonner du schéma
@@ -833,6 +851,24 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
     ]);
   }
 
+  /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite ».
+  ///
+  /// Toujours une NOUVELLE instance : le contrôleur parent retire la saisie
+  /// qu'il vient d'écrire, sauf si une autre l'a remplacée entre-temps — ce qui
+  /// est le cas quand un sous-champ garde une saisie incomplète.
+  void _syncPendingInput() => widget.setPendingInput?.call(
+        _items.any((item) => item.controller.hasPendingInput.value)
+            ? ZPendingInput(commit: _commitPendingInputs)
+            : null,
+      );
+
+  void _commitPendingInputs() {
+    for (final item in _items) {
+      item.controller.commitPendingInputs();
+    }
+    _syncPendingInput();
+  }
+
   void _addItem() {
     setState(() {
       // Amorce le nouvel item avec `defaultNewItem` (défensif).
@@ -849,6 +885,7 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
     _detach(removed);
     removed.controller.dispose();
     _syncToParent();
+    _syncPendingInput();
   }
 
   /// Déplace l'item d'indice [from] à l'indice [to] — le **canal structurel
@@ -3644,8 +3681,10 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
 
   /// **VOIE UNIQUE de sortie des données**, quelle que soit la forme. Les clés
   /// et leur ordre sont ceux du sous-schéma — ni le chrome, ni la route, ni la
-  /// hauteur de la surface n'entrent dans cette carte.
+  /// hauteur de la surface n'entrent dans cette carte. Les saisies affichées et
+  /// pas encore écrites le sont d'abord : le texte à l'écran est celui qui part.
   void _save() {
+    _controller.commitPendingInputs();
     Navigator.of(context).pop(<String, dynamic>{
       for (final f in widget.itemFields) f.name: _controller.valueOf(f.name),
     });

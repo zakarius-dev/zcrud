@@ -72,6 +72,10 @@ bool zIsFieldActive(
 ///
 /// Aucune révélation d'erreur ici : la fonction est pure. C'est à l'appelant
 /// d'appeler `ZFormController.revealErrors` s'il veut afficher les messages.
+///
+/// Elle ne juge que les valeurs **écrites** : avant un enregistrement, appeler
+/// `ZFormController.commitPendingInputs()` pour y verser ce que des champs
+/// affichent sans l'avoir encore écrit.
 Map<String, String> zValidateFormFields({
   required List<ZFieldSpec> fields,
   required ZFormController controller,
@@ -239,6 +243,10 @@ String zRemovedFilesKey(String fieldName) => '${fieldName}_removed';
 /// Chaque valeur retenue passe par [zNormalizeFieldValue]. Le résultat est une
 /// carte **immuable** de données pures, prête à être persistée ou rendue à
 /// l'appelant — jamais l'état brut des contrôleurs de saisie.
+///
+/// Lecture **pure** des valeurs écrites : avant un enregistrement, appeler
+/// `ZFormController.commitPendingInputs()` pour y verser ce que des champs
+/// affichent sans l'avoir encore écrit.
 ///
 /// **Champs fichier** — chaque champ de la famille fichier
 /// (`file`/`image`/`document`) retenu ci-dessus ajoute une entrée compagne

@@ -38,6 +38,10 @@
 ///   ⇒ navigation bloquée + erreurs **révélées** (bascule locale
 ///   `AutovalidateMode.always` via un seam additif — jamais un `Form` global).
 ///   « Précédent » est inconditionnel.
+/// - **Le texte affiché est celui qui compte** : suivant, précédent, saut et
+///   terminer écrivent d'abord les saisies que des champs montrent sans les avoir
+///   encore écrites (`controller.commitPendingInputs()`), puis jugent l'étape.
+///   Quitter une étape démonte ses champs : rien d'écrivable n'est perdu.
 /// - **Chrome = canaux STRUCTURELS only** (invariant AD-2) : la barre d'étapes +
 ///   la navigation + la zone d'étape n'observent QUE l'index courant
 ///   ([_currentStep]), le canal de révélation ([_reveal]) et
@@ -1043,9 +1047,15 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
     }
   }
 
+  /// Écrit les saisies affichées et pas encore écrites, AVANT de juger ou de
+  /// quitter une étape : changer d'étape démonte ses champs, et le gate ne lit
+  /// que les valeurs écrites.
+  void _commitPendingInputs() => widget.controller.commitPendingInputs();
+
   /// « Suivant » : gate configurable. Bloqué ⇒ erreurs révélées. Sur la
   /// dernière étape ⇒ délègue à [onComplete] (soumission de l'hôte).
   void _next() {
+    _commitPendingInputs();
     final current = _currentStep.value;
     final passes = !_config.validateOnNext || _validateGate(current);
     if (current >= _lastStep) {
@@ -1065,6 +1075,7 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
 
   /// « Précédent » : INCONDITIONNEL (jamais de gate en arrière).
   void _previous() {
+    _commitPendingInputs();
     final current = _currentStep.value;
     if (current > 0) _goTo(current - 1);
   }
@@ -1074,6 +1085,7 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
   void _jumpTo(int target) {
     final current = _currentStep.value;
     if (target < 0 || target > _lastStep || target == current) return;
+    _commitPendingInputs();
     if (target < current) {
       _goTo(target); // retour arrière inconditionnel.
       return;
@@ -1233,7 +1245,8 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
   /// paginent normalement avec LEUR propre gate.
   Widget _allStepsLayout(bool reveal) {
     final int n = _steps.length;
-    final bool hasFinish = widget.onComplete != null;
+    final VoidCallback? onComplete = widget.onComplete;
+    final bool hasFinish = onComplete != null;
     return ListView.builder(
       padding: widget.padding,
       physics: widget.physics,
@@ -1250,7 +1263,10 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
                   constraints:
                       const BoxConstraints(minHeight: 48, minWidth: 48),
                   child: FilledButton(
-                    onPressed: widget.onComplete,
+                    onPressed: () {
+                      _commitPendingInputs();
+                      onComplete?.call();
+                    },
                     child: Text(
                       widget.finishLabel ??
                           label(context, 'z.stepper.finish',

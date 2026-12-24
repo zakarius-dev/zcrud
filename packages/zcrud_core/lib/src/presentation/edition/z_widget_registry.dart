@@ -28,6 +28,7 @@ import 'package:flutter/widgets.dart';
 import '../../domain/edition/z_condition_evaluator.dart' show ZValueOf;
 import '../../domain/edition/z_field_spec.dart';
 import '../../domain/registry/z_registry_error.dart';
+import '../z_pending_input.dart';
 
 /// Contexte passé à un [ZFieldWidgetBuilder] : la spec du champ, la valeur
 /// COURANTE de sa tranche, le callback d'écriture et un **lecteur nommé**
@@ -71,12 +72,40 @@ import '../../domain/registry/z_registry_error.dart';
 /// formulaire (composition manuelle, prévisualisation) : le builder doit donc
 /// l'appeler avec `?.call(...)` et prévoir le repli.
 ///
+/// ## Afficher une saisie avant de l'écrire ([setPendingInput])
+///
+/// Un widget qui appelle [onChanged] à chaque frappe n'a rien de plus à faire.
+/// Un widget qui **attend** (la sortie du champ, un délai, une saisie complète)
+/// affiche un texte que le formulaire ne contient pas encore : sans signal, une
+/// fermeture gardée le laisserait partir sans demander, et « Enregistrer »
+/// enverrait l'ancienne valeur. Il le signale par [setPendingInput] :
+///
+/// ```dart
+/// void _surFrappe(String texte) {
+///   ctx.setPendingInput?.call(ZPendingInput(
+///     commit: _ecrire,          // null si la saisie est incomplète
+///     discard: _relireLaValeur, // appelé par un reset() du formulaire
+///   ));
+/// }
+///
+/// void _ecrire() {
+///   ctx.onChanged(_texteAffiche);     // écrire d'abord…
+///   ctx.setPendingInput?.call(null);  // …retirer le signal ensuite
+/// }
+/// ```
+///
+/// Le socle fait le reste : la garde demande confirmation, l'enregistrement et
+/// le changement d'étape écrivent la saisie avant de valider, et le champ reste
+/// monté tant qu'elle est en attente, même défilé hors de l'écran. Le signal est
+/// retiré d'office quand le champ est démonté ; pour ne pas perdre la saisie à
+/// ce moment-là, l'écrire depuis `dispose` par `zRunOutsideBuild`.
+///
 /// ## Ornements (`ZFieldAdornment.widget`)
 ///
 /// Le même contexte sert les ornements `leading`/`prefix`/`suffix` de type
 /// `.widget`. Ils reçoivent [value] (la valeur du champ qu'ils ornent) et
-/// [valueOf], mais leur [onChanged] est **inerte** : un ornement est un
-/// affichage. Lire n'est pas écrire.
+/// [valueOf], mais leur [onChanged] est **inerte** et leur [setPendingInput]
+/// vaut `null` : un ornement est un affichage. Lire n'est pas écrire.
 ///
 /// ## Champ custom à valeur **STRUCTURÉE**
 ///
@@ -127,6 +156,7 @@ class ZFieldWidgetContext {
     required this.value,
     required this.onChanged,
     this.valueOf,
+    this.setPendingInput,
   });
 
   /// Spécification `const` du champ rendu (`name`/`type`/`label`/`config`…).
@@ -151,6 +181,18 @@ class ZFieldWidgetContext {
   /// écriture, aucun accès à l'état complet du formulaire (voir la
   /// documentation de [ZFieldWidgetContext]).
   final ZValueOf? valueOf;
+
+  /// Signale une saisie **affichée et pas encore écrite** par [onChanged] ;
+  /// `null` retire le signal.
+  ///
+  /// Lié à ce champ-ci : aucun nom à donner, et le signal disparaît avec le
+  /// champ. Peut être appelé à tout moment, y compris pendant une construction
+  /// ou depuis `dispose`. Coût constant : l'appeler à chaque frappe ne
+  /// reconstruit rien.
+  ///
+  /// `null` hors d'un formulaire et pour un ornement : l'appeler par
+  /// `?.call(...)`. Voir la documentation de [ZFieldWidgetContext].
+  final ValueChanged<ZPendingInput?>? setPendingInput;
 }
 
 /// Construit le widget d'édition d'un champ à partir de son [ZFieldWidgetContext].

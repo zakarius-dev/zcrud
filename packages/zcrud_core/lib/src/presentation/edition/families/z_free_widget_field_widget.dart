@@ -31,6 +31,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../domain/edition/z_condition_evaluator.dart' show ZValueOf;
 import '../../../domain/edition/z_field_spec.dart';
+import '../../z_pending_input.dart';
 import '../../zcrud_scope.dart';
 import '../z_widget_registry.dart';
 import 'z_unsupported_field_widget.dart';
@@ -48,6 +49,7 @@ class ZFreeWidgetFieldWidget extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.valueOf,
+    this.setPendingInput,
     super.key,
   });
 
@@ -65,6 +67,11 @@ class ZFreeWidgetFieldWidget extends StatelessWidget {
   /// builder doit prévoir le repli. Le dispatcher observe les noms lus pour
   /// n'abonner ce champ qu'aux tranches réellement consultées (invariant AD-2).
   final ZValueOf? valueOf;
+
+  /// Signale une saisie affichée et pas encore écrite, remis tel quel au
+  /// builder hôte (`ZFieldWidgetContext.setPendingInput`). `null` hors
+  /// formulaire.
+  final ValueChanged<ZPendingInput?>? setPendingInput;
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +93,7 @@ class ZFreeWidgetFieldWidget extends StatelessWidget {
         value: value,
         onChanged: onChanged,
         valueOf: valueOf,
+        setPendingInput: setPendingInput,
       ),
     );
   }

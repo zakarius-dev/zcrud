@@ -65,7 +65,8 @@ export 'src/presentation/edition/families/z_unsupported_field_widget.dart';
 // `ZSubmissionState` idle/inProgress/success/failure — le pont vers
 // `AsyncValue.error` se fait au binding, jamais dans le cœur), `ZSubmitButton`
 // (chrome accessible scellé sur l'état), `ZDiscardGuard` (garde de sortie type
-// PopScope, seam `onConfirmDiscard`, aucune dépendance de routing),
+// PopScope sur `ZFormController.hasUnsavedChanges`, seam `onConfirmDiscard`,
+// aucune dépendance de routing),
 // `ZCrossFieldValidator` (validation inter-champs `match`/`minKey`/`maxKey` en
 // closures capturant le controller).
 export 'src/presentation/edition/z_cross_field_validator.dart';
@@ -279,7 +280,14 @@ export 'src/presentation/z_dependency_resolver.dart';
 export 'src/presentation/z_field_listenable_builder.dart';
 export 'src/presentation/z_form_controller.dart';
 export 'src/presentation/z_loading_indicator.dart';
+// Saisie affichée et pas encore écrite : `ZPendingInput`, signalée par
+// `ZFieldWidgetContext.setPendingInput` ou `ZFormController.setPendingInput`,
+// comptée par `hasUnsavedChanges`, écrite par `commitPendingInputs()`.
+// `zRunOutsideBuild` : écrire dans un formulaire depuis `dispose` sans prévenir
+// un arbre en cours de construction.
+export 'src/presentation/z_pending_input.dart';
 export 'src/presentation/z_rich_text_renderer.dart';
+export 'src/presentation/z_run_outside_build.dart';
 export 'src/presentation/z_scope_error.dart';
 export 'src/presentation/z_text_input.dart';
 export 'src/presentation/zcrud_scope.dart';

@@ -1299,6 +1299,12 @@ class _DynamicEditionState extends State<DynamicEdition> {
   }
 
   void _toggleSection(String title) {
+    // Replier démonte les champs de la section : ce qu'ils affichent sans
+    // l'avoir encore écrit l'est d'abord.
+    widget.controller.commitPendingInputs(names: <String>[
+      for (final MapEntry<String, String> e in _sectionByField.entries)
+        if (e.value == title) e.key,
+    ]);
     final next = Set<String>.of(_collapsed.value);
     if (!next.remove(title)) next.add(title);
     _collapsed.value = next; // notifie → rebuild STRUCTUREL (jamais une frappe).
