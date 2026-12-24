@@ -12,7 +12,6 @@
 //       affiche son message (le refus muet corrigé en v0.67.0), une map garnie
 //       laisse passer ;
 //   S4  `rowChips` en mono, en multi, et à choix DYNAMIQUES.
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -24,9 +23,7 @@ import 'support/pump_helpers.dart';
 Widget _host() => const MaterialApp(
       localizationsDelegates: <LocalizationsDelegate<Object?>>[
         ZcrudLocalizationsDelegate(),
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: ZcrudLocalizationsDelegate.supportedLocales,
       home: StepperSubListDemoScreen(),

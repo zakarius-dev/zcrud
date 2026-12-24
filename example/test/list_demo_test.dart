@@ -4,7 +4,6 @@
 // tri/pagination, actions/sélection/corbeille, onglets, parité binding.
 import 'dart:async';
 
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
@@ -22,9 +21,7 @@ import 'package:zcrud_list/zcrud_list.dart';
 Widget _wrap(Widget child) => MaterialApp(
       localizationsDelegates: const <LocalizationsDelegate<Object?>>[
         ZcrudLocalizationsDelegate(),
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: ZcrudLocalizationsDelegate.supportedLocales,
       home: ZcrudScope(

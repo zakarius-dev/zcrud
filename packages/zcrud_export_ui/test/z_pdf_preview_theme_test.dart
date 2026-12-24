@@ -1,8 +1,8 @@
 // La barre d'actions de l'aperçu suit le thème de l'application.
 //
-// `printing` 6 dessine sa barre avec `package:material_ui`, dont le `Theme`
-// n'est pas celui de Flutter : sans couleurs transmises, elle retombe sur le
-// thème clair par défaut de ce paquet, quel que soit le thème de l'hôte.
+// `printing` lit lui-même le thème de `package:material_ui`, celui de
+// l'application : `ZPdfPreview` ne lui transmet plus de couleurs. Cette garde
+// rougit si les deux bibliothèques divergeaient à nouveau.
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

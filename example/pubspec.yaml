@@ -26,8 +26,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
   # Cœur + les 3 bindings (parité AD-15) + `zcrud_list` (démo LISTE EX-2 : tire
   # transitivement `syncfusion_flutter_datagrid`, SM-5 — l'APP tire Syncfusion,
   # jamais `zcrud_core`). Frontière EX-3 (CLÔTURE de l'epic EX) : les 5 satellites

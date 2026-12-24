@@ -1,4 +1,3 @@
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_list/zcrud_list.dart';
@@ -54,9 +53,7 @@ class _ExampleAppState extends State<ExampleApp> {
       // l10n zcrud (fr/en) + délégués Material/Widgets/Cupertino (AC3).
       localizationsDelegates: const <LocalizationsDelegate<Object?>>[
         ZcrudLocalizationsDelegate(),
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: ZcrudLocalizationsDelegate.supportedLocales,
       // `ZcrudScope` racine : injection thème/filePicker sous le contexte Material.

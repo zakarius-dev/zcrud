@@ -63,8 +63,6 @@ dependencies:
   # 3ᵉ dépendance tierce de l'epic — preview/print/share de BYTES PDF. Confinée à
   # z_pdf_share_service.dart + z_pdf_preview.dart. API publique en Uint8List.
   # Jamais sous 5.15.0 (CVE-2024-4367, pdf.js du rendu web de PdfPreview).
-  # `printing` 6 se dessine avec `package:material_ui` : `ZPdfPreview` lui passe
-  # les couleurs du thème Flutter, qu'il ne lit plus lui-même.
   printing: ^6.0.0
   # 2ᵉ site de flutter_math_fork (1er = zcrud_markdown). Impl concrète du port
   # pur ZLatexRasterizer. Confinée à z_flutter_math_latex_rasterizer.dart.
