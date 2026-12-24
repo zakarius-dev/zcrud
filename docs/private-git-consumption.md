@@ -17,6 +17,25 @@ repo privé `zakarius-dev/zcrud` :
 - **HTTPS + token** : un Personal Access Token avec accès `repo` →
   `https://<TOKEN>@github.com/zakarius-dev/zcrud.git` (ne jamais committer le token).
 
+### Planchers
+
+| Outil | Minimum | Imposé par |
+|---|---|---|
+| Flutter | 3.47 | `material_ui` et `cupertino_ui` |
+| Dart | 3.13 | paquets `zcrud_*`, `material_ui` |
+
+Le dépôt se développe et se vérifie sous Flutter 3.50 (Dart 3.14).
+
+L'application hôte utilise `package:material_ui` pour **tous** ses écrans :
+`MaterialApp`, thème, localisations. Sous l'ancien `MaterialApp` de
+`package:flutter/material.dart`, les champs zcrud ne trouvent ni thème, ni
+`Material`, ni `MaterialLocalizations`, et lèvent.
+
+**Android** : `zcrud_dnd` et `zcrud_media` se construisent sous Gradle 9 grâce aux
+copies ci-dessous. Montage vérifié : application d'essai portant
+les deux (et `zcrud_geo_location`), APK `arm64` en debug et en release, Gradle 9.3.1,
+Android Gradle Plugin 9.1.1, Kotlin 2.4.20, JDK 21. Jamais lancée sur un appareil.
+
 ## Épinglage
 
 Utiliser un **tag de release** (ex. `v3.63.0`) comme `ref`, jamais `main` (stabilité
@@ -127,7 +146,7 @@ sans lui, il se défera au premier override rajouté par réflexe.
 
 ## Fermeture COMPLÈTE des paquets (à jour, vérifiée par gate)
 
-Les **41** paquets du dépôt. Listez dans `dependency_overrides` **tous** ceux que votre
+Les **42** paquets du dépôt. Listez dans `dependency_overrides` **tous** ceux que votre
 graphe atteint — pas seulement ceux que vous importez.
 
 ```yaml
@@ -284,6 +303,8 @@ possible (le `toMap`/`fromMap` généré est stable dans un tag donné), mais le
 le détecte, le type concret n'étant pas importé. Importer réellement l'entité fait de tout
 changement de schéma une **erreur de compilation**, pas une corruption de données
 silencieuse. Préfère l'import dès que l'entité est au cœur du flux.
+
+<a id="copies-tierces"></a>
 
 ## Copies corrigées de paquets tiers — overrides OBLIGATOIRES
 

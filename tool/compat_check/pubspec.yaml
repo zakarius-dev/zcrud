@@ -3,7 +3,7 @@
 # Rôle : matérialiser le MANIFESTE DE CONTRAINTES des dépendances lourdes
 # d'intégration (flutter_quill + awesome_select + analyzer) aux versions cibles
 # alignées sur le workspace lex_douane (le plus récent) / la table Stack, puis
-# prouver par `flutter pub get --dry-run` qu'elles CO-RÉSOLVENT sous Dart ^3.12.2
+# prouver par `flutter pub get --dry-run` qu'elles CO-RÉSOLVENT sous Dart ^3.13.0
 # / Flutter cible. Le gate `scripts/ci/gate_compat_resolution.dart` l'exécute.
 #
 # ISOLATION (NON-NÉGOCIABLE — cf. story E1-4 §Décision structurante) :
@@ -24,7 +24,7 @@
 #   - analyzer: ^14.8.0       → HAUT de la fenêtre de zcrud_generator (<15),
 #                                celui que résout aussi le workspace depuis
 #                                Flutter 3.50.
-# Cibles SDK/Flutter alignées lex_douane : Dart ^3.12.2 (autorité = architecture/PRD).
+# Planchers : ceux de `material_ui` 1.14 (Dart 3.13, Flutter 3.47).
 name: zcrud_compat_check
 publish_to: none
 
@@ -41,7 +41,7 @@ dependencies:
 
 # Remédiation code-review E2-5 (M1) : le manifeste doit prouver la co-résolution
 # de la chaîne de codegen RÉELLEMENT utilisée par `packages/zcrud_generator`
-# (analyzer 14 + source_gen 4.3 + build 5 + build_runner), sous Dart ^3.12.2 et
+# (analyzer 14 + source_gen 4.3 + build 5 + build_runner), sous Dart ^3.13.0 et
 # co-résolue avec les copies de flutter_quill et d'awesome_select. On matérialise donc le
 # triplet pour que `gate:compat` le PROUVE (au lieu d'un simple claim README).
 dev_dependencies:

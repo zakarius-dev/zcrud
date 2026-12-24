@@ -49,7 +49,7 @@ Après `dart run build_runner build --delete-conflicting-outputs`, le formulaire
 sans redéclarer un seul champ :
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 class ArticleFormScreen extends StatefulWidget {
@@ -270,7 +270,7 @@ plutôt qu'à une simple zone de texte encadrée.
 le rendu reste la boîte historique.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 
@@ -380,7 +380,7 @@ recharger tout l'écran à chaque frappe.
 la rend via le backend Syncfusion de `zcrud_list` ([AD-8](../concepts/invariants.md#ad-8)) :
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_list/zcrud_list.dart';
 
@@ -453,7 +453,7 @@ création, la présentation du formulaire, la sauvegarde et la corbeille — éc
 projection en cellules et reconstruction d'entité sont **dérivés** du schéma généré :
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_list/zcrud_list.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';
@@ -569,7 +569,7 @@ paquet zcrud.
 un pur mappage `clé → ZGradientSpec` posé par l'app :
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const ZcrudTheme presetTheme = ZcrudTheme(
@@ -658,7 +658,7 @@ persisté. Les six valeurs, en entier : `multipleChoice`, `trueOrFalse`, `openQu
 Une seule table, un seul `switch` sur le préfixe, et les deux cartes sont servies :
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart' show kZFlashcardTypeGradientKeyPrefix;
 
@@ -744,7 +744,7 @@ Le code spécifique au manager tient dans **un seul** wrapper, à la racine du s
 jamais dans les champs ni dans l'écran :
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_get/zcrud_get.dart';
 import 'package:zcrud_riverpod/zcrud_riverpod.dart';
 

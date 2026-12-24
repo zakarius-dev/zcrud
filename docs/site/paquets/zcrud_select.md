@@ -1,6 +1,6 @@
 ---
 title: zcrud_select
-description: Présentateur de sélection riche (modal, recherche) pour zcrud, adossé au fork vendorisé awesome_select.
+description: Présentateur de sélection riche (modal, recherche) pour zcrud, adossé à une copie corrigée d'awesome_select.
 ---
 
 # zcrud_select
@@ -8,8 +8,8 @@ description: Présentateur de sélection riche (modal, recherche) pour zcrud, ad
 ## Rôle
 
 `zcrud_select` fournit `ZSmartSelectPresenter`, un présentateur riche pour
-les familles `select`/`radio`/`checkbox`/`multiselect`/`relation`, adossé au
-fork vendorisé `awesome_select`. Il rend un modal avec recherche optionnelle,
+les familles `select`/`radio`/`checkbox`/`multiselect`/`relation`, adossé à
+une copie corrigée d'`awesome_select`. Il rend un modal avec recherche optionnelle,
 dont la forme est **adaptative** par défaut (`ZSelectModalShape.adaptive`) :
 boîte de dialogue au-delà de 600 dp de largeur utile, feuille par le bas en
 deçà — un critère mesuré, jamais un détecteur de plateforme. Les formes fixes

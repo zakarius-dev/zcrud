@@ -18,7 +18,7 @@
 # `zcrud_*`). L'arête vendor est gardée par `test/z_select_confinement_test.dart`.
 # AD-12 : ZÉRO clé/secret committé.
 name: zcrud_select
-description: "Selection presenter satellite for zcrud (AD-48): single/multiple choice as page/dialog/bottom-sheet over the vendored awesome_select fork. Skeleton substrate — depends only on zcrud_core (+ private awesome_select leaf)."
+description: "Selection presenter satellite for zcrud (AD-48): single/multiple choice as page/dialog/bottom-sheet over the repository's corrected copy of awesome_select. Skeleton substrate — depends only on zcrud_core (+ private awesome_select leaf)."
 version: 3.63.0
 publish_to: none
 resolution: workspace

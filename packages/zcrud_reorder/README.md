@@ -32,6 +32,9 @@ voir [Consommation privée des packages zcrud](../../docs/private-git-consumptio
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`.
 
+Déclarez aussi la copie corrigée de `reorderable_grid_view`
+([overrides des copies tierces](../../docs/private-git-consumption.md#copies-tierces)) : sans elle, `pub get` échoue.
+
 ## Démarrage rapide {#demarrage-rapide}
 
 ```dart

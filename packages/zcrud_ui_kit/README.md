@@ -41,7 +41,7 @@ les arêtes inter-`zcrud_*`.
 ## Démarrage rapide {#demarrage-rapide}
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart';
 
 // Route un état de contenu vers le bon widget (exhaustif, replis sûrs).

@@ -36,36 +36,19 @@ voir [Consommation privée des packages zcrud](../../docs/private-git-consumptio
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`.
 
-### Avec `file_picker` 12+ ou `geolocator` 14.2 {#device-info-plus}
+Déclarez aussi les copies corrigées de `super_native_extensions` et
+`irondash_engine_context`, que `super_drag_and_drop` tire
+([overrides des copies tierces](../../docs/private-git-consumption.md#copies-tierces)) : sans elles, `pub get` échoue. Les
+versions publiées ne se construisent pas sur Android avec Gradle 9, qu'exige
+Flutter 3.50.
 
-Une application qui emploie `zcrud_dnd` **avec** `file_picker` 12 ou plus
-(donc `zcrud_media`) ou `geolocator` 14.2 (donc `zcrud_geo_location`) doit
-déclarer dans son propre `pubspec.yaml` :
+### `device_info_plus` {#device-info-plus}
 
-```yaml
-dependency_overrides:
-  device_info_plus: ^13.3.0
-```
-
-Sans lui, la résolution échoue : `super_native_extensions` 0.9.1, tiré par
-`super_drag_and_drop`, borne `device_info_plus` à `<12.0.0`, qui exige
-`win32` 5, alors que ces deux greffons exigent `win32` 6. Un override n'est
-**pas transitif** : celui du monorepo zcrud ne s'applique pas chez vous.
-
-Il est sûr côté Dart : `super_native_extensions` ne lit que
-`DeviceInfoPlugin().deviceInfo` et `AndroidDeviceInfo.version.sdkInt`,
-inchangés en version 13, et seulement au départ d'un glissement par appui
-long, que ce paquet (réception seule) ne déclenche pas.
-
-Il relève en revanche les planchers de construction : Android Gradle
-Plugin 8.12.1, Gradle 8.13, Kotlin 2.2, iOS 13 et macOS 10.15.
-
-### Android et Gradle 9 {#android-gradle-9}
-
-`super_drag_and_drop` 0.9.1 ne se construit pas sur Android avec Gradle 9 :
-son outillage natif appelle `project.exec`, retiré de cette version. Flutter
-3.50 exige par défaut Gradle 9.3.1 au moins : une application Android sous
-cette version ne peut pas ajouter ce paquet.
+La copie de `super_native_extensions` accepte `device_info_plus` jusqu'à la
+version 13, donc `win32` 6 : aucun override de `device_info_plus` n'est
+nécessaire à côté de `zcrud_media` ou de `zcrud_geo_location`. La version 13
+relève les planchers de construction : Android Gradle Plugin 8.12.1, Gradle
+8.13, Kotlin 2.2, iOS 13 et macOS 10.15.
 
 ## Démarrage rapide {#demarrage-rapide}
 

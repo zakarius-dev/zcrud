@@ -3,7 +3,7 @@
 Package **isolé, hors workspace** dont l'unique rôle est de **prouver, avant tout
 code d'intégration (E7 DODLP / E8 lex_douane), que les dépendances lourdes
 d'intégration co-résolvent** aux versions cibles alignées sur le workspace
-lex_douane (le plus récent) / la table Stack, sous **Dart `^3.12.2`** / Flutter cible.
+lex_douane (le plus récent) / la table Stack, sous **Dart `^3.13.0`** / Flutter cible.
 
 Le gate **`scripts/ci/gate_compat_resolution.dart`** exécute
 `flutter pub get --dry-run` dans ce dossier : succès ⇒ le triplet co-résout
@@ -27,8 +27,8 @@ membre casserait la résolution pur-Dart et le graphe AD-1. Ce package vit donc
 
 | Dépendance | Contrainte pinnée | Version résolue | Source | Justification |
 | --- | --- | --- | --- | --- |
-| `flutter_quill` | `^11.6.0` | `11.6.0` | Workspace (`zcrud_markdown`) | Rich-text (éditeur Delta / `ZCodec`). |
-| `awesome_select` | git `v6.1.0` | `6.1.0` | Workspace (`zcrud_select`) | Fork `zakarius-dev/awesome_select` : la 6.0.0 de pub.dev est figée en Dart 2, aucun consommateur Dart 3 ne peut l'installer. |
+| `flutter_quill` | `>=11.6.0+zcrud.1 <11.6.1` | `11.6.0+zcrud.1` | `third_party/flutter_quill` | Rich-text (éditeur Delta / `ZCodec`). Copie passée à `material_ui`. |
+| `awesome_select` | `>=6.1.0+zcrud.1 <6.1.1` | `6.1.0+zcrud.1` | `third_party/awesome_select` | La 6.0.0 de pub.dev est figée en Dart 2 ; copie passée à `material_ui`. |
 | `analyzer` | `^14.8.0` | `14.8.0` | Workspace (racine) | Haut de la fenêtre de `zcrud_generator` (`>=13.3.0 <15.0.0`). |
 | `source_gen` | `^4.3.1` (dev) | `4.3.1` | Chaîne de génération | Haut de la fenêtre de `zcrud_generator` (`^4.2.4`). |
 | `build` | `^5.0.0` (dev) | `5.0.0` | Chaîne de génération | Haut de la fenêtre de `zcrud_generator` (`>=4.0.11 <6.0.0`). |
@@ -36,8 +36,8 @@ membre casserait la résolution pur-Dart et le graphe AD-1. Ce package vit donc
 | `json_serializable` | `^6.15.2` (dev) | `6.15.2` | Chaîne de génération | Générateur tiers le plus répandu chez les hôtes : prouve qu'il co-résout avec le nôtre. |
 
 **Cibles SDK/Flutter** (alignées lex_douane, autorité = architecture/PRD) :
-- **Dart** : `^3.12.2` (`environment.sdk`).
-- **Flutter** : `>=3.24.0` (borne minimale déclarée ; le dépôt se développe sous
+- **Dart** : `^3.13.0` (`environment.sdk`).
+- **Flutter** : `>=3.47.0` (exigé par `material_ui` ; le dépôt se développe sous
   Flutter 3.50, Dart 3.14).
 
 > Note de divergence SDK (documentée, non bloquante) : l'artefact `lex_douane_core`

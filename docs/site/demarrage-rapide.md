@@ -41,6 +41,10 @@ dependency_overrides:
     git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v3.3.0, path: packages/zcrud_annotations }
 ```
 
+zcrud se dessine avec `package:material_ui`, le Material publié hors du SDK : ajoutez-le
+à vos dépendances et utilisez son `MaterialApp`. L'ancien
+`package:flutter/material.dart` a un autre thème, que zcrud ne lit pas.
+
 ## Annoter un modèle {#annoter-un-modele}
 
 Le modèle est la **source unique de vérité** (invariant
@@ -143,7 +147,7 @@ schéma généré. Le contrôleur est **créé et détenu par l'hôte** (jamais 
 rebuild) :
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import 'article.dart';
@@ -208,7 +212,7 @@ liste séparé à maintenir. La variante `ZListBuilderLayout` se rend entièreme
 Syncfusion (invariant [AD-8](concepts/invariants.md#ad-8)) :
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import 'article.dart';

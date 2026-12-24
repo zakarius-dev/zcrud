@@ -8,22 +8,16 @@
 # LEAF du graphe AD-1 : personne ne dépend de lui (CORE OUT inchangé, aucun cycle).
 #
 # DÉPENDANCES TIERCES CONFINÉES (NFR-SU10, AD-8) :
-#   • `printing ^5.15.0` — 3ᵉ (et dernière) dépendance tierce de l'epic
+#   • `printing ^6.0.0` — 3ᵉ (et dernière) dépendance tierce de l'epic
 #     E-STUDY-UI (après `flutter_card_swiper`, `confetti`). API `Uint8List` :
 #     `printing` ET sa transitive `pdf` ne franchissent JAMAIS ce package
 #     (le type `PdfPageFormat` est ABSORBÉ en interne, jamais en signature
 #     publique). Confinée à `lib/src/data/z_pdf_share_service.dart` +
 #     `lib/src/presentation/z_pdf_preview.dart`.
 #
-#     ✅ CVE-2024-4367 CORRIGÉ : `printing 5.15.0` porte le correctif (ESM import
-#     de pdf.js 5.7.284), fermant l'exécution de JS arbitraire à l'ouverture d'un
-#     PDF piégé sur le rendu WEB de `PdfPreview`. Débloqué par la migration
-#     transverse coordonnée du stack Syncfusion 32→34 (xlsio 34 accepte
-#     `xml ≥7.0.1`, requis par `pdf ^3.13.0` tiré par `printing 5.15`) : tout le
-#     graphe partage un SEUL `syncfusion_flutter_core`, donc `zcrud_export`
-#     (pdf/xlsio) ET `zcrud_list` (datagrid) bougent ensemble. Le stack est
-#     en `^35.1.37`. La dette de sécurité transverse est désormais CLOSE.
-#   • `flutter_math_fork ^0.7.4` — 2ᵉ SITE de déclaration (le 1er est
+#     Ne pas redescendre sous 5.15 : CVE-2024-4367 (exécution de JS à l'ouverture
+#     d'un PDF piégé sur le rendu web de `PdfPreview`).
+#   • `flutter_math_fork` — 2ᵉ SITE de déclaration (le 1er est
 #     `zcrud_markdown`, où il est confiné à `z_latex_embed.dart`). Ici il fournit
 #     l'IMPL CONCRÈTE du port pur `ZLatexRasterizer` (déclaré dans `zcrud_export`),
 #     confinée au SEUL `lib/src/data/z_flutter_math_latex_rasterizer.dart`. Aucun

@@ -311,7 +311,7 @@ gauche (invariant [AD-13](../concepts/invariants.md#ad-13)). Sans `startRailColo
 filet — l'épaisseur seule ne trace rien.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 const section = ZEditionSection(

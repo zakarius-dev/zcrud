@@ -65,7 +65,7 @@ jamais écouter les tranches de champs.
 rebuild.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 Widget champNom(ZFormController controller) => ZFieldListenableBuilder(

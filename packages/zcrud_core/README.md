@@ -40,6 +40,10 @@ Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
 voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
 pour la recette d'épinglage par tag et de `dependency_overrides`.
 
+L'application hôte utilise `package:material_ui`, le Material publié hors du SDK :
+`MaterialApp`, `ThemeData` et délégués de localisation. Les champs ne lisent pas
+l'ancien `package:flutter/material.dart`.
+
 ## Démarrage rapide {#demarrage-rapide}
 
 ```dart
@@ -139,7 +143,7 @@ Widget buildForm() => DynamicEdition(
 | `ZSyncMeta` / `ZLwwResolver` / `ZSyncOrchestrator` | Méta de synchronisation hors-entité, résolution Last-Write-Wins, orchestrateur offline-first. |
 | `ZTypeRegistry` / `ZWidgetRegistry` / `ZSubListSeamRegistry` / `ZcrudRegistry` | Registres ouverts d'extensibilité (types, widgets, seams de sous-liste, modèles). |
 | **Thème & l10n** | |
-| `ZcrudTheme` | `ThemeExtension` de jetons visuels — jamais de couleur/style codé en dur. |
+| `ZcrudTheme` | `ThemeExtension` (de `material_ui`) de jetons visuels — jamais de couleur/style codé en dur. |
 | `ZcrudLocalizations` / `ZcrudLabels` / `label()` | Delegate l10n générique + registre de libellés injectable. |
 
 ## Cas limites et invariants {#cas-limites}

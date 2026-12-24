@@ -1,7 +1,7 @@
 # zcrud_select
 
-Satellite **sélection** de zcrud — présentateur riche `single`/`multiple` au
--dessus du fork MIT vendorisé `awesome_select`.
+Satellite **sélection** de zcrud — présentateur riche `single`/`multiple` au-dessus
+d'une copie corrigée d'`awesome_select` (MIT).
 
 ## Aperçu {#apercu}
 
@@ -31,8 +31,10 @@ sans régression.
 Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
 voir [Consommation privée des packages zcrud](../../docs/private-git-consumption.md)
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
-les arêtes inter-`zcrud_*`. Il dépend en outre du fork privé vendorisé
-`awesome_select`, feuille dépendue par ce seul paquet.
+les arêtes inter-`zcrud_*`.
+
+Déclarez aussi la copie corrigée de `awesome_select`
+([overrides des copies tierces](../../docs/private-git-consumption.md#copies-tierces)) : sans elle, `pub get` échoue.
 
 ## Démarrage rapide {#demarrage-rapide}
 

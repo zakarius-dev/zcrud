@@ -38,6 +38,9 @@ voir [Consommation privée des packages zcrud](../../docs/private-git-consumptio
 pour l'épinglage par tag et la déclaration `dependency_overrides` requise par
 les arêtes inter-`zcrud_*`.
 
+Déclarez aussi les copies corrigées de `flutter_quill`, `flutter_colorpicker`
+([overrides des copies tierces](../../docs/private-git-consumption.md#copies-tierces)) : sans elles, `pub get` échoue.
+
 ## Démarrage rapide {#demarrage-rapide}
 
 ```dart

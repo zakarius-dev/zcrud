@@ -48,7 +48,8 @@ topics:
 
 environment:
   sdk: ^3.13.0
-  flutter: ">=3.0.0"
+  # Plancher de `material_ui`.
+  flutter: ">=3.47.0"
 
 # Arêtes inter-packages zcrud_* (AD-1/AD-17, graphe ACYCLIQUE, CORE OUT=0).
 #

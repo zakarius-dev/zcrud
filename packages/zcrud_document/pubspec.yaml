@@ -30,7 +30,8 @@ environment:
   # `ZAnnotationPanel`) compose des widgets Flutter + `ZcrudScope` (surface
   # presentation de `zcrud_core`) ⇒ requiert le SDK Flutter. Le DOMAINE
   # (`lib/src/domain/`) reste PUR-DART (garde AJOUTÉE `source_policy_test.dart`).
-  flutter: ">=3.0.0"
+  # Plancher de `material_ui`.
+  flutter: ">=3.47.0"
 
 # Arêtes inter-packages zcrud_* (AD-1/AD-17, graphe ACYCLIQUE, CORE OUT=0).
 # Siblings du workspace résolus par contrainte de version (pas de path:).
