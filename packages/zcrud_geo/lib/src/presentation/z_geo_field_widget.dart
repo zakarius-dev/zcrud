@@ -9,6 +9,11 @@
 /// synchronisation guardée hors focus ; écriture via `ctx.onChanged`
 /// uniquement. La frontière de rebuild n'est **jamais** élargie.
 ///
+/// **Saisie incomplète** : une latitude sans sa longitude, un cercle sans rayon
+/// ou un sommet tapé et pas encore ajouté ne s'écrit pas dans la tranche. Le
+/// texte reste à l'écran et le champ le signale au formulaire
+/// (`ZFieldWidgetContext.setPendingInput`) : fermer demande confirmation.
+///
 /// **Géométrie résolue par config (invariant AD-4)** : la géométrie du champ
 /// est résolue dans l'ordre — valeur initiale (champs **multi-géométries**
 /// seulement) → `ZGeoFieldConfig.geometry` → `allowedGeometries.first` →
@@ -179,11 +184,21 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
   /// partagée avec un autre champ, jamais réutilisée après dispose.
   ZMapAdapter? _mapAdapter;
 
-  /// Valeur d'aire courante « au fil de l'eau ». Source atomique des
-  /// ajouts/retraits de sommet : évite la perte de mise à jour quand deux
-  /// événements surviennent dans la même frame avant tout rebuild. `null` hors
-  /// mode `polygon`.
-  ZGeoShape? _workingShape;
+  /// Valeur affichée : la dernière émise, ou la dernière reçue du formulaire.
+  /// `null` en point et en cercle tant que le texte n'en décrit pas une.
+  ///
+  /// En polygone et polyligne, c'est la forme « au fil de l'eau », source
+  /// atomique des ajouts et retraits de sommet : deux gestes dans la même trame,
+  /// avant tout rebuild, ne se perdent pas.
+  Object? _shown;
+
+  /// Les champs texte montrent ce que la valeur ne contient pas.
+  bool _pending = false;
+
+  /// Le texte affiché ne vaut plus : abandonné, ou remplacé de l'extérieur,
+  /// pendant que le champ avait le foyer. Relu à la sortie du champ, sauf si
+  /// l'usager reprend sa saisie d'ici là.
+  bool _reloadOnBlur = false;
 
   /// Machine « cercle 2 taps » : `true` entre le 1er tap (centre posé) et le
   /// 2e (rayon = distance haversine). Tant que le rayon n'est pas fixé, la
@@ -244,9 +259,9 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
     _latController = TextEditingController();
     _lngController = TextEditingController();
     _radiusController = TextEditingController();
-    _latFocus = FocusNode();
-    _lngFocus = FocusNode();
-    _radiusFocus = FocusNode();
+    _latFocus = FocusNode()..addListener(_onFocusChanged);
+    _lngFocus = FocusNode()..addListener(_onFocusChanged);
+    _radiusFocus = FocusNode()..addListener(_onFocusChanged);
     // Créer l'instance d'adaptateur possédée UNE FOIS par montage. La clé
     // par-champ (`ZGeoFieldConfig.adapterKey`) sélectionne une fabrique
     // NOMMÉE du registre du builder ; clé absente/inconnue → repli sur la
@@ -266,28 +281,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
         _ => null,
       };
     }
-    switch (_geometry) {
-      case ZGeoGeometry.polygon:
-      case ZGeoGeometry.polyline:
-        // Champs texte = sommet CANDIDAT transitoire → pas d'amorçage depuis la
-        // tranche ; on amorce l'état de forme « au fil de l'eau ».
-        _workingShape = _shapeOf(widget.ctx.value);
-      case ZGeoGeometry.circle:
-        // Amorcer centre + rayon depuis la valeur initiale (une seule fois).
-        final circle = _circleOf(widget.ctx.value);
-        if (circle != null) {
-          _latController.text = _fmt(circle.center.lat);
-          _lngController.text = _fmt(circle.center.lng);
-          _radiusController.text = _fmt(circle.radiusMeters);
-        }
-      case ZGeoGeometry.point:
-        // Amorcer les champs depuis le point initial (une seule fois).
-        final point = _pointOf(widget.ctx.value);
-        if (point != null) {
-          _latController.text = _fmt(point.lat);
-          _lngController.text = _fmt(point.lng);
-        }
-    }
+    _show(_decode(widget.ctx.value));
     widget.onInit?.call();
   }
 
@@ -356,38 +350,85 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
   @override
   void didUpdateWidget(covariant ZGeoFieldWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    switch (_geometry) {
-      case ZGeoGeometry.polygon:
-      case ZGeoGeometry.polyline:
-        // Adopter une valeur de forme EXTERNE (≠ celle qu'on a émise) ;
-        // notre propre écho (`ctx.value == _workingShape`) n'écrase rien.
-        final external = _shapeOf(widget.ctx.value);
-        if (external != _workingShape) _workingShape = external;
-      case ZGeoGeometry.circle:
-        // SYNC GUARDÉE (AD-2) : refléter une valeur EXTERNE hors focus seulement.
-        if (_hasFieldFocus) return;
-        final circle = _circleOf(widget.ctx.value);
-        final lat = circle == null ? '' : _fmt(circle.center.lat);
-        final lng = circle == null ? '' : _fmt(circle.center.lng);
-        final rad = circle == null ? '' : _fmt(circle.radiusMeters);
-        if (_latController.text != lat) _latController.text = lat;
-        if (_lngController.text != lng) _lngController.text = lng;
-        if (_radiusController.text != rad) _radiusController.text = rad;
-      case ZGeoGeometry.point:
-        // SYNC GUARDÉE (AD-2) : refléter une valeur EXTERNE dans les champs
-        // clavier UNIQUEMENT hors focus. Pendant la frappe, priorité absolue au
-        // curseur — aucun write-back (sinon caret sauté / focus perdu).
-        if (_hasFieldFocus) return;
-        final point = _pointOf(widget.ctx.value);
-        final lat = point == null ? '' : _fmt(point.lat);
-        final lng = point == null ? '' : _fmt(point.lng);
-        if (_latController.text != lat) _latController.text = lat;
-        if (_lngController.text != lng) _lngController.text = lng;
+    final Object? external = _decode(widget.ctx.value);
+    // Notre propre écho, ou une simple reconstruction (thème, erreur révélée) :
+    // réécrire les champs effacerait une coordonnée incomplète.
+    if (external == _shown) return;
+    if (_hasFieldFocus && !_collectsVertices) {
+      // SYNC GUARDÉE (AD-2) : pendant la frappe, priorité absolue au curseur.
+      _reloadOnBlur = true;
+    } else {
+      _show(external);
     }
+  }
+
+  /// Affiche [value], lue par [_decode]. Un sommet en cours de saisie n'en fait
+  /// pas partie : il reste.
+  void _show(Object? value) {
+    _shown = value;
+    _reloadOnBlur = false;
+    if (!_collectsVertices) {
+      final ZGeoPoint? point =
+          value is ZGeoCircle ? value.center : value as ZGeoPoint?;
+      _setText(_latController, point?.lat);
+      _setText(_lngController, point?.lng);
+      _setText(
+          _radiusController, value is ZGeoCircle ? value.radiusMeters : null);
+    }
+    _setPending(_hasUnwrittenText);
+  }
+
+  static void _setText(TextEditingController controller, double? value) {
+    final String text = value == null ? '' : _fmt(value);
+    if (controller.text != text) controller.text = text;
+  }
+
+  void _clearTexts() {
+    _latController.clear();
+    _lngController.clear();
+    _radiusController.clear();
+  }
+
+  /// Une coordonnée incomplète ou invalide, ou un sommet tapé et pas ajouté.
+  bool get _hasUnwrittenText =>
+      (_collectsVertices || _shown == null) &&
+      (_latController.text.trim().isNotEmpty ||
+          _lngController.text.trim().isNotEmpty ||
+          _radiusController.text.trim().isNotEmpty);
+
+  /// Signale au formulaire que le texte affiché n'est pas écrit, ou ne l'est
+  /// plus. Sans `commit` : une coordonnée incomplète ne s'écrit pas, et un
+  /// sommet ne s'ajoute jamais d'office.
+  void _setPending(bool value) {
+    if (value == _pending) return;
+    _pending = value;
+    widget.ctx.setPendingInput
+        ?.call(value ? ZPendingInput(discard: _discard) : null);
+  }
+
+  /// Abandonne le texte non écrit. Un champ qui a le foyer garde son texte et
+  /// reprend la valeur du formulaire quand il le perd.
+  void _discard() {
+    if (_hasFieldFocus) {
+      _reloadOnBlur = true;
+      _setPending(false);
+    } else {
+      _reload();
+    }
+  }
+
+  void _reload() {
+    _clearTexts();
+    _show(_decode(widget.ctx.value));
+  }
+
+  void _onFocusChanged() {
+    if (_reloadOnBlur && !_hasFieldFocus) _reload();
   }
 
   @override
   void dispose() {
+    _setPending(false); // le texte part avec le champ.
     // Anti-fuite : libérer contrôleurs/focus ET le contrôleur natif de
     // l'adaptateur carte possédé par ce champ.
     _latController.dispose();
@@ -402,18 +443,27 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
 
   // --- Écritures dans la tranche (voie unique `ctx.onChanged → setValue`) -----
 
+  /// Écrit [value], décrite par les champs texte ou par les sommets affichés.
+  void _emit(Object? value) {
+    _shown = _decode(value);
+    _reloadOnBlur = false;
+    // Signaler AVANT d'écrire `null`, retirer APRÈS avoir écrit une valeur : le
+    // formulaire ne paraît jamais enregistré entre les deux.
+    final bool pending = _hasUnwrittenText;
+    if (pending) _setPending(true);
+    widget.ctx.onChanged(value);
+    if (!pending) _setPending(false);
+  }
+
   /// Mode `point` : (re)compose un `ZGeoPoint` neutre depuis les champs, ou
   /// `null` si incomplet/invalide/hors-bornes (AD-10). Jamais un type SDK.
   void _emitPointFromFields() {
     final lat = _parse(_latController.text);
     final lng = _parse(_lngController.text);
-    if (lat == null || lng == null) {
-      widget.ctx.onChanged(null);
-      return;
-    }
+    if (lat == null || lng == null) return _emit(null);
     // Le style brouillon voyage avec la valeur.
     final point = ZGeoPoint(lat: lat, lng: lng, style: _draftStyle);
-    widget.ctx.onChanged(point.isValid ? point : null);
+    _emit(point.isValid ? point : null);
   }
 
   /// Mode `point` : fixe le point depuis un tap carte (coordonnées neutres).
@@ -421,9 +471,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
     _latController.text = _fmt(point.lat);
     _lngController.text = _fmt(point.lng);
     // Style brouillon persisté dans la valeur (aucun effet si `null`).
-    widget.ctx.onChanged(
-      _draftStyle == null ? point : point.copyWith(style: _draftStyle),
-    );
+    _emit(_draftStyle == null ? point : point.copyWith(style: _draftStyle));
   }
 
   /// Mode `circle` : (re)compose un `ZGeoCircle` neutre depuis centre + rayon,
@@ -432,17 +480,14 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
     final lat = _parse(_latController.text);
     final lng = _parse(_lngController.text);
     final radius = _parse(_radiusController.text);
-    if (lat == null || lng == null || radius == null) {
-      widget.ctx.onChanged(null);
-      return;
-    }
+    if (lat == null || lng == null || radius == null) return _emit(null);
     final circle = ZGeoCircle(
       center: ZGeoPoint(lat: lat, lng: lng),
       radiusMeters: radius,
       // Le style brouillon voyage avec la valeur.
       style: _draftStyle,
     );
-    widget.ctx.onChanged(circle.isValid ? circle : null);
+    _emit(circle.isValid ? circle : null);
   }
 
   /// Mode `circle` : fixe le centre depuis un tap carte (rayon conservé), puis
@@ -460,35 +505,28 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
     if (lat == null || lng == null) return; // candidat invalide ignoré (AD-10)
     final point = ZGeoPoint(lat: lat, lng: lng);
     if (!point.isValid) return;
+    _clearTexts();
     _appendVertex(point);
-    _latController.clear();
-    _lngController.clear();
   }
 
   /// Aire courante « au fil de l'eau » : l'état local possédé prime sur
   /// `widget.ctx.value` (rafraîchi seulement au rebuild) pour sérialiser les
-  /// mutations survenant dans la même frame. Repli défensif sur la tranche.
-  ZGeoShape get _currentShape => _workingShape ?? _shapeOf(widget.ctx.value);
+  /// mutations survenant dans la même frame.
+  ZGeoShape get _currentShape => _shapeOf(_shown);
 
   /// Mode `polygon` : ajoute [point] (tap carte ou candidat) à l'aire courante,
-  /// de façon **atomique** : on part de l'aire « au fil de l'eau », on la met
-  /// à jour AVANT d'émettre → deux ajouts rapprochés ne se perdent pas.
-  void _appendVertex(ZGeoPoint point) {
-    final next = _currentShape.addVertex(point);
-    _workingShape = next;
-    widget.ctx.onChanged(next);
-  }
+  /// de façon **atomique** : on part de l'aire « au fil de l'eau », que [_emit]
+  /// met à jour AVANT d'écrire → deux ajouts rapprochés ne se perdent pas.
+  void _appendVertex(ZGeoPoint point) => _emit(_currentShape.addVertex(point));
 
   /// Mode `polygon` : retire le sommet [index] (atomique, cf. [_appendVertex]).
   void _removeVertex(int index) {
     final shape = _currentShape;
     if (index < 0 || index >= shape.vertices.length) return;
-    final next = ZGeoShape(
+    _emit(ZGeoShape(
       vertices: <ZGeoPoint>[...shape.vertices]..removeAt(index),
       label: shape.label,
-    );
-    _workingShape = next;
-    widget.ctx.onChanged(next);
+    ));
   }
 
   // --- Actions de la barre d'outils (voie unique `ctx.onChanged`) ------------
@@ -512,29 +550,23 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
     if (mode == _geometry) return; // no-op strict : rien n'est effacé
     setState(() {
       _geometry = mode;
-      _latController.clear();
-      _lngController.clear();
-      _radiusController.clear();
-      _workingShape = _collectsVertices ? ZGeoShape() : null;
+      _clearTexts();
       _awaitingRadiusTap = false; // machine 2-taps réarmée
       _isMoveMode = false; // le mode Déplacer ne survit pas au changement
     });
-    widget.ctx.onChanged(null);
+    _emit(null);
   }
 
   /// **clear** : remet la valeur de tranche à `null`, vide les contrôleurs
   /// texte et réinitialise l'aire « au fil de l'eau ». Ne recrée ni contrôleurs
   /// ni focus (AD-2) ; l'émission `null` déclenche le rebuild ciblé de la tranche.
   void _clearAll() {
-    _latController.clear();
-    _lngController.clear();
-    _radiusController.clear();
-    if (_collectsVertices) _workingShape = ZGeoShape();
+    _clearTexts();
     if (_awaitingRadiusTap) {
       // Réarmer la machine 2-taps (retire aussi l'aperçu 10 m).
       setState(() => _awaitingRadiusTap = false);
     }
-    widget.ctx.onChanged(null);
+    _emit(null);
   }
 
   /// **undo** : polygone → retire le dernier sommet (réutilise l'écriture
@@ -643,9 +675,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
     if (index < 0 || index >= shape.vertices.length) return;
     final List<ZGeoPoint> vertices = <ZGeoPoint>[...shape.vertices];
     vertices[index] = position;
-    final ZGeoShape next = shape.copyWith(vertices: vertices);
-    _workingShape = next;
-    widget.ctx.onChanged(next);
+    _emit(shape.copyWith(vertices: vertices));
   }
 
   /// Fin de déplacement de forme (marqueur au centroïde) : translate TOUS les
@@ -678,10 +708,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
         holes.add(moved);
       }
     }
-    final ZGeoShape next =
-        shape.copyWith(vertices: vertices, holes: holes);
-    _workingShape = next;
-    widget.ctx.onChanged(next);
+    _emit(shape.copyWith(vertices: vertices, holes: holes));
   }
 
   /// Fin de drag de la poignée de rayon : nouveau rayon en mètres (arrondi au
@@ -707,10 +734,12 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
     switch (_geometry) {
       case ZGeoGeometry.polygon:
       case ZGeoGeometry.polyline:
-        final ZGeoShape shape = _currentShape;
-        final ZGeoShape next = shape.copyWith(style: style);
-        _workingShape = next;
-        if (shape.isNotEmpty) widget.ctx.onChanged(next);
+        final ZGeoShape next = _currentShape.copyWith(style: style);
+        if (next.isNotEmpty) {
+          _emit(next);
+        } else {
+          _shown = next;
+        }
       case ZGeoGeometry.circle:
         final ZGeoCircle? circle = _circleOf(widget.ctx.value);
         if (circle != null) {
@@ -732,9 +761,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
   void _optimizePolygon() {
     final ZGeoShape shape = _currentShape;
     if (shape.vertices.length < 3) return;
-    final ZGeoShape next = shape.sortedByAngleAroundCentroid();
-    _workingShape = next;
-    widget.ctx.onChanged(next);
+    _emit(shape.sortedByAngleAroundCentroid());
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         content: Text(
@@ -785,6 +812,13 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
   }
 
   // --- Lecture défensive de la tranche ---------------------------------------
+
+  /// Lit une valeur de tranche selon la géométrie courante.
+  Object? _decode(Object? raw) => switch (_geometry) {
+        ZGeoGeometry.polygon || ZGeoGeometry.polyline => _shapeOf(raw),
+        ZGeoGeometry.circle => _circleOf(raw),
+        ZGeoGeometry.point => _pointOf(raw),
+      };
 
   // Ne pas faire confiance à un `ZGeoPoint` déjà en tranche que s'il est
   // dans les bornes (le constructeur n'a pas d'`assert`) ; sinon le re-parser
@@ -855,12 +889,15 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
 
   /// Callback de frappe des champs centre selon la géométrie (voie SENS UNIQUE
   /// AD-2 : la frappe écrit la tranche, jamais de ré-injection pendant le focus).
-  ValueChanged<String>? get _coordOnChanged => switch (_geometry) {
+  ValueChanged<String> get _coordOnChanged => switch (_geometry) {
         ZGeoGeometry.point => (_) => _emitPointFromFields(),
         ZGeoGeometry.circle => (_) => _emitCircleFromFields(),
         // Polygone/polyligne : les champs texte sont des sommets CANDIDATS
-        // (ajoutés via bouton), jamais réémis à la frappe (AD-2).
-        ZGeoGeometry.polygon || ZGeoGeometry.polyline => null,
+        // (ajoutés via bouton), signalés mais jamais émis à la frappe (AD-2).
+        ZGeoGeometry.polygon || ZGeoGeometry.polyline => (_) {
+            _reloadOnBlur = false;
+            _setPending(_hasUnwrittenText);
+          },
       };
 
   // --- Rendu ------------------------------------------------------------------
@@ -1255,27 +1292,10 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
       _geometry = result.geometry;
       _awaitingRadiusTap = false;
       _isMoveMode = false;
-      switch (_geometry) {
-        case ZGeoGeometry.polygon:
-        case ZGeoGeometry.polyline:
-          _workingShape = _shapeOf(result.value);
-          _latController.clear();
-          _lngController.clear();
-        case ZGeoGeometry.circle:
-          _workingShape = null;
-          final ZGeoCircle? circle = _circleOf(result.value);
-          _latController.text = circle == null ? '' : _fmt(circle.center.lat);
-          _lngController.text = circle == null ? '' : _fmt(circle.center.lng);
-          _radiusController.text =
-              circle == null ? '' : _fmt(circle.radiusMeters);
-        case ZGeoGeometry.point:
-          _workingShape = null;
-          final ZGeoPoint? point = _pointOf(result.value);
-          _latController.text = point == null ? '' : _fmt(point.lat);
-          _lngController.text = point == null ? '' : _fmt(point.lng);
-      }
     });
-    widget.ctx.onChanged(result.value);
+    _emit(result.value);
+    _clearTexts();
+    _show(_shown);
   }
 
   Widget _coordinateRow(ZcrudTheme theme) => Row(
@@ -1997,6 +2017,9 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
   /// `true` dès la première émission de l'éditeur immersif (garde d'abandon).
   bool _dirty = false;
 
+  /// L'éditeur immersif montre une saisie incomplète, absente du brouillon.
+  bool _incomplete = false;
+
   /// Accès à l'état de l'éditeur immersif (géométrie courante + saisie
   /// partielle), possible car même bibliothèque.
   final GlobalKey _fieldKey = GlobalKey();
@@ -2137,8 +2160,8 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
     final bool readOnly = widget.field.readOnly;
     final String saveText = label(context, 'geo.save', fallback: 'Enregistrer');
     return PopScope(
-      // Brouillon intact → fermeture directe ; modifié → garde.
-      canPop: !_dirty,
+      // Rien à perdre → fermeture directe ; sinon → garde.
+      canPop: !_dirty && !_incomplete,
       onPopInvokedWithResult: (bool didPop, Object? _) {
         if (didPop) return;
         _confirmDiscard();
@@ -2191,6 +2214,9 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
                 _dirty = true;
               });
             },
+            setPendingInput: (ZPendingInput? input) => zRunOutsideBuild(() {
+              if (mounted) setState(() => _incomplete = input != null);
+            }),
           ),
           adapterFactory: widget.adapterFactory,
           adapterFactories: widget.adapterFactories,
