@@ -12,8 +12,9 @@
 ///   `Get.width`/`Get.height`/`Get.context!` ;
 /// * reste **form-agnostique** : le [WidgetBuilder] est opaque, jamais
 ///   inspecté par son type concret ;
-/// * ne code en dur aucune couleur de barrière (défaut GetX / thème ;
-///   invariant AD-13).
+/// * rend le même **voile** que `ZAdaptivePresenter`, et non celui de GetX, plus
+///   sombre : la couleur du thème (`bottomSheetTheme.modalBarrierColor`,
+///   `dialogTheme.barrierColor`), sinon le défaut de `material_ui`.
 ///
 /// **`get` confiné ici (invariant AD-15)** : ce fichier importe
 /// `package:get/get.dart` — c'est légitime UNIQUEMENT dans le binding
@@ -241,6 +242,8 @@ class ZGetFormPresenter implements ZFormPresenter, ZImplicitDismissControl {
           //   comportement GetX d'aujourd'hui. C'est l'échappatoire.
           backgroundColor: sheetBackgroundColor ??
               (frame.framed ? _themeSheetSurface(context) : null),
+          barrierColor: _barrierColor(
+              context, Theme.of(context).bottomSheetTheme.modalBarrierColor),
           // `null` quand le cadre est désactivé ⇒ AUCUNE `shape` imposée : le
           // `BottomSheet` du SDK retrouve sa résolution native
           // (`thème > défauts M3`), invariant AD-4 — `null` ⇒ absent de l'arbre.
@@ -263,6 +266,11 @@ class ZGetFormPresenter implements ZFormPresenter, ZImplicitDismissControl {
             ),
           ),
           barrierDismissible: barrierDismissible,
+          barrierColor: _barrierColor(
+            context,
+            DialogTheme.of(context).barrierColor ??
+                Theme.of(context).dialogTheme.barrierColor,
+          ),
           // Un paramètre peut être lu par le code (`_constrained` reçoit bien
           // `useSafeArea` et pose bien sa `SafeArea`) et rester pourtant
           // **inerte** en pratique : `Get.dialog` porte SON PROPRE
@@ -314,6 +322,16 @@ class ZGetFormPresenter implements ZFormPresenter, ZImplicitDismissControl {
         (theme.useMaterial3
             ? theme.colorScheme.surfaceContainerLow
             : theme.canvasColor);
+  }
+
+  /// Voile d'une feuille ou d'un dialogue : [themed], la couleur que le thème
+  /// déclare, sinon le défaut de `material_ui`.
+  Color? _barrierColor(BuildContext context, Color? themed) {
+    final ThemeData theme = Theme.of(context);
+    // En Material 2, `null` suffit : GetX et `material_ui` ont le même défaut.
+    if (themed != null || !theme.useMaterial3) return themed;
+    return theme.colorScheme.scrim
+        .withValues(alpha: ZAdaptivePresenterDefaults.barrierOpacity);
   }
 
   /// Enveloppe le [builder] **opaque** dans un `Builder` (fournit un

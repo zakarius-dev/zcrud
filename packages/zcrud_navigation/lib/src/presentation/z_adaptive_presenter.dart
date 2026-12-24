@@ -33,6 +33,17 @@ abstract final class ZAdaptivePresenterDefaults {
 
   /// Fraction de la hauteur d'écran allouée par défaut à une bottom-sheet.
   static const double sheetMaxHeightFraction = 0.9;
+
+  /// Opacité du rôle `ColorScheme.scrim` derrière une feuille ou un dialogue,
+  /// en Material 3, quand le thème ne déclare aucun voile.
+  ///
+  /// C'est la valeur de `showModalBottomSheet` et de `showDialog`. Un
+  /// présentateur qui ouvre ses propres routes l'emploie pour rendre le même
+  /// voile.
+  // Privée dans `material_ui` (`_DialogDefaultsM3`, `_BottomSheetDefaultsM3`),
+  // donc recopiée. `zcrud_get/test/z_get_barrier_color_test.dart` la compare au
+  // voile que ces deux fonctions rendent vraiment.
+  static const double barrierOpacity = 0.32;
 }
 
 /// Présentateur **par défaut** : exécute chaque [ZEditionPresentation] via une
