@@ -431,23 +431,46 @@ class ZFormController extends ChangeNotifier {
   /// Appelé par la soumission agrégée en échec de validation.
   void revealErrors() => _reveal.value = _reveal.value + 1;
 
-  /// Re-capture la **baseline** depuis les valeurs courantes ⇒ [isDirty] repasse
-  /// à `false`. Appelé après une soumission réussie (`onSubmit` → `Right`).
-  /// N'affecte NI la révélation NI la révision de re-seed. Les retraits de
-  /// fichiers ([removedFilesOf]) sont **oubliés** : ils ont été soumis.
+  /// Re-capture la **baseline** ⇒ [isDirty] repasse à `false`. À appeler après
+  /// un enregistrement réussi. N'affecte NI la révélation NI la révision de
+  /// re-seed.
+  ///
+  /// Sans argument, la baseline prend les valeurs **courantes** et les retraits
+  /// de fichiers ([removedFilesOf]) sont oubliés : rien n'a pu changer depuis la
+  /// lecture des valeurs.
+  ///
+  /// Quand l'enregistrement a pris du temps, passer ce qui a **réellement** été
+  /// envoyé : [savedValues], soit [values] lu avant l'envoi, et [savedRemovals],
+  /// soit [removedFiles] lu au même moment. Ce que l'utilisateur a changé depuis
+  /// reste à enregistrer : [isDirty] reste `true`, le champ reste touché
+  /// ([isTouched]) et le fichier retiré reste en attente.
   ///
   /// Une saisie encore en attente ([hasPendingInput]) n'entre pas dans la
   /// baseline : elle reste signalée, et [hasUnsavedChanges] reste `true`.
-  void markPristine() {
-    _baseline
+  void markPristine({
+    Map<String, Object?>? savedValues,
+    Map<String, List<Object>>? savedRemovals,
+  }) {
+    // Pas de `clear` : une tranche née depuis la lecture garde sa baseline (un
+    // défaut amorcé pendant l'envoi n'est pas une modification).
+    _baseline.addAll(savedValues ?? values);
+    _dirtyFields
       ..clear()
-      ..addEntries(
-        _slices.entries.map((e) => MapEntry<String, Object?>(e.key, e.value.value)),
+      ..addAll(<String>[
+        for (final MapEntry(key: name, value: slice) in _slices.entries)
+          if (!identical(slice.value, _baseline[name]) &&
+              slice.value != _baseline[name])
+            name,
+      ]);
+    _touched.retainWhere(_dirtyFields.contains);
+    if (savedRemovals == null) {
+      _removedFiles.clear();
+    } else {
+      savedRemovals.forEach(
+        (name, saved) => _removedFiles[name]?.removeWhere(saved.contains),
       );
-    _dirtyFields.clear();
-    _touched.clear();
-    _removedFiles.clear();
-    if (_isDirty.value) _isDirty.value = false;
+    }
+    _isDirty.value = _dirtyFields.isNotEmpty;
     _updateUnsavedChanges();
   }
 

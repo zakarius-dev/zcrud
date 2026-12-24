@@ -217,7 +217,9 @@ class ZEditionSubmitController<T> {
   /// - Invalide ⇒ [controller.revealErrors] (révèle TOUTES les familles),
   ///   état `failure(ZValidationFailure)`, `onSubmit` **NON** appelé.
   /// - Valide ⇒ `inProgress` (bouton désactivé), snapshot, `await onSubmit` ;
-  ///   `Right` ⇒ `success` (+ [controller.markPristine]), `Left` ⇒ `failure`.
+  ///   `Right` ⇒ `success`, `Left` ⇒ `failure`. Au succès, seules les valeurs
+  ///   **envoyées** sont tenues pour enregistrées : ce que l'utilisateur a changé
+  ///   pendant l'attente reste modifié (`ZFormController.markPristine`).
   /// - Exception jetée par `onSubmit` ⇒ **enveloppée** en `ZServerFailure`
   ///   (invariant AD-11).
   /// - Ré-entrance pendant `inProgress` ⇒ **ignorée** (pas de double soumission).
@@ -237,6 +239,7 @@ class ZEditionSubmitController<T> {
 
     _state.value = const ZSubmissionState.inProgress();
     final values = controller.values; // snapshot PUR (jamais Widget/callback).
+    final removals = controller.removedFiles;
     ZResult<T> either;
     try {
       either = await onSubmit(values);
@@ -253,7 +256,11 @@ class ZEditionSubmitController<T> {
         return ZSubmissionOutcome<T>.failure(f);
       },
       (value) {
-        controller.markPristine();
+        // Ce qui a été changé PENDANT l'envoi n'a pas été enregistré.
+        controller.markPristine(
+          savedValues: values,
+          savedRemovals: removals,
+        );
         _state.value = const ZSubmissionState.success();
         return ZSubmissionOutcome<T>.success(value);
       },
