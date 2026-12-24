@@ -16,7 +16,7 @@
 /// dérivé du thème (aucun littéral de couleur — invariant FR-26).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../z_loading_indicator.dart';
 import 'z_submission.dart';

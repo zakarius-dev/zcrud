@@ -15,7 +15,7 @@
 /// du registre de libellés du socle, jamais d'un texte métier codé en dur.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 

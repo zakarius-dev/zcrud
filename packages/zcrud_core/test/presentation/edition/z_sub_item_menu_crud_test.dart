@@ -24,7 +24,7 @@
 // 🔴 LE CONTRE-TÉMOIN (groupe F) assère des **comptes ABSOLUS** de widgets, pas
 // une comparaison entre deux rendus passifs : un canal qui ajouterait un nœud à
 // TOUT LE MONDE ferait bouger les deux mesures ensemble et resterait invisible.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

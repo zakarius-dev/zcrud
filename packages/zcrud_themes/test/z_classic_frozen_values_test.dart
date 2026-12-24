@@ -26,7 +26,7 @@ library;
 // échouaient le plancher de contraste 3.0:1 sur le fond clair du thème. La
 // valeur figée ici est la valeur CORRIGÉE, et le commentaire porte l'originale.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZGradientSpec;
 import 'package:zcrud_themes/zcrud_themes.dart';

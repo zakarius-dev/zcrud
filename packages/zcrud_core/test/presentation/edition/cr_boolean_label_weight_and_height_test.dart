@@ -24,7 +24,7 @@
 //  * DÉRIVÉ DU JETON — la marge horizontale conservée vient de
 //    `inputContentPadding` (7/11 posés ⇒ 7/11 rendus), la verticale est nulle.
 //  * AD-13 — la ligne garde son plancher tactile ET la ligne directrice Android.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

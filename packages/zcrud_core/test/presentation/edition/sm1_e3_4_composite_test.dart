@@ -2,7 +2,7 @@
 // ≥ 30 champs / ≥ 3 sections, dont au moins un champ conditionnel, une section
 // repliable et une ligne de grille multi-colonnes. Taper 100 caractères ne
 // provoque AUCUN build structurel (compteur inchangé) ni perte de focus.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

@@ -8,7 +8,7 @@
 //   zcrud_study (SM-SC2). Discriminants R3-I3 (scope) et R3-I4 (config honorée).
 // AC4 : invariants (const-compatibilité, @immutable, updateShouldNotify).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart';

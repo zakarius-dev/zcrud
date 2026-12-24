@@ -15,7 +15,7 @@
 //  - cible ≥ 48 dp **bornée par le haut** + **contrôle négatif** (sans quoi la
 //    garde mesurerait un plancher imposé par le parent ou le SDK) ;
 //  - aucun contrôleur créé dans `build` (clause 4 du patron, mordante ici).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_intl/zcrud_intl.dart';

@@ -1,7 +1,7 @@
 // Démo « Écran ERP » : ouverte depuis l'accueil de la VRAIE app, elle dérive
 // tout de son schéma, et ses déclarations (onglets, gestes, teinte, montants)
 // se voient à l'écran.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:zcrud_example/app.dart';

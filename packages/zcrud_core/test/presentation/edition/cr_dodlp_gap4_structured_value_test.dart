@@ -15,7 +15,7 @@
 //   D5  la map traverse la soumission sans altération (AD-3) ;
 //   D6  la règle de vacuité du dépôt est EXPORTÉE (un hôte n'en réinvente pas
 //       une seconde qui divergerait de `required`).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

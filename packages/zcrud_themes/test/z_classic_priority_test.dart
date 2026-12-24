@@ -9,7 +9,7 @@ library;
 // inférieur. Sans cette seconde assertion, une garde resterait verte alors que
 // les trois niveaux rendent par hasard la même chose — et ne mesurerait rien.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_themes/zcrud_themes.dart';

@@ -11,7 +11,7 @@
 library;
 
 import 'package:dartz/dartz.dart' show Right;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/domain.dart' show ZFailure, ZResult;
 import 'package:zcrud_core/zcrud_core.dart'
     show ZDisplayStateController, ZDisplayStateOwner, ZIndexController;

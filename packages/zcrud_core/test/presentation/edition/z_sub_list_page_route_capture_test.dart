@@ -11,7 +11,7 @@
 // `DefaultSelectionStyle` posés entre le `Navigator` et le champ). La capture
 // explicite remplace la compensation par le mécanisme du framework, et couvre
 // les deux : le scope ET le reste de la pile.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

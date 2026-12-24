@@ -1,7 +1,7 @@
 // E3-6 — Write-back de valeur externe (AC13 / report c) : reset/reseed re-amorce
 // les widgets à buffer interne HORS focus ; une saisie en cours n'est jamais
 // écrasée (report différé à la perte de focus, FR-1).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

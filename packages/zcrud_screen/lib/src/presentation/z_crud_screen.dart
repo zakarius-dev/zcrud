@@ -39,7 +39,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_navigation/zcrud_navigation.dart'
     show ZFormWeight, ZPresentationPolicy, presentEdition;

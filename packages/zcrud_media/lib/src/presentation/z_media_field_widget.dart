@@ -33,7 +33,7 @@ library;
 import 'dart:typed_data';
 
 import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../data/z_media_file_picker.dart';

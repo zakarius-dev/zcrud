@@ -82,7 +82,7 @@
 /// une réponse donnée.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_study_kernel/zcrud_study_kernel.dart'

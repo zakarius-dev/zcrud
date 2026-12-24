@@ -2,7 +2,7 @@
 // host-fourni via `ZWidgetRegistry` (kind `'widget'`), repli contrôlé
 // `ZUnsupportedFieldWidget` si non enregistré. CONSOMME le registre d'E3-3b-1
 // (jamais réimplémenté). Le cœur reste agnostique (aucun import satellite).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

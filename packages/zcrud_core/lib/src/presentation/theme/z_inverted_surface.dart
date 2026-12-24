@@ -41,7 +41,7 @@
 /// contrainte de taille n'est imposée au contenu.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'z_foreground_override.dart';
 

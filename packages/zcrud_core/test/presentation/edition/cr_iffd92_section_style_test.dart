@@ -9,7 +9,7 @@
 //  - filet vertical CÔTÉ DÉBUT (BorderDirectional(start:)) couvrant les
 //    champs, couleur/épaisseur déclarées, testé en LTR ET RTL ;
 //  - chevron REMPLAÇABLE d'une section repliable stylée, repli fonctionnel.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

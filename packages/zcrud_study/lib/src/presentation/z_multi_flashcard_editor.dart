@@ -35,7 +35,7 @@ library;
 // `ValueListenable` n'est pas ré-exporté par `material.dart` : les tranches
 // exposées au slot de formulaire le nomment explicitement.
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // `Unit` est RÉ-EXPORTÉ par `zcrud_core` (via `domain.dart` → dartz) : aucune
 // dépendance directe à `dartz` (arête pubspec unique = `zcrud_ui_kit`).
 import 'package:zcrud_core/zcrud_core.dart'

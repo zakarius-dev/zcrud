@@ -50,7 +50,7 @@
 /// production.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart' as ipni;
 // Import d'implémentation DÉLIBÉRÉ et épinglé (`^0.7.5`): le catalogue pays du
 // paquet n'est PAS ré-exporté par son barrel, et sans lui on ne peut pas

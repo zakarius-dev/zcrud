@@ -2,7 +2,7 @@
 // DynamicEdition) NE recrée PAS l'état des champs (KeyedSubtree/ValueKey) —
 // saisie partielle préservée + focus conservé, pour AU MOINS un champ texte ET
 // un champ non-texte (booléen + select), tous montés via le dispatcher.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

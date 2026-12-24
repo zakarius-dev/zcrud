@@ -5,7 +5,7 @@
 // serait POWERLESS). R26 : préservation EXACTE (égalité de valeur), jamais « non
 // vide ». Injections R3-I1/I1b/I2/I3 prouvées à rouge sous mutation.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_exam/zcrud_exam.dart';

@@ -24,7 +24,7 @@
 /// (`ZcrudTheme`/`Theme`), zéro couleur codée en dur. Bouton/dialogue ≥ 48 dp.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

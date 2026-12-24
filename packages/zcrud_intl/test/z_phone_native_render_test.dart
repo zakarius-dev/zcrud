@@ -15,8 +15,8 @@
 // garde de `zcrud_intl` ne doit jamais importer `intl_phone_number_input`.
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_intl/src/presentation/z_intl_phone_input_bridge.dart';

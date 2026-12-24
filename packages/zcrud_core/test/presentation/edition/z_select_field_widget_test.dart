@@ -2,7 +2,7 @@
 // par option, mode modal (searchable/seuil), variante multi chips, choix
 // dynamiques cross-champ (`choicesFromKey`) + source calculée (`ZChoicesSource`),
 // abonnement CIBLÉ (SM-1). Aucun backend : les sources de test vivent DANS le test.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

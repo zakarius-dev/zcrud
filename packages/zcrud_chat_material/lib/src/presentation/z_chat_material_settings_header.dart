@@ -13,7 +13,7 @@
 /// en suit une autre, un séparateur en retrait le précède.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 
 import 'z_chat_material_badge.dart';

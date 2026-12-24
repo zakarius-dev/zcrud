@@ -1,7 +1,7 @@
 // DP-13 (M4/M3) : fiche de lecture `ZReadOnlyFieldCard` (label/valeur + copie
 // presse-papier), dispatch `readMode`, formatage défensif, tokens de thème, flip
 // `showIfNull`. SM-1 : aucun `EditableText`/controller en fiche.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

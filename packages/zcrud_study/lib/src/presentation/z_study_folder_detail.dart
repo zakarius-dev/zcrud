@@ -35,7 +35,7 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart'
     show ZColorPair, ZDisplayStateBinding, ZcrudTheme, zResolveColorKeyOrSlot;
 import 'package:zcrud_session/zcrud_session.dart'

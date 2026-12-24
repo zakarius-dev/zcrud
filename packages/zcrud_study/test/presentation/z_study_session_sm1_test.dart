@@ -26,7 +26,7 @@
 ///   « granulaire » de « débranché »).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart' show ZFlashcard;
 import 'package:zcrud_session/zcrud_session.dart'

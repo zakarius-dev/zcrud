@@ -78,7 +78,7 @@
 /// minimum tactile).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_study_kernel/zcrud_study_kernel.dart'
     show
         ZApproachingExam,

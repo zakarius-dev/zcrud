@@ -61,7 +61,7 @@
 ///   ici tout libellé est requis ou nullable **sans** défaut littéral.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Les valeurs de RÉFÉRENCE du hub d'ajout de contenu, le point d'audit
 /// unique. Modifier une valeur ici change le défaut du hub partout.

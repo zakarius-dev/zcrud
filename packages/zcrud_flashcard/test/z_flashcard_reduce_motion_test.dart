@@ -9,7 +9,7 @@
 /// rendu**.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart' show Matrix4;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';

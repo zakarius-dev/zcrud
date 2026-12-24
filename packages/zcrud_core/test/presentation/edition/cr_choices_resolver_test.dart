@@ -4,7 +4,7 @@
 // dépendant (garde SM-1 : compteur de builds à 0 rebuild supplémentaire sur un
 // champ non concerné) ; résolveur en erreur → repli statique (invariant AD-10) ;
 // `==`/`copyWith` restent cohérents (closure exclue de l'égalité).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

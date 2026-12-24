@@ -22,7 +22,7 @@
 // renverrait un widget à clé fixe ne mesurerait qu'un seul des deux sites tout
 // en paraissant les couvrir : la clé est donc DÉRIVÉE DU TEXTE, et les deux
 // sites sont assérés séparément.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;

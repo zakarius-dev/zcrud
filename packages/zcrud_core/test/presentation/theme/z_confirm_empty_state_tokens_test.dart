@@ -18,7 +18,7 @@
 //      croisés seraient détectés).
 //   3. EXTRÊMES — `lerp` rend exactement `this` à t=0 et exactement `other` à
 //      t=1 quand les deux côtés portent une valeur.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

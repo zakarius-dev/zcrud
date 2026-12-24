@@ -11,7 +11,7 @@
 /// * **ATT-P1** — le pixel lex : radius de chip = référence `chipRadius` (12).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 import 'package:zcrud_chat_material/zcrud_chat_material.dart';

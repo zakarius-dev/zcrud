@@ -18,7 +18,7 @@
 /// en dur (invariant FR-26).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../../../domain/edition/edition_field_type.dart';

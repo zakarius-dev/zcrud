@@ -37,7 +37,7 @@
 /// **AD-13** : aucune contrainte de taille ni de direction imposée au contenu.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Impose [color] comme couleur de premier plan de [child] — texte **et**
 /// icônes — **sans peindre de fond**.

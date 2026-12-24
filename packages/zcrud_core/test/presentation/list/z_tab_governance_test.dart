@@ -1,7 +1,7 @@
 // Gardes des **onglets gouvernés** : cascade d'autorisations (onglet ⊂ écran
 // ⊂ scope), non-élargissement, et pastille de comptage qui se rafraîchit sans
 // reconstruire la page de l'onglet (AD-2).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

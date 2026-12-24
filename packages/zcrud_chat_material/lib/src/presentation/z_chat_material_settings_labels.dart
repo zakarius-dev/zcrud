@@ -18,7 +18,7 @@
 /// sont des clés que le socle porte déjà, avec leur repli documenté.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 
 /// Canaux de libellé et de glyphe de la feuille de réglages.

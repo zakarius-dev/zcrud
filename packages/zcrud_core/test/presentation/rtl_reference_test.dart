@@ -1,6 +1,6 @@
 // AC7 : RTL — variantes directionnelles ; widget de référence (libellé + thème)
 // rend sous Directionality.rtl ET .ltr ; résolution EdgeInsetsDirectional.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

@@ -1,7 +1,7 @@
 // Gardes des ONGLETS GOUVERNÉS au niveau de l'écran assemblé : la cascade
 // d'autorisations onglet > écran > scope (et son NON-ÉLARGISSEMENT), puis les
 // intitulés de formulaire propres à l'onglet actif.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

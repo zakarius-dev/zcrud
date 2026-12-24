@@ -1,7 +1,7 @@
 // Champ texte autonome : il se monte sans formulaire ni scope, porte la
 // décoration des champs de formulaire, borne et compte la saisie, prend le
 // focus à l'ouverture, et ne recrée jamais sa saisie.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

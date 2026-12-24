@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';
 
 /// Fake [ZMapAdapter] pour les tests widget — prouve le CONTRAT (rendu/tap/

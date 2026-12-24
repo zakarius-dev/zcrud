@@ -27,7 +27,7 @@
 /// masquée n'arrive jamais jusqu'ici, l'action montrée arrive avec son motif.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZResolvedRowAction, label;
 import 'package:zcrud_menu/zcrud_menu.dart'
     show ZActionMenu, ZContextMenuRegion, ZMenuEntry, ZMenuTrigger;

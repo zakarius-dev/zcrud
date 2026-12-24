@@ -18,7 +18,7 @@
 /// d'**authoring de présentation**, non persistés (invariants AD-3/AD-14).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Orientation de la bande d'étapes.
 enum ZStepOrientation {

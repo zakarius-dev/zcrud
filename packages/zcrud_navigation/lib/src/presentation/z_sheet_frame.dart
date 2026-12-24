@@ -73,7 +73,7 @@ library;
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 
 /// **Quand** encadrer une bottom-sheet — déclaré par l'hôte, jamais deviné.

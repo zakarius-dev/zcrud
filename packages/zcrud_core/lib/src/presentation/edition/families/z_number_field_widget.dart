@@ -21,7 +21,7 @@
 /// non directionnel en dur (invariant FR-26). Validateur mémoïsé réutilisé.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart'
     show FilteringTextInputFormatter, TextInputFormatter;
 

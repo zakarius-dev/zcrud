@@ -5,7 +5,7 @@
 //
 // Chaque famille porte (1) sa garde de comportement et (2) son CONTRE-TÉMOIN
 // de non-régression (renderer par défaut : aucun de ces réglages n'est posé).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';

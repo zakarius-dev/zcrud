@@ -13,7 +13,7 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 
 /// Builder prêt-à-brancher sur le créneau `leading` (ou `capture`) de

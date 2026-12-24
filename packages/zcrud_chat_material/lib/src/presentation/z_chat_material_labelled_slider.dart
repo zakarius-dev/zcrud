@@ -13,7 +13,7 @@
 /// `Slider.semanticFormatterCallback`, et la répéter la ferait lire deux fois.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 
 /// Curseur à repères textuels.

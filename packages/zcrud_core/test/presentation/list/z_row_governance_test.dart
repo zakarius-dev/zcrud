@@ -10,7 +10,7 @@
 // Les besoins historiques du moteur remplacé (ACL par item, `readOnly` par
 // item, `canBeDeleted` par item, `toBeValidated` par item) sont ici réécrits
 // avec le SEUL résolveur, un test par besoin.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart' show SemanticsProperties;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

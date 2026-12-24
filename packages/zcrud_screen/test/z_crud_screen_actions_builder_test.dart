@@ -24,7 +24,7 @@
 //   (g) l'exclusivité `actions` / `actionsBuilder` est GARDÉE (assertion) ;
 //   (h) AD-10 — un builder qui lève ne peut pas emporter l'app-bar.
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

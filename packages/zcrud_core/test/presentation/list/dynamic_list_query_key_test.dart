@@ -6,7 +6,7 @@
 // défilement, et les premiers résultats d'une recherche restaient hors écran.
 //
 // Mesuré sur la position des tuiles à l'écran, après un défilement par geste.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

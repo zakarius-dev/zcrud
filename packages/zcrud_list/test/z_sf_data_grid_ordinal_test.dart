@@ -3,7 +3,7 @@
 //
 // Chaque famille porte (1) sa garde de comportement et (2) son contre-témoin
 // de non-régression (sans ordinal déclaré, le rendu est strictement inchangé).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:zcrud_core/zcrud_core.dart';

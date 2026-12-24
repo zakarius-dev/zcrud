@@ -4,7 +4,7 @@
 // gfv:52-76, zoom initial 14 gfv:31, toggle normal↔hybrid gfv:141-147).
 // Rendu via le port existant (paramètre additif `overlays`) — aucun moteur
 // nouveau ; preuve par FakeMapAdapter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';
 

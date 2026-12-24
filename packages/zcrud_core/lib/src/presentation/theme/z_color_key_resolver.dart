@@ -44,7 +44,7 @@
 /// toute couleur est **dérivée** du [ColorScheme] courant (cf. `ZcrudTheme.fallback`).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../zcrud_scope.dart';
 

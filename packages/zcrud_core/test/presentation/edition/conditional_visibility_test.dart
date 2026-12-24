@@ -2,7 +2,7 @@
 // rebuild global. Un champ `dependent` porteur d'une `condition` truthy('trig')
 // apparaît/disparaît selon `trig`, garde sa position ordinale canonique, et une
 // frappe sur un champ NON-garde ne déclenche AUCUN recalcul de visibilité.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

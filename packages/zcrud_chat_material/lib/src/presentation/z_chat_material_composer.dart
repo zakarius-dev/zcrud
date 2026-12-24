@@ -21,7 +21,7 @@
 library;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart' show ZChatSuggestion;
 

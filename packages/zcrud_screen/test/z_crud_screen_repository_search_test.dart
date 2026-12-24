@@ -13,7 +13,7 @@
 //   (e) la voie `items` ne change EN RIEN (contre-témoin) ;
 //   (f) la corbeille d'un tel dépôt cherche elle aussi ;
 //   (g) sans recherche active, la voie curseur reste le chemin nominal.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

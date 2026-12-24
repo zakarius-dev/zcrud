@@ -11,7 +11,7 @@
 //
 // La spec voyage par champ : une seule déclaration couvre lecteur et éditeur —
 // c'est ce que prouve le second groupe, qui monte les deux.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 // Import CIBLÉ de l'impl (même package) : le barrel n'exporte pas

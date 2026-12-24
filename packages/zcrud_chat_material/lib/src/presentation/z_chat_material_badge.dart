@@ -18,7 +18,7 @@
 /// porte l'état actif/inactif.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 
 /// Le badge statique — l'hôte fournit [count].

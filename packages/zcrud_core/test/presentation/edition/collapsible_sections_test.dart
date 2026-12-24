@@ -1,7 +1,7 @@
 // AC7..AC9 — Sections repliables accessibles. En-tête `Semantics(button,
 // expanded, label)`, cible ≥ 48 dp, insets directionnels ; repli = masquage
 // visuel SANS destruction de tranche ; orthogonal à `visibleFields`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

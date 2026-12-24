@@ -4,7 +4,7 @@
 // Deux d'entre elles n'avaient AUCUN contournement app-side : les sections
 // repliables et la grille multi-colonnes exigeaient de réimplémenter le layout
 // côté hôte — ce qu'AD-4 proscrit.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 

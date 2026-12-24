@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZDomainFailure;
 import 'package:zcrud_example/demos/fakes/in_memory_study_store.dart';

@@ -14,7 +14,7 @@
 //  - gouvernance des modes : en `bare` (Card large), la teinte n'existe pas ⇒
 //    pastille omise avec elle ; un ornement interactif garde son `IconButton`
 //    nu (cible ≥ 48 dp, AD-13).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

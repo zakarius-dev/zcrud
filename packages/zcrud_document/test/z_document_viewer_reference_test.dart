@@ -20,7 +20,7 @@
 // 🔴 La table de scalaires est relevée à la main sur le legacy IFFD (branche
 // `main`) et FIGÉE ici avec ses `fichier:ligne` ; elle n'est jamais relue
 // depuis `ZDocumentViewerReference`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_document/zcrud_document.dart';

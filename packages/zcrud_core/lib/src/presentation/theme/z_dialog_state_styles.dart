@@ -12,7 +12,7 @@
 /// mêmes valeurs dans son propre composant s'il n'emploie pas celui du socle.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'z_theme.dart';
 

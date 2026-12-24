@@ -24,7 +24,7 @@
 library;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/contracts/z_entity.dart';
 import '../../domain/data/z_data_request.dart';

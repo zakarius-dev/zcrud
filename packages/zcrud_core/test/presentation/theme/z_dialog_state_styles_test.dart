@@ -16,7 +16,7 @@
 //
 // Chaque jeton reçoit une valeur DISCRIMINANTE : un croisement de champs entre
 // deux jetons du même type serait détecté par l'égalité stricte.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

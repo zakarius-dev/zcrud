@@ -1,7 +1,7 @@
 /// Composition des jetons de géométrie de dégradé.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 // Porteur des défauts du constructeur `LinearGradient` : ils sont LUS sur le

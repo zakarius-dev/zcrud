@@ -3,7 +3,7 @@
 //   findsNothing) ;
 // - le validateur mémoïsé garde une identité STABLE entre builds ;
 // - l'erreur d'un champ n'affecte pas ses voisins.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

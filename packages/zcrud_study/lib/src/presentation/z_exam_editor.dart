@@ -39,7 +39,7 @@
 /// `ZcrudScope`/`ZcrudTheme` — aucune `Color`/label métier codé en dur.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 import 'package:zcrud_exam/zcrud_exam.dart';
 

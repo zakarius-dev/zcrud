@@ -34,7 +34,7 @@
 /// Aucun gestionnaire d'état (invariant AD-15) : primitives Flutter uniquement.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/edition/edition_field_type.dart';
 import '../../domain/edition/z_date_range.dart';

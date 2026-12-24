@@ -15,7 +15,7 @@
 /// `setCorpusScope` — les gestes du contrôleur, jamais un canal parallèle.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 

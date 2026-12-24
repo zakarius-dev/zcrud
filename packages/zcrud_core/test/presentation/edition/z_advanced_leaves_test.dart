@@ -1,7 +1,7 @@
 // AC3–7 (E3-3b-1) — Familles-feuilles avancées : chaque widget dédié est rendu
 // (jamais le repli), l'interaction met à jour la TRANCHE (type attendu), et
 // chaque famille rend sous RTL sans overflow/exception.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

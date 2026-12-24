@@ -13,7 +13,7 @@
 // 3. la COPIE d'une cellule rend le texte peint ;
 // 4. CONTRE-TÉMOIN : une colonne sans aucun de ces formats est peinte comme
 //    avant, par `format`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';

@@ -14,7 +14,7 @@
 // Ces gardes n'ajoutent AUCUNE `ThemeData.extension` : elles posent le jeton
 // UNIQUEMENT par `ZcrudScope(theme: …)`. Si le scope ne traverse pas, la valeur
 // lue dans la route est celle du repli — l'assertion rougit.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

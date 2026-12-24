@@ -5,7 +5,7 @@
 // Deux leviers, tous deux NON CASSANTS (défauts = comportement historique) :
 // un plancher structurel (`minRoots`) et une confirmation asynchrone
 // (`onConfirmDelete`) — plus `subtreeSize` pour annoncer l'ampleur AVANT.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_mindmap/zcrud_mindmap.dart';
 

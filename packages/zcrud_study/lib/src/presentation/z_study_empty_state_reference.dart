@@ -32,7 +32,7 @@
 /// glyphe par défaut n'est imposé.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart' show ZEmptyStateSpec;
 
 /// Les NATURES de contenu d'étude reconnues — clés opaques et **stables** du

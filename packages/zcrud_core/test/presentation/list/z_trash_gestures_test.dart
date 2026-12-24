@@ -1,7 +1,7 @@
 // Gardes du vocabulaire de CORBEILLE : mixin `ZPurgeable` (capacité déclarée,
 // jamais supposée), fabrique `ZRowAction.purgeWith` (troisième geste, gouverné
 // par `ZCrudAction.clear`) et `ZTrashPolicy` (quels gestes sont voulus).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

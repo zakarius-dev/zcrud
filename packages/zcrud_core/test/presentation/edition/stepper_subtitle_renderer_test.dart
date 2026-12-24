@@ -12,7 +12,7 @@
 //    annonce PERDUE que sur une annonce DOUBLÉE ;
 //  * un renderer qui LÈVE ne casse rien (AD-10) ;
 //  * `showSubtitles` gouverne les DEUX modes, dans les DEUX sens.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

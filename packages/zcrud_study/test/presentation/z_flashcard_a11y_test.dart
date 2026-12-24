@@ -6,7 +6,7 @@
 // de su-8 — y compris ceux qui n'existent qu'une fois un **overlay ouvert**
 // (le menu d'actions), que les tests d'écran ne voient jamais.
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/domain.dart' show ZResult;

@@ -25,7 +25,7 @@
 /// sien et n'est pas retouché ici.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Constructeur injectable du contenu d'une carte (question/réponse).

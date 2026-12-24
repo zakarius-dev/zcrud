@@ -11,7 +11,7 @@
 //
 // `flutter_quill`/`flutter_math_fork` en test = voie interne légitime (le
 // barrel, lui, reste neutre — gardé par quill_signature_isolation_test).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';

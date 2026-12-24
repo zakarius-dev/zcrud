@@ -9,7 +9,7 @@
 // Elle vérifie aussi ce que la référence PROMET et qu'aucun oeil ne peut
 // contrôler : `onGradient` est MESURÉ (contraste >= 3.0 contre la bande
 // médiane), et jamais décrété.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

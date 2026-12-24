@@ -14,7 +14,7 @@
 /// ici — tout libellé vient de l'appelant, tout style du thème.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/z_menu_entry.dart';
 import 'z_default_menu_renderer.dart';

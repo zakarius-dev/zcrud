@@ -17,7 +17,7 @@
 ///   **directionnelle** (RTL-safe).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Cible tactile minimale (Material / AD-13) par lettre.
 const double _kMinTouchTarget = 48;

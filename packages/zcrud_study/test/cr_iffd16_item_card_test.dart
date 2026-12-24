@@ -5,7 +5,7 @@
 // avec eux le travail d'accessibilité. Ces gardes vérifient les deux moitiés de
 // la voie B : le socle apporte bien la structure ET l'a11y, et il n'apporte
 // AUCUNE sémantique métier.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_study/zcrud_study.dart';

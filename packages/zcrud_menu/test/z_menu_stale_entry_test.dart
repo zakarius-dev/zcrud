@@ -27,7 +27,7 @@
 /// (garde d'origine préservée), et un rebuild ne peut plus tuer la sélection.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_menu/zcrud_menu.dart';
 

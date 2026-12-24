@@ -14,7 +14,7 @@
 /// * **FM-4** : le `chrome` est monté sur le mode **effectif** (donc forcé).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_navigation/zcrud_navigation.dart';
 import 'package:zcrud_responsive/zcrud_responsive.dart' show ZWindowSizeClass;

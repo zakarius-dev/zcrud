@@ -14,7 +14,7 @@
 /// d'ici ne peut passer sous ce seuil, et une garde le vérifie.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZGradientSpec;
 
 /// Fonds, cartes, rayons et bandeaux du thème Classic — point d'audit unique.

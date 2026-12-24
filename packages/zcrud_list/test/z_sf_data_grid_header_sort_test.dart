@@ -11,9 +11,9 @@
 // `buildRow`), les demandes réellement reçues par le rappel, et l'arbre
 // sémantique réellement exposé — pas la seule configuration passée à
 // `SfDataGrid`.
-import 'package:flutter/cupertino.dart' show CupertinoLocalizations, DefaultCupertinoLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations, DefaultCupertinoLocalizations;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:zcrud_core/zcrud_core.dart';

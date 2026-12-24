@@ -19,7 +19,7 @@
 // RENDU de l'op produite. C'est la famille « une garde hérite de l'angle mort
 // de son auteur » : verte, mordante, et braquée sur la mauvaise propriété. Les
 // tests ci-dessous changent de lentille : ils MONTENT.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';
 

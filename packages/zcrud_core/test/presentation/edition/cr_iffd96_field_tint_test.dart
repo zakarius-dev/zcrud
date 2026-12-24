@@ -7,7 +7,7 @@
 // - la couleur passée est NORMALISÉE pour le contraste (`zReadableTintOn`,
 //   plancher non-texte 3.0:1) — jamais appliquée telle quelle si illisible ;
 // - les présets du socle sont des DONNÉES copiables, jamais lues par `lib/`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

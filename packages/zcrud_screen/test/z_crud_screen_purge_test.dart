@@ -10,7 +10,7 @@
 //  * annuler la confirmation irréversible n'écrit RIEN (assertion d'absence
 //    d'appel au dépôt, pas seulement d'absence visuelle) ;
 //  * les gestes existants (mise à la corbeille, restauration) sont inchangés.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

@@ -30,7 +30,7 @@
 /// jamais un bouton inerte (invariant AD-4).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 import 'package:zcrud_menu/zcrud_menu.dart';
 import 'package:zcrud_study_kernel/zcrud_study_kernel.dart'

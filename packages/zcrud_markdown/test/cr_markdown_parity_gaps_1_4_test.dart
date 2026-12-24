@@ -10,7 +10,7 @@
 //   `table_view_embed.dart:23,30` : `EmbeddableTable(tableMarkdown)` avec
 //   `tableType = 'x-embed-table'` → op `{"insert": {"x-embed-table": "<gfm>"}}`.
 // Ils n'épousent PAS notre implémentation : ils épousent l'écriture legacy.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 // `QuillToolbarClipboardButton` est `@experimental` chez Quill 11.x — même
 // justification (locale, mesurée) que le câblage dans `buildZToolbarConfig` :

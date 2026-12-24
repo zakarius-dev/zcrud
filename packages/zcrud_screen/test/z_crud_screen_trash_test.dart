@@ -2,7 +2,7 @@
 // par `ZDataRequest.deletedScope` (le décorateur force `deletedOnly` — c'est
 // le CHEMIN BACKEND du CR, pas une partition client), `softDelete` retire des
 // vivants, `restore` REND l'élément aux vivants.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';
 

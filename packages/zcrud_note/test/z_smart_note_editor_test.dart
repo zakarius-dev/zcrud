@@ -9,7 +9,7 @@
 // PUBLIC dans `flutter_quill`, arête de TEST uniquement). Aucun type Quill
 // n'apparaît dans la surface publique de `zcrud_note` (AC8) — le test l'atteint
 // par le widget Quill que le champ REND.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_markdown/zcrud_markdown.dart';

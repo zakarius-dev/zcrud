@@ -31,7 +31,7 @@
 //    les deux formes.
 //  * PAS DE DOUBLE CADRE — en `ZFieldSize.large` la `ZLargeFieldCard` porte
 //    déjà le cadre : l'encart est inhibé. Les deux sens sont gardés.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

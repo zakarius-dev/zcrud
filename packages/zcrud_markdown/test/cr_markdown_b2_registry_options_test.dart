@@ -8,7 +8,7 @@
 // paramètre. Ces gardes prouvent le CHEMIN COMPLET : registre → builder →
 // `ZMarkdownField.fromContext` → rendu (pas seulement la signature — celle-ci
 // est gardée par `z_markdown_registration_parity_test.dart`).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' show QuillSimpleToolbar;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

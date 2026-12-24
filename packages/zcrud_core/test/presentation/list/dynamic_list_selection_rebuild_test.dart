@@ -4,7 +4,7 @@
 // d'une ligne ne dépend pas de l'ensemble sélectionné, seule sa case en dépend.
 // Ces gardes comptent les constructions de tuile réellement provoquées par un
 // `toggle`, sur les deux vues rendues DANS le cœur (`builder` et `grid`).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

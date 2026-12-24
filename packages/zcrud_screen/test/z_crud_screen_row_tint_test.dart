@@ -16,7 +16,7 @@
 // (f) ACCESSIBILITÉ (AD-13) : le libellé qui double la couleur est annoncé ;
 // (g) un seam qui lève est signalé, et la ligne reste rendue sans teinte ;
 // (h) il l'est UNE fois par jeu de données, sur toutes les voies.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

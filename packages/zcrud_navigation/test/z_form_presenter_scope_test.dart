@@ -3,7 +3,7 @@
 // présentateur EXTERNE injecté (prouve le port non-`sealed`, AD-4), `presentEdition`
 // l'utilise. Le seam est LOCAL à `zcrud_navigation` — `ZcrudScope` de `zcrud_core`
 // n'est pas touché.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_navigation/zcrud_navigation.dart';
 

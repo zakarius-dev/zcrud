@@ -2,7 +2,7 @@
 // (dispatch, a11y, RTL, L4). Un champ par famille de base + relation + un champ
 // non-base (repli) + un champ caché. Route via `DynamicEdition` (donc le
 // dispatcher `ZFieldWidget` par défaut).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

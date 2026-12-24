@@ -32,7 +32,7 @@
 //  - S11 : la voie de DISPATCH réelle (`ZFormController.initialValues` →
 //          `DynamicEdition` → `ZFieldWidget`) porte la lecture : c'est le vrai
 //          chemin d'hydratation, pas un montage direct.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

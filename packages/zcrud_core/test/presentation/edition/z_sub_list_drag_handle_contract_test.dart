@@ -19,7 +19,7 @@
 //  (d) le rendu par défaut est inchangé, et le cœur ne présume plus d'un
 //      chassis (plus de listener réordonnable SDK posé à l'aveugle).
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

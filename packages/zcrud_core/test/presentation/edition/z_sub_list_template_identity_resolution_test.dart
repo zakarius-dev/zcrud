@@ -20,7 +20,7 @@
 // Correction : la valeur portée par l'entrée est le GABARIT lui-même — même
 // lecture que `ZDefaultMenuRenderer` (`zcrud_menu`), non importable ici (AD-1,
 // out-degree zcrud de `zcrud_core` = 0).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

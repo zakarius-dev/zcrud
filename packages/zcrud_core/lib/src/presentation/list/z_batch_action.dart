@@ -17,7 +17,7 @@
 /// elle ne détient AUCUN état de sélection.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/z_theme.dart';
 import 'z_list_selection.dart';

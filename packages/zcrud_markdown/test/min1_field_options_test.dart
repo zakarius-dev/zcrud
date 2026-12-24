@@ -1,7 +1,7 @@
 // MIN-1 — Options de champ rich-text : hauteur bornée (minLines/maxLines, mode
 // compact), limite de caractères (compteur + troncature souple), styles de
 // titres dérivés du thème (customStyles Quill, FR-26 zéro couleur en dur).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

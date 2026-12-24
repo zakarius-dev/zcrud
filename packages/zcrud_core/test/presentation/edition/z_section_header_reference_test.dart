@@ -16,7 +16,7 @@
 // l'hôte les demande, et que la couleur de la bande est EXACTEMENT
 // `gradients[hash % 5].colors.first` — pas « une couleur », pas « une teinte
 // proche ».
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

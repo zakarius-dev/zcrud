@@ -26,7 +26,7 @@
 /// types `zcrud_core`. AUCUN gestionnaire d'état.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/ports/z_acl.dart';
 import '../l10n/z_localizations.dart';

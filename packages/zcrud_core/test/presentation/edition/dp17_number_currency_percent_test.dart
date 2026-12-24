@@ -6,7 +6,7 @@
 //    `currencySuffix`) en édition quand `isCurrency` ;
 //  - AUCUN suffixe sans config (rétro-compat E3-3a) ;
 //  - formatage LECTURE (mode `readMode`) : « 42 % » / « 42 <symbole> ».
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

@@ -31,7 +31,7 @@
 /// porte sa propre table figée.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Les couleurs de palier ne sont pas dérivables d'un `ColorScheme` : Material 3
 // n'a ni rôle « réussite » ni rôle « échec partiel », et les inventer par

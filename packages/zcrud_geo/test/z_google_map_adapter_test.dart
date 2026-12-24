@@ -5,7 +5,7 @@
 // automatisée se limite donc à : conformité de signature neutre, `dispose`
 // idempotent, `buildMap(...)` qui CONSTRUIT le graphe de widgets sans exception
 // (sans monter la PlatformView). Le rendu interactif réel est validé hors CI.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:zcrud_geo/adapters/google.dart';

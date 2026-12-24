@@ -8,7 +8,7 @@
 //  - couleurs récentes (recentColors) rendues + sélectionnables ;
 //  - défensif : hex invalide ignoré (aucun throw, aucune écriture avant Apply) ;
 //  - config showPalette=false masque la palette (rétro-compat additive).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

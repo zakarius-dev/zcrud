@@ -46,7 +46,7 @@
 // 🔴 V1 et V3 gardent l'invariant single-writer par « une seule zone pilote »
 // ET « zéro doublon » (V4), pas par « la fenêtre est correcte » — une fenêtre
 // juste peut l'être par hasard, le COMPTE ne peut pas.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

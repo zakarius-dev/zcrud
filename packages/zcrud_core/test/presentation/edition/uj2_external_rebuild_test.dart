@@ -12,7 +12,7 @@
 // Le `ZFormController` est CRÉÉ HORS du sous-arbre reconstruit (détenu par le
 // harnais, référence stable) — anti-pattern proscrit : le recréer dans un
 // `build`, omettre la `ValueKey`, ou ré-injecter `.text=` au rebuild.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '_reference_form.dart';

@@ -24,7 +24,7 @@ import 'dart:io';
 // confinement scanne `lib/`. C'est en lisant le controller RÉELLEMENT passé au
 // widget qu'on tient la durée effectivement montée.
 import 'package:confetti/confetti.dart' show ConfettiWidget;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart' show ZSrsConfig;

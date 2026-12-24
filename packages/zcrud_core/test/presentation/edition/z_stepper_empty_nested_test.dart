@@ -15,7 +15,7 @@
 // Une garde posée sur un seul des deux laisserait l'autre ouvert — le dépôt
 // s'est déjà fait prendre plusieurs fois cette semaine par des gardes
 // unidirectionnelles.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

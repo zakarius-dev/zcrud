@@ -2,7 +2,7 @@
 // AJOUTÉES à la liste de travail (jamais persistées). L'espion de commit est
 // prouvé captant (témoin) avant l'assertion « 0 écriture ».
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/domain.dart' show ZServerFailure, Unit, ZResult;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';

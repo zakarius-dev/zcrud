@@ -4,7 +4,7 @@
 // présentateur enregistreur injecté (indépendant du rendu) ET on vérifie la
 // surface réelle. Table M3 : <600 → sheet ; 600..839 → dialog ; ≥840 light →
 // dialog ; ≥840 heavy → page.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_navigation/zcrud_navigation.dart';
 

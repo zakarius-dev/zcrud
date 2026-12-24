@@ -1,6 +1,6 @@
 // AC12..AC14 — Grille responsive 12 colonnes. Span par breakpoint, reflow au
 // dépassement de 12, défaut pleine largeur, directionnel/RTL.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

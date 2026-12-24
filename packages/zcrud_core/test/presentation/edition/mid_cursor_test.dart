@@ -8,7 +8,7 @@
 //   - un rebuild STRUCTUREL caret-au-milieu NE réinitialise PAS la sélection
 //     (offset médian conservé), NE recrée PAS le State/controller (initState==1),
 //     et conserve `hasFocus == true`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '_reference_form.dart';

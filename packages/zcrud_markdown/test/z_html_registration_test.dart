@@ -7,7 +7,7 @@
 // le format persisté HTML vit à la COUTURE de persistance
 // (`ZMarkdownField.persistedValueOf(..., codec: ZHtmlCodec())`), jamais dans le
 // chemin chaud de frappe (sinon violation AC4/SM-1).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart'
     show QuillController, QuillEditor, QuillSimpleToolbar;
 import 'package:flutter_test/flutter_test.dart';

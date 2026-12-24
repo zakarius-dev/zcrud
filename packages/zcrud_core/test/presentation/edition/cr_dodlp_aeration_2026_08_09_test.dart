@@ -21,7 +21,7 @@
 // l'échappatoire `interFieldGap: 0`, l'absence d'espace autour des en-têtes et
 // après le dernier champ, la neutralité en grille, la préservation du FOCUS sous
 // aération active, et l'invariance SM-1.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

@@ -15,7 +15,7 @@
 //       la présence) ;
 //   (f) contre-témoin : un formulaire n'employant ni l'un ni l'autre se
 //       comporte exactement comme avant.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

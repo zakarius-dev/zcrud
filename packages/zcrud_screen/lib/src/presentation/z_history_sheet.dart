@@ -1,7 +1,7 @@
 /// Consultation optionnelle d'un journal fourni par l'hôte.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 /// Présente le journal sans imposer de route ou de backend à l'hôte.

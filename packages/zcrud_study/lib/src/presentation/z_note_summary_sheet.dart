@@ -33,7 +33,7 @@
 /// résumé le fait dans sa propre surface, à partir du texte reçu.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 
 import '../domain/z_note_summary_port.dart';

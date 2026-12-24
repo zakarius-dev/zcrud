@@ -9,7 +9,7 @@
 //      action ABSENTE » (AD-4) — la règle est INOPPOSABLE à l'hôte ;
 //   3. `select` invoque l'action EXACTEMENT une fois ET ferme la surface, par le
 //      MÊME chemin que le rendu par défaut (aucune divergence possible).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart';

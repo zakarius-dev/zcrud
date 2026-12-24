@@ -20,7 +20,7 @@
 // supposer : le jour où le châssis cessera d'offrir une feuille à son aperçu,
 // ce test rougira et désignera le canal à consommer.
 import 'package:flutter/gestures.dart' show kLongPressTimeout;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_reorder/zcrud_reorder.dart';

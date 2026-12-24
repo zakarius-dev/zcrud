@@ -1,6 +1,6 @@
 // SU-9/AC9 — feuille de confirmation de tags : réutilise ZTagEditor, pré-cochage
 // éditable (ajout/retrait/décochage), aucune persistance, id null.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 import 'package:zcrud_study_kernel/zcrud_study_kernel.dart' show ZFlashcardTag, ZSuggestedTag;

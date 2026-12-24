@@ -14,7 +14,7 @@
 /// top-level paramétrées par le [QuillController]), pas la sémantique.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
 import '../data/delta_neutral_ops.dart';

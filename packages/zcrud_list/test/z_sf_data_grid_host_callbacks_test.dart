@@ -9,7 +9,7 @@
 //   ligne sortie de l'écran suffisait à notifier la grille sans fin ;
 // - une fonction de l'hôte qui levait sur UNE ligne faisait tomber toute la
 //   grille.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:zcrud_core/zcrud_core.dart';

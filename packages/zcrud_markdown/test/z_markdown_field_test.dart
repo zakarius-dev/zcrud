@@ -11,7 +11,7 @@
 // TEARDOWN : chaque test rendant un `QuillEditor` démonte l'arbre en fin de
 // corps (`_settle`) pour annuler le Timer de clignotement du curseur Quill AVANT
 // la vérification d'invariants du binding (sinon « A Timer is still pending »).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

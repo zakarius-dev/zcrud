@@ -6,7 +6,7 @@
 // l'hôte restent fonctionnels autour de lui (FAB tapable, tiroir ouvrable) ;
 // (3) la recherche est détenue par le widget (AD-2) ; (4) un corps non fourni
 // est structurellement absent ; (5) `fixed` se replie sur `pinned` sans lever.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart';
 

@@ -4,7 +4,7 @@
 // `ZListTab.category` : invisible à qui héberge les onglets, donc impossible à
 // composer pour lui. Elle est désormais lisible (`baseFilters`), sans rien
 // retirer au chemin historique (`buildList` la reçoit toujours).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

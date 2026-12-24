@@ -5,7 +5,7 @@
 // validation d'enregistrement `gff:1037-1059`, zoom 16 `gff:255`, haversine
 // `gff:113-127` (R = 6371000), aperçu 10 m `gff:589-600`, move handle
 // `gff:647-664` + `gff:1603-1642`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';

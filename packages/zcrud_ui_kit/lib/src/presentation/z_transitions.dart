@@ -17,7 +17,7 @@
 /// appartient à l'app/binding, pas à `zcrud_ui_kit`.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/z_route_transition.dart';
 

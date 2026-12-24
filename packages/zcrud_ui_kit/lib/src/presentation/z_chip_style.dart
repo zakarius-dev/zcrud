@@ -1,7 +1,7 @@
 /// Style transversal des puces de choix.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import 'z_page_shell_reference.dart';

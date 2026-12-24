@@ -29,7 +29,7 @@
 /// la requête.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 
 import 'z_chat_material_budget_slider.dart';

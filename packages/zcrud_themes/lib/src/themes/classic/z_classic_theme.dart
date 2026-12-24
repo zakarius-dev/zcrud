@@ -44,7 +44,7 @@
 /// avec le résolveur de l'hôte.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart'
     show
         ZAnswerActionsLayout,

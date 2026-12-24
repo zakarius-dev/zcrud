@@ -1,7 +1,7 @@
 // Les menus du composer prennent le focus à un champ focalisé : Échap les
 // referme, et le focus revient au champ. Vaut pour le menu du socle comme pour
 // un menu d'hôte.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';

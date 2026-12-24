@@ -1,7 +1,7 @@
 // SU-9/AC1/AC9/AC10/AC11/AC13 — feuille de génération, point d'entrée conditionnel,
 // aperçu via ZFlashcardReviewCard, confirmation de tags, SM-1.
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/domain.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';

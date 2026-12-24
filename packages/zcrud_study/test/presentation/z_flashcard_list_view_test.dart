@@ -7,7 +7,7 @@
 // 🔴 Discipline « un test ne doit pas observer qu'UN canal » : le rendu ET la
 // sémantique sont assérés (su-6 : un nombre visible NULLE PART mais annoncé au
 // lecteur d'écran, test vert).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 // `ZAdaptiveGrid` n'est PAS ré-exporté par `zcrud_study` (le consommateur importe

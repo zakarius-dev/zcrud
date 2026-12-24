@@ -3,7 +3,7 @@
 // cœur), `custom` (widget arbitraire). Les vues `builder`/`custom` se rendent
 // ENTIÈREMENT dans `zcrud_core` — ce test n'importe JAMAIS `zcrud_list` ni
 // Syncfusion (démonstration exécutable SM-5).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

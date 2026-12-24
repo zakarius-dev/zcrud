@@ -10,7 +10,7 @@
 // Le store est un ESPION : la garde (b) affirme une **absence d'appel**, pas
 // une absence d'effet visible — un socle qui lirait le store sans en tenir
 // compte passerait la seconde et échouerait la première.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

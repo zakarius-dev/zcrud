@@ -1,7 +1,7 @@
 /// Couture neutre de dégradé : seam hôte prioritaire, repli dérivé ou `null`.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/edition/edition_field_type.dart';
 import '../zcrud_scope.dart';

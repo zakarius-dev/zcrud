@@ -16,7 +16,7 @@
 /// `z_flashcard_rich_type_leak_test.dart` ROUGIT (Quill dans une signature).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';

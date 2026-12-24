@@ -1,7 +1,7 @@
 /// Bouton d'action flottant portant l'**identité** de la page.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import 'z_page_shell_reference.dart';

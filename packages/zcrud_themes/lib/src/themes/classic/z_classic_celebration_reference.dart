@@ -19,7 +19,7 @@
 ///   seul).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZGradientSpec;
 
 /// Confettis, médaille et glyphe de célébration du thème Classic — point

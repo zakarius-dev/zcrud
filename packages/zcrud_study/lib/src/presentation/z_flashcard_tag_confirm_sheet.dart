@@ -19,7 +19,7 @@
 /// ([onCancel]) n'écrit rien.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 import 'package:zcrud_study_kernel/zcrud_study_kernel.dart'
     show ZColorPalette, ZFlashcardTag, ZSuggestedTag, normalizeTagTitle, remapColorKey;

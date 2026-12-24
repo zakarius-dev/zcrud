@@ -3,7 +3,7 @@
 // propre (A perd, B obtient) ; (b) aucun rebuild-storm sur A (compteur borné) ;
 // (c) aucun reset de la valeur/curseur de A. Couvre A texte → B texte, et le
 // bonus A texte → B select (non-texte).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '_reference_form.dart';

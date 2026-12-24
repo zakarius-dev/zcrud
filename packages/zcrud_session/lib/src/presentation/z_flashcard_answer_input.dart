@@ -60,7 +60,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show ValueListenable, setEquals;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 // `ZReviewMode` (kernel) est RÉEXPORTÉ par le barrel `zcrud_flashcard` : un
 // import direct de `zcrud_study_kernel` serait redondant (et l'analyseur le

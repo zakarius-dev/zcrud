@@ -9,7 +9,7 @@
 //      ce qu'il remonte est ce que le dialogue valide.
 //   4. ANCRAGE — les réglages voyagent par le CONTEXTE : le dialogue ouvert par
 //      la barre d'outils les honore.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

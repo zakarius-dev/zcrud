@@ -19,7 +19,7 @@
 // DISCIPLINE R3 (sens baseline) : sur v0.83.0, G2 (AUTO plein-écran) et G5
 // (tri-état copyWith) sont ROUGES ; G1/G3/G4/G6 verts (le défaut en flux
 // donnait déjà 1 rangée — ces gardes discriminent la SURFACE, pas le défaut).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart'
     show QuillSimpleToolbar;
 import 'package:flutter_test/flutter_test.dart';

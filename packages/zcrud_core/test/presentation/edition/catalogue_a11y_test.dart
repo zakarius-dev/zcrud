@@ -5,7 +5,7 @@
 // un type `registryOrFallback` servi par un widget de DÉMO enregistré, passe
 // `androidTapTargetGuideline` (≥ 48 dp) ET `textContrastGuideline`, présente des
 // `Semantics`/labels, et rend RTL sans overflow.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

@@ -4,7 +4,7 @@
 // matérialise une NOUVELLE entité, l'originale reste intacte — et le
 // porte-titres `ZCrudTitles` distingue les TROIS modes (création /
 // duplication / édition), la duplication n'étant PAS la création nue.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

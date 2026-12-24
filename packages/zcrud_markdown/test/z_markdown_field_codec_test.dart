@@ -1,7 +1,7 @@
 // AC6 / AC10 — couture codec du `ZMarkdownField` : seed via `codec.decode`,
 // tranche TOUJOURS Delta neutre (chemin chaud intact), persistance via
 // `codec.encode` ; SM-1 / AD-2 NON régressés avec un codec non-défaut.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

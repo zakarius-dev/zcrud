@@ -20,7 +20,7 @@
 // 4. tri d'en-tête délégué : la copie suit l'ordre reçu de l'hôte ;
 // 5. TÉMOIN : sans tri, sans en-tête empilé ni pager, la copie suit l'ordre
 //    d'origine, comme avant.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';

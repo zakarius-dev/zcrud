@@ -4,7 +4,7 @@
 // `z_tag_editor_test.dart`. Injections R3-I6 (controller recréé dans build) /
 // R3-I6b (état lifté en setState de page) prouvées à rouge.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_exam/zcrud_exam.dart';

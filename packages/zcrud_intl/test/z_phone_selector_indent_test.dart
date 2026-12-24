@@ -33,7 +33,7 @@
 // tout `prefixIcon` injecté, on ne peut pas l'envelopper). La garde RTL affirme
 // exactement cela : notre retrait suit le jeton du côté TÊTE (AD-13), le résidu
 // du tiers ne bouge pas.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_intl/zcrud_intl.dart';

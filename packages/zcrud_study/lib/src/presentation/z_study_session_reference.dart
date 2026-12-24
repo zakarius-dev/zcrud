@@ -21,7 +21,7 @@
 /// garde couleur doit rester verte dessus **sans exception**.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 
 /// Les valeurs de RÉFÉRENCE de l'écran de session — le point d'audit unique.

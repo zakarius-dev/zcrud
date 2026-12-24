@@ -28,7 +28,7 @@ import 'dart:ui' show SemanticsAction, SemanticsFlag;
 // confinement scanne `lib/` (`_ownerLib()`), et c'est précisément en lisant les
 // propriétés RÉELLEMENT passées au widget qu'on tient les réglages imposés (D5).
 import 'package:confetti/confetti.dart' show ConfettiWidget;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart' show ZSrsConfig;

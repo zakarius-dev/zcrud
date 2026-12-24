@@ -11,7 +11,7 @@
 // d'exception de layout via `tester.takeException()`), pas une propriété
 // cosmétique. La surface de test vaut EXACTEMENT 800 × 600 : c'est la largeur
 // du défaut rapporté, on ne l'élargit donc SURTOUT pas.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

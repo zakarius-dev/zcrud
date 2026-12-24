@@ -2,7 +2,7 @@
 // une `ZFormAction` non autorisée par l'`ZAcl` est MASQUÉE (mode hide, cohérent
 // DP-6) ; le gate vit EXCLUSIVEMENT dans la voie de build structurel (SM-1 : une
 // frappe ne recalcule ni le gate ni la barre d'actions) ; défensif (AD-10).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

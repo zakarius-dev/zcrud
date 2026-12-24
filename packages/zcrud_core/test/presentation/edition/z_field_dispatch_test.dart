@@ -8,7 +8,7 @@
 // 0-default prouvée sur les 46 `EditionFieldType.values` (fp-5-1 : pin/
 // autocomplete/editableTable ; fp-4-2 : mediaImage/mediaFile/mediaVideo →
 // registryOrFallback → repli sans registre).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

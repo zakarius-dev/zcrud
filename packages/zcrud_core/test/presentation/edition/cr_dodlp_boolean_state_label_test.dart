@@ -21,7 +21,7 @@
 //    framework, jamais un `getSize()`), sous une contrainte de largeur LIANTE
 //    (360 dp : le titre + l'état + le switch doivent y tenir sans écraser la
 //    hauteur de ligne).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

@@ -27,7 +27,7 @@
 /// `ListView(children:)`).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/edition/edition_field_type.dart';
 import '../../../domain/edition/z_condition_evaluator.dart' show ZValueOf;

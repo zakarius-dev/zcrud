@@ -20,7 +20,7 @@
 //  - seam : `ZSubListViewData.onReorder` est servi au `listViewBuilder`
 //    (non nul quand l'ordre est éditable, nul en lecture seule), déplace la
 //    valeur, et reste défensif hors bornes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

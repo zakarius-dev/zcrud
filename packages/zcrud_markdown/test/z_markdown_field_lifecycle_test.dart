@@ -1,6 +1,6 @@
 // Tests de cycle de vie (AC3, anti-fuite AI-E5-4) et RTL/a11y (AC6) de
 // `ZMarkdownField` (E6-1).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';

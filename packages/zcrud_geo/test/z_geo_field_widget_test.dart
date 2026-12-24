@@ -1,7 +1,7 @@
 // AC2/AC3/AC4/AC5/AC6/AC7/AC8 — `ZGeoFieldWidget` : servi via `ZWidgetRegistry`,
 // édition → tranche neutre, carte via adaptateur injecté + repli propre,
 // défensif, SM-1 (rebuild ciblé + focus), anti-fuite dispose, thème/RTL/a11y.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';

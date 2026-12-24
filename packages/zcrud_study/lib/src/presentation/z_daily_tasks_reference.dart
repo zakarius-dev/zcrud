@@ -67,7 +67,7 @@
 /// entre le paramètre et la référence, sans déplacer une autre ligne.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 
 /// Les valeurs de référence de la vue des tâches du jour (mesurées sur le

@@ -1,6 +1,6 @@
 // DP-12 (M1/M5/M6) : résolveur d'ornement défensif, `ZFieldLabel` enrichi,
 // consommation de la décoration par les familles, slots Card `large`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

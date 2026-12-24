@@ -5,7 +5,7 @@
 //          `ZTableEmbedBuilder` (E6-4) exactement comme le contrat natif.
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
 // Import CIBLÉ de l'impl interne (même package) pour PROUVER la parité de rendu :

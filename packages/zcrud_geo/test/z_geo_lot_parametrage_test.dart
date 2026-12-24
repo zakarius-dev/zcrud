@@ -3,7 +3,7 @@
 // (allowedModes), `gff:205-216` (_setDrawingMode efface les sommets),
 // `gff:272` (la valeur initiale dicte le mode), `gff:1204-1213` (sélecteur en
 // barre), `gfc:25` (mapsProvider par champ), `es:2337` (défaut standard).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';

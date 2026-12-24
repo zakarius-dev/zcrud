@@ -33,7 +33,7 @@
 /// directionnel ; thème injecté.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart'
     show ZForegroundOverride, kZNonTextMinContrast, zReadableTintOn;
 import 'package:zcrud_menu/zcrud_menu.dart';

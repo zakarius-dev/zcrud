@@ -7,7 +7,7 @@
 /// transition de thème, et le rendu par défaut cesserait ensuite de suivre.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

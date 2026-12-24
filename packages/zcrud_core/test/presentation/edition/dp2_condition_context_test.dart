@@ -5,7 +5,7 @@
 // `persisted` insensible à la saisie sur le champ homonyme, condition de forme
 // `isNotEmpty` réactive, et non-régression SM-1 (frappe hors garde state = 0
 // build structurel).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

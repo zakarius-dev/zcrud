@@ -20,7 +20,7 @@
 ///   couleurs issues du thème injecté (repli `Theme.of`).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

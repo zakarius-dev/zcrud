@@ -4,7 +4,7 @@
 // avant `decode` (`zRegroupPaths`) — round-trip complet sur l'entité, les
 // champs imbriqués NON édités préservés. Contre-témoin : sans nom pointé, le
 // chemin est strictement inchangé (gardes de z_crud_screen_minimal_test).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

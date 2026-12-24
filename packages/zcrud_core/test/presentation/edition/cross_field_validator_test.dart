@@ -1,5 +1,5 @@
 // E3-6 — Validateurs inter-champs (AC10 match, AC11 min/maxKey, AC12 live).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

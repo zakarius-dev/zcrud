@@ -3,7 +3,7 @@
 // « Ouverte » n'est pas un état conservé à part : c'est « la sélection n'est pas
 // vide ». Rien ne peut donc s'en désynchroniser — un vidage venu d'ailleurs
 // (action de lot, bascule de vue) referme la sélection de lui-même.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

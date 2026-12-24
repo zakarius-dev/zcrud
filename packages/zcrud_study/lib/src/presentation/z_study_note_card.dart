@@ -1,7 +1,7 @@
 /// Carte de note d'étude, composée sur le chrome commun des outils.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZStudyCardContentAlignment;
 
 import 'z_study_tools_item_card.dart';

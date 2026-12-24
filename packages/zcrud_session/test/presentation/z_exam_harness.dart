@@ -38,7 +38,7 @@
 /// (`answer({index, quality})`) est **hors périmètre SU-7** (D10).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_session/zcrud_session.dart';
 

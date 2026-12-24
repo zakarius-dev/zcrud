@@ -34,7 +34,7 @@
 /// AD-10). Priorité : paramètre du constructeur > seam du registre > défaut.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/edition/z_field_spec.dart';
 import '../../../domain/edition/z_sub_list_config.dart';

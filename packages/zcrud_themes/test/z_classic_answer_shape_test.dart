@@ -18,7 +18,7 @@ library;
 // jeton ET au rendu, et prouve dans la foulée que la rangée EST atteignable par
 // paramètre : une absence mesurée sur un sujet inatteignable ne mesure rien.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart'
     show

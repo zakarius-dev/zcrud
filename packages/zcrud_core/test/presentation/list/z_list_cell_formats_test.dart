@@ -17,7 +17,7 @@
 //
 // Aucun test n'importe `zcrud_intl` : un faux port marqueur suffit, et le
 // cœur ne doit rien savoir d'`intl` (AD-1).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

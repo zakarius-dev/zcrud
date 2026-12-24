@@ -26,7 +26,7 @@
 // parent écrit **la tranche même** que le résolveur de sous-schéma lit — le pire
 // cas. Elle assère des **comptes** (écritures parentes, appels de crochet, appels
 // de résolveur), pas une absence de plantage.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

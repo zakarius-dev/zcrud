@@ -13,7 +13,7 @@
 /// `cupertino`/`services`/`dart:ui`-direct restent interdits.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/edition/z_read_field_layout.dart';
 import '../zcrud_scope.dart';

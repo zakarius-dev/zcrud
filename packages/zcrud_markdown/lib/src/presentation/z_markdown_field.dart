@@ -45,7 +45,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // SEULE arête Quill du package (AD-1). Aucun symbole Quill n'est re-exporté par
 // le barrel : l'isolation de type est garantie.
 import 'package:flutter_quill/flutter_quill.dart';

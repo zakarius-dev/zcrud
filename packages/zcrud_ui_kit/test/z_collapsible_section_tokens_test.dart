@@ -8,7 +8,7 @@
 //
 // Les valeurs d'épreuve sont choisies DISTINCTES de la référence : un jeton
 // qui vaudrait déjà la référence rendrait l'assertion vacante.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart';

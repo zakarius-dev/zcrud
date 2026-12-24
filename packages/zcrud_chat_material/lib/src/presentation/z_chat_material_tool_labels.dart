@@ -18,7 +18,7 @@
 /// « réinitialiser » et « fermer » — ce sont des clés que le socle porte déjà.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Canaux de libellé et de glyphe de la feuille d'outils.
 @immutable

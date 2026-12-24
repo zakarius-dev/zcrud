@@ -14,7 +14,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/z_mindmap_node.dart';
 import 'z_mindmap_node_card.dart';

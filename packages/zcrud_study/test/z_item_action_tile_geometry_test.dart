@@ -20,7 +20,7 @@
 // déclenchement réel), jamais une apparence. Le plancher asserté est la
 // contrainte DÉCLARÉE par le socle (`mainAxisExtent: kZMenuMinTapTarget * 2`),
 // pas le plancher de 48 dp que le SDK imposerait de toute façon.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study/zcrud_study.dart';

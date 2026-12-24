@@ -19,7 +19,7 @@
 //    tuile — le layout reste celui déclaré, le renderer est appelé, aucune
 //    exception, et le builder n'est pas invoqué (comportement fixé, documenté
 //    sur `ZCrudScreen.layout`).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

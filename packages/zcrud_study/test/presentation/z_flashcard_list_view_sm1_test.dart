@@ -8,7 +8,7 @@
 // La liste peut porter des MILLIERS de cartes : chaque rebuild superflu
 // re-filtre, re-trie et re-construit des tuiles. C'est la raison d'être du
 // débounce + de la `ValueListenable` ciblée.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_study/zcrud_study.dart';

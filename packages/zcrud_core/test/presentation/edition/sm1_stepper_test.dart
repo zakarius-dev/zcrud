@@ -4,7 +4,7 @@
 //     inchangé — AC11 : le chrome n'observe que des canaux structurels) ;
 //   - ne reconstruit AUCUN champ voisin (seul le champ courant, ~1/frappe) ;
 //   - zéro perte de focus / saut de curseur (curseur au milieu inclus).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

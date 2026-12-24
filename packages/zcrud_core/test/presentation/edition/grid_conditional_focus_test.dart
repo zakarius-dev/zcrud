@@ -12,7 +12,7 @@
 // du `Wrap`) ⇒ réconciliation PAR CLÉ ⇒ `State` réutilisé, focus + curseur
 // préservés. Ce test ÉCHOUE avec l'ancien code (SizedBox non keyé) et PASSE
 // après.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

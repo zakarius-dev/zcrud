@@ -24,7 +24,7 @@
 /// se font dans la construction **statique** de la décoration.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/edition/z_condition_evaluator.dart' show ZValueOf;
 import '../../domain/edition/z_field_adornment.dart';

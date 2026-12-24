@@ -3,7 +3,7 @@
 // lignes, hauteur ≥ 48 dp. C'est le SEUL package zcrud qui importe Syncfusion.
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:zcrud_core/zcrud_core.dart';

@@ -13,7 +13,7 @@
 /// (`zcrud_session`) : *confronter la table à la réalité des types*.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_session/zcrud_session.dart'
     show

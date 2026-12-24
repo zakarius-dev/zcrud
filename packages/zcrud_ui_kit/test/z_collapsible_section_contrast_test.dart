@@ -8,7 +8,7 @@
 //
 // Seuils : 4,5 pour du texte (WCAG 2.1 AA), 3 pour un glyphe (objet
 // graphique non textuel, WCAG 1.4.11).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart';
 

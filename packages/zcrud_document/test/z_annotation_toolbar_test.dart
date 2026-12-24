@@ -7,7 +7,7 @@
 /// clés STRUCTURELLES) — jamais la seule présence d'un widget (R20/R24).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_document/zcrud_document.dart';

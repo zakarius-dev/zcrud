@@ -2,7 +2,7 @@
 // réutilisant le seam couleur du cœur (AD-1 CORE OUT=0), avec association
 // picker→modèle PROUVÉE (R3 : bon champ + voisins préservés), défensif AD-10
 // (seam défaillant → aucune écriture ; style null → défaut sûr), a11y ≥48dp.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_geo/zcrud_geo.dart';

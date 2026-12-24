@@ -9,7 +9,7 @@
 //
 // Le contraste de `onColor` est RECALCULÉ ici (via `zContrastRatio`, l'unique
 // implémentation du socle) plutôt que cru sur la foi de la dartdoc.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_document/zcrud_document.dart';

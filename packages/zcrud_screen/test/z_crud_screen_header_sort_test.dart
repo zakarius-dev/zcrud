@@ -17,7 +17,7 @@
 //
 // Aucune grille réelle ici (ce paquet ne dépend pas de `zcrud_list`) : un
 // renderer capteur relève la requête et l'interaction que l'écran transmet.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';

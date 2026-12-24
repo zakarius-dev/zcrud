@@ -1,7 +1,7 @@
 /// Lecture d'un HTML persisté.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'z_html_content.dart';
 

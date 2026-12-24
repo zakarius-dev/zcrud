@@ -10,7 +10,7 @@
 // masquer le badge) change les octets et le fait ROUGIR. Prouvé en verification
 // (micro-régression volontaire → diff, retirée avant `done`).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 

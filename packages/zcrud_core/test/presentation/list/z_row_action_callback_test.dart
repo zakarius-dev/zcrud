@@ -13,7 +13,7 @@
 //    porte dérobée dans la corbeille ;
 // 4. entité éphémère (`id == null`) : TRANSMISE au handler (contrat documenté,
 //    différent de la fabrique à repository qui l'ignore).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

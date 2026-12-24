@@ -6,7 +6,7 @@
 //   - AC5 : câblage opt-in sur ZIntlFieldConfig.nationalPhone (rétro-compat) ;
 //   - AC7 : recette Togo (chiffres nus / formaté) prouvée ;
 //   - AC8 : isolation (voir isolation_gates_test.dart pour l'assert statique).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_intl/zcrud_intl.dart';

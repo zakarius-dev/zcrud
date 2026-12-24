@@ -18,7 +18,7 @@
 /// widget le retourne horizontalement sous direction RTL (invariant AD-13).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 
 /// Builder prêt-à-brancher sur le créneau `trailing` de `ZChatComposer` :

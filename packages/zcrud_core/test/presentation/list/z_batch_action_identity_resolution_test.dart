@@ -25,7 +25,7 @@
 // tiré / aucune exception), pas une propriété de forme. Remettre
 // `onSelected: (i) => entries[i].onPressed()` les fait ROUGIR (G1 : échec
 // d'ASSERTION sur l'action tirée ; G2 : `RangeError` propagé).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

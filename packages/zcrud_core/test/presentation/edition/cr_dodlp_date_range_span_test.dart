@@ -16,7 +16,7 @@
 // Le refus est asserté sur la VALEUR DE LA TRANCHE (`controller.valueOf`),
 // jamais sur l'affichage : un champ qui montrerait l'ancienne période tout en
 // ayant écrit la nouvelle serait vert à tort.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

@@ -34,7 +34,7 @@
 /// compte rien elle-même — elle affiche le nombre qu'on lui donne.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Cible tactile minimale d'une pastille **cliquable** (Material / AD-13).
 const double _kMinTouchTarget = 48;

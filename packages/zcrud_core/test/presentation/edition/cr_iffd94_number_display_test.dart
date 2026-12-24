@@ -4,7 +4,7 @@
 // Constat d'origine (vérifié) : `domain/ports/` n'avait aucun symétrique
 // numérique de `z_date_display_formatter.dart` — `12.0` s'affichait « 12.0 »
 // sans recours. Étalon gardé : SANS port, le rendu reste exactement celui-là.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

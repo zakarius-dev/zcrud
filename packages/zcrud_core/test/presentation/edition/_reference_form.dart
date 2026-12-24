@@ -2,7 +2,7 @@
 // plein-format + UJ-2). Fabrique un `ZFormController` + `List<ZFieldSpec>` de
 // ≥ 30 champs répartis en ≥ 3 sections, avec des compteurs de build par champ
 // et un compteur de build de niveau formulaire.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

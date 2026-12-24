@@ -3,7 +3,7 @@
 // `printing` 6 dessine sa barre avec `package:material_ui`, dont le `Theme`
 // n'est pas celui de Flutter : sans couleurs transmises, elle retombe sur le
 // thème clair par défaut de ce paquet, quel que soit le thème de l'hôte.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

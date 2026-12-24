@@ -146,7 +146,7 @@
 ///   tranche du champ lui-même est ignorée : elle appartient à l'agrégation.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart'
     show CustomSemanticsAction, SemanticsService;
 

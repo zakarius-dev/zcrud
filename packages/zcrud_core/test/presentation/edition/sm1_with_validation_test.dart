@@ -9,7 +9,7 @@
 //   - le compteur de NIVEAU FORMULAIRE reste inchangé (0 rebuild global) ;
 //   - `hasFocus == true` d'un bout à l'autre ; curseur jamais réinitialisé ;
 //   - `valueOf(cible)` == les 100 caractères saisis.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 

@@ -6,7 +6,7 @@
 /// défaut quand aucun toaster custom n'est fourni via [ZToasterScope].
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../domain/z_toast_severity.dart';

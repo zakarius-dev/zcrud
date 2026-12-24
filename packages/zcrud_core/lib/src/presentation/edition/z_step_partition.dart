@@ -33,7 +33,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' show IconData;
+import 'package:material_ui/material_ui.dart' show IconData;
 
 import '../../domain/edition/z_condition.dart';
 import '../../domain/edition/z_field_config.dart';
