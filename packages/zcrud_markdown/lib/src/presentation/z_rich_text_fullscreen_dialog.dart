@@ -4,7 +4,8 @@
 /// **dialog dimensionné 80 %×70 %** de l'écran, avec **repli `Scaffold`
 /// plein-écran** sous un seuil de largeur (petit écran). Pré-rempli avec une
 /// **valeur neutre** ; **Valider** retourne la valeur neutre éditée, **Annuler**
-/// retourne `null` (aucune mutation). Ouvert par le mode `inline` (bouton
+/// retourne `null` (aucune mutation). Fermer un texte modifié autrement (voile,
+/// retour système) demande confirmation. Ouvert par le mode `inline` (bouton
 /// « Agrandir ») ET le mode `block` (bouton « Rédiger »/« Modifier »).
 ///
 /// INVARIANTS (NON-NÉGOCIABLES) :
@@ -181,6 +182,9 @@ class _ZRichTextFullscreenDialogState extends State<ZRichTextFullscreenDialog> {
   late final ZCodec _codec;
   late final QuillSimpleToolbarConfig _toolbarConfig;
 
+  /// Document à l'ouverture : s'il n'a pas changé, il n'y a rien à perdre.
+  late final ZDocumentSnapshot _opened;
+
   // Mémoïsation de la liste d'`EmbedBuilder`s : recalculée seulement quand la
   // liste déclarée par l'appelant CHANGE D'IDENTITÉ, jamais à chaque build
   // (AD-2 : la référence passée à Quill doit rester stable).
@@ -205,6 +209,7 @@ class _ZRichTextFullscreenDialogState extends State<ZRichTextFullscreenDialog> {
       document: document,
       selection: const TextSelection.collapsed(offset: 0),
     );
+    _opened = ZDocumentSnapshot(document);
     _focus = FocusNode();
     _scroll = ScrollController();
     _toolbarConfig = buildZToolbarConfig(
@@ -236,8 +241,32 @@ class _ZRichTextFullscreenDialogState extends State<ZRichTextFullscreenDialog> {
     Navigator.of(context).pop(neutral);
   }
 
-  /// Annule : retourne `null` (aucune mutation de la tranche hôte).
+  /// Annule : retourne `null` (aucune mutation de la tranche hôte). Un geste
+  /// explicite : jamais de question.
   void _cancel() => Navigator.of(context).pop();
+
+  /// Fermeture par le voile ou le retour système d'un texte modifié.
+  Future<void> _confirmDiscard() async {
+    final bool? discard = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        content: Text(label(dialogContext, 'z.markdown.discard')),
+        actions: <Widget>[
+          TextButton(
+            key: const Key('z-richtext-dialog-keep'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(label(dialogContext, 'z.markdown.keepEditing')),
+          ),
+          TextButton(
+            key: const Key('z-richtext-dialog-discard'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(label(dialogContext, 'z.markdown.discardConfirm')),
+          ),
+        ],
+      ),
+    );
+    if (discard == true && mounted) _cancel();
+  }
 
   Widget _buildBody(BuildContext context) {
     final zTheme = ZcrudTheme.of(context);
@@ -375,7 +404,18 @@ class _ZRichTextFullscreenDialogState extends State<ZRichTextFullscreenDialog> {
       delegates: const <LocalizationsDelegate<dynamic>>[
         FlutterQuillLocalizations.delegate,
       ],
-      child: content,
+      // À la frappe, seul le `PopScope` se reconstruit (AD-2).
+      child: ListenableBuilder(
+        listenable: _quill,
+        builder: (BuildContext _, Widget? child) => PopScope<Object?>(
+          canPop: _opened.matches(_quill.document),
+          onPopInvokedWithResult: (bool didPop, Object? _) {
+            if (!didPop) _confirmDiscard();
+          },
+          child: child!,
+        ),
+        child: content,
+      ),
     );
   }
 

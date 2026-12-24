@@ -29,9 +29,8 @@
 ///
 /// [deferWrites] reste un OPT-IN et vaut `false` par défaut : l'écriture de
 /// tranche à chaque mutation est conservée, la pilule ne faisant que
-/// committer/défocaliser explicitement. Un hôte qui veut l'écriture différée
-/// (sur blur ou sur pilule SEULEMENT) la demande — cf. l'avertissement porté
-/// par [ZMarkdownFieldChrome.deferWrites].
+/// committer/défocaliser explicitement. Un hôte qui ne veut écrire qu'à la
+/// sortie du champ la demande, cf. [ZMarkdownFieldChrome.deferWrites].
 library;
 
 import 'package:flutter/widgets.dart';
@@ -131,16 +130,20 @@ class ZMarkdownFieldChrome {
   /// « Valider » en mode inline). Sans objet en lecture seule.
   final bool showActionButton;
 
-  /// **Écriture DIFFÉRÉE** (mode compact uniquement, opt-in).
+  /// **Écriture DIFFÉRÉE** (modes éditeur, opt-in).
   ///
-  /// `true` ⇒ la tranche n'est écrite QUE sur la pilule d'action ou sur perte
-  /// de focus — plus rien à la frappe. `false` (DÉFAUT) ⇒ chaque mutation
-  /// écrit la tranche.
+  /// `false` (DÉFAUT) ⇒ chaque mutation écrit la tranche. `true` ⇒ rien n'est
+  /// écrit à la frappe ; la tranche l'est par la pilule d'action, à la perte de
+  /// focus, à l'enregistrement, au changement d'étape et au démontage du champ.
   ///
-  /// ⚠️ Le différé n'est sûr que si la soumission du formulaire est PRÉCÉDÉE
-  /// d'une perte de focus du champ. Un écran qui soumet directement depuis un
-  /// bouton n'ayant pas défocalisé l'éditeur enregistre la tranche telle
-  /// qu'elle était avant la saisie : l'utilisateur perd son texte, sans aucun
-  /// message. C'est pourquoi le défaut ne l'active pas.
+  /// Entre-temps, le texte est **signalé** au formulaire
+  /// (`ZFormController.hasUnsavedChanges`) : une fermeture gardée demande
+  /// confirmation, et `ZEditionSubmitController`, `ZFormOnlyController` et
+  /// `ZStepperEdition` l'écrivent avant de valider, sans que le champ ait à
+  /// perdre le focus.
+  ///
+  /// ⚠️ Un écran qui lit `ZFormController.values` lui-même, sans passer par ces
+  /// voies, appelle d'abord `ZFormController.commitPendingInputs()`. Sans cela
+  /// il enregistre la valeur d'avant la saisie.
   final bool deferWrites;
 }

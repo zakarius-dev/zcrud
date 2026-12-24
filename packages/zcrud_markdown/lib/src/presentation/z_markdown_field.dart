@@ -26,9 +26,13 @@
 ///   au flux de **mutations de document** (`document.changes`) est ANNULÉ au
 ///   dispose (zéro fuite). Saisie à **sens unique**. Aucune ré-injection
 ///   écrasant la sélection pendant l'édition : la **sync guardée** ne reflète
-///   une valeur EXTERNE que **hors focus**. En mode **lecture seule** ET en mode
-///   **block**, AUCUNE voie de frappe n'existe (ni controller mutant, ni
-///   abonnement, ni `setValue`).
+///   une valeur EXTERNE que **hors focus** ; arrivée pendant la saisie, elle
+///   attend la sortie du champ. En mode **lecture seule** ET en mode **block**,
+///   AUCUNE voie de frappe n'existe (ni controller mutant, ni abonnement, ni
+///   `setValue`).
+/// - **Écriture différée** ([ZMarkdownFieldChrome.deferWrites]) : le texte tapé
+///   est signalé au formulaire tant qu'il n'est pas écrit. Le fermer demande
+///   confirmation, l'enregistrer l'envoie, et le champ démonté l'écrit.
 /// - **AD-7/AD-1** : la valeur portée par la tranche est **NEUTRE** (Delta JSON) ;
 ///   AUCUN type Quill n'apparaît dans la signature publique.
 /// - **AD-10** : décodage **défensif** — valeur absente/vide/Delta corrompu →
@@ -384,6 +388,21 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
   /// Garde de ré-entrance pendant l'application d'une valeur EXTERNE.
   bool _applyingExternal = false;
 
+  /// Document à la dernière synchronisation (écriture différée seulement).
+  ZDocumentSnapshot? _synced;
+
+  /// Le texte affiché n'est pas encore écrit (écriture différée).
+  bool _pending = false;
+
+  /// Dernière valeur écrite ou reçue : la retrouver au rendu suivant n'apprend
+  /// rien, inutile de la décoder.
+  Object? _knownValue;
+
+  /// Le texte affiché ne vaut plus : abandonné, ou remplacé de l'extérieur,
+  /// pendant que le champ avait le foyer. Relu à la sortie du champ, sauf si
+  /// l'usager reprend sa saisie d'ici là.
+  bool _reloadOnBlur = false;
+
   /// Abonnement au flux de **mutations de document** — ANNULÉ au [dispose].
   StreamSubscription<DocChange>? _docChangesSub;
 
@@ -454,12 +473,53 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
       : widget.ctx!.value;
 
   /// Écrit une nouvelle valeur (sens unique — voie `controller` OU `ctx`).
+  ///
+  /// Le champ s'écrit aussi depuis `dispose` : prévenir alors un widget resté
+  /// monté lèverait, arbre verrouillé.
   void _write(Object? value) {
-    if (widget.controller != null) {
-      widget.controller!.setValue(_name, value);
-    } else {
-      widget.ctx!.onChanged(value);
-    }
+    _knownValue = value;
+    final ZFormController? controller = widget.controller;
+    final ZFieldWidgetContext? ctx = widget.ctx;
+    final String name = _name;
+    zRunOutsideBuild(() {
+      if (controller != null) {
+        controller.setValue(name, value);
+      } else {
+        ctx!.onChanged(value);
+      }
+    });
+  }
+
+  /// Signale au formulaire que le texte affiché reste à écrire, ou qu'il ne
+  /// l'est plus.
+  void _setPending(bool value) {
+    if (value == _pending) return;
+    _pending = value;
+    _signal(value
+        ? ZPendingInput(commit: _commitDeferred, discard: _discardDeferred)
+        : null);
+  }
+
+  void _signal(ZPendingInput? input) {
+    final ZFormController? controller = widget.controller;
+    final ZFieldWidgetContext? ctx = widget.ctx;
+    final String name = _name;
+    zRunOutsideBuild(() {
+      if (controller != null) {
+        controller.setPendingInput(name, this, input);
+      } else {
+        ctx!.setPendingInput?.call(input);
+      }
+    });
+  }
+
+  /// Le document affiché et la valeur écrite concordent désormais.
+  void _markSynced(Document document, String neutralJson) {
+    _lastValueJson = neutralJson;
+    _reloadOnBlur = false;
+    if (!_deferWrites) return;
+    _synced = ZDocumentSnapshot(document);
+    _setPending(false);
   }
 
   /// Résout le [_RenderMode] : `readOnly` prioritaire, puis voie + mode.
@@ -592,15 +652,10 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
       // différée, où la tranche ne bouge plus à chaque caractère).
       _plainLength = ValueNotifier<int>(_plainTextLength);
     }
-    if (_deferWrites) {
-      // (articulation legacy MESURÉE, `mef:97-101`) : commit sur PERTE
-      // DE FOCUS — la frappe n'écrit plus la tranche, « Valider » ou le blur
-      // le font. Sans ce commit au blur, la sync guardée hors focus
-      // ré-injecterait la valeur EXTERNE périmée par-dessus la saisie.
-      _focus!.addListener(_onFocusChangedDeferred);
-    }
+    _focus!.addListener(_onFocusChanged);
     final neutralSeed = DeltaNeutralOps.encodeNeutral(document);
-    _lastValueJson = jsonEncode(neutralSeed);
+    _knownValue = initial;
+    _markSynced(document, jsonEncode(neutralSeed));
     _subscribeToDocumentChanges();
     _normalizeSliceIfNeeded(seededOps, neutralSeed, initial);
     _toolbarConfig = buildZToolbarConfig(
@@ -641,7 +696,24 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
   }
 
   @override
+  void didUpdateWidget(ZMarkdownField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final ZFormController? old = oldWidget.controller;
+    if (!_pending || old == null) return;
+    if (identical(old, widget.controller) && oldWidget.field.name == _name) {
+      return;
+    }
+    // Le même éditeur sert un autre formulaire : son signal le suit.
+    zRunOutsideBuild(() => old.setPendingInput(oldWidget.field.name, this, null));
+    _signal(ZPendingInput(commit: _commitDeferred, discard: _discardDeferred));
+  }
+
+  @override
   void dispose() {
+    // Écriture différée : un champ démonté sans perte de focus (masqué, étape
+    // quittée, défilé hors de l'écran) écrit sa saisie. Encodée ici, tant que
+    // l'éditeur vit.
+    if (_pending) _commitDeferred();
     // Anti-fuite : annuler l'abonnement AVANT de disposer le controller.
     unawaited(_docChangesSub?.cancel());
     _docChangesSub = null;
@@ -670,13 +742,15 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
     }
     final q = _quill;
     if (q == null) return;
+    _reloadOnBlur = false;
     // borne SOUPLE de caractères (best-effort, opt-in). La troncature
     // émet une mutation imbriquée qui persistera la valeur bornée.
     _enforceCharacterLimit();
     _plainLength?.value = _plainTextLength;
-    // écriture DIFFÉRÉE (opt-in chrome) — la tranche n'est écrite que
-    // par [_commitDeferred] (« Valider » / perte de focus), parité `mef:93-101`.
-    if (_deferWrites) return;
+    // écriture DIFFÉRÉE (opt-in chrome) — la tranche n'est écrite que par
+    // [_commitDeferred] : « Valider », perte de focus, enregistrement, ou
+    // démontage. D'ici là, le formulaire sait qu'il reste un texte à écrire.
+    if (_deferWrites) return _setPending(!_synced!.matches(q.document));
     final neutral = DeltaNeutralOps.encodeNeutral(q.document);
     final neutralJson = jsonEncode(neutral);
     if (neutralJson == _lastValueJson) return;
@@ -691,16 +765,29 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
     if (q == null) return;
     final neutral = DeltaNeutralOps.encodeNeutral(q.document);
     final neutralJson = jsonEncode(neutral);
-    if (neutralJson == _lastValueJson) return;
-    _lastValueJson = neutralJson;
-    _write(neutral);
+    // Écrire d'abord, retirer le signal ensuite.
+    if (neutralJson != _lastValueJson) _write(neutral);
+    _markSynced(q.document, neutralJson);
   }
 
-  /// listener de focus posé UNIQUEMENT en écriture différée — commit au
-  /// blur (parité legacy).
-  void _onFocusChangedDeferred() {
-    final f = _focus;
-    if (f != null && !f.hasFocus) _commitDeferred();
+  /// Abandonne la saisie en attente. Un champ qui a le foyer garde son texte et
+  /// reprend la valeur du formulaire quand il le perd.
+  void _discardDeferred() {
+    if (_focus?.hasFocus ?? false) {
+      _reloadOnBlur = true;
+      _setPending(false);
+    } else {
+      _forceApplyNeutral(_readValue());
+    }
+  }
+
+  /// Perte de focus : relit une valeur qui a remplacé le texte affiché, sinon
+  /// écrit la saisie différée (parité legacy). Sans ce commit, la sync hors
+  /// focus ré-injecterait la valeur périmée par-dessus la saisie.
+  void _onFocusChanged() {
+    if (_focus!.hasFocus) return;
+    if (_reloadOnBlur) return _forceApplyNeutral(_readValue());
+    if (_deferWrites) _commitDeferred();
   }
 
   /// Longueur du texte BRUT (hors `\n` terminal Delta) du document courant.
@@ -815,35 +902,41 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
 
   /// SYNC GUARDÉE : reflète une valeur EXTERNE dans l'éditeur
   /// UNIQUEMENT hors focus et si elle diffère. Pendant l'édition, priorité
-  /// ABSOLUE à la saisie/au curseur (aucune ré-injection).
+  /// ABSOLUE à la saisie/au curseur (aucune ré-injection) : la valeur sera relue
+  /// à la perte de focus.
   void _syncFromExternal(Object? value) {
     final q = _quill;
     final f = _focus;
     if (q == null || f == null) return;
-    if (f.hasFocus) return;
+    // Pendant la frappe, notre propre écho revient à chaque caractère.
+    if (f.hasFocus && (_pending || identical(value, _knownValue))) return;
+    _knownValue = value;
     final incomingOps = _codec.decode(value);
     final incoming = DeltaNeutralOps.decodeDefensiveDocument(incomingOps);
     final incomingJson = jsonEncode(DeltaNeutralOps.encodeNeutral(incoming));
     if (incomingJson == _lastValueJson) return;
+    if (f.hasFocus) {
+      _reloadOnBlur = true;
+    } else {
+      _applyExternal(incoming, incomingJson);
+    }
+  }
+
+  void _applyExternal(Document document, String neutralJson) {
     _applyingExternal = true;
-    q.document = incoming;
+    _quill!.document = document;
     _subscribeToDocumentChanges();
-    _lastValueJson = incomingJson;
+    _markSynced(document, neutralJson);
     _applyingExternal = false;
   }
 
   /// Applique EXPLICITEMENT une valeur neutre au document local (retour du
-  /// dialog plein-écran) — swap SANS recréer le controller (AD-2), indépendant
-  /// du focus (action utilisateur, pas une sync passive).
+  /// dialog plein-écran, saisie abandonnée) — swap SANS recréer le controller
+  /// (AD-2), indépendant du focus.
   void _forceApplyNeutral(Object? value) {
-    final q = _quill;
-    if (q == null) return;
-    _applyingExternal = true;
+    if (_quill == null) return;
     final doc = DeltaNeutralOps.decodeDefensiveDocument(_codec.decode(value));
-    q.document = doc;
-    _subscribeToDocumentChanges();
-    _lastValueJson = jsonEncode(DeltaNeutralOps.encodeNeutral(doc));
-    _applyingExternal = false;
+    _applyExternal(doc, jsonEncode(DeltaNeutralOps.encodeNeutral(doc)));
   }
 
   /// Valeur neutre la plus fraîche pour pré-remplir le dialog : le document

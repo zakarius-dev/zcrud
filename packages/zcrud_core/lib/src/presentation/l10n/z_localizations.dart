@@ -211,6 +211,9 @@ const _enLabels = <String, String>{
   'z.markdown.edit': 'Edit',
   'z.markdown.commit': 'Confirm',
   'z.markdown.expand': 'Expand',
+  'z.markdown.discard': 'Discard your unsaved changes?',
+  'z.markdown.keepEditing': 'Keep editing',
+  'z.markdown.discardConfirm': 'Discard',
 };
 
 const _frLabels = <String, String>{
@@ -373,6 +376,9 @@ const _frLabels = <String, String>{
   'z.markdown.edit': 'Modifier',
   'z.markdown.commit': 'Valider',
   'z.markdown.expand': 'Agrandir',
+  'z.markdown.discard': 'Abandonner les modifications non enregistrées ?',
+  'z.markdown.keepEditing': 'Continuer l\'édition',
+  'z.markdown.discardConfirm': 'Abandonner',
 };
 
 /// Tables de libellés génériques par `languageCode` (baseline `en`/`fr`).

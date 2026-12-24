@@ -229,3 +229,20 @@ abstract final class DeltaNeutralOps {
     ];
   }
 }
+
+/// Contenu d'un document à un instant donné : dit, à la frappe et sans rien
+/// sérialiser, si le document a changé depuis.
+class ZDocumentSnapshot {
+  /// Retient le contenu courant de [document].
+  ZDocumentSnapshot(Document document)
+      : _length = document.length,
+        _delta = document.toDelta();
+
+  final int _length;
+  final Delta _delta;
+
+  /// `true` si [document] a le contenu retenu. La longueur tranche presque
+  /// toujours ; les contenus ne sont comparés qu'à longueur égale.
+  bool matches(Document document) =>
+      document.length == _length && document.toDelta() == _delta;
+}
