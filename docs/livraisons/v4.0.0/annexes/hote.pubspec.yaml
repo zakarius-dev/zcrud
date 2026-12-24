@@ -1,0 +1,21 @@
+name: hote
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  zcrud_media: {path: /home/zakarius/DEV/zcrud-worktrees/dnd/packages/zcrud_media}
+  zcrud_core: {path: /home/zakarius/DEV/zcrud-worktrees/dnd/packages/zcrud_core}
+  zcrud_dnd: {path: /home/zakarius/DEV/zcrud-worktrees/dnd/packages/zcrud_dnd}
+  file_picker: ^13.6.3
+  zcrud_geo_location: {path: /home/zakarius/DEV/zcrud-worktrees/dnd/packages/zcrud_geo_location}
+dependency_overrides:
+  device_info_plus: ^13.3.0
+  zcrud_core: {path: /home/zakarius/DEV/zcrud-worktrees/dnd/packages/zcrud_core}
+  zcrud_geo: {path: /home/zakarius/DEV/zcrud-worktrees/dnd/packages/zcrud_geo}
+  video_thumbnail: {path: /home/zakarius/DEV/zcrud-worktrees/_orch/k5-android/forks/video_thumbnail}
+  super_native_extensions: {path: /home/zakarius/DEV/zcrud-worktrees/_orch/k5-android/forks/super_native_extensions}
+  irondash_engine_context: {path: /home/zakarius/DEV/zcrud-worktrees/_orch/k5-android/forks/irondash_engine_context}
+flutter:
+  uses-material-design: true

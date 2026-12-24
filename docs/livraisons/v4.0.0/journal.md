@@ -1,0 +1,24 @@
+# Journal d'orchestration (durable, hors scratchpad purgé)
+- Vague 1 : cc388f452 (signal borné), df5be84c3 (colonne gestes), 7206e39c4 (formateur nombres), fusion e95448d99.
+- Vague 2 : 9ea9cf8a9 (feat! booléens Oui/Non, nombres, recherche affichée), c33b6f5ca (grille formatRow), fusion 24a2f5c47.
+- Vague 3 : 69ddaa2b2 (contrats du cœur ; ZRowTint dans le cœur), b781cc3e9 (copie ligne affichée), fusion 8e396d3a0.
+- Handoff à dire : export suit l'écran (Oui/Non) ; colonnes numériques à zéros de tête → text ; DODLP retire dodlpZDepotBorne et la largeur 340 dp de '__zActions' ; teinte devient visible en grille ; watch(request) appelé par défaut (repli mutationScope: collection) ; ZSubListScreen ne relaie pas searchSubject ; deux mentions « legacy DODLP » restent dans la dartdoc du renderer (l.81, l.203).
+- Écarts notés : pas d'initialFilters (écoute éphémère à la naissance) ; geste sans icône = largeur non dérivée ; flottants ≥2^63 → null.
+- Vérif finale (f8ba42434) : melos analyze 0 E/W ; 42 suites, 15 331 tests verts, seul rouge zcrud_generator (75, Isolate.packageConfig, environnemental) ; melos verify RC=0 ; arbre propre.
+- 2026-12-24 : décision tout corriger + garder les lignes. C1 (main, cœur) et C2 (worktree, grille/export_pdf/intl) lancés ; puis C3 (écran + banc example/test).
+- C1 aad97a6d9 (main), C2 commité au worktree + main fusionné ; C3 en vol (main), C4 (banc, exemple, raccords) lancé au worktree. example/test à ajouter au balayage final.
+- zcrud_generator se joue dans l'arbre principal : ses *.g.dart de test sont ignorés par git, absents du worktree.
+- Vérif après corrections (eb1a3c418) : 43 suites, 15 537 verts dans le balayage ; générateur +139 -75 habituel rejoué dans main ; analyze 0, verify 0.
+- C5 (N1..N6) lancé dans main ; D1 (dépendances) dans le worktree. Étude web : rapport resté en local ; question ouverte au propriétaire : essai par le navigateur ?
+- Propriétaire : monter toutes les dépendances au maximum, sans ménager les anciennes majeures (IFFD migré ensuite).
+- 07:55 Flutter global 3.47.8 -> 3.50.4 (retour : git checkout de flutter-avant.txt). Chantiers K1 (flutter350), K2 (html) ; K3 material_ui après K1. Balayage deps interrompu à 37/43, tout vert : à refaire sous 3.50.
+- K2 commité sur lot/editeur-html ; reste super_drag_and_drop 0.10.0-dev.2 (préversion) pour file_picker 13 : à trancher.
+- K4 : desktop_drop 0.9.2 impossible (cross_file 0.4 contre 0.3 de file_picker/image_picker) ; 0.8.4 perd texte/URL/iOS. Voie : super_drag_and_drop 0.9.1 stable + override device_info_plus ^13.3.0 (seul lien vers win32 5).
+- DEMANDE FUTURE (2026-12-24) : après la migration, refonte performance zcrud : WebAssembly + chargement différé web + nouveautés Flutter. Mesurer d'abord.
+- 24/12 ~09:50 K4 rejoué (3203 tests, analyze, verify RC 0), commité et fusionné dans main (e4d923b86). K3 rendu : verdict A (migrer, forks). awesome_select est DÉJÀ vendorisé (packages/awesome_select, AD-49) : 6 forks neufs, à vendoriser de même dans le monorepo.
+- K5 Android : copies corrigées dans _orch/k5-android/forks (jcenter -> mavenCentral ; project.exec -> ExecOperations injecté). Build de scratchpad/hote en cours (apk-forks.log).
+- 24/12 K5 : APK debug arm64 CONSTRUIT (Gradle 9.3.1, AGP 9.1.1, Kotlin 2.4.20) avec dnd+media+geo et 3 copies corrigées : jcenter->mavenCentral, project.exec->ExecOperations, compileSdk 36 (31 échoue à checkAarMetadata). Patches : _orch/k5-android/*.patch. Montage : XDG_CONFIG_HOME isolé (SDK ~/Android/Sdk, JDK 21), car le réglage global de Flutter vise ~/.cache/agi_douanes/android-sdk (sans android-31). Non testé sur appareil, ni en release.
+- Questions posées au PO : Material en v4.0.0 + 6 copies ; copies Android ; voile des dialogues.
+- 24/12 PO : Material en v4.0.0 OUI ; copies dans le dépôt OUI (6 + 3 Android) ; voile 32 %. ERREUR corrigée : awesome_select n'est PAS dans packages/ (dévendorisé 31cadf416, fork git v6.1.0). Lot K6 : worktree material, branche lot/material-v4, consigne k6-material/consigne.md.
+- Build Android jetable (réussi) : cd /tmp/claude-1000/s/044038840881/scratchpad/hote ; XDG_CONFIG_HOME=/tmp/claude-1000/s/044038840881/scratchpad/xdg (flutter/settings : jdk-dir /usr/lib/jvm/java-21-openjdk-amd64, android-sdk ~/Android/Sdk) ANDROID_HOME=ANDROID_SDK_ROOT=~/Android/Sdk JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 flutter --suppress-analytics build apk --debug --target-platform android-arm64
+- 24/12 K6 rendu (6381dd381, 16 042 verts annoncés) ; relu : 1 HIGH (saisie non écrite perdue au glissement), 4 MEDIUM. Mon balayage : verif/k6. Lot K7 : k7-saisie/consigne.md, à lancer APRÈS la fin du balayage.
