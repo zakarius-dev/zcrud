@@ -54,6 +54,8 @@ void main() {
       // su-10 — parcours d'étude assemblé.
       'zcrud_session',
       'zcrud_flashcard',
+      // Écran CRUD assemblé : démo ERP et banc intégré avec la vraie grille.
+      'zcrud_screen',
       // fp-3-2 — parité totale : les 4 satellites FORM-PARITY (fp-4/fp-5) sont
       // consommés par la showcase EXHAUSTIVE + le harnais 6 formulaires DODLP.
       // Sans cette assertion POSITIVE, un futur nettoyage de pubspec casserait la

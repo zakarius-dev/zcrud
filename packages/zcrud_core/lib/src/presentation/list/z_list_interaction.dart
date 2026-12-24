@@ -188,9 +188,10 @@ class ZListInteraction {
   ///
   /// **Fraîcheur** : la teinte peut changer sans que les données changent
   /// (elle dépend d'un état de l'application). L'identité de la fonction
-  /// change alors à chaque reconstruction de l'interaction et n'apprend rien ;
-  /// un renderer qui met ses lignes en cache compare les teintes **résolues**
-  /// (égalité de valeur de [ZRowTint]) pour repeindre les lignes dont la
-  /// teinte a changé.
+  /// n'apprend rien : elle change à chaque reconstruction de l'interaction, et
+  /// une même fonction peut rendre une autre teinte. Une nouvelle interaction
+  /// vaut donc demande de relecture : un renderer qui garde ses lignes
+  /// construites les reconstruit alors, et rappelle la fonction pour celles
+  /// qu'il peint.
   final ZRowTint? Function(ZListRow row)? tintFor;
 }

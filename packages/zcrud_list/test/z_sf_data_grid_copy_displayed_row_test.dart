@@ -17,7 +17,8 @@
 // 2. en-têtes empilés (avec tri) : même vérification, et un appui sur un
 //    en-tête ne copie rien ;
 // 3. pagination, page 2 triée : même vérification ;
-// 4. TÉMOIN : sans tri, sans en-tête empilé ni pager, la copie suit l'ordre
+// 4. tri d'en-tête délégué : la copie suit l'ordre reçu de l'hôte ;
+// 5. TÉMOIN : sans tri, sans en-tête empilé ni pager, la copie suit l'ordre
 //    d'origine, comme avant.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -310,7 +311,55 @@ void main() {
     });
   });
 
-  // ─────────────────────────────── 4. TÉMOIN ───────────────────────────────
+  // ──────────────────────── 4. TRI D'EN-TÊTE DÉLÉGUÉ ────────────────────────
+  group('tri d\'en-tête délégué', () {
+    testWidgets('chaque ligne copie son texte, dans l\'ordre REÇU de l\'hôte',
+        (tester) async {
+      var sorts = const <ZSort>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) => const ZSfDataGridRenderer(
+                copyCellOnLongPress: true,
+              ).build(
+                context,
+                // L'hôte réordonne ses lignes dès qu'un tri est demandé :
+                // un ordre que ni l'origine ni un tri local ne donneraient.
+                sorts.isEmpty
+                    ? request
+                    : ZListRenderRequest.fromSchema(fields, <ZListRow>[
+                        rows[2], rows[4], rows[0], rows[3], rows[1], //
+                      ]),
+                interaction: ZListInteraction(
+                  sorts: sorts,
+                  onSortChanged: (value) => setState(() => sorts = value),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Nom'));
+      await tester.pumpAndSettle();
+
+      const received = <String>['Chloé', 'Eve', 'Alice', 'David', 'Bob'];
+      expect(sorts, const <ZSort>[ZSort('name')]);
+      expect(paintedNames(tester), received);
+      expect(await copyEach(tester, received), received);
+      await longPressText(tester, 'Sokodé');
+      expect(copied.last, 'Sokodé');
+
+      // L'appui long sur l'en-tête triable ne copie rien et ne trie pas.
+      copied.clear();
+      await longPressText(tester, 'Nom');
+      expect(copied, isEmpty);
+      expect(sorts, const <ZSort>[ZSort('name')]);
+    });
+  });
+
+  // ─────────────────────────────── 5. TÉMOIN ───────────────────────────────
   group('TÉMOIN : ni tri, ni en-tête empilé, ni pager', () {
     testWidgets('chaque ligne copie son texte, dans l\'ordre d\'origine',
         (tester) async {

@@ -178,6 +178,20 @@ class ZIntlDateDisplayFormatter implements ZDateDisplayFormatter {
     final base = DateFormat.yMMMMEEEEd(localeTag);
     return mode == ZDateMode.date ? base : base.add_Hm();
   }
+
+  /// Égalité de **valeur** : deux formateurs aux mêmes patrons rendent les
+  /// mêmes textes et sont interchangeables. Une instance recréée à chaque
+  /// `build` ne se présente donc pas comme un changement de format.
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ZIntlDateDisplayFormatter &&
+          other.runtimeType == runtimeType &&
+          other.datePattern == datePattern &&
+          other.dateTimePattern == dateTimePattern;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, datePattern, dateTimePattern);
 }
 
 /// Nombre de `DateFormat` réellement CONSTRUITS depuis le dernier

@@ -7,6 +7,10 @@
 //   trop nombreux débordaient de leur cellule ou quittaient l'écran ;
 // - une teinte déclarée n'atteignait pas la grille, ou ne suivait pas un
 //   changement d'état quand les données ne changeaient pas ;
+// - la présentation non retenue (boutons ou déclencheur) restait activable au
+//   clavier : « Supprimer » s'exécutait sans être à l'écran ;
+// - le libellé d'une teinte se taisait dès que la première colonne sortait de
+//   l'écran ;
 // - le bouton de grille n'annonçait pas pourquoi une action est inerte, quand
 //   la tuile le fait.
 //
@@ -15,10 +19,13 @@
 import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_list/zcrud_list.dart';
+
+import 'support/z_pixels.dart';
 
 const List<IconData> _icons = <IconData>[
   Icons.visibility,
@@ -91,20 +98,74 @@ Future<void> _mount(
   required ZListInteraction interaction,
   ZSfDataGridRenderer renderer = const ZSfDataGridRenderer(),
   Size surface = const Size(1400, 600),
+  TextDirection direction = TextDirection.ltr,
+  ZListRenderRequest? request,
 }) async {
   tester.view.physicalSize = surface;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      home: Scaffold(
-        body: Builder(
-          builder: (context) =>
-              renderer.build(context, _request, interaction: interaction),
+      home: Directionality(
+        textDirection: direction,
+        child: Scaffold(
+          body: Builder(
+            builder: (context) => renderer.build(
+              context,
+              request ?? _request,
+              interaction: interaction,
+            ),
+          ),
         ),
       ),
     ),
   );
+  await tester.pumpAndSettle();
+}
+
+/// 12 colonnes larges : les données débordent de tout écran de test.
+final ZListRenderRequest _wideRequest = ZListRenderRequest.fromSchema(
+  <ZFieldSpec>[
+    for (var c = 0; c < 12; c++)
+      ZFieldSpec(name: 'c$c', type: EditionFieldType.text, label: 'Colonne $c'),
+  ],
+  <ZListRow>[
+    for (var r = 0; r < 3; r++)
+      ZListRow(
+        id: 'r$r',
+        cells: <String, Object?>{
+          for (var c = 0; c < 12; c++) 'c$c': 'valeur assez longue $r-$c',
+        },
+      ),
+  ],
+);
+
+/// Actions qui consignent leur invocation dans [log].
+List<ZResolvedRowAction> Function(ZListRow row) _loggedActions(
+  int count,
+  List<String> log, {
+  bool withIcons = true,
+}) =>
+    (row) => <ZResolvedRowAction>[
+          for (var i = 0; i < count; i++)
+            ZResolvedRowAction(
+              id: 'a$i-${row.id}',
+              labelKey: 'Action $i',
+              enabled: true,
+              icon: withIcons ? _icons[i] : null,
+              onInvoke: () => log.add('a$i-${row.id}'),
+            ),
+        ];
+
+/// Parcourt la grille au clavier : Tab puis Entrée, assez de fois pour passer
+/// par tout ce qui s'y atteint.
+Future<void> _activateEverythingByKeyboard(WidgetTester tester) async {
+  for (var i = 0; i < 30; i++) {
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+  }
   await tester.pumpAndSettle();
 }
 
@@ -353,21 +414,16 @@ void main() {
 
       final triggerFinder = find.byKey(const ValueKey<String>('trigger-r0'));
       final trigger = tester.getRect(triggerFinder);
-      // La cellule d'actions adaptative qui l'héberge (type privé du paquet).
-      final cell = tester.getRect(
-        find.ancestor(
-          of: triggerFinder,
-          matching: find.byWidgetPredicate(
-            (widget) =>
-                widget.runtimeType.toString() == '_ZActionsFitOrTrigger',
-          ),
-        ),
-      );
-      expect(cell.width, greaterThan(100));
+      // Bornes de la colonne d'actions, relevées sur la grille : dernière
+      // colonne, donc au bord de FIN (gauche), après toutes les autres.
+      final columns = _grid(tester).columns;
+      final cellLeft = 1400 -
+          columns.fold<double>(0, (sum, column) => sum + column.actualWidth);
+      expect(columns.last.actualWidth, greaterThan(100));
       expect(trigger.width, 48);
       expect(
         trigger.left,
-        closeTo(cell.left, 0.5),
+        closeTo(cellLeft, 1.5), // filet de bordure extérieure compris
         reason: 'en lecture droite-à-gauche, la fin de la cellule est à gauche',
       );
     });
@@ -411,7 +467,274 @@ void main() {
     });
   });
 
+  group('la présentation non retenue est inerte au clavier', () {
+    for (final withIcons in <bool>[true, false]) {
+      testWidgets(
+          'déclencheur affiché : aucun bouton ${withIcons ? 'à icône' : 'texte'}'
+          ' caché ne s\'active', (tester) async {
+        final log = <String>[];
+        final tapped = <List<String>>[];
+        await _mount(
+          tester,
+          interaction: ZListInteraction(
+            actionsFor: _loggedActions(5, log, withIcons: withIcons),
+            actionsTrigger: _trigger(tapped),
+          ),
+          renderer: const ZSfDataGridRenderer(
+            columnSizing: <String, ZSfColumnSizing>{
+              ZListActionsColumn.columnName: ZSfColumnSizing(width: 120),
+            },
+          ),
+        );
+        expect(_triggers, findsNWidgets(3));
+
+        await _activateEverythingByKeyboard(tester);
+
+        expect(log, isEmpty,
+            reason: 'un geste qui n\'est pas à l\'écran ne s\'exécute pas');
+        expect(
+          <String>{for (final ids in tapped) ids.first},
+          <String>{'a0-r0', 'a0-r1', 'a0-r2'},
+          reason: 'le déclencheur affiché, lui, s\'atteint au clavier',
+        );
+      });
+    }
+
+    testWidgets('boutons affichés : ils s\'activent, le déclencheur caché non',
+        (tester) async {
+      final log = <String>[];
+      final tapped = <List<String>>[];
+      await _mount(
+        tester,
+        interaction: ZListInteraction(
+          actionsFor: _loggedActions(2, log),
+          actionsTrigger: _trigger(tapped),
+        ),
+      );
+      expect(_actionButtons(tester), 6);
+
+      await _activateEverythingByKeyboard(tester);
+
+      expect(tapped, isEmpty);
+      expect(log.toSet(), <String>{
+        for (final row in _rows) ...<String>['a0-${row.id}', 'a1-${row.id}'],
+      });
+    });
+
+    testWidgets('une colonne rétrécie bascule aussi le focus', (tester) async {
+      final log = <String>[];
+      final tapped = <List<String>>[];
+      await _mount(
+        tester,
+        interaction: ZListInteraction(
+          actionsFor: _loggedActions(3, log),
+          actionsTrigger: _trigger(tapped),
+        ),
+        renderer: const ZSfDataGridRenderer(allowColumnResizing: true),
+      );
+      expect(_actionButtons(tester), 9);
+
+      _grid(tester).onColumnResizeUpdate!(
+        ColumnResizeUpdateDetails(
+          column: _grid(tester).columns.last,
+          columnIndex: 2,
+          width: 100,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(_actionButtons(tester), 0);
+
+      await _activateEverythingByKeyboard(tester);
+      expect(log, isEmpty);
+      expect(tapped, isNotEmpty);
+    });
+  });
+
+  group('boutons en ligne alors qu\'un déclencheur est fourni', () {
+    for (final direction in TextDirection.values) {
+      testWidgets(
+          '${direction.name} : chaque bouton est annoncé, à sa place, et tape '
+          'le geste de SA ligne', (tester) async {
+        final semantics = tester.ensureSemantics();
+        final log = <String>[];
+        await _mount(
+          tester,
+          direction: direction,
+          interaction: ZListInteraction(
+            actionsFor: _loggedActions(3, log),
+            actionsTrigger: _trigger(<List<String>>[]),
+          ),
+        );
+        expect(_triggers, findsNothing);
+        for (var i = 0; i < 3; i++) {
+          expect(find.semantics.byLabel('Action $i'), findsNWidgets(3));
+        }
+        expect(
+          find.semantics.byPredicate((n) => n.tooltip == 'Plus d\'actions'),
+          findsNothing,
+        );
+
+        for (final row in _rows) {
+          final name =
+              tester.getCenter(find.text(row.cells['name']! as String));
+          final rowY = name.dy;
+          final centers = <Offset>[
+            for (var i = 0; i < 3; i++)
+              for (final element in find.byIcon(_icons[i]).evaluate())
+                if ((tester.getCenter(find.byWidget(element.widget)).dy - rowY)
+                        .abs() <
+                    1)
+                  tester.getCenter(find.byWidget(element.widget)),
+          ];
+          expect(centers, hasLength(3));
+          // Colonne en FIN de grille : à droite des données, ou à leur gauche
+          // en lecture droite-à-gauche, où l'ordre des boutons s'inverse
+          // aussi.
+          final ltr = direction == TextDirection.ltr;
+          expect(centers.every((c) => (c.dx > name.dx) == ltr), isTrue);
+          expect(centers[0].dx < centers[1].dx, ltr);
+          for (final center in centers) {
+            await tester.tapAt(center);
+          }
+        }
+        await tester.pump();
+        expect(log, <String>[
+          for (final row in _rows)
+            for (var i = 0; i < 3; i++) 'a$i-${row.id}',
+        ]);
+        semantics.dispose();
+      });
+    }
+  });
+
+  group('colonne repliée', () {
+    for (final collapsed in <bool>[true, false]) {
+      testWidgets(
+          '360 dp, 12 colonnes larges, repli '
+          '${collapsed ? 'demandé' : 'd\'office'} : figée, déclencheur à '
+          'l\'écran avant et après défilement', (tester) async {
+        final tapped = <List<String>>[];
+        await _mount(
+          tester,
+          surface: const Size(360, 800),
+          request: _wideRequest,
+          interaction: ZListInteraction(
+            actionsFor: _actionsFor(7),
+            actionsTrigger: _trigger(tapped),
+            actionsCollapsed: collapsed,
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        expect(_grid(tester).footerFrozenColumnsCount, 1);
+        expect(_actionsColumnWidth(tester), 48 + 16);
+
+        void expectTriggersOnScreen() {
+          expect(_triggers, findsNWidgets(3));
+          for (var r = 0; r < 3; r++) {
+            final rect =
+                tester.getRect(find.byKey(ValueKey<String>('trigger-r$r')));
+            expect(rect.left, greaterThanOrEqualTo(360 - 64));
+            expect(rect.right, lessThanOrEqualTo(360));
+          }
+        }
+
+        expectTriggersOnScreen();
+        await tester.drag(
+          find.text('valeur assez longue 1-0'),
+          const Offset(-900, 0),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('valeur assez longue 1-0'), findsNothing);
+        expectTriggersOnScreen();
+        await tester.tap(find.byKey(const ValueKey<String>('trigger-r1')));
+        expect(tapped.single, hasLength(7));
+      });
+    }
+
+    testWidgets('freezeActionsColumn: false : le repli d\'office a lieu, sans '
+        'colonne figée', (tester) async {
+      await _mount(
+        tester,
+        surface: const Size(600, 600),
+        renderer: const ZSfDataGridRenderer(freezeActionsColumn: false),
+        interaction: ZListInteraction(
+          actionsFor: _actionsFor(7),
+          actionsTrigger: _trigger(<List<String>>[]),
+        ),
+      );
+
+      expect(_actionButtons(tester), 0);
+      expect(_triggers, findsNWidgets(3));
+      expect(_actionsColumnWidth(tester), 48 + 16);
+      expect(_grid(tester).footerFrozenColumnsCount, 0);
+    });
+  });
+
   group('teinte de ligne', () {
+    for (final direction in TextDirection.values) {
+      testWidgets(
+          '${direction.name} : le libellé reste annoncé, une fois par ligne, '
+          'quand la première colonne sort de l\'écran', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await _mount(
+          tester,
+          surface: const Size(800, 600),
+          request: _wideRequest,
+          direction: direction,
+          interaction: ZListInteraction(
+            tintFor: (row) => row.id == 'r2'
+                ? null
+                : const ZRowTint(Color(0xFF112233), semanticLabel: 'Relancée'),
+          ),
+        );
+        final labelled = find.semantics.byLabel(RegExp('Relancée'));
+        expect(labelled, findsNWidgets(2));
+
+        final towardsEnd = direction == TextDirection.ltr ? -1.0 : 1.0;
+        for (final distance in <double>[500, 900, 100000]) {
+          await tester.dragFrom(
+            const Offset(400, 72),
+            Offset(towardsEnd * distance, 0),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('valeur assez longue 0-0'), findsNothing);
+          expect(labelled, findsNWidgets(2));
+        }
+
+        // Retour au début : la première colonne le porte de nouveau.
+        await tester.dragFrom(
+          const Offset(400, 72),
+          Offset(-towardsEnd * 100000, 0),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('valeur assez longue 0-0'), findsOneWidget);
+        expect(labelled, findsNWidgets(2));
+        semantics.dispose();
+      });
+    }
+
+    testWidgets('sur une ligne sélectionnée, la couleur de sélection remplace '
+        'la teinte ; la désélection la rend', (tester) async {
+      const tint = Color(0xFF112233);
+      Future<void> mountWith(Set<String> selected) => _mount(
+            tester,
+            interaction: ZListInteraction(
+              mode: ZListSelectionMode.multiple,
+              selectedIds: selected,
+              onSelectionChanged: (_) {},
+              tintFor: (row) => const ZRowTint(tint),
+            ),
+          );
+
+      await mountWith(const <String>{'r0'});
+      expect(await paintedBeside(tester, 'Alice'), isNot(tint),
+          reason: 'la sélection doit se voir sur une ligne teintée');
+      expect(await paintedBeside(tester, 'Bob'), tint);
+
+      await mountWith(const <String>{});
+      expect(await paintedBeside(tester, 'Alice'), tint);
+    });
+
     testWidgets('couleur de ligne native et libellé annoncé', (tester) async {
       final semantics = tester.ensureSemantics();
       await _mount(

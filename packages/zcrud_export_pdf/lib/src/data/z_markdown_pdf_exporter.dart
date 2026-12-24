@@ -8,6 +8,13 @@
 /// [ZLatexRasterizer] est fourni, chaque formule entre `$` est rasterisée
 /// localement. Un rendu `null` ou une erreur laisse la formule en texte.
 /// `latexEnabled: false` n'appelle jamais le rasteriseur.
+///
+/// **Police et caractères** : la règle est celle du tableau. La police est
+/// [ZPdfExportOptions.fontBytes], ou Helvetica (limitée au latin-1) si elle est
+/// absente ou illisible. Un caractère que la police ne sait pas dessiner n'est
+/// jamais effacé : la typographie courante prend son équivalent (`’` devient
+/// `'`, `€` devient `EUR`, l'espace fine insécable une espace insécable), tout
+/// autre caractère absent devient `?`.
 library;
 
 import 'dart:typed_data';
@@ -16,12 +23,14 @@ import 'dart:ui' show Rect, Size;
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 import '../domain/z_latex_rasterizer.dart';
+import 'z_pdf_drawable_text.dart';
 import 'z_pdf_export_options.dart';
 
 /// Produit les bytes PDF de [markdown].
 ///
 /// Le document commence par `%PDF-`. Un markdown vide reste un PDF d'une
-/// page. Ne lève pas pour une formule illisible.
+/// page. Ne lève ni pour une formule illisible, ni pour un caractère absent de
+/// la police.
 Future<Uint8List> buildMarkdownPdfBytes(
   String markdown, {
   String? title,
@@ -34,19 +43,20 @@ Future<Uint8List> buildMarkdownPdfBytes(
     if (opts.orientation == ZPdfOrientation.landscape) {
       document.pageSettings.orientation = PdfPageOrientation.landscape;
     }
-    final PdfFont font = _font(opts, 11, bold: false);
-    final PdfFont strong = _font(opts, 11, bold: true);
+    final ZPdfDocumentFonts fonts = ZPdfDocumentFonts(opts.fontBytes);
+    final PdfFont font = fonts.of(11);
+    final PdfFont strong = fonts.of(11, style: PdfFontStyle.bold);
     PdfPage page = document.pages.add();
     double y = 0;
     final String heading = title ?? opts.title ?? '';
     if (heading.isNotEmpty) {
-      y = _drawLine(page, strong, heading, y, rtl: opts.rightToLeft);
+      y = _drawLine(page, fonts, strong, heading, y, rtl: opts.rightToLeft);
     }
     final String visible = _visibleText(markdown);
     final List<String> lines = visible.split('\n');
     for (final String line in lines) {
       if (line.trim().startsWith('|') && line.contains('|')) {
-        y = _drawLine(page, font, _tableRow(line), y, rtl: opts.rightToLeft);
+        y = _drawLine(page, fonts, font, _tableRow(line), y, rtl: opts.rightToLeft);
         continue;
       }
       final String shown = _projected(line);
@@ -78,7 +88,7 @@ Future<Uint8List> buildMarkdownPdfBytes(
         }
         final _Placed placed = _ensure(document, page, y, face.height);
         page = placed.page;
-        y = _drawLine(page, face, run.text, placed.y, rtl: opts.rightToLeft);
+        y = _drawLine(page, fonts, face, run.text, placed.y, rtl: opts.rightToLeft);
       }
     }
     return Uint8List.fromList(document.saveSync());
@@ -153,6 +163,7 @@ _Placed _ensure(PdfDocument document, PdfPage page, double y, double height) {
 
 double _drawLine(
   PdfPage page,
+  ZPdfDocumentFonts fonts,
   PdfFont font,
   String text,
   double y, {
@@ -160,7 +171,7 @@ double _drawLine(
 }) {
   final Size size = page.getClientSize();
   page.graphics.drawString(
-    text,
+    fonts.drawable(font, text),
     font,
     bounds: Rect.fromLTWH(0, y, size.width, font.height + 2),
     format: PdfStringFormat(
@@ -173,33 +184,15 @@ double _drawLine(
   return y + font.height + 2;
 }
 
-PdfFont _font(ZPdfExportOptions opts, double size, {required bool bold}) {
-  final Uint8List? bytes = opts.fontBytes;
-  if (bytes != null && bytes.isNotEmpty) {
-    try {
-      return PdfTrueTypeFont(
-        bytes,
-        size,
-        style: bold ? PdfFontStyle.bold : PdfFontStyle.regular,
-      );
-    } catch (_) {
-      // Police illisible : Helvetica, le document reste produit.
-    }
-  }
-  return PdfStandardFont(
-    PdfFontFamily.helvetica,
-    size,
-    style: bold ? PdfFontStyle.bold : PdfFontStyle.regular,
-  );
-}
-
 /// Titres, puces et emphase : le texte visible, sans la marque markdown.
 String _projected(String line) {
   String text = line.trimLeft();
   text = text.replaceFirst(RegExp(r'^#{1,6}\s+'), '');
   text = text.replaceFirst(RegExp(r'^[-*]\s+'), '• ');
-  text = text.replaceAll(RegExp(r'\*\*([^*]+)\*\*'), r'$1');
-  text = text.replaceAll(RegExp(r'\*([^*]+)\*'), r'$1');
+  // `replaceAll` n'interprète pas `$1` : il l'imprimerait à la place du texte.
+  String inner(Match match) => match.group(1)!;
+  text = text.replaceAllMapped(RegExp(r'\*\*([^*]+)\*\*'), inner);
+  text = text.replaceAllMapped(RegExp(r'\*([^*]+)\*'), inner);
   return text;
 }
 

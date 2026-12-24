@@ -1,5 +1,6 @@
 /// `ZIntlNumberDisplayFormatter` — implémentation **`intl`** du port
-/// [ZNumberDisplayFormatter] de `zcrud_core`.
+/// [ZNumberDisplayFormatter] de `zcrud_core`, précision imposée comprise
+/// ([ZFixedNumberDisplayFormatter]).
 ///
 /// Groupe les milliers et choisit le séparateur décimal **selon la locale** :
 /// `1500000.5` s'affiche `1 500 000,5` en français, `1,500,000.5` en anglais,
@@ -29,6 +30,12 @@
 /// [ZIntlNumberDisplayFormatter.minimumFractionDigits] et
 /// [ZIntlNumberDisplayFormatter.maximumFractionDigits] la fixent.
 ///
+/// Une précision **imposée par la déclaration affichée** — les décimales d'un
+/// montant, `ZCurrencyFormat.decimalDigits` — l'emporte sur celle de
+/// l'instance, dans les deux sens et zéros de fin compris : à quatre décimales,
+/// `1234.56789` s'affiche `1 234,5679` en français et `1,234.5679` en anglais
+/// ([ZIntlNumberDisplayFormatter.formatFixed]).
+///
 /// Une valeur négative qui s'arrondit à zéro à cette précision (`-0.0001`, et
 /// `-0.0` lui-même) s'affiche comme zéro, sans signe.
 ///
@@ -42,7 +49,8 @@
 /// - une valeur flottante de valeur absolue **supérieure ou égale à 2⁶³** :
 ///   `intl` ne la rend pas exactement (il la plafonne et affiche un autre
 ///   nombre) ;
-/// - une étiquette de locale que `intl` ne connaît pas (`'zz'`, `''`).
+/// - une étiquette de locale que `intl` ne connaît pas (`'zz'`, `''`) ;
+/// - une précision imposée hors de 0 à 15 décimales.
 ///
 /// Il ne lève jamais. Les valeurs `null` et non numériques ne l'atteignent pas
 /// : le socle (`zNumberDisplayTextOf`) les rend brutes avant tout appel, et
@@ -99,7 +107,8 @@ String _keyOf(String locale, int? minimum, int? maximum) =>
 /// **`const`-constructible** : l'hôte l'injecte en `const` dans `ZcrudScope`,
 /// jamais reconstruite dans un `build`. Voir la documentation de bibliothèque
 /// pour la précision, le repli et le coût.
-class ZIntlNumberDisplayFormatter implements ZNumberDisplayFormatter {
+class ZIntlNumberDisplayFormatter
+    implements ZNumberDisplayFormatter, ZFixedNumberDisplayFormatter {
   /// Crée un formateur.
   ///
   /// [minimumFractionDigits] / [maximumFractionDigits] fixent la précision ;
@@ -140,11 +149,47 @@ class ZIntlNumberDisplayFormatter implements ZNumberDisplayFormatter {
   final int? maximumFractionDigits;
 
   @override
-  String? format(num value, {String? localeTag}) {
+  String? format(num value, {String? localeTag}) => _render(
+        value,
+        localeTag: localeTag,
+        minimum: minimumFractionDigits,
+        maximum: maximumFractionDigits,
+      );
+
+  /// Rend [value] groupé et localisé avec exactement [fractionDigits]
+  /// décimales, quelle que soit la précision de l'instance.
+  ///
+  /// `null` dans les mêmes cas que [format], et pour un [fractionDigits] hors
+  /// de 0 à 15.
+  @override
+  String? formatFixed(
+    num value, {
+    required int fractionDigits,
+    String? localeTag,
+  }) {
+    if (fractionDigits < 0 || fractionDigits > _maxFractionDigits) return null;
+    return _render(
+      value,
+      localeTag: localeTag,
+      minimum: fractionDigits,
+      maximum: fractionDigits,
+    );
+  }
+
+  static String? _render(
+    num value, {
+    required String? localeTag,
+    required int? minimum,
+    required int? maximum,
+  }) {
     if (!value.isFinite) return null;
     if (value.abs() >= _exactMagnitudeLimit) return null;
     try {
-      final formatter = _formatFor(localeTag ?? Intl.getCurrentLocale());
+      final formatter = _formatFor(
+        localeTag ?? Intl.getCurrentLocale(),
+        minimum,
+        maximum,
+      );
       if (formatter == null) return null;
       final out = formatter.format(value);
       if (value.isNegative) {
@@ -161,20 +206,19 @@ class ZIntlNumberDisplayFormatter implements ZNumberDisplayFormatter {
     }
   }
 
-  /// Le `NumberFormat` mémoïsé de [locale] à la précision de cette instance,
-  /// ou `null` si `intl` ne connaît pas [locale].
-  NumberFormat? _formatFor(String locale) {
-    final key = _keyOf(locale, minimumFractionDigits, maximumFractionDigits);
+  /// Le `NumberFormat` mémoïsé de [locale] entre [minimum] et [maximum]
+  /// décimales, ou `null` si `intl` ne connaît pas [locale].
+  static NumberFormat? _formatFor(String locale, int? minimum, int? maximum) {
+    final key = _keyOf(locale, minimum, maximum);
     if (_formats.containsKey(key)) return _formats[key];
     _creations++;
     NumberFormat? formatter;
     try {
       formatter = NumberFormat.decimalPattern(locale);
       // Le maximum d'abord : chaque mutateur d'`intl` réajuste l'autre borne,
-      // et les assertions du constructeur garantissent minimum ≤ maximum.
-      final maximum = maximumFractionDigits;
+      // et l'appelant garantit minimum ≤ maximum (assertions du constructeur,
+      // ou bornes égales).
       if (maximum != null) formatter.maximumFractionDigits = maximum;
-      final minimum = minimumFractionDigits;
       if (minimum != null) formatter.minimumFractionDigits = minimum;
     } catch (_) {
       // Étiquette inconnue (`'zz'`, `''`) : `intl` lève `ArgumentError`.
@@ -183,6 +227,21 @@ class ZIntlNumberDisplayFormatter implements ZNumberDisplayFormatter {
     if (_formats.length >= _cacheCap) _formats.clear();
     return _formats[key] = formatter;
   }
+
+  /// Égalité de **valeur** : deux formateurs de même précision rendent les
+  /// mêmes textes et sont interchangeables. Une instance recréée à chaque
+  /// `build` ne se présente donc pas comme un changement de format.
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ZIntlNumberDisplayFormatter &&
+          other.runtimeType == runtimeType &&
+          other.minimumFractionDigits == minimumFractionDigits &&
+          other.maximumFractionDigits == maximumFractionDigits;
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, minimumFractionDigits, maximumFractionDigits);
 }
 
 /// Nombre de constructions de `NumberFormat` tentées depuis le dernier

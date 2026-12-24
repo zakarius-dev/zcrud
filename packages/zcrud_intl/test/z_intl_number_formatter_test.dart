@@ -12,7 +12,9 @@
 // `'zz'` et `''` lèvent `ArgumentError`.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show Intl;
-import 'package:zcrud_core/domain.dart' show zNumberDisplayTextOf;
+import 'package:zcrud_core/domain.dart'
+    show zFixedNumberDisplayTextOf, zNumberDisplayTextOf;
+import 'package:zcrud_core/zcrud_core.dart' show ZCurrencyFormat;
 import 'package:zcrud_intl/src/presentation/z_intl_number_formatter.dart'
     show
         zDebugIntlNumberFormatterCreations,
@@ -23,6 +25,10 @@ const _formatter = ZIntlNumberDisplayFormatter();
 
 String? _fr(num value) => _formatter.format(value, localeTag: 'fr');
 String? _en(num value) => _formatter.format(value, localeTag: 'en');
+
+/// [text] avec un blanc ordinaire pour séparateur, quel que soit celui des
+/// données de locale.
+String _plain(String text) => text.replaceAll(RegExp(r'\s'), ' ');
 
 void main() {
   setUp(zDebugResetIntlNumberFormatterCache);
@@ -196,6 +202,72 @@ void main() {
     });
   });
 
+  // Sans la capacité de précision imposée, le port garde ses trois décimales :
+  // le socle voit la perte et retombe sur le montant BRUT (`1234.5679`), exact
+  // mais sans groupement ni séparateur de la locale.
+  group('décimales déclarées', () {
+    String fixed(
+      num value,
+      int digits, {
+      String locale = 'fr',
+      ZIntlNumberDisplayFormatter formatter = _formatter,
+    }) =>
+        _plain(zFixedNumberDisplayTextOf(
+          formatter,
+          value,
+          fractionDigits: digits,
+          localeTag: locale,
+        ));
+
+    test('quatre décimales : groupées et localisées, en fr et en en', () {
+      expect(fixed(1234.56789, 4), '1 234,5679');
+      expect(fixed(1234.56789, 4, locale: 'en'), '1,234.5679');
+    });
+
+    test('zéros de fin compris, y compris sur un entier', () {
+      expect(fixed(1500.5, 2), '1 500,50');
+      expect(fixed(1500000, 2, locale: 'en'), '1,500,000.00');
+      expect(fixed(1234.5, 0, locale: 'en'), '1,235');
+    });
+
+    test('la déclaration l\'emporte sur la précision de l\'instance', () {
+      const two = ZIntlNumberDisplayFormatter(
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      );
+      expect(fixed(1234.56789, 4, formatter: two), '1 234,5679');
+      expect(fixed(1234.56789, 0, formatter: two), '1 235');
+    });
+
+    test('un négatif arrondi à zéro perd son signe', () {
+      expect(fixed(-0.00001, 4), '0,0000');
+      expect(fixed(-1234.56789, 4, locale: 'en'), '-1,234.5679');
+    });
+
+    test('décline ce qu\'il ne sait pas rendre exactement', () {
+      String? of(num v, int d, [String l = 'fr']) =>
+          _formatter.formatFixed(v, fractionDigits: d, localeTag: l);
+      expect(of(1.5, 15), isNotNull);
+      expect(of(1.5, 16), isNull);
+      expect(of(1.5, -1), isNull);
+      expect(of(double.nan, 2), isNull);
+      expect(of(1e19, 2), isNull);
+      expect(of(1.5, 2, 'zz'), isNull);
+    });
+
+    test('par une colonne de montants : `ZCurrencyFormat.decimalDigits`', () {
+      const currency = ZCurrencyFormat(fallbackCode: 'XOF', decimalDigits: 4);
+      String text(String locale) => _plain(currency.textFor(
+            1234.56789,
+            const <String, Object?>{},
+            numberFormatter: _formatter,
+            localeTag: locale,
+          ));
+      expect(text('fr'), '1 234,5679 XOF');
+      expect(text('en'), '1,234.5679 XOF');
+    });
+  });
+
   group('mémoïsation', () {
     test('un format par (locale, précision) : deux appels de même locale ne '
         'construisent qu\'un format', () {
@@ -216,6 +288,29 @@ void main() {
       _formatter.format(1, localeTag: 'zz');
       _formatter.format(2, localeTag: 'zz');
       expect(zDebugIntlNumberFormatterCreations, 4);
+    });
+  });
+
+  group('égalité de valeur', () {
+    // Instances non `const` : deux `const` identiques seraient la MÊME.
+    ZIntlNumberDisplayFormatter of(int? minimum, int? maximum) =>
+        ZIntlNumberDisplayFormatter(
+          minimumFractionDigits: minimum,
+          maximumFractionDigits: maximum,
+        );
+
+    test('même précision : égaux, même hashCode, sans être la même instance',
+        () {
+      expect(identical(of(2, 4), of(2, 4)), isFalse);
+      expect(of(2, 4), of(2, 4));
+      expect(of(2, 4).hashCode, of(2, 4).hashCode);
+      expect(of(null, null), const ZIntlNumberDisplayFormatter());
+    });
+
+    test('une borne différente les distingue', () {
+      expect(of(2, 4), isNot(of(1, 4)));
+      expect(of(2, 4), isNot(of(2, 3)));
+      expect(of(2, null), isNot(of(null, null)));
     });
   });
 }
