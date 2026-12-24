@@ -685,4 +685,6 @@ Deux rouges de DODLP ont leur geste dans sa section (`dodlp_z_acl_test`, `agent_
 
 ## Versions
 
-Les 42 paquets et leurs contraintes internes passent à `4.0.0`. La recette `docs/private-git-consumption.md` épingle `v4.0.0`, copies tierces comprises ; son exemple et son tableau sont calculés sur les `pubspec.yaml` et gardés par `melos run verify`. Une copie tierce porte sa version d'origine, suivie de `+zcrud.1`. Les outils de `tool/` restent en `0.0.1`. Pas de publication pub.dev, pas de site, aucun dépôt hôte modifié.
+Les 42 paquets et leurs contraintes internes passent à `4.0.0`. La recette `docs/private-git-consumption.md` épingle `v4.0.0`, copies tierces comprises ; son exemple et son tableau sont calculés sur les `pubspec.yaml` et gardés par `melos run verify`. Une copie tierce porte sa version d'origine, suivie de `+zcrud.1`. Les outils de `tool/` restent en `0.0.1`. Pas de publication pub.dev, aucun dépôt hôte modifié.
+
+Le [site](https://zakarius-dev.github.io/zcrud/) est publié avec cette version : pages relues contre le code, exemples compilés, référence d'API régénérée. Les versions précédentes y restent consultables.

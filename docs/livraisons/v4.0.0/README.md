@@ -13,12 +13,14 @@ Archive. Le document à lire est `docs/handoff-v4.0.0.md` ; ces notes disent com
 2. Essais sur des copies des applications hôtes : DLCFTI, DODLP et lex_douane migrés et analysés ; suites de DODLP et de lex_douane jouées. IFFD : dépendances résolues seulement.
 3. Vérification complète : chiffres dans le handoff.
 4. Versions, recette, CHANGELOG, documentation périmée.
+5. Refus de la saisie impossible à écrire, relu à son tour ; site relu contre le code ; vérification rejouée.
 
 Reste après la publication : la refonte de performance (WebAssembly, chargement différé sur le web), mesures d'abord.
 
 ## Décisions du product owner
 - Changements visibles d'office en v4.0.0 ; ne pas ménager les hôtes, qui s'aligneront après.
 - Nouveau Material dans la v4.0.0 ; copies corrigées dans ce dépôt ; voile des dialogues à 32 %.
+- Saisie impossible à écrire : refusée, avant la publication. Le site se met à jour et se publie avec la v4.0.0.
 - Pas de Codex : les sous-agents de la session. Aucune ligne d'attribution à un outil d'IA dans les commits.
 
 ## Environnement
