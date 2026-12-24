@@ -59,8 +59,14 @@ Widget wrapForTestWithRegistry(
 /// derniers (un champ hors viewport n'est jamais monté — le test reste VERT en
 /// ayant cessé d'observer). Le nouveau plancher couvre le formulaire le plus
 /// long avec de la marge.
+///
+/// Un pixel physique par pixel logique : la hauteur LOGIQUE, seule à décider des
+/// champs construits, est inchangée, mais la surface réelle est trois fois plus
+/// petite. `material_ui` fige la page en image pendant une transition ; à la
+/// densité 3 du banc (3600 × 22500), cette image dépassait la taille maximale
+/// d'un bitmap et la navigation levait.
 void useTallSurface(WidgetTester tester, {double height = 7500}) {
-  tester.view.physicalSize = Size(1200 * tester.view.devicePixelRatio,
-      height * tester.view.devicePixelRatio);
-  addTearDown(tester.view.resetPhysicalSize);
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = Size(1200, height);
+  addTearDown(tester.view.reset);
 }
