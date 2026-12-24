@@ -1,4 +1,9 @@
-// Fichier produit par gen.py (sonde).
+// Conversion d'un thème de `material_ui` vers l'ancien Material, champ par champ.
+// Généré contre `material_ui` 1.14.0 et Flutter 3.50.4. Employé par
+// `pont_ancien_material.dart` ; voir le README du dossier.
+//
+// Ne passent pas : les formes sur mesure de `Slider`, une `InputBorder` ou une
+// `splashFactory` maison, et vos `ThemeExtension`.
 // ignore_for_file: deprecated_member_use, unused_element
 import 'package:flutter/material.dart' as legacy;
 import 'package:material_ui/material_ui.dart' as modern;
