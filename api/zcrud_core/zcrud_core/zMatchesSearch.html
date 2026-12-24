@@ -60,6 +60,8 @@
 <li><span class="parameter" id="zMatchesSearch-param-schema"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">schema</span>, </span></li>
 <li><span class="parameter" id="zMatchesSearch-param-scope"><span class="type-annotation"><a href="../zcrud_core/ZSearchScope.html">ZSearchScope</a></span> <span class="parameter-name">scope</span> = <span class="default-value">ZSearchScope.searchableFields</span>, </span></li>
 <li><span class="parameter" id="zMatchesSearch-param-folding"><span class="type-annotation"><a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding</a></span> <span class="parameter-name">folding</span> = <span class="default-value">ZSearchFolding.diacritics</span>, </span></li>
+<li><span class="parameter" id="zMatchesSearch-param-subject"><span class="type-annotation"><a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject</a></span> <span class="parameter-name">subject</span> = <span class="default-value">ZSearchSubject.rawValue</span>, </span></li>
+<li><span class="parameter" id="zMatchesSearch-param-displayText"><span class="type-annotation"><a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a>?</span> <span class="parameter-name">displayText</span>, </span></li>
 </ol>})
 
         
@@ -79,6 +81,18 @@ consulte <strong>toutes</strong> les colonnes du <code>schema</code>.</p>
 <p><code>folding</code> choisit la normalisation appliquée <strong>des deux côtés</strong> (terme et
 valeur) : <a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacritics</a> par défaut,
 <a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacriticsAndSpaces</a> pour ignorer aussi les blancs.</p>
+<p><code>subject</code> choisit le texte comparé : <a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject.rawValue</a> (défaut) la
+valeur coercée décrite plus haut ; <a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject.displayedText</a> le texte
+que <code>displayText</code> rend pour le champ — « oui » trouve alors une cellule
+<code>true</code> affichée « Oui », et un choix se trouve par son libellé. Le domaine
+reste le <code>schema</code> : une colonne masquée y est cherchée comme les autres.</p>
+<p>Sans <code>displayText</code>, ou pour une cellule dont <code>displayText</code> lève, la valeur
+brute est comparée (AD-10) : la recherche ne lève jamais.</p>
+<p>Sur le texte affiché, <strong>tout blanc Unicode vaut l'espace du clavier</strong>, des
+deux côtés : un nombre que son port groupe par des espaces insécables ou
+fines (« 1 500 000 ») est trouvé par « 1 500 000 » tapé au clavier. Il n'est
+trouvé par « 1500000 » que si <code>folding</code> ignore aussi les blancs. La valeur
+brute, elle, est comparée telle quelle.</p>
 </section>
 
 
@@ -91,16 +105,24 @@ valeur) : <a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacritics<
   required List&lt;ZFieldSpec&gt; schema,
   ZSearchScope scope = ZSearchScope.searchableFields,
   ZSearchFolding folding = ZSearchFolding.diacritics,
+  ZSearchSubject subject = ZSearchSubject.rawValue,
+  ZListDisplayText? displayText,
 }) {
-  final folded = zFoldDiacritics(term.trim(), folding: folding);
-  if (folded.isEmpty) return true;
+  final display = subject == ZSearchSubject.displayedText ? displayText : null;
+  final foldedTerm = zFoldDiacritics(term.trim(), folding: folding);
+  if (foldedTerm.isEmpty) return true;
+  final folded = display == null ? foldedTerm : _unifySpaces(foldedTerm);
   final all = scope == ZSearchScope.allColumns;
   for (final field in schema) {
     if (!all &amp;&amp; !field.searchable) continue;
-    final text = zFoldDiacritics(
-      _coerceText(row.cells[field.name]),
-      folding: folding,
-    );
+    final text = display == null
+        ? zFoldDiacritics(_coerceText(row.cells[field.name]), folding: folding)
+        : _unifySpaces(
+            zFoldDiacritics(
+              _displayedOrRaw(display, field, row),
+              folding: folding,
+            ),
+          );
     if (text.contains(folded)) return true;
   }
   return false;
@@ -131,7 +153,7 @@ valeur) : <a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacritics<
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

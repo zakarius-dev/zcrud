@@ -105,9 +105,10 @@ puis type, puis taille.</p>
     );
   }
 
-  _pending.value = List&lt;ZPendingAttachment&gt;.unmodifiable(
-    &lt;ZPendingAttachment&gt;[..._pending.value, candidate],
-  );
+  _pending.value = List&lt;ZPendingAttachment&gt;.unmodifiable(&lt;ZPendingAttachment&gt;[
+    ..._pending.value,
+    candidate,
+  ]);
   _lastFailure.value = null;
   return Right&lt;ZFailure, ZPendingAttachment&gt;(candidate);
 }</code></pre>
@@ -138,7 +139,7 @@ puis type, puis taille.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

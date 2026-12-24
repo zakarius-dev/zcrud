@@ -57,6 +57,7 @@
       <span class="name ">ZFlashcardTestFilters</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-questionCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">questionCount</span> = <span class="default-value">10</span>, </span></li>
 <li><span class="parameter" id="param-masteryLevels"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_flashcard/ZMasteryLevel.html">ZMasteryLevel</a></span>&gt;</span></span> <span class="parameter-name">masteryLevels</span> = <span class="default-value">const &lt;ZMasteryLevel&gt;{}</span>, </span></li>
 <li><span class="parameter" id="param-sources"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sources</span> = <span class="default-value">const &lt;String&gt;{}</span>, </span></li>
+<li><span class="parameter" id="param-sourceIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sourceIds</span> = <span class="default-value">const &lt;String&gt;{}</span>, </span></li>
 </ol>})
     </section>
     
@@ -67,7 +68,9 @@
 aléatoire (voir <a href="../../zcrud_flashcard/zDrawQuestions.html">zDrawQuestions</a>) ;</li>
 <li><code>masteryLevels</code> : seaux retenus — vide = tous (aucun filtre) ;</li>
 <li><code>sources</code> : <code>kind</code> de provenance retenus (registre ouvert, invariant
-AD-4) — vide = toutes.</li>
+AD-4) — vide = toutes ;</li>
+<li><code>sourceIds</code> : identifiants de provenance retenus — vide = tous. Si
+<code>sources</code> est aussi renseigné, les deux critères se composent en ET.</li>
 </ul>
 </section>
 
@@ -79,6 +82,7 @@ AD-4) — vide = toutes.</li>
   this.questionCount = 10,
   this.masteryLevels = const &lt;ZMasteryLevel&gt;{},
   this.sources = const &lt;String&gt;{},
+  this.sourceIds = const &lt;String&gt;{},
 });</code></pre>
 </section>
 
@@ -107,7 +111,7 @@ AD-4) — vide = toutes.</li>
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -108,25 +108,11 @@ and</li>
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
-Widget build(BuildContext context) {
-  final String data = _sanitize(html);
-  &#47;&#47; couleur de texte issue du thème injecté (repli `Theme.of`), zéro
-  &#47;&#47; couleur codée en dur ; le rendu `flutter_html` en hérite via `body`.
-  final Color onSurface = Theme.of(context).colorScheme.onSurface;
-  return Semantics(
-    container: true,
-    label: label,
-    child: Html(
-      data: data,
-      style: &lt;String, Style&gt;{
-        &#39;body&#39;: Style(
-          margin: Margins.zero,
-          color: onSurface,
-        ),
-      },
-    ),
-  );
-}</code></pre>
+Widget build(BuildContext context) =&gt; Semantics(
+      container: true,
+      label: label,
+      child: ZHtmlContent(html: html ?? &#39;&#39;),
+    );</code></pre>
 </section>
 
 
@@ -154,7 +140,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_html
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

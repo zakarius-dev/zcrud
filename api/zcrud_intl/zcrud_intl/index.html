@@ -81,6 +81,12 @@ formatage de date (<code>ZIntlDateDisplayFormatter</code>) n'est <strong>pas</st
 par ce barrel — elle vit dans <code>package:zcrud_intl/date_formatter.dart</code>
 pour qu'un hôte qui n'a besoin que des champs téléphone/pays n'ait pas à
 payer le poids des données de locale CLDR.</p>
+<p><strong>Formatage des nombres</strong> : <a href="../zcrud_intl/ZIntlNumberDisplayFormatter-class.html">ZIntlNumberDisplayFormatter</a>, implémentation
+<code>intl</code> du port d'affichage des nombres de <code>zcrud_core</code> (groupement des
+milliers et séparateur décimal selon la locale), est exportée ici. Elle
+s'injecte en une ligne à la racine de l'hôte :
+<code>ZcrudScope(numberDisplayFormatter: const ZIntlNumberDisplayFormatter())</code>.
+Sa signature ne porte aucun type <code>intl</code>.</p>
 <p>API publique = ce barrel ; implémentation sous <code>lib/src/</code>.</p>
 </section>
 
@@ -171,6 +177,14 @@ optionnels.
   Config additive <code>const</code> des champs intl (invariant AD-4). Vit dans
 <code>zcrud_intl</code> ; aucune modification du cœur. Tous les défauts sont
 neutres/surchargeables (invariant AD-12).
+</dd>
+
+          <dt id="ZIntlNumberDisplayFormatter">
+  <span class="name "><a href="../zcrud_intl/ZIntlNumberDisplayFormatter-class.html">ZIntlNumberDisplayFormatter</a></span> 
+
+</dt>
+<dd>
+  Implémentation <code>intl</code> du port d'affichage des nombres.
 </dd>
 
           <dt id="ZMoney">
@@ -458,7 +472,7 @@ seule lecture d'asset.
 <footer>
   <span class="no-break">
     zcrud_intl
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

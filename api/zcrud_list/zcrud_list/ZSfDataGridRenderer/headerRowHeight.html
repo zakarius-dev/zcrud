@@ -63,10 +63,12 @@
       
 <section class="desc markdown">
   <p>Hauteur de la ligne d'en-tête. Défaut <code>_kMinRowHeight</code> (48 dp, invariant
-AD-13) : valeur strictement inchangée par rapport au rendu historique.
-L'en-tête n'étant pas une cible tactile dans ce renderer (aucun tri par
-tap câblé), l'appelant reste libre d'y descendre sous 48 dp sous sa
-propre responsabilité.</p>
+AD-13).</p>
+<p>Quand le tri d'en-tête est offert (<code>ZListInteraction.onSortChanged</code>),
+l'en-tête est une cible tactile : une valeur inférieure à 48 dp est
+relevée à 48 dp. Sans tri offert, l'en-tête n'est pas actionnable et la
+valeur est appliquée telle quelle — l'appelant peut y descendre sous
+48 dp sous sa propre responsabilité.</p>
 </section>
 
       
@@ -101,7 +103,7 @@ propre responsabilité.</p>
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

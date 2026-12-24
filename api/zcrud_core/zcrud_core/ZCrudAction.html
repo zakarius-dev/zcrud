@@ -60,8 +60,12 @@
     
 <section class="desc markdown">
   <p>Action CRUD soumise à autorisation. Valeurs en <strong>camelCase</strong> (canonique §5).</p>
+<p>Ce vocabulaire n'est <strong>pas clos</strong> : une application gouverne ses propres
+gestes par des clés ouvertes (<a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a> libre + <a href="../zcrud_core/ZKeyedAcl-class.html">ZKeyedAcl</a>), décidées
+fail-closed par <a href="../zcrud_core/ZAclActionKey/canAction.html">ZAclActionKey.canAction</a>. L'enum reste le chemin typé des
+verbes canoniques.</p>
 <p><strong>Ordre ADDITIF, jamais réordonné/renommé</strong> : les actions étendues
-(<code>copy</code>…<code>history</code>) sont ajoutées <strong>après</strong> les cinq actions historiques
+(<code>copy</code>…<code>move</code>) sont ajoutées <strong>après</strong> les cinq actions historiques
 (<code>view</code>/<code>create</code>/<code>update</code>/<code>delete</code>/<code>restore</code>) pour couvrir des besoins
 applicatifs plus riches (dupliquer, archiver, publier, vider, valider,
 consulter l'historique) tout en gardant une rétro-compatibilité stricte.</p>
@@ -235,6 +239,18 @@ branche <code>default</code> défensive (AD-10).</p>
 </dt>
 <dd>
   <p>Consulter l'historique d'une entité.</p>
+  
+
+</dd>
+
+            <dt id="move" class="constant">
+    <span class="name ">move</span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZCrudAction.html">ZCrudAction</a></span>
+  
+
+</dt>
+<dd>
+  <p>Déplacer une entité d'un conteneur à un autre (dossier, classeur…).</p>
   
 
 </dd>
@@ -418,7 +434,7 @@ branche <code>default</code> défensive (AD-10).</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

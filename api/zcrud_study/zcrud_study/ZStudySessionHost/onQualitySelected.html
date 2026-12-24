@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the onQualitySelected property from the ZStudySessionHost class, for the Dart programming language.">
+  <title>onQualitySelected property - ZStudySessionHost class - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/">zcrud_study.dart</a></li>
+    <li><a href="../../zcrud_study/ZStudySessionHost-class.html">ZStudySessionHost</a></li>
+    <li class="self-crumb">onQualitySelected property</li>
+  </ol>
+  <div class="self-name">onQualitySelected</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_study&#47;ZStudySessionHost-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">onQualitySelected</span> property 
+</h1></div>
+
+    
+      <section class="multi-line-signature">
+        
+        <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?
+        <span class="name ">onQualitySelected</span>
+        <div class="features"><span class="feature">final</span></div>
+
+      </section>
+      
+<section class="desc markdown">
+  <p>Voie de <strong>notation manuelle</strong> de la surface de saisie par défaut.</p>
+<p><code>null</code> (défaut) : la rangée de crans de notation est <strong>absente de
+l'arbre</strong> (AD-4) — jamais grisée, jamais rendue inerte. C'est le seul
+état qui monte cette rangée : sans elle, <a href="../../zcrud_study/ZStudySessionHost/qualityLabelKeyFor.html">qualityLabelKeyFor</a>,
+<a href="../../zcrud_study/ZStudySessionHost/qualityColorKeyFor.html">qualityColorKeyFor</a>, <a href="../../zcrud_study/ZStudySessionHost/qualityPreviewLabelFor.html">qualityPreviewLabelFor</a> et <a href="../../zcrud_study/ZStudySessionHost/qualityEmphasis.html">qualityEmphasis</a>
+n'ont rien à peindre.</p>
+<h2 id="ce-que-taper-un-palier-fait--le-contrat-de-notation">Ce que taper un palier fait — le contrat de notation</h2>
+<table>
+<thead>
+<tr>
+<th>Moment du geste</th>
+<th>Qui note</th>
+<th>Ce que fait ce rappel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>avant</strong> la réponse (rangée montée d'emblée, cf. <a href="../../zcrud_study/ZStudySessionHost/answerGradingVisibility.html">answerGradingVisibility</a>)</td>
+<td>le palier tapé</td>
+<td>il notifie, <strong>et</strong> la carte est notée puis quitte le devant</td>
+</tr>
+<tr>
+<td><strong>après</strong> la réponse</td>
+<td>la soumission</td>
+<td>il ne fait que notifier — la note est déjà partie</td>
+</tr>
+</tbody>
+</table>
+<p>Une présentation de carte produit donc <strong>exactement une</strong> écriture de
+révision (invariant AD-33), quel que soit le geste qui l'a déclenchée :
+taper un second palier n'en écrit pas une deuxième, et soumettre après
+avoir tapé non plus.</p>
+<p>Ce rappel est appelé à <strong>chaque</strong> cran tapé, avant toute décision
+d'écriture : il rapporte le geste, jamais la note retenue.</p>
+<p>La retenue après notation (<a href="../../zcrud_study/ZStudySessionHost/postSubmitPolicy.html">postSubmitPolicy</a>) s'applique à l'identique :
+en mode d'apprentissage, la carte notée à la main reste affichée le temps
+que sa réponse soit lue, et part à la continuation.</p>
+</section>
+
+      
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">final ValueChanged&lt;int&gt;? onQualitySelected;</code></pre>
+</section>
+
+
+    
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/ZStudySessionHost-class.html">ZStudySessionHost</a></li>
+    <li class="self-crumb">onQualitySelected property</li>
+</ol>
+
+  <h5>ZStudySessionHost class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

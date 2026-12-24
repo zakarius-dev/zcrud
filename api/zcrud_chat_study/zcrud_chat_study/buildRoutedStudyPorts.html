@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the buildRoutedStudyPorts function from the zcrud_chat_study library, for the Dart programming language.">
+  <title>buildRoutedStudyPorts function - zcrud_chat_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_chat_study</a></li>
+    <li><a href="../zcrud_chat_study/">zcrud_chat_study.dart</a></li>
+    <li class="self-crumb">buildRoutedStudyPorts function</li>
+  </ol>
+  <div class="self-name">buildRoutedStudyPorts</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_chat_study&#47;zcrud_chat_study-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">buildRoutedStudyPorts</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="../zcrud_chat_study/ZRoutedStudyPorts-class.html">ZRoutedStudyPorts</a></span>
+<span class="name ">buildRoutedStudyPorts</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="buildRoutedStudyPorts-param-catalog"><span>required</span> <span class="type-annotation">ZChatRouteCatalogPort</span> <span class="parameter-name">catalog</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-routerId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">routerId</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-taskKeys"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat_study/ZRoutedStudyTaskKeys-class.html">ZRoutedStudyTaskKeys</a></span> <span class="parameter-name">taskKeys</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-gate"><span class="type-annotation">ZChatRouteGate</span> <span class="parameter-name">gate</span> = <span class="default-value">const ZDenyAllChatRouteGate()</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-mindmapHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZMindmapGenerationPort</span>&gt;</span></span> <span class="parameter-name">mindmapHandlers</span> = <span class="default-value">const &lt;String, ZMindmapGenerationPort&gt;{}</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-mindmapFallback"><span class="type-annotation">ZMindmapGenerationPort?</span> <span class="parameter-name">mindmapFallback</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-noteSummaryHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZNoteSummaryPort</span>&gt;</span></span> <span class="parameter-name">noteSummaryHandlers</span> = <span class="default-value">const &lt;String, ZNoteSummaryPort&gt;{}</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-noteSummaryFallback"><span class="type-annotation">ZNoteSummaryPort?</span> <span class="parameter-name">noteSummaryFallback</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-explanationHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZAiExplanationPort</span>&gt;</span></span> <span class="parameter-name">explanationHandlers</span> = <span class="default-value">const &lt;String, ZAiExplanationPort&gt;{}</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-explanationFallback"><span class="type-annotation">ZAiExplanationPort?</span> <span class="parameter-name">explanationFallback</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-explanationStreamHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZAiExplanationStreamPort</span>&gt;</span></span> <span class="parameter-name">explanationStreamHandlers</span> = <span class="default-value">const &lt;String, ZAiExplanationStreamPort&gt;{}</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-explanationStreamFallback"><span class="type-annotation">ZAiExplanationStreamPort?</span> <span class="parameter-name">explanationStreamFallback</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-podcastHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZPodcastGenerationPort</span>&gt;</span></span> <span class="parameter-name">podcastHandlers</span> = <span class="default-value">const &lt;String, ZPodcastGenerationPort&gt;{}</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-podcastFallback"><span class="type-annotation">ZPodcastGenerationPort?</span> <span class="parameter-name">podcastFallback</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-flashcardHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZFlashcardGenerationPort</span>&gt;</span></span> <span class="parameter-name">flashcardHandlers</span> = <span class="default-value">const &lt;String, ZFlashcardGenerationPort&gt;{}</span>, </span></li>
+<li><span class="parameter" id="buildRoutedStudyPorts-param-flashcardFallback"><span class="type-annotation">ZFlashcardGenerationPort?</span> <span class="parameter-name">flashcardFallback</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Câble les six ports d'étude sur <code>catalog</code> et <code>routerId</code> en une expression.</p>
+<p><code>gate</code> refuse tout par défaut : une route gouvernée doit être ouverte
+explicitement. Chaque famille reçoit son annuaire de ports (<code>…Handlers</code>,
+vide par défaut) et son repli optionnel (<code>…Fallback</code>, <code>null</code> par défaut).</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">ZRoutedStudyPorts buildRoutedStudyPorts({
+  required ZChatRouteCatalogPort catalog,
+  required String routerId,
+  required ZRoutedStudyTaskKeys taskKeys,
+  ZChatRouteGate gate = const ZDenyAllChatRouteGate(),
+  Map&lt;String, ZMindmapGenerationPort&gt; mindmapHandlers =
+      const &lt;String, ZMindmapGenerationPort&gt;{},
+  ZMindmapGenerationPort? mindmapFallback,
+  Map&lt;String, ZNoteSummaryPort&gt; noteSummaryHandlers =
+      const &lt;String, ZNoteSummaryPort&gt;{},
+  ZNoteSummaryPort? noteSummaryFallback,
+  Map&lt;String, ZAiExplanationPort&gt; explanationHandlers =
+      const &lt;String, ZAiExplanationPort&gt;{},
+  ZAiExplanationPort? explanationFallback,
+  Map&lt;String, ZAiExplanationStreamPort&gt; explanationStreamHandlers =
+      const &lt;String, ZAiExplanationStreamPort&gt;{},
+  ZAiExplanationStreamPort? explanationStreamFallback,
+  Map&lt;String, ZPodcastGenerationPort&gt; podcastHandlers =
+      const &lt;String, ZPodcastGenerationPort&gt;{},
+  ZPodcastGenerationPort? podcastFallback,
+  Map&lt;String, ZFlashcardGenerationPort&gt; flashcardHandlers =
+      const &lt;String, ZFlashcardGenerationPort&gt;{},
+  ZFlashcardGenerationPort? flashcardFallback,
+}) =&gt; ZRoutedStudyPorts(
+  mindmap: ZChatRoutedMindmapGenerationPort(
+    catalog: catalog,
+    routerId: routerId,
+    gate: gate,
+    handlers: mindmapHandlers,
+    fallback: mindmapFallback,
+    taskKey: taskKeys.mindmap,
+  ),
+  noteSummary: ZChatRoutedNoteSummaryPort(
+    catalog: catalog,
+    routerId: routerId,
+    gate: gate,
+    handlers: noteSummaryHandlers,
+    fallback: noteSummaryFallback,
+    taskKey: taskKeys.noteSummary,
+  ),
+  explanation: ZChatRoutedAiExplanationPort(
+    catalog: catalog,
+    routerId: routerId,
+    gate: gate,
+    handlers: explanationHandlers,
+    fallback: explanationFallback,
+    taskKey: taskKeys.explanation,
+  ),
+  explanationStream: ZChatRoutedAiExplanationStreamPort(
+    catalog: catalog,
+    routerId: routerId,
+    gate: gate,
+    handlers: explanationStreamHandlers,
+    fallback: explanationStreamFallback,
+    taskKey: taskKeys.explanationStream,
+  ),
+  podcast: ZChatRoutedPodcastGenerationPort(
+    catalog: catalog,
+    routerId: routerId,
+    gate: gate,
+    handlers: podcastHandlers,
+    fallback: podcastFallback,
+    taskKey: taskKeys.podcast,
+  ),
+  flashcards: ZChatRoutedFlashcardGenerationPort(
+    catalog: catalog,
+    routerId: routerId,
+    gate: gate,
+    handlers: flashcardHandlers,
+    fallback: flashcardFallback,
+    taskKey: taskKeys.flashcards,
+  ),
+);</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_chat_study</a></li>
+    <li><a href="../zcrud_chat_study/">zcrud_chat_study</a></li>
+    <li class="self-crumb">buildRoutedStudyPorts function</li>
+</ol>
+
+    <h5>zcrud_chat_study library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_chat_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

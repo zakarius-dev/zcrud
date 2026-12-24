@@ -54,11 +54,13 @@
 
     <section class="multi-line-signature">
       
-      <span class="name ">ZChatArtifactGenerationRequest</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-messageId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">messageId</span>, </span></li>
+      <span class="name ">ZChatArtifactGenerationRequest</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-messageId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">messageId</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
+<li><span class="parameter" id="param-scopeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">scopeId</span>, </span></li>
 <li><span class="parameter" id="param-artifactKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">artifactKey</span>, </span></li>
 <li><span class="parameter" id="param-notes"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">notes</span>, </span></li>
 <li><span class="parameter" id="param-subject"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">subject</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
 <li><span class="parameter" id="param-subjectRequired"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">subjectRequired</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-allowEmptyNotes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowEmptyNotes</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-style"><span class="type-annotation"><a href="../../zcrud_chat_kernel/ZChatGenerationStyle-class.html">ZChatGenerationStyle</a>?</span> <span class="parameter-name">style</span>, </span></li>
 <li><span class="parameter" id="param-conversationId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">conversationId</span>, </span></li>
 <li><span class="parameter" id="param-languageTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">languageTag</span>, </span></li>
@@ -78,11 +80,13 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">ZChatArtifactGenerationRequest({
-  required this.messageId,
+  this.messageId = &#39;&#39;,
+  this.scopeId,
   required this.artifactKey,
   required this.notes,
   this.subject = &#39;&#39;,
   this.subjectRequired = false,
+  this.allowEmptyNotes = false,
   this.style,
   this.conversationId,
   this.languageTag,
@@ -118,7 +122,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

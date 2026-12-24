@@ -56,7 +56,7 @@
       const
       <span class="name ">ZSfDataGridRenderer</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-onLoadMore"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span> <span class="parameter-name">onLoadMore</span>()?, </span></li>
 <li><span class="parameter" id="param-headerRowHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">headerRowHeight</span> = <span class="default-value">_kMinRowHeight</span>, </span></li>
-<li><span class="parameter" id="param-columnWidthMode"><span class="type-annotation"><a href="https://pub.dev/documentation/syncfusion_flutter_datagrid/34.1.31/datagrid/ColumnWidthMode.html">ColumnWidthMode</a>?</span> <span class="parameter-name">columnWidthMode</span>, </span></li>
+<li><span class="parameter" id="param-columnWidthMode"><span class="type-annotation"><a href="https://pub.dev/documentation/syncfusion_flutter_datagrid/36.1.30/datagrid/ColumnWidthMode.html">ColumnWidthMode</a>?</span> <span class="parameter-name">columnWidthMode</span>, </span></li>
 <li><span class="parameter" id="param-withOrderNumber"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">withOrderNumber</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-orderColumnHeader"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">orderColumnHeader</span> = <span class="default-value">&#39;#&#39;</span>, </span></li>
 <li><span class="parameter" id="param-cellColorBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">cellColorBuilder</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-row"><span class="type-annotation">ZListRow</span> <span class="parameter-name">row</span>, </span></li>
@@ -75,6 +75,7 @@
 <li><span class="parameter" id="param-cellStyleBuilder"><span class="type-annotation"><a href="../../zcrud_list/ZSfCellStyle-class.html">ZSfCellStyle</a>?</span> <span class="parameter-name">cellStyleBuilder</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-row"><span class="type-annotation">ZListRow</span> <span class="parameter-name">row</span>, </span></li>
 <li><span class="parameter" id="param-column"><span class="type-annotation">ZListColumn</span> <span class="parameter-name">column</span></span></li>
 </ol>)?, </span></li>
+<li><span class="parameter" id="param-freezeActionsColumn"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">freezeActionsColumn</span> = <span class="default-value">true</span>, </span></li>
 </ol>})
     </section>
     
@@ -104,6 +105,7 @@
   this.adaptiveRowHeight = false,
   this.maxRowHeight,
   this.cellStyleBuilder,
+  this.freezeActionsColumn = true,
 });</code></pre>
 </section>
 
@@ -132,7 +134,7 @@
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

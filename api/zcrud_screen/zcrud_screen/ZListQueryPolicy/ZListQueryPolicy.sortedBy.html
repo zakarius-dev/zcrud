@@ -62,7 +62,9 @@
 <li><span class="parameter" id="sortedBy-param-pageSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">pageSize</span>, </span></li>
 <li><span class="parameter" id="sortedBy-param-searchScope"><span class="type-annotation">ZSearchScope</span> <span class="parameter-name">searchScope</span> = <span class="default-value">ZSearchScope.searchableFields</span>, </span></li>
 <li><span class="parameter" id="sortedBy-param-searchFolding"><span class="type-annotation">ZSearchFolding</span> <span class="parameter-name">searchFolding</span> = <span class="default-value">ZSearchFolding.diacritics</span>, </span></li>
+<li><span class="parameter" id="sortedBy-param-searchSubject"><span class="type-annotation">ZSearchSubject</span> <span class="parameter-name">searchSubject</span> = <span class="default-value">ZSearchSubject.rawValue</span>, </span></li>
 <li><span class="parameter" id="sortedBy-param-paginationMode"><span class="type-annotation">ZListPaginationMode</span> <span class="parameter-name">paginationMode</span> = <span class="default-value">ZListPaginationMode.backendCursor</span>, </span></li>
+<li><span class="parameter" id="sortedBy-param-mutationScope"><span class="type-annotation">ZListMutationScope</span> <span class="parameter-name">mutationScope</span> = <span class="default-value">ZListMutationScope.query</span>, </span></li>
 </ol>})
     </section>
     
@@ -93,7 +95,9 @@ une déclaration constante.</p>
   this.pageSize,
   this.searchScope = ZSearchScope.searchableFields,
   this.searchFolding = ZSearchFolding.diacritics,
+  this.searchSubject = ZSearchSubject.rawValue,
   this.paginationMode = ZListPaginationMode.backendCursor,
+  this.mutationScope = ZListMutationScope.query,
 }) : sort = &lt;ZSort&gt;[ZSort(field, direction)];</code></pre>
 </section>
 
@@ -122,7 +126,7 @@ une déclaration constante.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

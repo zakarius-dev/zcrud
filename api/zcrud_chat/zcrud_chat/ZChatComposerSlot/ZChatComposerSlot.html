@@ -57,6 +57,10 @@
       <span class="name ">ZChatComposerSlot</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../../zcrud_chat/ZChatController-class.html">ZChatController</a></span> <span class="parameter-name">controller</span>, </span></li>
 <li><span class="parameter" id="param-submit"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">submit</span>, </span></li>
 <li><span class="parameter" id="param-settings"><span class="type-annotation"><a href="../../zcrud_chat/ZChatSettingsController-class.html">ZChatSettingsController</a>?</span> <span class="parameter-name">settings</span>, </span></li>
+<li><span class="parameter" id="param-attachments"><span class="type-annotation"><a href="../../zcrud_chat/ZChatAttachmentController-class.html">ZChatAttachmentController</a>?</span> <span class="parameter-name">attachments</span>, </span></li>
+<li><span class="parameter" id="param-tools"><span class="type-annotation"><a href="../../zcrud_chat/ZChatToolController-class.html">ZChatToolController</a>?</span> <span class="parameter-name">tools</span>, </span></li>
+<li><span class="parameter" id="param-capture"><span class="type-annotation"><a href="../../zcrud_chat/ZChatCaptureController-class.html">ZChatCaptureController</a>?</span> <span class="parameter-name">capture</span>, </span></li>
+<li><span class="parameter" id="param-compact"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">compact</span> = <span class="default-value">false</span>, </span></li>
 </ol>})
     </section>
     
@@ -72,6 +76,10 @@
   required this.controller,
   required this.submit,
   this.settings,
+  this.attachments,
+  this.tools,
+  this.capture,
+  this.compact = false,
 });</code></pre>
 </section>
 
@@ -100,7 +108,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

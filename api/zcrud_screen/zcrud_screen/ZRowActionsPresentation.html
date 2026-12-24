@@ -98,8 +98,10 @@
 
 </dt>
 <dd>
-  <p><strong>Défaut, comportement inchangé</strong> : chaque action est un bouton visible
-dans la ligne, et aucun geste contextuel n'est posé.</p>
+  <p><strong>Défaut</strong> : chaque action est un bouton visible dans la ligne, et aucun
+geste contextuel n'est posé.</p>
+<p>Sur la grille de données, une cellule d'actions trop étroite pour ses
+boutons présente le déclencheur de menu à leur place.</p>
   
 
 </dd>
@@ -113,6 +115,8 @@ dans la ligne, et aucun geste contextuel n'est posé.</p>
 <dd>
   <p>Un <strong>unique déclencheur de menu</strong> par ligne remplace les boutons ; les
 actions sont les entrées du menu. Aucun geste contextuel.</p>
+<p>Sur la grille de données, le déclencheur occupe la cellule d'actions de
+chaque ligne.</p>
 <p>La présentation du menu (colonne, grille…) appartient au <code>ZMenuScope</code>
 ambiant — voir <code>ZGridMenuRenderer</code> de <code>zcrud_menu</code>.</p>
   
@@ -130,6 +134,8 @@ ambiant — voir <code>ZGridMenuRenderer</code> de <code>zcrud_menu</code>.</p>
 (pointeur) et à l'appui long (tactile).</p>
 <p>Le déclencheur reste rendu : c'est lui qui garde l'action atteignable
 sans geste contextuel (invariant AD-13).</p>
+<p>Sur la grille de données, le geste contextuel n'est pas posé : ce mode y
+vaut <a href="../zcrud_screen/ZRowActionsPresentation.html">menu</a>.</p>
   
 
 </dd>
@@ -313,7 +319,7 @@ le menu à ouvrir pour une action unique.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

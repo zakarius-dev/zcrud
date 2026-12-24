@@ -70,7 +70,7 @@ kernel fermé.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZPodcastGenerationRequest.new" class="callable">
-          <span class="name"><a href="../zcrud_study/ZPodcastGenerationRequest/ZPodcastGenerationRequest.html">ZPodcastGenerationRequest</a></span><span class="signature">({<span class="parameter" id="param-content"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">content</span>, </span><span class="parameter" id="param-sourceKind"><span class="type-annotation">ZPodcastSourceKind</span> <span class="parameter-name">sourceKind</span> = <span class="default-value">ZPodcastSourceKind.note</span>, </span><span class="parameter" id="param-sourceId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">sourceId</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-folderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">folderId</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-mode"><span class="type-annotation">ZPodcastMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZPodcastMode.simple</span>, </span><span class="parameter" id="param-sourceHash"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">sourceHash</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-languageTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">languageTag</span>, </span><span class="parameter" id="param-extra"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">extra</span> = <span class="default-value">const &lt;String, dynamic&gt;{}</span></span>})</span>
+          <span class="name"><a href="../zcrud_study/ZPodcastGenerationRequest/ZPodcastGenerationRequest.html">ZPodcastGenerationRequest</a></span><span class="signature">({<span class="parameter" id="param-content"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">content</span>, </span><span class="parameter" id="param-sourceKind"><span class="type-annotation">ZPodcastSourceKind</span> <span class="parameter-name">sourceKind</span> = <span class="default-value">ZPodcastSourceKind.note</span>, </span><span class="parameter" id="param-sourceId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">sourceId</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-folderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">folderId</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-mode"><span class="type-annotation">ZPodcastMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZPodcastMode.simple</span>, </span><span class="parameter" id="param-sourceHash"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">sourceHash</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-languageTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">languageTag</span>, </span><span class="parameter" id="param-routeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">routeId</span>, </span><span class="parameter" id="param-extra"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">extra</span> = <span class="default-value">const &lt;String, dynamic&gt;{}</span></span>})</span>
         </dt>
         <dd>
           Construit une requête de génération à partir du <code>content</code> source.
@@ -161,6 +161,20 @@ Compose le suffixe de l'identité <em>content-addressed</em> via <code>buildId</
 
 </dd>
 
+        <dt id="routeId" class="property">
+  <span class="name"><a href="../zcrud_study/ZPodcastGenerationRequest/routeId.html">routeId</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Identifiant de <strong>route</strong> opaque, transporté tel quel et jamais interprété
+par ce paquet : aucun <code>enum</code>, aucun <code>switch</code>, aucun catalogue, et
+<strong>jamais une URL</strong> — le contrat reste sans transport (invariant AD-12).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
@@ -217,7 +231,7 @@ d'invalidation adressée par contenu.
 
     
   <section
-      class="summary offset-anchor inherited"
+      class="summary offset-anchor"
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
@@ -244,6 +258,20 @@ d'invalidation adressée par contenu.
 <dd class="inherited">
   A string representation of this object.
   <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="withRouteId" class="callable">
+  <span class="name"><a href="../zcrud_study/ZPodcastGenerationRequest/withRouteId.html">withRouteId</a></span><span class="signature">(<wbr><span class="parameter" id="withRouteId-param-routeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">routeId</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study/ZPodcastGenerationRequest-class.html">ZPodcastGenerationRequest</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Copie de cette requête portant <code>routeId</code>, tous les autres champs
+<strong>inchangés</strong> (l'<code>extra</code> d'origine est reconduit tel quel).
+  
 
 </dd>
 
@@ -297,7 +325,7 @@ d'invalidation adressée par contenu.
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

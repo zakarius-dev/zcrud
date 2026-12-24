@@ -55,6 +55,7 @@
     <section class="multi-line-signature">
       const
       <span class="name ">ZMarkdownCodec</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-bridges"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_markdown/ZMarkdownEmbedBridge-class.html">ZMarkdownEmbedBridge</a></span>&gt;</span></span> <span class="parameter-name">bridges</span> = <span class="default-value">const &lt;ZMarkdownEmbedBridge&gt;[]</span>, </span></li>
+<li><span class="parameter" id="param-softBreak"><span class="type-annotation"><a href="../../zcrud_markdown/ZSoftBreak.html">ZSoftBreak</a></span> <span class="parameter-name">softBreak</span> = <span class="default-value">ZSoftBreak.space</span>, </span></li>
 </ol>})
     </section>
     
@@ -72,6 +73,7 @@ placeholder. Cf. <code>ZMarkdownBridges.latex</code> pour un jeu prêt à l'empl
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">const ZMarkdownCodec({
   this.bridges = const &lt;ZMarkdownEmbedBridge&gt;[],
+  this.softBreak = ZSoftBreak.space,
 });</code></pre>
 </section>
 
@@ -100,7 +102,7 @@ placeholder. Cf. <code>ZMarkdownBridges.latex</code> pour un jeu prêt à l'empl
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

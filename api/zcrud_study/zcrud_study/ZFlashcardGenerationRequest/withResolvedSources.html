@@ -85,6 +85,9 @@ de la soumission — la requête reste un value-object immuable.</p>
       instructions: instructions,
       modelId: modelId,
       resolvedSources: List&lt;ZResolvedGenerationSource&gt;.unmodifiable(sources),
+      &#47;&#47; La route est reconduite : `withResolvedSources` ne doit rien perdre
+      &#47;&#47; de ce que l&#39;appelant avait déjà posé sur la requête.
+      routeId: routeId,
       extra: _extra,
     );</code></pre>
 </section>
@@ -114,7 +117,7 @@ de la soumission — la requête reste un value-object immuable.</p>
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

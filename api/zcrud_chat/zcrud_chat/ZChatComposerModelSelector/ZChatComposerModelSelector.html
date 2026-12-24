@@ -61,6 +61,8 @@
 <li><span class="parameter" id="param-triggerBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatModelTriggerBuilder.html">ZChatModelTriggerBuilder</a>?</span> <span class="parameter-name">triggerBuilder</span>, </span></li>
 <li><span class="parameter" id="param-menuBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatModelMenuBuilder.html">ZChatModelMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span></li>
 <li><span class="parameter" id="param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span></li>
+<li><span class="parameter" id="param-onLockedSelect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onLockedSelect</span>, </span></li>
+<li><span class="parameter" id="param-lockedMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">lockedMark</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -82,9 +84,11 @@ option ne monte pas le widget (passer par <a href="../../zcrud_chat/ZChatCompose
   this.triggerBuilder,
   this.menuBuilder,
   this.spacing,
+  this.onLockedSelect,
+  this.lockedMark,
   super.key,
-     &#47;&#47; Sans option, pas de sélecteur : passer par [slot], qui rend `null`
-     &#47;&#47; (invariant AD-4) — l&#39;assert tient la promesse côté montage direct.
+  &#47;&#47; Sans option, pas de sélecteur : passer par [slot], qui rend `null`
+  &#47;&#47; (invariant AD-4) — l&#39;assert tient la promesse côté montage direct.
 }) : assert(options.length &gt; 0);</code></pre>
 </section>
 
@@ -113,7 +117,7 @@ option ne monte pas le widget (passer par <a href="../../zcrud_chat/ZChatCompose
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

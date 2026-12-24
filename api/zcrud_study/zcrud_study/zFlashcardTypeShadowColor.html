@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the zFlashcardTypeShadowColor function from the zcrud_study library, for the Dart programming language.">
+  <title>zFlashcardTypeShadowColor function - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study.dart</a></li>
+    <li class="self-crumb">zFlashcardTypeShadowColor function</li>
+  </ol>
+  <div class="self-name">zFlashcardTypeShadowColor</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_study&#47;zcrud_study-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">zFlashcardTypeShadowColor</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span>
+<span class="name ">zFlashcardTypeShadowColor</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="zFlashcardTypeShadowColor-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
+<li><span class="parameter" id="zFlashcardTypeShadowColor-param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span></span></li>
+</ol>)
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>La teinte d'ombre qu'un type de carte porte : la <strong>première couleur</strong> du
+dégradé qui identifie ce type.</p>
+<p>C'est la forme qu'un thème ne peut pas décrire : il n'a qu'un jeton de
+teinte d'ombre, donc une seule valeur, alors qu'un écran affiche des cartes
+de plusieurs types côte à côte. La teinte se résout donc <strong>par carte</strong>, au
+site de montage, où le <code>BuildContext</code> donne accès à la même chaîne que la
+carte elle-même.</p>
+<p>Le dégradé consulté est celui que rend
+<code>zResolveFlashcardTypeGradient</code> — la fonction que la carte de révision
+appelle elle-même. La chaîne (clé explicite, seam préfixé, seam nu, jeton)
+est documentée là-bas, et n'a pas de seconde écriture ici : le liseré, la
+pastille de type et cette ombre lisent <strong>la même</strong> résolution.</p>
+<p><code>null</code> est une valeur FONCTIONNELLE : « ce type ne porte pas de teinte ».
+La carte reprend alors sa propre chaîne — jeton de teinte d'ombre, puis
+aucune ombre. Une teinte fabriquée ici rendrait ce jeton inexprimable.</p>
+<p>Cette fonction a la signature d'un <code>ZCardShadowColorResolver</code> : elle se
+passe telle quelle à <code>ZCardChromeSpec.shadowColorResolver</code>, et se compose
+(par exemple pour n'en garder l'effet que sur certains types).</p>
+<p><strong>L'opacité n'est pas décidée ici.</strong> La teinte rendue est opaque : c'est la
+carte qui applique l'opacité de son ombre, par luminosité. Une teinte déjà
+atténuée n'aurait donc aucun effet.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Color? zFlashcardTypeShadowColor(BuildContext context, ZFlashcard card) {
+  &#47;&#47; Aucun maillon n&#39;est recomposé ici : ce relais APPELLE le foyer unique du
+  &#47;&#47; paquet amont. Recopier la chaîne — même à l&#39;identique, même sous une
+  &#47;&#47; garde d&#39;ordre — laisse deux ordres à maintenir, et l&#39;ombre finirait par
+  &#47;&#47; peindre une teinte que le liseré de la même carte ne peindrait plus.
+  final ZGradientSpec? spec = zResolveFlashcardTypeGradient(context, card);
+  if (spec == null) return null;
+  &#47;&#47; La PREMIÈRE couleur, jamais une moyenne ni la dernière : c&#39;est celle que
+  &#47;&#47; la référence visuelle porte sous la carte, et celle que le liseré montre
+  &#47;&#47; en tête. Une liste vide est un dégradé sans couleur : rien à teinter.
+  final List&lt;Color&gt; colors = spec.gradient.colors;
+  if (colors.isEmpty) return null;
+  &#47;&#47; Valeurs de la référence visuelle mesurée, POUR MÉMOIRE : la teinte y est
+  &#47;&#47; portée à 50&#47;255 en clair et 30&#47;255 en sombre. Elles ne sont PAS appliquées
+  &#47;&#47; ici, et le seraient en pure perte : `ZFlashcardReviewCard` réapplique sa
+  &#47;&#47; propre opacité sur la teinte reçue (`tint.withValues(alpha: …)`), qui
+  &#47;&#47; remplace celle du canal alpha transmis. L&#39;opacité de l&#39;ombre appartient
+  &#47;&#47; donc à la carte, ce relais ne porte que la TEINTE.
+  return colors.first;
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study</a></li>
+    <li class="self-crumb">zFlashcardTypeShadowColor function</li>
+</ol>
+
+    <h5>zcrud_study library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

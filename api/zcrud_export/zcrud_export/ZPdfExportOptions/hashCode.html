@@ -104,8 +104,15 @@ like <a href="https://api.flutter.dev/flutter/dart-collection/HashSet-class.html
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
-int get hashCode =&gt;
-    Object.hash(orientation, title, repeatHeader, latexEnabled, header);</code></pre>
+int get hashCode =&gt; Object.hash(
+  orientation,
+  title,
+  repeatHeader,
+  latexEnabled,
+  header,
+  rightToLeft,
+  fontBytes == null ? 0 : Object.hashAll(fontBytes!),
+);</code></pre>
 </section>
 
   </section>
@@ -135,7 +142,7 @@ int get hashCode =&gt;
 <footer>
   <span class="no-break">
     zcrud_export
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

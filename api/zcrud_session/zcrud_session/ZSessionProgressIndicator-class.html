@@ -88,7 +88,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZSessionProgressIndicator.new" class="callable">
-          <span class="name"><a href="../zcrud_session/ZSessionProgressIndicator/ZSessionProgressIndicator.html">ZSessionProgressIndicator</a></span><span class="signature">({<span class="parameter" id="param-total"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">total</span>, </span><span class="parameter" id="param-currentIndex"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">currentIndex</span>, </span><span class="parameter" id="param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span>, </span><span class="parameter" id="param-style"><span class="type-annotation"><a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span> <span class="parameter-name">style</span> = <span class="default-value">ZSessionProgressStyle.dots</span>, </span><span class="parameter" id="param-qualityOf"><span class="type-annotation"><a href="../zcrud_session/ZSessionQualityAtIndex.html">ZSessionQualityAtIndex</a>?</span> <span class="parameter-name">qualityOf</span>, </span><span class="parameter" id="param-labelKeyFor"><span class="type-annotation"><a href="../zcrud_session/ZQualityLabelKeyResolver.html">ZQualityLabelKeyResolver</a></span> <span class="parameter-name">labelKeyFor</span> = <span class="default-value">zDefaultQualityLabelKey</span>, </span><span class="parameter" id="param-colorKeyFor"><span class="type-annotation"><a href="../zcrud_session/ZQualityColorKeyResolver.html">ZQualityColorKeyResolver</a>?</span> <span class="parameter-name">colorKeyFor</span>, </span><span class="parameter" id="param-linearThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">linearThickness</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_session/ZSessionProgressIndicator/ZSessionProgressIndicator.html">ZSessionProgressIndicator</a></span><span class="signature">({<span class="parameter" id="param-total"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">total</span>, </span><span class="parameter" id="param-currentIndex"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">currentIndex</span>, </span><span class="parameter" id="param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span>, </span><span class="parameter" id="param-style"><span class="type-annotation"><a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span> <span class="parameter-name">style</span> = <span class="default-value">ZSessionProgressStyle.dots</span>, </span><span class="parameter" id="param-qualityOf"><span class="type-annotation"><a href="../zcrud_session/ZSessionQualityAtIndex.html">ZSessionQualityAtIndex</a>?</span> <span class="parameter-name">qualityOf</span>, </span><span class="parameter" id="param-labelKeyFor"><span class="type-annotation"><a href="../zcrud_session/ZQualityLabelKeyResolver.html">ZQualityLabelKeyResolver</a></span> <span class="parameter-name">labelKeyFor</span> = <span class="default-value">zDefaultQualityLabelKey</span>, </span><span class="parameter" id="param-colorKeyFor"><span class="type-annotation"><a href="../zcrud_session/ZQualityColorKeyResolver.html">ZQualityColorKeyResolver</a>?</span> <span class="parameter-name">colorKeyFor</span>, </span><span class="parameter" id="param-linearThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">linearThickness</span>, </span><span class="parameter" id="param-dotsGeometry"><span class="type-annotation"><a href="../zcrud_session/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a>?</span> <span class="parameter-name">dotsGeometry</span>, </span><span class="parameter" id="param-segmentedMarkerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">segmentedMarkerThickness</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit l'indicateur.
@@ -122,6 +122,19 @@
 </dt>
 <dd>
   Index 0-based de la carte courante.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="dotsGeometry" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionProgressIndicator/dotsGeometry.html">dotsGeometry</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_session/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a>?</span>
+  
+
+</dt>
+<dd>
+  Géométrie du style <a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle.dots</a> — injectée.
+<code>null</code> : rendu par défaut (cf. <a href="../zcrud_session/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a>).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -235,6 +248,19 @@
 
 </dd>
 
+        <dt id="segmentedMarkerThickness" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionProgressIndicator/segmentedMarkerThickness.html">segmentedMarkerThickness</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Épaisseur de la barre <a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle.segmentedMarker</a> — injectée.
+<code>null</code> : dérivée du thème (<code>ZcrudTheme.of(context).gapS</code>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="style" class="property">
   <span class="name"><a href="../zcrud_session/ZSessionProgressIndicator/style.html">style</a></span>
   <span class="signature">&#8594; <a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
@@ -343,6 +369,19 @@ children.
 </dt>
 <dd>
   Épaisseur résolue de la barre continue.
+  
+
+</dd>
+
+        <dt id="resolvedSegmentedMarkerThickness" class="callable">
+  <span class="name"><a href="../zcrud_session/ZSessionProgressIndicator/resolvedSegmentedMarkerThickness.html">resolvedSegmentedMarkerThickness</a></span><span class="signature">(<wbr><span class="parameter" id="resolvedSegmentedMarkerThickness-param-theme"><span class="type-annotation">ZcrudTheme</span> <span class="parameter-name">theme</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Épaisseur résolue de la barre à marqueur.
   
 
 </dd>
@@ -481,6 +520,31 @@ en dur.
 
 </dd>
 
+        <dt id="pillColorKey" class="constant">
+    <span class="name "><a href="../zcrud_session/ZSessionProgressIndicator/pillColorKey-constant.html">pillColorKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Clé de couleur du fond de la pilule — rôle Material 3 résolu par le
+cœur, jamais une teinte en dur.
+  
+
+</dd>
+
+        <dt id="pillKey" class="constant">
+    <span class="name "><a href="../zcrud_session/ZSessionProgressIndicator/pillKey-constant.html">pillKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clé du nœud de la pilule (style <a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle.pill</a>).
+  
+
+</dd>
+
         <dt id="progressKey" class="constant">
     <span class="name "><a href="../zcrud_session/ZSessionProgressIndicator/progressKey-constant.html">progressKey</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
@@ -503,6 +567,19 @@ trouvée au hasard de l'arbre.
 </dt>
 <dd>
   Clé l10n du libellé de progression (<code>Semantics.label</code>).
+  
+
+</dd>
+
+        <dt id="segmentedMarkerKey" class="constant">
+    <span class="name "><a href="../zcrud_session/ZSessionProgressIndicator/segmentedMarkerKey-constant.html">segmentedMarkerKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clé du nœud peignant la barre à marqueur (style
+<a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle.segmentedMarker</a>).
   
 
 </dd>
@@ -532,7 +609,7 @@ trouvée au hasard de l'arbre.
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

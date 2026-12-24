@@ -64,6 +64,18 @@
 <section class="desc markdown">
   <p>Nombre de décimales imposé au montant. <code>null</code> ⇒ le montant est rendu tel
 quel, sans arrondi ni complétion.</p>
+<p>Entre 0 et 20. Avec un port de nombres (voir <a href="../../zcrud_core/ZCurrencyFormat/textFor.html">textFor</a>), aucune décimale
+déclarée n'est perdue, même au-delà de la précision du port :</p>
+<ul>
+<li>un port qui sait rendre une précision imposée
+(<a href="../../zcrud_core/ZFixedNumberDisplayFormatter-class.html">ZFixedNumberDisplayFormatter</a>) affiche exactement ce nombre de
+décimales, zéros de fin compris ;</li>
+<li>un autre port reçoit le montant déjà arrondi, et décide seul de montrer
+ou non les zéros de fin (<code>1500.50</code> peut devenir « 1 500,5 ») ;</li>
+<li>si le texte de ce port a perdu une décimale non nulle (trois affichées
+pour quatre déclarées), le montant arrondi est rendu <strong>brut</strong>
+(<code>1.2346</code>), sans groupement ni séparateur localisé.</li>
+</ul>
 </section>
 
       
@@ -98,7 +110,7 @@ quel, sans arrondi ni complétion.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

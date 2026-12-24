@@ -61,9 +61,7 @@
 <section class="desc markdown">
   <p><strong>Domaine de colonnes</strong> interrogé par la recherche plein-texte d'une
 requête. Valeurs en <strong>camelCase</strong> (canonique §5).</p>
-<p>Étend <code>ZDataRequest</code> de façon <strong>additive</strong> : le défaut <a href="../zcrud_core/ZSearchScope.html">searchableFields</a>
-reproduit le comportement historique — aucune requête existante n'est
-affectée.</p>
+<p>Par défaut, seuls les champs déclarés cherchables (<a href="../zcrud_core/ZSearchScope.html">searchableFields</a>).</p>
 </section>
 
 
@@ -102,8 +100,7 @@ affectée.</p>
 
 </dt>
 <dd>
-  <p>Seuls les champs déclarés <code>searchable: true</code> — défaut, comportement
-historique inchangé.</p>
+  <p>Seuls les champs déclarés <code>searchable: true</code> — défaut.</p>
 <p>Domaine <strong>choisi</strong> : la recherche ne coûte que ce que le schéma a
 désigné, et ne peut pas exposer un champ technique.</p>
   
@@ -119,8 +116,8 @@ désigné, et ne peut pas exposer un champ technique.</p>
 <dd>
   <p><strong>Toutes</strong> les colonnes du schéma, <code>searchable</code> ou non.</p>
 <p>Domaine <strong>large</strong> : tout ce qui est déclaré est trouvable. C'est le
-domaine des moteurs de liste historiques, et le réglage à poser quand une
-application constate qu'une valeur affichée n'est pas cherchable.</p>
+réglage à poser quand une application constate qu'une valeur affichée
+n'est pas cherchable.</p>
   
 
 </dd>
@@ -288,7 +285,7 @@ application constate qu'une valeur affichée n'est pas cherchable.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

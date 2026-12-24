@@ -64,8 +64,9 @@
     
 <section class="desc markdown">
   <p><strong>Capture</strong> les seams d'affichage que <code>ZListColumn.format</code> ne peut pas
-atteindre lui-même : le libellé d'une option orpheline, le port de formatage
-des dates du <code>ZcrudScope</code>, et l'étiquette de locale.</p>
+atteindre lui-même : le libellé d'une option orpheline, les libellés
+« oui / non » d'un booléen (clés l10n <code>yes</code> / <code>no</code>), les ports de formatage
+des dates et des nombres du <code>ZcrudScope</code>, et l'étiquette de locale.</p>
 <p>C'est la <strong>voie unique</strong> par laquelle un rendu de liste — la liste elle-même
 comme un export lancé depuis un écran — se procure son <a href="../zcrud_core/ZListFormat-class.html">ZListFormat</a>. Deux
 appelants qui la partagent produisent, par construction, les mêmes textes de
@@ -75,7 +76,12 @@ signe visible.</p>
 <p>L'appel exige un <code>BuildContext</code> — les seams ne vivent nulle part ailleurs.
 Un export <em>headless</em>, sans arbre de widgets, s'en passe et rend alors un
 texte locale-neutre.</p>
-<p><strong>Pas cher (invariant AD-2)</strong> : une <code>String</code> déjà en table et deux
+<p>Les libellés de booléen suivent la résolution l10n ordinaire
+(<code>ZcrudScope.labels</code>, puis le delegate, puis la table anglaise) : une
+application les remplace pour toute la liste en surchargeant les clés <code>yes</code>
+et <code>no</code>, et pour un seul champ par <code>ZBooleanConfig.trueLabel</code> /
+<code>falseLabel</code>.</p>
+<p><strong>Pas cher (invariant AD-2)</strong> : trois <code>String</code> déjà en table et deux
 références ; l'objet a une égalité de <strong>valeur</strong>, donc deux builds successifs
 produisent des requêtes égales et ne reconstruisent rien.</p>
 </section>
@@ -84,11 +90,17 @@ produisent des requêtes égales et ne reconstruisent rien.</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">ZListFormat zListFormatOf(BuildContext context) =&gt; ZListFormat(
-      orphanChoiceLabel: zOrphanChoiceLabel(context),
-      dateFormatter: ZcrudScope.maybeOf(context)?.dateDisplayFormatter,
-      localeTag: Localizations.maybeLocaleOf(context)?.toLanguageTag(),
-    );</code></pre>
+  <pre class="language-dart"><code class="language-dart">ZListFormat zListFormatOf(BuildContext context) {
+  final scope = ZcrudScope.maybeOf(context);
+  return ZListFormat(
+    orphanChoiceLabel: zOrphanChoiceLabel(context),
+    dateFormatter: scope?.dateDisplayFormatter,
+    localeTag: Localizations.maybeLocaleOf(context)?.toLanguageTag(),
+    numberFormatter: scope?.numberDisplayFormatter,
+    trueLabel: label(context, &#39;yes&#39;),
+    falseLabel: label(context, &#39;no&#39;),
+  );
+}</code></pre>
 </section>
 
 
@@ -115,7 +127,7 @@ produisent des requêtes égales et ne reconstruisent rien.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

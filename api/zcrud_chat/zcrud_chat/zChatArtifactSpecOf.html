@@ -111,6 +111,14 @@ marqué destructeur pour le rendu, afin qu'une seule question soit posée.</li>
     icon: resolvers.iconOf(declaration.iconKey),
     label: resolvers.labelOf(declaration.labelToken) ?? &#39;&#39;,
     accent: resolvers.accentOf(declaration.accentToken),
+    &#47;&#47; Le mode d&#39;activation voyage comme les autres réglages déclaratifs
+    &#47;&#47; (`hasCount`, l&#39;ordre) : déclaré une fois dans le kernel, relayé tel
+    &#47;&#47; quel. Le message de la question `confirm` suit la même voie que les
+    &#47;&#47; libellés : un jeton, résolu par l&#39;hôte ; non résolu ⇒ question
+    &#47;&#47; localisée du socle (`null`, jamais une chaîne vide qui rendrait une
+    &#47;&#47; question muette).
+    activation: declaration.activation,
+    activationPrompt: resolvers.labelOf(declaration.activationPromptToken),
     presence: (ZChatMessage m) =&gt; status(m).isPresent,
     count: declaration.hasCount
         ? (ZChatMessage m) =&gt; status(m).badgeCount
@@ -123,6 +131,11 @@ marqué destructeur pour le rendu, afin qu'une seule question soit posée.</li>
           icon: resolvers.iconOf(verb.iconKey),
           accent: resolvers.accentOf(verb.accentToken),
           visible: (ZChatMessage m, bool _) =&gt; offered(m, verb.key),
+          &#47;&#47; La question d&#39;un verbe destructeur est posée PAR LE CONTRÔLEUR
+          &#47;&#47; (`runArtifactVerb`, seam `confirm`) : la barre ne doit ni la
+          &#47;&#47; doubler, ni — en activation `confirm` — y superposer la question
+          &#47;&#47; d&#39;activation. Une seule question, toujours celle de l&#39;aval.
+          confirmsDownstream: verb.destructive,
           onSelected: (ZChatMessage m) {
             final String? id = m.id;
             if (id == null) return;
@@ -162,7 +175,7 @@ marqué destructeur pour le rendu, afin qu'une seule question soit posée.</li>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

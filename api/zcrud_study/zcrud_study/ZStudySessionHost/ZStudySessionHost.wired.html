@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the ZStudySessionHost.wired constructor from Class ZStudySessionHost from the zcrud_study library, for the Dart programming language.">
+  <title>ZStudySessionHost.wired constructor - ZStudySessionHost - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/">zcrud_study.dart</a></li>
+    <li><a href="../../zcrud_study/ZStudySessionHost-class.html">ZStudySessionHost</a></li>
+    <li class="self-crumb">ZStudySessionHost.wired constructor</li>
+  </ol>
+  <div class="self-name">ZStudySessionHost.wired</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_study&#47;ZStudySessionHost-class-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-constructor">ZStudySessionHost.wired</span> constructor 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+      <span class="name ">ZStudySessionHost.wired</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="wired-param-wiring"><span>required</span> <span class="type-annotation"><a href="../../zcrud_study/ZStudySessionWiring-class.html">ZStudySessionWiring</a></span> <span class="parameter-name">wiring</span>, </span></li>
+<li><span class="parameter" id="wired-param-mode"><span>required</span> <span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span>, </span></li>
+<li><span class="parameter" id="wired-param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span></span> <span class="parameter-name">queue</span>, </span></li>
+<li><span class="parameter" id="wired-param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span></li>
+<li><span class="parameter" id="wired-param-cardTypeGradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cardTypeGradientKey</span>, </span></li>
+<li><span class="parameter" id="wired-param-cardAccentHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">cardAccentHeight</span>, </span></li>
+<li><span class="parameter" id="wired-param-cardBackgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">cardBackgroundColor</span>, </span></li>
+<li><span class="parameter" id="wired-param-questionFaceChoices"><span class="type-annotation">ZFlashcardQuestionFaceChoices?</span> <span class="parameter-name">questionFaceChoices</span>, </span></li>
+<li><span class="parameter" id="wired-param-backCardsContent"><span class="type-annotation">ZFlashcardFaceContent?</span> <span class="parameter-name">backCardsContent</span>, </span></li>
+<li><span class="parameter" id="wired-param-qualityLabelKeyFor"><span class="type-annotation"><a href="../../zcrud_study/ZQualityLabelKeyResolver.html">ZQualityLabelKeyResolver</a></span> <span class="parameter-name">qualityLabelKeyFor</span> = <span class="default-value">zDefaultQualityLabelKey</span>, </span></li>
+<li><span class="parameter" id="wired-param-qualityEmphasis"><span class="type-annotation"><a href="../../zcrud_study/ZSrsQualityEmphasis-class.html">ZSrsQualityEmphasis</a></span> <span class="parameter-name">qualityEmphasis</span> = <span class="default-value">ZSrsQualityEmphasis.none</span>, </span></li>
+<li><span class="parameter" id="wired-param-answerChoiceLayout"><span class="type-annotation"><a href="../../zcrud_study/ZAnswerChoiceLayout.html">ZAnswerChoiceLayout</a>?</span> <span class="parameter-name">answerChoiceLayout</span>, </span></li>
+<li><span class="parameter" id="wired-param-answerActionsLayout"><span class="type-annotation"><a href="../../zcrud_study/ZAnswerActionsLayout.html">ZAnswerActionsLayout</a>?</span> <span class="parameter-name">answerActionsLayout</span>, </span></li>
+<li><span class="parameter" id="wired-param-answerSubmitWidth"><span class="type-annotation"><a href="../../zcrud_study/ZAnswerSubmitWidth.html">ZAnswerSubmitWidth</a>?</span> <span class="parameter-name">answerSubmitWidth</span>, </span></li>
+<li><span class="parameter" id="wired-param-answerGradingVisibility"><span class="type-annotation"><a href="../../zcrud_study/ZAnswerGradingVisibility.html">ZAnswerGradingVisibility</a>?</span> <span class="parameter-name">answerGradingVisibility</span>, </span></li>
+<li><span class="parameter" id="wired-param-answerAllowSkipEvaluation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">answerAllowSkipEvaluation</span>, </span></li>
+<li><span class="parameter" id="wired-param-answerRevealStoredHint"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">answerRevealStoredHint</span>, </span></li>
+<li><span class="parameter" id="wired-param-progressStyle"><span class="type-annotation"><a href="../../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a>?</span> <span class="parameter-name">progressStyle</span>, </span></li>
+<li><span class="parameter" id="wired-param-progressDotsGeometry"><span class="type-annotation"><a href="../../zcrud_study/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a>?</span> <span class="parameter-name">progressDotsGeometry</span>, </span></li>
+<li><span class="parameter" id="wired-param-progressLinearThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">progressLinearThickness</span>, </span></li>
+<li><span class="parameter" id="wired-param-progressSegmentedMarkerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">progressSegmentedMarkerThickness</span>, </span></li>
+<li><span class="parameter" id="wired-param-revealPolicy"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionRevealPolicy.html">ZStudySessionRevealPolicy</a></span> <span class="parameter-name">revealPolicy</span> = <span class="default-value">ZStudySessionRevealPolicy.auto</span>, </span></li>
+<li><span class="parameter" id="wired-param-postSubmitPolicy"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionPostSubmitPolicy.html">ZStudySessionPostSubmitPolicy</a></span> <span class="parameter-name">postSubmitPolicy</span> = <span class="default-value">ZStudySessionPostSubmitPolicy.auto</span>, </span></li>
+<li><span class="parameter" id="wired-param-questionRecall"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionQuestionRecall.html">ZStudySessionQuestionRecall</a></span> <span class="parameter-name">questionRecall</span> = <span class="default-value">ZStudySessionQuestionRecall.auto</span>, </span></li>
+<li><span class="parameter" id="wired-param-bottomInset"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">bottomInset</span>, </span></li>
+<li><span class="parameter" id="wired-param-fallbackFolderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">fallbackFolderId</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
+<li><span class="parameter" id="wired-param-stackFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">stackFlex</span>, </span></li>
+<li><span class="parameter" id="wired-param-inputFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inputFlex</span>, </span></li>
+<li><span class="parameter" id="wired-param-contentPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">contentPadding</span>, </span></li>
+<li><span class="parameter" id="wired-param-dividerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">dividerThickness</span>, </span></li>
+<li><span class="parameter" id="wired-param-sectionGap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">sectionGap</span>, </span></li>
+<li><span class="parameter" id="wired-param-minTarget"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minTarget</span>, </span></li>
+<li><span class="parameter" id="wired-param-counterStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">counterStyle</span>, </span></li>
+<li><span class="parameter" id="wired-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
+</ol>})
+    </section>
+    
+<section class="desc markdown">
+  <p>Assemble une session dont le montage est <strong>ÉNUMÉRÉ</strong> par <code>wiring</code>.</p>
+<p>Chaque seam de l'écran est un champ <code>required</code> de <a href="../../zcrud_study/ZStudySessionWiring-class.html">ZStudySessionWiring</a> :
+un montage doit tous les nommer, <code>null</code> compris. Un seam qu'on croyait
+posé et qui ne l'est pas devient une <strong>erreur de compilation</strong>, là où le
+constructeur par défaut le laisserait retomber en silence sur le défaut du
+socle — c'est-à-dire sur un écran qui s'affiche, mais pas celui qu'on a
+voulu.</p>
+<p>Aucun seam ne se pose <strong>à plat</strong> ici : il n'y a donc ni règle de fusion,
+ni conflit possible entre deux façons de dire la même chose. Les
+paramètres restés sur ce constructeur sont ceux que la partition classe
+<strong>cosmétiques</strong> (scalaires de mise en page, couleur, style) et ceux qui
+portent un défaut non nul — aucun ne peut disparaître en silence.</p>
+<p>Le montage est un simple <strong>transfert</strong> vers les mêmes champs que le
+constructeur par défaut : à valeurs égales, l'écran rendu est le même,
+nœud pour nœud.</p>
+<p>Non <code>const</code> : la lecture d'un champ de <code>wiring</code> n'est pas une expression
+constante.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">ZStudySessionHost.wired({
+  required ZStudySessionWiring wiring,
+  required this.mode,
+  required this.queue,
+  this.config = const ZSrsConfig(),
+  this.cardTypeGradientKey,
+  this.cardAccentHeight,
+  this.cardBackgroundColor,
+  this.questionFaceChoices,
+  this.backCardsContent,
+  this.qualityLabelKeyFor = zDefaultQualityLabelKey,
+  this.qualityEmphasis = ZSrsQualityEmphasis.none,
+  this.answerChoiceLayout,
+  this.answerActionsLayout,
+  this.answerSubmitWidth,
+  this.answerGradingVisibility,
+  this.answerAllowSkipEvaluation,
+  this.answerRevealStoredHint,
+  this.progressStyle,
+  this.progressDotsGeometry,
+  this.progressLinearThickness,
+  this.progressSegmentedMarkerThickness,
+  this.revealPolicy = ZStudySessionRevealPolicy.auto,
+  this.postSubmitPolicy = ZStudySessionPostSubmitPolicy.auto,
+  this.questionRecall = ZStudySessionQuestionRecall.auto,
+  this.bottomInset,
+  this.fallbackFolderId = &#39;&#39;,
+  this.stackFlex,
+  this.inputFlex,
+  this.contentPadding,
+  this.dividerThickness,
+  this.sectionGap,
+  this.minTarget,
+  this.counterStyle,
+  super.key,
+}) : learning = wiring.learning,
+     reviewer = wiring.reviewer,
+     cardBuilder = wiring.cardBuilder,
+     cardSlotBuilder = wiring.cardSlotBuilder,
+     contentBuilder = wiring.contentBuilder,
+     questionTypeBadgeBuilder = wiring.questionTypeBadgeBuilder,
+     instructionBanner = wiring.instructionBanner,
+     evaluationPort = wiring.evaluationPort,
+     hintPort = wiring.hintPort,
+     onQualitySelected = wiring.onQualitySelected,
+     qualityColorKeyFor = wiring.qualityColorKeyFor,
+     qualityPreviewLabelFor = wiring.qualityPreviewLabelFor,
+     qualityPreviewLabelForCard = wiring.qualityPreviewLabelForCard,
+     onSource = wiring.onSource,
+     headerBuilder = wiring.headerBuilder,
+     counterBuilder = wiring.counterBuilder,
+     gradingBuilder = wiring.gradingBuilder,
+     summaryBuilder = wiring.summaryBuilder,
+     emptyBuilder = wiring.emptyBuilder,
+     celebrationBuilder = wiring.celebrationBuilder,
+     labels = wiring.labels,
+     onSessionEnd = wiring.onSessionEnd,
+     onExit = wiring.onExit,
+     indexController = wiring.indexController,
+     preset = wiring.preset,
+     &#47;&#47; Le montage énuméré ne peut RIEN oublier : le compilateur a exigé que
+     &#47;&#47; chaque seam soit nommé. Il n&#39;y a donc pas de politique d&#39;audit à
+     &#47;&#47; poser ici — et l&#39;audit hors rendu lit ce champ pour traiter chaque
+     &#47;&#47; `null` comme la décision écrite qu&#39;il est.
+     seamAudit = null,
+     &#47;&#47; ignore: prefer_initializing_formals
+     _wiring = wiring;</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/ZStudySessionHost-class.html">ZStudySessionHost</a></li>
+    <li class="self-crumb">ZStudySessionHost.wired constructor</li>
+</ol>
+
+    <h5>ZStudySessionHost class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

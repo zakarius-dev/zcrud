@@ -67,15 +67,16 @@
     </section>
     
 <section class="desc markdown">
-  <p><code>true</code> si la requête doit être <strong>refusée</strong> sans appel : matière vide,
-ou sujet vide alors qu'il est exigé.</p>
+  <p><code>true</code> si la requête doit être <strong>refusée</strong> sans appel : matière vide
+(sauf <a href="../../zcrud_chat_kernel/ZChatArtifactGenerationRequest/allowEmptyNotes.html">allowEmptyNotes</a>), ou sujet vide alors qu'il est exigé.</p>
 </section>
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">bool get isEmptyInput =&gt;
-    notes.trim().isEmpty || (subjectRequired &amp;&amp; subject.trim().isEmpty);</code></pre>
+    (!allowEmptyNotes &amp;&amp; notes.trim().isEmpty) ||
+    (subjectRequired &amp;&amp; subject.trim().isEmpty);</code></pre>
 </section>
 
   </section>
@@ -105,7 +106,7 @@ ou sujet vide alors qu'il est exigé.</p>
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

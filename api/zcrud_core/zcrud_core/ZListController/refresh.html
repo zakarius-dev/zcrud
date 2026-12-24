@@ -62,7 +62,11 @@
     </section>
     
 <section class="desc markdown">
-  <p>Relance la requête courante depuis la première page.</p>
+  <p>Relance la requête courante depuis la première page, et rouvre l'écoute
+si elle était perdue (erreur ou fin du flux, <code>watch</code> qui a levé).</p>
+<p>Le <code>Future</code> rendu se termine quand le listing est <strong>à jour</strong> : si un
+signal de mutation ou un changement de requête survient pendant la
+lecture, il attend aussi celle qui la remplace.</p>
 </section>
 
 
@@ -70,8 +74,17 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; refresh() async {
+  _syncMutationSubscription();
   _resetPagination();
-  await _runQuery();
+  await _launch();
+  &#47;&#47; Chaque course n&#39;est attendue qu&#39;UNE fois : attendre une course déjà
+  &#47;&#47; terminée bouclerait en microtâches, sans jamais rendre la main à la
+  &#47;&#47; lecture en vol.
+  Future&lt;void&gt;? awaited;
+  while (_queryInFlight &amp;&amp; !_disposed &amp;&amp; !identical(awaited, _running)) {
+    awaited = _running;
+    await awaited;
+  }
 }</code></pre>
 </section>
 
@@ -100,7 +113,7 @@
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

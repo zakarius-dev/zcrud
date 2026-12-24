@@ -69,6 +69,28 @@ exactement ses valeurs d'origine (largeur dérivée du schéma, défauts
 Syncfusion pour le reste).</p>
 <p>Priorité de largeur : <a href="../../zcrud_list/ZSfColumnSizing/width.html">ZSfColumnSizing.width</a> &gt; <code>ZListColumn.width</code>
 (dérivée du type de champ) &gt; mode de largeur (colonne, puis grille).</p>
+<p><strong>Colonne d'actions de ligne</strong> : elle se règle ici aussi, sous son nom
+réservé <code>'__zActions'</code> (jamais un nom de champ). Sans entrée pour ce
+nom, sa largeur est <strong>dérivée</strong> des actions affichées : le plus grand
+nombre d'actions d'une ligne rendue × 48 dp, plus 16 dp de marge — avec
+un pager, elle suit la page courante. Une entrée <strong>prime</strong> sur cette
+dérivation :</p>
+<ul>
+<li><a href="../../zcrud_list/ZSfColumnSizing/width.html">ZSfColumnSizing.width</a> impose la largeur telle quelle ; trop étroite
+pour les boutons de la ligne la plus fournie, la cellule déborde — sauf
+si l'interaction fournit un déclencheur (<code>actionsTrigger</code>), que la
+cellule montre alors à la place de ses boutons ;</li>
+<li><a href="../../zcrud_list/ZSfColumnSizing/minimumWidth.html">ZSfColumnSizing.minimumWidth</a> et <a href="../../zcrud_list/ZSfColumnSizing/maximumWidth.html">ZSfColumnSizing.maximumWidth</a>
+bornent la largeur dérivée ;</li>
+<li><a href="../../zcrud_list/ZSfColumnSizing/widthMode.html">ZSfColumnSizing.widthMode</a> seul, sans largeur, écarte la dérivation :
+la colonne suit ce mode, et n'est alors pas figée (cf.
+<a href="../../zcrud_list/ZSfDataGridRenderer/freezeActionsColumn.html">freezeActionsColumn</a>).</li>
+</ul>
+<p>Une action <strong>sans icône</strong> se rend par un bouton texte, dont la largeur
+dépend du libellé : tant qu'une ligne rendue en porte une, la largeur
+n'est pas dérivée et la colonne prend celle que lui donne le mode de
+largeur de la grille. Déclarer ici une largeur pour <code>'__zActions'</code> reste
+le moyen de la fixer.</p>
 </section>
 
       
@@ -103,7 +125,7 @@ Syncfusion pour le reste).</p>
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

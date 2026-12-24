@@ -69,9 +69,12 @@
     
 <section class="desc markdown">
   <p>Flux temps réel <strong>nu</strong> filtré/trié/paginé selon <code>request</code>.</p>
+<p><strong>La première émission de chaque abonnement est l'état courant</strong> de la
+requête, remise dès l'abonnement ; chaque émission suivante signale une
+mutation. Contrat complet, et façon de le tenir sur un flux de diffusion :
+<code>ZReadOnlyRepository.watch</code>.</p>
 <p>La portée de suppression est choisie par <code>ZDataRequest.deletedScope</code>
-(défaut <code>ZDeletedScope.aliveOnly</code> — comportement historique). Flux
-corbeille en une ligne :
+(défaut <code>ZDeletedScope.aliveOnly</code>). Flux corbeille en une ligne :
 <code>watch(request.copyWith(deletedScope: ZDeletedScope.deletedOnly))</code>.</p>
 </section>
 
@@ -111,7 +114,7 @@ Stream&lt;List&lt;T&gt;&gt; watch(ZDataRequest request) {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -54,9 +54,10 @@
 
     
 <section class="desc markdown">
-  <p>Configuration OPT-IN de l'habillage carte d'un champ rich-text.</p>
-<p>Passée à <code>ZMarkdownField(chrome: …)</code> — <code>null</code> (défaut) ⇒ rendu historique
-STRICTEMENT inchangé.</p>
+  <p>Configuration de l'habillage carte d'un champ rich-text.</p>
+<p>Passée à <code>ZMarkdownField(chrome: …)</code>. <code>null</code> ⇒ le champ applique le chrome
+par DÉFAUT de son mode (carte pour le champ compact du registre, aucune
+carte pour la voie <code>controller</code> et le mode <code>block</code>).</p>
 </section>
 
 
@@ -73,7 +74,7 @@ STRICTEMENT inchangé.</p>
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -107,10 +108,7 @@ STRICTEMENT inchangé.</p>
 
 </dt>
 <dd>
-  <strong>Articulation legacy de l'écriture</strong> (inline uniquement, OPT-IN) :
-<code>true</code> ⇒ la tranche n'est écrite QUE sur « Valider » ou sur perte de
-focus (mesuré sur le legacy) — plus d'écriture à la frappe. <code>false</code>
-(défaut) ⇒ l'auto-save actuel des hôtes existants est CONSERVÉ.
+  <strong>Écriture DIFFÉRÉE</strong> (modes éditeur, opt-in).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -304,7 +302,7 @@ en dur, REFUSÉ ici : chaîne paramètre &gt; seam (<code>onGradient</code> du
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

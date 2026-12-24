@@ -57,6 +57,7 @@
 <span class="returntype"><a href="../zcrud_select/ZSelectTileMetrics-class.html">ZSelectTileMetrics</a></span>
 <span class="name ">zSelectTileMetricsOf</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="zSelectTileMetricsOf-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span></li>
 <li><span class="parameter" id="zSelectTileMetricsOf-param-spec"><span class="type-annotation"><a href="../zcrud_select/ZSelectTileSpec-class.html">ZSelectTileSpec</a>?</span> <span class="parameter-name">spec</span>, </span></li>
+<li><span class="parameter" id="zSelectTileMetricsOf-param-tint"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">tint</span>, </span></li>
 </ol>})
 
         
@@ -66,10 +67,16 @@
 <section class="desc markdown">
   <p>Résout les métriques du déclencheur — <strong>paramètre (<a href="../zcrud_select/ZSelectTileSpec-class.html">ZSelectTileSpec</a>) &gt; jeton
 (<code>ZcrudTheme.select*</code>) &gt; référence (<a href="../zcrud_select/ZSelectTileReference-class.html">ZSelectTileReference</a>)</strong>.</p>
-<p><strong>Hôte passif immobile</strong> : sans <code>spec</code> ET sans jeton, chaque valeur rendue
-est <strong>exactement</strong> celle de la référence. Les huit jetons sont absents de
-<code>ZcrudTheme.fallback()</code> — un hôte qui n'a rien déclaré ne peut donc pas
-bouger.</p>
+<p><strong>Aucun jeton n'agit tant qu'il n'est pas déclaré</strong> : sans <code>spec</code> ET sans
+jeton, chaque valeur rendue est <strong>exactement</strong> celle de la référence. Les
+jetons <code>select*</code> sont absents de <code>ZcrudTheme.fallback()</code> — un hôte qui n'a
+rien déclaré obtient l'apparence de référence, jamais une valeur neutre.</p>
+<p><code>tint</code> est la <strong>teinte par type de champ</strong> déjà normalisée
+(<code>zResolveFieldTint</code>), ou <code>null</code> si aucun résolveur ne la sert. Elle n'est
+consultée que pour le dernier maillon du duo d'état renseigné
+(<a href="../zcrud_select/ZSelectTileMetrics/selectedBorderColor.html">ZSelectTileMetrics.selectedBorderColor</a> / <code>selectedBorderWidth</code>) : sans
+elle, ce duo vaut <strong>exactement</strong> celui du repos, et le déclencheur ne
+réagit pas à la présence d'une valeur.</p>
 </section>
 
 
@@ -79,6 +86,7 @@ bouger.</p>
   <pre class="language-dart"><code class="language-dart">ZSelectTileMetrics zSelectTileMetricsOf(
   BuildContext context, {
   ZSelectTileSpec? spec,
+  Color? tint,
 }) {
   final ZcrudTheme token = ZcrudTheme.of(context);
   final ThemeData theme = Theme.of(context);
@@ -95,14 +103,70 @@ bouger.</p>
       ? ZSelectTileReference.minTileHeight
       : requested;
 
+  &#47;&#47; invariant AD-10 : un palier NON POSITIF (0, négatif) ne lève pas et ne
+  &#47;&#47; devine pas un nombre — il vaut « aucune coupure », l&#39;échappatoire
+  &#47;&#47; documentée pour un hôte qui veut ses quinze valeurs à l&#39;écran.
+  final int? requestedMaxChips = spec?.summaryMaxChips ??
+      token.selectSummaryMaxChips ??
+      ZSelectTileReference.summaryMaxChips;
+  final int? summaryMaxChips =
+      (requestedMaxChips != null &amp;&amp; requestedMaxChips &gt; 0)
+          ? requestedMaxChips
+          : null;
+
+  &#47;&#47; Duo de REPOS, résolu d&#39;abord : il sert aussi de dernier maillon à l&#39;état
+  &#47;&#47; renseigné, ce qui est la charnière de l&#39;inertie décrite plus bas.
+  final Color borderColor = spec?.borderColor ??
+      token.selectTileBorderColor ??
+      scheme.outlineVariant;
+  final double borderWidth = spec?.borderWidth ??
+      token.selectTileBorderWidth ??
+      ZSelectTileReference.borderWidth;
+
+  &#47;&#47; ── État RENSEIGNÉ ────────────────────────────────────────────────────────
+  &#47;&#47; Application DIRECTE de la teinte, sans jeton booléen d&#39;activation : un
+  &#47;&#47; drapeau à défaut `true` serait le premier du socle qu&#39;il faudrait DÉPOSER
+  &#47;&#47; pour retenir un rendu, exactement l&#39;inverse de la grammaire opt-in du
+  &#47;&#47; canal de teinte (cf. le libellé flottant dans `z_theme.dart`). Le
+  &#47;&#47; déclencheur est ici : `tint == null` ⇒ le duo de repos est reconduit tel
+  &#47;&#47; quel dans les deux états.
+  &#47;&#47;
+  &#47;&#47; Conséquence MESURÉE et voulue : l&#39;ÉPAISSEUR ne bouge jamais seule. Sans
+  &#47;&#47; résolveur de dégradé, une bordure qui s&#39;épaissirait au remplissage serait
+  &#47;&#47; un changement de rendu que l&#39;application n&#39;a pas demandé et que rien ne
+  &#47;&#47; rend lisible (aucune couleur ne l&#39;accompagne). Avec résolveur, couleur et
+  &#47;&#47; épaisseur changent ENSEMBLE — deux canaux pour un même état, jamais la
+  &#47;&#47; couleur seule (AD-13).
+  final Color selectedBorderColor = spec?.selectedBorderColor ??
+      token.selectTileSelectedBorderColor ??
+      (tint == null
+          ? borderColor
+          : tint.withValues(
+              alpha: ZSelectTileReference.selectedBorderTintAlpha,
+            ));
+  final double selectedBorderWidth = spec?.selectedBorderWidth ??
+      token.selectTileSelectedBorderWidth ??
+      (tint == null
+          ? borderWidth
+          : ZSelectTileReference.selectedBorderWidth);
+
+  &#47;&#47; Pastille d&#39;ornement de l&#39;état VIDE. L&#39;atténuation n&#39;existe que là où la
+  &#47;&#47; pastille existe : sans le jeton d&#39;opacité du cœur, il n&#39;y a rien à
+  &#47;&#47; atténuer et la valeur reste `null` — aucun canal ne s&#39;ouvre tout seul.
+  final double? pillAlpha = token.adornmentIconBackgroundAlpha;
+  final double? emptyAdornmentAlpha = spec?.emptyAdornmentAlpha ??
+      token.selectTileEmptyAdornmentAlpha ??
+      (pillAlpha == null
+          ? null
+          : pillAlpha * ZSelectTileReference.emptyAdornmentAlphaFactor);
+
   return ZSelectTileMetrics(
     &#47;&#47; Dernier maillon = RÔLE, jamais un littéral.
-    borderColor: spec?.borderColor ??
-        token.selectTileBorderColor ??
-        scheme.outlineVariant,
-    borderWidth: spec?.borderWidth ??
-        token.selectTileBorderWidth ??
-        ZSelectTileReference.borderWidth,
+    borderColor: borderColor,
+    borderWidth: borderWidth,
+    selectedBorderColor: selectedBorderColor,
+    selectedBorderWidth: selectedBorderWidth,
+    emptyAdornmentAlpha: emptyAdornmentAlpha,
     radius: spec?.cardRadius ??
         token.selectTileRadius ??
         ZSelectTileReference.cardRadius,
@@ -126,10 +190,23 @@ bouger.</p>
     chipBackgroundColor:
         spec?.chipBackgroundColor ?? scheme.surfaceContainerHighest,
     chipForegroundColor: spec?.chipForegroundColor ?? scheme.onSurface,
-    chipFontSize: spec?.chipFontSize ?? ZSelectTileReference.chipFontSize,
+    chipFontSize: spec?.chipFontSize ??
+        token.selectSummaryChipFontSize ??
+        ZSelectTileReference.chipFontSize,
     chipSpacing: spec?.chipSpacing ?? ZSelectTileReference.chipSpacing,
     chipRunSpacing:
         spec?.chipRunSpacing ?? ZSelectTileReference.chipRunSpacing,
+    chipRadius: spec?.chipRadius ??
+        token.selectSummaryChipRadius ??
+        ZSelectTileReference.summaryChipRadius,
+    &#47;&#47; invariant AD-13 : insets DIRECTIONNELS (jamais `left`&#47;`right`).
+    chipPadding: spec?.chipPadding ??
+        token.selectSummaryChipPadding ??
+        const EdgeInsetsDirectional.symmetric(
+          horizontal: ZSelectTileReference.summaryChipPaddingHorizontal,
+          vertical: ZSelectTileReference.summaryChipPaddingVertical,
+        ),
+    summaryMaxChips: summaryMaxChips,
     placeholderColor: spec?.placeholderColor ?? scheme.onSurfaceVariant,
     valueColor: spec?.valueColor ?? scheme.onSurface,
     &#47;&#47; invariant AD-13 : insets DIRECTIONNELS (jamais `left`&#47;`right`).
@@ -168,7 +245,7 @@ bouger.</p>
 <footer>
   <span class="no-break">
     zcrud_select
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

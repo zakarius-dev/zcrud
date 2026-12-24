@@ -103,7 +103,7 @@
 
         <dt id="state" class="property">
   <span class="name"><a href="../zcrud_session/ZWhiteExamSessionController/state.html">state</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueNotifier-class.html">ValueNotifier</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZWhiteExamSessionViewState-class.html">ZWhiteExamSessionViewState</a></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueNotifier-class.html">ValueNotifier</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZWhiteExamSessionViewState-class.html">ZWhiteExamSessionViewState</a></span>&gt;</span></span>
   
 
 </dt>
@@ -135,6 +135,19 @@
 
 </dd>
 
+        <dt id="answerAt" class="callable">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionController/answerAt.html">answerAt</a></span><span class="signature">(<wbr><span class="parameter" id="answerAt-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span>, </span><span class="parameter" id="answerAt-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>quality</code> pour la question <code>index</code> en déléguant au moteur.
+  
+
+</dd>
+
         <dt id="dispose" class="callable">
   <span class="name"><a href="../zcrud_session/ZWhiteExamSessionController/dispose.html">dispose</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
@@ -144,6 +157,20 @@
 </dt>
 <dd>
   Libère l'écoute locale ; le moteur reste la propriété de l'hôte.
+  
+
+</dd>
+
+        <dt id="dontKnowAt" class="callable">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionController/dontKnowAt.html">dontKnowAt</a></span><span class="signature">(<wbr><span class="parameter" id="dontKnowAt-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre « je ne sais pas » pour la question <code>index</code> en déléguant au
+moteur : la question compte répondue et fausse.
   
 
 </dd>
@@ -175,7 +202,7 @@
 </dd>
 
         <dt id="submit" class="callable">
-  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionController/submit.html">submit</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionController/submit.html">submit</a></span><span class="signature">(<wbr>{<span class="parameter" id="submit-param-countUnansweredAsIncorrect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">countUnansweredAsIncorrect</span> = <span class="default-value">false</span></span>})
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -183,6 +210,20 @@
 </dt>
 <dd>
   Soumet l'examen en déléguant au moteur.
+  
+
+</dd>
+
+        <dt id="toggleMarkAt" class="callable">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionController/toggleMarkAt.html">toggleMarkAt</a></span><span class="signature">(<wbr><span class="parameter" id="toggleMarkAt-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Bascule le marquage de la question <code>index</code> en déléguant au moteur ; la
+réponse n'est pas touchée.
   
 
 </dd>
@@ -250,7 +291,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

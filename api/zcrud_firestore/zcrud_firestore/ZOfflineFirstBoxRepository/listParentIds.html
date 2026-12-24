@@ -95,24 +95,29 @@ silencieuse, précisément le mode que cette API existe pour éliminer.</p>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Future&lt;ZResult&lt;List&lt;String&gt;&gt;&gt; listParentIds() async {
-  final resolved =
-      _resolver.resolveParentCollection(kind: _kind, userId: _userId);
+  final resolved = _resolver.resolveParentCollection(
+    kind: _kind,
+    userId: _userId,
+  );
   final path = resolved.fold&lt;String?&gt;((_) =&gt; null, (p) =&gt; p);
   if (path == null) {
     return Left&lt;ZFailure, List&lt;String&gt;&gt;(
       resolved.swap().getOrElse(
-            () =&gt; const ZDomainFailure(&#39;chemin parent non résolu&#39;),
-          ),
+        () =&gt; const ZDomainFailure(&#39;chemin parent non résolu&#39;),
+      ),
     );
   }
   try {
     final snap = await _collection(path).get();
-    return Right&lt;ZFailure, List&lt;String&gt;&gt;(
-      &lt;String&gt;[for (final d in snap.docs) d.id],
-    );
+    return Right&lt;ZFailure, List&lt;String&gt;&gt;(&lt;String&gt;[
+      for (final d in snap.docs) d.id,
+    ]);
   } on Object catch (e, s) {
-    _log(&#39;listParentIds a échoué (kind=$_kind, path=$path)&#39;,
-        error: e, stackTrace: s);
+    _log(
+      &#39;listParentIds a échoué (kind=$_kind, path=$path)&#39;,
+      error: e,
+      stackTrace: s,
+    );
     return Left&lt;ZFailure, List&lt;String&gt;&gt;(
       ZServerFailure(&#39;Énumération des parents impossible : $e&#39;),
     );
@@ -145,7 +150,7 @@ Future&lt;ZResult&lt;List&lt;String&gt;&gt;&gt; listParentIds() async {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

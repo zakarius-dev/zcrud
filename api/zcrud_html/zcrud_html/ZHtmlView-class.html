@@ -54,10 +54,14 @@
 
     
 <section class="desc markdown">
-  <p>Affiche du HTML en LECTURE via <code>flutter_html</code>.</p>
-<p><a href="../zcrud_html/ZHtmlView/html.html">html</a> est la valeur persistée (HTML <code>String</code>) — non-<code>String</code>/<code>null</code> ⇒ rendu
-vide ; un HTML malformé (<code>String</code>) est rendu best-effort, jamais <code>throw</code>
-(AD-10). <a href="../zcrud_html/ZHtmlView/label.html">label</a> alimente le <code>Semantics</code> de conteneur.</p>
+  <p>Affiche du HTML en lecture, sans moteur web.</p>
+<p>Rend les paragraphes, titres, listes, citations, tableaux, images (adresse
+<code>http(s)</code> ou image intégrée), couleurs, tailles, polices et alignements. Un
+contenu qui demanderait un moteur web (vidéo, <code>iframe</code>, SVG) est remplacé
+par une mention ; les scripts et feuilles de style ne sont ni exécutés ni
+affichés. Les liens sont présentés, sans être activables.</p>
+<p>Une valeur <code>null</code> ou vide n'affiche rien ; un HTML malformé se rend au
+mieux, jamais par une exception (invariant AD-10).</p>
 </section>
 
 
@@ -94,7 +98,7 @@ vide ; un HTML malformé (<code>String</code>) est rendu best-effort, jamais <co
           <span class="name"><a href="../zcrud_html/ZHtmlView/ZHtmlView.html">ZHtmlView</a></span><span class="signature">({<span class="parameter" id="param-html"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">html</span>, </span><span class="parameter" id="param-label"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">label</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
-          Construit le rendu HTML en lecture. Aucun type tiers en signature (AD-40).
+          Construit le rendu de <code>html</code>, annoncé sous <code>label</code>.
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -124,7 +128,7 @@ vide ; un HTML malformé (<code>String</code>) est rendu best-effort, jamais <co
 
 </dt>
 <dd>
-  HTML persisté à rendre (<code>String</code>). <code>null</code> ⇒ rendu vide (défensif AD-10).
+  HTML persisté à rendre.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -148,7 +152,7 @@ vide ; un HTML malformé (<code>String</code>) est rendu best-effort, jamais <co
 
 </dt>
 <dd>
-  Libellé du champ, exposé au lecteur d'écran (<code>Semantics</code>). Optionnel.
+  Libellé annoncé par un lecteur d'écran.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -356,7 +360,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_html
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

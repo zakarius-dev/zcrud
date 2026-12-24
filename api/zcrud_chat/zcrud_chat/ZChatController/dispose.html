@@ -69,7 +69,7 @@
 <section class="desc markdown">
   <p>Discards any resources used by the object.</p>
 <p>After this is called, the object is not in a usable state and should be
-discarded (calls to <a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/addListener.html">addListener</a> will throw after the object is disposed).</p>
+discarded (calls to <a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/addListener.html">addListener</a> will throw after the object is disposed).</p>
 <p>This method should only be called by the object's owner.</p>
 <p>This method does not notify listeners, and clears the listener list once
 it is called. Consumers of this class must decide on whether to notify
@@ -87,6 +87,7 @@ void dispose() {
     token.cancel();
   }
   _tokens.clear();
+  _adopted.clear();
   _states.clear();
   _interrupted.clear();
   _requestByMessageId.clear();
@@ -100,10 +101,16 @@ void dispose() {
   _liveAnnouncement.dispose();
   _editing.dispose();
   _draftSeeds.dispose();
+  _suggestions.dispose();
+  _draftRestored.dispose();
   for (final ValueNotifier&lt;String&gt; n in _streamTexts.values) {
     n.dispose();
   }
   _streamTexts.clear();
+  for (final ValueNotifier&lt;List&lt;ZContentBlock&gt;&gt; n in _streamBlocks.values) {
+    n.dispose();
+  }
+  _streamBlocks.clear();
   for (final ValueNotifier&lt;ZChatStreamProgress&gt; n in _progress.values) {
     n.dispose();
   }
@@ -138,7 +145,7 @@ void dispose() {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

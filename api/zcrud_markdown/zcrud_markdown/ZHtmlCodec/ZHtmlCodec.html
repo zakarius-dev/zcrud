@@ -54,18 +54,19 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">ZHtmlCodec</span>(<wbr>)
+      <span class="name ">ZHtmlCodec</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-customBlocks"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/flutter_quill_delta_from_html/1.5.3/parser_custom_html_part/CustomHtmlPart-class.html">CustomHtmlPart</a></span>&gt;</span></span> <span class="parameter-name">customBlocks</span> = <span class="default-value">const &lt;html_from.CustomHtmlPart&gt;[]</span>, </span></li>
+</ol>})
     </section>
     
 <section class="desc markdown">
-  <p>Codec <code>const</code> (aucun état mutable).</p>
+  <p>Codec <code>const</code> (aucun état mutable) ; <code>customBlocks</code> vide ⇒ inchangé.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">const ZHtmlCodec();</code></pre>
+  <pre class="language-dart"><code class="language-dart">const ZHtmlCodec({this.customBlocks = const &lt;html_from.CustomHtmlPart&gt;[]});</code></pre>
 </section>
 
 
@@ -93,7 +94,7 @@
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

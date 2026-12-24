@@ -44,36 +44,40 @@
       
 <section class="desc markdown">
   <h1 id="zcrud_html">zcrud_html</h1>
-<p>Champ HTML WYSIWYG pour zcrud — édition via une WebView à controller isolé,
-lecture native, format persisté en <code>String</code> HTML.</p>
+<p>Champ HTML riche pour zcrud — édition visuelle et lecture natives, sans moteur
+web, format persisté en <code>String</code> HTML.</p>
 <h2 id="aperu-apercu">Aperçu {#apercu}</h2>
-<p><code>zcrud_html</code> est le satellite <strong>HTML WYSIWYG</strong> de zcrud : une <strong>2ᵉ voie</strong>
-rich-text, exclusive de celle de <code>zcrud_markdown</code>. Là où <code>zcrud_markdown</code>
-édite en Delta interne avec un <code>ZCodec</code> pluggable, <code>zcrud_html</code> édite
-<strong>directement en HTML</strong> via une WebView (<code>html_editor_enhanced</code>) et lit avec
-un rendu HTML natif (<code>flutter_html</code>) — sans jamais passer par un document
-Delta. C'est le choix pertinent quand le format persisté doit rester du HTML
-<code>String</code> sans intermédiaire de conversion.</p>
+<p><code>zcrud_html</code> est la voie <strong>HTML</strong> du texte riche de zcrud, exclusive de celle de
+<code>zcrud_markdown</code>. L'éditeur est natif (<code>flutter_quill</code>) : il fonctionne sur
+toutes les plateformes, bureau compris, et aucun script ne s'exécute.</p>
+<p>Sa règle : <strong>ne jamais perdre de HTML existant</strong>.</p>
+<ul>
+<li>Ce que l'éditeur sait présenter (gras, couleurs, tailles, listes, titres,
+alignements, liens…) se modifie comme du texte ; les classes, identifiants,
+styles et balises inconnus restent attachés au texte et ressortent.</li>
+<li>Un tableau s'affiche et se modifie cellule par cellule ; ses classes, styles
+et fusions restent ceux d'origine.</li>
+<li>Une image, une vidéo ou tout autre élément est conservé tel quel et se modifie
+par son code HTML.</li>
+<li>Un contenu non modifié n'est jamais réécrit ; dans un contenu modifié, seuls
+les blocs touchés le sont.</li>
+</ul>
 <p>Ce paquet fournit :</p>
 <ul>
-<li><code>ZHtmlEditorField</code> — le champ d'édition WYSIWYG, au controller WebView
-<strong>isolé</strong> (créé une seule fois, jamais recréé au rebuild) ;</li>
-<li><code>ZHtmlView</code> — le rendu de lecture, natif et défensif ;</li>
 <li><code>registerZHtmlFields</code> — l'enrôlement des <code>kind</code> <code>html</code>/<code>inlineHtml</code> dans un
-<code>ZWidgetRegistry</code> injecté.</li>
+<code>ZWidgetRegistry</code> injecté ;</li>
+<li><code>ZHtmlView</code> — le rendu de lecture.</li>
 </ul>
-<p><strong>Utilisez ce paquet</strong> quand votre application doit éditer du HTML <code>String</code>
-en WYSIWYG (par exemple pour interopérer avec un système existant qui attend
-du HTML). <strong>N'utilisez pas ce paquet</strong> si un round-trip Markdown ou Delta
-suffit, ou si l'accessibilité fine de l'édition est prioritaire : préférez
-alors <code>zcrud_markdown</code>, dont l'éditeur Quill est nativement accessible — la
-WebView de ce paquet reste hors du contrôle <code>Semantics</code> du socle côté
-édition.</p>
+<p><strong>Utilisez ce paquet</strong> quand la valeur persistée doit rester du HTML, notamment
+s'il existe déjà des contenus. <strong>Préférez <code>zcrud_markdown</code></strong> si le format est
+libre, ou pour les formules mathématiques, affichées ici comme du texte.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
+<p>Déclarez aussi les copies corrigées de <code>flutter_quill</code>, <code>flutter_colorpicker</code>
+(<a href="../../docs/private-git-consumption.md#copies-tierces">overrides des copies tierces</a>) : sans elles, <code>pub get</code> échoue.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
 <pre class="language-dart"><code class="language-dart">import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_html/zcrud_html.dart';
@@ -85,7 +89,7 @@ void bootstrap(ZWidgetRegistry registry) {
 }
 </code></pre>
 <p>Une fois enregistré, un <code>ZFieldSpec</code> de <code>kind: 'html'</code> (ou <code>'inlineHtml'</code>) est
-rendu automatiquement par <code>ZHtmlEditorField</code> en édition et <code>ZHtmlView</code> en
+rendu automatiquement par l'éditeur, ou par <code>ZHtmlView</code> en
 lecture, au travers du dispatcher de champs du cœur — aucun câblage widget par
 widget n'est nécessaire.</p>
 <h2 id="concepts-cls-concepts-cles">Concepts clés {#concepts-cles}</h2>
@@ -95,13 +99,16 @@ widget n'est nécessaire.</p>
 une seule voie au bootstrap. La collision est détectée par le contrat cœur
 <code>ZWidgetRegistry.register</code> (<code>throw</code>), jamais par une dépendance directe
 entre les deux paquets — interdite par l'invariant <a href="../../docs/site/concepts/invariants.md#ad-1">AD-1</a>.</li>
-<li><strong>Controller isolé et commit débouncé (invariant <a href="../../docs/site/concepts/invariants.md#ad-2">AD-2</a>)</strong> —
-le <code>HtmlEditorController</code> est créé une seule fois ; toute la mécanique
-temporelle de débounce vit dans <code>ZHtmlCommitDebouncer</code>, une classe pur-Dart
-testable indépendamment de la WebView.</li>
-<li><strong>Isolation des dépendances lourdes (invariant <a href="../../docs/site/concepts/invariants.md#ad-1">AD-1</a>)</strong> —
-<code>html_editor_enhanced</code> et <code>flutter_html</code> sont confinées à <code>lib/src/</code> :
-aucun de leurs types n'apparaît dans le barrel public.</li>
+<li><strong>Garde à l'ouverture</strong> — chaque bloc est régénéré puis comparé à l'original
+dès la lecture. S'il diffère en quoi que ce soit, il devient un fragment
+conservé intact.</li>
+<li><strong>Contrôleurs stables et écriture différée (invariant <a href="../../docs/site/concepts/invariants.md#ad-2">AD-2</a>)</strong> —
+les contrôleurs sont créés une fois ; la saisie est remontée après un court
+délai, à la perte du focus et à la destruction du champ.</li>
+<li><strong>Dépendances confinées (invariant <a href="../../docs/site/concepts/invariants.md#ad-1">AD-1</a>)</strong> —
+aucun type de <code>flutter_quill</code> ni de <code>html</code> n'apparaît dans l'API publique.</li>
+<li><strong>Libellés</strong> — chaque texte se remplace en déclarant sa clé <code>z.html.*</code> dans les
+libellés du <code>ZcrudScope</code> ; le français et l'anglais sont fournis.</li>
 </ul>
 <h2 id="api-principale-api-principale">API principale {#api-principale}</h2>
 <table>
@@ -112,10 +119,6 @@ aucun de leurs types n'apparaît dans le barrel public.</li>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>ZHtmlEditorField</code></td>
-<td>Champ d'édition HTML WYSIWYG à controller WebView isolé.</td>
-</tr>
 <tr>
 <td><code>ZHtmlView</code></td>
 <td>Rendu de lecture HTML natif, défensif sur un contenu malformé.</td>
@@ -134,25 +137,25 @@ malformé se rend en best-effort, jamais un <code>throw</code>.</li>
 <li><strong>Re-sync guardée hors focus</strong> — une valeur externe n'est réinjectée dans
 l'éditeur que si le champ n'a pas le focus, pour ne jamais écraser une
 saisie en cours.</li>
-<li><strong>Pertes de round-trip bornées</strong> — code inline, <code>&lt;div&gt;</code>/CSS inline exotiques
-et embeds spécifiques à un éditeur tiers dégradent proprement plutôt que de
-faire échouer la conversion.</li>
-<li><strong>Accessibilité limitée côté édition</strong> — la WebView embarque son propre DOM :
-les <code>Semantics</code> fines y échappent au contrôle du paquet. Le rendu de lecture
-<code>ZHtmlView</code>, lui, expose un <code>Semantics</code> de conteneur complet et hérite du
-thème ambiant.</li>
-<li><strong>Aucune dépendance réseau (invariant <a href="../../docs/site/concepts/invariants.md#ad-12">AD-12</a>)</strong> —
-ni CDN, ni endpoint en dur : un rendu de formule mathématique par CDN
-externe est hors périmètre offline de zcrud et n'est jamais réintroduit ici.</li>
-<li><strong>WebView non montable sous <code>flutter_test</code></strong> — la mécanique de débounce est
-prouvée par <code>ZHtmlCommitDebouncer</code> en isolation, pas par un test qui monte
-la WebView (indisponible en VM).</li>
+<li><strong>Écriture</strong> — les mises en forme s'écrivent en balises simples (<code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>,
+<code>&lt;u&gt;</code>, <code>&lt;span style&gt;</code>) ; un bloc modifié est réécrit ainsi, <code>&lt;strong&gt;</code> y
+devient <code>&lt;b&gt;</code>.</li>
+<li><strong>Lecture</strong> — vidéos, <code>iframe</code> et SVG sont remplacés par une mention, les liens
+ne sont pas activables, une cellule fusionnée en hauteur s'affiche sur sa
+première ligne.</li>
+<li><strong>Sécurité</strong> — rien ne s'exécute à l'affichage, et le HTML écrit est toujours
+échappé. Le paquet <strong>conserve</strong> en revanche un script déjà présent dans la
+valeur : une application qui publie ce HTML sur le web doit l'assainir.</li>
+<li><strong>Collage</strong> — le HTML d'une autre application garde ses tableaux, sans scripts
+ni gestionnaires d'événements.</li>
+<li><strong><code>flutter_html</code></strong> — une application qui l'utilise par ailleurs en 3.0.0 doit
+borner <code>html</code> sous 0.15.7, contre laquelle il ne compile plus.</li>
 </ul>
 <h2 id="voir-aussi-voir-aussi">Voir aussi {#voir-aussi}</h2>
 <ul>
 <li>Fiche paquet : <a href="../../docs/site/paquets/zcrud_html.md"><code>docs/site/paquets/zcrud_html.md</code></a></li>
 <li><a href="../../docs/site/concepts/invariants.md">Invariants d'architecture</a> — définitions canoniques AD-1 à AD-16.</li>
-<li><code>zcrud_markdown</code> — voie d'édition Delta/Markdown alternative, exclusive de ce paquet.</li>
+<li><code>zcrud_markdown</code> — voie Delta/Markdown alternative, exclusive de ce paquet.</li>
 <li><code>zcrud_core</code> — <code>ZWidgetRegistry</code>, <code>ZFieldSpec</code>, dispatcher de champs.</li>
 </ul>
 <h2 id="licence-licence">Licence {#licence}</h2>
@@ -167,7 +170,8 @@ la WebView (indisponible en VM).</li>
   <span class="name"><a href="zcrud_html/">zcrud_html</a></span> 
 
 </dt>
-<dd>Barrel d'API publique de <code>zcrud_html</code> — satellite HTML WYSIWYG (fp-4-3, AD-50).
+<dd>Champ HTML riche de zcrud : édition visuelle et lecture, format persisté
+HTML <code>String</code>.
 </dd>
 
         </dl>
@@ -197,7 +201,7 @@ la WebView (indisponible en VM).</li>
 <footer>
   <span class="no-break">
     zcrud_html
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

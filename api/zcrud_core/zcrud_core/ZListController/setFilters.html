@@ -64,6 +64,9 @@
     
 <section class="desc markdown">
   <p>Remplace les filtres, réinitialise la pagination et re-interroge.</p>
+<p>La liste est <strong>copiée</strong>, opérandes de type liste comprises
+(<code>ZFilterOp.isIn</code>) : la modifier après l'appel ne change ni ce qui est lu,
+ni ce qui est écouté. Repasser la liste modifiée pour l'appliquer.</p>
 </section>
 
 
@@ -71,9 +74,8 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">void setFilters(List&lt;ZFilter&gt; filters) {
-  _filters = filters;
-  _resetPagination();
-  unawaited(_runQuery());
+  _filters = _frozenFilters(filters);
+  _restart();
 }</code></pre>
 </section>
 
@@ -102,7 +104,7 @@
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

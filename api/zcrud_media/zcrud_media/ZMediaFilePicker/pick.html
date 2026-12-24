@@ -92,7 +92,7 @@ Future&lt;List&lt;AppFile&gt;&gt; pick({
           multiple: _multiple(config),
           limit: config.maxFiles,
         );
-        return _maybeCrop(picked);
+        return await _maybeCrop(picked);
       case ZFileSource.camera:
         &#47;&#47; Capture unique déléguée à l&#39;appareil photo du système d&#39;exploitation.
         final picked = await _imageSeam.pickImages(
@@ -100,7 +100,7 @@ Future&lt;List&lt;AppFile&gt;&gt; pick({
           multiple: false,
           limit: 1,
         );
-        return _maybeCrop(picked);
+        return await _maybeCrop(picked);
       case ZFileSource.filePicker:
         return await _fileSeam.pickFiles(
           extensions: config.effectiveExtensions,
@@ -145,7 +145,7 @@ Future&lt;List&lt;AppFile&gt;&gt; pick({
 <footer>
   <span class="no-break">
     zcrud_media
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

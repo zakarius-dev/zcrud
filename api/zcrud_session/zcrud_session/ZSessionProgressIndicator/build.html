@@ -124,7 +124,13 @@ Widget build(BuildContext context) {
     child: switch (style) {
       ZSessionProgressStyle.dots =&gt; _dots(context, theme),
       ZSessionProgressStyle.segmentedBar =&gt; _bar(context, theme),
+      ZSessionProgressStyle.segmentedMarker =&gt;
+        _segmentedMarker(context, theme),
       ZSessionProgressStyle.linear =&gt; _linear(context, theme),
+      &#47;&#47; `value` est PASSÉ, jamais recalculé : le texte peint et le `value`
+      &#47;&#47; annoncé ci-dessus sont alors littéralement la même expression, donc
+      &#47;&#47; structurellement incapables de diverger.
+      ZSessionProgressStyle.pill =&gt; _pill(context, theme, value),
     },
   );
 }</code></pre>
@@ -155,7 +161,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

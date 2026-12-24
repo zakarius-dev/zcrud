@@ -79,7 +79,15 @@ You might use this to initialize something for the controller.</p>
 void onInit() {
   super.onInit();
   &#47;&#47; Ré-émission EXACTE : aucune transformation&#47;filtrage&#47;réordonnancement.
-  _sub = _repo.watchAll().listen(items.assignAll);
+  _sub = _repo.watchAll().listen(
+    (values) {
+      error.value = null;
+      items.assignAll(values);
+    },
+    &#47;&#47; Sans ce rappel, une erreur du flux deviendrait une exception
+    &#47;&#47; asynchrone non interceptée chez l&#39;hôte.
+    onError: (Object e) =&gt; error.value = e,
+  );
 }</code></pre>
 </section>
 
@@ -108,7 +116,7 @@ void onInit() {
 <footer>
   <span class="no-break">
     zcrud_get
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

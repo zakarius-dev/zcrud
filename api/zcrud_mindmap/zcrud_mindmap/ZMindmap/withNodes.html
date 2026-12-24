@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the withNodes method from the ZMindmap class, for the Dart programming language.">
+  <title>withNodes method - ZMindmap class - zcrud_mindmap library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_mindmap</a></li>
+    <li><a href="../../zcrud_mindmap/">zcrud_mindmap.dart</a></li>
+    <li><a href="../../zcrud_mindmap/ZMindmap-class.html">ZMindmap</a></li>
+    <li class="self-crumb">withNodes method</li>
+  </ol>
+  <div class="self-name">withNodes</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_mindmap&#47;ZMindmap-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">withNodes</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="../../zcrud_mindmap/ZMindmap-class.html">ZMindmap</a></span>
+<span class="name ">withNodes</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="withNodes-param-nodes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_mindmap/ZMindmapNode-class.html">ZMindmapNode</a></span>&gt;</span></span> <span class="parameter-name">nodes</span></span></li>
+</ol>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Remplace <strong>la forêt entière</strong> en préservant <strong>tous les autres champs</strong>.</p>
+<p>C'est le dernier maillon de la chaîne d'édition de l'arbre :
+<a href="../../zcrud_mindmap/ZMindmapTreeOps-class.html">ZMindmapTreeOps</a> rend une <code>List&lt;ZMindmapNode&gt;</code>, et cette méthode est ce
+qui la repose dans l'entité. Sans elle, un appelant qui vient de produire
+une nouvelle forêt n'aurait que le constructeur nominal, où il devrait
+réénumérer chaque champ à la main — et perdrait <code>description</code>,
+<code>extension</code> ou <code>extra</code> au premier oubli, puis à chaque champ ajouté
+ensuite au cœur.</p>
+<h2 id="linvariant-de-larbre-tient-par-la-provenance-pas-par-labsence">L'invariant de l'arbre tient par la PROVENANCE, pas par l'absence</h2>
+<p>Le motif « la mutation de l'arbre passe par <a href="../../zcrud_mindmap/ZMindmapTreeOps-class.html">ZMindmapTreeOps</a> » reste la
+règle. <code>nodes</code> doit donc être <strong>une sortie de <a href="../../zcrud_mindmap/ZMindmapTreeOps-class.html">ZMindmapTreeOps</a></strong> — ou une
+forêt que l'appelant a construite lui-même en assumant sa cohérence
+(<code>level</code> en cascade depuis 0, identifiants uniques). Ce contrat porte sur
+ce que l'appelant fournit, pas sur ce que la signature interdit.</p>
+<h2 id="ce-que-la-mthode-garantit">Ce que la méthode garantit</h2>
+<ul>
+<li><strong>Préservation par construction</strong> de <code>id</code>, <code>folderId</code>, <code>title</code>,
+<code>description</code>, <code>extension</code> et <code>extra</code> — y compris les slots nullables,
+sans sentinelle nécessaire puisque rien d'autre que l'arbre ne bouge.</li>
+<li><strong>Normalisation identique au constructeur nominal</strong> : la liste rendue
+par <a href="../../zcrud_mindmap/ZMindmap/nodes.html">ZMindmap.nodes</a> est une copie <strong>non-modifiable</strong>. Les <code>level</code> ne
+sont <strong>pas</strong> renormalisés (le constructeur ne le fait pas non plus —
+seule <a href="../../zcrud_mindmap/ZMindmap/ZMindmap.fromJson.html">ZMindmap.fromJson</a> renormalise, parce qu'elle lit une donnée
+dont la cohérence n'est pas garantie).</li>
+<li>Une liste <strong>vide</strong> est admise : elle vide la carte de ses racines.</li>
+</ul>
+<p>Pour changer autre chose que l'arbre, utiliser <a href="../../zcrud_mindmap/ZMindmap/copyWithPreservingTree.html">copyWithPreservingTree</a>.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">ZMindmap withNodes(List&lt;ZMindmapNode&gt; nodes) {
+  return ZMindmap(
+    id: id,
+    folderId: folderId,
+    title: title,
+    description: description,
+    nodes: nodes,
+    extension: extension,
+    extra: extra,
+  );
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_mindmap</a></li>
+    <li><a href="../../zcrud_mindmap/">zcrud_mindmap</a></li>
+    <li><a href="../../zcrud_mindmap/ZMindmap-class.html">ZMindmap</a></li>
+    <li class="self-crumb">withNodes method</li>
+</ol>
+
+    <h5>ZMindmap class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_mindmap
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

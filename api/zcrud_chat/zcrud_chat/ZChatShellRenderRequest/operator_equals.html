@@ -108,6 +108,7 @@ bool operator ==(Object other) =&gt;
         runtimeType == other.runtimeType &amp;&amp;
         _sameList&lt;ZChatMessage&gt;(messages, other.messages) &amp;&amp;
         _sameList&lt;String&gt;(activeRequestIds, other.activeRequestIds) &amp;&amp;
+        _sameAnchors(streamAnchors, other.streamAnchors) &amp;&amp;
         identical(itemBuilder, other.itemBuilder) &amp;&amp;
         padding == other.padding &amp;&amp;
         reverse == other.reverse;</code></pre>
@@ -138,7 +139,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

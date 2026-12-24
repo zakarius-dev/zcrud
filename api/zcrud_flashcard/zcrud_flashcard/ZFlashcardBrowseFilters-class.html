@@ -68,7 +68,7 @@ porte pas non plus dossier/tags/types — délégués au
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZFlashcardBrowseFilters.new" class="callable">
-          <span class="name"><a href="../zcrud_flashcard/ZFlashcardBrowseFilters/ZFlashcardBrowseFilters.html">ZFlashcardBrowseFilters</a></span><span class="signature">({<span class="parameter" id="param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-searchFields"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_flashcard/ZFlashcardSearchField.html">ZFlashcardSearchField</a></span>&gt;</span></span> <span class="parameter-name">searchFields</span> = <span class="default-value">_kDefaultSearchFields</span>, </span><span class="parameter" id="param-sources"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sources</span> = <span class="default-value">const &lt;String&gt;{}</span></span>})</span>
+          <span class="name"><a href="../zcrud_flashcard/ZFlashcardBrowseFilters/ZFlashcardBrowseFilters.html">ZFlashcardBrowseFilters</a></span><span class="signature">({<span class="parameter" id="param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-searchFields"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_flashcard/ZFlashcardSearchField.html">ZFlashcardSearchField</a></span>&gt;</span></span> <span class="parameter-name">searchFields</span> = <span class="default-value">_kDefaultSearchFields</span>, </span><span class="parameter" id="param-sources"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sources</span> = <span class="default-value">const &lt;String&gt;{}</span>, </span><span class="parameter" id="param-sourceIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sourceIds</span> = <span class="default-value">const &lt;String&gt;{}</span></span>})</span>
         </dt>
         <dd>
           Construit des filtres de consultation.
@@ -128,6 +128,18 @@ la saisie).
 </dt>
 <dd>
   Champs sur lesquels porte <a href="../zcrud_flashcard/ZFlashcardBrowseFilters/query.html">query</a> — défaut : les trois.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="sourceIds" class="property">
+  <span class="name"><a href="../zcrud_flashcard/ZFlashcardBrowseFilters/sourceIds.html">sourceIds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Identifiants de source retenus — vide = toutes les provenances.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -229,7 +241,7 @@ la saisie).
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

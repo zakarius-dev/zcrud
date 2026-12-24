@@ -59,6 +59,8 @@
 <li><span class="parameter" id="param-cursor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">cursor</span>, </span></li>
 <li><span class="parameter" id="param-answers"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">answers</span>, </span></li>
 <li><span class="parameter" id="param-result"><span class="type-annotation">ZStudySessionResult?</span> <span class="parameter-name">result</span>, </span></li>
+<li><span class="parameter" id="param-answersByIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>, <span class="type-parameter"><a href="../../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>&gt;</span></span> <span class="parameter-name">answersByIndex</span> = <span class="default-value">const &lt;int, ZExamAnswer&gt;{}</span>, </span></li>
+<li><span class="parameter" id="param-marked"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">marked</span> = <span class="default-value">const &lt;int&gt;{}</span>, </span></li>
 </ol>})
     </section>
     
@@ -76,6 +78,8 @@
   required this.cursor,
   required this.answers,
   this.result,
+  this.answersByIndex = const &lt;int, ZExamAnswer&gt;{},
+  this.marked = const &lt;int&gt;{},
 });</code></pre>
 </section>
 
@@ -104,7 +108,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

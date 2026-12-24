@@ -55,7 +55,8 @@
     <section class="multi-line-signature">
       
 <span class="returntype">void</span>
-<span class="name ">submit</span>(<wbr>)
+<span class="name ">submit</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="submit-param-countUnansweredAsIncorrect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">countUnansweredAsIncorrect</span> = <span class="default-value">false</span>, </span></li>
+</ol>})
 
       
 
@@ -63,13 +64,16 @@
     
 <section class="desc markdown">
   <p>Soumet l'examen en déléguant au moteur.</p>
+<p>Avec <code>countUnansweredAsIncorrect</code>, les questions restées sans réponse
+sont comptées fausses (voir <code>ZWhiteExamSessionEngine.submit</code>).</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void submit() =&gt; _engine.submit();</code></pre>
+  <pre class="language-dart"><code class="language-dart">void submit({bool countUnansweredAsIncorrect = false}) =&gt;
+    _engine.submit(countUnansweredAsIncorrect: countUnansweredAsIncorrect);</code></pre>
 </section>
 
 
@@ -97,7 +101,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

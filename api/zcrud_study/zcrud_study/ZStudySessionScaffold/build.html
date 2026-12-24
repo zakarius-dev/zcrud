@@ -109,55 +109,29 @@ and</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) =&gt; ZPageScaffold(
-      title: title,
-      subtitle: subtitle,
-      gradientKey: gradientKey,
-      leading: leading,
-      actions: actions,
-      search: search,
-      tabs: tabs,
-      mode: pageMode,
-      floatingActionButton: floatingActionButton,
-      floatingActionButtonLocation: floatingActionButtonLocation,
-      persistentFooterButtons: persistentFooterButtons,
-      drawer: drawer,
-      endDrawer: endDrawer,
-      bottomNavigationBar: bottomNavigationBar,
-      bottomSheet: bottomSheet,
-      backgroundColor: backgroundColor,
-      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
-      extendBody: extendBody,
-      extendBodyBehindAppBar: extendBodyBehindAppBar,
-      body: ZStudySessionHost(
-        mode: mode,
-        queue: queue,
-        reviewer: reviewer,
-        config: config,
-        cardBuilder: cardBuilder,
-        contentBuilder: contentBuilder,
-        evaluationPort: evaluationPort,
-        hintPort: hintPort,
-        headerBuilder: headerBuilder,
-        counterBuilder: counterBuilder,
-        gradingBuilder: gradingBuilder,
-        summaryBuilder: summaryBuilder,
-        emptyBuilder: emptyBuilder,
-        celebrationBuilder: celebrationBuilder,
-        labels: labels,
-        onSessionEnd: onSessionEnd,
-        onExit: onExit,
-        indexController: indexController,
-        progressStyle: progressStyle,
-        fallbackFolderId: fallbackFolderId,
-        stackFlex: stackFlex,
-        inputFlex: inputFlex,
-        contentPadding: contentPadding,
-        dividerThickness: dividerThickness,
-        sectionGap: sectionGap,
-        minTarget: minTarget,
-        counterStyle: counterStyle,
-      ),
-    );</code></pre>
+  title: title,
+  subtitle: subtitle,
+  gradientKey: gradientKey,
+  leading: leading,
+  actions: actions,
+  search: search,
+  tabs: tabs,
+  mode: pageMode,
+  &#47;&#47; Pass-through pur : `null` ⇒ aucun alignement déclaré côté shell.
+  tabAlignment: tabAlignment,
+  floatingActionButton: floatingActionButton,
+  floatingActionButtonLocation: floatingActionButtonLocation,
+  persistentFooterButtons: persistentFooterButtons,
+  drawer: drawer,
+  endDrawer: endDrawer,
+  bottomNavigationBar: bottomNavigationBar,
+  bottomSheet: bottomSheet,
+  backgroundColor: backgroundColor,
+  resizeToAvoidBottomInset: resizeToAvoidBottomInset,
+  extendBody: extendBody,
+  extendBodyBehindAppBar: extendBodyBehindAppBar,
+  body: _sessionHost(),
+);</code></pre>
 </section>
 
 
@@ -185,7 +159,7 @@ Widget build(BuildContext context) =&gt; ZPageScaffold(
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

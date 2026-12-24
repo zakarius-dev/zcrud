@@ -119,6 +119,8 @@ Widget build(BuildContext context) {
     &#47;&#47; Identité : pas de paramètre sur cette surface — le masquage n&#39;est pas
     &#47;&#47; un défaut réglable, c&#39;est la définition de l&#39;usage notebook.
     actionsBuilder: _actionsSlot(),
+    thinkingBuilder: thinkingBuilder,
+    onCitationTap: onCitationTap,
     &#47;&#47; La coquille DÉCLARÉE traverse la racine commune jusqu&#39;à la fabrique
     &#47;&#47; de tuile unique : elle ne peut donc pas diverger entre les deux
     &#47;&#47; surfaces, et le notebook n&#39;en construit aucune lui-même. Non
@@ -156,7 +158,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

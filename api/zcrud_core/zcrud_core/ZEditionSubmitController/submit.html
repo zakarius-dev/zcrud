@@ -65,10 +65,18 @@
   <p>Valide <strong>tous les champs visibles</strong> (conditionnels honorés) puis, si valide,
 délègue à <a href="../../zcrud_core/ZEditionSubmitController/onSubmit.html">onSubmit</a> avec un snapshot immuable des valeurs.</p>
 <ul>
+<li><strong>Le texte affiché est celui qui part</strong> : les saisies que des champs
+montrent sans les avoir encore écrites le sont d'abord
+(<code>controller.commitPendingInputs()</code>), avant la validation. Il n'est pas
+nécessaire de faire perdre le focus au champ en cours. Celles qui ne
+peuvent pas être écrites (coordonnée incomplète, nombre illisible)
+comptent comme des erreurs de validation.</li>
 <li>Invalide ⇒ <code>controller.revealErrors</code> (révèle TOUTES les familles),
 état <code>failure(ZValidationFailure)</code>, <code>onSubmit</code> <strong>NON</strong> appelé.</li>
 <li>Valide ⇒ <code>inProgress</code> (bouton désactivé), snapshot, <code>await onSubmit</code> ;
-<code>Right</code> ⇒ <code>success</code> (+ <code>controller.markPristine</code>), <code>Left</code> ⇒ <code>failure</code>.</li>
+<code>Right</code> ⇒ <code>success</code>, <code>Left</code> ⇒ <code>failure</code>. Au succès, seules les valeurs
+<strong>envoyées</strong> sont tenues pour enregistrées : ce que l'utilisateur a changé
+pendant l'attente reste modifié (<code>ZFormController.markPristine</code>).</li>
 <li>Exception jetée par <code>onSubmit</code> ⇒ <strong>enveloppée</strong> en <code>ZServerFailure</code>
 (invariant AD-11).</li>
 <li>Ré-entrance pendant <code>inProgress</code> ⇒ <strong>ignorée</strong> (pas de double soumission).</li>
@@ -84,6 +92,7 @@ délègue à <a href="../../zcrud_core/ZEditionSubmitController/onSubmit.html">o
     return ZSubmissionOutcome&lt;T&gt;.ignored();
   }
 
+  controller.commitPendingInputs();
   final errors = _aggregateValidate();
   if (errors.isNotEmpty) {
     controller.revealErrors();
@@ -93,10 +102,10 @@ délègue à <a href="../../zcrud_core/ZEditionSubmitController/onSubmit.html">o
   }
 
   _state.value = const ZSubmissionState.inProgress();
-  final values = controller.values; &#47;&#47; snapshot PUR (jamais Widget&#47;callback).
+  final ZFormSnapshot sent = controller.snapshot(); &#47;&#47; données PURES.
   ZResult&lt;T&gt; either;
   try {
-    either = await onSubmit(values);
+    either = await onSubmit(sent.values);
   } catch (e) {
     &#47;&#47; Invariant AD-11 : jamais de remontée non typée — on enveloppe en ZFailure.
     final failure = ZServerFailure(&#39;Échec de soumission : $e&#39;);
@@ -110,7 +119,8 @@ délègue à <a href="../../zcrud_core/ZEditionSubmitController/onSubmit.html">o
       return ZSubmissionOutcome&lt;T&gt;.failure(f);
     },
     (value) {
-      controller.markPristine();
+      &#47;&#47; Ce qui a changé PENDANT l&#39;envoi n&#39;a pas été enregistré.
+      controller.markPristine(saved: sent);
       _state.value = const ZSubmissionState.success();
       return ZSubmissionOutcome&lt;T&gt;.success(value);
     },
@@ -143,7 +153,7 @@ délègue à <a href="../../zcrud_core/ZEditionSubmitController/onSubmit.html">o
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

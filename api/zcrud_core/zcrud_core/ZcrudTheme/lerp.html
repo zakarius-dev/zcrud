@@ -60,7 +60,7 @@
     </ol>
   </div>
 <span class="returntype"><a href="../../zcrud_core/ZcrudTheme-class.html">ZcrudTheme</a></span>
-<span class="name ">lerp</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="lerp-param-other"><span>covariant</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/ThemeExtension-class.html">ThemeExtension</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_core/ZcrudTheme-class.html">ZcrudTheme</a></span>&gt;</span>?</span> <span class="parameter-name">other</span>, </span></li>
+<span class="name ">lerp</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="lerp-param-other"><span>covariant</span> <span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ThemeExtension-class.html">ThemeExtension</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_core/ZcrudTheme-class.html">ZcrudTheme</a></span>&gt;</span>?</span> <span class="parameter-name">other</span>, </span></li>
 <li><span class="parameter" id="lerp-param-t"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">t</span></span></li>
 </ol>)
 
@@ -69,7 +69,7 @@
     </section>
     
 <section class="desc markdown">
-  <p>Linearly interpolate with another <a href="https://api.flutter.dev/flutter/material/ThemeExtension-class.html">ThemeExtension</a> object.</p>
+  <p>Linearly interpolate with another <a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ThemeExtension-class.html">ThemeExtension</a> object.</p>
 <p>The <code>t</code> argument represents position on the timeline, with 0.0 meaning
 that the interpolation has not started, returning <code>a</code> (or something
 equivalent to <code>a</code>), 1.0 meaning that the interpolation has finished,
@@ -271,6 +271,20 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
       other.subListAddControlIconColor,
       t,
     ),
+    &#47;&#47; Un `IconData` n&#39;a pas d&#39;entre-deux : bascule au milieu, comme les
+    &#47;&#47; jetons de chevron de fratrie.
+    subListDragHandleIcon:
+        t &lt; 0.5 ? subListDragHandleIcon : other.subListDragHandleIcon,
+    subListDragHandleSize: _lerpNullableDouble(
+      subListDragHandleSize,
+      other.subListDragHandleSize,
+      t,
+    ),
+    subListDragHandleColor: _lerpNullableColor(
+      subListDragHandleColor,
+      other.subListDragHandleColor,
+      t,
+    ),
     subListCaptionTopPadding: _lerpNullableDouble(
       subListCaptionTopPadding,
       other.subListCaptionTopPadding,
@@ -284,6 +298,16 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
     subListRowVerticalPadding: _lerpNullableDouble(
       subListRowVerticalPadding,
       other.subListRowVerticalPadding,
+      t,
+    ),
+    subListRowHorizontalPadding: _lerpNullableDouble(
+      subListRowHorizontalPadding,
+      other.subListRowHorizontalPadding,
+      t,
+    ),
+    subListRowInnerPadding: _lerpNullableDouble(
+      subListRowInnerPadding,
+      other.subListRowInnerPadding,
       t,
     ),
     subListCellVerticalPadding: _lerpNullableDouble(
@@ -579,6 +603,38 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
         : other.studyCardContentAlignment,
     flashcardTypeGradients:
         t &lt; 0.5 ? flashcardTypeGradients : other.flashcardTypeGradients,
+    flashcardCardBackgroundColor: _lerpNullableColor(
+      flashcardCardBackgroundColor,
+      other.flashcardCardBackgroundColor,
+      t,
+    ),
+    flashcardCardShadowColor: _lerpNullableColor(
+      flashcardCardShadowColor,
+      other.flashcardCardShadowColor,
+      t,
+    ),
+    flashcardCardRadius: _lerpNullableRadius(
+      flashcardCardRadius,
+      other.flashcardCardRadius,
+      t,
+    ),
+    &#47;&#47; Jetons DISCRETS de la surface de saisie : une disposition, une largeur
+    &#47;&#47; et un régime de gestes ne s&#39;interpolent pas — ils BASCULENT. Et ils
+    &#47;&#47; sont null-préservants par construction (`null`↔`null` reste `null`),
+    &#47;&#47; donc une transition de thème ne matérialise jamais la référence de la
+    &#47;&#47; surface.
+    answerInputChoiceLayout: t &lt; 0.5
+        ? answerInputChoiceLayout
+        : other.answerInputChoiceLayout,
+    answerInputActionsLayout: t &lt; 0.5
+        ? answerInputActionsLayout
+        : other.answerInputActionsLayout,
+    answerInputSubmitWidth: t &lt; 0.5
+        ? answerInputSubmitWidth
+        : other.answerInputSubmitWidth,
+    answerInputGradingVisibility: t &lt; 0.5
+        ? answerInputGradingVisibility
+        : other.answerInputGradingVisibility,
     &#47;&#47; Chaque jeton de carte de dossier est null-PRÉSERVANT :
     &#47;&#47; `null`↔`null` reste `null`, donc la valeur de RÉFÉRENCE du
     &#47;&#47; consommateur n&#39;est JAMAIS matérialisée par une transition de thème
@@ -686,6 +742,11 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
     studySessionDividerThickness: _lerpNullableDouble(
       studySessionDividerThickness,
       other.studySessionDividerThickness,
+      t,
+    ),
+    studySessionDividerColor: _lerpNullableColor(
+      studySessionDividerColor,
+      other.studySessionDividerColor,
       t,
     ),
     studySessionSectionGap: _lerpNullableDouble(
@@ -870,6 +931,59 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
       other.pageHeaderTabUnselectedLabelStyle,
       t,
     ),
+    &#47;&#47; Section repliable : helpers null-PRÉSERVANTS — `null`↔`null` reste
+    &#47;&#47; `null`, donc la valeur de RÉFÉRENCE du consommateur n&#39;est jamais
+    &#47;&#47; matérialisée par une transition de thème.
+    collapsibleSectionExpandedElevation: _lerpNullableDouble(
+      collapsibleSectionExpandedElevation,
+      other.collapsibleSectionExpandedElevation,
+      t,
+    ),
+    collapsibleSectionCollapsedElevation: _lerpNullableDouble(
+      collapsibleSectionCollapsedElevation,
+      other.collapsibleSectionCollapsedElevation,
+      t,
+    ),
+    collapsibleSectionCornerRadius: _lerpNullableDouble(
+      collapsibleSectionCornerRadius,
+      other.collapsibleSectionCornerRadius,
+      t,
+    ),
+    collapsibleSectionBorderAlpha: _lerpNullableDouble(
+      collapsibleSectionBorderAlpha,
+      other.collapsibleSectionBorderAlpha,
+      t,
+    ),
+    collapsibleSectionBodyBorderAlpha: _lerpNullableDouble(
+      collapsibleSectionBodyBorderAlpha,
+      other.collapsibleSectionBodyBorderAlpha,
+      t,
+    ),
+    collapsibleSectionBodyCornerRadius: _lerpNullableDouble(
+      collapsibleSectionBodyCornerRadius,
+      other.collapsibleSectionBodyCornerRadius,
+      t,
+    ),
+    collapsibleSectionChevronDuration: _lerpNullableDuration(
+      collapsibleSectionChevronDuration,
+      other.collapsibleSectionChevronDuration,
+      t,
+    ),
+    collapsibleSectionLeadingIconSize: _lerpNullableDouble(
+      collapsibleSectionLeadingIconSize,
+      other.collapsibleSectionLeadingIconSize,
+      t,
+    ),
+    collapsibleSectionLeadingBackgroundAlpha: _lerpNullableDouble(
+      collapsibleSectionLeadingBackgroundAlpha,
+      other.collapsibleSectionLeadingBackgroundAlpha,
+      t,
+    ),
+    collapsibleSectionCountCornerRadius: _lerpNullableDouble(
+      collapsibleSectionCountCornerRadius,
+      other.collapsibleSectionCountCornerRadius,
+      t,
+    ),
     &#47;&#47; Jetons du rendu de chat. Chaque helper est
     &#47;&#47; null-PRÉSERVANT : `null`↔`null` reste `null`, donc la valeur de
     &#47;&#47; RÉFÉRENCE de `ZChatNotebookSkin` n&#39;est jamais matérialisée par une
@@ -956,6 +1070,27 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
     chatComposerActiveAccent: Color.lerp(
       chatComposerActiveAccent,
       other.chatComposerActiveAccent,
+      t,
+    ),
+    &#47;&#47; CADRE du composer. COULEURS : interpolables, `null` des deux côtés
+    &#47;&#47; reste `null`. ÉPAISSEUR : PLANCHER — un filet ramené à 0 le temps
+    &#47;&#47; d&#39;une transition est un contour PERDU, pas un trait qui s&#39;affine ;
+    &#47;&#47; c&#39;est l&#39;argument des cibles et des échelles ci-dessus. RAYON : patron
+    &#47;&#47; commun `_lerpNullableRadius` de tous les rayons nullables.
+    chatComposerFill: Color.lerp(chatComposerFill, other.chatComposerFill, t),
+    chatComposerBorderColor: Color.lerp(
+      chatComposerBorderColor,
+      other.chatComposerBorderColor,
+      t,
+    ),
+    chatComposerBorderWidth: _lerpNullableFloor(
+      chatComposerBorderWidth,
+      other.chatComposerBorderWidth,
+      t,
+    ),
+    chatComposerRadius: _lerpNullableRadius(
+      chatComposerRadius,
+      other.chatComposerRadius,
       t,
     ),
     &#47;&#47; TABLE : discrète, comme `chatCapabilityAccents` (pas de demi-palette).
@@ -1045,6 +1180,24 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
       other.selectTileBorderWidth,
       t,
     ),
+    &#47;&#47; État RENSEIGNÉ : mêmes familles de `lerp` que le duo de repos —
+    &#47;&#47; couleur nullable par `_lerpNullableColor`, épaisseur par plancher.
+    selectTileSelectedBorderColor: _lerpNullableColor(
+      selectTileSelectedBorderColor,
+      other.selectTileSelectedBorderColor,
+      t,
+    ),
+    selectTileSelectedBorderWidth: _lerpNullableFloor(
+      selectTileSelectedBorderWidth,
+      other.selectTileSelectedBorderWidth,
+      t,
+    ),
+    &#47;&#47; Opacité : `0` serait une pastille INVISIBLE, pas une absence.
+    selectTileEmptyAdornmentAlpha: _lerpNullableFloor(
+      selectTileEmptyAdornmentAlpha,
+      other.selectTileEmptyAdornmentAlpha,
+      t,
+    ),
     selectTileRadius: _lerpNullableFloor(
       selectTileRadius,
       other.selectTileRadius,
@@ -1067,6 +1220,31 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
     selectMultiChoiceStyle:
         t &lt; 0.5 ? selectMultiChoiceStyle : other.selectMultiChoiceStyle,
     selectModalShape: t &lt; 0.5 ? selectModalShape : other.selectModalShape,
+    &#47;&#47; COMPTE DISCRET : `t &lt; 0.5` — un `lerp` continu ferait apparaître puis
+    &#47;&#47; disparaître des valeurs du résumé pendant la transition (patron
+    &#47;&#47; `contentHubGridCrossAxisCount`).
+    selectSummaryMaxChips:
+        t &lt; 0.5 ? selectSummaryMaxChips : other.selectSummaryMaxChips,
+    &#47;&#47; DIMENSIONS : `_lerpNullableFloor` — `0` serait « coins carrés » et
+    &#47;&#47; « texte invisible », deux rendus que personne n&#39;a choisis.
+    selectSummaryChipRadius: _lerpNullableFloor(
+      selectSummaryChipRadius,
+      other.selectSummaryChipRadius,
+      t,
+    ),
+    &#47;&#47; Marge CONTINUE qui s&#39;interpole ; `null` des DEUX côtés RESTE `null`,
+    &#47;&#47; sans quoi la référence du présentateur serait GELÉE à la première
+    &#47;&#47; transition de thème.
+    selectSummaryChipPadding: _lerpNullableInsets(
+      selectSummaryChipPadding,
+      other.selectSummaryChipPadding,
+      t,
+    ),
+    selectSummaryChipFontSize: _lerpNullableFloor(
+      selectSummaryChipFontSize,
+      other.selectSummaryChipFontSize,
+      t,
+    ),
     &#47;&#47; COULEURS NULLABLES absentes du repli : `_lerpNullableColor`, jamais
     &#47;&#47; `Color.lerp` (qui matérialise la teinte dès `t &gt; 0` et écraserait le
     &#47;&#47; rôle&#47;contraste de repli du consommateur pendant la transition).
@@ -1150,6 +1328,116 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
       other.booleanPillTextStyle,
       t,
     ),
+    &#47;&#47; Forme : un côté absent signifie « le `DialogTheme` décide », pas
+    &#47;&#47; « une forme mise à l&#39;échelle depuis zéro ». Le helper conserve donc
+    &#47;&#47; l&#39;unique forme connue ; deux formes explicites utilisent le lerp
+    &#47;&#47; polymorphe de Flutter.
+    confirmDialogShape: _lerpNullableShape(
+      confirmDialogShape,
+      other.confirmDialogShape,
+      t,
+    ),
+    &#47;&#47; Styles : `TextStyle.lerp` préserve `null` quand les deux thèmes
+    &#47;&#47; délèguent au `DialogTheme`&#47;`TextTheme`.
+    confirmDialogTitleStyle: TextStyle.lerp(
+      confirmDialogTitleStyle,
+      other.confirmDialogTitleStyle,
+      t,
+    ),
+    confirmDialogContentStyle: TextStyle.lerp(
+      confirmDialogContentStyle,
+      other.confirmDialogContentStyle,
+      t,
+    ),
+    &#47;&#47; Padding directionnel-compatible et null-préservant.
+    confirmDialogActionsPadding: _lerpNullableInsets(
+      confirmDialogActionsPadding,
+      other.confirmDialogActionsPadding,
+      t,
+    ),
+    &#47;&#47; Couleurs opt-in : jamais de teinte transparente fantôme lorsque le
+    &#47;&#47; consommateur devrait encore suivre un rôle de `ColorScheme`.
+    confirmDialogDestructiveColor: _lerpNullableColor(
+      confirmDialogDestructiveColor,
+      other.confirmDialogDestructiveColor,
+      t,
+    ),
+    emptyStateIconSize: _lerpNullableFloor(
+      emptyStateIconSize,
+      other.emptyStateIconSize,
+      t,
+    ),
+    emptyStateIconColor: _lerpNullableColor(
+      emptyStateIconColor,
+      other.emptyStateIconColor,
+      t,
+    ),
+    emptyStateTitleStyle: TextStyle.lerp(
+      emptyStateTitleStyle,
+      other.emptyStateTitleStyle,
+      t,
+    ),
+    emptyStateMessageStyle: TextStyle.lerp(
+      emptyStateMessageStyle,
+      other.emptyStateMessageStyle,
+      t,
+    ),
+    &#47;&#47; Espacement et taille sont des planchers visuels : `0` serait un choix
+    &#47;&#47; explicite (contenu collé &#47; glyphe invisible), pas l&#39;absence de jeton.
+    emptyStateSpacing: _lerpNullableFloor(
+      emptyStateSpacing,
+      other.emptyStateSpacing,
+      t,
+    ),
+    &#47;&#47; Un enum et une liste de dégradés n&#39;ont pas d&#39;interpolé : bascule
+    &#47;&#47; discrete a mi-course, comme les autres jetons non continus du fichier.
+    referenceProfile: t &lt; 0.5 ? referenceProfile : other.referenceProfile,
+    signaturePalette: t &lt; 0.5 ? signaturePalette : other.signaturePalette,
+    signaturePaletteIndexStrategy: t &lt; 0.5
+        ? signaturePaletteIndexStrategy
+        : other.signaturePaletteIndexStrategy,
+    sectionHeaderAccentHeight: _lerpNullableFloor(
+      sectionHeaderAccentHeight,
+      other.sectionHeaderAccentHeight,
+      t,
+    ),
+    sectionHeaderIconTileSize: _lerpNullableFloor(
+      sectionHeaderIconTileSize,
+      other.sectionHeaderIconTileSize,
+      t,
+    ),
+    sectionHeaderIconTileRadius: _lerpNullableFloor(
+      sectionHeaderIconTileRadius,
+      other.sectionHeaderIconTileRadius,
+      t,
+    ),
+    &#47;&#47; Une séquence de teintes et une durée de segment n&#39;ont pas d&#39;interpolé
+    &#47;&#47; qui garde un sens : bascule discrète à mi-course, comme les autres
+    &#47;&#47; jetons non continus du fichier.
+    busyPalette: t &lt; 0.5 ? busyPalette : other.busyPalette,
+    busyCycleInterval: t &lt; 0.5 ? busyCycleInterval : other.busyCycleInterval,
+    &#47;&#47; Une RAMPE d&#39;opacités n&#39;a pas d&#39;interpolé qui garde un sens : deux
+    &#47;&#47; rampes de longueurs différentes n&#39;ont pas de correspondance terme à
+    &#47;&#47; terme. Bascule discrète, comme les autres jetons de liste.
+    appBarWashAlphas: t &lt; 0.5 ? appBarWashAlphas : other.appBarWashAlphas,
+    appBarWashElevation: _lerpNullableDouble(
+      appBarWashElevation,
+      other.appBarWashElevation,
+      t,
+    ),
+    fabShape: _lerpNullableOutlinedBorder(fabShape, other.fabShape, t),
+    fabElevation: _lerpNullableDouble(fabElevation, other.fabElevation, t),
+    fabIconSize: _lerpNullableFloor(fabIconSize, other.fabIconSize, t),
+    fabLabelStyle: TextStyle.lerp(fabLabelStyle, other.fabLabelStyle, t),
+    choiceChipShape: _lerpNullableOutlinedBorder(
+      choiceChipShape,
+      other.choiceChipShape,
+      t,
+    ),
+    &#47;&#47; Un booléen n&#39;a pas d&#39;interpolé : bascule discrète à mi-course.
+    choiceChipShowCheckmark: t &lt; 0.5
+        ? choiceChipShowCheckmark
+        : other.choiceChipShowCheckmark,
   );
 }</code></pre>
 </section>
@@ -1179,7 +1467,7 @@ ZcrudTheme lerp(ThemeExtension&lt;ZcrudTheme&gt;? other, double t) {
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

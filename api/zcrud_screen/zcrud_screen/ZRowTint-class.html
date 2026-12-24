@@ -74,8 +74,11 @@
 </code></pre>
 <p><strong>Aucune couleur n'est codée dans zcrud</strong> (invariant FR-26) : la teinte est
 <strong>entièrement</strong> fournie par l'application, qui la dérive de son thème
-(<code>Theme.of(context).colorScheme</code>, <code>ZcrudTheme</code>, <code>ThemeExtension</code>). Le
-<a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a> passé au seam est là pour ça.</p>
+(<code>Theme.of(context).colorScheme</code>, <code>ZcrudTheme</code>, <code>ThemeExtension</code>).</p>
+<p><strong>Égalité de valeur</strong> sur <a href="../zcrud_screen/ZRowTint/color.html">color</a> et <a href="../zcrud_screen/ZRowTint/semanticLabel.html">semanticLabel</a> : deux teintes égales
+décrivent le même rendu. Comparer deux teintes ne dispense pas de les
+redemander : celle d'une ligne peut changer sans que ses données changent
+(voir la fraîcheur décrite par <code>ZListInteraction.tintFor</code>).</p>
 </section>
 
 
@@ -92,7 +95,7 @@
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -126,7 +129,7 @@
 
 </dt>
 <dd>
-  Couleur peinte <strong>derrière</strong> la tuile de la ligne.
+  Couleur peinte en <strong>fond</strong> de la ligne.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -254,7 +257,7 @@ le littéral).
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

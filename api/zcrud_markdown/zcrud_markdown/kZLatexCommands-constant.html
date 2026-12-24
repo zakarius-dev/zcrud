@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the kZLatexCommands constant from the zcrud_markdown library, for the Dart programming language.">
+  <title>kZLatexCommands constant - zcrud_markdown library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_markdown</a></li>
+    <li><a href="../zcrud_markdown/">zcrud_markdown.dart</a></li>
+    <li class="self-crumb">kZLatexCommands constant</li>
+  </ol>
+  <div class="self-name">kZLatexCommands</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_markdown&#47;zcrud_markdown-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-top-level-property">kZLatexCommands</span> top-level constant 
+ 
+</h1></div>
+
+        <section class="multi-line-signature">
+          
+          <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>
+          const <span class="name ">kZLatexCommands</span>
+          
+
+        </section>
+        
+<section class="desc markdown">
+  <p>Commandes LaTeX reconnues par <a href="../zcrud_markdown/zUnescapeLatexCommands.html">zUnescapeLatexCommands</a> et
+<a href="../zcrud_markdown/zAutoDelimitLatex.html">zAutoDelimitLatex</a>.</p>
+<p>La liste est une <strong>donnée</strong>, pas une règle : elle borne ce que la
+normalisation ose toucher. Une commande absente de la liste n'est ni
+dé-échappée, ni prise pour le début d'une formule nue.</p>
+</section>
+
+        
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">const List&lt;String&gt; kZLatexCommands = &lt;String&gt;[
+  &#47;&#47; Fractions et racines.
+  &#39;frac&#39;, &#39;dfrac&#39;, &#39;tfrac&#39;, &#39;cfrac&#39;,
+  &#39;sqrt&#39;, &#39;root&#39;,
+  &#47;&#47; Grands opérateurs.
+  &#39;int&#39;, &#39;oint&#39;, &#39;iint&#39;, &#39;iiint&#39;,
+  &#39;sum&#39;, &#39;prod&#39;, &#39;coprod&#39;,
+  &#39;lim&#39;, &#39;limsup&#39;, &#39;liminf&#39;,
+  &#47;&#47; Fonctions.
+  &#39;sin&#39;, &#39;cos&#39;, &#39;tan&#39;, &#39;cot&#39;, &#39;sec&#39;, &#39;csc&#39;,
+  &#39;log&#39;, &#39;ln&#39;, &#39;exp&#39;,
+  &#47;&#47; Lettres grecques.
+  &#39;alpha&#39;, &#39;beta&#39;, &#39;gamma&#39;, &#39;delta&#39;, &#39;epsilon&#39;, &#39;theta&#39;, &#39;lambda&#39;, &#39;mu&#39;, &#39;pi&#39;,
+  &#39;sigma&#39;, &#39;omega&#39;,
+  &#39;infty&#39;, &#39;partial&#39;, &#39;nabla&#39;,
+  &#47;&#47; Relations et opérateurs.
+  &#39;le&#39;, &#39;ge&#39;, &#39;ne&#39;, &#39;approx&#39;, &#39;equiv&#39;, &#39;sim&#39;,
+  &#39;times&#39;, &#39;cdot&#39;, &#39;div&#39;,
+  &#39;to&#39;, &#39;rightarrow&#39;, &#39;leftarrow&#39;, &#39;Rightarrow&#39;, &#39;Leftarrow&#39;,
+  &#47;&#47; Texte et polices.
+  &#39;text&#39;, &#39;textbf&#39;, &#39;textit&#39;, &#39;mathrm&#39;, &#39;mathbf&#39;, &#39;mathit&#39;,
+  &#47;&#47; Environnements et délimiteurs.
+  &#39;begin&#39;, &#39;end&#39;,
+  &#39;left&#39;, &#39;right&#39;, &#39;big&#39;, &#39;Big&#39;, &#39;bigg&#39;, &#39;Bigg&#39;,
+  &#47;&#47; Accents.
+  &#39;vec&#39;, &#39;hat&#39;, &#39;bar&#39;, &#39;dot&#39;, &#39;ddot&#39;, &#39;tilde&#39;,
+  &#39;over&#39;, &#39;under&#39;, &#39;underset&#39;, &#39;overset&#39;,
+  &#47;&#47; Notation chimique.
+  &#39;ce&#39;, &#39;pu&#39;,
+];</code></pre>
+</section>
+
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_markdown</a></li>
+    <li><a href="../zcrud_markdown/">zcrud_markdown</a></li>
+    <li class="self-crumb">kZLatexCommands constant</li>
+</ol>
+
+    <h5>zcrud_markdown library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_markdown
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

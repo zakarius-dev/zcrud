@@ -103,15 +103,24 @@ d'évaluation est clampée, jamais rejetée.</p>
 
   &#47;&#47; Clamp par le propriétaire de l&#39;échelle, avant toute écriture.
   final clamped = _config.clampQuality(quality);
+  final queuePolicy = _queuePolicy;
 
   &#47;&#47; Seam d&#39;abord — voie d&#39;écriture SRS unique, exactement une fois par
   &#47;&#47; appel à `grade`.
-  final result = await _review(
-    flashcardId: card.flashcardId,
-    folderId: card.folderId,
-    quality: clamped,
-    now: now,
-  );
+  ZResult&lt;ZRepetitionInfo&gt; result;
+  try {
+    result = await _review(
+      flashcardId: card.flashcardId,
+      folderId: card.folderId,
+      quality: clamped,
+      now: now,
+    );
+  } on Object {
+    result = const Left&lt;ZFailure, ZRepetitionInfo&gt;(
+      ZDomainFailure(&#39;ZStudySessionEngine.grade: échec inattendu du reviewer&#39;),
+    );
+  }
+  if (_disposed) return result;
 
   return result.fold(
     (failure) {
@@ -124,7 +133,15 @@ d'évaluation est clampée, jamais rejetée.</p>
       &#47;&#47; même valeur clampée que celle écrite par le seam : sinon la file
       &#47;&#47; pourrait juger « lapse » une note que le SRS a, lui, reçue en
       &#47;&#47; réussite.
-      _setState(reduceGrade(_state, clamped, passThreshold: _passThreshold));
+      _setState(
+        reduceGrade(
+          _state,
+          clamped,
+          passThreshold: _passThreshold,
+          policy: _lapsePolicy,
+          queuePolicy: queuePolicy,
+        ),
+      );
       return Right&lt;ZFailure, ZRepetitionInfo&gt;(info);
     },
   );
@@ -156,7 +173,7 @@ d'évaluation est clampée, jamais rejetée.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

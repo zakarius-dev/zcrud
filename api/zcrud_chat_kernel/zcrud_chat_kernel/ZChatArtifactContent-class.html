@@ -65,7 +65,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatArtifactContent.new" class="callable">
-          <span class="name"><a href="../zcrud_chat_kernel/ZChatArtifactContent/ZChatArtifactContent.html">ZChatArtifactContent</a></span><span class="signature">(<span class="parameter" id="param-data"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">data</span>, {</span><span class="parameter" id="param-extra"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">extra</span> = <span class="default-value">const &lt;String, dynamic&gt;{}</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat_kernel/ZChatArtifactContent/ZChatArtifactContent.html">ZChatArtifactContent</a></span><span class="signature">(<span class="parameter" id="param-data"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">data</span>, {</span><span class="parameter" id="param-structured"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">structured</span> = <span class="default-value">const &lt;String, dynamic&gt;{}</span>, </span><span class="parameter" id="param-extra"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">extra</span> = <span class="default-value">const &lt;String, dynamic&gt;{}</span></span>})</span>
         </dt>
         <dd>
           Construit un contenu.
@@ -121,7 +121,7 @@
 
 </dt>
 <dd>
-  <code>true</code> si <a href="../zcrud_chat_kernel/ZChatArtifactContent/data.html">data</a> est blanc — un tel contenu n'est <strong>jamais</strong> écrit.
+  <code>true</code> si <a href="../zcrud_chat_kernel/ZChatArtifactContent/data.html">data</a> est blanc et <a href="../zcrud_chat_kernel/ZChatArtifactContent/structured.html">structured</a> est vide.
   <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
@@ -135,6 +135,18 @@
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="structured" class="property">
+  <span class="name"><a href="../zcrud_chat_kernel/ZChatArtifactContent/structured.html">structured</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Contenu structuré, en plus de <a href="../zcrud_chat_kernel/ZChatArtifactContent/data.html">data</a>.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -223,7 +235,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

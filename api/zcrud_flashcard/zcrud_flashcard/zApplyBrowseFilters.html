@@ -72,8 +72,8 @@
 appelle <code>matches</code> (le prédicat) et jamais <code>selectFrom</code> : ce dernier
 applique un plafond qui tronquerait la liste de gestion en silence (un
 dossier de 2 000 cartes n'en montrerait qu'une fraction) ;</li>
-<li><code>filters</code> : recherche texte et <code>kind</code> de source — tout ce que le noyau
-ignore, et rien de plus ;</li>
+<li><code>filters</code> : recherche texte, <code>kind</code> et identifiant de source — tout ce
+que le noyau ignore, et rien de plus ;</li>
 <li><code>tagLabels</code> : résolution optionnelle identifiant → libellé pour la
 recherche sur les tags. Absente ⇒ la recherche porte sur les
 identifiants (le libellé vit dans une entité séparée que ce paquet ne
@@ -115,6 +115,9 @@ vide, jamais d'exception. <code>query</code> vide/espaces ⇒ aucun filtre texte
     &#47;&#47; 2. `kind` de source — implémentation unique partagée avec le tirage.
     if (!zMatchesSourceKind(card, filters.sources)) continue;
 
+    &#47;&#47; 2. Identifiant canonique de source — même prédicat que le tirage.
+    if (!zMatchesSourceId(card, filters.sourceIds)) continue;
+
     &#47;&#47; 3. Recherche texte normalisée.
     if (hasQuery &amp;&amp;
         !_matchesQuery(card, needle, filters.searchFields, tagLabels)) {
@@ -151,7 +154,7 @@ vide, jamais d'exception. <code>query</code> vide/espaces ⇒ aucun filtre texte
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

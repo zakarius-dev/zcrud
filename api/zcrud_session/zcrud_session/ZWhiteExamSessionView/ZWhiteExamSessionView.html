@@ -55,10 +55,11 @@
     <section class="multi-line-signature">
       const
       <span class="name ">ZWhiteExamSessionView</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../../zcrud_session/ZWhiteExamSessionController-class.html">ZWhiteExamSessionController</a></span> <span class="parameter-name">controller</span>, </span></li>
-<li><span class="parameter" id="param-remaining"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span></span> <span class="parameter-name">remaining</span>, </span></li>
 <li><span class="parameter" id="param-labels"><span>required</span> <span class="type-annotation"><a href="../../zcrud_session/ZWhiteExamSessionLabels-class.html">ZWhiteExamSessionLabels</a></span> <span class="parameter-name">labels</span>, </span></li>
 <li><span class="parameter" id="param-questionBuilder"><span>required</span> <span class="type-annotation"><a href="../../zcrud_session/ZWhiteExamQuestionBuilder.html">ZWhiteExamQuestionBuilder</a></span> <span class="parameter-name">questionBuilder</span>, </span></li>
 <li><span class="parameter" id="param-resultBuilder"><span>required</span> <span class="type-annotation"><a href="../../zcrud_session/ZWhiteExamResultBuilder.html">ZWhiteExamResultBuilder</a></span> <span class="parameter-name">resultBuilder</span>, </span></li>
+<li><span class="parameter" id="param-remaining"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span>?</span> <span class="parameter-name">remaining</span>, </span></li>
+<li><span class="parameter" id="param-elapsed"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span>?</span> <span class="parameter-name">elapsed</span>, </span></li>
 <li><span class="parameter" id="param-correctionBuilder"><span class="type-annotation"><a href="../../zcrud_session/ZWhiteExamCorrectionBuilder.html">ZWhiteExamCorrectionBuilder</a>?</span> <span class="parameter-name">correctionBuilder</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
@@ -74,10 +75,11 @@
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">const ZWhiteExamSessionView({
   required this.controller,
-  required this.remaining,
   required this.labels,
   required this.questionBuilder,
   required this.resultBuilder,
+  this.remaining,
+  this.elapsed,
   this.correctionBuilder,
   super.key,
 });</code></pre>
@@ -108,7 +110,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

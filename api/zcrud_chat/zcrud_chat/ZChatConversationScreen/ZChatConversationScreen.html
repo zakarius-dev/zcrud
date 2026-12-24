@@ -54,7 +54,8 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">ZChatConversationScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-streamPort"><span>required</span> <span class="type-annotation">ZChatStreamPort</span> <span class="parameter-name">streamPort</span>, </span></li>
+      <span class="name ">ZChatConversationScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-streamPort"><span class="type-annotation">ZChatStreamPort?</span> <span class="parameter-name">streamPort</span>, </span></li>
+<li><span class="parameter" id="param-controller"><span class="type-annotation"><a href="../../zcrud_chat/ZChatConversationController-class.html">ZChatConversationController</a>?</span> <span class="parameter-name">controller</span>, </span></li>
 <li><span class="parameter" id="param-cursorColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">cursorColor</span>, </span></li>
 <li><span class="parameter" id="param-conversationId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">conversationId</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
 <li><span class="parameter" id="param-transcript"><span class="type-annotation">ZChatTranscriptPort?</span> <span class="parameter-name">transcript</span>, </span></li>
@@ -68,13 +69,22 @@
 <li><span class="parameter" id="param-maxResumeAttempts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxResumeAttempts</span> = <span class="default-value">2</span>, </span></li>
 <li><span class="parameter" id="param-readOnly"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">readOnly</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span></li>
+<li><span class="parameter" id="param-summaryDetail"><span class="type-annotation"><a href="../../zcrud_chat/ZChatSummaryDetail-class.html">ZChatSummaryDetail</a>?</span> <span class="parameter-name">summaryDetail</span>, </span></li>
+<li><span class="parameter" id="param-footerBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">footerBuilder</span>, </span></li>
+<li><span class="parameter" id="param-threadOverlayBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">threadOverlayBuilder</span>, </span></li>
 <li><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span></li>
 <li><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-scrollController"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/ScrollController-class.html">ScrollController</a>?</span> <span class="parameter-name">scrollController</span>, </span></li>
+<li><span class="parameter" id="param-emptyBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">emptyBuilder</span>, </span></li>
 <li><span class="parameter" id="param-identityBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">identityBuilder</span>, </span></li>
+<li><span class="parameter" id="param-thinkingBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">thinkingBuilder</span>, </span></li>
+<li><span class="parameter" id="param-onCitationTap"><span class="type-annotation"><a href="../../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a>?</span> <span class="parameter-name">onCitationTap</span>, </span></li>
 <li><span class="parameter" id="param-actionsBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">actionsBuilder</span>, </span></li>
+<li><span class="parameter" id="param-itemFrameBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatItemFrameBuilder.html">ZChatItemFrameBuilder</a>?</span> <span class="parameter-name">itemFrameBuilder</span>, </span></li>
 <li><span class="parameter" id="param-shell"><span class="type-annotation"><a href="../../zcrud_chat/ZChatTileShell-class.html">ZChatTileShell</a>?</span> <span class="parameter-name">shell</span>, </span></li>
 <li><span class="parameter" id="param-settings"><span class="type-annotation"><a href="../../zcrud_chat/ZChatSettingsController-class.html">ZChatSettingsController</a>?</span> <span class="parameter-name">settings</span>, </span></li>
 <li><span class="parameter" id="param-composerBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatConversationComposerBuilder.html">ZChatConversationComposerBuilder</a>?</span> <span class="parameter-name">composerBuilder</span>, </span></li>
+<li><span class="parameter" id="param-composerSlots"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlots-class.html">ZChatComposerSlots</a>?</span> <span class="parameter-name">composerSlots</span>, </span></li>
 <li><span class="parameter" id="param-composerChrome"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerChrome-class.html">ZChatComposerChrome</a>?</span> <span class="parameter-name">composerChrome</span>, </span></li>
 <li><span class="parameter" id="param-composerBackgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerBackgroundColor</span>, </span></li>
 <li><span class="parameter" id="param-composerBorderColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerBorderColor</span>, </span></li>
@@ -83,6 +93,15 @@
 <li><span class="parameter" id="param-hints"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">hints</span> = <span class="default-value">const &lt;String&gt;[]</span>, </span></li>
 <li><span class="parameter" id="param-submitPolicy"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSubmitPolicy-class.html">ZChatComposerSubmitPolicy</a></span> <span class="parameter-name">submitPolicy</span> = <span class="default-value">ZChatComposerSubmitPolicy.standard</span>, </span></li>
 <li><span class="parameter" id="param-pickers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_chat/ZChatComposerPickerAction-class.html">ZChatComposerPickerAction</a></span>&gt;</span></span> <span class="parameter-name">pickers</span> = <span class="default-value">const &lt;ZChatComposerPickerAction&gt;[]</span>, </span></li>
+<li><span class="parameter" id="param-pickersEnabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">pickersEnabled</span> = <span class="default-value">true</span>, </span></li>
+<li><span class="parameter" id="param-pickerGlyph"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">pickerGlyph</span>, </span></li>
+<li><span class="parameter" id="param-pickerMenuBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">pickerMenuBuilder</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
+<li><span class="parameter" id="param-close"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">close</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-showThinkingToggle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showThinkingToggle</span> = <span class="default-value">true</span>, </span></li>
+<li><span class="parameter" id="param-showWebSearchToggle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showWebSearchToggle</span> = <span class="default-value">true</span>, </span></li>
+<li><span class="parameter" id="param-showEffortSelector"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showEffortSelector</span> = <span class="default-value">true</span>, </span></li>
+<li><span class="parameter" id="param-onDictate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onDictate</span>, </span></li>
 <li><span class="parameter" id="param-modelOptions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">modelOptions</span> = <span class="default-value">const &lt;ZChatModelOption&gt;[]</span>, </span></li>
 <li><span class="parameter" id="param-modelActiveId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">modelActiveId</span>, </span></li>
 <li><span class="parameter" id="param-onSelectModel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onSelectModel</span>, </span></li>
@@ -124,7 +143,8 @@ chaque mise à jour.</p>
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">const ZChatConversationScreen({
-  required this.streamPort,
+  this.streamPort,
+  this.controller,
   required this.cursorColor,
   this.conversationId = &#39;&#39;,
   this.transcript,
@@ -138,13 +158,22 @@ chaque mise à jour.</p>
   this.maxResumeAttempts = 2,
   this.readOnly = false,
   this.collapsedMaxHeight,
+  this.summaryDetail,
+  this.footerBuilder,
+  this.threadOverlayBuilder,
   this.padding,
   this.reverse = false,
+  this.scrollController,
+  this.emptyBuilder,
   this.identityBuilder,
+  this.thinkingBuilder,
+  this.onCitationTap,
   this.actionsBuilder,
+  this.itemFrameBuilder,
   this.shell,
   this.settings,
   this.composerBuilder,
+  this.composerSlots,
   this.composerChrome,
   this.composerBackgroundColor,
   this.composerBorderColor,
@@ -153,6 +182,13 @@ chaque mise à jour.</p>
   this.hints = const &lt;String&gt;[],
   this.submitPolicy = ZChatComposerSubmitPolicy.standard,
   this.pickers = const &lt;ZChatComposerPickerAction&gt;[],
+  this.pickersEnabled = true,
+  this.pickerGlyph,
+  this.pickerMenuBuilder,
+  this.showThinkingToggle = true,
+  this.showWebSearchToggle = true,
+  this.showEffortSelector = true,
+  this.onDictate,
   this.modelOptions = const &lt;ZChatModelOption&gt;[],
   this.modelActiveId,
   this.onSelectModel,
@@ -174,7 +210,14 @@ chaque mise à jour.</p>
   this.failureBuilder,
   this.headerBuilder,
   super.key,
-});</code></pre>
+}) : assert(
+       controller != null || streamPort != null,
+       kZChatOwnedControllerAssertMessage,
+     ),
+     assert(
+       composerBuilder == null || composerSlots == null,
+       kZChatComposerSlotsExclusiveAssertMessage,
+     );</code></pre>
 </section>
 
 
@@ -202,7 +245,7 @@ chaque mise à jour.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

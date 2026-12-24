@@ -55,7 +55,7 @@
     
       <section class="multi-line-signature">
         
-        <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span>
+        <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span>?
         <span class="name ">remaining</span>
         <div class="features"><span class="feature">final</span></div>
 
@@ -63,12 +63,15 @@
       
 <section class="desc markdown">
   <p>Temps restant, mesuré et mis à jour par l'hôte.</p>
+<p><code>null</code> : l'épreuve n'a <strong>pas</strong> de minuteur à rebours. Le chronomètre
+écoulé (<a href="../../zcrud_session/ZWhiteExamSessionView/elapsed.html">elapsed</a>) prend alors sa place s'il est fourni, sinon aucune
+région de temps n'est rendue.</p>
 </section>
 
       
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">final ValueListenable&lt;Duration&gt; remaining;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final ValueListenable&lt;Duration&gt;? remaining;</code></pre>
 </section>
 
 
@@ -97,7 +100,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

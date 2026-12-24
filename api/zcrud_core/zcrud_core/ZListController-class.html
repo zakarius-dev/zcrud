@@ -58,7 +58,8 @@
 <code>ValueListenable&lt;ZListViewState&gt;</code>.</p>
 <p>Réactivité <strong>Flutter-native</strong> (AD-2/AD-15) : <code>ChangeNotifier</code> + <code>ValueNotifier</code>
 interne, aucune dépendance à un gestionnaire d'état. Un widget d'app écoute la
-SEULE tranche <a href="../zcrud_core/ZListController/state.html">state</a> via <code>ValueListenableBuilder</code> et rend <code>DynamicList(state: value)</code> (réutilise les vues d'états <code>ZListViewState</code>).</p>
+tranche <a href="../zcrud_core/ZListController/state.html">state</a> via <code>ValueListenableBuilder</code> et rend <code>DynamicList(state: value)</code> (réutilise les vues d'états <code>ZListViewState</code>) ; un indicateur
+d'activité, s'il en veut un, écoute <a href="../zcrud_core/ZListController/refreshing.html">refreshing</a> à part.</p>
 </section>
 
 
@@ -69,7 +70,7 @@ SEULE tranche <a href="../zcrud_core/ZListController/state.html">state</a> via <
   <dd>
     <ul class="gt-separated dark clazz-relationships">
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
-        <li><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html">ChangeNotifier</a></li>
+        <li><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier-class.html">ChangeNotifier</a></li>
       <li>ZListController</li>
     </ul>
   </dd>
@@ -90,7 +91,7 @@ SEULE tranche <a href="../zcrud_core/ZListController/state.html">state</a> via <
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZListController.new" class="callable">
-          <span class="name"><a href="../zcrud_core/ZListController/ZListController.html">ZListController</a></span><span class="signature">({<span class="parameter" id="param-repository"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZRepository-class.html">ZRepository</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">repository</span>, </span><span class="parameter" id="param-toRow"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">toRow</span>(<span class="parameter" id="param-"><span class="type-annotation">T</span></span>), </span><span class="parameter" id="param-schema"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">schema</span>, </span><span class="parameter" id="param-pageSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">pageSize</span>, </span><span class="parameter" id="param-mode"><span class="type-annotation"><a href="../zcrud_core/ZListPaginationMode.html">ZListPaginationMode</a></span> <span class="parameter-name">mode</span> = <span class="default-value">ZListPaginationMode.backendCursor</span>, </span><span class="parameter" id="param-baseFilters"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFilter-class.html">ZFilter</a></span>&gt;</span></span> <span class="parameter-name">baseFilters</span> = <span class="default-value">const &lt;ZFilter&gt;[]</span>, </span><span class="parameter" id="param-baseFilterGroups"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFilterGroup-class.html">ZFilterGroup</a></span>&gt;</span></span> <span class="parameter-name">baseFilterGroups</span> = <span class="default-value">const &lt;ZFilterGroup&gt;[]</span>, </span><span class="parameter" id="param-itemFilter"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">itemFilter</span>(<span class="parameter" id="param-item"><span class="type-annotation">T</span> <span class="parameter-name">item</span></span>)?, </span><span class="parameter" id="param-searchScope"><span class="type-annotation"><a href="../zcrud_core/ZSearchScope.html">ZSearchScope</a></span> <span class="parameter-name">searchScope</span> = <span class="default-value">ZSearchScope.searchableFields</span>, </span><span class="parameter" id="param-searchFolding"><span class="type-annotation"><a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding</a></span> <span class="parameter-name">searchFolding</span> = <span class="default-value">ZSearchFolding.diacritics</span>, </span><span class="parameter" id="param-initialSorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">initialSorts</span> = <span class="default-value">const &lt;ZSort&gt;[]</span>, </span><span class="parameter" id="param-watchMutations"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">watchMutations</span> = <span class="default-value">false</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/ZListController/ZListController.html">ZListController</a></span><span class="signature">({<span class="parameter" id="param-repository"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZRepository-class.html">ZRepository</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">repository</span>, </span><span class="parameter" id="param-toRow"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">toRow</span>(<span class="parameter" id="param-"><span class="type-annotation">T</span></span>), </span><span class="parameter" id="param-schema"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">schema</span>, </span><span class="parameter" id="param-pageSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">pageSize</span>, </span><span class="parameter" id="param-mode"><span class="type-annotation"><a href="../zcrud_core/ZListPaginationMode.html">ZListPaginationMode</a></span> <span class="parameter-name">mode</span> = <span class="default-value">ZListPaginationMode.backendCursor</span>, </span><span class="parameter" id="param-baseFilters"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFilter-class.html">ZFilter</a></span>&gt;</span></span> <span class="parameter-name">baseFilters</span> = <span class="default-value">const &lt;ZFilter&gt;[]</span>, </span><span class="parameter" id="param-baseFilterGroups"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFilterGroup-class.html">ZFilterGroup</a></span>&gt;</span></span> <span class="parameter-name">baseFilterGroups</span> = <span class="default-value">const &lt;ZFilterGroup&gt;[]</span>, </span><span class="parameter" id="param-itemFilter"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">itemFilter</span>(<span class="parameter" id="param-item"><span class="type-annotation">T</span> <span class="parameter-name">item</span></span>)?, </span><span class="parameter" id="param-searchScope"><span class="type-annotation"><a href="../zcrud_core/ZSearchScope.html">ZSearchScope</a></span> <span class="parameter-name">searchScope</span> = <span class="default-value">ZSearchScope.searchableFields</span>, </span><span class="parameter" id="param-searchFolding"><span class="type-annotation"><a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding</a></span> <span class="parameter-name">searchFolding</span> = <span class="default-value">ZSearchFolding.diacritics</span>, </span><span class="parameter" id="param-searchSubject"><span class="type-annotation"><a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject</a></span> <span class="parameter-name">searchSubject</span> = <span class="default-value">ZSearchSubject.rawValue</span>, </span><span class="parameter" id="param-displayText"><span class="type-annotation"><a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a>?</span> <span class="parameter-name">displayText</span>, </span><span class="parameter" id="param-initialSorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">initialSorts</span> = <span class="default-value">const &lt;ZSort&gt;[]</span>, </span><span class="parameter" id="param-watchMutations"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">watchMutations</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-mutationScope"><span class="type-annotation"><a href="../zcrud_core/ZListMutationScope.html">ZListMutationScope</a>?</span> <span class="parameter-name">mutationScope</span>, </span><span class="parameter" id="param-autoStart"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autoStart</span> = <span class="default-value">true</span></span>})</span>
         </dt>
         <dd>
           Construit le contrôleur et <strong>lance immédiatement</strong> la première requête
@@ -132,6 +133,33 @@ requête émise, chacune résolue en OR de ses clauses. Défaut <code>const []</
 
 </dd>
 
+        <dt id="displayedRequest" class="property">
+  <span class="name"><a href="../zcrud_core/ZListController/displayedRequest.html">displayedRequest</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_core/ZDataRequest-class.html">ZDataRequest</a>?</span>
+  
+
+</dt>
+<dd>
+  La requête à laquelle répond <a href="../zcrud_core/ZListController/state.html">state</a>, ou <code>null</code> tant qu'aucune réponse
+n'a été affichée.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="displayText" class="property">
+  <span class="name"><a href="../zcrud_core/ZListController/displayText.html">displayText</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a>?</span>
+  
+
+</dt>
+<dd>
+  Texte affiché de chaque champ, lu par une recherche
+<a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject.displayedText</a> (<code>null</code> = aucun : la recherche compare la
+valeur brute).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -145,7 +173,7 @@ requête émise, chacune résolue en OR de ses clauses. Défaut <code>const []</
 </dd>
 
         <dt id="hasListeners" class="property inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/hasListeners.html">hasListeners</a></span>
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/hasListeners.html">hasListeners</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -181,6 +209,19 @@ l'entité <code>T</code> (<code>null</code> = aucun, défaut).
 
 </dd>
 
+        <dt id="ordersInMemory" class="property">
+  <span class="name"><a href="../zcrud_core/ZListController/ordersInMemory.html">ordersInMemory</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Le listing est-il <strong>ordonné par le moteur en mémoire du socle</strong>, et non
+par la source ?
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="pageSize" class="property">
   <span class="name"><a href="../zcrud_core/ZListController/pageSize.html">pageSize</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
@@ -190,6 +231,18 @@ l'entité <code>T</code> (<code>null</code> = aucun, défaut).
 <dd>
   Taille de page (curseur), ou <code>null</code> (non paginé).
   <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="refreshing" class="property">
+  <span class="name"><a href="../zcrud_core/ZListController/refreshing.html">refreshing</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Une <strong>relecture</strong> est-elle en cours derrière l'état affiché ?
+  <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
 
@@ -255,14 +308,40 @@ Défaut <a href="../zcrud_core/ZSearchScope.html">ZSearchScope.searchableFields<
 
 </dd>
 
-        <dt id="state" class="property">
-  <span class="name"><a href="../zcrud_core/ZListController/state.html">state</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZListViewState-class.html">ZListViewState</a></span>&gt;</span></span>
+        <dt id="searchSubject" class="property">
+  <span class="name"><a href="../zcrud_core/ZListController/searchSubject.html">searchSubject</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject</a></span>
   
 
 </dt>
 <dd>
-  Tranche réactive de l'état de vue (unique surface observée par l'UI).
+  <strong>Texte comparé</strong> par la recherche. Défaut <a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject.rawValue</a> ⇒
+rétro-compatible. <a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject.displayedText</a> n'a d'effet qu'avec un
+<a href="../zcrud_core/ZListController/displayText.html">displayText</a> (voir le constructeur).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="sorts" class="property">
+  <span class="name"><a href="../zcrud_core/ZListController/sorts.html">sorts</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés de tri que porte la requête courante, en lecture seule.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="state" class="property">
+  <span class="name"><a href="../zcrud_core/ZListController/state.html">state</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZListViewState-class.html">ZListViewState</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Tranche réactive de l'état de vue (surface de données observée par l'UI).
   <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
@@ -289,7 +368,7 @@ Défaut <a href="../zcrud_core/ZSearchScope.html">ZSearchScope.searchableFields<
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="addListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -343,7 +422,7 @@ cours.
 </dd>
 
         <dt id="notifyListeners" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -363,13 +442,14 @@ cours.
 
 </dt>
 <dd>
-  Relance la requête courante depuis la première page.
+  Relance la requête courante depuis la première page, et rouvre l'écoute
+si elle était perdue (erreur ou fin du flux, <code>watch</code> qui a levé).
   
 
 </dd>
 
         <dt id="removeListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -395,6 +475,21 @@ notified when the object changes.
 
 </dd>
 
+        <dt id="setQuery" class="callable">
+  <span class="name"><a href="../zcrud_core/ZListController/setQuery.html">setQuery</a></span><span class="signature">(<wbr>{<span class="parameter" id="setQuery-param-search"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">search</span>, </span><span class="parameter" id="setQuery-param-filters"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFilter-class.html">ZFilter</a></span>&gt;</span>?</span> <span class="parameter-name">filters</span>, </span><span class="parameter" id="setQuery-param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span>?</span> <span class="parameter-name">sorts</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Remplace <strong>ensemble</strong> ce que la demande change — recherche, filtres,
+tri — et revient à la première page, en <strong>une</strong> lecture et <strong>un</strong>
+déplacement de l'écoute au plus.
+  
+
+</dd>
+
         <dt id="setSearch" class="callable">
   <span class="name"><a href="../zcrud_core/ZListController/setSearch.html">setSearch</a></span><span class="signature">(<wbr><span class="parameter" id="setSearch-param-term"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">term</span></span>)
     <span class="returntype parameter">&#8594; void</span>
@@ -416,7 +511,7 @@ notified when the object changes.
 
 </dt>
 <dd>
-  Remplace les clés de tri, réinitialise la pagination et re-interroge.
+  Remplace les clés de tri et revient à la première page.
   
 
 </dd>
@@ -484,7 +579,7 @@ notified when the object changes.
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

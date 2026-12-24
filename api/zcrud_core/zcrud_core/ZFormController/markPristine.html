@@ -55,33 +55,61 @@
     <section class="multi-line-signature">
       
 <span class="returntype">void</span>
-<span class="name ">markPristine</span>(<wbr>)
+<span class="name ">markPristine</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="markPristine-param-saved"><span class="type-annotation"><a href="../../zcrud_core/ZFormSnapshot-class.html">ZFormSnapshot</a>?</span> <span class="parameter-name">saved</span>, </span></li>
+</ol>})
 
       
 
     </section>
     
 <section class="desc markdown">
-  <p>Re-capture la <strong>baseline</strong> depuis les valeurs courantes ⇒ <a href="../../zcrud_core/ZFormController/isDirty.html">isDirty</a> repasse
-à <code>false</code>. Appelé après une soumission réussie (<code>onSubmit</code> → <code>Right</code>).
-N'affecte NI la révélation NI la révision de re-seed. Les retraits de
-fichiers (<a href="../../zcrud_core/ZFormController/removedFilesOf.html">removedFilesOf</a>) sont <strong>oubliés</strong> : ils ont été soumis.</p>
+  <p>Re-capture la <strong>baseline</strong> ⇒ <a href="../../zcrud_core/ZFormController/isDirty.html">isDirty</a> repasse à <code>false</code>. À appeler après
+un enregistrement réussi. N'affecte NI la révélation NI la révision de
+re-seed.</p>
+<p>Sans argument, la baseline prend les valeurs <strong>courantes</strong> et les retraits
+de fichiers (<a href="../../zcrud_core/ZFormController/removedFilesOf.html">removedFilesOf</a>) sont oubliés : rien n'a pu changer depuis la
+lecture des valeurs.</p>
+<p>Quand l'enregistrement a pris du temps, passer dans <code>saved</code> ce qui a
+<strong>réellement</strong> été envoyé, lu par <a href="../../zcrud_core/ZFormController/snapshot.html">snapshot</a> avant l'envoi. Ce qui a changé
+depuis reste à enregistrer : <a href="../../zcrud_core/ZFormController/isDirty.html">isDirty</a> reste <code>true</code>, le champ reste touché
+(<a href="../../zcrud_core/ZFormController/isTouched.html">isTouched</a>) et le fichier retiré reste en attente. Seul un <a href="../../zcrud_core/ZFormController/reseed.html">reseed</a> fait
+entre-temps est tenu pour enregistré : c'est la voie par laquelle écrire la
+réponse du serveur (un identifiant créé, un texte normalisé).</p>
+<p>Une saisie encore en attente (<a href="../../zcrud_core/ZFormController/hasPendingInput.html">hasPendingInput</a>) n'entre pas dans la
+baseline : elle reste signalée, et <a href="../../zcrud_core/ZFormController/hasUnsavedChanges.html">hasUnsavedChanges</a> reste <code>true</code>.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void markPristine() {
-  _baseline
+  <pre class="language-dart"><code class="language-dart">void markPristine({ZFormSnapshot? saved}) {
+  &#47;&#47; Pas de `clear` : une tranche née depuis la lecture garde sa baseline (un
+  &#47;&#47; défaut amorcé pendant l&#39;envoi n&#39;est pas une modification). Un champ
+  &#47;&#47; rechargé depuis la lecture tient déjà la sienne du serveur.
+  (saved?.values ?? values).forEach((String name, Object? value) {
+    if (saved != null &amp;&amp; (_reseededAt[name] ?? 0) &gt; saved._revision) return;
+    _baseline[name] = value;
+  });
+  _dirtyFields
     ..clear()
-    ..addEntries(
-      _slices.entries.map((e) =&gt; MapEntry&lt;String, Object?&gt;(e.key, e.value.value)),
+    ..addAll(&lt;String&gt;[
+      for (final MapEntry(key: name, value: slice) in _slices.entries)
+        if (!ZDerivationChannels.isDerivedChannel(name) &amp;&amp;
+            !identical(slice.value, _baseline[name]) &amp;&amp;
+            slice.value != _baseline[name])
+          name,
+    ]);
+  _touched.retainWhere(_dirtyFields.contains);
+  if (saved == null) {
+    _removedFiles.clear();
+  } else {
+    saved.removedFiles.forEach(
+      (name, sent) =&gt; _removedFiles[name]?.removeWhere(sent.contains),
     );
-  _dirtyFields.clear();
-  _touched.clear();
-  _removedFiles.clear();
-  if (_isDirty.value) _isDirty.value = false;
+  }
+  _isDirty.value = _dirtyFields.isNotEmpty;
+  _updateUnsavedChanges();
 }</code></pre>
 </section>
 
@@ -110,7 +138,7 @@ fichiers (<a href="../../zcrud_core/ZFormController/removedFilesOf.html">removed
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

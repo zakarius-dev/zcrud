@@ -113,7 +113,8 @@ bool operator ==(Object other) =&gt;
         &#47;&#47; Identité, jamais valeur : comparer le TEXTE ici ferait de la requête
         &#47;&#47; un objet qui change à chaque jeton — exactement ce que le type
         &#47;&#47; `ValueListenable` existe pour empêcher.
-        identical(streamingText, other.streamingText);</code></pre>
+        identical(streamingText, other.streamingText) &amp;&amp;
+        identical(onCitationTap, other.onCitationTap);</code></pre>
 </section>
 
 
@@ -141,7 +142,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -67,8 +67,8 @@ réinsertion des cartes ratées ni la voie d'écriture SRS.</p>
 de répétition (cela relève du planificateur SM-2 de <code>zcrud_flashcard</code>) :
 <code>zcrud_session</code> consomme ces décisions, il ne les prend jamais.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -129,6 +129,65 @@ elle-même : elle émet un <code>ZFlashcardSubmission</code> (fait, pas décisio
 <code>ZSrsQualityButtons</code> sans jamais le confirmer à sa place. Seul le tap de
 l'utilisateur sur un bouton de qualité vaut notation.</li>
 </ul>
+<h2 id="examen-blanc-examen-blanc">Examen blanc {#examen-blanc}</h2>
+<p>Deux surfaces, un seul moteur — et donc une seule notation.</p>
+<ul>
+<li><strong>Une question à la fois</strong> (<code>ZWhiteExamSessionView</code>) — coquille à slots :
+minuteur à rebours ou chronomètre écoulé, question courante, soumission.
+<code>startAction</code> et <code>remaining</code> sont facultatifs : sans eux, l'épreuve n'a ni
+écran de démarrage ni décompte, et commence à l'ouverture (moteur construit
+avec <code>startImmediately</code>).</li>
+<li><strong>Toutes les questions à la fois</strong> (<code>ZWhiteExamListView</code>) — liste
+virtualisée où chaque question porte son en-tête (rang, « je ne sais pas »,
+marquage) et sa carte, fournie par l'hôte. Répondre à une question ne
+reconstruit <strong>que</strong> cette question.</li>
+</ul>
+<pre class="language-dart"><code class="language-dart">final engine = ZWhiteExamSessionEngine(queue: items, startImmediately: true);
+final controller = ZWhiteExamSessionController(engine: engine);
+
+ZWhiteExamListView(
+  controller: controller,
+  questionBuilder: (context, question) =&gt; MaQuestion(
+    index: question.index,
+    onAnswer: question.onAnswer, // range la note SOUS sa question
+  ),
+  resultBuilder: (context, state) =&gt; ZWhiteExamScoreBanner(
+    result: state.result!,
+    elapsed: monChrono,
+    successRatio: 0.7, // règle de l'application, jamais du socle
+  ),
+);
+</code></pre>
+<h3 id="ce-que-compte-une-copie-examen-blanc-comptage">Ce que compte une copie {#examen-blanc-comptage}</h3>
+<table>
+<thead>
+<tr>
+<th>Réponse</th>
+<th>Compte répondue</th>
+<th>Compte au barème</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>réponse donnée</td>
+<td>oui</td>
+<td>sa note</td>
+</tr>
+<tr>
+<td>« je ne sais pas »</td>
+<td>oui</td>
+<td>borne basse (<code>ZSrsConfig.minQuality</code>) — <strong>fausse</strong></td>
+</tr>
+<tr>
+<td>sans réponse</td>
+<td>non</td>
+<td>rien, <strong>sauf</strong> si la soumission compte les blanches fausses (défaut de <code>ZWhiteExamSubmitPolicy</code>), auquel cas borne basse — <strong>fausse</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Le seuil de réussite n'existe <strong>nulle part</strong> dans ce paquet, pas même en
+repli : sans <code>successRatio</code> déclaré, aucun verdict n'est prononcé et le
+bandeau rend ses statistiques sur une teinte neutre.</p>
 <h2 id="api-principale-api-principale">API principale {#api-principale}</h2>
 <table>
 <thead>
@@ -175,6 +234,22 @@ l'utilisateur sur un bouton de qualité vaut notation.</li>
 <td>UI d'examen blanc en liste, pilotée en données par la <code>phase</code> et les <code>cards</code> de l'hôte.</td>
 </tr>
 <tr>
+<td><code>ZWhiteExamListView</code> / <code>ZWhiteExamListQuestion</code></td>
+<td>Examen blanc en liste à slots : toutes les questions posées à la fois, réponses rangées sous leur index, marquage, « je ne sais pas ». Consomme le même contrôleur que la coquille.</td>
+</tr>
+<tr>
+<td><code>ZExamAnswer</code></td>
+<td>Réponse d'une question d'examen : donnée (avec sa note), « je ne sais pas », ou sans réponse.</td>
+</tr>
+<tr>
+<td><code>ZWhiteExamSubmitPolicy</code></td>
+<td>Quand confirmer une soumission, et ce que compte une copie rendue incomplète.</td>
+</tr>
+<tr>
+<td><code>ZWhiteExamScoreBanner</code></td>
+<td>Bandeau de fin d'examen : verdict peint par clé de couleur, taux atteint, réponses correctes, temps total et temps moyen par réponse.</td>
+</tr>
+<tr>
 <td><code>ZSessionModeSelector</code></td>
 <td>Sélecteur de session (apprendre, réviser, tester, bachotage) — produit une file, ne démarre aucun runtime.</td>
 </tr>
@@ -214,9 +289,13 @@ aucun paramètre de qualité ; les deux directions de swipe font toutes deux
 avancer la pile, jamais l'une « réussite » et l'autre « lapse ».
 L'examen blanc en liste (<code>ZListSessionView</code>) est lui aussi structurellement
 incapable d'écrire du SRS : son constructeur n'accepte aucun <code>reviewer</code>.</li>
-<li><strong>Une réponse répondue est verrouillée, définitivement</strong> — aucun des
-trois runtimes ne sait réviser une réponse déjà donnée ; sauter une
-question la laisse sans réponse, mais rien ne permet de revenir dessus.</li>
+<li><strong>Revenir sur une réponse dépend de la voie d'écriture</strong> — le parcours
+linéaire (<code>answer</code>) est append-only : la note part sous le curseur, qui
+avance, et rien ne permet de revenir dessus. La saisie par index
+(<code>answerAt</code>/<code>dontKnowAt</code>) range la note sous sa question et la
+<strong>remplace</strong> tant que l'examen n'est pas soumis. Les deux voies sont
+exclusives sur un même examen : les mêler lève, plutôt que de compter deux
+fois la même question.</li>
 <li><strong>Reduce Motion dégrade l'animation, jamais la fonction</strong> — les
 indicateurs de swipe et la célébration de fin de session basculent en
 apparition binaire sans interpolation, mais restent fonctionnellement
@@ -279,7 +358,7 @@ les types canoniques partagés par les paquets d'étude.</li>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

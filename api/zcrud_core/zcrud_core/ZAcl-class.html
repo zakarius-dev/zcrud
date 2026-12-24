@@ -73,12 +73,14 @@ synchrone couvre le besoin immédiat (filtrage d'actions ligne).</p>
 
           <dt>Implementers</dt>
           <dd><ul class="comma-separated clazz-relationships">
-              <li><a href="../zcrud_core/ZAllowAllAcl-class.html">ZAllowAllAcl</a></li>
-              <li><a href="../zcrud_core/ZDenyAllAcl-class.html">ZDenyAllAcl</a></li>
-              <li><a href="../zcrud_core/ZRestrictedAcl-class.html">ZRestrictedAcl</a></li>
+              <li><a href="../zcrud_core/ZKeyedAcl-class.html">ZKeyedAcl</a></li>
           </ul></dd>
 
         
+  <dt>Available extensions</dt>
+  <dd><ul class="comma-separated clazz-relationships">
+      <li><a href="../zcrud_core/ZAclActionKey.html">ZAclActionKey</a></li>
+  </ul></dd>
         
 
 
@@ -146,6 +148,24 @@ synchrone couvre le besoin immédiat (filtrage d'actions ligne).</p>
 <dd>
   Retourne <code>true</code> si <code>action</code> est autorisée sur la <code>target</code> optionnelle
 (ou la collection <code>collectionId</code>), <code>false</code> sinon. Décision <strong>synchrone</strong>.
+  
+
+</dd>
+
+        <dt id="canAction" class="callable">
+  <span class="name"><a href="../zcrud_core/ZAclActionKey/canAction.html">canAction</a></span><span class="signature">(<wbr><span class="parameter" id="canAction-param-action"><span class="type-annotation"><a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span> <span class="parameter-name">action</span>, {</span><span class="parameter" id="canAction-param-target"><span class="type-annotation"><a href="../zcrud_core/ZEntity-class.html">ZEntity</a>?</span> <span class="parameter-name">target</span>, </span><span class="parameter" id="canAction-param-collectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">collectionId</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+      <p class="from-extension">
+        <span>Available on <a href="../zcrud_core/ZAcl-class.html">ZAcl</a>,
+        provided by the <a href="../zcrud_core/ZAclActionKey.html">ZAclActionKey</a> extension</span>
+      </p>
+  Retourne <code>true</code> si <code>action</code> est autorisée sur la <code>target</code> optionnelle
+(ou la collection <code>collectionId</code>), <code>false</code> sinon.
   
 
 </dd>
@@ -226,7 +246,7 @@ synchrone couvre le besoin immédiat (filtrage d'actions ligne).</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

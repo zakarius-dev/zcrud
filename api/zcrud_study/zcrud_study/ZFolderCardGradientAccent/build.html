@@ -113,24 +113,15 @@ Widget build(BuildContext context) {
 
   final ZcrudTheme theme = ZcrudTheme.of(context);
   final double? height = theme.accentBarHeight;
-  final AlignmentGeometry? begin = theme.gradientBegin;
-  final AlignmentGeometry? end = theme.gradientEnd;
   final ZGradientSpec? spec = zResolveGradient(context, gradientKey);
-  if (spec == null || height == null || begin == null || end == null) {
+  if (spec == null || height == null || !zHasGradientGeometryTokens(theme)) {
     return const SizedBox.shrink();
   }
 
-  final Gradient gradient = switch (spec.gradient) {
-    final LinearGradient linear =&gt; LinearGradient(
-      colors: linear.colors,
-      stops: linear.stops,
-      begin: begin,
-      end: end,
-      tileMode: linear.tileMode,
-      transform: linear.transform,
-    ),
-    _ =&gt; spec.gradient,
-  };
+  final Gradient gradient = zApplyThemedGradientGeometry(
+    spec.gradient,
+    theme,
+  );
 
   return Container(
     width: theme.iconContainerSize ?? theme.gapL,
@@ -165,7 +156,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -127,7 +127,8 @@ d'affichage et de la normalisation.
 </dt>
 <dd>
   Contrôleur d'état des champs. Exposé pour les usages fins (écouter une
-tranche, recharger des valeurs via <code>reseed</code>, observer <code>isDirty</code>).
+tranche, recharger des valeurs via <code>reseed</code>, écrire les saisies en attente
+via <code>commitPendingInputs</code> avant une lecture directe).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -144,9 +145,23 @@ tranche, recharger des valeurs via <code>reseed</code>, observer <code>isDirty</
 
 </dd>
 
+        <dt id="hasUnsavedChanges" class="property">
+  <span class="name"><a href="../zcrud_screen/ZFormOnlyController/hasUnsavedChanges.html">hasUnsavedChanges</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  <code>true</code> tant que fermer perdrait quelque chose : un champ modifié, ou une
+saisie affichée et pas encore écrite (texte riche en cours de frappe,
+étiquette pas encore ajoutée, coordonnée incomplète…).
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="isDirty" class="property">
   <span class="name"><a href="../zcrud_screen/ZFormOnlyController/isDirty.html">isDirty</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
   
 
 </dt>
@@ -252,7 +267,8 @@ page a été pressé, montre ce qui manque ».
 
 </dt>
 <dd>
-  Soumet le formulaire <strong>depuis l'extérieur</strong> : valide, et
+  Soumet le formulaire <strong>depuis l'extérieur</strong> : écrit les saisies en attente
+(ce qui est affiché est ce qui part), valide, et
   
 
 </dd>
@@ -334,7 +350,7 @@ page a été pressé, montre ce qui manque ».
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

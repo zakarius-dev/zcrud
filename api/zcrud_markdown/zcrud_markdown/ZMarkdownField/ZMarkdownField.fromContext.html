@@ -74,6 +74,7 @@
 <li><span class="parameter" id="fromContext-param-copyFormats"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_markdown/ZMarkdownCopyFormat-class.html">ZMarkdownCopyFormat</a></span>&gt;</span></span> <span class="parameter-name">copyFormats</span> = <span class="default-value">const &lt;ZMarkdownCopyFormat&gt;[]</span>, </span></li>
 <li><span class="parameter" id="fromContext-param-copiedFeedbackText"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">copiedFeedbackText</span>, </span></li>
 <li><span class="parameter" id="fromContext-param-copySemanticsLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">copySemanticsLabel</span>, </span></li>
+<li><span class="parameter" id="fromContext-param-extraEmbedRenderers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_markdown/ZEmbedRenderer-class.html">ZEmbedRenderer</a></span>&gt;</span></span> <span class="parameter-name">extraEmbedRenderers</span> = <span class="default-value">const &lt;ZEmbedRenderer&gt;[]</span>, </span></li>
 <li><span class="parameter" id="fromContext-param-onInit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onInit</span>, </span></li>
 <li><span class="parameter" id="fromContext-param-onBuild"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onBuild</span>, </span></li>
 <li><span class="parameter" id="fromContext-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
@@ -86,7 +87,7 @@
 <p><code>mode</code> fixe la présentation (<code>inline</code> compact vs <code>block</code> aperçu+dialog).
 <code>ctx.field.readOnly</code> est honoré (rendu lecteur, prioritaire sur le mode).
 L'assembleur (dispatcher) rend ce widget DANS sa frontière de rebuild
-value-in-slice : le <code>State</code> persiste (place stable) ⇒ le <a href="https://pub.dev/documentation/flutter_quill/11.5.1/flutter_quill/QuillController-class.html">QuillController</a>
+value-in-slice : le <code>State</code> persiste (place stable) ⇒ le <code>QuillController</code>
 n'est jamais recréé (AD-2).</p>
 </section>
 
@@ -115,6 +116,7 @@ n'est jamais recréé (AD-2).</p>
   this.copyFormats = const &lt;ZMarkdownCopyFormat&gt;[],
   this.copiedFeedbackText,
   this.copySemanticsLabel,
+  this.extraEmbedRenderers = const &lt;ZEmbedRenderer&gt;[],
   this.onInit,
   this.onBuild,
   super.key,
@@ -148,7 +150,7 @@ n'est jamais recréé (AD-2).</p>
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

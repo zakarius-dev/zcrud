@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the ZSessionDotsGeometry class from the zcrud_session library, for the Dart programming language.">
+  <title>ZSessionDotsGeometry class - zcrud_session library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_session</a></li>
+    <li><a href="../zcrud_session/">zcrud_session.dart</a></li>
+    <li class="self-crumb">ZSessionDotsGeometry class</li>
+  </ol>
+  <div class="self-name">ZSessionDotsGeometry</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_session&#47;zcrud_session-library-sidebar.html"
+    data-below-sidebar="zcrud_session&#47;ZSessionDotsGeometry-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">ZSessionDotsGeometry</span> class 
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>Géométrie du style « points » de la progression de session.</p>
+<h2 id="ce-que-chaque-champ-dcrit">Ce que chaque champ décrit</h2>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Ce qu'il règle</th>
+<th>Sans lui</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../zcrud_session/ZSessionDotsGeometry/inactiveSize.html">inactiveSize</a></td>
+<td>largeur × hauteur d'un point non courant</td>
+<td>carré de <code>ZcrudTheme.gapM</code></td>
+</tr>
+<tr>
+<td><a href="../zcrud_session/ZSessionDotsGeometry/activeScale.html">activeScale</a></td>
+<td>rapport largeur/hauteur du point <strong>courant</strong></td>
+<td><a href="../zcrud_session/ZSessionDotsGeometry/defaultActiveScale-constant.html">defaultActiveScale</a></td>
+</tr>
+<tr>
+<td><a href="../zcrud_session/ZSessionDotsGeometry/gap.html">gap</a></td>
+<td>écart entre deux points voisins</td>
+<td><code>ZcrudTheme.gapS</code></td>
+</tr>
+<tr>
+<td><a href="../zcrud_session/ZSessionDotsGeometry/alignment.html">alignment</a></td>
+<td>placement de la file dans la largeur offerte</td>
+<td><a href="../zcrud_session/ZSessionDotsGeometry/defaultAlignment-constant.html">defaultAlignment</a></td>
+</tr>
+<tr>
+<td><a href="../zcrud_session/ZSessionDotsGeometry/scrollable.html">scrollable</a></td>
+<td>débordement : défiler, ou passer à la ligne</td>
+<td><a href="../zcrud_session/ZSessionDotsGeometry/defaultScrollable-constant.html">defaultScrollable</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="pourquoi-une-chelle-et-pas-une-seconde-size">Pourquoi une échelle, et pas une seconde <code>Size</code></h2>
+<p><a href="../zcrud_session/ZSessionDotsGeometry/activeScale.html">activeScale</a> multiplie la <strong>hauteur</strong> du point inactif, jamais sa largeur.
+C'est ce qui rend la valeur lisible telle quelle : « 2,4 » se lit « le
+point courant est 2,4 fois plus long que haut », quelle que soit la largeur
+des autres points. Multiplier la largeur donnerait au même nombre deux
+significations opposées selon que les points inactifs sont des cercles ou
+des pilules — et un rendu qui change de forme quand on change seulement
+<a href="../zcrud_session/ZSessionDotsGeometry/inactiveSize.html">inactiveSize</a>.</p>
+<p>La <strong>hauteur</strong> du point courant n'est jamais modifiée : une file de points
+reste alignée sur une seule ligne de base.</p>
+<h2 id="bornes-invariant-ad-10">Bornes (invariant AD-10)</h2>
+<p>Aucune valeur reçue ne peut faire lever ni produire un rendu invisible :
+une dimension non finie, nulle ou négative est <strong>ignorée</strong> au profit du
+défaut. Un <code>gap</code> de <code>0</code> est en revanche parfaitement valide — des points
+jointifs sont un choix de design, pas une donnée corrompue.</p>
+</section>
+
+
+    <section>
+      <dl class="dl-horizontal">
+        
+
+        
+        
+
+
+        
+        
+  <dt>Annotations</dt>
+  <dd>
+    <ul class="annotation-list clazz-relationships">
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
+    </ul>
+  </dd>
+
+
+      </dl>
+    </section>
+
+    
+  <section class="summary offset-anchor" id="constructors">
+    <h2>Constructors</h2>
+    <dl class="constructor-summary-list">
+        <dt id="ZSessionDotsGeometry.new" class="callable">
+          <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/ZSessionDotsGeometry.html">ZSessionDotsGeometry</a></span><span class="signature">({<span class="parameter" id="param-inactiveSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Size-class.html">Size</a>?</span> <span class="parameter-name">inactiveSize</span>, </span><span class="parameter" id="param-activeScale"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">activeScale</span>, </span><span class="parameter" id="param-gap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">gap</span>, </span><span class="parameter" id="param-alignment"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/rendering/WrapAlignment.html">WrapAlignment</a>?</span> <span class="parameter-name">alignment</span>, </span><span class="parameter" id="param-scrollable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">scrollable</span></span>})</span>
+        </dt>
+        <dd>
+          Construit une géométrie. Tout champ omis garde le rendu par défaut.
+            <div class="constructor-modifier features">const</div>
+        </dd>
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="activeScale" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/activeScale.html">activeScale</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Rapport largeur/hauteur du point <strong>courant</strong>. <code>null</code> ⇒
+<a href="../zcrud_session/ZSessionDotsGeometry/defaultActiveScale-constant.html">defaultActiveScale</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="alignment" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/alignment.html">alignment</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/rendering/WrapAlignment.html">WrapAlignment</a>?</span>
+  
+
+</dt>
+<dd>
+  Placement de la file dans la largeur offerte. <code>null</code> ⇒
+<a href="../zcrud_session/ZSessionDotsGeometry/defaultAlignment-constant.html">defaultAlignment</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="gap" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/gap.html">gap</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Écart entre deux points voisins. <code>null</code> ⇒ <code>ZcrudTheme.gapS</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="hashCode" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">override</span></div>
+
+</dd>
+
+        <dt id="inactiveSize" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/inactiveSize.html">inactiveSize</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/Size-class.html">Size</a>?</span>
+  
+
+</dt>
+<dd>
+  Taille d'un point <strong>non courant</strong>. <code>null</code> ⇒ carré de <code>ZcrudTheme.gapM</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="resolvedActiveScale" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/resolvedActiveScale.html">resolvedActiveScale</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Rapport largeur/hauteur résolu du point courant.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="resolvedAlignment" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/resolvedAlignment.html">resolvedAlignment</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/rendering/WrapAlignment.html">WrapAlignment</a></span>
+  
+
+</dt>
+<dd>
+  Alignement résolu de la file.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="resolvedScrollable" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/resolvedScrollable.html">resolvedScrollable</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Comportement de débordement résolu.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="scrollable" class="property">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/scrollable.html">scrollable</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span>
+  
+
+</dt>
+<dd>
+  Comportement quand la file dépasse la largeur offerte. <code>null</code> ⇒
+<a href="../zcrud_session/ZSessionDotsGeometry/defaultScrollable-constant.html">defaultScrollable</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="resolvedActiveWidth" class="callable">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/resolvedActiveWidth.html">resolvedActiveWidth</a></span><span class="signature">(<wbr><span class="parameter" id="resolvedActiveWidth-param-theme"><span class="type-annotation">ZcrudTheme</span> <span class="parameter-name">theme</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Largeur peinte du point courant.
+  
+
+</dd>
+
+        <dt id="resolvedGap" class="callable">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/resolvedGap.html">resolvedGap</a></span><span class="signature">(<wbr><span class="parameter" id="resolvedGap-param-theme"><span class="type-annotation">ZcrudTheme</span> <span class="parameter-name">theme</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Écart résolu entre deux points voisins.
+  
+
+</dd>
+
+        <dt id="resolvedInactiveSize" class="callable">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/resolvedInactiveSize.html">resolvedInactiveSize</a></span><span class="signature">(<wbr><span class="parameter" id="resolvedInactiveSize-param-theme"><span class="type-annotation">ZcrudTheme</span> <span class="parameter-name">theme</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/Size-class.html">Size</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Taille résolue d'un point non courant.
+  
+
+</dd>
+
+        <dt id="toString" class="callable">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  A string representation of this object.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable">
+  <span class="name"><a href="../zcrud_session/ZSessionDotsGeometry/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The equality operator.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+    
+
+  <section class="summary offset-anchor" id="constants">
+    <h2>Constants</h2>
+    <dl class="properties">
+        <dt id="defaultActiveScale" class="constant">
+    <span class="name "><a href="../zcrud_session/ZSessionDotsGeometry/defaultActiveScale-constant.html">defaultActiveScale</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Rapport largeur/hauteur du point courant quand <a href="../zcrud_session/ZSessionDotsGeometry/activeScale.html">activeScale</a> n'est pas
+posé.
+  
+
+</dd>
+
+        <dt id="defaultAlignment" class="constant">
+    <span class="name "><a href="../zcrud_session/ZSessionDotsGeometry/defaultAlignment-constant.html">defaultAlignment</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/rendering/WrapAlignment.html">WrapAlignment</a></span>
+  
+
+</dt>
+<dd>
+  Alignement de la file quand <a href="../zcrud_session/ZSessionDotsGeometry/alignment.html">alignment</a> n'est pas posé.
+  
+
+</dd>
+
+        <dt id="defaultScrollable" class="constant">
+    <span class="name "><a href="../zcrud_session/ZSessionDotsGeometry/defaultScrollable-constant.html">defaultScrollable</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Comportement de débordement quand <a href="../zcrud_session/ZSessionDotsGeometry/scrollable.html">scrollable</a> n'est pas posé.
+  
+
+</dd>
+
+    </dl>
+  </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_session</a></li>
+    <li><a href="../zcrud_session/">zcrud_session</a></li>
+    <li class="self-crumb">ZSessionDotsGeometry class</li>
+</ol>
+
+    <h5>zcrud_session library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_session
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

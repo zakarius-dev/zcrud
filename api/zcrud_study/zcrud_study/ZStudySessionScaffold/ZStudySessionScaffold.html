@@ -54,7 +54,8 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">ZStudySessionScaffold</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">title</span>, </span></li>
+      <span class="name ">ZStudySessionScaffold</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-learning"><span class="type-annotation"><a href="../../zcrud_study/ZLearningSessionOptions-class.html">ZLearningSessionOptions</a>?</span> <span class="parameter-name">learning</span>, </span></li>
+<li><span class="parameter" id="param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">title</span>, </span></li>
 <li><span class="parameter" id="param-mode"><span>required</span> <span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span>, </span></li>
 <li><span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span></span> <span class="parameter-name">queue</span>, </span></li>
 <li><span class="parameter" id="param-reviewer"><span class="type-annotation">ZSessionReviewer?</span> <span class="parameter-name">reviewer</span>, </span></li>
@@ -62,9 +63,34 @@
 <li><span class="parameter" id="param-cardBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">cardBuilder</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
 <li><span class="parameter" id="param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span></span></li>
 </ol>)?, </span></li>
+<li><span class="parameter" id="param-cardSlotBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionCardSlotBuilder.html">ZStudySessionCardSlotBuilder</a>?</span> <span class="parameter-name">cardSlotBuilder</span>, </span></li>
 <li><span class="parameter" id="param-contentBuilder"><span class="type-annotation">ZFlashcardContentBuilder?</span> <span class="parameter-name">contentBuilder</span>, </span></li>
+<li><span class="parameter" id="param-questionTypeBadgeBuilder"><span class="type-annotation">ZFlashcardQuestionTypeBadgeBuilder?</span> <span class="parameter-name">questionTypeBadgeBuilder</span>, </span></li>
+<li><span class="parameter" id="param-instructionBanner"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">instructionBanner</span>, </span></li>
+<li><span class="parameter" id="param-cardTypeGradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cardTypeGradientKey</span>, </span></li>
+<li><span class="parameter" id="param-cardAccentHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">cardAccentHeight</span>, </span></li>
+<li><span class="parameter" id="param-cardBackgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">cardBackgroundColor</span>, </span></li>
+<li><span class="parameter" id="param-questionFaceChoices"><span class="type-annotation">ZFlashcardQuestionFaceChoices?</span> <span class="parameter-name">questionFaceChoices</span>, </span></li>
+<li><span class="parameter" id="param-backCardsContent"><span class="type-annotation">ZFlashcardFaceContent?</span> <span class="parameter-name">backCardsContent</span>, </span></li>
 <li><span class="parameter" id="param-evaluationPort"><span class="type-annotation">ZFlashcardAnswerEvaluationPort?</span> <span class="parameter-name">evaluationPort</span>, </span></li>
 <li><span class="parameter" id="param-hintPort"><span class="type-annotation">ZFlashcardHintPort?</span> <span class="parameter-name">hintPort</span>, </span></li>
+<li><span class="parameter" id="param-onQualitySelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">onQualitySelected</span>, </span></li>
+<li><span class="parameter" id="param-qualityLabelKeyFor"><span class="type-annotation"><a href="../../zcrud_study/ZQualityLabelKeyResolver.html">ZQualityLabelKeyResolver</a></span> <span class="parameter-name">qualityLabelKeyFor</span> = <span class="default-value">zDefaultQualityLabelKey</span>, </span></li>
+<li><span class="parameter" id="param-qualityColorKeyFor"><span class="type-annotation"><a href="../../zcrud_study/ZQualityColorKeyResolver.html">ZQualityColorKeyResolver</a>?</span> <span class="parameter-name">qualityColorKeyFor</span>, </span></li>
+<li><span class="parameter" id="param-qualityPreviewLabelFor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">qualityPreviewLabelFor</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-qualityPreviewLabelForCard"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">qualityPreviewLabelForCard</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span>, </span></li>
+<li><span class="parameter" id="param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-onSource"><span class="type-annotation">void</span> <span class="parameter-name">onSource</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-qualityEmphasis"><span class="type-annotation"><a href="../../zcrud_study/ZSrsQualityEmphasis-class.html">ZSrsQualityEmphasis</a></span> <span class="parameter-name">qualityEmphasis</span> = <span class="default-value">ZSrsQualityEmphasis.none</span>, </span></li>
+<li><span class="parameter" id="param-answerChoiceLayout"><span class="type-annotation"><a href="../../zcrud_study/ZAnswerChoiceLayout.html">ZAnswerChoiceLayout</a>?</span> <span class="parameter-name">answerChoiceLayout</span>, </span></li>
+<li><span class="parameter" id="param-answerActionsLayout"><span class="type-annotation"><a href="../../zcrud_study/ZAnswerActionsLayout.html">ZAnswerActionsLayout</a>?</span> <span class="parameter-name">answerActionsLayout</span>, </span></li>
+<li><span class="parameter" id="param-answerSubmitWidth"><span class="type-annotation"><a href="../../zcrud_study/ZAnswerSubmitWidth.html">ZAnswerSubmitWidth</a>?</span> <span class="parameter-name">answerSubmitWidth</span>, </span></li>
+<li><span class="parameter" id="param-answerGradingVisibility"><span class="type-annotation"><a href="../../zcrud_study/ZAnswerGradingVisibility.html">ZAnswerGradingVisibility</a>?</span> <span class="parameter-name">answerGradingVisibility</span>, </span></li>
+<li><span class="parameter" id="param-answerAllowSkipEvaluation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">answerAllowSkipEvaluation</span>, </span></li>
+<li><span class="parameter" id="param-answerRevealStoredHint"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">answerRevealStoredHint</span>, </span></li>
 <li><span class="parameter" id="param-headerBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionHeaderBuilder.html">ZStudySessionHeaderBuilder</a>?</span> <span class="parameter-name">headerBuilder</span>, </span></li>
 <li><span class="parameter" id="param-counterBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionCounterBuilder.html">ZStudySessionCounterBuilder</a>?</span> <span class="parameter-name">counterBuilder</span>, </span></li>
 <li><span class="parameter" id="param-gradingBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionGradingSlotBuilder.html">ZStudySessionGradingSlotBuilder</a>?</span> <span class="parameter-name">gradingBuilder</span>, </span></li>
@@ -77,7 +103,15 @@
 </ol>)?, </span></li>
 <li><span class="parameter" id="param-onExit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onExit</span>, </span></li>
 <li><span class="parameter" id="param-indexController"><span class="type-annotation">ZIndexController?</span> <span class="parameter-name">indexController</span>, </span></li>
-<li><span class="parameter" id="param-progressStyle"><span class="type-annotation">ZSessionProgressStyle</span> <span class="parameter-name">progressStyle</span> = <span class="default-value">ZSessionProgressStyle.dots</span>, </span></li>
+<li><span class="parameter" id="param-preset"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionPreset-class.html">ZStudySessionPreset</a>?</span> <span class="parameter-name">preset</span>, </span></li>
+<li><span class="parameter" id="param-progressStyle"><span class="type-annotation"><a href="../../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a>?</span> <span class="parameter-name">progressStyle</span>, </span></li>
+<li><span class="parameter" id="param-progressDotsGeometry"><span class="type-annotation"><a href="../../zcrud_study/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a>?</span> <span class="parameter-name">progressDotsGeometry</span>, </span></li>
+<li><span class="parameter" id="param-progressLinearThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">progressLinearThickness</span>, </span></li>
+<li><span class="parameter" id="param-progressSegmentedMarkerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">progressSegmentedMarkerThickness</span>, </span></li>
+<li><span class="parameter" id="param-revealPolicy"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionRevealPolicy.html">ZStudySessionRevealPolicy</a></span> <span class="parameter-name">revealPolicy</span> = <span class="default-value">ZStudySessionRevealPolicy.auto</span>, </span></li>
+<li><span class="parameter" id="param-postSubmitPolicy"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionPostSubmitPolicy.html">ZStudySessionPostSubmitPolicy</a></span> <span class="parameter-name">postSubmitPolicy</span> = <span class="default-value">ZStudySessionPostSubmitPolicy.auto</span>, </span></li>
+<li><span class="parameter" id="param-questionRecall"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionQuestionRecall.html">ZStudySessionQuestionRecall</a></span> <span class="parameter-name">questionRecall</span> = <span class="default-value">ZStudySessionQuestionRecall.auto</span>, </span></li>
+<li><span class="parameter" id="param-bottomInset"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">bottomInset</span>, </span></li>
 <li><span class="parameter" id="param-fallbackFolderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">fallbackFolderId</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
 <li><span class="parameter" id="param-stackFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">stackFlex</span>, </span></li>
 <li><span class="parameter" id="param-inputFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inputFlex</span>, </span></li>
@@ -86,6 +120,7 @@
 <li><span class="parameter" id="param-sectionGap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">sectionGap</span>, </span></li>
 <li><span class="parameter" id="param-minTarget"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minTarget</span>, </span></li>
 <li><span class="parameter" id="param-counterStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">counterStyle</span>, </span></li>
+<li><span class="parameter" id="param-seamAudit"><span class="type-annotation"><a href="../../zcrud_study/ZStudySeamAuditPolicy-class.html">ZStudySeamAuditPolicy</a>?</span> <span class="parameter-name">seamAudit</span>, </span></li>
 <li><span class="parameter" id="param-subtitle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">subtitle</span>, </span></li>
 <li><span class="parameter" id="param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">gradientKey</span>, </span></li>
 <li><span class="parameter" id="param-leading"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">leading</span>, </span></li>
@@ -93,8 +128,9 @@
 <li><span class="parameter" id="param-search"><span class="type-annotation">ZAppBarSearchConfig?</span> <span class="parameter-name">search</span>, </span></li>
 <li><span class="parameter" id="param-tabs"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZPageTab</span>&gt;</span>?</span> <span class="parameter-name">tabs</span>, </span></li>
 <li><span class="parameter" id="param-pageMode"><span class="type-annotation">ZPageAppBarMode</span> <span class="parameter-name">pageMode</span> = <span class="default-value">ZPageAppBarMode.fixed</span>, </span></li>
+<li><span class="parameter" id="param-tabAlignment"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/TabAlignment.html">TabAlignment</a>?</span> <span class="parameter-name">tabAlignment</span>, </span></li>
 <li><span class="parameter" id="param-floatingActionButton"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">floatingActionButton</span>, </span></li>
-<li><span class="parameter" id="param-floatingActionButtonLocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/FloatingActionButtonLocation-class.html">FloatingActionButtonLocation</a>?</span> <span class="parameter-name">floatingActionButtonLocation</span>, </span></li>
+<li><span class="parameter" id="param-floatingActionButtonLocation"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/FloatingActionButtonLocation-class.html">FloatingActionButtonLocation</a>?</span> <span class="parameter-name">floatingActionButtonLocation</span>, </span></li>
 <li><span class="parameter" id="param-persistentFooterButtons"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>&gt;</span>?</span> <span class="parameter-name">persistentFooterButtons</span>, </span></li>
 <li><span class="parameter" id="param-drawer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">drawer</span>, </span></li>
 <li><span class="parameter" id="param-endDrawer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">endDrawer</span>, </span></li>
@@ -118,15 +154,37 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">const ZStudySessionScaffold({
+  this.learning,
   required this.title,
   required this.mode,
   required this.queue,
   this.reviewer,
   this.config = const ZSrsConfig(),
   this.cardBuilder,
+  this.cardSlotBuilder,
   this.contentBuilder,
+  this.questionTypeBadgeBuilder,
+  this.instructionBanner,
+  this.cardTypeGradientKey,
+  this.cardAccentHeight,
+  this.cardBackgroundColor,
+  this.questionFaceChoices,
+  this.backCardsContent,
   this.evaluationPort,
   this.hintPort,
+  this.onQualitySelected,
+  this.qualityLabelKeyFor = zDefaultQualityLabelKey,
+  this.qualityColorKeyFor,
+  this.qualityPreviewLabelFor,
+  this.qualityPreviewLabelForCard,
+  this.onSource,
+  this.qualityEmphasis = ZSrsQualityEmphasis.none,
+  this.answerChoiceLayout,
+  this.answerActionsLayout,
+  this.answerSubmitWidth,
+  this.answerGradingVisibility,
+  this.answerAllowSkipEvaluation,
+  this.answerRevealStoredHint,
   this.headerBuilder,
   this.counterBuilder,
   this.gradingBuilder,
@@ -137,7 +195,15 @@
   this.onSessionEnd,
   this.onExit,
   this.indexController,
-  this.progressStyle = ZSessionProgressStyle.dots,
+  this.preset,
+  this.progressStyle,
+  this.progressDotsGeometry,
+  this.progressLinearThickness,
+  this.progressSegmentedMarkerThickness,
+  this.revealPolicy = ZStudySessionRevealPolicy.auto,
+  this.postSubmitPolicy = ZStudySessionPostSubmitPolicy.auto,
+  this.questionRecall = ZStudySessionQuestionRecall.auto,
+  this.bottomInset,
   this.fallbackFolderId = &#39;&#39;,
   this.stackFlex,
   this.inputFlex,
@@ -146,6 +212,7 @@
   this.sectionGap,
   this.minTarget,
   this.counterStyle,
+  this.seamAudit,
   &#47;&#47; ── Slots de page (`ZPageScaffold`) — pass-through intégral ────────────
   this.subtitle,
   this.gradientKey,
@@ -154,6 +221,7 @@
   this.search,
   this.tabs,
   this.pageMode = ZPageAppBarMode.fixed,
+  this.tabAlignment,
   this.floatingActionButton,
   this.floatingActionButtonLocation,
   this.persistentFooterButtons,
@@ -166,7 +234,7 @@
   this.extendBody = false,
   this.extendBodyBehindAppBar = false,
   super.key,
-});</code></pre>
+}) : _wiring = null;</code></pre>
 </section>
 
 
@@ -194,7 +262,7 @@
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

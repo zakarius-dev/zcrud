@@ -80,7 +80,10 @@ supporte aucun type <code>Map</code>) ;</li>
 ancrée) — <code>ZEntity</code> + <code>ZExtensible</code>, top-level à identité propre. Son
 rectangle d'ancrage <code>ZAnnotationBounds</code> est un value object borné
 <code>[0,1]</code> (<code>sanitizeCoord</code> aux deux frontières) ; <code>ZDocumentAnnotationKind</code>
-en fixe la nature (repli défensif <code>highlight</code>).</li>
+en fixe la nature — surlignage, note ancrée, soulignage, barrage,
+soulignage ondulé — avec repli défensif <code>highlight</code> pour toute valeur
+inconnue. <code>ZAnnotationMark</code> en donne le rendu canonique (une apparence
+observable par nature).</li>
 </ul>
 <p>Aucune de ces entités ne déclare <code>updated_at</code>/<code>is_deleted</code> — l'autorité
 Last-Write-Wins et le soft-delete vivent hors-entité (<code>ZSyncMeta</code>,
@@ -129,6 +132,22 @@ imbriqué de l'état de lecture continuent d'y accéder normalement.)</p>
   Rectangle d'ancrage d'une annotation, en fractions <code>[0,1]</code> de la page.
 </dd>
 
+          <dt id="ZAnnotationMark">
+  <span class="name "><a href="../zcrud_document/ZAnnotationMark-class.html">ZAnnotationMark</a></span> 
+
+</dt>
+<dd>
+  Passage de texte rendu selon sa nature d'annotation (présentation).
+</dd>
+
+          <dt id="ZAnnotationPaletteReference">
+  <span class="name "><a href="../zcrud_document/ZAnnotationPaletteReference-class.html">ZAnnotationPaletteReference</a></span> 
+
+</dt>
+<dd>
+  Palette d'annotation de référence, auditée.
+</dd>
+
           <dt id="ZAnnotationPanel">
   <span class="name "><a href="../zcrud_document/ZAnnotationPanel-class.html">ZAnnotationPanel</a></span> 
 
@@ -171,12 +190,28 @@ personnel <a href="../zcrud_document/ZDocumentReadingState-class.html">ZDocument
 du document, invariant AD-9).
 </dd>
 
+          <dt id="ZDocumentOcrPort">
+  <span class="name "><a href="../zcrud_document/ZDocumentOcrPort-class.html">ZDocumentOcrPort</a></span> 
+
+</dt>
+<dd>
+  Port neutre d'OCR fourni par l'application hôte.
+</dd>
+
           <dt id="ZDocumentPageNavigation">
   <span class="name "><a href="../zcrud_document/ZDocumentPageNavigation-class.html">ZDocumentPageNavigation</a></span> 
 
 </dt>
 <dd>
   Navigation de pages fournie et localisée par l'hôte.
+</dd>
+
+          <dt id="ZDocumentPageText">
+  <span class="name "><a href="../zcrud_document/ZDocumentPageText-class.html">ZDocumentPageText</a></span> 
+
+</dt>
+<dd>
+  Texte extrait d'une page, immuable et comparable par valeur.
 </dd>
 
           <dt id="ZDocumentReadingState">
@@ -186,6 +221,30 @@ du document, invariant AD-9).
 <dd>
   État de lecture personnel d'un document — clé par <a href="../zcrud_document/ZDocumentReadingState/docId.html">docId</a> (pas un
 <code>ZEntity</code>).
+</dd>
+
+          <dt id="ZDocumentText">
+  <span class="name "><a href="../zcrud_document/ZDocumentText-class.html">ZDocumentText</a></span> 
+
+</dt>
+<dd>
+  Résultat immuable d'une extraction, ordonné par pages produites.
+</dd>
+
+          <dt id="ZDocumentTextExtractionPort">
+  <span class="name "><a href="../zcrud_document/ZDocumentTextExtractionPort-class.html">ZDocumentTextExtractionPort</a></span> 
+
+</dt>
+<dd>
+  Port neutre d'extraction du texte déjà porté par un document.
+</dd>
+
+          <dt id="ZDocumentTextRequest">
+  <span class="name "><a href="../zcrud_document/ZDocumentTextRequest-class.html">ZDocumentTextRequest</a></span> 
+
+</dt>
+<dd>
+  Requête immuable d'extraction de texte.
 </dd>
 
           <dt id="ZDocumentViewerChrome">
@@ -203,6 +262,30 @@ du document, invariant AD-9).
 <dd>
   Préférences de lecture persistées d'un document (zoom, sens,
 disposition).
+</dd>
+
+          <dt id="ZDocumentViewerReference">
+  <span class="name "><a href="../zcrud_document/ZDocumentViewerReference-class.html">ZDocumentViewerReference</a></span> 
+
+</dt>
+<dd>
+  Scalaires de référence du chrome de lecture et de la palette d'annotation.
+</dd>
+
+          <dt id="ZInertDocumentOcrPort">
+  <span class="name "><a href="../zcrud_document/ZInertDocumentOcrPort-class.html">ZInertDocumentOcrPort</a></span> 
+
+</dt>
+<dd>
+  OCR inerte utilisé quand aucun moteur n'est configuré.
+</dd>
+
+          <dt id="ZInertDocumentTextExtractionPort">
+  <span class="name "><a href="../zcrud_document/ZInertDocumentTextExtractionPort-class.html">ZInertDocumentTextExtractionPort</a></span> 
+
+</dt>
+<dd>
+  Extraction inerte utilisée quand aucun moteur n'est configuré.
 </dd>
 
           <dt id="ZStudyDocument">
@@ -232,7 +315,7 @@ disposition).
 
 </dt>
 <dd>
-  Nature d'une <a href="../zcrud_document/ZDocumentAnnotation-class.html">ZDocumentAnnotation</a> : surlignage ou note ancrée.
+  Nature d'une <a href="../zcrud_document/ZDocumentAnnotation-class.html">ZDocumentAnnotation</a> : marquage de texte ou note ancrée.
 </dd>
 
           <dt id="ZDocumentPageLayout">
@@ -478,6 +561,21 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
 </dd>
 
+          <dt id="kAnnotationMarkKeyPrefix" class="constant">
+    <span class="name "><a href="../zcrud_document/kAnnotationMarkKeyPrefix-constant.html">kAnnotationMarkKeyPrefix</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Préfixe de <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a> du <code>Text</code> rendu par <a href="../zcrud_document/ZAnnotationMark-class.html">ZAnnotationMark</a>
+(<code>zAnnotationMark_&lt;name&gt;</code>) — permet de lire le <code>TextStyle</code> réellement
+appliqué (décoration, style de trait, fond) plutôt que la seule présence
+du widget.
+  
+
+</dd>
+
           <dt id="kAnnotationPanelEntryKeyPrefix" class="constant">
     <span class="name "><a href="../zcrud_document/kAnnotationPanelEntryKeyPrefix-constant.html">kAnnotationPanelEntryKeyPrefix</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -594,6 +692,18 @@ persistée non finie, nulle ou négative.
 
 </dd>
 
+          <dt id="kZDocumentRecognizeTextLabelKey" class="constant">
+    <span class="name "><a href="../zcrud_document/kZDocumentRecognizeTextLabelKey-constant.html">kZDocumentRecognizeTextLabelKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Clé de localisation du geste « reconnaître le texte ».
+  
+
+</dd>
+
       </dl>
     </section>
 
@@ -666,6 +776,34 @@ persistée non finie, nulle ou négative.
 
 </dd>
 
+          <dt id="zDocumentLegacyOrNeutral" class="callable">
+  <span class="name"><a href="../zcrud_document/zDocumentLegacyOrNeutral.html">zDocumentLegacyOrNeutral</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zDocumentLegacyOrNeutral-param-profile"><span class="type-annotation">ZReferenceProfile?</span> <span class="parameter-name">profile</span>, </span><span class="parameter" id="zDocumentLegacyOrNeutral-param-legacy"><span class="type-annotation">T</span> <span class="parameter-name">legacy</span>, </span><span class="parameter" id="zDocumentLegacyOrNeutral-param-current"><span class="type-annotation">T</span> <span class="parameter-name">current</span></span>)
+    <span class="returntype parameter">&#8594; T</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Arbitre un <strong>scalaire</strong> entre la référence auditée et la valeur historique
+du socle, à partir d'un profil déjà résolu.
+  
+
+</dd>
+
+          <dt id="zResolveAnnotationColor" class="callable">
+  <span class="name"><a href="../zcrud_document/zResolveAnnotationColor.html">zResolveAnnotationColor</a></span><span class="signature">(<wbr><span class="parameter" id="zResolveAnnotationColor-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="zResolveAnnotationColor-param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">colorKey</span>, {</span><span class="parameter" id="zResolveAnnotationColor-param-slotIndex"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">slotIndex</span>, </span><span class="parameter" id="zResolveAnnotationColor-param-swatchColors"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span>?</span> <span class="parameter-name">swatchColors</span></span>})
+    <span class="returntype parameter">&#8594; ZColorPair</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Chaîne <strong>totale</strong> de résolution d'une couleur d'annotation (jamais nulle,
+jamais de levée — AD-10), dans l'ordre de priorité :
+  
+
+</dd>
+
       </dl>
     </section>
 
@@ -685,6 +823,21 @@ persistée non finie, nulle ou négative.
     
 
   </dd>
+
+          
+  <dt id="ZDocumentOcrRequest" class="">
+  <span class="name"><a href="../zcrud_document/ZDocumentOcrRequest.html">ZDocumentOcrRequest</a></span>
+    = <a href="../zcrud_document/ZDocumentTextRequest-class.html">ZDocumentTextRequest</a>
+  </span>
+  
+
+</dt>
+<dd>
+  Requête d'OCR d'un document.
+  
+
+</dd>
+
 
           
   <dt id="ZDocumentReadingStateExtensionParser" class="callable">
@@ -745,7 +898,7 @@ persistée non finie, nulle ou négative.
 <footer>
   <span class="no-break">
     zcrud_document
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

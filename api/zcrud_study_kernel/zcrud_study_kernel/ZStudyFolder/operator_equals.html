@@ -109,6 +109,7 @@ bool operator ==(Object other) =&gt;
         title == other.title &amp;&amp;
         colorKey == other.colorKey &amp;&amp;
         parentId == other.parentId &amp;&amp;
+        subjectId == other.subjectId &amp;&amp;
         ownerId == other.ownerId &amp;&amp;
         archivedAt == other.archivedAt &amp;&amp;
         createdAt == other.createdAt &amp;&amp;
@@ -118,6 +119,9 @@ bool operator ==(Object other) =&gt;
         canBeJoinedWithLink == other.canBeJoinedWithLink &amp;&amp;
         coWorkersCanInviteOthers == other.coWorkersCanInviteOthers &amp;&amp;
         shareId == other.shareId &amp;&amp;
+        ownerRef == other.ownerRef &amp;&amp;
+        primaryScopeRef == other.primaryScopeRef &amp;&amp;
+        zStudyListEquals(bindings, other.bindings) &amp;&amp;
         extension == other.extension &amp;&amp;
         zJsonEquals(extra, other.extra);</code></pre>
 </section>
@@ -147,7 +151,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_study_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -82,23 +82,23 @@ porte <strong>toujours</strong> son <code>id</code> (invariant clé↔corps). É
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Future&lt;ZResult&lt;Unit&gt;&gt; applyMerged(ZSyncEntry&lt;T&gt; entry) =&gt; _guard(() async {
-      final id = entry.entity.id;
-      if (id == null) {
-        return Left&lt;ZFailure, Unit&gt;(
-          ZDomainFailure(
-            &#39;applyMerged requiert une entité matérialisée (id non-null) &#39;
-            &#39;(kind=$_kind)&#39;,
-          ),
-        );
-      }
-      final map = Map&lt;String, dynamic&gt;.of(_toMap(entry.entity));
-      map[_kId] = id; &#47;&#47; invariant clé↔corps
-      final meta = entry.meta.toJson();
-      map[_kUpdatedAt] = meta[_kUpdatedAt]; &#47;&#47; verbatim (peut être null)
-      map[_kIsDeleted] = entry.meta.isDeleted; &#47;&#47; verbatim (tombstone possible)
-      await _box.put(id, jsonEncode(map));
-      return Right&lt;ZFailure, Unit&gt;(unit);
-    });</code></pre>
+  final id = entry.entity.id;
+  if (id == null) {
+    return Left&lt;ZFailure, Unit&gt;(
+      ZDomainFailure(
+        &#39;applyMerged requiert une entité matérialisée (id non-null) &#39;
+        &#39;(kind=$_kind)&#39;,
+      ),
+    );
+  }
+  final map = Map&lt;String, dynamic&gt;.of(_toMap(entry.entity));
+  map[_kId] = id; &#47;&#47; invariant clé↔corps
+  final meta = entry.meta.toJson();
+  map[_kUpdatedAt] = meta[_kUpdatedAt]; &#47;&#47; verbatim (peut être null)
+  map[_kIsDeleted] = entry.meta.isDeleted; &#47;&#47; verbatim (tombstone possible)
+  await _box.put(id, jsonEncode(map));
+  return Right&lt;ZFailure, Unit&gt;(unit);
+});</code></pre>
 </section>
 
 
@@ -126,7 +126,7 @@ Future&lt;ZResult&lt;Unit&gt;&gt; applyMerged(ZSyncEntry&lt;T&gt; entry) =&gt; _
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

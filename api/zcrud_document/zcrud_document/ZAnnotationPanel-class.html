@@ -88,7 +88,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZAnnotationPanel.new" class="callable">
-          <span class="name"><a href="../zcrud_document/ZAnnotationPanel/ZAnnotationPanel.html">ZAnnotationPanel</a></span><span class="signature">({<span class="parameter" id="param-annotations"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentAnnotation-class.html">ZDocumentAnnotation</a></span>&gt;</span></span> <span class="parameter-name">annotations</span>, </span><span class="parameter" id="param-onSelect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentAnnotation-class.html">ZDocumentAnnotation</a></span>&gt;</span>?</span> <span class="parameter-name">onSelect</span>, </span><span class="parameter" id="param-palette"><span class="type-annotation">ZColorPalette</span> <span class="parameter-name">palette</span> = <span class="default-value">const ZColorPalette.defaultStudy()</span>, </span><span class="parameter" id="param-emptyState"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">emptyState</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_document/ZAnnotationPanel/ZAnnotationPanel.html">ZAnnotationPanel</a></span><span class="signature">({<span class="parameter" id="param-annotations"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentAnnotation-class.html">ZDocumentAnnotation</a></span>&gt;</span></span> <span class="parameter-name">annotations</span>, </span><span class="parameter" id="param-onSelect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentAnnotation-class.html">ZDocumentAnnotation</a></span>&gt;</span>?</span> <span class="parameter-name">onSelect</span>, </span><span class="parameter" id="param-palette"><span class="type-annotation">ZColorPalette</span> <span class="parameter-name">palette</span> = <span class="default-value">const ZColorPalette.defaultStudy()</span>, </span><span class="parameter" id="param-emptyState"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">emptyState</span>, </span><span class="parameter" id="param-swatchColors"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span>?</span> <span class="parameter-name">swatchColors</span>, </span><span class="parameter" id="param-entryCornerRadius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">entryCornerRadius</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit le panneau.
@@ -122,6 +122,18 @@
 </dt>
 <dd>
   État vide surchargeable (défaut : libellé accessible).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="entryCornerRadius" class="property">
+  <span class="name"><a href="../zcrud_document/ZAnnotationPanel/entryCornerRadius.html">entryCornerRadius</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Rayon des coins de l'encre d'une entrée.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -183,6 +195,19 @@
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="swatchColors" class="property">
+  <span class="name"><a href="../zcrud_document/ZAnnotationPanel/swatchColors.html">swatchColors</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Couleurs des pastilles, indexées par le rang de la <code>colorKey</code> dans
+<a href="../zcrud_document/ZAnnotationPanel/palette.html">palette</a>.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -377,7 +402,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_document
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

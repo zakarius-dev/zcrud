@@ -168,6 +168,14 @@ du cœur (invariant AD-1).
   Port d'autorisation <strong>synchrone</strong> fourni par l'application hôte.
 </dd>
 
+          <dt id="ZActionKey">
+  <span class="name "><a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span> 
+
+</dt>
+<dd>
+  Clé d'action <strong>ouverte</strong> soumise à autorisation.
+</dd>
+
           <dt id="ZAllowAllAcl">
   <span class="name "><a href="../zcrud_core/ZAllowAllAcl-class.html">ZAllowAllAcl</a></span> 
 
@@ -190,6 +198,22 @@ du cœur (invariant AD-1).
 </dt>
 <dd>
   Port <strong>abstrait</strong> (neutre) de résolution de références de fichiers.
+</dd>
+
+          <dt id="ZAudioPlaybackPort">
+  <span class="name "><a href="../zcrud_core/ZAudioPlaybackPort-class.html">ZAudioPlaybackPort</a></span> 
+
+</dt>
+<dd>
+  Contrat de lecture audio d'une source unique.
+</dd>
+
+          <dt id="ZAudioSource">
+  <span class="name "><a href="../zcrud_core/ZAudioSource-class.html">ZAudioSource</a></span> 
+
+</dt>
+<dd>
+  Média audio à charger : une provenance et une localisation.
 </dd>
 
           <dt id="ZBatchAction">
@@ -234,6 +258,14 @@ permet d'en surcharger les libellés.
   Champ d'édition <strong>booléen</strong> (interrupteur avec libellé et état sémantique).
 </dd>
 
+          <dt id="ZBusyPaletteReference">
+  <span class="name "><a href="../zcrud_core/ZBusyPaletteReference-class.html">ZBusyPaletteReference</a></span> 
+
+</dt>
+<dd>
+  Les valeurs de référence du cycle « génération en cours ».
+</dd>
+
           <dt id="ZCacheFailure">
   <span class="name "><a href="../zcrud_core/ZCacheFailure-class.html">ZCacheFailure</a></span> 
 
@@ -249,6 +281,14 @@ permet d'en surcharger les libellés.
 <dd>
   Poignée <strong>annulable</strong> d'un déclenchement planifié — abstraction minimale
 au-dessus d'un <code>Timer</code> de <code>dart:async</code>.
+</dd>
+
+          <dt id="ZChoiceGroup">
+  <span class="name "><a href="../zcrud_core/ZChoiceGroup-class.html">ZChoiceGroup</a></span> 
+
+</dt>
+<dd>
+  Groupe d'options d'une feuille de choix.
 </dd>
 
           <dt id="ZChoicesSource">
@@ -367,6 +407,14 @@ d'extension <code>const</code>-compatible.
 </dt>
 <dd>
   Expression <code>const</code> de visibilité conditionnelle (pur-données).
+</dd>
+
+          <dt id="ZConfirmDialogStyle">
+  <span class="name "><a href="../zcrud_core/ZConfirmDialogStyle-class.html">ZConfirmDialogStyle</a></span> 
+
+</dt>
+<dd>
+  Style résolu d'un <strong>dialogue de confirmation</strong>.
 </dd>
 
           <dt id="ZCoreApi">
@@ -612,7 +660,8 @@ publie les cibles qui ne sont pas la valeur du champ (<code>options</code>, <cod
 
 </dt>
 <dd>
-  Enveloppe <code>PopScope</code>-like conditionnant la fermeture d'un formulaire <em>dirty</em>.
+  Enveloppe <code>PopScope</code>-like conditionnant la fermeture d'un formulaire non
+enregistré.
 </dd>
 
           <dt id="ZDisplayStateBinding">
@@ -724,6 +773,14 @@ corps (filet vertical côté début le long des champs).
 </dt>
 <dd>
   Contrôleur de <strong>soumission</strong> consommant un <a href="../zcrud_core/ZFormController-class.html">ZFormController</a>.
+</dd>
+
+          <dt id="ZEmptyStateStyle">
+  <span class="name "><a href="../zcrud_core/ZEmptyStateStyle-class.html">ZEmptyStateStyle</a></span> 
+
+</dt>
+<dd>
+  Style résolu d'un <strong>état vide</strong> (illustration, titre, message, rythme).
 </dd>
 
           <dt id="ZEntity">
@@ -844,7 +901,7 @@ accent uni utilise <a href="../zcrud_core/ZFieldTintPreset/start.html">start</a>
 
 </dt>
 <dd>
-  Présets <strong>copiables</strong> de teinte par type de champ. Jamais lus par le socle.
+  Présets <strong>copiables</strong> de teinte par type de champ. Le socle ne les lit pas.
 </dd>
 
           <dt id="ZFieldWidget">
@@ -893,6 +950,15 @@ singleton statique — invariant AD-6).
 des <a href="../zcrud_core/ZFilterGroup/clauses.html">clauses</a> la retient.
 </dd>
 
+          <dt id="ZFixedNumberDisplayFormatter">
+  <span class="name "><a href="../zcrud_core/ZFixedNumberDisplayFormatter-class.html">ZFixedNumberDisplayFormatter</a></span> 
+
+</dt>
+<dd>
+  Capacité <strong>optionnelle</strong> d'un <a href="../zcrud_core/ZNumberDisplayFormatter-class.html">ZNumberDisplayFormatter</a> : rendre un nombre
+avec un nombre de décimales <strong>imposé par l'appelant</strong>.
+</dd>
+
           <dt id="ZForegroundOverride">
   <span class="name "><a href="../zcrud_core/ZForegroundOverride-class.html">ZForegroundOverride</a></span> 
 
@@ -917,6 +983,15 @@ d'actions en-tête de <code>DynamicEdition</code>).
 </dt>
 <dd>
   Contrôleur d'un formulaire d'édition, réactif <strong>par tranche de champ</strong>.
+</dd>
+
+          <dt id="ZFormSnapshot">
+  <span class="name "><a href="../zcrud_core/ZFormSnapshot-class.html">ZFormSnapshot</a></span> 
+
+</dt>
+<dd>
+  Ce qu'un <code>ZFormController</code> contient à un instant : de quoi l'envoyer, puis
+dire au formulaire ce qui a <strong>réellement</strong> été enregistré.
 </dd>
 
           <dt id="ZFreeWidgetFieldWidget">
@@ -951,6 +1026,14 @@ seul ne permet pas de déduire un contraste fiable.
 </dt>
 <dd>
   État d'affichage <strong>indexé</strong> : onglet actif, carte courante, page courante.
+</dd>
+
+          <dt id="ZInertAudioPlaybackPort">
+  <span class="name "><a href="../zcrud_core/ZInertAudioPlaybackPort-class.html">ZInertAudioPlaybackPort</a></span> 
+
+</dt>
+<dd>
+  Repli <strong>inerte</strong> : aucun moteur, aucun son, aucune émission.
 </dd>
 
           <dt id="ZInMemorySectionCollapseStore">
@@ -991,12 +1074,30 @@ persistance disque relève du binding/app, jamais du cœur.
 le type de l'entité.
 </dd>
 
+          <dt id="ZKeyedAcl">
+  <span class="name "><a href="../zcrud_core/ZKeyedAcl-class.html">ZKeyedAcl</a></span> 
+
+</dt>
+<dd>
+  Port d'autorisation à <strong>vocabulaire ouvert</strong> — opt-in de l'application.
+</dd>
+
           <dt id="ZLargeFieldCard">
   <span class="name "><a href="../zcrud_core/ZLargeFieldCard-class.html">ZLargeFieldCard</a></span> 
 
 </dt>
 <dd>
   Enveloppe Card de la variante <code>large</code> (label au-dessus, champ interne bare).
+</dd>
+
+          <dt id="ZListActionsColumn">
+  <span class="name "><a href="../zcrud_core/ZListActionsColumn-class.html">ZListActionsColumn</a></span> 
+
+</dt>
+<dd>
+  Colonne <strong>technique</strong> des actions de ligne, ajoutée par un renderer
+tabulaire quand l'interaction porte des actions
+(<code>ZListInteraction.actionsFor</code>).
 </dd>
 
           <dt id="ZListBuilderLayout">
@@ -1205,6 +1306,14 @@ alors les colonnes (<code>fromSchema</code>) et dispatche sur le <code>ZListLayo
 <code>DynamicList</code> est exhaustif sans branche <code>default</code>.
 </dd>
 
+          <dt id="ZLoadingIndicator">
+  <span class="name "><a href="../zcrud_core/ZLoadingIndicator-class.html">ZLoadingIndicator</a></span> 
+
+</dt>
+<dd>
+  Indicateur de chargement indéterminé, remplaçable par l'application.
+</dd>
+
           <dt id="ZLocalStore">
   <span class="name "><a href="../zcrud_core/ZLocalStore-class.html">ZLocalStore</a><span class="signature">&lt;<wbr><span class="type-parameter">T extends <a href="../zcrud_core/ZEntity-class.html">ZEntity</a></span>&gt;</span></span> 
 
@@ -1318,6 +1427,17 @@ la réécrire ou de la repasser par le builder zcrud.
 paramétrés et disponible pour une extension avancée), mais les apps hôtes
 utilisent normalement les sous-types nommés (<a href="../zcrud_core/ZTypeRegistry-class.html">ZTypeRegistry</a>/<a href="../zcrud_core/ZSourceRegistry-class.html">ZSourceRegistry</a>)
 pour bénéficier d'espaces de noms distincts.
+</dd>
+
+          <dt id="ZPendingInput">
+  <span class="name "><a href="../zcrud_core/ZPendingInput-class.html">ZPendingInput</a></span> 
+
+</dt>
+<dd>
+  Saisie que l'utilisateur <strong>voit</strong> à l'écran, mais que le formulaire ne
+contient pas encore : texte riche écrit seulement à la sortie du champ,
+étiquette tapée et non validée, nombre illisible, coordonnée dont il manque
+la moitié.
 </dd>
 
           <dt id="ZQuotaExceededFailure">
@@ -1541,6 +1661,14 @@ que si <a href="../zcrud_core/ZRestrictedAcl/base.html">base</a> <strong>et</str
   Droits effectifs d'<strong>une ligne</strong>, exprimés en <strong>restrictions</strong>.
 </dd>
 
+          <dt id="ZRowTint">
+  <span class="name "><a href="../zcrud_core/ZRowTint-class.html">ZRowTint</a></span> 
+
+</dt>
+<dd>
+  Teinte d'une ligne de liste, et le libellé qui la <strong>double</strong>.
+</dd>
+
           <dt id="ZSectionCollapseStore">
   <span class="name "><a href="../zcrud_core/ZSectionCollapseStore-class.html">ZSectionCollapseStore</a></span> 
 
@@ -1646,6 +1774,15 @@ concret.
 </dt>
 <dd>
   Champ d'édition <strong>signature</strong> (strokes normalisés encodés en tranche).
+</dd>
+
+          <dt id="ZSignaturePaletteReference">
+  <span class="name "><a href="../zcrud_core/ZSignaturePaletteReference-class.html">ZSignaturePaletteReference</a></span> 
+
+</dt>
+<dd>
+  Les quatre familles de dégradés de la palette signature, avec leur premier
+plan mesuré.
 </dd>
 
           <dt id="ZSignatureRasterSpec">
@@ -1968,6 +2105,14 @@ indépendante par onglet, état préservé au switch).
   Champ d'édition <strong>texte</strong> (mono-ligne / multi-ligne / masqué).
 </dd>
 
+          <dt id="ZTextInput">
+  <span class="name "><a href="../zcrud_core/ZTextInput-class.html">ZTextInput</a></span> 
+
+</dt>
+<dd>
+  Champ texte <strong>autonome</strong>, au style des champs de formulaire zcrud.
+</dd>
+
           <dt id="ZTimeCodec">
   <span class="name "><a href="../zcrud_core/ZTimeCodec-class.html">ZTimeCodec</a></span> 
 
@@ -2118,12 +2263,65 @@ produit par le générateur).
   Nature d'un <a href="../zcrud_core/ZFieldAdornment-class.html">ZFieldAdornment</a> — discriminant du payload <a href="../zcrud_core/ZFieldAdornment/value.html">ZFieldAdornment.value</a>.
 </dd>
 
+          <dt id="ZAnswerActionsLayout">
+  <span class="name "><a href="../zcrud_core/ZAnswerActionsLayout.html">ZAnswerActionsLayout</a></span> 
+
+</dt>
+<dd>
+  DISPOSITION des deux contrôles d'aide (« indice » et « je ne sais pas »)
+de la surface de saisie notée — token de FORME.
+</dd>
+
+          <dt id="ZAnswerChoiceLayout">
+  <span class="name "><a href="../zcrud_core/ZAnswerChoiceLayout.html">ZAnswerChoiceLayout</a></span> 
+
+</dt>
+<dd>
+  DISPOSITION d'une ligne de choix de la surface de saisie notée
+(<code>ZFlashcardAnswerInput</code>) — token de FORME : il dit comment la ligne est
+bâtie, jamais de quelle couleur elle est peinte.
+</dd>
+
+          <dt id="ZAnswerGradingVisibility">
+  <span class="name "><a href="../zcrud_core/ZAnswerGradingVisibility.html">ZAnswerGradingVisibility</a></span> 
+
+</dt>
+<dd>
+  MOMENT d'apparition de la rangée de paliers de notation de la surface de
+saisie notée — token de FORME <strong>et de contrat</strong>.
+</dd>
+
+          <dt id="ZAnswerSubmitWidth">
+  <span class="name "><a href="../zcrud_core/ZAnswerSubmitWidth.html">ZAnswerSubmitWidth</a></span> 
+
+</dt>
+<dd>
+  LARGEUR du contrôle de soumission de la surface de saisie notée —
+token de FORME.
+</dd>
+
           <dt id="ZAppFileUploadState">
   <span class="name "><a href="../zcrud_core/ZAppFileUploadState.html">ZAppFileUploadState</a></span> 
 
 </dt>
 <dd>
   État d'upload d'un <a href="../zcrud_core/AppFile-class.html">AppFile</a> (valeurs <strong>camelCase</strong>, persistées telles quelles).
+</dd>
+
+          <dt id="ZAudioPlaybackState">
+  <span class="name "><a href="../zcrud_core/ZAudioPlaybackState.html">ZAudioPlaybackState</a></span> 
+
+</dt>
+<dd>
+  États de lecture observables d'un <a href="../zcrud_core/ZAudioPlaybackPort-class.html">ZAudioPlaybackPort</a>.
+</dd>
+
+          <dt id="ZAudioSourceKind">
+  <span class="name "><a href="../zcrud_core/ZAudioSourceKind.html">ZAudioSourceKind</a></span> 
+
+</dt>
+<dd>
+  Provenance d'un média audio, indépendante de tout moteur.
 </dd>
 
           <dt id="ZBatchActionKind">
@@ -2287,6 +2485,14 @@ par la config.
 il dit OÙ va le pied, jamais ce qu'il contient.
 </dd>
 
+          <dt id="ZListMutationScope">
+  <span class="name "><a href="../zcrud_core/ZListMutationScope.html">ZListMutationScope</a></span> 
+
+</dt>
+<dd>
+  Ce qu'un listing <strong>écoute</strong> pour savoir qu'il doit se relire.
+</dd>
+
           <dt id="ZListPaginationMode">
   <span class="name "><a href="../zcrud_core/ZListPaginationMode.html">ZListPaginationMode</a></span> 
 
@@ -2312,6 +2518,14 @@ dit seulement combien d'éléments elle admet.
   Mode de sélection d'une liste.
 </dd>
 
+          <dt id="ZLoadingIndicatorSize">
+  <span class="name "><a href="../zcrud_core/ZLoadingIndicatorSize.html">ZLoadingIndicatorSize</a></span> 
+
+</dt>
+<dd>
+  Gabarit d'un indicateur de chargement.
+</dd>
+
           <dt id="ZLwwAction">
   <span class="name "><a href="../zcrud_core/ZLwwAction.html">ZLwwAction</a></span> 
 
@@ -2320,12 +2534,28 @@ dit seulement combien d'éléments elle admet.
   Action décidée par le <a href="../zcrud_core/ZLwwResolver-class.html">ZLwwResolver</a> pour un <code>id</code> donné.
 </dd>
 
+          <dt id="ZPaletteIndexStrategy">
+  <span class="name "><a href="../zcrud_core/ZPaletteIndexStrategy.html">ZPaletteIndexStrategy</a></span> 
+
+</dt>
+<dd>
+  Comment une identité textuelle se change en <strong>index</strong> dans une palette.
+</dd>
+
           <dt id="ZReadFieldLayout">
   <span class="name "><a href="../zcrud_core/ZReadFieldLayout.html">ZReadFieldLayout</a></span> 
 
 </dt>
 <dd>
   Forme d'un champ présenté en consultation (défaut <a href="../zcrud_core/ZReadFieldLayout.html">card</a>).
+</dd>
+
+          <dt id="ZReferenceProfile">
+  <span class="name "><a href="../zcrud_core/ZReferenceProfile.html">ZReferenceProfile</a></span> 
+
+</dt>
+<dd>
+  Ce que le socle peint quand <strong>rien</strong> n'a été déclaré.
 </dd>
 
           <dt id="ZSearchFolding">
@@ -2345,6 +2575,14 @@ dit seulement combien d'éléments elle admet.
 <dd>
   <strong>Domaine de colonnes</strong> interrogé par la recherche plein-texte d'une
 requête. Valeurs en <strong>camelCase</strong> (canonique §5).
+</dd>
+
+          <dt id="ZSearchSubject">
+  <span class="name "><a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject</a></span> 
+
+</dt>
+<dd>
+  <strong>Ce que la recherche compare</strong> au terme saisi.
 </dd>
 
           <dt id="ZSortDirection">
@@ -2574,6 +2812,17 @@ déterministe vit en présentation, invariants AD-2/AD-15).
     <section class="summary offset-anchor" id="extensions">
       <h2>Extensions</h2>
       <dl>
+          <dt id="ZAclActionKey">
+  <span class="name "><a href="../zcrud_core/ZAclActionKey.html">ZAclActionKey</a></span>
+  on <a href="../zcrud_core/ZAcl-class.html">ZAcl</a>
+  
+
+</dt>
+<dd>
+  Décision d'autorisation sur une <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a>, pour <strong>toute</strong> <a href="../zcrud_core/ZAcl-class.html">ZAcl</a> —
+y compris celles écrites avant l'ouverture du vocabulaire.
+</dd>
+
           <dt id="ZCrudActionMutation">
   <span class="name "><a href="../zcrud_core/ZCrudActionMutation.html">ZCrudActionMutation</a></span>
   on <a href="../zcrud_core/ZCrudAction.html">ZCrudAction</a>
@@ -2676,7 +2925,7 @@ Surchargeable par le constructeur.
 </dd>
 
           <dt id="unit" class="constant">
-    <span class="name "><a href="../zcrud_core/unit-constant.html">unit</a></span>
+    <span class="name "><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/unit-constant.html">unit</a></span>
   <span class="signature">&#8594; const <a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>
   
 
@@ -2773,6 +3022,18 @@ contrainte LIANTE, jamais une taille rendue.
 </dt>
 <dd>
   Préfixe des clés de dégradé <strong>par type de champ</strong> (cf. <a href="../zcrud_core/zFieldTypeTintKey.html">zFieldTypeTintKey</a>).
+  
+
+</dd>
+
+          <dt id="zSignatureKeyPrefix" class="constant">
+    <span class="name "><a href="../zcrud_core/zSignatureKeyPrefix-constant.html">zSignatureKeyPrefix</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Préfixe des clés de <strong>palette signature</strong> (cf. <a href="../zcrud_core/zSignatureKey.html">zSignatureKey</a>).
   
 
 </dd>
@@ -2882,6 +3143,19 @@ slot rendu.
 
 </dd>
 
+          <dt id="showZChoiceSheet" class="callable">
+  <span class="name"><a href="../zcrud_core/showZChoiceSheet.html">showZChoiceSheet</a></span><span class="signature">(<wbr><span class="parameter" id="showZChoiceSheet-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showZChoiceSheet-param-choices"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldChoice-class.html">ZFieldChoice</a></span>&gt;</span></span> <span class="parameter-name">choices</span>, </span><span class="parameter" id="showZChoiceSheet-param-labelOf"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">labelOf</span>(<span class="parameter" id="param-choice"><span class="type-annotation"><a href="../zcrud_core/ZFieldChoice-class.html">ZFieldChoice</a></span> <span class="parameter-name">choice</span></span>), </span><span class="parameter" id="showZChoiceSheet-param-subtitleOf"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">subtitleOf</span>(<span class="parameter" id="param-choice"><span class="type-annotation"><a href="../zcrud_core/ZFieldChoice-class.html">ZFieldChoice</a></span> <span class="parameter-name">choice</span></span>)?, </span><span class="parameter" id="showZChoiceSheet-param-selected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">selected</span>, </span><span class="parameter" id="showZChoiceSheet-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="showZChoiceSheet-param-searchable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">searchable</span> = <span class="default-value">false</span>, </span><span class="parameter" id="showZChoiceSheet-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">matcher</span>(<span class="parameter" id="param-choice"><span class="type-annotation"><a href="../zcrud_core/ZFieldChoice-class.html">ZFieldChoice</a></span> <span class="parameter-name">choice</span>, </span><span class="parameter" id="param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span></span>)?, </span><span class="parameter" id="showZChoiceSheet-param-sectionOf"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">sectionOf</span>(<span class="parameter" id="param-choice"><span class="type-annotation"><a href="../zcrud_core/ZFieldChoice-class.html">ZFieldChoice</a></span> <span class="parameter-name">choice</span></span>)?, </span><span class="parameter" id="showZChoiceSheet-param-pinnedChoices"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldChoice-class.html">ZFieldChoice</a></span>&gt;</span></span> <span class="parameter-name">pinnedChoices</span> = <span class="default-value">const &lt;ZFieldChoice&gt;[]</span>, </span><span class="parameter" id="showZChoiceSheet-param-optionBuilder"><span class="type-annotation"><a href="../zcrud_core/ZChoiceOptionBuilder.html">ZChoiceOptionBuilder</a>?</span> <span class="parameter-name">optionBuilder</span>, </span><span class="parameter" id="showZChoiceSheet-param-gridDelegate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/rendering/SliverGridDelegate-class.html">SliverGridDelegate</a>?</span> <span class="parameter-name">gridDelegate</span>, </span><span class="parameter" id="showZChoiceSheet-param-sectionJumpBar"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">sectionJumpBar</span> = <span class="default-value">false</span>, </span><span class="parameter" id="showZChoiceSheet-param-groups"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZChoiceGroup-class.html">ZChoiceGroup</a></span>&gt;</span>?</span> <span class="parameter-name">groups</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Ouvre la feuille de choix hors d'un formulaire.
+  
+
+</dd>
+
           <dt id="zAbsentFields" class="callable">
   <span class="name"><a href="../zcrud_core/zAbsentFields.html">zAbsentFields</a></span><span class="signature">(<wbr><span class="parameter" id="zAbsentFields-param-extra"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">extra</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
@@ -2911,7 +3185,7 @@ les autres.
 </dd>
 
           <dt id="zApplyListRequest" class="callable">
-  <span class="name"><a href="../zcrud_core/zApplyListRequest.html">zApplyListRequest</a></span><span class="signature">(<wbr><span class="parameter" id="zApplyListRequest-param-rows"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span>&gt;</span></span> <span class="parameter-name">rows</span>, </span><span class="parameter" id="zApplyListRequest-param-request"><span class="type-annotation"><a href="../zcrud_core/ZDataRequest-class.html">ZDataRequest</a></span> <span class="parameter-name">request</span>, {</span><span class="parameter" id="zApplyListRequest-param-schema"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">schema</span></span>})
+  <span class="name"><a href="../zcrud_core/zApplyListRequest.html">zApplyListRequest</a></span><span class="signature">(<wbr><span class="parameter" id="zApplyListRequest-param-rows"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span>&gt;</span></span> <span class="parameter-name">rows</span>, </span><span class="parameter" id="zApplyListRequest-param-request"><span class="type-annotation"><a href="../zcrud_core/ZDataRequest-class.html">ZDataRequest</a></span> <span class="parameter-name">request</span>, {</span><span class="parameter" id="zApplyListRequest-param-schema"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">schema</span>, </span><span class="parameter" id="zApplyListRequest-param-subject"><span class="type-annotation"><a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject</a></span> <span class="parameter-name">subject</span> = <span class="default-value">ZSearchSubject.rawValue</span>, </span><span class="parameter" id="zApplyListRequest-param-displayText"><span class="type-annotation"><a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a>?</span> <span class="parameter-name">displayText</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZListPage-class.html">ZListPage</a></span>
   </span>
   
@@ -2921,6 +3195,33 @@ les autres.
   Applique un <code>request</code> <strong>entièrement en mémoire</strong> à <code>rows</code> et retourne une
 <a href="../zcrud_core/ZListPage-class.html">ZListPage</a> (filtres → disjonctions → recherche → tri → saut curseur →
 <code>take(limit)</code> → dérivation <code>nextCursor</code>/<code>hasMore</code>).
+  
+
+</dd>
+
+          <dt id="zBusyCycleIntervalOf" class="callable">
+  <span class="name"><a href="../zcrud_core/zBusyCycleIntervalOf.html">zBusyCycleIntervalOf</a></span><span class="signature">(<wbr><span class="parameter" id="zBusyCycleIntervalOf-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Le temps passé sur <strong>une</strong> teinte du cycle « occupé » pour <code>context</code>.
+  
+
+</dd>
+
+          <dt id="zBusyPaletteOf" class="callable">
+  <span class="name"><a href="../zcrud_core/zBusyPaletteOf.html">zBusyPaletteOf</a></span><span class="signature">(<wbr><span class="parameter" id="zBusyPaletteOf-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  La séquence de teintes « occupé » due pour <code>context</code>, ou <code>null</code> quand
+aucune séquence n'est due.
   
 
 </dd>
@@ -2939,7 +3240,7 @@ les autres.
 </dd>
 
           <dt id="zColorSlotPair" class="callable">
-  <span class="name"><a href="../zcrud_core/zColorSlotPair.html">zColorSlotPair</a></span><span class="signature">(<wbr><span class="parameter" id="zColorSlotPair-param-scheme"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zColorSlotPair-param-slotIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">slotIndex</span></span>)
+  <span class="name"><a href="../zcrud_core/zColorSlotPair.html">zColorSlotPair</a></span><span class="signature">(<wbr><span class="parameter" id="zColorSlotPair-param-scheme"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zColorSlotPair-param-slotIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">slotIndex</span></span>)
     <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZColorPair-class.html">ZColorPair</a></span>
   </span>
   
@@ -3056,6 +3357,20 @@ admise.
 
 </dd>
 
+          <dt id="zDecimalCommaFormatters" class="callable">
+  <span class="name"><a href="../zcrud_core/zDecimalCommaFormatters.html">zDecimalCommaFormatters</a></span><span class="signature">(<wbr><span class="parameter" id="zDecimalCommaFormatters-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/services/TextInputFormatter-class.html">TextInputFormatter</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Formateurs à poser <strong>en premier</strong> sur un champ qui lit un nombre décimal : la
+virgule tapée ou collée y devient le point que <code>num.tryParse</code> attend.
+  
+
+</dd>
+
           <dt id="zDecodeExtension" class="callable">
   <span class="name"><a href="../zcrud_core/zDecodeExtension.html">zDecodeExtension</a></span><span class="signature">(<wbr><span class="parameter" id="zDecodeExtension-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="zDecodeExtension-param-parser"><span class="type-annotation"><a href="../zcrud_core/ZExtension-class.html">ZExtension</a>?</span> <span class="parameter-name">parser</span>(<span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span></span>)?</span>)
     <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZExtension-class.html">ZExtension</a>?</span>
@@ -3070,7 +3385,7 @@ admise.
 </dd>
 
           <dt id="zDefaultColorKeyResolver" class="callable">
-  <span class="name"><a href="../zcrud_core/zDefaultColorKeyResolver.html">zDefaultColorKeyResolver</a></span><span class="signature">(<wbr><span class="parameter" id="zDefaultColorKeyResolver-param-scheme"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zDefaultColorKeyResolver-param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">colorKey</span></span>)
+  <span class="name"><a href="../zcrud_core/zDefaultColorKeyResolver.html">zDefaultColorKeyResolver</a></span><span class="signature">(<wbr><span class="parameter" id="zDefaultColorKeyResolver-param-scheme"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zDefaultColorKeyResolver-param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">colorKey</span></span>)
     <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZColorPair-class.html">ZColorPair</a>?</span>
   </span>
   
@@ -3114,14 +3429,14 @@ sur <code>sorts</code>), <code>id</code> = identité opaque de la ligne. Boucle 
 </dd>
 
           <dt id="zDerivedGradientResolver" class="callable">
-  <span class="name"><a href="../zcrud_core/zDerivedGradientResolver.html">zDerivedGradientResolver</a></span><span class="signature">(<wbr><span class="parameter" id="zDerivedGradientResolver-param-scheme"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zDerivedGradientResolver-param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">gradientKey</span></span>)
+  <span class="name"><a href="../zcrud_core/zDerivedGradientResolver.html">zDerivedGradientResolver</a></span><span class="signature">(<wbr><span class="parameter" id="zDerivedGradientResolver-param-scheme"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zDerivedGradientResolver-param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">gradientKey</span></span>)
     <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZGradientSpec-class.html">ZGradientSpec</a>?</span>
   </span>
   
 
 </dt>
 <dd>
-  Résolveur dérivé du <a href="https://api.flutter.dev/flutter/material/ColorScheme-class.html">ColorScheme</a>, <strong>OPT-IN</strong> : il n'est JAMAIS appliqué
+  Résolveur dérivé du <a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ColorScheme-class.html">ColorScheme</a>, <strong>OPT-IN</strong> : il n'est JAMAIS appliqué
 automatiquement — l'hôte le branche explicitement s'il en veut un.
   
 
@@ -3173,7 +3488,7 @@ champ</strong> : <code>'zcrud.fieldAccent.&lt;field.name&gt;'</code>.
 
           <dt id="zFieldDecoration" class="callable">
   <span class="name"><a href="../zcrud_core/zFieldDecoration.html">zFieldDecoration</a></span><span class="signature">(<wbr><span class="parameter" id="zFieldDecoration-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="zFieldDecoration-param-field"><span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, {</span><span class="parameter" id="zFieldDecoration-param-bare"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">bare</span> = <span class="default-value">false</span>, </span><span class="parameter" id="zFieldDecoration-param-errorText"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">errorText</span>, </span><span class="parameter" id="zFieldDecoration-param-suffixText"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">suffixText</span>, </span><span class="parameter" id="zFieldDecoration-param-valueOf"><span class="type-annotation"><a href="../zcrud_core/ZValueOf.html">ZValueOf</a>?</span> <span class="parameter-name">valueOf</span>, </span><span class="parameter" id="zFieldDecoration-param-suffixIconOverride"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">suffixIconOverride</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/material/InputDecoration-class.html">InputDecoration</a></span>
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/InputDecoration-class.html">InputDecoration</a></span>
   </span>
   
 
@@ -3214,6 +3529,20 @@ appelée par <a href="../zcrud_core/DynamicEdition-class.html">DynamicEdition</a
 résolveur du scope pour la <strong>teinte par type de champ</strong> :
 <code>'zcrud.fieldType.&lt;type.name&gt;'</code> (<code>zcrud.fieldType.text</code>,
 <code>zcrud.fieldType.number</code>, …).
+  
+
+</dd>
+
+          <dt id="zFixedNumberDisplayTextOf" class="callable">
+  <span class="name"><a href="../zcrud_core/zFixedNumberDisplayTextOf.html">zFixedNumberDisplayTextOf</a></span><span class="signature">(<wbr><span class="parameter" id="zFixedNumberDisplayTextOf-param-formatter"><span class="type-annotation"><a href="../zcrud_core/ZNumberDisplayFormatter-class.html">ZNumberDisplayFormatter</a>?</span> <span class="parameter-name">formatter</span>, </span><span class="parameter" id="zFixedNumberDisplayTextOf-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">value</span>, {</span><span class="parameter" id="zFixedNumberDisplayTextOf-param-fractionDigits"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">fractionDigits</span>, </span><span class="parameter" id="zFixedNumberDisplayTextOf-param-localeTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">localeTag</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Rend <code>value</code> à <code>fractionDigits</code> décimales <strong>déclarées</strong>, en passant par le
+port <code>formatter</code> sans jamais y perdre de décimale.
   
 
 </dd>
@@ -3525,6 +3854,34 @@ une liste ; les éléments non-<code>String</code> sont <strong>ignorés</strong
 
 </dd>
 
+          <dt id="zLegacyOr" class="callable">
+  <span class="name"><a href="../zcrud_core/zLegacyOr.html">zLegacyOr</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zLegacyOr-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="zLegacyOr-param-legacyValue"><span class="type-annotation">T</span> <span class="parameter-name">legacyValue</span>, [</span><span class="parameter" id="zLegacyOr-param-neutralValue"><span class="type-annotation">T?</span> <span class="parameter-name">neutralValue</span></span>])
+    <span class="returntype parameter">&#8594; T?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Même arbitrage que <a href="../zcrud_core/zLegacyOrIn.html">zLegacyOrIn</a>, en lisant le profil du thème CRUD résolu
+pour <code>context</code> (<code>ZcrudScope.theme</code> → extension de <code>Theme</code> → repli).
+  
+
+</dd>
+
+          <dt id="zLegacyOrIn" class="callable">
+  <span class="name"><a href="../zcrud_core/zLegacyOrIn.html">zLegacyOrIn</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zLegacyOrIn-param-profile"><span class="type-annotation"><a href="../zcrud_core/ZReferenceProfile.html">ZReferenceProfile</a>?</span> <span class="parameter-name">profile</span>, </span><span class="parameter" id="zLegacyOrIn-param-legacyValue"><span class="type-annotation">T</span> <span class="parameter-name">legacyValue</span>, [</span><span class="parameter" id="zLegacyOrIn-param-neutralValue"><span class="type-annotation">T?</span> <span class="parameter-name">neutralValue</span></span>])
+    <span class="returntype parameter">&#8594; T?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Arbitre un membre COULEUR entre la référence auditée et le profil neutre,
+à partir d'un profil <strong>déjà résolu</strong>.
+  
+
+</dd>
+
           <dt id="zLengthOf" class="callable">
   <span class="name"><a href="../zcrud_core/zLengthOf.html">zLengthOf</a></span><span class="signature">(<wbr><span class="parameter" id="zLengthOf-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">value</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -3536,6 +3893,20 @@ une liste ; les éléments non-<code>String</code> sont <strong>ignorés</strong
   <strong>Longueur</strong> pure et <strong>totale</strong> d'une valeur pour les opérateurs de forme
 (<a href="../zcrud_core/ZConditionOp.html">ZConditionOp.isEmpty</a>/<code>isNotEmpty</code>/<code>length*</code>), alignée sur <a href="../zcrud_core/zIsTruthy.html">zIsTruthy</a> : une
 collection/chaîne vide a une longueur <code>0</code> (donc « vide » et non-« non-vide »).
+  
+
+</dd>
+
+          <dt id="zListDisplayText" class="callable">
+  <span class="name"><a href="../zcrud_core/zListDisplayText.html">zListDisplayText</a></span><span class="signature">(<wbr><span class="parameter" id="zListDisplayText-param-fields"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">fields</span>, {</span><span class="parameter" id="zListDisplayText-param-policy"><span class="type-annotation"><a href="../zcrud_core/ZColumnPolicy-class.html">ZColumnPolicy</a>?</span> <span class="parameter-name">policy</span>, </span><span class="parameter" id="zListDisplayText-param-formatting"><span class="type-annotation"><a href="../zcrud_core/ZListFormat-class.html">ZListFormat</a></span> <span class="parameter-name">formatting</span> = <span class="default-value">const ZListFormat()</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Le texte de cellule de chaque champ de <code>fields</code>, <strong>tel que la liste
+l'affiche</strong> — colonnes non rendues comprises.
   
 
 </dd>
@@ -3562,8 +3933,9 @@ collection/chaîne vide a une longueur <code>0</code> (donc « vide » et non-«
 </dt>
 <dd>
   <strong>Capture</strong> les seams d'affichage que <code>ZListColumn.format</code> ne peut pas
-atteindre lui-même : le libellé d'une option orpheline, le port de formatage
-des dates du <code>ZcrudScope</code>, et l'étiquette de locale.
+atteindre lui-même : le libellé d'une option orpheline, les libellés
+« oui / non » d'un booléen (clés l10n <code>yes</code> / <code>no</code>), les ports de formatage
+des dates et des nombres du <code>ZcrudScope</code>, et l'étiquette de locale.
   
 
 </dd>
@@ -3595,7 +3967,7 @@ des dates du <code>ZcrudScope</code>, et l'étiquette de locale.
 </dd>
 
           <dt id="zMatchesSearch" class="callable">
-  <span class="name"><a href="../zcrud_core/zMatchesSearch.html">zMatchesSearch</a></span><span class="signature">(<wbr><span class="parameter" id="zMatchesSearch-param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span>, </span><span class="parameter" id="zMatchesSearch-param-term"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">term</span>, {</span><span class="parameter" id="zMatchesSearch-param-schema"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">schema</span>, </span><span class="parameter" id="zMatchesSearch-param-scope"><span class="type-annotation"><a href="../zcrud_core/ZSearchScope.html">ZSearchScope</a></span> <span class="parameter-name">scope</span> = <span class="default-value">ZSearchScope.searchableFields</span>, </span><span class="parameter" id="zMatchesSearch-param-folding"><span class="type-annotation"><a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding</a></span> <span class="parameter-name">folding</span> = <span class="default-value">ZSearchFolding.diacritics</span></span>})
+  <span class="name"><a href="../zcrud_core/zMatchesSearch.html">zMatchesSearch</a></span><span class="signature">(<wbr><span class="parameter" id="zMatchesSearch-param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span>, </span><span class="parameter" id="zMatchesSearch-param-term"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">term</span>, {</span><span class="parameter" id="zMatchesSearch-param-schema"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">schema</span>, </span><span class="parameter" id="zMatchesSearch-param-scope"><span class="type-annotation"><a href="../zcrud_core/ZSearchScope.html">ZSearchScope</a></span> <span class="parameter-name">scope</span> = <span class="default-value">ZSearchScope.searchableFields</span>, </span><span class="parameter" id="zMatchesSearch-param-folding"><span class="type-annotation"><a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding</a></span> <span class="parameter-name">folding</span> = <span class="default-value">ZSearchFolding.diacritics</span>, </span><span class="parameter" id="zMatchesSearch-param-subject"><span class="type-annotation"><a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject</a></span> <span class="parameter-name">subject</span> = <span class="default-value">ZSearchSubject.rawValue</span>, </span><span class="parameter" id="zMatchesSearch-param-displayText"><span class="type-annotation"><a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a>?</span> <span class="parameter-name">displayText</span></span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   </span>
   
@@ -3672,6 +4044,19 @@ de <code>fields</code> qui ont le droit d'être écrits.
 <dd>
   Applique le port <code>formatter</code> à <code>value</code> et <strong>replie sur la chaîne brute</strong>
 dans tous les chemins dégradés (cf. dartdoc de bibliothèque, AD-10).
+  
+
+</dd>
+
+          <dt id="zPaletteIndexFor" class="callable">
+  <span class="name"><a href="../zcrud_core/zPaletteIndexFor.html">zPaletteIndexFor</a></span><span class="signature">(<wbr><span class="parameter" id="zPaletteIndexFor-param-identity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">identity</span>, </span><span class="parameter" id="zPaletteIndexFor-param-length"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">length</span>, {</span><span class="parameter" id="zPaletteIndexFor-param-strategy"><span class="type-annotation"><a href="../zcrud_core/ZPaletteIndexStrategy.html">ZPaletteIndexStrategy</a></span> <span class="parameter-name">strategy</span> = <span class="default-value">ZPaletteIndexStrategy.titleHash</span>, </span><span class="parameter" id="zPaletteIndexFor-param-ordinal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">ordinal</span> = <span class="default-value">0</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Index d'une identité dans une palette de <code>length</code> entrées.
   
 
 </dd>
@@ -3862,7 +4247,7 @@ chaque action.
 </dd>
 
           <dt id="zResolveTintedAdornment" class="callable">
-  <span class="name"><a href="../zcrud_core/zResolveTintedAdornment.html">zResolveTintedAdornment</a></span><span class="signature">(<wbr><span class="parameter" id="zResolveTintedAdornment-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="zResolveTintedAdornment-param-adornment"><span class="type-annotation"><a href="../zcrud_core/ZFieldAdornment-class.html">ZFieldAdornment</a>?</span> <span class="parameter-name">adornment</span>, {</span><span class="parameter" id="zResolveTintedAdornment-param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="zResolveTintedAdornment-param-valueOf"><span class="type-annotation"><a href="../zcrud_core/ZValueOf.html">ZValueOf</a>?</span> <span class="parameter-name">valueOf</span></span>})
+  <span class="name"><a href="../zcrud_core/zResolveTintedAdornment.html">zResolveTintedAdornment</a></span><span class="signature">(<wbr><span class="parameter" id="zResolveTintedAdornment-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="zResolveTintedAdornment-param-adornment"><span class="type-annotation"><a href="../zcrud_core/ZFieldAdornment-class.html">ZFieldAdornment</a>?</span> <span class="parameter-name">adornment</span>, {</span><span class="parameter" id="zResolveTintedAdornment-param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="zResolveTintedAdornment-param-valueOf"><span class="type-annotation"><a href="../zcrud_core/ZValueOf.html">ZValueOf</a>?</span> <span class="parameter-name">valueOf</span>, </span><span class="parameter" id="zResolveTintedAdornment-param-backgroundAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">backgroundAlpha</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZTintedAdornment-class.html">ZTintedAdornment</a></span>
   </span>
   
@@ -3905,6 +4290,21 @@ vide ; sinon rend <code>value</code> tel quel.
 
 </dd>
 
+          <dt id="zRunOutsideBuild" class="callable">
+  <span class="name"><a href="../zcrud_core/zRunOutsideBuild.html">zRunOutsideBuild</a></span><span class="signature">(<wbr><span class="parameter" id="zRunOutsideBuild-param-action"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">action</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Exécute <code>action</code> <strong>tout de suite</strong>, sauf pendant qu'une trame se construit ou
+que l'application se monte (<code>runApp</code>) : elle s'exécute alors juste après la
+trame.
+  
+
+</dd>
+
           <dt id="zSanitizeExtra" class="callable">
   <span class="name"><a href="../zcrud_core/zSanitizeExtra.html">zSanitizeExtra</a></span><span class="signature">(<wbr><span class="parameter" id="zSanitizeExtra-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="zSanitizeExtra-param-reserved"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">reserved</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>
@@ -3929,6 +4329,61 @@ vide ; sinon rend <code>value</code> tel quel.
 <dd>
   Présente le refus d'amplitude <code>message</code> à l'utilisateur, <strong>au moment de la
 sélection</strong>.
+  
+
+</dd>
+
+          <dt id="zSignatureForegroundFor" class="callable">
+  <span class="name"><a href="../zcrud_core/zSignatureForegroundFor.html">zSignatureForegroundFor</a></span><span class="signature">(<wbr><span class="parameter" id="zSignatureForegroundFor-param-stops"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span></span> <span class="parameter-name">stops</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Premier plan MESURÉ pour les arrêts <code>stops</code> : celui des deux candidats
+achromatiques qui contraste le plus avec la bande médiane.
+  
+
+</dd>
+
+          <dt id="zSignatureGradientFor" class="callable">
+  <span class="name"><a href="../zcrud_core/zSignatureGradientFor.html">zSignatureGradientFor</a></span><span class="signature">(<wbr><span class="parameter" id="zSignatureGradientFor-param-identity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">identity</span>, {</span><span class="parameter" id="zSignatureGradientFor-param-palette"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZGradientSpec-class.html">ZGradientSpec</a></span>&gt;</span>?</span> <span class="parameter-name">palette</span>, </span><span class="parameter" id="zSignatureGradientFor-param-strategy"><span class="type-annotation"><a href="../zcrud_core/ZPaletteIndexStrategy.html">ZPaletteIndexStrategy</a></span> <span class="parameter-name">strategy</span> = <span class="default-value">ZPaletteIndexStrategy.titleHash</span>, </span><span class="parameter" id="zSignatureGradientFor-param-ordinal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">ordinal</span> = <span class="default-value">0</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZGradientSpec-class.html">ZGradientSpec</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Dégradé de la palette signature portant l'identité <code>identity</code>.
+  
+
+</dd>
+
+          <dt id="zSignatureKey" class="callable">
+  <span class="name"><a href="../zcrud_core/zSignatureKey.html">zSignatureKey</a></span><span class="signature">(<wbr><span class="parameter" id="zSignatureKey-param-identity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">identity</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Clé de dégradé indexant la <strong>palette signature</strong> par une identité libre
+(titre de section, nom de dossier, matière…) :
+<code>'zcrud.signature.&lt;identité&gt;'</code>.
+  
+
+</dd>
+
+          <dt id="zSignatureMidBand" class="callable">
+  <span class="name"><a href="../zcrud_core/zSignatureMidBand.html">zSignatureMidBand</a></span><span class="signature">(<wbr><span class="parameter" id="zSignatureMidBand-param-a"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">a</span>, </span><span class="parameter" id="zSignatureMidBand-param-b"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">b</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Bande médiane d'un dégradé à deux arrêts : moyenne entière des composantes.
   
 
 </dd>
@@ -4142,6 +4597,20 @@ via <code>ZcrudScope.iconResolver</code>. Le domaine ne porte JAMAIS d'<code>Ico
 
 
           
+  <dt id="ZChoiceOptionBuilder" class="callable">
+    <span class="name"><a href="../zcrud_core/ZChoiceOptionBuilder.html">ZChoiceOptionBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-choice"><span class="type-annotation"><a href="../zcrud_core/ZFieldChoice-class.html">ZFieldChoice</a></span> <span class="parameter-name">choice</span>, {</span><span class="parameter" id="param-onTap"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">onTap</span>, </span><span class="parameter" id="param-selected"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">selected</span></span>})</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Tuile d'option fournie par l'hôte.
+    
+
+  </dd>
+
+          
   <dt id="ZChoicesResolver" class="callable">
     <span class="name"><a href="../zcrud_core/ZChoicesResolver.html">ZChoicesResolver</a></span><span class="signature">
       <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldChoice-class.html">ZFieldChoice</a></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-valueOf"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">valueOf</span>(<span class="parameter" id="param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span></span>)</span>)</span></span>
@@ -4187,7 +4656,7 @@ via <code>ZcrudScope.iconResolver</code>. Le domaine ne porte JAMAIS d'<code>Ico
           
   <dt id="ZColorKeyResolver" class="callable">
     <span class="name"><a href="../zcrud_core/ZColorKeyResolver.html">ZColorKeyResolver</a></span><span class="signature">
-      <span class="returntype parameter">= <a href="../zcrud_core/ZColorPair-class.html">ZColorPair</a>? Function<span class="signature">(<span class="parameter" id="zDefaultColorKeyResolver-param-scheme"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zDefaultColorKeyResolver-param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">colorKey</span></span>)</span></span>
+      <span class="returntype parameter">= <a href="../zcrud_core/ZColorPair-class.html">ZColorPair</a>? Function<span class="signature">(<span class="parameter" id="zDefaultColorKeyResolver-param-scheme"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zDefaultColorKeyResolver-param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">colorKey</span></span>)</span></span>
     </span>
     
 
@@ -4467,7 +4936,7 @@ aux <code>fromMap</code> d'entité extensible (<code>extensionParser</code>/<cod
           
   <dt id="ZGradientResolver" class="callable">
     <span class="name"><a href="../zcrud_core/ZGradientResolver.html">ZGradientResolver</a></span><span class="signature">
-      <span class="returntype parameter">= <a href="../zcrud_core/ZGradientSpec-class.html">ZGradientSpec</a>? Function<span class="signature">(<span class="parameter" id="zDerivedGradientResolver-param-scheme"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zDerivedGradientResolver-param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">gradientKey</span></span>)</span></span>
+      <span class="returntype parameter">= <a href="../zcrud_core/ZGradientSpec-class.html">ZGradientSpec</a>? Function<span class="signature">(<span class="parameter" id="zDerivedGradientResolver-param-scheme"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ColorScheme-class.html">ColorScheme</a></span> <span class="parameter-name">scheme</span>, </span><span class="parameter" id="zDerivedGradientResolver-param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">gradientKey</span></span>)</span></span>
     </span>
     
 
@@ -4475,6 +4944,35 @@ aux <code>fromMap</code> d'entité extensible (<code>extensionParser</code>/<cod
   <dd>
     Résolveur injecté par l'hôte. Le conserver <code>const</code> ou mémoïsé hors de
 <code>build</code>, car <a href="../zcrud_core/ZcrudScope/updateShouldNotify.html">ZcrudScope.updateShouldNotify</a> compare son identité.
+    
+
+  </dd>
+
+          
+  <dt id="ZListDisplayText" class="callable">
+    <span class="name"><a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="param-field"><span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Texte <strong>affiché</strong> du champ <code>field</code> pour la ligne <code>row</code> — ce que la liste
+peint dans la cellule. Fabriqué par <a href="../zcrud_core/zListDisplayText.html">zListDisplayText</a>.
+    
+
+  </dd>
+
+          
+  <dt id="ZLoadingIndicatorBuilder" class="callable">
+    <span class="name"><a href="../zcrud_core/ZLoadingIndicatorBuilder.html">ZLoadingIndicatorBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-size"><span class="type-annotation"><a href="../zcrud_core/ZLoadingIndicatorSize.html">ZLoadingIndicatorSize</a></span> <span class="parameter-name">size</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Construit l'indicateur de chargement de l'application pour un gabarit donné.
     
 
   </dd>
@@ -4491,8 +4989,21 @@ aux <code>fromMap</code> d'entité extensible (<code>extensionParser</code>/<cod
     Seam applicatif de soumission (invariant AD-11) : reçoit un <strong>snapshot de
 données</strong> (<code>Map&lt;String, Object?&gt;</code>) et retourne <code>Future&lt;Either&lt;ZFailure, T&gt;&gt;</code>.
 Détenu HORS du <code>ZFormController</code> (jamais sérialisé — invariant AD-3).
-L'implémentation réelle (repository create/update) vit dans l'app hôte ;
-ce contrôleur se teste avec un <code>onSubmit</code> factice.
+    
+
+  </dd>
+
+          
+  <dt id="ZReorderDragPreviewWrapper" class="callable">
+    <span class="name"><a href="../zcrud_core/ZReorderDragPreviewWrapper.html">ZReorderDragPreviewWrapper</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-preview"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">preview</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Habille l'<strong>aperçu flottant</strong> d'un glissement : reçoit l'aperçu déjà
+construit et retourne l'aperçu enveloppé.
     
 
   </dd>
@@ -4523,6 +5034,22 @@ ce contrôleur se teste avec un <code>onSubmit</code> factice.
   <dd>
     Résolveur des droits d'<strong>une ligne</strong> : fonction <strong>pure</strong> rendant les
 restrictions applicables à <code>entity</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZRowActionsTriggerBuilder" class="callable">
+    <span class="name"><a href="../zcrud_core/ZRowActionsTriggerBuilder.html">ZRowActionsTriggerBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-actions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZResolvedRowAction-class.html">ZResolvedRowAction</a></span>&gt;</span></span> <span class="parameter-name">actions</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Construit le <strong>déclencheur unique</strong> qui présente les actions d'une ligne à
+la place de leurs boutons — typiquement un bouton « plus d'actions » qui
+ouvre un menu.
     
 
   </dd>
@@ -4662,6 +5189,22 @@ n'appartient à aucune. <strong>Doit être pur et total</strong> (contrat identi
     Actions <strong>supplémentaires</strong> d'un item — rendues <strong>en plus</strong> des actions
 natives, jamais à leur place (une action native reste gouvernée par l'ACL et
 par <code>readOnly</code>).
+    
+
+  </dd>
+
+          
+  <dt id="ZSubItemColorKey" class="callable">
+    <span class="name"><a href="../zcrud_core/ZSubItemColorKey.html">ZSubItemColorKey</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>? Function<span class="signature">(<span class="parameter" id="param-item"><span class="type-annotation"><a href="../zcrud_core/ZSubListItemView-class.html">ZSubListItemView</a></span> <span class="parameter-name">item</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    <strong>Clé de couleur par item</strong> — traduit un item en une clé neutre (<code>String</code>)
+que la chaîne <code>ZcrudScope.colorKeyResolver</code> sait teindre
+(<a href="../zcrud_core/ZSubListSeams/itemBorderColorKey.html">ZSubListSeams.itemBorderColorKey</a>).
     
 
   </dd>
@@ -5020,7 +5563,7 @@ n'est présent dans l'arbre.
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

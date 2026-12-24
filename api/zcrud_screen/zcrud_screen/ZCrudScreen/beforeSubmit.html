@@ -62,8 +62,12 @@
       </section>
       
 <section class="desc markdown">
-  <p>Transformation de la map validée, appliquée <strong>après</strong> la validation du
-formulaire dérivé et <strong>avant</strong> sa reconstruction en entité.</p>
+  <p>Transformation de la map saisie dans le formulaire dérivé, appliquée
+<strong>avant</strong> sa reconstruction en entité.</p>
+<p>Le formulaire dérivé n'exécute pas les validateurs des champs à
+l'enregistrement : une exception levée ici retient l'enregistrement et
+s'affiche dans le formulaire. Pour valider champ par champ, fournir un
+<a href="../../zcrud_screen/ZCrudScreen/editionBuilder.html">editionBuilder</a>.</p>
 <p>Couvre <strong>tous</strong> les chemins d'enregistrement du formulaire dérivé —
 création, duplication, édition (cf. <a href="../../zcrud_screen/ZCrudBeforeSubmit.html">ZCrudBeforeSubmit</a>). Absente, la
 map suit le chemin strictement inchangé. Sans effet sous
@@ -103,7 +107,7 @@ valeurs avant d'appeler <code>save</code>.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

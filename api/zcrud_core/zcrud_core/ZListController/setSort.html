@@ -63,7 +63,13 @@
     </section>
     
 <section class="desc markdown">
-  <p>Remplace les clés de tri, réinitialise la pagination et re-interroge.</p>
+  <p>Remplace les clés de tri et revient à la première page.</p>
+<p>Quand le jeu entier est déjà lu — listing ordonné en mémoire
+(<a href="../../zcrud_core/ZListController/ordersInMemory.html">ordersInMemory</a>), ou recherche servie en mémoire —, il est <strong>réordonné
+sur place</strong> : <a href="../../zcrud_core/ZListController/state.html">state</a> change avant le retour de cet appel et la source
+n'est pas relue. Elle l'est dans tous les autres cas, et dès qu'un doute
+existe sur le jeu gardé : lecture en vol, dernière lecture en échec, ou
+écoute perdue.</p>
 </section>
 
 
@@ -71,9 +77,22 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">void setSort(List&lt;ZSort&gt; sorts) {
-  _sorts = sorts;
-  _resetPagination();
-  unawaited(_runQuery());
+  &#47;&#47; Copie figée : l&#39;état lu par [sorts] et porté par les requêtes ne doit
+  &#47;&#47; pas suivre une modification ultérieure de la liste de l&#39;appelant.
+  _sorts = List&lt;ZSort&gt;.unmodifiable(sorts);
+  final wholeSet = _wholeSet;
+  if (wholeSet != null &amp;&amp;
+      !_disposed &amp;&amp;
+      _readsInMemory &amp;&amp;
+      &#47;&#47; En vol : la réponse à venir (ou la relance d&#39;un signal reçu
+      &#47;&#47; entre-temps) remplacerait aussitôt ce qu&#39;on réordonnerait ici.
+      !_queryInFlight &amp;&amp;
+      &#47;&#47; Écoute perdue : des mutations ont pu passer sans être vues.
+      _listeningIsCurrent) {
+    _commitFromMemory(wholeSet, _buildRequest(), append: false);
+    return;
+  }
+  _restart();
 }</code></pre>
 </section>
 
@@ -102,7 +121,7 @@
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

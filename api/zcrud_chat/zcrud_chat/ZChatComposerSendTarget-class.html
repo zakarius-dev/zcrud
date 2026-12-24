@@ -99,7 +99,7 @@ le même site que la touche « valider » du clavier.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatComposerSendTarget.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatComposerSendTarget/ZChatComposerSendTarget.html">ZChatComposerSendTarget</a></span><span class="signature">({<span class="parameter" id="param-slot"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatComposerSlot-class.html">ZChatComposerSlot</a></span> <span class="parameter-name">slot</span>, </span><span class="parameter" id="param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span><span class="parameter" id="param-chrome"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerChrome-class.html">ZChatComposerChrome</a>?</span> <span class="parameter-name">chrome</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatComposerSendTarget/ZChatComposerSendTarget.html">ZChatComposerSendTarget</a></span><span class="signature">({<span class="parameter" id="param-slot"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatComposerSlot-class.html">ZChatComposerSlot</a></span> <span class="parameter-name">slot</span>, </span><span class="parameter" id="param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span><span class="parameter" id="param-chrome"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerChrome-class.html">ZChatComposerChrome</a>?</span> <span class="parameter-name">chrome</span>, </span><span class="parameter" id="param-state"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerSendState.html">ZChatComposerSendState</a></span> <span class="parameter-name">state</span> = <span class="default-value">ZChatComposerSendState.idle</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit la cible d'envoi.
@@ -181,6 +181,19 @@ le même site que la touche « valider » du clavier.</p>
 </dt>
 <dd>
   Le contexte du créneau, fourni par <code>ZChatComposer</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="state" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatComposerSendTarget/state.html">state</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatComposerSendState.html">ZChatComposerSendState</a></span>
+  
+
+</dt>
+<dd>
+  Ce que l'affordance ANNONCE. <a href="../zcrud_chat/ZChatComposerSendState.html">ZChatComposerSendState.idle</a> par défaut :
+l'annonce est alors « envoyer », exactement comme sans ce réglage.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -376,7 +389,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -59,6 +59,8 @@
 <li><span class="parameter" id="param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span>, </span></li>
 <li><span class="parameter" id="param-headerBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionHeaderBuilder.html">ZStudySessionHeaderBuilder</a>?</span> <span class="parameter-name">headerBuilder</span>, </span></li>
 <li><span class="parameter" id="param-counterBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionCounterBuilder.html">ZStudySessionCounterBuilder</a>?</span> <span class="parameter-name">counterBuilder</span>, </span></li>
+<li><span class="parameter" id="param-cardSlotBuilder"><span class="type-annotation">ZSessionCardSlotBuilder?</span> <span class="parameter-name">cardSlotBuilder</span>, </span></li>
+<li><span class="parameter" id="param-revealBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">revealBuilder</span>, </span></li>
 <li><span class="parameter" id="param-gradingBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionGradingBuilder.html">ZStudySessionGradingBuilder</a>?</span> <span class="parameter-name">gradingBuilder</span>, </span></li>
 <li><span class="parameter" id="param-summaryBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionSummaryBuilder.html">ZStudySessionSummaryBuilder</a>?</span> <span class="parameter-name">summaryBuilder</span>, </span></li>
 <li><span class="parameter" id="param-emptyBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">emptyBuilder</span>, </span></li>
@@ -68,12 +70,17 @@
 <li><span class="parameter" id="param-onStackEnd"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onStackEnd</span>, </span></li>
 <li><span class="parameter" id="param-onExit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onExit</span>, </span></li>
 <li><span class="parameter" id="param-indexController"><span class="type-annotation">ZIndexController?</span> <span class="parameter-name">indexController</span>, </span></li>
-<li><span class="parameter" id="param-progressStyle"><span class="type-annotation">ZSessionProgressStyle</span> <span class="parameter-name">progressStyle</span> = <span class="default-value">ZSessionProgressStyle.dots</span>, </span></li>
+<li><span class="parameter" id="param-preset"><span class="type-annotation"><a href="../../zcrud_study/ZStudySessionPreset-class.html">ZStudySessionPreset</a>?</span> <span class="parameter-name">preset</span>, </span></li>
+<li><span class="parameter" id="param-progressStyle"><span class="type-annotation"><a href="../../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a>?</span> <span class="parameter-name">progressStyle</span>, </span></li>
+<li><span class="parameter" id="param-progressDotsGeometry"><span class="type-annotation"><a href="../../zcrud_study/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a>?</span> <span class="parameter-name">progressDotsGeometry</span>, </span></li>
+<li><span class="parameter" id="param-progressLinearThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">progressLinearThickness</span>, </span></li>
+<li><span class="parameter" id="param-progressSegmentedMarkerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">progressSegmentedMarkerThickness</span>, </span></li>
 <li><span class="parameter" id="param-qualityOf"><span class="type-annotation">ZSessionQualityAtIndex?</span> <span class="parameter-name">qualityOf</span>, </span></li>
 <li><span class="parameter" id="param-stackFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">stackFlex</span>, </span></li>
 <li><span class="parameter" id="param-inputFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inputFlex</span>, </span></li>
 <li><span class="parameter" id="param-contentPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">contentPadding</span>, </span></li>
 <li><span class="parameter" id="param-dividerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">dividerThickness</span>, </span></li>
+<li><span class="parameter" id="param-dividerColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">dividerColor</span>, </span></li>
 <li><span class="parameter" id="param-sectionGap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">sectionGap</span>, </span></li>
 <li><span class="parameter" id="param-minTarget"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minTarget</span>, </span></li>
 <li><span class="parameter" id="param-counterStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">counterStyle</span>, </span></li>
@@ -99,6 +106,8 @@ AD-46) — il n'est <strong>pas</strong> redérivé ici.</p>
   required this.passThreshold,
   this.headerBuilder,
   this.counterBuilder,
+  this.cardSlotBuilder,
+  this.revealBuilder,
   this.gradingBuilder,
   this.summaryBuilder,
   this.emptyBuilder,
@@ -108,12 +117,17 @@ AD-46) — il n'est <strong>pas</strong> redérivé ici.</p>
   this.onStackEnd,
   this.onExit,
   this.indexController,
-  this.progressStyle = ZSessionProgressStyle.dots,
+  this.preset,
+  this.progressStyle,
+  this.progressDotsGeometry,
+  this.progressLinearThickness,
+  this.progressSegmentedMarkerThickness,
   this.qualityOf,
   this.stackFlex,
   this.inputFlex,
   this.contentPadding,
   this.dividerThickness,
+  this.dividerColor,
   this.sectionGap,
   this.minTarget,
   this.counterStyle,
@@ -146,7 +160,7 @@ AD-46) — il n'est <strong>pas</strong> redérivé ici.</p>
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

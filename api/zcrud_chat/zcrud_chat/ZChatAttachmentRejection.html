@@ -135,8 +135,12 @@ aucune frontière de sérialisation, l'invariant AD-4 ne s'y applique pas.</p>
 
 </dt>
 <dd>
-  <p>Le sélecteur de la plateforme a échoué (permission refusée, caméra
-indisponible, fichier illisible…).</p>
+  <p>Le sélecteur de la plateforme a échoué, sans cause discernable.</p>
+<p>C'est le <strong>repli</strong> de la famille de sélection : une cause que la
+plateforme n'a pas nommée, ou qu'elle a nommée d'une façon que ce socle
+ne sait pas lire, retombe ici — sans exception (invariant AD-10). Les
+causes nommées ont leurs propres valeurs : <a href="../zcrud_chat/ZChatAttachmentRejection.html">permissionDenied</a>,
+<a href="../zcrud_chat/ZChatAttachmentRejection.html">sourceUnavailable</a>, <a href="../zcrud_chat/ZChatAttachmentRejection.html">fileUnreadable</a>.</p>
   
 
 </dd>
@@ -162,6 +166,50 @@ indisponible, fichier illisible…).</p>
 <dd>
   <p>Le serveur a refusé (antivirus, contrôle d'accès, quota multimodal…).
 Le client n'a rien décidé : il relaie.</p>
+  
+
+</dd>
+
+            <dt id="permissionDenied" class="constant">
+    <span class="name ">permissionDenied</span>
+  <span class="signature">&#8594; const <a href="../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection</a></span>
+  
+
+</dt>
+<dd>
+  <p>L'utilisateur — ou la plateforme — a <strong>refusé l'accès</strong> à la source.</p>
+<p>Le remède est un réglage système : aucun réessai ne peut aboutir tant
+que l'autorisation n'a pas changé. C'est ce qui distingue ce motif de
+<a href="../zcrud_chat/ZChatAttachmentRejection.html">sourceUnavailable</a> et de <a href="../zcrud_chat/ZChatAttachmentRejection.html">fileUnreadable</a>, que le même message
+couvrirait à tort.</p>
+  
+
+</dd>
+
+            <dt id="sourceUnavailable" class="constant">
+    <span class="name ">sourceUnavailable</span>
+  <span class="signature">&#8594; const <a href="../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection</a></span>
+  
+
+</dt>
+<dd>
+  <p>La source elle-même est <strong>indisponible</strong> : pas d'appareil photo, service
+de galerie absent, sélecteur non installé sur la plateforme.</p>
+<p>Rien à autoriser et rien à relire : l'affordance n'a simplement pas de
+moteur derrière elle.</p>
+  
+
+</dd>
+
+            <dt id="fileUnreadable" class="constant">
+    <span class="name ">fileUnreadable</span>
+  <span class="signature">&#8594; const <a href="../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection</a></span>
+  
+
+</dt>
+<dd>
+  <p>Le fichier choisi n'a <strong>pas pu être lu</strong> : introuvable, effacé entre le
+choix et la lecture, corrompu, ou verrouillé par une autre application.</p>
   
 
 </dd>
@@ -329,7 +377,7 @@ Le client n'a rien décidé : il relaie.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

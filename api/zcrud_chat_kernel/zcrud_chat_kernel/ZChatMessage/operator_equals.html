@@ -113,6 +113,7 @@ bool operator ==(Object other) =&gt;
         zListEquals(attachments, other.attachments) &amp;&amp;
         createdAt == other.createdAt &amp;&amp;
         zListEquals(thinking, other.thinking) &amp;&amp;
+        zListEquals(statusNotices, other.statusNotices) &amp;&amp;
         zListEquals(suggestions, other.suggestions) &amp;&amp;
         feedbackRating == other.feedbackRating &amp;&amp;
         feedbackCategory == other.feedbackCategory &amp;&amp;
@@ -121,6 +122,9 @@ bool operator ==(Object other) =&gt;
         confidence == other.confidence &amp;&amp;
         zListEquals(sourceFreshness, other.sourceFreshness) &amp;&amp;
         versionKey == other.versionKey &amp;&amp;
+        grounded == other.grounded &amp;&amp;
+        unverified == other.unverified &amp;&amp;
+        level == other.level &amp;&amp;
         extension == other.extension &amp;&amp;
         &#47;&#47; Égalité profonde du slot `extra` : `extra` porte du JSON imbriqué
         &#47;&#47; par construction, et l&#39;`==` d&#39;une `Map` est une égalité d&#39;identité
@@ -153,7 +157,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

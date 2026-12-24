@@ -98,6 +98,15 @@ ce barrel ; implémentation sous <code>lib/src/</code>. <code>zcrud_study</code>
 valeur).
 </dd>
 
+          <dt id="ZAiExplanationStreamPort">
+  <span class="name "><a href="../zcrud_study/ZAiExplanationStreamPort-class.html">ZAiExplanationStreamPort</a></span> 
+
+</dt>
+<dd>
+  Port neutre d'explication <strong>progressive</strong> (invariant AD-5 : domaine
+backend-agnostique).
+</dd>
+
           <dt id="ZAllFeaturesAvailable">
   <span class="name "><a href="../zcrud_study/ZAllFeaturesAvailable-class.html">ZAllFeaturesAvailable</a></span> 
 
@@ -112,6 +121,14 @@ valeur).
 </dt>
 <dd>
   Un rappel approchant matérialisé : l'examen source et son décompte.
+</dd>
+
+          <dt id="ZCardChromeSpec">
+  <span class="name "><a href="../zcrud_study/ZCardChromeSpec-class.html">ZCardChromeSpec</a></span> 
+
+</dt>
+<dd>
+  Habillage de la carte de session — un descripteur, jamais un widget.
 </dd>
 
           <dt id="ZContentHubEntry">
@@ -310,6 +327,74 @@ nullables : <code>null</code> signifie une information absente, qui ne bloque pa
   Section listant les examens approchants, dérivés d'un <code>now</code> injecté.
 </dd>
 
+          <dt id="ZExplanationController">
+  <span class="name "><a href="../zcrud_study/ZExplanationController-class.html">ZExplanationController</a></span> 
+
+</dt>
+<dd>
+  Contrôleur d'explication IA à historique de versions.
+</dd>
+
+          <dt id="ZExplanationLabels">
+  <span class="name "><a href="../zcrud_study/ZExplanationLabels-class.html">ZExplanationLabels</a></span> 
+
+</dt>
+<dd>
+  Libellés INJECTÉS de la vue (i18n — aucun libellé en dur, FR-26). Tous
+requis : un défaut dans une langue serait un libellé en dur sans voie de
+remplacement.
+</dd>
+
+          <dt id="ZExplanationMessages">
+  <span class="name "><a href="../zcrud_study/ZExplanationMessages-class.html">ZExplanationMessages</a></span> 
+
+</dt>
+<dd>
+  Messages INJECTÉS des issues qui ne portent pas de message présentable.
+</dd>
+
+          <dt id="ZExplanationOperationKeys">
+  <span class="name "><a href="../zcrud_study/ZExplanationOperationKeys-class.html">ZExplanationOperationKeys</a></span> 
+
+</dt>
+<dd>
+  Clés d'opération <strong>injectées</strong> — vocabulaire de l'hôte, transmis verbatim
+au port dans <code>ZAiExplanationRequest.operation</code>.
+</dd>
+
+          <dt id="ZExplanationStreamScope">
+  <span class="name "><a href="../zcrud_study/ZExplanationStreamScope-class.html">ZExplanationStreamScope</a></span> 
+
+</dt>
+<dd>
+  Injection Flutter-native d'un port progressif OPTIONNEL (AD-2/AD-15).
+</dd>
+
+          <dt id="ZExplanationStyleOption">
+  <span class="name "><a href="../zcrud_study/ZExplanationStyleOption-class.html">ZExplanationStyleOption</a></span> 
+
+</dt>
+<dd>
+  Une option de style offerte à l'utilisateur.
+</dd>
+
+          <dt id="ZExplanationVersion">
+  <span class="name "><a href="../zcrud_study/ZExplanationVersion-class.html">ZExplanationVersion</a></span> 
+
+</dt>
+<dd>
+  Une version d'explication : le texte produit, et les clés opaques qui
+disent d'où il vient.
+</dd>
+
+          <dt id="ZExplanationView">
+  <span class="name "><a href="../zcrud_study/ZExplanationView-class.html">ZExplanationView</a></span> 
+
+</dt>
+<dd>
+  Vue d'explication IA : version courante, traitements, historique.
+</dd>
+
           <dt id="ZFadedOverflow">
   <span class="name "><a href="../zcrud_study/ZFadedOverflow-class.html">ZFadedOverflow</a></span> 
 
@@ -345,6 +430,14 @@ choisie par le sélecteur INJECTÉ afin de distinguer « annulé » (le futur
 résout <code>null</code>) de « déplacer vers <code>null</code> » (racine, <code>value == null</code>).
 </dd>
 
+          <dt id="ZFlashcardCardFormSlot">
+  <span class="name "><a href="../zcrud_study/ZFlashcardCardFormSlot-class.html">ZFlashcardCardFormSlot</a></span> 
+
+</dt>
+<dd>
+  Ce qu'un slot de formulaire COMPLET reçoit pour éditer une carte du lot.
+</dd>
+
           <dt id="ZFlashcardCardReference">
   <span class="name "><a href="../zcrud_study/ZFlashcardCardReference-class.html">ZFlashcardCardReference</a></span> 
 
@@ -353,6 +446,14 @@ résout <code>null</code>) de « déplacer vers <code>null</code> » (racine, <c
   Les valeurs de référence de la carte de flashcard (mesurées sur le rendu
 historique du socle), le point d'audit unique. Modifier une valeur ici
 change le défaut de la carte partout.
+</dd>
+
+          <dt id="ZFlashcardFieldSlot">
+  <span class="name "><a href="../zcrud_study/ZFlashcardFieldSlot-class.html">ZFlashcardFieldSlot</a></span> 
+
+</dt>
+<dd>
+  Ce qu'un slot de rendu de champ reçoit pour rendre un champ de texte.
 </dd>
 
           <dt id="ZFlashcardGenerationController">
@@ -451,7 +552,7 @@ backend-agnostique).
 
 </dt>
 <dd>
-  Liste de flashcards : recherche, filtres, tris, ordre manuel, duplication.
+  Liste de flashcards : recherche, filtres, tris et ordre manuel.
 </dd>
 
           <dt id="ZFlashcardPreview">
@@ -468,6 +569,14 @@ backend-agnostique).
 </dt>
 <dd>
   Feuille de confirmation des tags d'un lot généré — pré-cochage éditable.
+</dd>
+
+          <dt id="ZFlashcardVisibleSnapshot">
+  <span class="name "><a href="../zcrud_study/ZFlashcardVisibleSnapshot-class.html">ZFlashcardVisibleSnapshot</a></span> 
+
+</dt>
+<dd>
+  Résultat de recherche visible, indépendant de la fenêtre virtualisée.
 </dd>
 
           <dt id="ZFolderCard">
@@ -505,6 +614,58 @@ d'audit unique. Modifier une valeur ici change le défaut de
 <code>ZDefaultFolderCard</code> partout.
 </dd>
 
+          <dt id="ZFolderGridReference">
+  <span class="name "><a href="../zcrud_study/ZFolderGridReference-class.html">ZFolderGridReference</a></span> 
+
+</dt>
+<dd>
+  Les valeurs de RÉFÉRENCE de la grille de cartes de dossier, le point
+d'audit unique.
+</dd>
+
+          <dt id="ZFolderProgressBar">
+  <span class="name "><a href="../zcrud_study/ZFolderProgressBar-class.html">ZFolderProgressBar</a></span> 
+
+</dt>
+<dd>
+  Barre segmentée de progression d'un dossier (présentation <strong>pure</strong>).
+</dd>
+
+          <dt id="ZFolderProgressSummary">
+  <span class="name "><a href="../zcrud_study/ZFolderProgressSummary-class.html">ZFolderProgressSummary</a></span> 
+
+</dt>
+<dd>
+  Comptes de progression d'un dossier, déjà agrégés.
+</dd>
+
+          <dt id="ZFolderSharingLabels">
+  <span class="name "><a href="../zcrud_study/ZFolderSharingLabels-class.html">ZFolderSharingLabels</a></span> 
+
+</dt>
+<dd>
+  Libellés INJECTÉS de la feuille de partage (i18n — aucun libellé en dur,
+FR-26). Tous requis : un défaut dans une langue serait un libellé en dur
+sans voie de remplacement.
+</dd>
+
+          <dt id="ZFolderSharingSheet">
+  <span class="name "><a href="../zcrud_study/ZFolderSharingSheet-class.html">ZFolderSharingSheet</a></span> 
+
+</dt>
+<dd>
+  Feuille de partage d'un dossier, montée sur un <a href="../zcrud_study/ZStudySharingPort-class.html">ZStudySharingPort</a>.
+</dd>
+
+          <dt id="ZGenerationProgress">
+  <span class="name "><a href="../zcrud_study/ZGenerationProgress-class.html">ZGenerationProgress</a></span> 
+
+</dt>
+<dd>
+  Avancement immuable d'une génération progressive (value object,
+<code>==</code>/<code>hashCode</code> par valeur).
+</dd>
+
           <dt id="ZGenerationSourceOption">
   <span class="name "><a href="../zcrud_study/ZGenerationSourceOption-class.html">ZGenerationSourceOption</a></span> 
 
@@ -513,6 +674,30 @@ d'audit unique. Modifier une valeur ici change le défaut de
   Option de source SÉLECTIONNABLE. L'app la construit depuis
 <code>ZSourceRegistry</code> (document/pages, sujets, texte libre, article, note…) — la
 feuille reste registre-agnostique et EXTENSIBLE sans toucher zcrud.
+</dd>
+
+          <dt id="ZInertAiExplanationStreamPort">
+  <span class="name "><a href="../zcrud_study/ZInertAiExplanationStreamPort-class.html">ZInertAiExplanationStreamPort</a></span> 
+
+</dt>
+<dd>
+  Port progressif <strong>inerte</strong> : disponible nulle part, ne diffuse rien.
+</dd>
+
+          <dt id="ZInertStudySharingAdminPort">
+  <span class="name "><a href="../zcrud_study/ZInertStudySharingAdminPort-class.html">ZInertStudySharingAdminPort</a></span> 
+
+</dt>
+<dd>
+  Port d'administration <strong>inerte</strong> : disponible nulle part, n'écrit rien.
+</dd>
+
+          <dt id="ZInertStudySharingReadPort">
+  <span class="name "><a href="../zcrud_study/ZInertStudySharingReadPort-class.html">ZInertStudySharingReadPort</a></span> 
+
+</dt>
+<dd>
+  Port de lecture <strong>inerte</strong> : disponible nulle part, ne rend rien.
 </dd>
 
           <dt id="ZItemAction">
@@ -529,6 +714,17 @@ feuille reste registre-agnostique et EXTENSIBLE sans toucher zcrud.
 </dt>
 <dd>
   Menu d'actions par item paramétrique — façade sur <a href="../zcrud_study/ZActionMenu-class.html">ZActionMenu</a>.
+</dd>
+
+          <dt id="ZLearningSessionOptions">
+  <span class="name "><a href="../zcrud_study/ZLearningSessionOptions-class.html">ZLearningSessionOptions</a></span> 
+
+</dt>
+<dd>
+  Active le cycle réponse, correction, choix du palier, confirmation.
+La politique de file est optionnelle : sans elle, le SRS reste historique.
+Ces options s'appliquent uniquement aux modes SRS <code>learn</code> et <code>spaced</code>.
+Les autres modes les ignorent et conservent leur flux habituel.
 </dd>
 
           <dt id="ZMapFeatureAvailability">
@@ -596,6 +792,32 @@ sans couleur ni chaîne codée en dur.
   Description immuable du déclencheur d'un menu.
 </dd>
 
+          <dt id="ZMindmapGenerationController">
+  <span class="name "><a href="../zcrud_study/ZMindmapGenerationController-class.html">ZMindmapGenerationController</a></span> 
+
+</dt>
+<dd>
+  Contrôleur du flux de génération de carte mentale.
+</dd>
+
+          <dt id="ZMindmapGenerationLabels">
+  <span class="name "><a href="../zcrud_study/ZMindmapGenerationLabels-class.html">ZMindmapGenerationLabels</a></span> 
+
+</dt>
+<dd>
+  Libellés INJECTÉS de la feuille de génération (i18n — aucun libellé en dur,
+FR-26). Tous requis : un défaut dans une langue serait un libellé en dur
+sans voie de remplacement.
+</dd>
+
+          <dt id="ZMindmapGenerationMessages">
+  <span class="name "><a href="../zcrud_study/ZMindmapGenerationMessages-class.html">ZMindmapGenerationMessages</a></span> 
+
+</dt>
+<dd>
+  Libellés INJECTÉS des messages d'échec NON portés par un <code>ZFailure</code>.
+</dd>
+
           <dt id="ZMindmapGenerationPort">
   <span class="name "><a href="../zcrud_study/ZMindmapGenerationPort-class.html">ZMindmapGenerationPort</a></span> 
 
@@ -612,6 +834,31 @@ backend-agnostique).
 <dd>
   Requête immuable de génération de carte mentale (value-object,
 <code>==</code>/<code>hashCode</code> par valeur).
+</dd>
+
+          <dt id="ZMindmapGenerationScope">
+  <span class="name "><a href="../zcrud_study/ZMindmapGenerationScope-class.html">ZMindmapGenerationScope</a></span> 
+
+</dt>
+<dd>
+  Injection Flutter-native d'un <a href="../zcrud_study/ZMindmapGenerationPort-class.html">ZMindmapGenerationPort</a> OPTIONNEL
+(AD-2/AD-15).
+</dd>
+
+          <dt id="ZMindmapGenerationSheet">
+  <span class="name "><a href="../zcrud_study/ZMindmapGenerationSheet-class.html">ZMindmapGenerationSheet</a></span> 
+
+</dt>
+<dd>
+  Feuille de génération IA d'une carte mentale, revue puis matérialisée.
+</dd>
+
+          <dt id="ZMindmapGenerationSourceOption">
+  <span class="name "><a href="../zcrud_study/ZMindmapGenerationSourceOption-class.html">ZMindmapGenerationSourceOption</a></span> 
+
+</dt>
+<dd>
+  Option de source SÉLECTIONNABLE présentée par l'application.
 </dd>
 
           <dt id="ZMindmapSourceRef">
@@ -665,6 +912,32 @@ multi-éditeur. Absente ⇒ l'option « Générer » est absente de l'arbre
 (jamais grisée — patron <code>ZFlashcardGenerationLauncher</code>).
 </dd>
 
+          <dt id="ZNoteSummaryController">
+  <span class="name "><a href="../zcrud_study/ZNoteSummaryController-class.html">ZNoteSummaryController</a></span> 
+
+</dt>
+<dd>
+  Contrôleur du flux de résumé de note.
+</dd>
+
+          <dt id="ZNoteSummaryLabels">
+  <span class="name "><a href="../zcrud_study/ZNoteSummaryLabels-class.html">ZNoteSummaryLabels</a></span> 
+
+</dt>
+<dd>
+  Libellés INJECTÉS de la feuille de résumé (i18n — aucun libellé en dur,
+FR-26). Tous requis : un défaut dans une langue serait un libellé en dur
+sans voie de remplacement.
+</dd>
+
+          <dt id="ZNoteSummaryMessages">
+  <span class="name "><a href="../zcrud_study/ZNoteSummaryMessages-class.html">ZNoteSummaryMessages</a></span> 
+
+</dt>
+<dd>
+  Libellés INJECTÉS des messages d'échec NON portés par un <code>ZFailure</code>.
+</dd>
+
           <dt id="ZNoteSummaryPort">
   <span class="name "><a href="../zcrud_study/ZNoteSummaryPort-class.html">ZNoteSummaryPort</a></span> 
 
@@ -680,6 +953,54 @@ backend-agnostique).
 </dt>
 <dd>
   Requête immuable de résumé (value-object, <code>==</code>/<code>hashCode</code> par valeur).
+</dd>
+
+          <dt id="ZNoteSummaryScope">
+  <span class="name "><a href="../zcrud_study/ZNoteSummaryScope-class.html">ZNoteSummaryScope</a></span> 
+
+</dt>
+<dd>
+  Injection Flutter-native d'un <a href="../zcrud_study/ZNoteSummaryPort-class.html">ZNoteSummaryPort</a> OPTIONNEL (AD-2/AD-15).
+</dd>
+
+          <dt id="ZNoteSummarySheet">
+  <span class="name "><a href="../zcrud_study/ZNoteSummarySheet-class.html">ZNoteSummarySheet</a></span> 
+
+</dt>
+<dd>
+  Feuille de résumé IA d'une note, revue puis remise à l'application.
+</dd>
+
+          <dt id="ZPodcastAudioPlayer">
+  <span class="name "><a href="../zcrud_study/ZPodcastAudioPlayer-class.html">ZPodcastAudioPlayer</a></span> 
+
+</dt>
+<dd>
+  Mini-lecteur audio d'un podcast, branché sur un <code>ZAudioPlaybackPort</code>.
+</dd>
+
+          <dt id="ZPodcastCard">
+  <span class="name "><a href="../zcrud_study/ZPodcastCard-class.html">ZPodcastCard</a></span> 
+
+</dt>
+<dd>
+  Carte de podcast du socle.
+</dd>
+
+          <dt id="ZPodcastGenerationController">
+  <span class="name "><a href="../zcrud_study/ZPodcastGenerationController-class.html">ZPodcastGenerationController</a></span> 
+
+</dt>
+<dd>
+  Contrôleur du flux de génération de podcast.
+</dd>
+
+          <dt id="ZPodcastGenerationMessages">
+  <span class="name "><a href="../zcrud_study/ZPodcastGenerationMessages-class.html">ZPodcastGenerationMessages</a></span> 
+
+</dt>
+<dd>
+  Libellés INJECTÉS des messages d'échec NON portés par un <code>ZFailure</code>.
 </dd>
 
           <dt id="ZPodcastGenerationPort">
@@ -698,6 +1019,24 @@ backend-agnostique).
 <dd>
   Requête immuable de génération de podcast (value-object, <code>==</code>/<code>hashCode</code>
 par valeur — égalité profonde de <a href="../zcrud_study/ZPodcastGenerationRequest/extra.html">extra</a>).
+</dd>
+
+          <dt id="ZPublicGalleryLabels">
+  <span class="name "><a href="../zcrud_study/ZPublicGalleryLabels-class.html">ZPublicGalleryLabels</a></span> 
+
+</dt>
+<dd>
+  Libellés INJECTÉS de la galerie publique (i18n — aucun libellé en dur,
+FR-26). Tous requis : un défaut dans une langue serait un libellé en dur
+sans voie de remplacement.
+</dd>
+
+          <dt id="ZPublicGalleryView">
+  <span class="name "><a href="../zcrud_study/ZPublicGalleryView-class.html">ZPublicGalleryView</a></span> 
+
+</dt>
+<dd>
+  Vue de galerie publique, montée sur un flux fourni par l'application.
 </dd>
 
           <dt id="ZPublicStudyFolder">
@@ -753,6 +1092,22 @@ surfaces (liste de flashcards en grille/rail, carrousels…).
   <code>ZSectionedStudySliver</code> — <strong>variante SLIVER</strong> de <a href="../zcrud_study/ZSectionedStudyLayout-class.html">ZSectionedStudyLayout</a>.
 </dd>
 
+          <dt id="ZSessionDotsGeometry">
+  <span class="name "><a href="../zcrud_study/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a></span> 
+
+</dt>
+<dd>
+  Géométrie du style « points » de la progression de session.
+</dd>
+
+          <dt id="ZSessionHeaderSpec">
+  <span class="name "><a href="../zcrud_study/ZSessionHeaderSpec-class.html">ZSessionHeaderSpec</a></span> 
+
+</dt>
+<dd>
+  En-tête de session — un descripteur de VALEURS, jamais un widget.
+</dd>
+
           <dt id="ZShareLink">
   <span class="name "><a href="../zcrud_study/ZShareLink-class.html">ZShareLink</a></span> 
 
@@ -769,6 +1124,14 @@ valeur — égalité profonde de <a href="../zcrud_study/ZShareLink/extra.html">
 <dd>
   Geste d'<strong>ACQUISITION</strong> de source branché par l'hôte —
 « uploader », « scanner »… Libellé et icône INJECTÉS, jamais en dur.
+</dd>
+
+          <dt id="ZSrsQualityEmphasis">
+  <span class="name "><a href="../zcrud_study/ZSrsQualityEmphasis-class.html">ZSrsQualityEmphasis</a></span> 
+
+</dt>
+<dd>
+  Affordance d'emphase d'un cran de qualité — injectée par l'appelant.
 </dd>
 
           <dt id="ZStudyCardChrome">
@@ -791,12 +1154,29 @@ point d'audit unique. Modifier une valeur ici change le défaut des trois
 cartes.
 </dd>
 
+          <dt id="ZStudyContentNature">
+  <span class="name "><a href="../zcrud_study/ZStudyContentNature-class.html">ZStudyContentNature</a></span> 
+
+</dt>
+<dd>
+  Les NATURES de contenu d'étude reconnues — clés opaques et <strong>stables</strong> du
+paquet, jamais des libellés.
+</dd>
+
           <dt id="ZStudyDocumentCard">
   <span class="name "><a href="../zcrud_study/ZStudyDocumentCard-class.html">ZStudyDocumentCard</a></span> 
 
 </dt>
 <dd>
   Représentation compacte d'un document dans les outils d'étude.
+</dd>
+
+          <dt id="ZStudyEmptyStateReference">
+  <span class="name "><a href="../zcrud_study/ZStudyEmptyStateReference-class.html">ZStudyEmptyStateReference</a></span> 
+
+</dt>
+<dd>
+  Les valeurs de RÉFÉRENCE des états vides d'étude — le point d'audit unique.
 </dd>
 
           <dt id="ZStudyFolderDetail">
@@ -850,6 +1230,46 @@ domaine backend-agnostique, <code>Either&lt;ZFailure, T&gt;</code>).
   Représentation compacte d'une note dans les outils d'étude.
 </dd>
 
+          <dt id="ZStudyPathBar">
+  <span class="name "><a href="../zcrud_study/ZStudyPathBar-class.html">ZStudyPathBar</a></span> 
+
+</dt>
+<dd>
+  Fil d'Ariane d'une position résolue dans la structure d'étude.
+</dd>
+
+          <dt id="ZStudyScopeBar">
+  <span class="name "><a href="../zcrud_study/ZStudyScopeBar-class.html">ZStudyScopeBar</a></span> 
+
+</dt>
+<dd>
+  Barre de portée courante, en puces retirables.
+</dd>
+
+          <dt id="ZStudySeamAuditPolicy">
+  <span class="name "><a href="../zcrud_study/ZStudySeamAuditPolicy-class.html">ZStudySeamAuditPolicy</a></span> 
+
+</dt>
+<dd>
+  Politique d'audit du montage, posée à la construction de l'écran.
+</dd>
+
+          <dt id="ZStudySeamReport">
+  <span class="name "><a href="../zcrud_study/ZStudySeamReport-class.html">ZStudySeamReport</a></span> 
+
+</dt>
+<dd>
+  Verdict d'un audit de montage : qui est posé, qui est renoncé, qui manque.
+</dd>
+
+          <dt id="ZStudySessionCardSlot">
+  <span class="name "><a href="../zcrud_study/ZStudySessionCardSlot-class.html">ZStudySessionCardSlot</a></span> 
+
+</dt>
+<dd>
+  Créneau de construction d'une carte, côté écran assemblé.
+</dd>
+
           <dt id="ZStudySessionChrome">
   <span class="name "><a href="../zcrud_study/ZStudySessionChrome-class.html">ZStudySessionChrome</a></span> 
 
@@ -874,6 +1294,14 @@ les rôles du <code>ColorScheme</code> courant. Produit par <a href="../zcrud_st
 </dt>
 <dd>
   Libellés <strong>injectés</strong> de l'écran de session (FR-26).
+</dd>
+
+          <dt id="ZStudySessionPreset">
+  <span class="name "><a href="../zcrud_study/ZStudySessionPreset-class.html">ZStudySessionPreset</a></span> 
+
+</dt>
+<dd>
+  Formes de référence d'un écran de session, décrites une fois.
 </dd>
 
           <dt id="ZStudySessionProgress">
@@ -917,12 +1345,37 @@ transition, jamais accumulé dans un widget.
   Corps composable de l'écran de session de révision.
 </dd>
 
+          <dt id="ZStudySessionWiring">
+  <span class="name "><a href="../zcrud_study/ZStudySessionWiring-class.html">ZStudySessionWiring</a></span> 
+
+</dt>
+<dd>
+  Montage COMPLET d'une session : <strong>tous</strong> les seams, <strong>tous</strong> à nommer.
+</dd>
+
           <dt id="ZStudySharingAcl">
   <span class="name "><a href="../zcrud_study/ZStudySharingAcl-class.html">ZStudySharingAcl</a></span> 
 
 </dt>
 <dd>
   Garde ACL pure des champs de contrôle d'un dossier partagé.
+</dd>
+
+          <dt id="ZStudySharingActions">
+  <span class="name "><a href="../zcrud_study/ZStudySharingActions-class.html">ZStudySharingActions</a></span> 
+
+</dt>
+<dd>
+  Clés d'action <strong>libres</strong> consommées par les surfaces de partage.
+</dd>
+
+          <dt id="ZStudySharingAdminPort">
+  <span class="name "><a href="../zcrud_study/ZStudySharingAdminPort-class.html">ZStudySharingAdminPort</a></span> 
+
+</dt>
+<dd>
+  Contrat neutre d'administration du partage (invariant AD-5 : domaine
+backend-agnostique, <code>Either&lt;ZFailure, T&gt;</code>).
 </dd>
 
           <dt id="ZStudySharingExtension">
@@ -941,6 +1394,15 @@ transition, jamais accumulé dans un widget.
 <dd>
   Contrat neutre de partage d'un dossier d'étude (invariant AD-5 : domaine
 backend-agnostique, <code>Either&lt;ZFailure, T&gt;</code>).
+</dd>
+
+          <dt id="ZStudySharingReadPort">
+  <span class="name "><a href="../zcrud_study/ZStudySharingReadPort-class.html">ZStudySharingReadPort</a></span> 
+
+</dt>
+<dd>
+  Contrat neutre de lecture de la galerie publique (invariant AD-5 :
+domaine backend-agnostique).
 </dd>
 
           <dt id="ZStudyToolsItemCard">
@@ -968,6 +1430,30 @@ hôte du socle.
   Descripteur immuable d'une section de la page « study tools ».
 </dd>
 
+          <dt id="ZStudyUnitNode">
+  <span class="name "><a href="../zcrud_study/ZStudyUnitNode-class.html">ZStudyUnitNode</a></span> 
+
+</dt>
+<dd>
+  Nœud immuable de la forêt affichée par <a href="../zcrud_study/ZStudyUnitPicker-class.html">ZStudyUnitPicker</a>.
+</dd>
+
+          <dt id="ZStudyUnitPicker">
+  <span class="name "><a href="../zcrud_study/ZStudyUnitPicker-class.html">ZStudyUnitPicker</a></span> 
+
+</dt>
+<dd>
+  Sélecteur arborescent de conteneurs de structure d'étude.
+</dd>
+
+          <dt id="ZStudyUnitRow">
+  <span class="name "><a href="../zcrud_study/ZStudyUnitRow-class.html">ZStudyUnitRow</a></span> 
+
+</dt>
+<dd>
+  Rangée aplatie rendue par le sélecteur : une référence et sa profondeur.
+</dd>
+
           <dt id="ZSubfolderCompactSelector">
   <span class="name "><a href="../zcrud_study/ZSubfolderCompactSelector-class.html">ZSubfolderCompactSelector</a></span> 
 
@@ -992,6 +1478,14 @@ courants à l'<code>itemBuilder</code> injecté.
 <dd>
   Aiguille la navigation étroite vers la coquille de l'hôte ou la surface du
 socle correspondant à <a href="../zcrud_study/ZSubfolderNavSpec/narrowMode.html">ZSubfolderNavSpec.narrowMode</a>.
+</dd>
+
+          <dt id="ZSubfolderNav">
+  <span class="name "><a href="../zcrud_study/ZSubfolderNav-class.html">ZSubfolderNav</a></span> 
+
+</dt>
+<dd>
+  Bascule responsive entre surface étroite et barre latérale de sous-dossiers.
 </dd>
 
           <dt id="ZSubfolderNavRenderer">
@@ -1058,6 +1552,14 @@ socle correspondant à <a href="../zcrud_study/ZSubfolderNavSpec/narrowMode.html
   Sidebar de sous-dossiers (grand écran).
 </dd>
 
+          <dt id="ZSubjectChip">
+  <span class="name "><a href="../zcrud_study/ZSubjectChip-class.html">ZSubjectChip</a></span> 
+
+</dt>
+<dd>
+  Puce de matière — snapshot d'abord, résolution ensuite (optionnelle).
+</dd>
+
           <dt id="ZTagChips">
   <span class="name "><a href="../zcrud_study/ZTagChips-class.html">ZTagChips</a></span> 
 
@@ -1081,12 +1583,65 @@ STRUCTURELLE, confirmation de suggestions IA.
     <section class="summary offset-anchor" id="enums">
       <h2>Enums</h2>
       <dl>
+          <dt id="ZAnswerActionsLayout">
+  <span class="name "><a href="../zcrud_study/ZAnswerActionsLayout.html">ZAnswerActionsLayout</a></span> 
+
+</dt>
+<dd>
+  DISPOSITION des deux contrôles d'aide (« indice » et « je ne sais pas »)
+de la surface de saisie notée — token de FORME.
+</dd>
+
+          <dt id="ZAnswerChoiceLayout">
+  <span class="name "><a href="../zcrud_study/ZAnswerChoiceLayout.html">ZAnswerChoiceLayout</a></span> 
+
+</dt>
+<dd>
+  DISPOSITION d'une ligne de choix de la surface de saisie notée
+(<code>ZFlashcardAnswerInput</code>) — token de FORME : il dit comment la ligne est
+bâtie, jamais de quelle couleur elle est peinte.
+</dd>
+
+          <dt id="ZAnswerGradingVisibility">
+  <span class="name "><a href="../zcrud_study/ZAnswerGradingVisibility.html">ZAnswerGradingVisibility</a></span> 
+
+</dt>
+<dd>
+  MOMENT d'apparition de la rangée de paliers de notation de la surface de
+saisie notée — token de FORME <strong>et de contrat</strong>.
+</dd>
+
+          <dt id="ZAnswerSubmitWidth">
+  <span class="name "><a href="../zcrud_study/ZAnswerSubmitWidth.html">ZAnswerSubmitWidth</a></span> 
+
+</dt>
+<dd>
+  LARGEUR du contrôle de soumission de la surface de saisie notée —
+token de FORME.
+</dd>
+
           <dt id="ZEditingMode">
   <span class="name "><a href="../zcrud_study/ZEditingMode.html">ZEditingMode</a></span> 
 
 </dt>
 <dd>
   Régime d'édition déclaré — jamais implicite (enum, pas un <code>bool</code>).
+</dd>
+
+          <dt id="ZExplanationStatus">
+  <span class="name "><a href="../zcrud_study/ZExplanationStatus.html">ZExplanationStatus</a></span> 
+
+</dt>
+<dd>
+  Statut du flux d'explication (AD-2 : une enum, jamais des booléens).
+</dd>
+
+          <dt id="ZFlashcardEditorField">
+  <span class="name "><a href="../zcrud_study/ZFlashcardEditorField.html">ZFlashcardEditorField</a></span> 
+
+</dt>
+<dd>
+  Champ texte du formulaire de carte, adressé par un slot de rendu injecté.
 </dd>
 
           <dt id="ZFlashcardGenerationStatus">
@@ -1103,6 +1658,15 @@ STRUCTURELLE, confirmation de suggestions IA.
 </dt>
 <dd>
   Forme d'un item de la liste de flashcards.
+</dd>
+
+          <dt id="ZFolderCardBodyPlacement">
+  <span class="name "><a href="../zcrud_study/ZFolderCardBodyPlacement.html">ZFolderCardBodyPlacement</a></span> 
+
+</dt>
+<dd>
+  Répartition VERTICALE du contenu d'une <a href="../zcrud_study/ZFolderCard-class.html">ZFolderCard</a> quand la hauteur
+disponible dépasse la hauteur naturelle du contenu (cellule de grille).
 </dd>
 
           <dt id="ZItemActionKind">
@@ -1131,6 +1695,33 @@ action hors nomenclature (l'appelant porte le <a href="../zcrud_study/ZItemActio
 toute valeur inconnue retombe sur <a href="../zcrud_study/ZMembershipRole.html">unknown</a>, jamais de throw.
 </dd>
 
+          <dt id="ZMindmapGenerationStatus">
+  <span class="name "><a href="../zcrud_study/ZMindmapGenerationStatus.html">ZMindmapGenerationStatus</a></span> 
+
+</dt>
+<dd>
+  Statut du flux de génération de carte mentale (AD-2 : une enum, jamais des
+booléens — deux états ne peuvent pas être vrais en même temps).
+</dd>
+
+          <dt id="ZNoteSummaryStatus">
+  <span class="name "><a href="../zcrud_study/ZNoteSummaryStatus.html">ZNoteSummaryStatus</a></span> 
+
+</dt>
+<dd>
+  Statut du flux de résumé de note (AD-2 : une enum, jamais des booléens —
+deux états ne peuvent pas être vrais en même temps).
+</dd>
+
+          <dt id="ZPodcastGenerationStatus">
+  <span class="name "><a href="../zcrud_study/ZPodcastGenerationStatus.html">ZPodcastGenerationStatus</a></span> 
+
+</dt>
+<dd>
+  Statut du flux de génération de podcast (AD-2 : une enum, jamais des
+booléens — deux états ne peuvent pas être vrais en même temps).
+</dd>
+
           <dt id="ZReportStatus">
   <span class="name "><a href="../zcrud_study/ZReportStatus.html">ZReportStatus</a></span> 
 
@@ -1138,6 +1729,14 @@ toute valeur inconnue retombe sur <a href="../zcrud_study/ZMembershipRole.html">
 <dd>
   Statut de traitement d'un signalement — enum ouvert (invariant AD-10) :
 une valeur inconnue retombe sur <a href="../zcrud_study/ZReportStatus.html">unknown</a>, jamais de throw.
+</dd>
+
+          <dt id="ZSessionProgressStyle">
+  <span class="name "><a href="../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span> 
+
+</dt>
+<dd>
+  Style de rendu de la progression — un enum, jamais un booléen.
 </dd>
 
           <dt id="ZStudyMindmapMode">
@@ -1159,12 +1758,45 @@ il choisit entre la surface LECTURE (<code>ZMindmapView</code>) et la surface É
   Mode de présentation de la poignée de réordonnancement.
 </dd>
 
+          <dt id="ZStudySeam">
+  <span class="name "><a href="../zcrud_study/ZStudySeam.html">ZStudySeam</a></span> 
+
+</dt>
+<dd>
+  Identité de diagnostic d'un <strong>seam</strong> de session — une valeur par créneau
+d'injection de l'écran, sous le nom exact du champ correspondant.
+</dd>
+
           <dt id="ZStudySessionPhase">
   <span class="name "><a href="../zcrud_study/ZStudySessionPhase.html">ZStudySessionPhase</a></span> 
 
 </dt>
 <dd>
   Phase de l'écran de session — aiguillage <strong>exhaustif</strong>, jamais un booléen.
+</dd>
+
+          <dt id="ZStudySessionPostSubmitPolicy">
+  <span class="name "><a href="../zcrud_study/ZStudySessionPostSubmitPolicy.html">ZStudySessionPostSubmitPolicy</a></span> 
+
+</dt>
+<dd>
+  Politique de retenue demandée par l'hôte.
+</dd>
+
+          <dt id="ZStudySessionQuestionRecall">
+  <span class="name "><a href="../zcrud_study/ZStudySessionQuestionRecall.html">ZStudySessionQuestionRecall</a></span> 
+
+</dt>
+<dd>
+  Régime de rendu du rappel de question.
+</dd>
+
+          <dt id="ZStudySessionRevealPolicy">
+  <span class="name "><a href="../zcrud_study/ZStudySessionRevealPolicy.html">ZStudySessionRevealPolicy</a></span> 
+
+</dt>
+<dd>
+  Politique de révélation demandée par l'hôte.
 </dd>
 
           <dt id="ZSubfolderAddPlacement">
@@ -1213,6 +1845,22 @@ il choisit entre la surface LECTURE (<code>ZMindmapView</code>) et la surface É
 
 
 
+    <section class="summary offset-anchor" id="extensions">
+      <h2>Extensions</h2>
+      <dl>
+          <dt id="ZStudySessionSeamAudit">
+  <span class="name "><a href="../zcrud_study/ZStudySessionSeamAudit.html">ZStudySessionSeamAudit</a></span>
+  on <a href="../zcrud_study/ZStudySessionHost-class.html">ZStudySessionHost</a>
+  
+
+</dt>
+<dd>
+  Audit du <strong>montage</strong> d'un écran de session : quels seams sont posés, quels
+sont déclarés absents, et lesquels manquent sans que personne l'ait dit.
+</dd>
+
+      </dl>
+    </section>
 
     <section class="summary offset-anchor" id="constants">
       <h2>Constants</h2>
@@ -1302,6 +1950,19 @@ jamais une couleur). En hiérarchie de référence, le côté vient de
 </dt>
 <dd>
   Épaisseur de la barre d'accent de tête (dimension de LAYOUT).
+  
+
+</dd>
+
+          <dt id="kZDefaultExamPastOpacity" class="constant">
+    <span class="name "><a href="../zcrud_study/kZDefaultExamPastOpacity-constant.html">kZDefaultExamPastOpacity</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Opacité de la variante « passé » (grandeur de RENDU, jamais une couleur :
+aucun rôle sémantique n'est inventé pour dire « échu »).
   
 
 </dd>
@@ -1427,6 +2088,18 @@ exposée pour rester ajustable sans coder de couleur en dur (invariant FR-26).
 
 </dd>
 
+          <dt id="kZFolderProgressBarHeight" class="constant">
+    <span class="name "><a href="../zcrud_study/kZFolderProgressBarHeight-constant.html">kZFolderProgressBarHeight</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Hauteur de référence de la barre (dimension de LAYOUT, jamais une couleur).
+  
+
+</dd>
+
           <dt id="kZMenuMinTapTarget" class="constant">
     <span class="name "><a href="../zcrud_study/kZMenuMinTapTarget-constant.html">kZMenuMinTapTarget</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
@@ -1452,6 +2125,18 @@ exposée pour rester ajustable sans coder de couleur en dur (invariant FR-26).
 
 </dd>
 
+          <dt id="kZPodcastAudioTimeSeparator" class="constant">
+    <span class="name "><a href="../zcrud_study/kZPodcastAudioTimeSeparator-constant.html">kZPodcastAudioTimeSeparator</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Séparateur entre position et durée de l'horodatage (<code>00:12 / 03:40</code>).
+  
+
+</dd>
+
           <dt id="kZRailItemReferenceGap" class="constant">
     <span class="name "><a href="../zcrud_study/kZRailItemReferenceGap-constant.html">kZRailItemReferenceGap</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
@@ -1460,6 +2145,42 @@ exposée pour rester ajustable sans coder de couleur en dur (invariant FR-26).
 </dt>
 <dd>
   Espacement de référence entre deux items d'un rail horizontal — 12 dp.
+  
+
+</dd>
+
+          <dt id="kZStudySeamAuditSite" class="constant">
+    <span class="name "><a href="../zcrud_study/kZStudySeamAuditSite-constant.html">kZStudySeamAuditSite</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Nom du site d'audit — identifiant de diagnostic, jamais un texte affiché.
+  
+
+</dd>
+
+          <dt id="kZStudySectionAccentKey" class="constant">
+    <span class="name "><a href="../zcrud_study/kZStudySectionAccentKey-constant.html">kZStudySectionAccentKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clé de la bande d'accent d'un en-tête de section (testabilité).
+  
+
+</dd>
+
+          <dt id="kZStudySectionIconTileKey" class="constant">
+    <span class="name "><a href="../zcrud_study/kZStudySectionIconTileKey-constant.html">kZStudySectionIconTileKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clé de la tuile d'icône d'un en-tête de section (testabilité).
   
 
 </dd>
@@ -1511,6 +2232,31 @@ en dessous, quels que soient les slots fournis.
 </dt>
 <dd>
   Hauteur <strong>mesurée</strong> de la bande <code>ZSubfolderNarrowNav</code> du socle.
+  
+
+</dd>
+
+          <dt id="kZSubfolderSidebarBreakpoint" class="constant">
+    <span class="name "><a href="../zcrud_study/kZSubfolderSidebarBreakpoint-constant.html">kZSubfolderSidebarBreakpoint</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Largeur locale à partir de laquelle la barre latérale remplace la surface
+étroite, en dp.
+  
+
+</dd>
+
+          <dt id="kZSubjectChipPastilleSize" class="constant">
+    <span class="name "><a href="../zcrud_study/kZSubjectChipPastilleSize-constant.html">kZSubjectChipPastilleSize</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Diamètre de la pastille d'accent de la puce (dimension de LAYOUT).
   
 
 </dd>
@@ -1607,6 +2353,43 @@ format passe par la couleur et le badge d'extension, pas par le glyphe.
 
 </dd>
 
+          <dt id="zDefaultNoteSummarizeFallbackIcon" class="constant">
+    <span class="name "><a href="../zcrud_study/zDefaultNoteSummarizeFallbackIcon-constant.html">zDefaultNoteSummarizeFallbackIcon</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a></span>
+  
+
+</dt>
+<dd>
+  Glyphe de repli de l'action « résumer », surchargeable par
+<a href="../zcrud_study/ZDefaultNoteCard/summarizeIcon.html">ZDefaultNoteCard.summarizeIcon</a>.
+  
+
+</dd>
+
+          <dt id="zFeatureKeyFolderSharing" class="constant">
+    <span class="name "><a href="../zcrud_study/zFeatureKeyFolderSharing-constant.html">zFeatureKeyFolderSharing</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Clé de fonctionnalité de la feuille de partage d'un dossier.
+  
+
+</dd>
+
+          <dt id="zFeatureKeyPublicGallery" class="constant">
+    <span class="name "><a href="../zcrud_study/zFeatureKeyPublicGallery-constant.html">zFeatureKeyPublicGallery</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Clé de fonctionnalité de la galerie publique.
+  
+
+</dd>
+
           <dt id="zGenerationCountBounds" class="constant">
     <span class="name "><a href="../zcrud_study/zGenerationCountBounds-constant.html">zGenerationCountBounds</a></span>
   <span class="signature">&#8594; const (<span class="field">{<span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="field-name">max</span>, </span><span class="field"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="field-name">min</span>}</span>)</span>
@@ -1615,6 +2398,32 @@ format passe par la couleur et le badge d'extension, pas par le glyphe.
 </dt>
 <dd>
   Bornes inclusives du nombre de cartes générables (<code>1..50</code>).
+  
+
+</dd>
+
+          <dt id="zPodcastCardReferenceIcon" class="constant">
+    <span class="name "><a href="../zcrud_study/zPodcastCardReferenceIcon-constant.html">zPodcastCardReferenceIcon</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a></span>
+  
+
+</dt>
+<dd>
+  Glyphe du rendu de référence — neutre, surchargeable par
+<a href="../zcrud_study/ZPodcastCard/icon.html">ZPodcastCard.icon</a>.
+  
+
+</dd>
+
+          <dt id="zPodcastCardRegenerateIcon" class="constant">
+    <span class="name "><a href="../zcrud_study/zPodcastCardRegenerateIcon-constant.html">zPodcastCardRegenerateIcon</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a></span>
+  
+
+</dt>
+<dd>
+  Glyphe de référence de l'action « régénérer » — surchargeable par
+<a href="../zcrud_study/ZPodcastCard/regenerateIcon.html">ZPodcastCard.regenerateIcon</a>.
   
 
 </dd>
@@ -1628,6 +2437,42 @@ format passe par la couleur et le badge d'extension, pas par le glyphe.
 <dd>
   Largeur de REPLI d'un item de rail horizontal, quand ni <a href="../zcrud_study/ZRailItem/width.html">ZRailItem.width</a>
 ni le token <code>ZcrudTheme.railItemWidth</code> ne sont fournis.
+  
+
+</dd>
+
+          <dt id="zStudyScopeChipMinHeight" class="constant">
+    <span class="name "><a href="../zcrud_study/zStudyScopeChipMinHeight-constant.html">zStudyScopeChipMinHeight</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Hauteur minimale d'une puce — cible tactile (AD-13).
+  
+
+</dd>
+
+          <dt id="zStudyUnitPickerIndentWidth" class="constant">
+    <span class="name "><a href="../zcrud_study/zStudyUnitPickerIndentWidth-constant.html">zStudyUnitPickerIndentWidth</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Largeur d'indentation appliquée <strong>par niveau</strong> de profondeur.
+  
+
+</dd>
+
+          <dt id="zStudyUnitPickerRowHeight" class="constant">
+    <span class="name "><a href="../zcrud_study/zStudyUnitPickerRowHeight-constant.html">zStudyUnitPickerRowHeight</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Hauteur minimale d'une rangée — cible tactile (AD-13).
   
 
 </dd>
@@ -1661,6 +2506,20 @@ ni le token <code>ZcrudTheme.railItemWidth</code> ne sont fournis.
 </dt>
 <dd>
   Vue « rythme du jour » à partir d'examens réels.
+  
+
+</dd>
+
+          <dt id="showZItemActionsMenu" class="callable">
+  <span class="name"><a href="../zcrud_study/showZItemActionsMenu.html">showZItemActionsMenu</a></span><span class="signature">(<wbr><span class="parameter" id="showZItemActionsMenu-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showZItemActionsMenu-param-actions"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZItemAction-class.html">ZItemAction</a></span>&gt;</span></span> <span class="parameter-name">actions</span>, </span><span class="parameter" id="showZItemActionsMenu-param-anchorKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/GlobalKey-class.html">GlobalKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/widgets/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">anchorKey</span>, </span><span class="parameter" id="showZItemActionsMenu-param-menuBuilder"><span class="type-annotation"><a href="../zcrud_study/ZItemActionsMenuBuilder.html">ZItemActionsMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span><span class="parameter" id="showZItemActionsMenu-param-crossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">crossAxisCount</span> = <span class="default-value">3</span>, </span><span class="parameter" id="showZItemActionsMenu-param-renderer"><span class="type-annotation"><a href="../zcrud_study/ZMenuRenderer-class.html">ZMenuRenderer</a>?</span> <span class="parameter-name">renderer</span>, </span><span class="parameter" id="showZItemActionsMenu-param-semanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">semanticLabel</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Ouvre le menu d'actions d'item <strong>sans déclencheur fourni par le socle</strong>,
+ancré sur un widget que l'appelant garde dans son propre arbre.
   
 
 </dd>
@@ -1751,6 +2610,19 @@ dartdoc du kernel : « aucune exhaustivité figée »).
 
 </dd>
 
+          <dt id="zDefaultQualityLabelKey" class="callable">
+  <span class="name"><a href="../zcrud_study/zDefaultQualityLabelKey.html">zDefaultQualityLabelKey</a></span><span class="signature">(<wbr><span class="parameter" id="zDefaultQualityLabelKey-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Clé l10n par défaut d'un cran de qualité (<code>zcrud.srs.quality.&lt;q&gt;</code>).
+  
+
+</dd>
+
           <dt id="zDocumentFormatKeyCandidates" class="callable">
   <span class="name"><a href="../zcrud_study/zDocumentFormatKeyCandidates.html">zDocumentFormatKeyCandidates</a></span><span class="signature">(<wbr><span class="parameter" id="zDocumentFormatKeyCandidates-param-formatKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">formatKey</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
@@ -1792,6 +2664,19 @@ la forme complète, le sous-type <code>'png'</code>, la famille <code>'image'</c
 
 </dd>
 
+          <dt id="zFilterByScope" class="callable">
+  <span class="name"><a href="../zcrud_study/zFilterByScope.html">zFilterByScope</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zFilterByScope-param-items"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">items</span>, </span><span class="parameter" id="zFilterByScope-param-filter"><span class="type-annotation">ZStudyScopeFilter?</span> <span class="parameter-name">filter</span>, {</span><span class="parameter" id="zFilterByScope-param-artifactOf"><span class="type-annotation"><a href="../zcrud_study/ZStudyArtifactOf.html">ZStudyArtifactOf</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span>?</span> <span class="parameter-name">artifactOf</span>, </span><span class="parameter" id="zFilterByScope-param-snapshot"><span class="type-annotation">ZStudyStructureSnapshot</span> <span class="parameter-name">snapshot</span> = <span class="default-value">ZStudyStructureSnapshot.empty</span>, </span><span class="parameter" id="zFilterByScope-param-at"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">at</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Restreint <code>items</code> à ceux que <code>filter</code> accepte.
+  
+
+</dd>
+
           <dt id="zFlashcardCascadeDeleteRoot" class="callable">
   <span class="name"><a href="../zcrud_study/zFlashcardCascadeDeleteRoot.html">zFlashcardCascadeDeleteRoot</a></span><span class="signature">(<wbr>{<span class="parameter" id="zFlashcardCascadeDeleteRoot-param-deleteCard"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">deleteCard</span>(<span class="parameter" id="param-flashcardId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">flashcardId</span></span>), </span><span class="parameter" id="zFlashcardCascadeDeleteRoot-param-repetitionStore"><span>required</span> <span class="type-annotation">ZRepetitionStore</span> <span class="parameter-name">repetitionStore</span></span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-flashcardId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">flashcardId</span></span>)</span></span>
@@ -1816,6 +2701,47 @@ la forme complète, le sous-type <code>'png'</code>, la famille <code>'image'</c
 </dt>
 <dd>
   Clé de section canonique des flashcards de <code>subfolderId</code>.
+  
+
+</dd>
+
+          <dt id="zFlashcardTypeShadowColor" class="callable">
+  <span class="name"><a href="../zcrud_study/zFlashcardTypeShadowColor.html">zFlashcardTypeShadowColor</a></span><span class="signature">(<wbr><span class="parameter" id="zFlashcardTypeShadowColor-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="zFlashcardTypeShadowColor-param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  La teinte d'ombre qu'un type de carte porte : la <strong>première couleur</strong> du
+dégradé qui identifie ce type.
+  
+
+</dd>
+
+          <dt id="zFolderSharingItemAction" class="callable">
+  <span class="name"><a href="../zcrud_study/zFolderSharingItemAction.html">zFolderSharingItemAction</a></span><span class="signature">(<wbr><span class="parameter" id="zFolderSharingItemAction-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="zFolderSharingItemAction-param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">icon</span>, </span><span class="parameter" id="zFolderSharingItemAction-param-label"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">label</span>, </span><span class="parameter" id="zFolderSharingItemAction-param-onSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onSelected</span>, </span><span class="parameter" id="zFolderSharingItemAction-param-folderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">folderId</span>, </span><span class="parameter" id="zFolderSharingItemAction-param-availability"><span class="type-annotation"><a href="../zcrud_study/ZFeatureAvailability-class.html">ZFeatureAvailability</a>?</span> <span class="parameter-name">availability</span>, </span><span class="parameter" id="zFolderSharingItemAction-param-acl"><span class="type-annotation">ZAcl?</span> <span class="parameter-name">acl</span>, </span><span class="parameter" id="zFolderSharingItemAction-param-featureKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">featureKey</span> = <span class="default-value">zFeatureKeyFolderSharing</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study/ZItemAction-class.html">ZItemAction</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Construit l'entrée « partager ce dossier », ou <code>null</code> si elle n'est pas
+câblée ou pas autorisée.
+  
+
+</dd>
+
+          <dt id="zFormatPodcastAudioTime" class="callable">
+  <span class="name"><a href="../zcrud_study/zFormatPodcastAudioTime.html">zFormatPodcastAudioTime</a></span><span class="signature">(<wbr><span class="parameter" id="zFormatPodcastAudioTime-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Formate une durée en <code>mm:ss</code> (ou <code>h:mm:ss</code> au-delà de l'heure).
   
 
 </dd>
@@ -1918,6 +2844,33 @@ même s'il ne porte pas <code>IconData.matchTextDirection</code>.
 <dd>
   Normalise une répartition <code>raw</code> éventuellement incohérente (invariant
 AD-10 : jamais de throw).
+  
+
+</dd>
+
+          <dt id="zPodcastHubEntry" class="callable">
+  <span class="name"><a href="../zcrud_study/zPodcastHubEntry.html">zPodcastHubEntry</a></span><span class="signature">(<wbr>{<span class="parameter" id="zPodcastHubEntry-param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">icon</span>, </span><span class="parameter" id="zPodcastHubEntry-param-label"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">label</span>, </span><span class="parameter" id="zPodcastHubEntry-param-onTap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onTap</span>, </span><span class="parameter" id="zPodcastHubEntry-param-hint"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">hint</span>, </span><span class="parameter" id="zPodcastHubEntry-param-badgeLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">badgeLabel</span>, </span><span class="parameter" id="zPodcastHubEntry-param-badgeSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">badgeSemanticLabel</span>, </span><span class="parameter" id="zPodcastHubEntry-param-enabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enabled</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study/ZContentHubEntry-class.html">ZContentHubEntry</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Construit l'entrée de hub « podcast », ou <code>null</code> si elle n'est pas câblée.
+  
+
+</dd>
+
+          <dt id="zPublicGalleryItemAction" class="callable">
+  <span class="name"><a href="../zcrud_study/zPublicGalleryItemAction.html">zPublicGalleryItemAction</a></span><span class="signature">(<wbr><span class="parameter" id="zPublicGalleryItemAction-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="zPublicGalleryItemAction-param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">icon</span>, </span><span class="parameter" id="zPublicGalleryItemAction-param-label"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">label</span>, </span><span class="parameter" id="zPublicGalleryItemAction-param-onSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onSelected</span>, </span><span class="parameter" id="zPublicGalleryItemAction-param-availability"><span class="type-annotation"><a href="../zcrud_study/ZFeatureAvailability-class.html">ZFeatureAvailability</a>?</span> <span class="parameter-name">availability</span>, </span><span class="parameter" id="zPublicGalleryItemAction-param-acl"><span class="type-annotation">ZAcl?</span> <span class="parameter-name">acl</span>, </span><span class="parameter" id="zPublicGalleryItemAction-param-featureKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">featureKey</span> = <span class="default-value">zFeatureKeyPublicGallery</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study/ZItemAction-class.html">ZItemAction</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Construit l'entrée « galerie publique », ou <code>null</code> si elle n'est pas
+câblée ou pas autorisée.
   
 
 </dd>
@@ -2035,6 +2988,19 @@ liste ordonnée (l'ordre relatif des autres ids est préservé).
 
 </dd>
 
+          <dt id="zResolveQuestionRecall" class="callable">
+  <span class="name"><a href="../zcrud_study/zResolveQuestionRecall.html">zResolveQuestionRecall</a></span><span class="signature">(<wbr><span class="parameter" id="zResolveQuestionRecall-param-requested"><span class="type-annotation"><a href="../zcrud_study/ZStudySessionQuestionRecall.html">ZStudySessionQuestionRecall</a></span> <span class="parameter-name">requested</span>, </span><span class="parameter" id="zResolveQuestionRecall-param-availableWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">availableWidth</span>, {</span><span class="parameter" id="zResolveQuestionRecall-param-narrowWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">narrowWidth</span> = <span class="default-value">ZStudySessionReference.narrowWidth</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study/ZStudySessionQuestionRecall.html">ZStudySessionQuestionRecall</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Résout le régime <strong>effectif</strong> du rappel de question.
+  
+
+</dd>
+
           <dt id="zResolveSubfolderNav" class="callable">
   <span class="name"><a href="../zcrud_study/zResolveSubfolderNav.html">zResolveSubfolderNav</a></span><span class="signature">(<wbr><span class="parameter" id="zResolveSubfolderNav-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="zResolveSubfolderNav-param-request"><span class="type-annotation"><a href="../zcrud_study/ZSubfolderNavRenderRequest-class.html">ZSubfolderNavRenderRequest</a></span> <span class="parameter-name">request</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span>
@@ -2075,6 +3041,20 @@ liste ordonnée (l'ordre relatif des autres ids est préservé).
 
 </dd>
 
+          <dt id="zSharingAccessGranted" class="callable">
+  <span class="name"><a href="../zcrud_study/zSharingAccessGranted.html">zSharingAccessGranted</a></span><span class="signature">(<wbr><span class="parameter" id="zSharingAccessGranted-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="zSharingAccessGranted-param-action"><span>required</span> <span class="type-annotation">ZActionKey</span> <span class="parameter-name">action</span>, </span><span class="parameter" id="zSharingAccessGranted-param-featureKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">featureKey</span>, </span><span class="parameter" id="zSharingAccessGranted-param-collectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">collectionId</span>, </span><span class="parameter" id="zSharingAccessGranted-param-availability"><span class="type-annotation"><a href="../zcrud_study/ZFeatureAvailability-class.html">ZFeatureAvailability</a>?</span> <span class="parameter-name">availability</span>, </span><span class="parameter" id="zSharingAccessGranted-param-acl"><span class="type-annotation">ZAcl?</span> <span class="parameter-name">acl</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>true</code> SSI la fonctionnalité <code>featureKey</code> est disponible <strong>et</strong> l'action
+<code>action</code> est autorisée pour <code>collectionId</code>.
+  
+
+</dd>
+
           <dt id="zStudyCardChromeOf" class="callable">
   <span class="name"><a href="../zcrud_study/zStudyCardChromeOf.html">zStudyCardChromeOf</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyCardChromeOf-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="zStudyCardChromeOf-param-borderSide"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/BorderSide-class.html">BorderSide</a>?</span> <span class="parameter-name">borderSide</span>, </span><span class="parameter" id="zStudyCardChromeOf-param-borderRadius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Radius-class.html">Radius</a>?</span> <span class="parameter-name">borderRadius</span>, </span><span class="parameter" id="zStudyCardChromeOf-param-contentPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">contentPadding</span>, </span><span class="parameter" id="zStudyCardChromeOf-param-margin"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">margin</span>, </span><span class="parameter" id="zStudyCardChromeOf-param-titleStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">titleStyle</span>, </span><span class="parameter" id="zStudyCardChromeOf-param-subtitleStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">subtitleStyle</span>, </span><span class="parameter" id="zStudyCardChromeOf-param-leadingGap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">leadingGap</span>, </span><span class="parameter" id="zStudyCardChromeOf-param-elevation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">elevation</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_study/ZStudyCardChrome-class.html">ZStudyCardChrome</a></span>
@@ -2104,6 +3084,20 @@ FR-26).
 
 </dd>
 
+          <dt id="zStudyEmptyStateSpecFor" class="callable">
+  <span class="name"><a href="../zcrud_study/zStudyEmptyStateSpecFor.html">zStudyEmptyStateSpecFor</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyEmptyStateSpecFor-param-nature"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">nature</span></span>)
+    <span class="returntype parameter">&#8594; ZEmptyStateSpec?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Spécification d'état vide de la nature <code>nature</code>, ou <code>null</code> si cette nature
+n'est pas reconnue — l'appelant garde alors le rendu qu'il avait.
+  
+
+</dd>
+
           <dt id="zStudyIsSameDay" class="callable">
   <span class="name"><a href="../zcrud_study/zStudyIsSameDay.html">zStudyIsSameDay</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyIsSameDay-param-a"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">a</span>, </span><span class="parameter" id="zStudyIsSameDay-param-b"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">b</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
@@ -2118,8 +3112,21 @@ date pure — jamais une égalité d'instants).
 
 </dd>
 
+          <dt id="zStudyReportSeamGap" class="callable">
+  <span class="name"><a href="../zcrud_study/zStudyReportSeamGap.html">zStudyReportSeamGap</a></span><span class="signature">(<wbr>{<span class="parameter" id="zStudyReportSeamGap-param-report"><span>required</span> <span class="type-annotation"><a href="../zcrud_study/ZStudySeamReport-class.html">ZStudySeamReport</a></span> <span class="parameter-name">report</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Relaie un écart de montage <strong>sans jamais faire tomber l'écran</strong>.
+  
+
+</dd>
+
           <dt id="zStudySessionChromeOf" class="callable">
-  <span class="name"><a href="../zcrud_study/zStudySessionChromeOf.html">zStudySessionChromeOf</a></span><span class="signature">(<wbr><span class="parameter" id="zStudySessionChromeOf-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="zStudySessionChromeOf-param-stackFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">stackFlex</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-inputFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inputFlex</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-contentPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">contentPadding</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-dividerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">dividerThickness</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-sectionGap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">sectionGap</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-minTarget"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minTarget</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-counterStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">counterStyle</span></span>})
+  <span class="name"><a href="../zcrud_study/zStudySessionChromeOf.html">zStudySessionChromeOf</a></span><span class="signature">(<wbr><span class="parameter" id="zStudySessionChromeOf-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="zStudySessionChromeOf-param-stackFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">stackFlex</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-inputFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inputFlex</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-contentPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">contentPadding</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-dividerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">dividerThickness</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-dividerColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">dividerColor</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-sectionGap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">sectionGap</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-minTarget"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minTarget</span>, </span><span class="parameter" id="zStudySessionChromeOf-param-counterStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">counterStyle</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_study/ZStudySessionChrome-class.html">ZStudySessionChrome</a></span>
   </span>
   
@@ -2133,6 +3140,32 @@ paramètre. Toute couleur est un RÔLE dérivé — aucune n'est figée.
 
 </dd>
 
+          <dt id="zStudySessionHoldsAfterSubmit" class="callable">
+  <span class="name"><a href="../zcrud_study/zStudySessionHoldsAfterSubmit.html">zStudySessionHoldsAfterSubmit</a></span><span class="signature">(<wbr><span class="parameter" id="zStudySessionHoldsAfterSubmit-param-mode"><span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span>, </span><span class="parameter" id="zStudySessionHoldsAfterSubmit-param-policy"><span class="type-annotation"><a href="../zcrud_study/ZStudySessionPostSubmitPolicy.html">ZStudySessionPostSubmitPolicy</a></span> <span class="parameter-name">policy</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Vrai si l'écran de session doit <strong>retenir</strong> la carte après sa notation.
+  
+
+</dd>
+
+          <dt id="zStudySessionRevealsAnswer" class="callable">
+  <span class="name"><a href="../zcrud_study/zStudySessionRevealsAnswer.html">zStudySessionRevealsAnswer</a></span><span class="signature">(<wbr><span class="parameter" id="zStudySessionRevealsAnswer-param-mode"><span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span>, </span><span class="parameter" id="zStudySessionRevealsAnswer-param-policy"><span class="type-annotation"><a href="../zcrud_study/ZStudySessionRevealPolicy.html">ZStudySessionRevealPolicy</a></span> <span class="parameter-name">policy</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Vrai si l'écran de session doit porter l'affordance de révélation.
+  
+
+</dd>
+
           <dt id="zStudyWeekDays" class="callable">
   <span class="name"><a href="../zcrud_study/zStudyWeekDays.html">zStudyWeekDays</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyWeekDays-param-around"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">around</span>, {</span><span class="parameter" id="zStudyWeekDays-param-weekStart"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">weekStart</span> = <span class="default-value">ZDailyTasksReference.weekStart</span></span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span>&gt;</span></span>
@@ -2142,6 +3175,49 @@ paramètre. Toute couleur est un RÔLE dérivé — aucune n'est figée.
 </dt>
 <dd>
   Les 7 jours de la semaine contenant <code>around</code> — PURE / TOTALE / DÉTERMINISTE.
+  
+
+</dd>
+
+          <dt id="zSubfolderNavHasDestinations" class="callable">
+  <span class="name"><a href="../zcrud_study/zSubfolderNavHasDestinations.html">zSubfolderNavHasDestinations</a></span><span class="signature">(<wbr><span class="parameter" id="zSubfolderNavHasDestinations-param-spec"><span class="type-annotation"><a href="../zcrud_study/ZSubfolderNavSpec-class.html">ZSubfolderNavSpec</a></span> <span class="parameter-name">spec</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <strong>Unique</strong> source de la règle de présence : <code>true</code> ⇒ une navigation peut être
+montée, <code>false</code> ⇒ <strong>aucune surface</strong> ne l'est.
+  
+
+</dd>
+
+          <dt id="zSubfolderNavPrefersSidebar" class="callable">
+  <span class="name"><a href="../zcrud_study/zSubfolderNavPrefersSidebar.html">zSubfolderNavPrefersSidebar</a></span><span class="signature">(<wbr><span class="parameter" id="zSubfolderNavPrefersSidebar-param-availableWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">availableWidth</span>, {</span><span class="parameter" id="zSubfolderNavPrefersSidebar-param-breakpoint"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">breakpoint</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <strong>Unique</strong> source de la règle de bascule : <code>true</code> ⇒ barre latérale,
+<code>false</code> ⇒ surface étroite.
+  
+
+</dd>
+
+          <dt id="zSummarizeFolderProgress" class="callable">
+  <span class="name"><a href="../zcrud_study/zSummarizeFolderProgress.html">zSummarizeFolderProgress</a></span><span class="signature">(<wbr><span class="parameter" id="zSummarizeFolderProgress-param-cards"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span></span> <span class="parameter-name">cards</span>, </span><span class="parameter" id="zSummarizeFolderProgress-param-repetitionInfos"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">ZRepetitionInfo</span>&gt;</span></span> <span class="parameter-name">repetitionInfos</span>, {</span><span class="parameter" id="zSummarizeFolderProgress-param-now"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study/ZFolderProgressSummary-class.html">ZFolderProgressSummary</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Agrège la progression de <code>cards</code> au regard de <code>repetitionInfos</code> — fonction
+<strong>pure</strong> : aucune E/S, aucune horloge implicite, mêmes entrées ⇒ même
+valeur.
   
 
 </dd>
@@ -2177,6 +3253,34 @@ package.
   <dd>
     Construit la ligne d'un rappel approchant (INJECTÉ). Reçoit l'examen complet +
 son décompte de jours (AD-13/FR-26 — couleurs/labels fournis par l'appelant).
+    
+
+  </dd>
+
+          
+  <dt id="ZCardChromeSpecBuilder" class="callable">
+    <span class="name"><a href="../zcrud_study/ZCardChromeSpecBuilder.html">ZCardChromeSpecBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../zcrud_study/ZCardChromeSpec-class.html">ZCardChromeSpec</a> Function<span class="signature">(<span class="parameter" id="param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Décrit le chrome de la carte à afficher pour une carte donnée.
+    
+
+  </dd>
+
+          
+  <dt id="ZCardShadowColorResolver" class="callable">
+    <span class="name"><a href="../zcrud_study/ZCardShadowColorResolver.html">ZCardShadowColorResolver</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>? Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Résout la teinte d'ombre d'une carte <strong>au site de montage</strong>.
     
 
   </dd>
@@ -2295,6 +3399,51 @@ carte (clés opaques). Sert au calcul de la purge STRUCTURELLE (AC3).
   </dd>
 
           
+  <dt id="ZExamWeekdayLabeler" class="callable">
+    <span class="name"><a href="../zcrud_study/ZExamWeekdayLabeler.html">ZExamWeekdayLabeler</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="param-weekday"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">weekday</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Rend le libellé d'un jour de la semaine, en convention <strong>ISO-8601</strong> :
+<code>1</code> = lundi … <code>7</code> = dimanche (celle de <code>DateTime.weekday</code> et de
+<code>ZReminderRecurrence.weekdays</code>).
+    
+
+  </dd>
+
+          
+  <dt id="ZExplanationPersistCallback" class="callable">
+    <span class="name"><a href="../zcrud_study/ZExplanationPersistCallback.html">ZExplanationPersistCallback</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-explanation"><span class="type-annotation">ZStudyExplanation</span> <span class="parameter-name">explanation</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Handoff de matérialisation : remet une explication <strong>construite</strong> à
+l'appelant, qui décide de l'écrire.
+    
+
+  </dd>
+
+          
+  <dt id="ZExplanationTextBuilder" class="callable">
+    <span class="name"><a href="../zcrud_study/ZExplanationTextBuilder.html">ZExplanationTextBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Rend le texte d'explication. Slot opt-in : <code>null</code> ⇒ texte brut thématisé.
+    
+
+  </dd>
+
+          
   <dt id="ZFlashcardBatchCommit" class="callable">
     <span class="name"><a href="../zcrud_study/ZFlashcardBatchCommit.html">ZFlashcardBatchCommit</a></span><span class="signature">
       <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-cards"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span></span> <span class="parameter-name">cards</span></span>)</span></span>
@@ -2306,6 +3455,49 @@ carte (clés opaques). Sert au calcul de la purge STRUCTURELLE (AC3).
     Signature du commit unique : remet l'intégralité de la liste de
 travail à l'appelant. Retourne un <code>Either&lt;ZFailure, Unit&gt;</code> — un <code>Left</code> laisse
 le brouillon dirty intact, un <code>Right</code> valide le brouillon.
+    
+
+  </dd>
+
+          
+  <dt id="ZFlashcardCardFormBuilder" class="callable">
+    <span class="name"><a href="../zcrud_study/ZFlashcardCardFormBuilder.html">ZFlashcardCardFormBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-slot"><span class="type-annotation"><a href="../zcrud_study/ZFlashcardCardFormSlot-class.html">ZFlashcardCardFormSlot</a></span> <span class="parameter-name">slot</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Slot de rendu du formulaire COMPLET d'une carte du lot.
+    
+
+  </dd>
+
+          
+  <dt id="ZFlashcardCardValidator" class="callable">
+    <span class="name"><a href="../zcrud_study/ZFlashcardCardValidator.html">ZFlashcardCardValidator</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>? Function<span class="signature">(<span class="parameter" id="param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Règle de validité d'une carte du lot : message d'invalidité, ou <code>null</code> si
+la carte est valide.
+    
+
+  </dd>
+
+          
+  <dt id="ZFlashcardFieldBuilder" class="callable">
+    <span class="name"><a href="../zcrud_study/ZFlashcardFieldBuilder.html">ZFlashcardFieldBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-slot"><span class="type-annotation"><a href="../zcrud_study/ZFlashcardFieldSlot-class.html">ZFlashcardFieldSlot</a></span> <span class="parameter-name">slot</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Slot de rendu d'un champ texte du formulaire de carte.
     
 
   </dd>
@@ -2401,6 +3593,34 @@ pour le sous-dossier <code>selectedSubfolderId</code> (<code>null</code> = tous)
   </dd>
 
           
+  <dt id="ZMembershipRevoker" class="callable">
+    <span class="name"><a href="../zcrud_study/ZMembershipRevoker.html">ZMembershipRevoker</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-membership"><span class="type-annotation"><a href="../zcrud_study/ZStudyMembership-class.html">ZStudyMembership</a></span> <span class="parameter-name">membership</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Révocation faillible d'une adhésion, remise à l'application.
+    
+
+  </dd>
+
+          
+  <dt id="ZMembershipRoleLabel" class="callable">
+    <span class="name"><a href="../zcrud_study/ZMembershipRoleLabel.html">ZMembershipRoleLabel</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="param-role"><span class="type-annotation"><a href="../zcrud_study/ZMembershipRole.html">ZMembershipRole</a></span> <span class="parameter-name">role</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Libellé INJECTÉ d'un rôle d'adhésion (i18n — le socle ne nomme aucun rôle).
+    
+
+  </dd>
+
+          
   <dt id="ZMenuContentBuilder" class="callable">
     <span class="name"><a href="../zcrud_study/ZMenuContentBuilder.html">ZMenuContentBuilder</a></span><span class="signature">
       <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-entries"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZMenuEntry-class.html">ZMenuEntry</a></span>&gt;</span></span> <span class="parameter-name">entries</span>, </span><span class="parameter" id="param-select"><span class="type-annotation">void</span> <span class="parameter-name">select</span>(<span class="parameter" id="param-entry"><span class="type-annotation"><a href="../zcrud_study/ZMenuEntry-class.html">ZMenuEntry</a></span> <span class="parameter-name">entry</span></span>)</span>)</span></span>
@@ -2410,6 +3630,110 @@ pour le sous-dossier <code>selectedSubfolderId</code> (<code>null</code> = tous)
   </dt>
   <dd>
     Présentation INJECTÉE du CONTENU du menu.
+    
+
+  </dd>
+
+          
+  <dt id="ZMindmapGeneratedCallback" class="callable">
+    <span class="name"><a href="../zcrud_study/ZMindmapGeneratedCallback.html">ZMindmapGeneratedCallback</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-mindmap"><span class="type-annotation">ZMindmap</span> <span class="parameter-name">mindmap</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Callback de <strong>handoff</strong> : remet la carte matérialisée à l'appelant, qui
+décide de l'écrire (dépôt, store local…). C'est l'UNIQUE canal de sortie du
+résultat — le contrôleur n'écrit rien lui-même.
+    
+
+  </dd>
+
+          
+  <dt id="ZNoteSummaryCallback" class="callable">
+    <span class="name"><a href="../zcrud_study/ZNoteSummaryCallback.html">ZNoteSummaryCallback</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-summary"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">summary</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Callback de <strong>handoff</strong> du résumé : remet le texte à l'appelant, qui décide
+de l'écrire (insertion dans la note, création d'une note…). C'est l'UNIQUE
+famille de canaux de sortie — le contrôleur n'écrit rien lui-même.
+    
+
+  </dd>
+
+          
+  <dt id="ZNoteSummaryTextBuilder" class="callable">
+    <span class="name"><a href="../zcrud_study/ZNoteSummaryTextBuilder.html">ZNoteSummaryTextBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-summary"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">summary</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Rend le résumé produit. Slot opt-in : <code>null</code> ⇒ texte brut thématisé.
+    
+
+  </dd>
+
+          
+  <dt id="ZPodcastGeneratedCallback" class="callable">
+    <span class="name"><a href="../zcrud_study/ZPodcastGeneratedCallback.html">ZPodcastGeneratedCallback</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-podcast"><span class="type-annotation">ZStudyPodcast</span> <span class="parameter-name">podcast</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Callback de <strong>handoff</strong> : remet le podcast produit à l'appelant, qui décide
+de l'écrire (dépôt, store local…). C'est l'UNIQUE canal de sortie du
+résultat — le contrôleur n'écrit rien lui-même.
+    
+
+  </dd>
+
+          
+  <dt id="ZPrincipalResolver" class="callable">
+    <span class="name"><a href="../zcrud_study/ZPrincipalResolver.html">ZPrincipalResolver</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-input"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">input</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Résout une saisie libre en identifiant d'acteur OPAQUE.
+    
+
+  </dd>
+
+          
+  <dt id="ZQualityColorKeyResolver" class="callable">
+    <span class="name"><a href="../zcrud_study/ZQualityColorKeyResolver.html">ZQualityColorKeyResolver</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="zDefaultQualityLabelKey-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Résout la clé de couleur (<code>colorKey</code>) d'un cran de qualité (seam injecté).
+    
+
+  </dd>
+
+          
+  <dt id="ZQualityLabelKeyResolver" class="callable">
+    <span class="name"><a href="../zcrud_study/ZQualityLabelKeyResolver.html">ZQualityLabelKeyResolver</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="zDefaultQualityLabelKey-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Résout la clé de libellé l10n d'un cran de qualité (seam injecté).
     
 
   </dd>
@@ -2427,6 +3751,77 @@ pour le sous-dossier <code>selectedSubfolderId</code> (<code>null</code> = tous)
 planifie ses propres notifications système. Invoquée après le calcul
 (post-frame) — cette section ne planifie jamais elle-même une
 notification.
+    
+
+  </dd>
+
+          
+  <dt id="ZSessionHeaderSpecBuilder" class="callable">
+    <span class="name"><a href="../zcrud_study/ZSessionHeaderSpecBuilder.html">ZSessionHeaderSpecBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../zcrud_study/ZSessionHeaderSpec-class.html">ZSessionHeaderSpec</a> Function<span class="signature">(<span class="parameter" id="param-progress"><span class="type-annotation"><a href="../zcrud_study/ZStudySessionProgress-class.html">ZStudySessionProgress</a></span> <span class="parameter-name">progress</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Décrit l'en-tête à afficher pour un instantané de progression donné.
+    
+
+  </dd>
+
+          
+  <dt id="ZSharingFailureReporter" class="callable">
+    <span class="name"><a href="../zcrud_study/ZSharingFailureReporter.html">ZSharingFailureReporter</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-failure"><span class="type-annotation">ZFailure</span> <span class="parameter-name">failure</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Canal d'échec de l'application (toaster, journal…).
+    
+
+  </dd>
+
+          
+  <dt id="ZSharingFlagUpdater" class="callable">
+    <span class="name"><a href="../zcrud_study/ZSharingFlagUpdater.html">ZSharingFlagUpdater</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">value</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Mutateur faillible d'un drapeau de partage porté par le dossier.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyArtifactOf" class="callable">
+    <span class="name"><a href="../zcrud_study/ZStudyArtifactOf.html">ZStudyArtifactOf</a></span>&lt;<wbr><span class="type-parameter">T</span>&gt;<span class="signature">
+      <span class="returntype parameter">= ZStudyArtifact? Function<span class="signature">(<span class="parameter" id="param-item"><span class="type-annotation">T</span> <span class="parameter-name">item</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Projection d'un item d'écran vers son rattachement, <code>null</code> si l'item n'en
+porte aucun.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudySessionCardSlotBuilder" class="callable">
+    <span class="name"><a href="../zcrud_study/ZStudySessionCardSlotBuilder.html">ZStudySessionCardSlotBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-slot"><span class="type-annotation"><a href="../zcrud_study/ZStudySessionCardSlot-class.html">ZStudySessionCardSlot</a></span> <span class="parameter-name">slot</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Construit la carte d'affichage d'un <a href="../zcrud_study/ZStudySessionCardSlot-class.html">ZStudySessionCardSlot</a>.
     
 
   </dd>
@@ -2530,6 +3925,21 @@ notification.
   </dd>
 
           
+  <dt id="ZStudyTabBuilder" class="callable">
+    <span class="name"><a href="../zcrud_study/ZStudyTabBuilder.html">ZStudyTabBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-selectedSubfolderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">selectedSubfolderId</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Construit le corps ENTIER d'un onglet pour le sous-dossier
+<code>selectedSubfolderId</code> (<code>null</code> = tous).
+    
+
+  </dd>
+
+          
   <dt id="ZSubfolderItemActionBuilder" class="callable">
     <span class="name"><a href="../zcrud_study/ZSubfolderItemActionBuilder.html">ZSubfolderItemActionBuilder</a></span><span class="signature">
       <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>? Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-refOrNull"><span class="type-annotation"><a href="../zcrud_study/ZSubfolderRef-class.html">ZSubfolderRef</a>?</span> <span class="parameter-name">refOrNull</span>, </span><span class="parameter" id="param-selected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">selected</span></span>)</span></span>
@@ -2570,6 +3980,21 @@ neutre autour de l'item (ce builder n'est donc pas obligé de la gérer).
   </dt>
   <dd>
     Fabrique du SOCLE remise à une surface tierce : contenu visuel d'un item.
+    
+
+  </dd>
+
+          
+  <dt id="ZSubjectRefResolver" class="callable">
+    <span class="name"><a href="../zcrud_study/ZSubjectRefResolver.html">ZSubjectRefResolver</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">ZStudySubjectRef</span>&gt;</span></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-subjectId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">subjectId</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Résolveur de matière <strong>INJECTÉ</strong> : rend une référence enrichie pour un
+identifiant opaque.
     
 
   </dd>
@@ -2663,7 +4088,7 @@ stocké sur l'entité).
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

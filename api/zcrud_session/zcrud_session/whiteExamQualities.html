@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the whiteExamQualities function from the zcrud_session library, for the Dart programming language.">
+  <title>whiteExamQualities function - zcrud_session library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_session</a></li>
+    <li><a href="../zcrud_session/">zcrud_session.dart</a></li>
+    <li class="self-crumb">whiteExamQualities function</li>
+  </ol>
+  <div class="self-name">whiteExamQualities</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_session&#47;zcrud_session-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">whiteExamQualities</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+<span class="name ">whiteExamQualities</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="whiteExamQualities-param-state"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamState-class.html">ZWhiteExamState</a></span> <span class="parameter-name">state</span>, {</span></li>
+<li><span class="parameter" id="whiteExamQualities-param-incorrectQuality"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">incorrectQuality</span>, </span></li>
+<li><span class="parameter" id="whiteExamQualities-param-includeUnanswered"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">includeUnanswered</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Notes portées au scoring d'un <code>state</code> au moment de la soumission.</p>
+<ul>
+<li><code>includeUnanswered: false</code> — les notes enregistrées, telles quelles : une
+question sans réponse ne pèse ni sur <code>total</code> ni sur <code>correct</code> ;</li>
+<li><code>includeUnanswered: true</code> — chaque question de la file sans réponse entre
+au scoring à <code>incorrectQuality</code>, donc <strong>comptée fausse</strong> : <code>total</code> vaut
+alors le nombre de questions de la file.</li>
+</ul>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">List&lt;int&gt; whiteExamQualities(
+  ZWhiteExamState state, {
+  required int incorrectQuality,
+  required bool includeUnanswered,
+}) {
+  if (!includeUnanswered) return state.answers;
+  final byIndex = &lt;int, ZExamAnswer&gt;{
+    for (var i = 0; i &lt; state.queue.length; i++)
+      i: const ZExamAnswer.unanswered(),
+    ...state.answersByIndex,
+  };
+  return zWhiteExamRecordedQualities(
+    byIndex,
+    incorrectQuality: incorrectQuality,
+  );
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_session</a></li>
+    <li><a href="../zcrud_session/">zcrud_session</a></li>
+    <li class="self-crumb">whiteExamQualities function</li>
+</ol>
+
+    <h5>zcrud_session library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_session
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

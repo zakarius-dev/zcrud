@@ -283,12 +283,85 @@ seule chose de ce contrôleur qui expose un texte lisible.
   Rend le brouillon de capture, <strong>éditable</strong>, avec ses deux issues.
 </dd>
 
+          <dt id="ZChatClampShift">
+  <span class="name "><a href="../zcrud_chat/ZChatClampShift-class.html">ZChatClampShift</a></span> 
+
+</dt>
+<dd>
+  Décale la boîte suiveuse pour que <a href="../zcrud_chat/ZChatClampShift/child.html">child</a> reste dans l'écran.
+</dd>
+
           <dt id="ZChatComposer">
   <span class="name "><a href="../zcrud_chat/ZChatComposer-class.html">ZChatComposer</a></span> 
 
 </dt>
 <dd>
   Rend la zone de saisie d'un <a href="../zcrud_chat/ZChatController-class.html">ZChatController</a> — zéro dépendance tierce.
+</dd>
+
+          <dt id="ZChatComposerAffordanceCommitIntent">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerAffordanceCommitIntent-class.html">ZChatComposerAffordanceCommitIntent</a></span> 
+
+</dt>
+<dd>
+  Intention « retenir le candidat mis en avant ».
+</dd>
+
+          <dt id="ZChatComposerAffordanceController">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerAffordanceController-class.html">ZChatComposerAffordanceController</a></span> 
+
+</dt>
+<dd>
+  Reconnaît les déclencheurs dans la saisie et porte l'état du panneau.
+</dd>
+
+          <dt id="ZChatComposerAffordanceDismissIntent">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerAffordanceDismissIntent-class.html">ZChatComposerAffordanceDismissIntent</a></span> 
+
+</dt>
+<dd>
+  Intention « fermer sans rien choisir ».
+</dd>
+
+          <dt id="ZChatComposerAffordanceEntry">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerAffordanceEntry-class.html">ZChatComposerAffordanceEntry</a></span> 
+
+</dt>
+<dd>
+  Une ligne de la superposition — projection de rendu d'un candidat de
+mention <strong>ou</strong> d'une commande.
+</dd>
+
+          <dt id="ZChatComposerAffordanceNextIntent">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerAffordanceNextIntent-class.html">ZChatComposerAffordanceNextIntent</a></span> 
+
+</dt>
+<dd>
+  Intention « candidat suivant ».
+</dd>
+
+          <dt id="ZChatComposerAffordanceOverlay">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerAffordanceOverlay-class.html">ZChatComposerAffordanceOverlay</a></span> 
+
+</dt>
+<dd>
+  Le panneau de candidats.
+</dd>
+
+          <dt id="ZChatComposerAffordancePreviousIntent">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerAffordancePreviousIntent-class.html">ZChatComposerAffordancePreviousIntent</a></span> 
+
+</dt>
+<dd>
+  Intention « candidat précédent ».
+</dd>
+
+          <dt id="ZChatComposerAffordanceState">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerAffordanceState-class.html">ZChatComposerAffordanceState</a></span> 
+
+</dt>
+<dd>
+  L'état de la superposition.
 </dd>
 
           <dt id="ZChatComposerAnimatedHint">
@@ -326,6 +399,23 @@ niveau suivant (jeton s'il existe, puis référence).
   Le badge compteur par défaut du socle — un nombre, sans couleur inventée.
 </dd>
 
+          <dt id="ZChatComposerCounter">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerCounter-class.html">ZChatComposerCounter</a></span> 
+
+</dt>
+<dd>
+  Affiche ce que le port de mesure rend, et rien d'autre.
+</dd>
+
+          <dt id="ZChatComposerCycleChip">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerCycleChip-class.html">ZChatComposerCycleChip</a></span> 
+
+</dt>
+<dd>
+  <strong>La puce à PALIERS</strong> — la même grammaire, pour un outil qui compte plus
+de deux positions (un effort de raisonnement de 0 à 5, par exemple).
+</dd>
+
           <dt id="ZChatComposerDictationTrigger">
   <span class="name "><a href="../zcrud_chat/ZChatComposerDictationTrigger-class.html">ZChatComposerDictationTrigger</a></span> 
 
@@ -333,6 +423,31 @@ niveau suivant (jeton s'il existe, puis référence).
 <dd>
   Le DÉCLENCHEUR DE DICTÉE compact — un bouton dans la rangée, qui change
 de glyphe et d'étiquette pendant l'écoute.
+</dd>
+
+          <dt id="ZChatComposerDraftNotice">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerDraftNotice-class.html">ZChatComposerDraftNotice</a></span> 
+
+</dt>
+<dd>
+  L'INDICATEUR DE BROUILLON RESTITUÉ — la pièce d'annonce du brouillon
+persistant.
+</dd>
+
+          <dt id="ZChatComposerDropHandle">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerDropHandle-class.html">ZChatComposerDropHandle</a></span> 
+
+</dt>
+<dd>
+  La poignée remise au greffon d'hôte.
+</dd>
+
+          <dt id="ZChatComposerDropZone">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerDropZone-class.html">ZChatComposerDropZone</a></span> 
+
+</dt>
+<dd>
+  Zone enveloppante recevant des fichiers déposés par un greffon d'hôte.
 </dd>
 
           <dt id="ZChatComposerEditingBanner">
@@ -358,6 +473,30 @@ jamais trois chips côte à côte. L'axe est celui du kernel
 état, deux surfaces).
 </dd>
 
+          <dt id="ZChatComposerHistoryAction">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerHistoryAction-class.html">ZChatComposerHistoryAction</a></span> 
+
+</dt>
+<dd>
+  L'action du rappel.
+</dd>
+
+          <dt id="ZChatComposerHistoryIntent">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerHistoryIntent-class.html">ZChatComposerHistoryIntent</a></span> 
+
+</dt>
+<dd>
+  Intention « rappeler l'entrée précédente ».
+</dd>
+
+          <dt id="ZChatComposerHistoryPort">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerHistoryPort-class.html">ZChatComposerHistoryPort</a></span> 
+
+</dt>
+<dd>
+  Le port par lequel l'hôte dit <strong>quoi</strong> rappeler.
+</dd>
+
           <dt id="ZChatComposerModelSelector">
   <span class="name "><a href="../zcrud_chat/ZChatComposerModelSelector-class.html">ZChatComposerModelSelector</a></span> 
 
@@ -366,6 +505,22 @@ jamais trois chips côte à côte. L'axe est celui du kernel
   Le sélecteur de modèle du composer — déclencheur + menu par défaut au
 rendu des vidéos, tout surchargeable (règle des trois cas sur le
 déclencheur, builder de menu).
+</dd>
+
+          <dt id="ZChatComposerNoHistory">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerNoHistory-class.html">ZChatComposerNoHistory</a></span> 
+
+</dt>
+<dd>
+  Port <strong>inerte</strong> : il n'y a jamais rien à rappeler.
+</dd>
+
+          <dt id="ZChatComposerPastePort">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerPastePort-class.html">ZChatComposerPastePort</a></span> 
+
+</dt>
+<dd>
+  Couture de collage : le presse-papier, vu depuis le socle.
 </dd>
 
           <dt id="ZChatComposerPickerAction">
@@ -397,6 +552,23 @@ famille « composer » (la famille « notebook » a le sien :
 <code>ZChatNotebookReference</code>).
 </dd>
 
+          <dt id="ZChatComposerSendControl">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerSendControl-class.html">ZChatComposerSendControl</a></span> 
+
+</dt>
+<dd>
+  L'AFFORDANCE D'ENVOI COMPLÈTE — la face et l'annonce qui correspondent à
+ce qui se passe, à partir des tranches que le contrôleur porte déjà.
+</dd>
+
+          <dt id="ZChatComposerSendGlyphs">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerSendGlyphs-class.html">ZChatComposerSendGlyphs</a></span> 
+
+</dt>
+<dd>
+  Les glyphes de l'affordance d'envoi, un par <a href="../zcrud_chat/ZChatComposerSendState.html">ZChatComposerSendState</a>.
+</dd>
+
           <dt id="ZChatComposerSendTarget">
   <span class="name "><a href="../zcrud_chat/ZChatComposerSendTarget-class.html">ZChatComposerSendTarget</a></span> 
 
@@ -415,6 +587,31 @@ particulier est l'affaire du satellite qui le porte.
 </dt>
 <dd>
   Ce que le socle offre à un créneau du composer.
+</dd>
+
+          <dt id="ZChatComposerSlots">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerSlots-class.html">ZChatComposerSlots</a></span> 
+
+</dt>
+<dd>
+  Les créneaux du composer assemblé, un champ nullable par pièce.
+</dd>
+
+          <dt id="ZChatComposerStatus">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerStatus-class.html">ZChatComposerStatus</a></span> 
+
+</dt>
+<dd>
+  UNE ANNONCE du composer — ce que la bande d'état rend, tel que l'hôte le
+lui donne.
+</dd>
+
+          <dt id="ZChatComposerStatusBand">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerStatusBand-class.html">ZChatComposerStatusBand</a></span> 
+
+</dt>
+<dd>
+  La BANDE D'ÉTAT du composer — le rang 0, celui des annonces.
 </dd>
 
           <dt id="ZChatComposerStopTarget">
@@ -444,6 +641,14 @@ raccourci <code>stop()</code> qui ouvrirait un second site d'appel.
   La politique de raccourci clavier d'un composer.
 </dd>
 
+          <dt id="ZChatComposerSuggestionsBand">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerSuggestionsBand-class.html">ZChatComposerSuggestionsBand</a></span> 
+
+</dt>
+<dd>
+  La BANDE DE PROPOSITIONS du composer — le rang 3, celui des propositions.
+</dd>
+
           <dt id="ZChatComposerSurface">
   <span class="name "><a href="../zcrud_chat/ZChatComposerSurface-class.html">ZChatComposerSurface</a></span> 
 
@@ -460,6 +665,15 @@ raccourci <code>stop()</code> qui ouvrirait un second site d'appel.
 </dt>
 <dd>
   Bascule « RÉFLÉCHIR » de la bande + badge d'effort optionnel.
+</dd>
+
+          <dt id="ZChatComposerToolChip">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerToolChip-class.html">ZChatComposerToolChip</a></span> 
+
+</dt>
+<dd>
+  <strong>La puce d'outil de la bande</strong> — le vocabulaire commun des composers,
+piloté par l'entrée d'outil déclarée et par elle seule.
 </dd>
 
           <dt id="ZChatComposerToolsTrigger">
@@ -609,6 +823,14 @@ paramètres recopiés sur la liste.
   Session d'édition d'un message déjà envoyé.
 </dd>
 
+          <dt id="ZChatExportPort">
+  <span class="name "><a href="../zcrud_chat/ZChatExportPort-class.html">ZChatExportPort</a></span> 
+
+</dt>
+<dd>
+  Produit les bytes PDF d'un markdown.
+</dd>
+
           <dt id="ZChatExportResult">
   <span class="name "><a href="../zcrud_chat/ZChatExportResult-class.html">ZChatExportResult</a></span> 
 
@@ -688,6 +910,14 @@ paramètres recopiés sur la liste.
 </dt>
 <dd>
   Libellés <strong>optionnels</strong> des jalons d'un tour — tous nullables.
+</dd>
+
+          <dt id="ZChatMenuSurface">
+  <span class="name "><a href="../zcrud_chat/ZChatMenuSurface-class.html">ZChatMenuSurface</a></span> 
+
+</dt>
+<dd>
+  Fond de menu : jeton de surface, filet du composer s'il est posé.
 </dd>
 
           <dt id="ZChatMessageTile">
@@ -801,6 +1031,24 @@ bornes sont réellement appliquées : le geste hors bornes n'est pas émis,
 l'affordance correspondante est désactivée.
 </dd>
 
+          <dt id="ZChatObscuredPreview">
+  <span class="name "><a href="../zcrud_chat/ZChatObscuredPreview-class.html">ZChatObscuredPreview</a></span> 
+
+</dt>
+<dd>
+  Rend <a href="../zcrud_chat/ZChatObscuredPreview/child.html">child</a> <strong>flouté et inerte</strong> : on en devine la forme, on ne peut ni
+le lire, ni le sélectionner, ni l'activer, et un lecteur d'écran ne
+l'énonce pas.
+</dd>
+
+          <dt id="ZChatOverlayDismiss">
+  <span class="name "><a href="../zcrud_chat/ZChatOverlayDismiss-class.html">ZChatOverlayDismiss</a></span> 
+
+</dt>
+<dd>
+  Intercepte le retour arrière et Échap pendant qu'un menu est ouvert.
+</dd>
+
           <dt id="ZChatPdfComposer">
   <span class="name "><a href="../zcrud_chat/ZChatPdfComposer-class.html">ZChatPdfComposer</a></span> 
 
@@ -808,6 +1056,34 @@ l'affordance correspondante est désactivée.
 <dd>
   Couture de <strong>mise en page PDF</strong> : le socle fournit le texte, l'hôte fournit
 les octets.
+</dd>
+
+          <dt id="ZChatPromptField">
+  <span class="name "><a href="../zcrud_chat/ZChatPromptField-class.html">ZChatPromptField</a></span> 
+
+</dt>
+<dd>
+  Champ de question <strong>d'amorce</strong> : la zone de saisie du composer, sans
+conversation.
+</dd>
+
+          <dt id="ZChatPromptSendTarget">
+  <span class="name "><a href="../zcrud_chat/ZChatPromptSendTarget-class.html">ZChatPromptSendTarget</a></span> 
+
+</dt>
+<dd>
+  Cible d'envoi <strong>sans contrôleur de conversation</strong> : la même géométrie, la
+même échelle et la même sémantique que <a href="../zcrud_chat/ZChatComposerSendTarget-class.html">ZChatComposerSendTarget</a>, pilotées
+par deux valeurs de l'appelant.
+</dd>
+
+          <dt id="ZChatQuickAnswer">
+  <span class="name "><a href="../zcrud_chat/ZChatQuickAnswer-class.html">ZChatQuickAnswer</a></span> 
+
+</dt>
+<dd>
+  Une réponse rendue <strong>en bref</strong>, là où le fil de conversation n'est pas
+monté : au-dessus d'une barre de question, dans une carte, une feuille.
 </dd>
 
           <dt id="ZChatRenderer">
@@ -861,6 +1137,22 @@ tâche, résolution pure.
 coche : l'état choisi est porté par la sémantique et l'emphase du thème,
 et par <a href="../zcrud_chat/ZChatScaleControl/selectionMark.html">selectionMark</a> si l'hôte fournit un glyphe (le socle n'invente ni
 glyphe ni couleur).
+</dd>
+
+          <dt id="ZChatScopeBusyFailure">
+  <span class="name "><a href="../zcrud_chat/ZChatScopeBusyFailure-class.html">ZChatScopeBusyFailure</a></span> 
+
+</dt>
+<dd>
+  Refus d'une génération déjà en vol pour la même portée.
+</dd>
+
+          <dt id="ZChatScopeGeneration">
+  <span class="name "><a href="../zcrud_chat/ZChatScopeGeneration-class.html">ZChatScopeGeneration</a></span> 
+
+</dt>
+<dd>
+  Service de génération borné à une portée.
 </dd>
 
           <dt id="ZChatSelectControl">
@@ -1012,6 +1304,15 @@ conversation.
   Ce qu'une coquille reçoit pour rendre le CADRE d'une conversation.
 </dd>
 
+          <dt id="ZChatShellSlot">
+  <span class="name "><a href="../zcrud_chat/ZChatShellSlot-class.html">ZChatShellSlot</a></span> 
+
+</dt>
+<dd>
+  Un élément du fil dans l'ordre d'affichage : un message établi, ou un
+tour encore en vol.
+</dd>
+
           <dt id="ZChatStreamProgress">
   <span class="name "><a href="../zcrud_chat/ZChatStreamProgress-class.html">ZChatStreamProgress</a></span> 
 
@@ -1020,12 +1321,28 @@ conversation.
   Progression <strong>grossière</strong> d'une requête — jamais son texte.
 </dd>
 
+          <dt id="ZChatSummaryDetail">
+  <span class="name "><a href="../zcrud_chat/ZChatSummaryDetail-class.html">ZChatSummaryDetail</a></span> 
+
+</dt>
+<dd>
+  Présentation « résumé puis détail » d'un message.
+</dd>
+
           <dt id="ZChatTextExport">
   <span class="name "><a href="../zcrud_chat/ZChatTextExport-class.html">ZChatTextExport</a></span> 
 
 </dt>
 <dd>
   Un export <strong>textuel</strong> (Markdown, texte brut, HTML, références).
+</dd>
+
+          <dt id="ZChatThreadHistory">
+  <span class="name "><a href="../zcrud_chat/ZChatThreadHistory-class.html">ZChatThreadHistory</a></span> 
+
+</dt>
+<dd>
+  Rappelle le <strong>dernier message d'utilisateur</strong> du fil.
 </dd>
 
           <dt id="ZChatTileShell">
@@ -1112,6 +1429,56 @@ sa clé, son libellé d'hôte et les clés de ses entrées visibles.
   Le pont entre le fil d'un dépôt et le fil d'un contrôleur de conversation.
 </dd>
 
+          <dt id="ZChatTurnWorkSteps">
+  <span class="name "><a href="../zcrud_chat/ZChatTurnWorkSteps-class.html">ZChatTurnWorkSteps</a></span> 
+
+</dt>
+<dd>
+  Les étapes de travail du tour qui a produit — ou produit encore — un
+message.
+</dd>
+
+          <dt id="ZChatUnavailablePaste">
+  <span class="name "><a href="../zcrud_chat/ZChatUnavailablePaste-class.html">ZChatUnavailablePaste</a></span> 
+
+</dt>
+<dd>
+  Port <strong>inerte</strong> : le presse-papier ne rend jamais d'image.
+</dd>
+
+          <dt id="ZChatVoiceSessionBanner">
+  <span class="name "><a href="../zcrud_chat/ZChatVoiceSessionBanner-class.html">ZChatVoiceSessionBanner</a></span> 
+
+</dt>
+<dd>
+  Rend la phase et l'affordance d'arrêt d'un <a href="../zcrud_chat/ZChatVoiceSessionController-class.html">ZChatVoiceSessionController</a>.
+</dd>
+
+          <dt id="ZChatVoiceSessionController">
+  <span class="name "><a href="../zcrud_chat/ZChatVoiceSessionController-class.html">ZChatVoiceSessionController</a></span> 
+
+</dt>
+<dd>
+  La boucle vocale continue — <code>ChangeNotifier</code> Flutter-native (invariants
+AD-2/AD-15 : aucun gestionnaire d'état).
+</dd>
+
+          <dt id="ZChatWorkStep">
+  <span class="name "><a href="../zcrud_chat/ZChatWorkStep-class.html">ZChatWorkStep</a></span> 
+
+</dt>
+<dd>
+  Une étape de travail d'un tour.
+</dd>
+
+          <dt id="ZChatWorkStepList">
+  <span class="name "><a href="../zcrud_chat/ZChatWorkStepList-class.html">ZChatWorkStepList</a></span> 
+
+</dt>
+<dd>
+  Liste d'étapes de travail : une ligne par étape, son état devant.
+</dd>
+
           <dt id="ZDefaultChatComposer">
   <span class="name "><a href="../zcrud_chat/ZDefaultChatComposer-class.html">ZDefaultChatComposer</a></span> 
 
@@ -1119,6 +1486,22 @@ sa clé, son libellé d'hôte et les clés de ses entrées visibles.
 <dd>
   L'assemblage par défaut du composer — opt-in, surchargeable pièce par
 pièce, chrome paramètre &gt; jeton &gt; référence partout.
+</dd>
+
+          <dt id="ZNotebookArtifactView">
+  <span class="name "><a href="../zcrud_chat/ZNotebookArtifactView-class.html">ZNotebookArtifactView</a></span> 
+
+</dt>
+<dd>
+  Titre et corps d'un artefact.
+</dd>
+
+          <dt id="ZNotebookSourcesPanel">
+  <span class="name "><a href="../zcrud_chat/ZNotebookSourcesPanel-class.html">ZNotebookSourcesPanel</a></span> 
+
+</dt>
+<dd>
+  Panneau des sources branché sur <a href="../zcrud_chat/ZNotebookSourcesPanel/port.html">port</a>.
 </dd>
 
           <dt id="ZPendingAttachment">
@@ -1129,12 +1512,54 @@ pièce, chrome paramètre &gt; jeton &gt; référence partout.
   Un fichier choisi localement, <strong>pas encore téléversé</strong>.
 </dd>
 
+          <dt id="ZTransformPaletteBar">
+  <span class="name "><a href="../zcrud_chat/ZTransformPaletteBar-class.html">ZTransformPaletteBar</a></span> 
+
+</dt>
+<dd>
+  Rangée de la <a href="../zcrud_chat/ZTransformPaletteBar/palette.html">palette</a>, filtrée par <a href="../zcrud_chat/ZTransformPaletteBar/level.html">level</a>.
+</dd>
+
+          <dt id="ZTransformPaletteEntryState">
+  <span class="name "><a href="../zcrud_chat/ZTransformPaletteEntryState-class.html">ZTransformPaletteEntryState</a></span> 
+
+</dt>
+<dd>
+  États d'une entrée de la barre de transformations, tels qu'un rendu d'hôte
+les reçoit.
+</dd>
+
+          <dt id="ZTransformPaletteSection">
+  <span class="name "><a href="../zcrud_chat/ZTransformPaletteSection-class.html">ZTransformPaletteSection</a></span> 
+
+</dt>
+<dd>
+  Groupe d'entrées de la barre de transformations.
+</dd>
+
       </dl>
     </section>
 
     <section class="summary offset-anchor" id="enums">
       <h2>Enums</h2>
       <dl>
+          <dt id="ZChatArtifactHostPosition">
+  <span class="name "><a href="../zcrud_chat/ZChatArtifactHostPosition.html">ZChatArtifactHostPosition</a></span> 
+
+</dt>
+<dd>
+  Où <a href="../zcrud_chat/ZChatArtifactBar/slot.html">ZChatArtifactBar.slot</a> place le créneau d'actions que l'hôte avait
+déjà, relativement à la rangée d'artefacts.
+</dd>
+
+          <dt id="ZChatArtifactMenuAnchor">
+  <span class="name "><a href="../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span> 
+
+</dt>
+<dd>
+  Où le menu de verbes d'un artefact s'ouvre, relativement à son glyphe.
+</dd>
+
           <dt id="ZChatAttachmentRejection">
   <span class="name "><a href="../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection</a></span> 
 
@@ -1159,6 +1584,48 @@ aucune frontière de sérialisation, l'invariant AD-4 ne s'y applique pas.
 <dd>
   Ce que la capture est en train de faire — tranche grossière, volontairement
 séparée du texte relu (qui, lui, change à chaque frappe).
+</dd>
+
+          <dt id="ZChatComposerBandPlacement">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerBandPlacement.html">ZChatComposerBandPlacement</a></span> 
+
+</dt>
+<dd>
+  De quel côté du champ la bande d'accessoires se pose.
+</dd>
+
+          <dt id="ZChatComposerRestLayout">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerRestLayout.html">ZChatComposerRestLayout</a></span> 
+
+</dt>
+<dd>
+  Disposition de la zone de saisie de <a href="../zcrud_chat/ZDefaultChatComposer-class.html">ZDefaultChatComposer</a> tant que la
+saisie est vide.
+</dd>
+
+          <dt id="ZChatComposerSendAlignment">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerSendAlignment.html">ZChatComposerSendAlignment</a></span> 
+
+</dt>
+<dd>
+  Où l'envoi se pose sur la hauteur du champ de saisie.
+</dd>
+
+          <dt id="ZChatComposerSendState">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerSendState.html">ZChatComposerSendState</a></span> 
+
+</dt>
+<dd>
+  L'ÉTAT DE RENDU de l'affordance d'envoi — ce que le bouton doit dire,
+jamais ce que l'application doit faire.
+</dd>
+
+          <dt id="ZChatComposerStatusSeverity">
+  <span class="name "><a href="../zcrud_chat/ZChatComposerStatusSeverity.html">ZChatComposerStatusSeverity</a></span> 
+
+</dt>
+<dd>
+  La GRAVITÉ d'une annonce du composer — trois paliers, et rien de plus.
 </dd>
 
           <dt id="ZChatComposerSubmitKey">
@@ -1191,6 +1658,23 @@ séparée du texte relu (qui, lui, change à chaque frappe).
 </dt>
 <dd>
   Où en est une requête de conversation.
+</dd>
+
+          <dt id="ZChatVoiceSessionPhase">
+  <span class="name "><a href="../zcrud_chat/ZChatVoiceSessionPhase.html">ZChatVoiceSessionPhase</a></span> 
+
+</dt>
+<dd>
+  Où en est un tour de la boucle vocale — tranche <strong>grossière</strong>,
+volontairement séparée de la saisie (qui change à chaque frappe).
+</dd>
+
+          <dt id="ZChatWorkStepState">
+  <span class="name "><a href="../zcrud_chat/ZChatWorkStepState.html">ZChatWorkStepState</a></span> 
+
+</dt>
+<dd>
+  État d'une étape de travail.
 </dd>
 
       </dl>
@@ -1399,6 +1883,22 @@ la feuille appartient à l'hôte, elle ne se monte pas d'elle-même.
 
 </dd>
 
+          <dt id="kZChatComposerSlotsExclusiveAssertMessage" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatComposerSlotsExclusiveAssertMessage-constant.html">kZChatComposerSlotsExclusiveAssertMessage</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Message de l'assertion qui refuse les deux intentions contradictoires de
+remplacement du composer sur un écran assemblé : <code>composerBuilder</code>
+remplace le composer <strong>entier</strong>, <code>composerSlots</code> en habille les pièces
+une à une. Déclarer les deux perd silencieusement l'un des deux — en
+release, le remplacement total prime.
+  
+
+</dd>
+
           <dt id="kZChatConversationActionKeys" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatConversationActionKeys-constant.html">kZChatConversationActionKeys</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
@@ -1408,6 +1908,18 @@ la feuille appartient à l'hôte, elle ne se monte pas d'elle-même.
 <dd>
   Clés des descripteurs que <a href="../zcrud_chat/zChatConversationActions.html">zChatConversationActions</a> sait produire — exposées
 pour que les tests d'hôte et les gardes n'aient pas à les recopier.
+  
+
+</dd>
+
+          <dt id="kZChatConversationActionsInlineMinWidth" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatConversationActionsInlineMinWidth-constant.html">kZChatConversationActionsInlineMinWidth</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Largeur sous laquelle les actions de ligne se replient derrière un bouton.
   
 
 </dd>
@@ -1469,6 +1981,44 @@ traduction d'hôte.
 </dt>
 <dd>
   Action « insérer le texte relu dans le message ».
+  
+
+</dd>
+
+          <dt id="kZChatLabelAffordanceCandidates" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelAffordanceCandidates-constant.html">kZChatLabelAffordanceCandidates</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Étiquette sémantique de la superposition de candidats (mentions, commandes).
+  
+
+</dd>
+
+          <dt id="kZChatLabelAffordanceDismiss" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelAffordanceDismiss-constant.html">kZChatLabelAffordanceDismiss</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Action « fermer la liste de candidats sans rien choisir ».
+  
+
+</dd>
+
+          <dt id="kZChatLabelArtifactActivatePrompt" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelArtifactActivatePrompt-constant.html">kZChatLabelArtifactActivatePrompt</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Question générique posée avant d'exécuter le verbe unique d'un artefact
+en mode d'activation <code>confirm</code>, quand l'hôte n'a pas fourni la sienne
+(<code>ZChatArtifactSpec.activationPrompt</code>).
   
 
 </dd>
@@ -1661,6 +2211,18 @@ icônes et gestes injectés).
 
 </dd>
 
+          <dt id="kZChatLabelAttachSource" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelAttachSource-constant.html">kZChatLabelAttachSource</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Bouton d'ajout d'une source — distinct de l'en-tête <a href="../zcrud_chat/kZChatLabelSources-constant.html">kZChatLabelSources</a>.
+  
+
+</dd>
+
           <dt id="kZChatLabelBiasAsIs" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelBiasAsIs-constant.html">kZChatLabelBiasAsIs</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -1750,6 +2312,18 @@ connaît aucune valeur.
 
 </dd>
 
+          <dt id="kZChatLabelComposerCounter" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelComposerCounter-constant.html">kZChatLabelComposerCounter</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Étiquette sémantique du compteur de saisie.
+  
+
+</dd>
+
           <dt id="kZChatLabelComposerHint" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelComposerHint-constant.html">kZChatLabelComposerHint</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -1759,6 +2333,19 @@ connaît aucune valeur.
 <dd>
   Invite du champ de saisie — elle sert de <strong>placeholder visuel</strong> ET de
 libellé du champ pour un lecteur d'écran.
+  
+
+</dd>
+
+          <dt id="kZChatLabelComposerStatus" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelComposerStatus-constant.html">kZChatLabelComposerStatus</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Étiquette sémantique de la BANDE D'ÉTAT du composer (rang 0) — la région
+live qui porte l'annonce que l'hôte lui donne.
   
 
 </dd>
@@ -1819,6 +2406,18 @@ libellé du champ pour un lecteur d'écran.
 </dt>
 <dd>
   Un palier <code>1..5</code> du budget de calcul — porte <a href="../zcrud_chat/kZChatCountPlaceholder-constant.html">kZChatCountPlaceholder</a>.
+  
+
+</dd>
+
+          <dt id="kZChatLabelConversationActions" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelConversationActions-constant.html">kZChatLabelConversationActions</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Bouton qui regroupe les actions de ligne quand la largeur ne les porte pas.
   
 
 </dd>
@@ -1921,6 +2520,30 @@ stables</strong> d'hôte.
 
 </dd>
 
+          <dt id="kZChatLabelDismissDraftNotice" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelDismissDraftNotice-constant.html">kZChatLabelDismissDraftNotice</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Action « masquer l'indication de brouillon » — n'efface JAMAIS la saisie.
+  
+
+</dd>
+
+          <dt id="kZChatLabelDraftRestored" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelDraftRestored-constant.html">kZChatLabelDraftRestored</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Annonce « la saisie affichée vient d'un brouillon enregistré ».
+  
+
+</dd>
+
           <dt id="kZChatLabelEditing" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelEditing-constant.html">kZChatLabelEditing</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -1960,6 +2583,18 @@ les rend).
 
 </dd>
 
+          <dt id="kZChatLabelExportPdf" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelExportPdf-constant.html">kZChatLabelExportPdf</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Geste d'export PDF d'un fil.
+  
+
+</dd>
+
           <dt id="kZChatLabelFallbacks" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelFallbacks-constant.html">kZChatLabelFallbacks</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
@@ -1985,6 +2620,18 @@ capacités du notebook.
 
 </dd>
 
+          <dt id="kZChatLabelHideDetail" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelHideDetail-constant.html">kZChatLabelHideDetail</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Bouton qui replie le détail d'une réponse présentée par son résumé.
+  
+
+</dd>
+
           <dt id="kZChatLabelIncrease" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelIncrease-constant.html">kZChatLabelIncrease</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -1993,6 +2640,66 @@ capacités du notebook.
 </dt>
 <dd>
   Action « augmenter » du kind <code>numberBounded</code>.
+  
+
+</dd>
+
+          <dt id="kZChatLabelIngestionFailed" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelIngestionFailed-constant.html">kZChatLabelIngestionFailed</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Ingestion échouée.
+  
+
+</dd>
+
+          <dt id="kZChatLabelIngestionPending" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelIngestionPending-constant.html">kZChatLabelIngestionPending</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Ingestion en attente.
+  
+
+</dd>
+
+          <dt id="kZChatLabelIngestionReady" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelIngestionReady-constant.html">kZChatLabelIngestionReady</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Source prête.
+  
+
+</dd>
+
+          <dt id="kZChatLabelIngestionRunning" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelIngestionRunning-constant.html">kZChatLabelIngestionRunning</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Ingestion en cours.
+  
+
+</dd>
+
+          <dt id="kZChatLabelIngestionUnknown" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelIngestionUnknown-constant.html">kZChatLabelIngestionUnknown</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Ingestion dans un état non reconnu.
   
 
 </dd>
@@ -2107,6 +2814,19 @@ précédent (le kernel refuse de les fusionner).
 
 </dd>
 
+          <dt id="kZChatLabelModelLocked" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelModelLocked-constant.html">kZChatLabelModelLocked</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Option de modèle verrouillée : marque affichée dans le menu quand l'hôte
+ne fournit pas de glyphe, et état annoncé au lecteur d'écran.
+  
+
+</dd>
+
           <dt id="kZChatLabelModelSelector" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelModelSelector-constant.html">kZChatLabelModelSelector</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2153,6 +2873,18 @@ viennent de l'hôte, id opaque + libellé déjà localisé.
 </dt>
 <dd>
   État vide — variante « <strong>aucun résultat</strong> » (recherche en cours).
+  
+
+</dd>
+
+          <dt id="kZChatLabelPaletteLocked" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelPaletteLocked-constant.html">kZChatLabelPaletteLocked</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Entrée de palette verrouillée, annoncée comme active.
   
 
 </dd>
@@ -2219,6 +2951,18 @@ viennent de l'hôte.
 
 </dd>
 
+          <dt id="kZChatLabelRefreshSources" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelRefreshSources-constant.html">kZChatLabelRefreshSources</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Relecture de la liste des sources.
+  
+
+</dd>
+
           <dt id="kZChatLabelRemoveAttachment" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelRemoveAttachment-constant.html">kZChatLabelRemoveAttachment</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2227,6 +2971,18 @@ viennent de l'hôte.
 </dt>
 <dd>
   Action « retirer cette pièce jointe ».
+  
+
+</dd>
+
+          <dt id="kZChatLabelRemoveSource" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelRemoveSource-constant.html">kZChatLabelRemoveSource</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Retrait d'une source de notebook.
   
 
 </dd>
@@ -2366,6 +3122,32 @@ toutes les autres.
 
 </dd>
 
+          <dt id="kZChatLabelSendBusy" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelSendBusy-constant.html">kZChatLabelSendBusy</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Annonce de l'affordance d'envoi pendant une <strong>préparation d'hôte</strong> (un
+téléversement, typiquement) : l'envoi n'est pas encore possible.
+  
+
+</dd>
+
+          <dt id="kZChatLabelSendEdit" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelSendEdit-constant.html">kZChatLabelSendEdit</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Annonce de l'affordance d'envoi en mode <strong>modification</strong> : le geste valide
+la modification d'un message existant, il n'en poste pas un nouveau.
+  
+
+</dd>
+
           <dt id="kZChatLabelSettingAuto" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelSettingAuto-constant.html">kZChatLabelSettingAuto</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2428,6 +3210,18 @@ d'affordance inerte).
 
 </dd>
 
+          <dt id="kZChatLabelShowDetail" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelShowDetail-constant.html">kZChatLabelShowDetail</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Bouton qui déplie le détail d'une réponse présentée par son résumé.
+  
+
+</dd>
+
           <dt id="kZChatLabelShowLess" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelShowLess-constant.html">kZChatLabelShowLess</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2452,6 +3246,18 @@ d'affordance inerte).
 
 </dd>
 
+          <dt id="kZChatLabelSourcePageCount" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelSourcePageCount-constant.html">kZChatLabelSourcePageCount</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Nombre de pages d'une source. Porte <a href="../zcrud_chat/kZChatCountPlaceholder-constant.html">kZChatCountPlaceholder</a>.
+  
+
+</dd>
+
           <dt id="kZChatLabelSources" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelSources-constant.html">kZChatLabelSources</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2460,6 +3266,54 @@ d'affordance inerte).
 </dt>
 <dd>
   En-tête du bloc de provenance (<code>ZSourcesBlock</code>).
+  
+
+</dd>
+
+          <dt id="kZChatLabelSourcesEmpty" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelSourcesEmpty-constant.html">kZChatLabelSourcesEmpty</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Liste de sources vide.
+  
+
+</dd>
+
+          <dt id="kZChatLabelSourcesImporting" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelSourcesImporting-constant.html">kZChatLabelSourcesImporting</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Import d'une source en cours.
+  
+
+</dd>
+
+          <dt id="kZChatLabelSourcesLoading" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelSourcesLoading-constant.html">kZChatLabelSourcesLoading</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Liste de sources en cours de lecture.
+  
+
+</dd>
+
+          <dt id="kZChatLabelSourcesUnavailable" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelSourcesUnavailable-constant.html">kZChatLabelSourcesUnavailable</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Échec de lecture des sources — jamais le texte brut du serveur.
   
 
 </dd>
@@ -2513,6 +3367,18 @@ d'affordance inerte).
 
 </dd>
 
+          <dt id="kZChatLabelStopVoiceSession" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelStopVoiceSession-constant.html">kZChatLabelStopVoiceSession</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Action « arrêter le mode vocal continu ».
+  
+
+</dd>
+
           <dt id="kZChatLabelStreaming" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelStreaming-constant.html">kZChatLabelStreaming</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2549,6 +3415,18 @@ d'affordance inerte).
 
 </dd>
 
+          <dt id="kZChatLabelTimeDaysOne" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelTimeDaysOne-constant.html">kZChatLabelTimeDaysOne</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Forme singulière — jours.
+  
+
+</dd>
+
           <dt id="kZChatLabelTimeHours" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelTimeHours-constant.html">kZChatLabelTimeHours</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2557,6 +3435,18 @@ d'affordance inerte).
 </dt>
 <dd>
   Horodatage relatif — heures. Porte <a href="../zcrud_chat/kZChatCountPlaceholder-constant.html">kZChatCountPlaceholder</a>.
+  
+
+</dd>
+
+          <dt id="kZChatLabelTimeHoursOne" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelTimeHoursOne-constant.html">kZChatLabelTimeHoursOne</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Forme singulière — heures.
   
 
 </dd>
@@ -2573,6 +3463,18 @@ d'affordance inerte).
 
 </dd>
 
+          <dt id="kZChatLabelTimeMinutesOne" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelTimeMinutesOne-constant.html">kZChatLabelTimeMinutesOne</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Forme singulière des buckets relatifs. Porte <a href="../zcrud_chat/kZChatCountPlaceholder-constant.html">kZChatCountPlaceholder</a>.
+  
+
+</dd>
+
           <dt id="kZChatLabelTimeMonths" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelTimeMonths-constant.html">kZChatLabelTimeMonths</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2581,6 +3483,18 @@ d'affordance inerte).
 </dt>
 <dd>
   Horodatage relatif — mois. Porte <a href="../zcrud_chat/kZChatCountPlaceholder-constant.html">kZChatCountPlaceholder</a>.
+  
+
+</dd>
+
+          <dt id="kZChatLabelTimeMonthsOne" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelTimeMonthsOne-constant.html">kZChatLabelTimeMonthsOne</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Forme singulière — mois.
   
 
 </dd>
@@ -2609,6 +3523,18 @@ d'affordance inerte).
 
 </dd>
 
+          <dt id="kZChatLabelTimeWeeksOne" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelTimeWeeksOne-constant.html">kZChatLabelTimeWeeksOne</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Forme singulière — semaines.
+  
+
+</dd>
+
           <dt id="kZChatLabelTimeYears" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatLabelTimeYears-constant.html">kZChatLabelTimeYears</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -2617,6 +3543,18 @@ d'affordance inerte).
 </dt>
 <dd>
   Horodatage relatif — années. Porte <a href="../zcrud_chat/kZChatCountPlaceholder-constant.html">kZChatCountPlaceholder</a>.
+  
+
+</dd>
+
+          <dt id="kZChatLabelTimeYearsOne" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelTimeYearsOne-constant.html">kZChatLabelTimeYearsOne</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Forme singulière — années.
   
 
 </dd>
@@ -2698,6 +3636,116 @@ libellés</strong> : c'est le libellé qui varie, pas le verbe (invariant du por
 
 </dd>
 
+          <dt id="kZChatLabelUploading" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelUploading-constant.html">kZChatLabelUploading</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Annonce « un téléversement est en cours ».
+  
+
+</dd>
+
+          <dt id="kZChatLabelVoiceSession" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelVoiceSession-constant.html">kZChatLabelVoiceSession</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Étiquette sémantique du <strong>mode vocal continu</strong>, au repos.
+  
+
+</dd>
+
+          <dt id="kZChatLabelVoiceSpeaking" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelVoiceSpeaking-constant.html">kZChatLabelVoiceSpeaking</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Phase « la réponse est lue à voix haute ».
+  
+
+</dd>
+
+          <dt id="kZChatLabelVoiceSubmitting" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelVoiceSubmitting-constant.html">kZChatLabelVoiceSubmitting</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Phase « la transcription part dans le tour ».
+  
+
+</dd>
+
+          <dt id="kZChatLabelWorkStepActive" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelWorkStepActive-constant.html">kZChatLabelWorkStepActive</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  État « en cours » d'une étape de travail.
+  
+
+</dd>
+
+          <dt id="kZChatLabelWorkStepDone" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelWorkStepDone-constant.html">kZChatLabelWorkStepDone</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  État « terminée » d'une étape de travail.
+  
+
+</dd>
+
+          <dt id="kZChatLabelWorkStepPending" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelWorkStepPending-constant.html">kZChatLabelWorkStepPending</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  État « à venir » d'une étape de travail.
+  
+
+</dd>
+
+          <dt id="kZChatLabelWorkSteps" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatLabelWorkSteps-constant.html">kZChatLabelWorkSteps</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Titre de la liste des étapes de travail d'un tour, et libellé du bouton qui
+la replie ou la déplie.
+  
+
+</dd>
+
+          <dt id="kZChatMenuMaxWidth" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatMenuMaxWidth-constant.html">kZChatMenuMaxWidth</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Largeur maximale d'une surface de menu, pour qu'un libellé long replie
+au lieu de déborder l'écran.
+  
+
+</dd>
+
           <dt id="kZChatMinTapTarget" class="constant">
     <span class="name "><a href="../zcrud_chat/kZChatMinTapTarget-constant.html">kZChatMinTapTarget</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
@@ -2733,6 +3781,43 @@ réponse.
 </dt>
 <dd>
   Borne haute absolue de la hauteur repliée d'une réponse, en dp.
+  
+
+</dd>
+
+          <dt id="kZChatObscuredPreviewSigma" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatObscuredPreviewSigma-constant.html">kZChatObscuredPreviewSigma</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  
+
+</dt>
+<dd>
+  Intensité de flou de référence de <a href="../zcrud_chat/ZChatObscuredPreview-class.html">ZChatObscuredPreview</a>, en pixels
+logiques.
+  
+
+</dd>
+
+          <dt id="kZChatOwnedControllerAssertMessage" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatOwnedControllerAssertMessage-constant.html">kZChatOwnedControllerAssertMessage</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Un écran assemblé possède son contrôleur, ou en reçoit un.
+  
+
+</dd>
+
+          <dt id="kZChatPickRejections" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatPickRejections-constant.html">kZChatPickRejections</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Les motifs qu'un <code>ZChatAttachmentPicker</code> peut légitimement rendre.
   
 
 </dd>
@@ -2817,6 +3902,18 @@ réponse.
 </dt>
 <dd>
   Nom du seam de <strong>coquille</strong> — idem.
+  
+
+</dd>
+
+          <dt id="kZChatSeamThinkingSlot" class="constant">
+    <span class="name "><a href="../zcrud_chat/kZChatSeamThinkingSlot-constant.html">kZChatSeamThinkingSlot</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Nom du seam de <strong>réflexion par message</strong> — idem.
   
 
 </dd>
@@ -3105,6 +4202,19 @@ biais, budget, raisonnement) — les entrées d'hôte sans
     <section class="summary offset-anchor" id="functions">
       <h2>Functions</h2>
       <dl class="callables">
+          <dt id="zChatAcceptPastedImage" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatAcceptPastedImage.html">zChatAcceptPastedImage</a></span><span class="signature">(<wbr>{<span class="parameter" id="zChatAcceptPastedImage-param-port"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatComposerPastePort-class.html">ZChatComposerPastePort</a></span> <span class="parameter-name">port</span>, </span><span class="parameter" id="zChatAcceptPastedImage-param-attachments"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentController-class.html">ZChatAttachmentController</a>?</span> <span class="parameter-name">attachments</span>, </span><span class="parameter" id="zChatAcceptPastedImage-param-onPasted"><span class="type-annotation">void</span> <span class="parameter-name">onPasted</span>(<span class="parameter" id="param-pasted"><span class="type-annotation"><a href="../zcrud_chat/ZPendingAttachment-class.html">ZPendingAttachment</a></span> <span class="parameter-name">pasted</span></span>)?</span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZPendingAttachment-class.html">ZPendingAttachment</a>?</span>&gt;</span></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Reçoit ce que <code>port</code> rend et le <strong>transmet</strong>.
+  
+
+</dd>
+
           <dt id="zChatApplyArtifactRoute" class="callable">
   <span class="name"><a href="../zcrud_chat/zChatApplyArtifactRoute.html">zChatApplyArtifactRoute</a></span><span class="signature">(<wbr>{<span class="parameter" id="zChatApplyArtifactRoute-param-router"><span>required</span> <span class="type-annotation">ZChatRouter?</span> <span class="parameter-name">router</span>, </span><span class="parameter" id="zChatApplyArtifactRoute-param-gate"><span>required</span> <span class="type-annotation">ZChatRouteGate</span> <span class="parameter-name">gate</span>, </span><span class="parameter" id="zChatApplyArtifactRoute-param-request"><span>required</span> <span class="type-annotation">ZChatArtifactGenerationRequest</span> <span class="parameter-name">request</span>, </span><span class="parameter" id="zChatApplyArtifactRoute-param-override"><span class="type-annotation">ZChatModelRef?</span> <span class="parameter-name">override</span></span>})
     <span class="returntype parameter">&#8594; ZResult<span class="signature">&lt;<wbr><span class="type-parameter">ZChatArtifactGenerationRequest</span>&gt;</span></span>
@@ -3197,6 +4307,19 @@ clé de l'artefact.
 <dd>
   Condition « visible seulement si l'artefact est PRÉSENT » — celle de
 <a href="../zcrud_chat/ZChatArtifactAction/ZChatArtifactAction.open.html">ZChatArtifactAction.open</a>, <code>.regenerate</code>, <code>.edit</code> et <code>.delete</code>.
+  
+
+</dd>
+
+          <dt id="zChatBlockGap" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatBlockGap.html">zChatBlockGap</a></span><span class="signature">(<wbr><span class="parameter" id="zChatBlockGap-param-theme"><span class="type-annotation">ZcrudTheme</span> <span class="parameter-name">theme</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Interligne entre deux blocs consécutifs d'un même message.
   
 
 </dd>
@@ -3311,6 +4434,21 @@ le callback est fourni.
 
 </dd>
 
+          <dt id="zChatFlattenMarkdown" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatFlattenMarkdown.html">zChatFlattenMarkdown</a></span><span class="signature">(<wbr><span class="parameter" id="zChatFlattenMarkdown-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Retire d'un texte les marques Markdown les plus courantes — titres,
+emphase, code, citations de bloc, liens et images — pour un affichage en
+texte seul, borné en lignes.
+  
+
+</dd>
+
           <dt id="zChatHighlightRanges" class="callable">
   <span class="name"><a href="../zcrud_chat/zChatHighlightRanges.html">zChatHighlightRanges</a></span><span class="signature">(<wbr><span class="parameter" id="zChatHighlightRanges-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="zChatHighlightRanges-param-term"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">term</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatHighlightRange-class.html">ZChatHighlightRange</a></span>&gt;</span></span>
@@ -3352,7 +4490,7 @@ chevauchement, dans l'ordre.
 </dd>
 
           <dt id="zChatNotebookArtifactsSlot" class="callable">
-  <span class="name"><a href="../zcrud_chat/zChatNotebookArtifactsSlot.html">zChatNotebookArtifactsSlot</a></span><span class="signature">(<wbr>{<span class="parameter" id="zChatNotebookArtifactsSlot-param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookController-class.html">ZChatNotebookController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-resolvers"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactResolvers-class.html">ZChatArtifactResolvers</a></span> <span class="parameter-name">resolvers</span> = <span class="default-value">ZChatArtifactResolvers.none</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-host"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">host</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-skin"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookSkin-class.html">ZChatNotebookSkin</a>?</span> <span class="parameter-name">skin</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-confirm"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactConfirm.html">ZChatArtifactConfirm</a>?</span> <span class="parameter-name">confirm</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-menuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-menuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">menuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span></span>})
+  <span class="name"><a href="../zcrud_chat/zChatNotebookArtifactsSlot.html">zChatNotebookArtifactsSlot</a></span><span class="signature">(<wbr>{<span class="parameter" id="zChatNotebookArtifactsSlot-param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookController-class.html">ZChatNotebookController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-resolvers"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactResolvers-class.html">ZChatArtifactResolvers</a></span> <span class="parameter-name">resolvers</span> = <span class="default-value">ZChatArtifactResolvers.none</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-host"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">host</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-skin"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookSkin-class.html">ZChatNotebookSkin</a>?</span> <span class="parameter-name">skin</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-confirm"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactConfirm.html">ZChatArtifactConfirm</a>?</span> <span class="parameter-name">confirm</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-menuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-menuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">menuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span>, </span><span class="parameter" id="zChatNotebookArtifactsSlot-param-menuAnchor"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span> <span class="parameter-name">menuAnchor</span> = <span class="default-value">ZChatArtifactMenuAnchor.adaptive</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a></span>
   </span>
   
@@ -3395,6 +4533,32 @@ reste ainsi parcourable sur tout écran.
 
 </dd>
 
+          <dt id="zChatPickRejectionOf" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatPickRejectionOf.html">zChatPickRejectionOf</a></span><span class="signature">(<wbr><span class="parameter" id="zChatPickRejectionOf-param-failure"><span class="type-annotation">ZFailure</span> <span class="parameter-name">failure</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Le motif de sélection porté par <code>failure</code>, ou le repli.
+  
+
+</dd>
+
+          <dt id="zChatPluralCategory" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatPluralCategory.html">zChatPluralCategory</a></span><span class="signature">(<wbr><span class="parameter" id="zChatPluralCategory-param-locale"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Locale-class.html">Locale</a>?</span> <span class="parameter-name">locale</span>, </span><span class="parameter" id="zChatPluralCategory-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Catégorie de pluriel de <code>count</code> pour <code>locale</code>.
+  
+
+</dd>
+
           <dt id="zChatPrecedingRequestTopic" class="callable">
   <span class="name"><a href="../zcrud_chat/zChatPrecedingRequestTopic.html">zChatPrecedingRequestTopic</a></span><span class="signature">(<wbr><span class="parameter" id="zChatPrecedingRequestTopic-param-message"><span class="type-annotation">ZChatMessage</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="zChatPrecedingRequestTopic-param-request"><span class="type-annotation">ZChatMessage?</span> <span class="parameter-name">request</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
@@ -3409,6 +4573,19 @@ reste ainsi parcourable sur tout écran.
 
 </dd>
 
+          <dt id="zChatProjectWorkSteps" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatProjectWorkSteps.html">zChatProjectWorkSteps</a></span><span class="signature">(<wbr><span class="parameter" id="zChatProjectWorkSteps-param-notices"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZChatStatusNotice</span>&gt;</span></span> <span class="parameter-name">notices</span>, {</span><span class="parameter" id="zChatProjectWorkSteps-param-settled"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">settled</span>, </span><span class="parameter" id="zChatProjectWorkSteps-param-labelOf"><span class="type-annotation"><a href="../zcrud_chat/ZChatWorkStepLabel.html">ZChatWorkStepLabel</a>?</span> <span class="parameter-name">labelOf</span>, </span><span class="parameter" id="zChatProjectWorkSteps-param-announced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatWorkStep-class.html">ZChatWorkStep</a></span>&gt;</span></span> <span class="parameter-name">announced</span> = <span class="default-value">const &lt;ZChatWorkStep&gt;[]</span>, </span><span class="parameter" id="zChatProjectWorkSteps-param-completeAnnounced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">completeAnnounced</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatWorkStep-class.html">ZChatWorkStep</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Projette les avis d'un tour en étapes de travail.
+  
+
+</dd>
+
           <dt id="zChatReferenceTimestamp" class="callable">
   <span class="name"><a href="../zcrud_chat/zChatReferenceTimestamp.html">zChatReferenceTimestamp</a></span><span class="signature">(<wbr><span class="parameter" id="zChatReferenceTimestamp-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">value</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -3419,6 +4596,20 @@ reste ainsi parcourable sur tout écran.
 <dd>
   Rendu de <strong>référence</strong> d'un horodatage : jour, mois, année, puis heures,
 minutes et secondes sur deux chiffres.
+  
+
+</dd>
+
+          <dt id="zChatReplaceComposerRange" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatReplaceComposerRange.html">zChatReplaceComposerRange</a></span><span class="signature">(<wbr><span class="parameter" id="zChatReplaceComposerRange-param-composer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/TextEditingController-class.html">TextEditingController</a></span> <span class="parameter-name">composer</span>, {</span><span class="parameter" id="zChatReplaceComposerRange-param-start"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">start</span>, </span><span class="parameter" id="zChatReplaceComposerRange-param-end"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">end</span>, </span><span class="parameter" id="zChatReplaceComposerRange-param-text"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Remplace <code>[start, end)</code> de la saisie par <code>text</code>, et pose le curseur juste
+après l'insertion.
   
 
 </dd>
@@ -3517,6 +4708,20 @@ un import <code>foundation</code> de plus chez le consommateur.
 
 </dd>
 
+          <dt id="zChatStreamingMessageId" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatStreamingMessageId.html">zChatStreamingMessageId</a></span><span class="signature">(<wbr><span class="parameter" id="zChatStreamingMessageId-param-requestId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">requestId</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Identité de la réponse en cours, distincte de celle du message utilisateur
+(qui porte <code>requestId</code>).
+  
+
+</dd>
+
           <dt id="zChatTaskKeyOf" class="callable">
   <span class="name"><a href="../zcrud_chat/zChatTaskKeyOf.html">zChatTaskKeyOf</a></span><span class="signature">(<wbr><span class="parameter" id="zChatTaskKeyOf-param-request"><span class="type-annotation">ZChatGenerationRequest</span> <span class="parameter-name">request</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -3526,6 +4731,33 @@ un import <code>foundation</code> de plus chez le consommateur.
 </dt>
 <dd>
   Clé de tâche d'une requête de conversation : le <code>kind</code> de son style.
+  
+
+</dd>
+
+          <dt id="zChatThreadSlots" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatThreadSlots.html">zChatThreadSlots</a></span><span class="signature">(<wbr>{<span class="parameter" id="zChatThreadSlots-param-messages"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZChatMessage</span>&gt;</span></span> <span class="parameter-name">messages</span>, </span><span class="parameter" id="zChatThreadSlots-param-activeRequestIds"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">activeRequestIds</span>, </span><span class="parameter" id="zChatThreadSlots-param-streamAnchors"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">streamAnchors</span> = <span class="default-value">const &lt;String, int&gt;{}</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatShellSlot-class.html">ZChatShellSlot</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Fil d'affichage : messages établis, tours ancrés insérés à leur index,
+tours sans ancre après le dernier message.
+  
+
+</dd>
+
+          <dt id="zChatTileElevationShadows" class="callable">
+  <span class="name"><a href="../zcrud_chat/zChatTileElevationShadows.html">zChatTileElevationShadows</a></span><span class="signature">(<wbr><span class="parameter" id="zChatTileElevationShadows-param-elevation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">elevation</span>, </span><span class="parameter" id="zChatTileElevationShadows-param-color"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">color</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/painting/BoxShadow-class.html">BoxShadow</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Les ombres d'une carte de tuile à <code>elevation</code> dp, teintées de <code>color</code>.
   
 
 </dd>
@@ -3832,6 +5064,20 @@ même lecture deux fois.
   </dd>
 
           
+  <dt id="ZChatAttachmentScanCallback" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatAttachmentScanCallback.html">ZChatAttachmentScanCallback</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-attachment"><span class="type-annotation"><a href="../zcrud_chat/ZPendingAttachment-class.html">ZPendingAttachment</a></span> <span class="parameter-name">attachment</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Le geste de <strong>relecture de texte</strong> offert sur une vignette.
+    
+
+  </dd>
+
+          
   <dt id="ZChatAttachmentThumbnailBuilder" class="callable">
     <span class="name"><a href="../zcrud_chat/ZChatAttachmentThumbnailBuilder.html">ZChatAttachmentThumbnailBuilder</a></span><span class="signature">
       <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>? Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-attachment"><span class="type-annotation"><a href="../zcrud_chat/ZPendingAttachment-class.html">ZPendingAttachment</a></span> <span class="parameter-name">attachment</span></span>)</span></span>
@@ -3841,6 +5087,77 @@ même lecture deux fois.
   </dt>
   <dd>
     Construit l'aperçu d'une pièce jointe — couture d'hôte.
+    
+
+  </dd>
+
+          
+  <dt id="ZChatCitationTap" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-message"><span class="type-annotation">ZChatMessage</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Rappel d'un renvoi <code>[n]</code> qui nomme le message tapé.
+    
+
+  </dd>
+
+          
+  <dt id="ZChatComposerAffordanceItemBuilder" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatComposerAffordanceItemBuilder.html">ZChatComposerAffordanceItemBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>? Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-entry"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerAffordanceEntry-class.html">ZChatComposerAffordanceEntry</a></span> <span class="parameter-name">entry</span>, </span><span class="parameter" id="param-isSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isSelected</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Rendu d'hôte d'une ligne. Rendre <code>null</code> rend la ligne par défaut.
+    
+
+  </dd>
+
+          
+  <dt id="ZChatComposerCounterBuilder" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatComposerCounterBuilder.html">ZChatComposerCounterBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>? Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-measurement"><span class="type-annotation">ZChatTextMeasurement</span> <span class="parameter-name">measurement</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Rendu d'hôte d'une mesure. Rendre <code>null</code> signifie « rien à montrer »
+(invariant AD-4).
+    
+
+  </dd>
+
+          
+  <dt id="ZChatComposerDropWrap" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatComposerDropWrap.html">ZChatComposerDropWrap</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-handle"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerDropHandle-class.html">ZChatComposerDropHandle</a></span> <span class="parameter-name">handle</span>, </span><span class="parameter" id="param-child"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Le créneau enveloppant : l'hôte y monte le widget de son greffon.
+    
+
+  </dd>
+
+          
+  <dt id="ZChatComposerFilesCallback" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatComposerFilesCallback.html">ZChatComposerFilesCallback</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-files"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZPendingAttachment-class.html">ZPendingAttachment</a></span>&gt;</span></span> <span class="parameter-name">files</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Ce que l'hôte reçoit quand des fichiers sont déposés.
     
 
   </dd>
@@ -4057,6 +5374,21 @@ repliement : on ne replie pas ce qu'on ne montre pas).
   </dt>
   <dd>
     Extrait la clé de groupe opaque d'une conversation.
+    
+
+  </dd>
+
+          
+  <dt id="ZChatItemFrameBuilder" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatItemFrameBuilder.html">ZChatItemFrameBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-message"><span class="type-annotation">ZChatMessage?</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-tile"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">tile</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Enveloppe une tuile de la liste par défaut. <code>message</code> est <code>null</code> pour
+un tour encore en vol.
     
 
   </dd>
@@ -4355,6 +5687,21 @@ UUID v4).
   </dd>
 
           
+  <dt id="ZChatToolChipBadgeBuilder" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatToolChipBadgeBuilder.html">ZChatToolChipBadgeBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>? Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-resolved"><span class="type-annotation">ZChatToolResolvedEntry</span> <span class="parameter-name">resolved</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Rend le badge d'une puce d'outil à partir de l'<strong>entrée résolue</strong> — la
+donnée que le geste de la puce écrit, jamais un champ voisin.
+    
+
+  </dd>
+
+          
   <dt id="ZChatToolTokenResolver" class="callable">
     <span class="name"><a href="../zcrud_chat/ZChatToolTokenResolver.html">ZChatToolTokenResolver</a></span><span class="signature">
       <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>? Function<span class="signature">(<span class="parameter" id="param-token"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">token</span></span>)</span></span>
@@ -4399,6 +5746,22 @@ précédent. N'est jamais appelé pour le premier instantané.
 
   </dd>
 
+          
+  <dt id="ZChatWorkStepLabel" class="callable">
+    <span class="name"><a href="../zcrud_chat/ZChatWorkStepLabel.html">ZChatWorkStepLabel</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>? Function<span class="signature">(<span class="parameter" id="param-notice"><span class="type-annotation">ZChatStatusNotice</span> <span class="parameter-name">notice</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Donne le libellé d'un avis, ou <code>null</code> pour le texte de l'avis lui-même
+(sa précision, sinon sa phase). Rendre <code>''</code> <strong>écarte</strong> l'avis : c'est la
+place d'un filtre sur les valeurs internes d'un serveur.
+    
+
+  </dd>
+
       </dl>
     </section>
 
@@ -4429,7 +5792,7 @@ précédent. N'est jamais appelé pour le premier instantané.
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

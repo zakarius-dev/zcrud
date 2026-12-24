@@ -109,10 +109,19 @@ and</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
+  if (_usesCardLayout) return _ZEmptyStateCard(state: this);
+  final ZEmptyStateStyle style = ZEmptyStateStyle.resolve(context);
   return _ZStateScaffold(
     icon: icon,
-    iconColor: Theme.of(context).colorScheme.onSurfaceVariant,
+    illustration: illustration,
+    iconSize: iconSize ?? style.iconSize,
+    iconColor: style.iconColor,
     title: title,
+    titleStyle: style.titleStyle,
+    messageStyle: style.messageStyle,
+    spacing: compact ? style.spacing &#47; 2 : style.spacing,
+    titleGap: compact ? _kStateTitleGap &#47; 2 : _kStateTitleGap,
+    padding: compact ? _kStatePadding &#47; 2 : _kStatePadding,
     message: message,
     semanticLabel: title == null ? message : &#39;$title. $message&#39;,
     actionLabel: actionLabel,
@@ -146,7 +155,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

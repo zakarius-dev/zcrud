@@ -60,6 +60,8 @@
 <li><span class="parameter" id="copyWith-param-cursor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">cursor</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-answers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">answers</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-result"><span class="type-annotation">ZStudySessionResult?</span> <span class="parameter-name">result</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-answersByIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>, <span class="type-parameter"><a href="../../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>&gt;</span>?</span> <span class="parameter-name">answersByIndex</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-marked"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">marked</span>, </span></li>
 </ol>})
 
       
@@ -82,6 +84,8 @@ soumission, et ne revient jamais à un état sans score.</p>
   int? cursor,
   List&lt;int&gt;? answers,
   ZStudySessionResult? result,
+  Map&lt;int, ZExamAnswer&gt;? answersByIndex,
+  Set&lt;int&gt;? marked,
 }) =&gt;
     ZWhiteExamState(
       phase: phase ?? this.phase,
@@ -89,6 +93,8 @@ soumission, et ne revient jamais à un état sans score.</p>
       cursor: cursor ?? this.cursor,
       answers: answers ?? this.answers,
       result: result ?? this.result,
+      answersByIndex: answersByIndex ?? this.answersByIndex,
+      marked: marked ?? this.marked,
     );</code></pre>
 </section>
 
@@ -117,7 +123,7 @@ soumission, et ne revient jamais à un état sans score.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -58,6 +58,7 @@
 <li><span class="parameter" id="param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span></li>
 <li><span class="parameter" id="param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">colorKey</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
 <li><span class="parameter" id="param-parentId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">parentId</span>, </span></li>
+<li><span class="parameter" id="param-subjectId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">subjectId</span>, </span></li>
 <li><span class="parameter" id="param-ownerId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">ownerId</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
 <li><span class="parameter" id="param-archivedAt"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">archivedAt</span>, </span></li>
 <li><span class="parameter" id="param-createdAt"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">createdAt</span>, </span></li>
@@ -67,6 +68,9 @@
 <li><span class="parameter" id="param-canBeJoinedWithLink"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">canBeJoinedWithLink</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-coWorkersCanInviteOthers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">coWorkersCanInviteOthers</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-shareId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">shareId</span>, </span></li>
+<li><span class="parameter" id="param-ownerRef"><span class="type-annotation"><a href="../../zcrud_study_kernel/ZStudyRef-class.html">ZStudyRef</a>?</span> <span class="parameter-name">ownerRef</span>, </span></li>
+<li><span class="parameter" id="param-primaryScopeRef"><span class="type-annotation"><a href="../../zcrud_study_kernel/ZStudyRef-class.html">ZStudyRef</a>?</span> <span class="parameter-name">primaryScopeRef</span>, </span></li>
+<li><span class="parameter" id="param-bindings"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_study_kernel/ZStudyBinding-class.html">ZStudyBinding</a></span>&gt;</span></span> <span class="parameter-name">bindings</span> = <span class="default-value">const &lt;ZStudyBinding&gt;[]</span>, </span></li>
 <li><span class="parameter" id="param-extension"><span class="type-annotation">ZExtension?</span> <span class="parameter-name">extension</span>, </span></li>
 <li><span class="parameter" id="param-extra"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">extra</span> = <span class="default-value">const &lt;String, dynamic&gt;{}</span>, </span></li>
 </ol>})
@@ -85,6 +89,7 @@
   required this.title,
   this.colorKey = &#39;&#39;,
   this.parentId,
+  this.subjectId,
   this.ownerId = &#39;&#39;,
   this.archivedAt,
   this.createdAt,
@@ -94,6 +99,9 @@
   this.canBeJoinedWithLink = false,
   this.coWorkersCanInviteOthers = false,
   this.shareId,
+  this.ownerRef,
+  this.primaryScopeRef,
+  this.bindings = const &lt;ZStudyBinding&gt;[],
   this.extension,
   Map&lt;String, dynamic&gt; extra = const &lt;String, dynamic&gt;{},
   &#47;&#47; Un paramètre nommé ne peut pas être privé en Dart, mais le slot brut
@@ -127,7 +135,7 @@
 <footer>
   <span class="no-break">
     zcrud_study_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

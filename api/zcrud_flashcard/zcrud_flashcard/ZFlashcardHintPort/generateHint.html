@@ -67,6 +67,8 @@
 <p>Appelé uniquement après épuisement de l'indice stocké
 (<code>ZFlashcard.hint</code>). Le résultat est éphémère : jamais persisté sur la
 carte.</p>
+<p>Sans implémentation de ce port, l'indice stocké reste servi ; seule la
+génération des indices suivants est perdue.</p>
 <p><code>Left</code> en cas d'échec (quota, réseau) : le consommateur affiche un
 message localisé, sans exception (invariant AD-10), et n'incrémente
 pas le compteur d'indices.</p>
@@ -104,7 +106,7 @@ pas le compteur d'indices.</p>
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -60,7 +60,7 @@ soft-delete/restore, comptage, décodage défensif ;</li>
 <li>les <strong>deux stores offline-first</strong> — <a href="zcrud_firestore/HiveZLocalStore-class.html">HiveZLocalStore</a> (local, source de
 vérité) et <a href="zcrud_firestore/FirestoreZRemoteStore-class.html">FirestoreZRemoteStore</a> (distant, fire-and-forget) — et les
 <strong>dépôts composites</strong> qui les fusionnent avec un merge Last-Write-Wins
-(<a href="zcrud_firestore/ZOfflineFirstRepository-class.html">ZOfflineFirstRepository</a>/<a href="zcrud_firestore/ZOfflineFirstBoxRepository-class.html">ZOfflineFirstBoxRepository</a>) ;</li>
+(<code>ZOfflineFirstRepository</code>/<code>ZOfflineFirstBoxRepository</code>) ;</li>
 <li>un <strong>résolveur de chemins</strong> bi-topologie et des <strong>fabriques</strong> prêtes à
 l'emploi pour les topologies imbriquée et utilisateur-scopée ;</li>
 <li>un <strong>exécuteur de cascade</strong> borné à 450 écritures/lot pour le soft-delete
@@ -74,8 +74,8 @@ corpus, fabrique d'orchestrateur de synchronisation.</li>
 implémentez directement les ports <code>ZRepository&lt;T&gt;</code>/<code>ZLocalStore&lt;T&gt;</code>/
 <code>ZRemoteStore&lt;T&gt;</code> de <code>zcrud_core</code> pour votre backend.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -100,7 +100,7 @@ final repo = FirebaseZRepositoryImpl&lt;Note&gt;(
 ne quittent jamais ce paquet. Un consommateur qui n'importe pas
 <code>zcrud_firestore</code> ne tire ni <code>cloud_firestore</code> ni <code>hive</code>.</li>
 <li><strong>Offline-first, local source de vérité (invariant <a href="../../docs/site/concepts/invariants.md#ad-9">AD-9</a>)</strong> —
-<a href="zcrud_firestore/ZOfflineFirstRepository-class.html">ZOfflineFirstRepository</a>/<a href="zcrud_firestore/ZOfflineFirstBoxRepository-class.html">ZOfflineFirstBoxRepository</a> composent un
+<code>ZOfflineFirstRepository</code>/<code>ZOfflineFirstBoxRepository</code> composent un
 <code>ZLocalStore</code> autoritaire et un <code>ZRemoteStore</code> best-effort : une écriture
 hors-ligne réussit toujours localement (<code>Right</code>), le push distant est
 fire-and-forget, et le merge suit Last-Write-Wins sur <code>updatedAt</code>.</li>
@@ -184,7 +184,7 @@ l'intégration d'une collection préexistante.</li>
 <p>Le drapeau de soft-delete <code>is_deleted</code> peut être lu selon deux sémantiques,
 opt-in au constructeur de <a href="zcrud_firestore/FirebaseZRepositoryImpl-class.html">FirebaseZRepositoryImpl</a> via <code>deletionSemantics</code> :</p>
 <ul>
-<li><strong><a href="zcrud_firestore/ZDeletionSemantics.html">ZDeletionSemantics.strict</a></strong> (défaut, comportement historique
+<li><strong><code>ZDeletionSemantics.strict</code></strong> (défaut, comportement historique
 inchangé) — le filtre serveur <code>where('is_deleted', isEqualTo: false)</code>
 exige la présence du champ. Un document sans <code>is_deleted</code> est exclu de
 <strong>tous</strong> les chemins de lecture. Cette sémantique suppose une collection
@@ -192,7 +192,7 @@ gérée <strong>exclusivement</strong> par zcrud (précondition « collection
 zcrud-native ») : brancher l'adaptateur sur une collection préexistante
 impose un backfill (<code>id</code> de corps + <code>is_deleted:false</code> sur chaque
 document).</li>
-<li><strong><a href="zcrud_firestore/ZDeletionSemantics.html">ZDeletionSemantics.absentMeansAlive</a></strong> (opt-in, zéro migration de
+<li><strong><code>ZDeletionSemantics.absentMeansAlive</code></strong> (opt-in, zéro migration de
 données) — un document sans <code>is_deleted</code> est considéré <strong>non supprimé</strong>
 (le sens métier legacy : absent = vivant). Le coût est un filtrage
 <strong>client</strong> plutôt que serveur (Firestore ne sait pas exprimer
@@ -207,7 +207,7 @@ mode uniquement, une clé de soft-delete legacy supplémentaire (ex.
 </ul>
 <p>Dans les <strong>deux</strong> sémantiques, <code>ZDataRequest.deletedScope</code>
 (<code>ZDeletedScope.aliveOnly</code> / <code>includeDeleted</code> / <code>deletedOnly</code>, défini dans
-<code>zcrud_core</code>) est honoré sur <code>getAll</code>/<code>watch</code>/<a href="https://pub.dev/documentation/cloud_firestore_platform_interface/8.0.5/cloud_firestore_platform_interface/count-class.html">count</a> de
+<code>zcrud_core</code>) est honoré sur <code>getAll</code>/<code>watch</code>/<a href="https://pub.dev/documentation/cloud_firestore_platform_interface/8.3.0/cloud_firestore_platform_interface/count-class.html">count</a> de
 <a href="zcrud_firestore/FirebaseZRepositoryImpl-class.html">FirebaseZRepositoryImpl</a> : clauses <code>where</code> en mode <code>strict</code>, filtrage
 client en mode <code>absentMeansAlive</code> (<code>deletedOnly</code> y inclut alors les
 documents dont <code>legacyDeletedKey == true</code>).</p>
@@ -290,7 +290,7 @@ migration, elle produit un rapport auditable.</li>
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -58,6 +58,8 @@
 <span class="name ">run</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="run-param-request"><span class="type-annotation"><a href="../../zcrud_chat_kernel/ZChatArtifactGenerationRequest-class.html">ZChatArtifactGenerationRequest</a></span> <span class="parameter-name">request</span>, {</span></li>
 <li><span class="parameter" id="run-param-token"><span>required</span> <span class="type-annotation"><a href="../../zcrud_chat_kernel/ZChatRequestToken-class.html">ZChatRequestToken</a></span> <span class="parameter-name">token</span>, </span></li>
 <li><span class="parameter" id="run-param-mark"><span>required</span> <span class="type-annotation"><a href="../../zcrud_chat_kernel/ZChatArtifactOccupancyMarker.html">ZChatArtifactOccupancyMarker</a></span> <span class="parameter-name">mark</span>, </span></li>
+<li><span class="parameter" id="run-param-record"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">record</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-content"><span class="type-annotation"><a href="../../zcrud_chat_kernel/ZChatArtifactContent-class.html">ZChatArtifactContent</a></span> <span class="parameter-name">content</span></span></li>
+</ol>)?, </span></li>
 </ol>})
 
       
@@ -77,21 +79,37 @@ pour l'ordre garanti et les échecs rendus.</p>
   ZChatArtifactGenerationRequest request, {
   required ZChatRequestToken token,
   required ZChatArtifactOccupancyMarker mark,
-}) =&gt; zChatRunArtifactGeneration&lt;ZChatArtifactContent&gt;(
-  messageId: request.messageId,
-  artifactKey: request.artifactKey,
-  notes: request.notes,
-  subject: request.subject,
-  subjectRequired: request.subjectRequired,
-  mark: mark,
-  generate: () =&gt; port.generate(request, token: token),
-  isEmpty: (ZChatArtifactContent c) =&gt; c.isEmpty,
-  write: (ZChatArtifactContent c) =&gt; store.write(
-    messageId: request.messageId,
+  Future&lt;ZResult&lt;Unit&gt;&gt; Function(ZChatArtifactContent content)? record,
+}) {
+  final String anchor = request.anchorId;
+  if (anchor.isEmpty) {
+    return Future&lt;ZResult&lt;ZChatArtifactContent&gt;&gt;.value(
+      Left&lt;ZFailure, ZChatArtifactContent&gt;(
+        ZChatArtifactEmptyInputFailure(
+          messageId: request.messageId,
+          artifactKey: request.artifactKey,
+        ),
+      ),
+    );
+  }
+  return zChatRunArtifactGeneration&lt;ZChatArtifactContent&gt;(
+    messageId: anchor,
     artifactKey: request.artifactKey,
-    content: c.data,
-  ),
-);</code></pre>
+    notes: request.notes,
+    subject: request.subject,
+    subjectRequired: request.subjectRequired,
+    allowEmptyNotes: request.allowEmptyNotes,
+    mark: mark,
+    generate: () =&gt; port.generate(request, token: token),
+    isEmpty: (ZChatArtifactContent c) =&gt; c.isEmpty,
+    write: record ??
+        (ZChatArtifactContent c) =&gt; store.write(
+          messageId: anchor,
+          artifactKey: request.artifactKey,
+          content: c.data,
+        ),
+  );
+}</code></pre>
 </section>
 
 
@@ -119,7 +137,7 @@ pour l'ordre garanti et les échecs rendus.</p>
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the ZSessionProgressStyle enum from the zcrud_study library, for the Dart programming language.">
+  <title>ZSessionProgressStyle enum - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study.dart</a></li>
+    <li class="self-crumb">ZSessionProgressStyle enum</li>
+  </ol>
+  <div class="self-name">ZSessionProgressStyle</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_study&#47;zcrud_study-library-sidebar.html"
+    data-below-sidebar="zcrud_study&#47;ZSessionProgressStyle-enum-sidebar.html">
+    <div>
+
+      <h1>
+        <span class="kind-enum">ZSessionProgressStyle</span>
+        enum 
+ 
+
+      </h1>
+    </div>
+
+    
+<section class="desc markdown">
+  <p>Style de rendu de la progression — un enum, jamais un booléen.</p>
+<p>Un <code>bool isBatch</code> fermerait l'extension (une troisième variante n'aurait
+aucune place) et forcerait chaque appelant à retraduire la bascule.</p>
+</section>
+
+
+      <section>
+        <dl class="dl-horizontal">
+          
+  <dt>Inheritance</dt>
+  <dd>
+    <ul class="gt-separated dark eNum-relationships">
+      <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
+        <li><a href="https://api.flutter.dev/flutter/dart-core/Enum-class.html">Enum</a></li>
+      <li>ZSessionProgressStyle</li>
+    </ul>
+  </dd>
+
+          
+          
+          
+  <dt>Available extensions</dt>
+  <dd><ul class="comma-separated clazz-relationships">
+      <li><a href="https://api.flutter.dev/flutter/dart-core/EnumName.html">EnumName</a></li>
+  </ul></dd>
+          
+
+
+        </dl>
+      </section>
+
+      <section class="summary offset-anchor" id="values">
+        <h2>Values</h2>
+        <dl class="properties">
+            <dt id="dots" class="constant">
+    <span class="name ">dots</span>
+  <span class="signature">&#8594; const <a href="../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
+  
+
+</dt>
+<dd>
+  <p>Points colorés par qualité — un point par carte. Lisible tant que la
+file tient à l'écran : le mode « lot N ».</p>
+  
+
+</dd>
+
+            <dt id="segmentedBar" class="constant">
+    <span class="name ">segmentedBar</span>
+  <span class="signature">&#8594; const <a href="../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
+  
+
+</dt>
+<dd>
+  <p>Barre segmentée — segments proportionnels. Le mode « complet », où N
+points deviendraient illisibles.</p>
+  
+
+</dd>
+
+            <dt id="segmentedMarker" class="constant">
+    <span class="name ">segmentedMarker</span>
+  <span class="signature">&#8594; const <a href="../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
+  
+
+</dt>
+<dd>
+  <p>Barre segmentée <strong>à marqueur</strong> — segments détachés, tous pleinement
+arrondis, surmontés d'un repère triangulaire sur le segment courant.</p>
+<p>Ce que ce style dit de plus que <a href="../zcrud_study/ZSessionProgressStyle.html">segmentedBar</a> : <em>où</em> on en est. La barre
+segmentée signale la carte courante en l'épaississant, ce qui se perd dès
+que la file est longue (un segment 1,5 fois plus haut au milieu de
+quarante segments ne saute pas aux yeux). Le marqueur, lui, est un repère
+<strong>hors bande</strong> : il vit au-dessus de la barre, il ne dispute sa place à
+aucun segment, et il reste repérable quelle que soit la longueur de la
+file.</p>
+<p>Les segments sont <strong>détachés</strong> : chacun garde ses quatre coins arrondis,
+séparé du suivant par un intervalle. Une barre dont seules les extrémités
+sont arrondies laisse croire à une jauge continue — ici chaque segment est
+une carte, et sa forme le dit.</p>
+<p>Rien n'est codé en dur : l'épaisseur vient de
+<code>ZSessionProgressIndicator.segmentedMarkerThickness</code> (défaut :
+<code>ZcrudTheme.gapS</code>), toute la géométrie (intervalle, rayon, taille du
+marqueur) en dérive, et les couleurs viennent du seam
+<code>zResolveColorKeyOrSlot</code> — le marqueur reprend la couleur du segment
+qu'il désigne, il n'introduit aucun rôle supplémentaire.</p>
+<p><strong>RTL</strong> (invariant AD-13) : le sens de lecture est celui du
+<code>Directionality</code> ambiant. Le premier segment est à gauche en LTR, à droite
+en RTL — aucune direction n'est présumée.</p>
+<p>Contrat a11y <strong>identique aux autres styles</strong> : le nœud
+<code>ZSessionProgressIndicator.progressKey</code> porte label et <code>value</code>. Le
+marqueur ne fait que redire visuellement la position déjà annoncée : il
+suit la <strong>même</strong> source bornée que le <code>Semantics(value:)</code>, les deux ne
+peuvent donc pas désigner deux cartes différentes.</p>
+  
+
+</dd>
+
+            <dt id="linear" class="constant">
+    <span class="name ">linear</span>
+  <span class="signature">&#8594; const <a href="../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
+  
+
+</dt>
+<dd>
+  <p>Barre continue — une seule barre remplie à <code>position/total</code>, sans
+découpage par carte, pour les files longues où même une barre
+segmentée deviendrait illisible (un segment par carte sur une file de
+200 cartes produit 200 traits d'un pixel).</p>
+<p>Rien n'est codé en dur : l'épaisseur vient de
+<code>ZSessionProgressIndicator.linearThickness</code> (défaut : <code>ZcrudTheme.gapS</code>) ;
+le rayon de <code>ZcrudTheme.radiusS</code> ; les deux couleurs des seams
+<code>zResolveColorKeyOrSlot</code> (remplissage <code>'primary'</code>, piste
+<code>ZSessionProgressIndicator.pendingColorKey</code>). Le contrat a11y est
+identique aux deux autres styles : le <code>Semantics(value: 'position/total')</code>
+reste porté par <code>ZSessionProgressIndicator.progressKey</code> — la couleur
+n'est donc jamais le seul canal (invariant AD-13).</p>
+  
+
+</dd>
+
+            <dt id="pill" class="constant">
+    <span class="name ">pill</span>
+  <span class="signature">&#8594; const <a href="../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
+  
+
+</dt>
+<dd>
+  <p>Pilule compacte — la position écrite <strong>en toutes lettres</strong> (« 3/12 »)
+dans une forme de stade, sans aucun élément par carte.</p>
+<p>Le seul style dont l'information passe par du <strong>texte</strong> plutôt que par
+une géométrie : il tient dans une barre d'outils ou un en-tête où même
+une barre continue prendrait toute la largeur, et il reste lisible quel
+que soit <code>total</code> (une file de 500 cartes s'y écrit aussi bien qu'une
+file de 3).</p>
+<p>Rien n'est codé en dur : le fond et le premier plan viennent du seam
+<code>zResolveColorKeyOrSlot</code> (<code>ZSessionProgressIndicator.pillColorKey</code> et sa
+couleur <code>on*</code> associée, donc un contraste garanti — invariant AD-13), la
+forme d'un <code>StadiumBorder</code> (le rayon suit la hauteur du texte, il n'y a
+donc pas de valeur à poser), les marges internes des tokens
+d'espacement du thème.</p>
+<p>Contrat a11y <strong>identique aux trois autres styles</strong> : le nœud
+<code>ZSessionProgressIndicator.progressKey</code> porte label et <code>value</code>, et le
+texte de la pilule est retiré de l'arbre sémantique — sans quoi la même
+position serait annoncée deux fois.</p>
+  
+
+</dd>
+
+        </dl>
+      </section>
+
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="hashCode" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="index" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Enum/index.html">index</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A numeric identifier for the enumerated value.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="name" class="property">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/EnumName/name.html">name</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+      <p class="from-extension">
+        <span>Available on <a href="https://api.flutter.dev/flutter/dart-core/Enum-class.html">Enum</a>,
+        provided by the <a href="https://api.flutter.dev/flutter/dart-core/EnumName.html">EnumName</a> extension</span>
+      </p>
+  The name of the enum value.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toString" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A string representation of this object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  The equality operator.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+    
+
+  <section class="summary offset-anchor" id="constants">
+    <h2>Constants</h2>
+    <dl class="properties">
+        <dt id="values" class="constant">
+    <span class="name "><a href="../zcrud_study/ZSessionProgressStyle/values-constant.html">values</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A constant List of the values in this enum, in order of their declaration.
+  
+
+</dd>
+
+    </dl>
+  </section>
+</div><!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study</a></li>
+    <li class="self-crumb">ZSessionProgressStyle enum</li>
+</ol>
+
+  <h5>zcrud_study library</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div>
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!-- /.sidebar-offcanvas -->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

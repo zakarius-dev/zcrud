@@ -113,11 +113,7 @@ Widget build(BuildContext context) {
     &#47;&#47; La même tranche que la feuille — un état, deux surfaces.
     valueListenable: controller.settings,
     builder:
-        (
-          BuildContext context,
-          ZChatGenerationSettings settings,
-          Widget? _,
-        ) {
+        (BuildContext context, ZChatGenerationSettings settings, Widget? _) {
           final bool active =
               settings.capability(kZChatCapabilityWebSearch) ?? false;
           final String resolved = zChatLabel(
@@ -149,9 +145,7 @@ Widget build(BuildContext context) {
               if (labelVisible)
                 Text(
                   resolved,
-                  style: active
-                      ? _tinted(styles.chosen, tint)
-                      : styles.plain,
+                  style: active ? _tinted(styles.chosen, tint) : styles.plain,
                   textAlign: TextAlign.start,
                 ),
             ],
@@ -186,7 +180,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

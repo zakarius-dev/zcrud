@@ -76,8 +76,8 @@ viewer de votre choix. <strong>N'utilisez pas ce paquet</strong> si vous avez se
 besoin du dossier ou de la sélection de session — passez directement par
 <code>zcrud_study_kernel</code>.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -96,7 +96,7 @@ void main() {
 
   // État de lecture personnel : jamais colocalisé avec le document.
   final state = ZDocumentReadingState.fromMap(const &lt;String, dynamic&gt;{
-    'doc_id': document.id,
+    'doc_id': 'document-1',
     'current_page': 12,
   });
   assert(state.currentPage == 12);
@@ -262,7 +262,7 @@ compose des widgets.</li>
 <footer>
   <span class="no-break">
     zcrud_document
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

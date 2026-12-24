@@ -69,8 +69,16 @@
 <section class="desc markdown">
   <p><strong>Corps de la note — ops Delta NEUTRES</strong> (<code>List&lt;Map&lt;String, dynamic&gt;&gt;</code>),
 <strong>CANAL HORS-CODEGEN</strong>, défaut <code>[]</code>.</p>
-<p><strong>Pourquoi hors-codegen</strong> : le générateur ne supporte <strong>aucun type <code>Map</code></strong>
-(<code>_classify</code> : <code>List&lt;T&gt;</code> récurse sur <code>T</code>, et <code>Map</code> n'a **aucune branche<code>) ⇒ annoter ce champ </code>@ZcrudField<code>rendrait le **build ROUGE**. Il est donc décodé et réémis **À LA MAIN** (patron</code>ZFlashcard.source<code>/</code>ZDocumentReadingState.learning<code>), et sa clé [kContentKey] est **RÉSERVÉE** — sinon elle atterrirait dans [extra] **et** serait réémise **en double** par [toMap], cassant l'</code>==` entre une note en mémoire et la
+<p><strong>Pourquoi hors-codegen</strong> : le générateur sérialise les <code>Map</code> (y compris
+<code>List&lt;Map&lt;…&gt;&gt;</code>), mais ce champ garde trois propriétés qu'un champ généré
+ne fournit pas : (1) l'accesseur rend une <strong>vue non modifiable</strong> à chaque
+niveau ; (2) le slot stocké est <strong>privé et brut</strong> (le ctor <code>const</code>
+l'exige) ; (3) l'absence de <code>ZFieldSpec</code> est <strong>délibérée</strong> (voir la
+conséquence assumée ci-dessous). Il est donc décodé et réémis <strong>À LA
+MAIN</strong> (patron <code>ZFlashcard.source</code> /
+<code>ZDocumentReadingState.learning</code>), et sa clé <a href="../../zcrud_note/kContentKey-constant.html">kContentKey</a> est
+<strong>RÉSERVÉE</strong> — sinon elle atterrirait dans <a href="../../zcrud_note/ZSmartNote/extra.html">extra</a> <strong>et</strong> serait réémise
+<strong>en double</strong> par <a href="../../zcrud_note/ZSmartNote/toMap.html">toMap</a>, cassant l'<code>==</code> entre une note en mémoire et la
 même relue du store.</p>
 <p><strong>Conséquence assumée</strong> : un canal hors-codegen ne produit <strong>aucun
 <code>ZFieldSpec</code></strong> ⇒ <code>content</code> <strong>n'apparaîtra PAS</strong> dans un formulaire
@@ -119,7 +127,7 @@ sur une instance née du ctor <code>const</code> invoqué non-<code>const</code>
 <footer>
   <span class="no-break">
     zcrud_note
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

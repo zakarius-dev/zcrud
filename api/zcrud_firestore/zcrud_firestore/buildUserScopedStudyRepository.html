@@ -55,7 +55,7 @@
     <section class="multi-line-signature">
         
 <span class="returntype">ZStudyRepository<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
-<span class="name ">buildUserScopedStudyRepository</span>&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="buildUserScopedStudyRepository-param-firestore"><span>required</span> <span class="type-annotation"><a href="https://pub.dev/documentation/cloud_firestore/6.7.1/cloud_firestore/FirebaseFirestore-class.html">FirebaseFirestore</a></span> <span class="parameter-name">firestore</span>, </span></li>
+<span class="name ">buildUserScopedStudyRepository</span>&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="buildUserScopedStudyRepository-param-firestore"><span>required</span> <span class="type-annotation"><a href="https://pub.dev/documentation/cloud_firestore/7.3.0/cloud_firestore/FirebaseFirestore-class.html">FirebaseFirestore</a></span> <span class="parameter-name">firestore</span>, </span></li>
 <li><span class="parameter" id="buildUserScopedStudyRepository-param-local"><span>required</span> <span class="type-annotation">ZLocalStore<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">local</span>, </span></li>
 <li><span class="parameter" id="buildUserScopedStudyRepository-param-kind"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span>, </span></li>
 <li><span class="parameter" id="buildUserScopedStudyRepository-param-collection"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">collection</span>, </span></li>
@@ -69,6 +69,8 @@
 <li><span class="parameter" id="buildUserScopedStudyRepository-param-logger"><span class="type-annotation"><a href="../zcrud_firestore/ZOfflineFirstBoxLog.html">ZOfflineFirstBoxLog</a>?</span> <span class="parameter-name">logger</span>, </span></li>
 <li><span class="parameter" id="buildUserScopedStudyRepository-param-clock"><span class="type-annotation">ZClock?</span> <span class="parameter-name">clock</span>, </span></li>
 <li><span class="parameter" id="buildUserScopedStudyRepository-param-autoListen"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autoListen</span> = <span class="default-value">true</span>, </span></li>
+<li><span class="parameter" id="buildUserScopedStudyRepository-param-isForeign"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isForeign</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-entity"><span class="type-annotation">T</span> <span class="parameter-name">entity</span></span></li>
+</ol>)?, </span></li>
 </ol>})
 
         
@@ -112,25 +114,26 @@ construction, pas hérité d'une valeur qu'on n'a pas lue.</p>
   ZOfflineFirstBoxLog? logger,
   ZClock? clock,
   bool autoListen = true,
-}) =&gt;
-    ZOfflineFirstBoxRepository&lt;T&gt;(
-      local: local,
-      firestore: firestore,
-      resolver: buildUserScopedResolver(
-        kind: kind,
-        collection: collection,
-        userScoped: userScoped,
-      ),
-      kind: kind,
-      decode: decode,
-      encode: encode,
-      userId: userId,
-      &#47;&#47; Topologie RACINE : aucun parent. Le passer serait une erreur silencieuse.
-      isConnected: isConnected,
-      logger: logger,
-      clock: clock,
-      autoListen: autoListen,
-    );</code></pre>
+  bool Function(T entity)? isForeign,
+}) =&gt; ZOfflineFirstBoxRepository&lt;T&gt;(
+  local: local,
+  firestore: firestore,
+  resolver: buildUserScopedResolver(
+    kind: kind,
+    collection: collection,
+    userScoped: userScoped,
+  ),
+  kind: kind,
+  decode: decode,
+  encode: encode,
+  userId: userId,
+  &#47;&#47; Topologie RACINE : aucun parent. Le passer serait une erreur silencieuse.
+  isConnected: isConnected,
+  logger: logger,
+  clock: clock,
+  autoListen: autoListen,
+  isForeign: isForeign,
+);</code></pre>
 </section>
 
 
@@ -157,7 +160,7 @@ construction, pas hérité d'une valeur qu'on n'a pas lue.</p>
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

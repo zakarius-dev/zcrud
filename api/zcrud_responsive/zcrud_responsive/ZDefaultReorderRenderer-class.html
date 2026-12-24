@@ -56,6 +56,15 @@
 <section class="desc markdown">
   <p>Implémentation de repli de <code>ZReorderRenderer</code>, sans aucune dépendance
 au-delà du SDK Flutter.</p>
+<p>Elle <strong>honore la capacité de poignée</strong> du port : une poignée soumise à
+<a href="../zcrud_responsive/ZDefaultReorderRenderer/buildDragHandle.html">buildDragHandle</a> devient un déclencheur de glissement <strong>immédiat</strong> — pas
+d'appui long à tenir sur elle — qui alimente exactement la machinerie du
+geste de cellule : même aperçu flottant à la taille mesurée, même autoscroll
+de bord, même ordre optimiste, même restauration si l'hôte échoue. Le geste
+propre à la cellule et la voie non gestuelle restent disponibles.</p>
+<p>C'est ce qui rend la poignée utile sur des items <strong>denses</strong> : une ligne qui
+porte des sous-champs éditables ne peut pas se glisser par un appui long,
+ce geste appartenant déjà à ses champs.</p>
 </section>
 
 
@@ -150,6 +159,20 @@ l'autoscroll pendant un glissement.
 
 </dd>
 
+        <dt id="buildDragHandle" class="callable">
+  <span class="name"><a href="../zcrud_responsive/ZDefaultReorderRenderer/buildDragHandle.html">buildDragHandle</a></span><span class="signature">(<wbr><span class="parameter" id="buildDragHandle-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="buildDragHandle-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span>, </span><span class="parameter" id="buildDragHandle-param-handle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">handle</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enveloppe la <strong>poignée de glissement</strong> de l'item d'index <code>index</code> pour que
+le geste de réorganisation s'y ancre.
+  
+
+</dd>
+
         <dt id="noSuchMethod" class="callable inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
     <span class="returntype parameter">&#8594; dynamic</span>
@@ -226,7 +249,7 @@ l'autoscroll pendant un glissement.
 <footer>
   <span class="no-break">
     zcrud_responsive
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -108,59 +108,14 @@ and</li>
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
-Widget build(BuildContext context) {
-  final ZChatComposerChromeStyle style = zChatComposerChromeOf(
-    context,
-    chrome: chrome,
-  );
-  &#47;&#47; Reduce Motion : la transition devient instantanée — l&#39;état final est
-  &#47;&#47; identique, seule l&#39;animation disparaît (invariant AD-13).
-  final bool reduceMotion =
-      MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-  return ValueListenableBuilder&lt;bool&gt;(
-    &#47;&#47; La tranche granulaire : elle ne signale qu&#39;aux transitions
-    &#47;&#47; vide ↔ non vide — jamais à chaque frappe (invariant AD-2).
-    valueListenable: slot.controller.canSend,
-    builder: (BuildContext context, bool canSend, Widget? glyph) =&gt; Semantics(
-      button: true,
-      enabled: canSend,
-      label: zChatLabel(context, kZChatLabelSend),
-      excludeSemantics: true,
-      onTap: slot.submit,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        &#47;&#47; Le refus d&#39;une saisie vide reste celui de `send()` — `submit` est
-        &#47;&#47; sans effet dans ce cas, jamais un second garde-fou divergent.
-        onTap: slot.submit,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            minWidth: style.sendTargetSize,
-            minHeight: style.sendTargetSize,
-          ),
-          child: Align(
-            &#47;&#47; Invariant AD-13 : alignement directionnel.
-            alignment: AlignmentDirectional.center,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Padding(
-              padding: ZChatComposerReference.sendPadding,
-              child: AnimatedScale(
-                scale: canSend ? style.sendScaleActive : style.sendScaleIdle,
-                duration: reduceMotion
-                    ? Duration.zero
-                    : style.sendScaleDuration,
-                child: glyph,
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
-    &#47;&#47; Construit UNE fois : la transition d&#39;échelle ne reconstruit pas le
-    &#47;&#47; glyphe de l&#39;hôte.
-    child: child,
-  );
-}</code></pre>
+Widget build(BuildContext context) =&gt; _zChatSendTargetBody(
+  context,
+  enabled: slot.controller.canSend,
+  onSubmit: slot.submit,
+  state: state,
+  chrome: chrome,
+  child: child,
+);</code></pre>
 </section>
 
 
@@ -188,7 +143,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

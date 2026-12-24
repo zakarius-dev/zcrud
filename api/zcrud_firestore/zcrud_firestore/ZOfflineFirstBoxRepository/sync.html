@@ -91,8 +91,10 @@ Future&lt;ZResult&lt;Unit&gt;&gt; sync() async {
   final pathRes = _collectionPath();
   return pathRes.fold(
     (failure) async {
-      _log(&#39;sync: chemin non résolu — Right(unit) best-effort : &#39;
-          &#39;${failure.message}&#39;);
+      _log(
+        &#39;sync: chemin non résolu — Right(unit) best-effort : &#39;
+        &#39;${failure.message}&#39;,
+      );
       return Right&lt;ZFailure, Unit&gt;(unit);
     },
     (path) async {
@@ -103,12 +105,20 @@ Future&lt;ZResult&lt;Unit&gt;&gt; sync() async {
           for (final d in snap.docs) MapEntry(d.id, d.data()),
         ];
       } on FirebaseException catch (e, s) {
-        _log(&#39;sync: pull distant en échec, assimilé offline → Right(unit) &#39;
-            &#39;(kind=$_kind, code=${e.code})&#39;, error: e, stackTrace: s);
+        _log(
+          &#39;sync: pull distant en échec, assimilé offline → Right(unit) &#39;
+          &#39;(kind=$_kind, code=${e.code})&#39;,
+          error: e,
+          stackTrace: s,
+        );
         return Right&lt;ZFailure, Unit&gt;(unit);
       } on Object catch (e, s) {
-        _log(&#39;sync: pull distant en exception, assimilé offline → Right(unit) &#39;
-            &#39;(kind=$_kind)&#39;, error: e, stackTrace: s);
+        _log(
+          &#39;sync: pull distant en exception, assimilé offline → Right(unit) &#39;
+          &#39;(kind=$_kind)&#39;,
+          error: e,
+          stackTrace: s,
+        );
         return Right&lt;ZFailure, Unit&gt;(unit);
       }
       &#47;&#47; Panne LOCALE de merge → Left (vraie erreur) ; sinon Right(unit).
@@ -143,7 +153,7 @@ Future&lt;ZResult&lt;Unit&gt;&gt; sync() async {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

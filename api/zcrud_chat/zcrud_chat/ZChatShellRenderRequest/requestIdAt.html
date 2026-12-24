@@ -71,9 +71,11 @@ d'une réponse en cours. Ne lève jamais (invariant AD-10).</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">String? requestIdAt(int index) =&gt; isStreamingAt(index)
-    ? activeRequestIds[index - messages.length]
-    : null;</code></pre>
+  <pre class="language-dart"><code class="language-dart">String? requestIdAt(int index) {
+  final List&lt;ZChatShellSlot&gt; laid = slots;
+  if (index &lt; 0 || index &gt;= laid.length) return null;
+  return laid[index].requestId;
+}</code></pre>
 </section>
 
 
@@ -101,7 +103,7 @@ d'une réponse en cours. Ne lève jamais (invariant AD-10).</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

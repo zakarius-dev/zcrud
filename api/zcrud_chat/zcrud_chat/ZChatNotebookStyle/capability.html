@@ -80,7 +80,10 @@ incomplet.</p>
       ZChatNotebookReference.capabilities[key];
   if (base == null) return null;
   final Color? accent =
-      capabilityAccents?[key] ?? themeCapabilityAccents?[key];
+      capabilityAccents?[key] ?? themeCapabilityAccents?[key] ??
+      &#47;&#47; Dernier maillon : la référence, sauf sous un profil neutre où
+      &#47;&#47; l&#39;accent de l&#39;hôte la remplace (`neutralAccent` non nul).
+      neutralAccent;
   if (accent == null) return base;
   return ZChatNotebookCapabilityStyle(
     accent: accent,
@@ -115,7 +118,7 @@ incomplet.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

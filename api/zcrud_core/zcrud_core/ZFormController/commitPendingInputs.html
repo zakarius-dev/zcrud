@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the commitPendingInputs method from the ZFormController class, for the Dart programming language.">
+  <title>commitPendingInputs method - ZFormController class - zcrud_core library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core.dart</a></li>
+    <li><a href="../../zcrud_core/ZFormController-class.html">ZFormController</a></li>
+    <li class="self-crumb">commitPendingInputs method</li>
+  </ol>
+  <div class="self-name">commitPendingInputs</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_core&#47;ZFormController-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">commitPendingInputs</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+<span class="name ">commitPendingInputs</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="commitPendingInputs-param-names"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">names</span>, </span></li>
+</ol>})
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Écrit dans leurs tranches les saisies en attente qui peuvent l'être :
+toutes, ou celles des seuls champs <code>names</code>.</p>
+<p>À appeler <strong>avant</strong> de lire <a href="../../zcrud_core/ZFormController/values.html">values</a>, de valider ou de quitter une étape :
+le texte que l'utilisateur voit est alors celui qui part.
+<code>ZEditionSubmitController</code>, <code>ZFormOnlyController</code>, <code>ZStepperEdition</code> et le
+repli d'une section de <code>DynamicEdition</code> le font déjà.</p>
+<p>Rend <code>false</code> si l'une d'elles <strong>ne peut pas</strong> être écrite (illisible,
+incomplète) : elle reste en attente, <a href="../../zcrud_core/ZFormController/pendingInputErrors.html">pendingInputErrors</a> dit pourquoi, et
+il ne faut pas enregistrer. <a href="../../zcrud_core/ZFormController/revealErrors.html">revealErrors</a> affiche alors les messages.</p>
+<ul>
+<li>Un <code>commit</code> qui lève est rapporté (<code>FlutterError.reportError</code>), sa saisie
+reste en attente et les autres sont écrites.</li>
+<li>Une saisie écrite est retirée, sauf si son champ en a signalé une autre
+entre-temps, ou si une partie n'a pas pu l'être (<code>ZPendingInput.error</code>).</li>
+</ul>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">bool commitPendingInputs({Iterable&lt;String&gt;? names}) {
+  if (_disposed) return true;
+  &#47;&#47; Une COPIE : un `commit` retire son signal, et peut en changer d&#39;autres.
+  for (final (String name, Object owner, ZPendingInput input)
+      in _pendingInputsCopy()) {
+    if (names != null &amp;&amp; !names.contains(name)) continue;
+    final commit = input.commit;
+    if (commit == null || !identical(_pendingInputs[name]?[owner], input)) {
+      continue;
+    }
+    if (!_guarded(commit, &#39;commitPendingInputs&#39;, name)) continue;
+    if (input.error == null &amp;&amp;
+        identical(_pendingInputs[name]?[owner], input)) {
+      setPendingInput(name, owner, null);
+    }
+  }
+  final Iterable&lt;String&gt; refused = _pendingInputErrors.value.keys;
+  return names == null ? refused.isEmpty : !refused.any(names.contains);
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/ZFormController-class.html">ZFormController</a></li>
+    <li class="self-crumb">commitPendingInputs method</li>
+</ol>
+
+    <h5>ZFormController class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_core
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

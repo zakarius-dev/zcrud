@@ -57,6 +57,9 @@
 <span class="returntype"><a href="../../zcrud_select/ZSelectTileSpec-class.html">ZSelectTileSpec</a></span>
 <span class="name ">copyWith</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="copyWith-param-borderColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">borderColor</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-borderWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">borderWidth</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-selectedBorderColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">selectedBorderColor</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-selectedBorderWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">selectedBorderWidth</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-emptyAdornmentAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">emptyAdornmentAlpha</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-cardRadius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">cardRadius</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-cardElevation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">cardElevation</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-cardColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">cardColor</span>, </span></li>
@@ -65,6 +68,9 @@
 <li><span class="parameter" id="copyWith-param-chipFontSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">chipFontSize</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-chipSpacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">chipSpacing</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-chipRunSpacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">chipRunSpacing</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-chipRadius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">chipRadius</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-chipPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">chipPadding</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-summaryMaxChips"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">summaryMaxChips</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-placeholderColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">placeholderColor</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-valueColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">valueColor</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-contentPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">contentPadding</span>, </span></li>
@@ -93,6 +99,9 @@
   <pre class="language-dart"><code class="language-dart">ZSelectTileSpec copyWith({
   Color? borderColor,
   double? borderWidth,
+  Color? selectedBorderColor,
+  double? selectedBorderWidth,
+  double? emptyAdornmentAlpha,
   double? cardRadius,
   double? cardElevation,
   Color? cardColor,
@@ -101,6 +110,9 @@
   double? chipFontSize,
   double? chipSpacing,
   double? chipRunSpacing,
+  double? chipRadius,
+  EdgeInsetsGeometry? chipPadding,
+  int? summaryMaxChips,
   Color? placeholderColor,
   Color? valueColor,
   EdgeInsetsGeometry? contentPadding,
@@ -116,6 +128,9 @@
     ZSelectTileSpec(
       borderColor: borderColor ?? this.borderColor,
       borderWidth: borderWidth ?? this.borderWidth,
+      selectedBorderColor: selectedBorderColor ?? this.selectedBorderColor,
+      selectedBorderWidth: selectedBorderWidth ?? this.selectedBorderWidth,
+      emptyAdornmentAlpha: emptyAdornmentAlpha ?? this.emptyAdornmentAlpha,
       cardRadius: cardRadius ?? this.cardRadius,
       cardElevation: cardElevation ?? this.cardElevation,
       cardColor: cardColor ?? this.cardColor,
@@ -124,6 +139,9 @@
       chipFontSize: chipFontSize ?? this.chipFontSize,
       chipSpacing: chipSpacing ?? this.chipSpacing,
       chipRunSpacing: chipRunSpacing ?? this.chipRunSpacing,
+      chipRadius: chipRadius ?? this.chipRadius,
+      chipPadding: chipPadding ?? this.chipPadding,
+      summaryMaxChips: summaryMaxChips ?? this.summaryMaxChips,
       placeholderColor: placeholderColor ?? this.placeholderColor,
       valueColor: valueColor ?? this.valueColor,
       contentPadding: contentPadding ?? this.contentPadding,
@@ -163,7 +181,7 @@
 <footer>
   <span class="no-break">
     zcrud_select
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

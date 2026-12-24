@@ -63,6 +63,7 @@
 <li><span class="parameter" id="copyWith-param-attachments"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">attachments</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-createdAt"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">createdAt</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-thinking"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">thinking</span> = <span class="default-value">_unset</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-statusNotices"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">statusNotices</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-suggestions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">suggestions</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-feedbackRating"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">feedbackRating</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-feedbackCategory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">feedbackCategory</span> = <span class="default-value">_unset</span>, </span></li>
@@ -71,6 +72,9 @@
 <li><span class="parameter" id="copyWith-param-confidence"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">confidence</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-sourceFreshness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">sourceFreshness</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-versionKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">versionKey</span> = <span class="default-value">_unset</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-grounded"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">grounded</span> = <span class="default-value">_unset</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-unverified"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">unverified</span> = <span class="default-value">_unset</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-level"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">level</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-extension"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">extension</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-extra"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">extra</span> = <span class="default-value">_unset</span>, </span></li>
 </ol>})
@@ -101,6 +105,7 @@ filtrerait pas laisserait la garde d'invariant rouvrable.</p>
   Object? attachments = _unset,
   Object? createdAt = _unset,
   Object? thinking = _unset,
+  Object? statusNotices = _unset,
   Object? suggestions = _unset,
   Object? feedbackRating = _unset,
   Object? feedbackCategory = _unset,
@@ -109,61 +114,71 @@ filtrerait pas laisserait la garde d'invariant rouvrable.</p>
   Object? confidence = _unset,
   Object? sourceFreshness = _unset,
   Object? versionKey = _unset,
+  Object? grounded = _unset,
+  Object? unverified = _unset,
+  Object? level = _unset,
   Object? extension = _unset,
   Object? extra = _unset,
-}) =&gt;
-    ZChatMessage(
-      id: identical(id, _unset) ? this.id : id as String?,
-      conversationId: identical(conversationId, _unset)
-          ? this.conversationId
-          : conversationId as String,
-      role: identical(role, _unset) ? this.role : role as ZChatRole,
-      contentBlocks: identical(contentBlocks, _unset)
-          ? this.contentBlocks
-          : contentBlocks as List&lt;ZContentBlock&gt;,
-      sources: identical(sources, _unset)
-          ? this.sources
-          : sources as List&lt;ZChatSource&gt;?,
-      attachments: identical(attachments, _unset)
-          ? this.attachments
-          : attachments as List&lt;ZChatAttachment&gt;?,
-      createdAt: identical(createdAt, _unset)
-          ? this.createdAt
-          : createdAt as DateTime?,
-      thinking: identical(thinking, _unset)
-          ? this.thinking
-          : thinking as List&lt;ZChatThinkingStep&gt;?,
-      suggestions: identical(suggestions, _unset)
-          ? this.suggestions
-          : suggestions as List&lt;ZChatSuggestion&gt;?,
-      feedbackRating: identical(feedbackRating, _unset)
-          ? this.feedbackRating
-          : feedbackRating as ZChatFeedbackRating?,
-      feedbackCategory: identical(feedbackCategory, _unset)
-          ? this.feedbackCategory
-          : feedbackCategory as ZChatFeedbackCategory?,
-      feedbackComment: identical(feedbackComment, _unset)
-          ? this.feedbackComment
-          : feedbackComment as String?,
-      agentsCalled: identical(agentsCalled, _unset)
-          ? this.agentsCalled
-          : agentsCalled as List&lt;String&gt;?,
-      confidence: identical(confidence, _unset)
-          ? this.confidence
-          : confidence as ZChatResponseConfidence?,
-      sourceFreshness: identical(sourceFreshness, _unset)
-          ? this.sourceFreshness
-          : sourceFreshness as List&lt;ZChatSourceFreshness&gt;?,
-      versionKey: identical(versionKey, _unset)
-          ? this.versionKey
-          : versionKey as String?,
-      extension: identical(extension, _unset)
-          ? this.extension
-          : extension as ZExtension?,
-      extra: identical(extra, _unset)
-          ? this.extra
-          : zSanitizeExtra(extra as Map&lt;String, dynamic&gt;, _reservedKeys),
-    );</code></pre>
+}) =&gt; ZChatMessage(
+  id: identical(id, _unset) ? this.id : id as String?,
+  conversationId: identical(conversationId, _unset)
+      ? this.conversationId
+      : conversationId as String,
+  role: identical(role, _unset) ? this.role : role as ZChatRole,
+  contentBlocks: identical(contentBlocks, _unset)
+      ? this.contentBlocks
+      : contentBlocks as List&lt;ZContentBlock&gt;,
+  sources: identical(sources, _unset)
+      ? this.sources
+      : sources as List&lt;ZChatSource&gt;?,
+  attachments: identical(attachments, _unset)
+      ? this.attachments
+      : attachments as List&lt;ZChatAttachment&gt;?,
+  createdAt: identical(createdAt, _unset)
+      ? this.createdAt
+      : createdAt as DateTime?,
+  thinking: identical(thinking, _unset)
+      ? this.thinking
+      : thinking as List&lt;ZChatThinkingStep&gt;?,
+  statusNotices: identical(statusNotices, _unset)
+      ? this.statusNotices
+      : statusNotices as List&lt;ZChatStatusNotice&gt;?,
+  suggestions: identical(suggestions, _unset)
+      ? this.suggestions
+      : suggestions as List&lt;ZChatSuggestion&gt;?,
+  feedbackRating: identical(feedbackRating, _unset)
+      ? this.feedbackRating
+      : feedbackRating as ZChatFeedbackRating?,
+  feedbackCategory: identical(feedbackCategory, _unset)
+      ? this.feedbackCategory
+      : feedbackCategory as ZChatFeedbackCategory?,
+  feedbackComment: identical(feedbackComment, _unset)
+      ? this.feedbackComment
+      : feedbackComment as String?,
+  agentsCalled: identical(agentsCalled, _unset)
+      ? this.agentsCalled
+      : agentsCalled as List&lt;String&gt;?,
+  confidence: identical(confidence, _unset)
+      ? this.confidence
+      : confidence as ZChatResponseConfidence?,
+  sourceFreshness: identical(sourceFreshness, _unset)
+      ? this.sourceFreshness
+      : sourceFreshness as List&lt;ZChatSourceFreshness&gt;?,
+  versionKey: identical(versionKey, _unset)
+      ? this.versionKey
+      : versionKey as String?,
+  grounded: identical(grounded, _unset) ? this.grounded : grounded as bool?,
+  unverified: identical(unverified, _unset)
+      ? this.unverified
+      : unverified as bool?,
+  level: identical(level, _unset) ? this.level : level as String?,
+  extension: identical(extension, _unset)
+      ? this.extension
+      : extension as ZExtension?,
+  extra: identical(extra, _unset)
+      ? this.extra
+      : zSanitizeExtra(extra as Map&lt;String, dynamic&gt;, _reservedKeys),
+);</code></pre>
 </section>
 
 
@@ -191,7 +206,7 @@ filtrerait pas laisserait la garde d'invariant rouvrable.</p>
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

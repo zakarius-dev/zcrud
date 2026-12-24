@@ -88,6 +88,7 @@ la voie des métadonnées libres non first-class).</li>
     title: base.title,
     colorKey: base.colorKey,
     parentId: base.parentId,
+    subjectId: _asString(map[&#39;subject_id&#39;]),
     ownerId: base.ownerId,
     archivedAt: base.archivedAt,
     createdAt: base.createdAt,
@@ -97,6 +98,9 @@ la voie des métadonnées libres non first-class).</li>
     canBeJoinedWithLink: base.canBeJoinedWithLink,
     coWorkersCanInviteOthers: base.coWorkersCanInviteOthers,
     shareId: base.shareId,
+    ownerRef: _refOrNull(map[&#39;owner_ref&#39;]),
+    primaryScopeRef: _refOrNull(map[&#39;primary_scope_ref&#39;]),
+    bindings: zStudyDecodeBindings(map[&#39;bindings&#39;]),
     extension: _decodeExtension(map[&#39;extension&#39;], extensionParser),
     extra: _extraFrom(map),
   );
@@ -128,7 +132,7 @@ la voie des métadonnées libres non first-class).</li>
 <footer>
   <span class="no-break">
     zcrud_study_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

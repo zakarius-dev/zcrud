@@ -59,6 +59,7 @@
 <li><span class="parameter" id="zResolveTintedAdornment-param-adornment"><span class="type-annotation"><a href="../zcrud_core/ZFieldAdornment-class.html">ZFieldAdornment</a>?</span> <span class="parameter-name">adornment</span>, {</span></li>
 <li><span class="parameter" id="zResolveTintedAdornment-param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span></li>
 <li><span class="parameter" id="zResolveTintedAdornment-param-valueOf"><span class="type-annotation"><a href="../zcrud_core/ZValueOf.html">ZValueOf</a>?</span> <span class="parameter-name">valueOf</span>, </span></li>
+<li><span class="parameter" id="zResolveTintedAdornment-param-backgroundAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">backgroundAlpha</span>, </span></li>
 </ol>})
 
         
@@ -92,6 +93,11 @@ rendus comme par <a href="../zcrud_core/resolveAdornment.html">resolveAdornment<
 <p><strong>Ce qui reste à l'appelant</strong> : poser le widget (placement, espacement,
 sémantique de la tuile), décider de ses propres surfaces — et ne PAS
 re-teinter <a href="../zcrud_core/ZTintedAdornment/child.html">ZTintedAdornment.child</a>, qui porte déjà sa couleur.</p>
+<p><code>backgroundAlpha</code> permet à un présentateur d'atténuer la pastille pour
+signaler un <strong>état</strong> (typiquement : le champ ne porte pas encore de
+valeur). Il <strong>ne crée jamais</strong> de pastille : sans le jeton
+<code>adornmentIconBackgroundAlpha</code>, l'ornement reste nu, exactement comme sans
+ce paramètre. <code>null</code> ⇒ l'alpha du jeton, inchangé.</p>
 </section>
 
 
@@ -103,6 +109,7 @@ re-teinter <a href="../zcrud_core/ZTintedAdornment/child.html">ZTintedAdornment.
   ZFieldAdornment? adornment, {
   required ZFieldSpec field,
   ZValueOf? valueOf,
+  double? backgroundAlpha,
 }) {
   final Color? tint = zResolveFieldTint(context, field);
   if (adornment == null) return ZTintedAdornment(tint: tint);
@@ -117,7 +124,13 @@ re-teinter <a href="../zcrud_core/ZTintedAdornment/child.html">ZTintedAdornment.
       final tokens = ZcrudTheme.of(context);
       final icon =
           Icon(data, size: tokens.adornmentIconSize, color: tint);
-      child = _maybeIconPill(icon, adornment, tint, tokens);
+      child = _maybeIconPill(
+        icon,
+        adornment,
+        tint,
+        tokens,
+        alphaOverride: backgroundAlpha,
+      );
     }
   } else {
     child = resolveAdornment(context, adornment, field: field, valueOf: valueOf);
@@ -150,7 +163,7 @@ re-teinter <a href="../zcrud_core/ZTintedAdornment/child.html">ZTintedAdornment.
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

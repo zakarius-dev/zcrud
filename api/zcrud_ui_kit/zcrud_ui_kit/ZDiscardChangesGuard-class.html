@@ -56,12 +56,21 @@
 <section class="desc markdown">
   <p>Intercepte toute tentative de sortie tant que <a href="../zcrud_ui_kit/ZDiscardChangesGuard/isDirty.html">isDirty</a> est <code>true</code> et propose
 une confirmation (via <a href="../zcrud_ui_kit/showZConfirmDialog.html">showZConfirmDialog</a>) avant de perdre la saisie.</p>
-<p>Source <em>dirty</em> <strong>canonique</strong> : <code>ZFormController.isDirty</code> de <code>zcrud_core</code>
-(<code>ValueListenable&lt;bool&gt;</code> — canal dédié qui ne notifie ni les tranches de
-champ ni le <code>notifyListeners()</code> global, garantissant un rebuild
-granulaire). L'appelant passe <code>controller.isDirty</code> : le contact avec le
-cœur est <strong>strictement en lecture</strong> (aucune mutation, aucun import
+<p>Source <em>dirty</em> <strong>canonique</strong> : <code>ZFormController.hasUnsavedChanges</code> de
+<code>zcrud_core</code> (<code>ValueListenable&lt;bool&gt;</code> — canal dédié qui ne notifie ni les
+tranches de champ ni le <code>notifyListeners()</code> global, garantissant un rebuild
+granulaire). L'appelant passe <code>controller.hasUnsavedChanges</code> : le contact
+avec le cœur est <strong>strictement en lecture</strong> (aucune mutation, aucun import
 <code>zcrud_core</code> requis ici).</p>
+<p>Ne pas passer <code>controller.isDirty</code> : il ne voit que les valeurs <strong>écrites</strong>.
+Une étiquette tapée et pas encore ajoutée, ou une coordonnée incomplète,
+partirait sans question.</p>
+<pre class="language-dart"><code class="language-dart">ZDiscardChangesGuard(
+  isDirty: controller.hasUnsavedChanges,
+  onDiscard: controller.reset,
+  child: DynamicEdition(controller: controller, fields: champs),
+)
+</code></pre>
 <p><a href="../zcrud_ui_kit/ZDiscardChangesGuard/isDirty.html">isDirty</a> est le <strong>seul <code>bool</code></strong> de cette API — un prédicat strictement
 binaire est l'exception assumée à la règle « enum plutôt que bool ». Le
 résultat de la confirmation (discard / annuler) reste également binaire ;
@@ -108,7 +117,7 @@ confirmer → <a href="../zcrud_ui_kit/ZDiscardChangesGuard/onDiscard.html">onDi
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZDiscardChangesGuard.new" class="callable">
-          <span class="name"><a href="../zcrud_ui_kit/ZDiscardChangesGuard/ZDiscardChangesGuard.html">ZDiscardChangesGuard</a></span><span class="signature">({<span class="parameter" id="param-isDirty"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span> <span class="parameter-name">isDirty</span>, </span><span class="parameter" id="param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span><span class="parameter" id="param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-confirmLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">confirmLabel</span>, </span><span class="parameter" id="param-cancelLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cancelLabel</span>, </span><span class="parameter" id="param-onDiscard"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onDiscard</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_ui_kit/ZDiscardChangesGuard/ZDiscardChangesGuard.html">ZDiscardChangesGuard</a></span><span class="signature">({<span class="parameter" id="param-isDirty"><span>required</span> <span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span> <span class="parameter-name">isDirty</span>, </span><span class="parameter" id="param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span><span class="parameter" id="param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-confirmLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">confirmLabel</span>, </span><span class="parameter" id="param-cancelLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cancelLabel</span>, </span><span class="parameter" id="param-onDiscard"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onDiscard</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit le garde. <code>isDirty</code> et <code>child</code> sont requis; les labels et
@@ -174,13 +183,13 @@ passé au <code>child</code> du <a href="https://api.flutter.dev/flutter/widgets
 
         <dt id="isDirty" class="property">
   <span class="name"><a href="../zcrud_ui_kit/ZDiscardChangesGuard/isDirty.html">isDirty</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
   
 
 </dt>
 <dd>
   État <em>dirty</em> consommé en <strong>lecture seule</strong> — canoniquement
-<code>ZFormController.isDirty</code> (<code>zcrud_core</code>).
+<code>ZFormController.hasUnsavedChanges</code> (<code>zcrud_core</code>).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -467,7 +476,7 @@ une chaîne métier spécifique à une application (invariant AD-13).
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

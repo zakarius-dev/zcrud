@@ -84,10 +84,20 @@ Widget present(BuildContext context, ZSelectPresentation presentation) {
       presentation.field.label ??
       presentation.field.name;
 
+  &#47;&#47; Teinte par TYPE de champ, résolue une fois : elle alimente à la fois
+  &#47;&#47; l&#39;ornement de tête (ci-dessous) et le duo de bordure de l&#39;état
+  &#47;&#47; renseigné porté par les métriques. `null` sans résolveur de dégradé —
+  &#47;&#47; aucune couleur n&#39;est inventée.
+  final ZTintedAdornment tinted = zResolveTintedAdornment(
+    context,
+    presentation.field.leading,
+    field: presentation.field,
+  );
+
   &#47;&#47; chaîne `paramètre &gt; jeton &gt; référence`, résolue UNE fois
   &#47;&#47; pour tout le sous-arbre.
   final ZSelectTileMetrics metrics =
-      zSelectTileMetricsOf(context, spec: spec);
+      zSelectTileMetricsOf(context, spec: spec, tint: tinted.tint);
 
   &#47;&#47; Valeurs portées par la tranche, normalisées (mono ⇒ singleton ; `null`
   &#47;&#47; n&#39;est jamais orphelin — c&#39;est la place vide légitime du champ).
@@ -142,11 +152,19 @@ Widget present(BuildContext context, ZSelectPresentation presentation) {
   &#47;&#47; hors catalogue), ni le placeholder de chargement, ni la disparition du
   &#47;&#47; tile en lecture seule vide (le `SizedBox.shrink()` du tile
   &#47;&#47; court-circuite AVANT que le slot soit peint).
-  final Widget? tintedLeading = zResolveTintedAdornment(
-    context,
-    presentation.field.leading,
-    field: presentation.field,
-  ).child;
+  final Widget? tintedLeading = tinted.child;
+  &#47;&#47; Variante de l&#39;état VIDE : la pastille suit la bordure, teinte pleine
+  &#47;&#47; quand le champ porte une valeur, estompée quand il est vide. `null`
+  &#47;&#47; (aucune pastille, donc rien à atténuer) ⇒ le MÊME widget est réemployé
+  &#47;&#47; pour les deux états : l&#39;arbre est strictement celui d&#39;avant.
+  final Widget? tintedLeadingEmpty = metrics.emptyAdornmentAlpha == null
+      ? tintedLeading
+      : zResolveTintedAdornment(
+          context,
+          presentation.field.leading,
+          field: presentation.field,
+          backgroundAlpha: metrics.emptyAdornmentAlpha,
+        ).child;
   &#47;&#47; Placement — la part du CONTRAT qui revient à la tuile. MESURÉ : la
   &#47;&#47; pastille du cœur épouse son glyphe au centre d&#39;un slot CONTRAINT
   &#47;&#47; (`InputDecoration` borne ses slots d&#39;icône) ; `ListTile.leading`, lui,
@@ -158,6 +176,11 @@ Widget present(BuildContext context, ZSelectPresentation presentation) {
   &#47;&#47; aucun pixel ne bouge sans déclaration.
   final Widget? leading =
       tintedLeading == null ? null : UnconstrainedBox(child: tintedLeading);
+  final Widget? leadingEmpty = identical(tintedLeadingEmpty, tintedLeading)
+      ? leading
+      : (tintedLeadingEmpty == null
+          ? null
+          : UnconstrainedBox(child: tintedLeadingEmpty));
 
   &#47;&#47; règle d&#39;inertie EXACTE de référence :
   &#47;&#47; `choiceBuilder == null &amp;&amp; (readOnly || isLoading) ? null : showModal`.
@@ -207,6 +230,14 @@ Widget present(BuildContext context, ZSelectPresentation presentation) {
   final String placeholder = presentation.isLoading
       ? label(context, &#39;loading&#39;)
       : (hintText ?? label(context, &#39;select&#39;));
+
+  &#47;&#47; Fragment SUFFIXE de la ligne de débordement du résumé multi, résolu ICI :
+  &#47;&#47; dans `_ZSmartSelectTile`, le champ `label` masque la fonction
+  &#47;&#47; `label(context, …)` du cœur, et l&#39;appel y serait impossible sans préfixer
+  &#47;&#47; tout l&#39;import. Même règle que `placeholder` : la tuile reçoit du TEXTE
+  &#47;&#47; déjà localisé, jamais une clé.
+  final String summaryOverflowLabel =
+      label(context, &#39;selectSummaryOverflow&#39;);
 
   &#47;&#47; `field.helperText` : ligne d&#39;aide PERSISTANTE que le
   &#47;&#47; natif rend SOUS le champ (`InputDecoration.helperText`), en plus du
@@ -442,10 +473,12 @@ Widget present(BuildContext context, ZSelectPresentation presentation) {
         &#47;&#47; `&#39;Select one or more&#39;` du fork quand la liste est vide, et rend un
         &#47;&#47; `[a, b]` littéral sinon).
         chipLabels: state.selected.title ?? const &lt;String&gt;[],
+        summaryOverflowLabel: summaryOverflowLabel,
         hasValue: state.selected.isNotEmpty,
         enabled: enabled,
         tappable: tappable,
         leading: leading,
+        leadingEmpty: leadingEmpty,
         onTap: state.showModal,
         metrics: metrics,
         showChevron: spec?.showTrailingChevron ?? enabled,
@@ -527,10 +560,12 @@ Widget present(BuildContext context, ZSelectPresentation presentation) {
       placeholder: placeholder,
       &#47;&#47; État vide → placeholder LOCALISÉ (jamais `&#39;Select one&#39;` du fork).
       valueText: state.selected.isResolved ? state.selected.title : null,
+      summaryOverflowLabel: summaryOverflowLabel,
       hasValue: state.selected.isResolved,
       enabled: enabled,
       tappable: tappable,
       leading: leading,
+      leadingEmpty: leadingEmpty,
       onTap: state.showModal,
       metrics: metrics,
       showChevron: spec?.showTrailingChevron ?? enabled,
@@ -571,7 +606,7 @@ Widget present(BuildContext context, ZSelectPresentation presentation) {
 <footer>
   <span class="no-break">
     zcrud_select
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

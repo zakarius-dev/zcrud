@@ -65,11 +65,17 @@
   <p>Identité <strong>opaque et persistante</strong> de l'entité ouverte (ex. l'id du
 dossier), passée à la couture <code>zResolveGradient</code> de <code>zcrud_core</code>
 — jamais un index de liste, de tri ou de pagination.</p>
-<p>Le dégradé n'apparaît <strong>que</strong> si l'hôte a injecté un
-<code>ZcrudScope.gradientResolver</code> <strong>et</strong> que celui-ci rend une spec pour
-cette clé. Sans injection (ou clé nulle/vide, ou resolver rendant
-<code>null</code>) le rendu reste sans dégradé : aucun repli dérivé n'est
-appliqué automatiquement.</p>
+<p><strong>Déclarer cette clé prend la main sur tout.</strong> La spec rendue par la
+couture est alors peinte <strong>à saturation pleine</strong> dans le <code>flexibleSpace</code>,
+et <code>ZGradientSpec.onGradient</code> devient le premier plan de la barre. C'est
+le comportement historique, inchangé.</p>
+<ul>
+<li>clé <strong>vide</strong> (<code>''</code>) ⇒ aucun chrome d'identité, et <a href="../../zcrud_ui_kit/ZSearchableAppBar/signatureKey.html">signatureKey</a> comme
+le titre sont ignorés : c'est l'échappatoire <strong>par site</strong> ;</li>
+<li>clé déclarée mais que la couture ne résout pas ⇒ aucun chrome ;</li>
+<li>clé <strong>nulle</strong> (défaut) ⇒ la barre retombe sur <a href="../../zcrud_ui_kit/ZSearchableAppBar/signatureKey.html">signatureKey</a>, puis sur
+le titre : voir <a href="../../zcrud_ui_kit/ZSearchableAppBar/signatureKey.html">signatureKey</a>.</li>
+</ul>
 </section>
 
       
@@ -104,7 +110,7 @@ appliqué automatiquement.</p>
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -91,7 +91,7 @@ identité au travers des rebuilds parents. Le minuteur écoute seulement
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZWhiteExamSessionView.new" class="callable">
-          <span class="name"><a href="../zcrud_session/ZWhiteExamSessionView/ZWhiteExamSessionView.html">ZWhiteExamSessionView</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamSessionController-class.html">ZWhiteExamSessionController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-remaining"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span></span> <span class="parameter-name">remaining</span>, </span><span class="parameter" id="param-labels"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamSessionLabels-class.html">ZWhiteExamSessionLabels</a></span> <span class="parameter-name">labels</span>, </span><span class="parameter" id="param-questionBuilder"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamQuestionBuilder.html">ZWhiteExamQuestionBuilder</a></span> <span class="parameter-name">questionBuilder</span>, </span><span class="parameter" id="param-resultBuilder"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamResultBuilder.html">ZWhiteExamResultBuilder</a></span> <span class="parameter-name">resultBuilder</span>, </span><span class="parameter" id="param-correctionBuilder"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamCorrectionBuilder.html">ZWhiteExamCorrectionBuilder</a>?</span> <span class="parameter-name">correctionBuilder</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_session/ZWhiteExamSessionView/ZWhiteExamSessionView.html">ZWhiteExamSessionView</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamSessionController-class.html">ZWhiteExamSessionController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-labels"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamSessionLabels-class.html">ZWhiteExamSessionLabels</a></span> <span class="parameter-name">labels</span>, </span><span class="parameter" id="param-questionBuilder"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamQuestionBuilder.html">ZWhiteExamQuestionBuilder</a></span> <span class="parameter-name">questionBuilder</span>, </span><span class="parameter" id="param-resultBuilder"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamResultBuilder.html">ZWhiteExamResultBuilder</a></span> <span class="parameter-name">resultBuilder</span>, </span><span class="parameter" id="param-remaining"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span>?</span> <span class="parameter-name">remaining</span>, </span><span class="parameter" id="param-elapsed"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span>?</span> <span class="parameter-name">elapsed</span>, </span><span class="parameter" id="param-correctionBuilder"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamCorrectionBuilder.html">ZWhiteExamCorrectionBuilder</a>?</span> <span class="parameter-name">correctionBuilder</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit la coquille d'examen.
@@ -125,6 +125,18 @@ identité au travers des rebuilds parents. Le minuteur écoute seulement
 </dt>
 <dd>
   Rendu optionnel de correction post-soumission, détenu par l'hôte.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="elapsed" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionView/elapsed.html">elapsed</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Temps écoulé depuis le début de l'épreuve, mesuré par l'hôte.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -179,7 +191,7 @@ identité au travers des rebuilds parents. Le minuteur écoute seulement
 
         <dt id="remaining" class="property">
   <span class="name"><a href="../zcrud_session/ZWhiteExamSessionView/remaining.html">remaining</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span>&gt;</span>?</span>
   
 
 </dt>
@@ -384,6 +396,18 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
   <section class="summary offset-anchor" id="constants">
     <h2>Constants</h2>
     <dl class="properties">
+        <dt id="elapsedKey" class="constant">
+    <span class="name "><a href="../zcrud_session/ZWhiteExamSessionView/elapsedKey-constant.html">elapsedKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clé du chronomètre écoulé.
+  
+
+</dd>
+
         <dt id="navigationAlignmentKey" class="constant">
     <span class="name "><a href="../zcrud_session/ZWhiteExamSessionView/navigationAlignmentKey-constant.html">navigationAlignmentKey</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
@@ -481,7 +505,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

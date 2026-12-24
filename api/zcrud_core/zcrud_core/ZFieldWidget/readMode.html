@@ -75,6 +75,12 @@ posé par <code>DynamicEdition</code>/<code>ZStepperEdition</code> d'après leur
 <code>false</code> hors de toute surface. Le passer explicitement <strong>prime</strong> sur cette
 surface, dans les deux sens : <code>false</code> force la saisie au milieu d'une
 fiche, <code>true</code> force la fiche au milieu d'un formulaire.</p>
+<p><strong>Un champ déclaré <code>ZFieldSpec.readOnly</code> est présenté en fiche même dans
+une surface éditable</strong> (famille fiche-able) : il n'est pas modifiable, il
+ne se présente donc pas comme modifiable. Ce déclencheur-là ne se
+désarme pas en passant <code>false</code> ici — une surface éditable passe déjà ce
+<code>false</code> à tous ses champs : c'est <code>ZcrudScope.readOnlyFieldsAsCards: false</code> qui rétablit le rendu de saisie verrouillé (application entière,
+ou sous-arbre si le scope y est re-posé).</p>
 <p>Le mode est arrêté au <strong>montage</strong> du champ (une fiche n'alloue ni
 contrôleur de texte ni clavier) : le faire changer suppose de remonter le
 champ, ce que fait l'écran assemblé en keyant la place sur le mode.</p>
@@ -112,7 +118,7 @@ champ, ce que fait l'écran assemblé en keyant la place sur le mode.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

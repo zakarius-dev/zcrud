@@ -67,7 +67,7 @@ aucun seam/scheduler/store SRS à appeler, par construction.</p>
   <dd>
     <ul class="gt-separated dark clazz-relationships">
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
-        <li><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html">ChangeNotifier</a></li>
+        <li><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier-class.html">ChangeNotifier</a></li>
       <li>ZLinearSessionState</li>
     </ul>
   </dd>
@@ -88,13 +88,16 @@ aucun seam/scheduler/store SRS à appeler, par construction.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZLinearSessionState.new" class="callable">
-          <span class="name"><a href="../zcrud_session/ZLinearSessionState/ZLinearSessionState.html">ZLinearSessionState</a></span><span class="signature">({<span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="param-mode"><span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZReviewMode.list</span>, </span><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span></span>})</span>
+          <span class="name"><a href="../zcrud_session/ZLinearSessionState/ZLinearSessionState.html">ZLinearSessionState</a></span><span class="signature">({<span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="param-mode"><span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZReviewMode.list</span>, </span><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span><span class="parameter" id="param-lapsePolicy"><span class="type-annotation"><a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a></span> <span class="parameter-name">lapsePolicy</span> = <span class="default-value">const ZLapseRequeuePolicy()</span></span>})</span>
         </dt>
         <dd>
           Construit le runtime à partir d'une file déjà sélectionnée <code>queue</code> et
 d'un <code>mode</code> linéaire (défaut <code>ZReviewMode.list</code>). Le <code>config</code> fournit le
 seuil de lapse <code>passThreshold</code> (réutilisé, jamais recopié), utilisé
-uniquement en mode cramming.
+uniquement en mode cramming. <code>lapsePolicy</code> règle les offsets de
+réinsertion du mode cramming (défaut = comportement historique,
+positions inchangées) ; elle est sans effet en mode list, qui ne
+réinsère jamais.
         </dd>
     </dl>
   </section>
@@ -129,7 +132,7 @@ uniquement en mode cramming.
 </dd>
 
         <dt id="hasListeners" class="property inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/hasListeners.html">hasListeners</a></span>
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/hasListeners.html">hasListeners</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -222,7 +225,7 @@ uniquement en mode cramming.
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="addListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -263,7 +266,7 @@ No-op (aucune notification) quand le parcours est complet.
 </dd>
 
         <dt id="dispose" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/dispose.html">dispose</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/dispose.html">dispose</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -289,7 +292,7 @@ No-op (aucune notification) quand le parcours est complet.
 </dd>
 
         <dt id="notifyListeners" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -302,7 +305,7 @@ No-op (aucune notification) quand le parcours est complet.
 </dd>
 
         <dt id="removeListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -378,7 +381,7 @@ notified when the object changes.
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

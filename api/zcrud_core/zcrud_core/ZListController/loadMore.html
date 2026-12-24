@@ -73,7 +73,7 @@ cours.</p>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; loadMore() async {
   if (!_hasMore || _nextCursor == null || _isLoading) return;
-  await _runQuery(startAfter: _nextCursor, append: true);
+  await _launch(startAfter: _nextCursor, append: true);
 }</code></pre>
 </section>
 
@@ -102,7 +102,7 @@ cours.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

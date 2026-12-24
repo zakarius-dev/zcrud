@@ -67,7 +67,7 @@ l'algorithme.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZSrsConfig.new" class="callable">
-          <span class="name"><a href="../zcrud_flashcard/ZSrsConfig/ZSrsConfig.html">ZSrsConfig</a></span><span class="signature">({<span class="parameter" id="param-minEaseFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">minEaseFactor</span> = <span class="default-value">1.3</span>, </span><span class="parameter" id="param-maxEaseFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">maxEaseFactor</span> = <span class="default-value">2.5</span>, </span><span class="parameter" id="param-defaultEaseFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">defaultEaseFactor</span> = <span class="default-value">kDefaultEaseFactor</span>, </span><span class="parameter" id="param-defaultIntervalModifier"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">defaultIntervalModifier</span> = <span class="default-value">1.0</span>, </span><span class="parameter" id="param-overdueBonusFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">overdueBonusFactor</span> = <span class="default-value">0.0</span>, </span><span class="parameter" id="param-passThreshold"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span> = <span class="default-value">3</span>, </span><span class="parameter" id="param-minQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">minQuality</span> = <span class="default-value">0</span>, </span><span class="parameter" id="param-maxQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxQuality</span> = <span class="default-value">5</span></span>})</span>
+          <span class="name"><a href="../zcrud_flashcard/ZSrsConfig/ZSrsConfig.html">ZSrsConfig</a></span><span class="signature">({<span class="parameter" id="param-minEaseFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">minEaseFactor</span> = <span class="default-value">1.3</span>, </span><span class="parameter" id="param-maxEaseFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">maxEaseFactor</span> = <span class="default-value">2.5</span>, </span><span class="parameter" id="param-defaultEaseFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">defaultEaseFactor</span> = <span class="default-value">kDefaultEaseFactor</span>, </span><span class="parameter" id="param-defaultIntervalModifier"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">defaultIntervalModifier</span> = <span class="default-value">1.0</span>, </span><span class="parameter" id="param-overdueBonusFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">overdueBonusFactor</span> = <span class="default-value">0.0</span>, </span><span class="parameter" id="param-passThreshold"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span> = <span class="default-value">3</span>, </span><span class="parameter" id="param-minQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">minQuality</span> = <span class="default-value">0</span>, </span><span class="parameter" id="param-maxQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxQuality</span> = <span class="default-value">5</span>, </span><span class="parameter" id="param-neutralQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">neutralQuality</span>, </span><span class="parameter" id="param-easeFactorAdjustment"><span class="type-annotation"><a href="../zcrud_flashcard/ZEaseFactorAdjustment-class.html">ZEaseFactorAdjustment</a></span> <span class="parameter-name">easeFactorAdjustment</span> = <span class="default-value">const ZEaseFactorAdjustment.canonical()</span></span>})</span>
         </dt>
         <dd>
           Construit une configuration SRS avec les défauts canoniques. Tout
@@ -106,6 +106,32 @@ paramètre peut être surchargé pour ajuster la courbe.
 Une application le monte pour espacer davantage, le baisse pour
 resserrer.
   <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="easeFactorAdjustment" class="property">
+  <span class="name"><a href="../zcrud_flashcard/ZSrsConfig/easeFactorAdjustment.html">easeFactorAdjustment</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_flashcard/ZEaseFactorAdjustment-class.html">ZEaseFactorAdjustment</a></span>
+  
+
+</dt>
+<dd>
+  Stratégie d'ajustement du facteur de facilité — défaut
+<code>ZEaseFactorAdjustment.canonical()</code>, la formule SuperMemo-2 historique.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="effectiveNeutralQuality" class="property">
+  <span class="name"><a href="../zcrud_flashcard/ZSrsConfig/effectiveNeutralQuality.html">effectiveNeutralQuality</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Qualité effectivement posée quand aucune évaluation n'est disponible :
+<a href="../zcrud_flashcard/ZSrsConfig/neutralQuality.html">neutralQuality</a> s'il est déclaré, sinon <a href="../zcrud_flashcard/ZSrsConfig/passThreshold.html">passThreshold</a>.
+  <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
 
@@ -185,6 +211,19 @@ SM-2 (défaut <code>1.3</code>, minimum historique SuperMemo-2).
 bas : <code>1</code> signifie « sans blackout ». Seules <code>0</code> et <code>1</code> sont admises
 (<code>assert</code>) — les deux seules bornes basses que la formule SM-2 gelée
 sait honorer.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="neutralQuality" class="property">
+  <span class="name"><a href="../zcrud_flashcard/ZSrsConfig/neutralQuality.html">neutralQuality</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
+  
+
+</dt>
+<dd>
+  Qualité neutre posée quand <strong>aucune évaluation n'est disponible</strong> —
+<code>null</code> (le défaut) signifie « utiliser <a href="../zcrud_flashcard/ZSrsConfig/passThreshold.html">passThreshold</a> ».
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -345,7 +384,7 @@ dans un contexte <code>const</code> (annotation de champ).
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

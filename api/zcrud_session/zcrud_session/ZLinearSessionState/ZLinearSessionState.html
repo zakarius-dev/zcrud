@@ -57,6 +57,7 @@
       <span class="name ">ZLinearSessionState</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span></li>
 <li><span class="parameter" id="param-mode"><span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZReviewMode.list</span>, </span></li>
 <li><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span></li>
+<li><span class="parameter" id="param-lapsePolicy"><span class="type-annotation"><a href="../../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a></span> <span class="parameter-name">lapsePolicy</span> = <span class="default-value">const ZLapseRequeuePolicy()</span>, </span></li>
 </ol>})
     </section>
     
@@ -64,7 +65,10 @@
   <p>Construit le runtime à partir d'une file déjà sélectionnée <code>queue</code> et
 d'un <code>mode</code> linéaire (défaut <code>ZReviewMode.list</code>). Le <code>config</code> fournit le
 seuil de lapse <code>passThreshold</code> (réutilisé, jamais recopié), utilisé
-uniquement en mode cramming.</p>
+uniquement en mode cramming. <code>lapsePolicy</code> règle les offsets de
+réinsertion du mode cramming (défaut = comportement historique,
+positions inchangées) ; elle est sans effet en mode list, qui ne
+réinsère jamais.</p>
 <p>Aucun paramètre de review/scheduler : ce runtime ne sait pas écrire du
 SRS, par construction. Un <code>mode</code> SRS (<code>spaced</code>/<code>learn</code>) ou examen
 (<code>whiteExam</code>/<code>test</code>) est refusé par l'<code>assert</code>.</p>
@@ -78,6 +82,7 @@ SRS, par construction. Un <code>mode</code> SRS (<code>spaced</code>/<code>learn
   required List&lt;ZSessionItem&gt; queue,
   ZReviewMode mode = ZReviewMode.list,
   ZSrsConfig config = const ZSrsConfig(),
+  ZLapseRequeuePolicy lapsePolicy = const ZLapseRequeuePolicy(),
 })  : assert(
         mode == ZReviewMode.list || mode == ZReviewMode.cramming,
         &#39;ZLinearSessionState ne supporte que les modes linéaires &#39;
@@ -91,6 +96,10 @@ SRS, par construction. Un <code>mode</code> SRS (<code>spaced</code>/<code>learn
       &#47;&#47; Même cas que `z_study_session_engine.dart`.
       &#47;&#47; ignore: prefer_initializing_formals
       _config = config,
+      &#47;&#47; Même faux positif `prefer_initializing_formals` : champ privé,
+      &#47;&#47; paramètre public.
+      &#47;&#47; ignore: prefer_initializing_formals
+      _lapsePolicy = lapsePolicy,
       &#47;&#47; Amorçage direct via le constructeur public de `ZSessionState` (et
       &#47;&#47; non la factory `.initial`) : le runtime linéaire n&#39;emprunte aucun
       &#47;&#47; symbole de la famille SRS.
@@ -129,7 +138,7 @@ SRS, par construction. Un <code>mode</code> SRS (<code>spaced</code>/<code>learn
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the ZStudyOntology class from the zcrud_study_kernel library, for the Dart programming language.">
+  <title>ZStudyOntology class - zcrud_study_kernel library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_study_kernel</a></li>
+    <li><a href="../zcrud_study_kernel/">zcrud_study_kernel.dart</a></li>
+    <li class="self-crumb">ZStudyOntology class</li>
+  </ol>
+  <div class="self-name">ZStudyOntology</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_study_kernel&#47;zcrud_study_kernel-library-sidebar.html"
+    data-below-sidebar="zcrud_study_kernel&#47;ZStudyOntology-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">ZStudyOntology</span> class 
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>Description immuable d'un contexte pédagogique.</p>
+</section>
+
+
+
+    
+  <section class="summary offset-anchor" id="constructors">
+    <h2>Constructors</h2>
+    <dl class="constructor-summary-list">
+        <dt id="ZStudyOntology.new" class="callable">
+          <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/ZStudyOntology.html">ZStudyOntology</a></span><span class="signature">({<span class="parameter" id="param-version"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">version</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-organizationKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span> <span class="parameter-name">organizationKinds</span> = <span class="default-value">const &lt;ZStudyKindSpec&gt;[]</span>, </span><span class="parameter" id="param-orgUnitKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span> <span class="parameter-name">orgUnitKinds</span> = <span class="default-value">const &lt;ZStudyKindSpec&gt;[]</span>, </span><span class="parameter" id="param-groupKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span> <span class="parameter-name">groupKinds</span> = <span class="default-value">const &lt;ZStudyKindSpec&gt;[]</span>, </span><span class="parameter" id="param-programKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span> <span class="parameter-name">programKinds</span> = <span class="default-value">const &lt;ZStudyKindSpec&gt;[]</span>, </span><span class="parameter" id="param-periodKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span> <span class="parameter-name">periodKinds</span> = <span class="default-value">const &lt;ZStudyKindSpec&gt;[]</span>, </span><span class="parameter" id="param-courseKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span> <span class="parameter-name">courseKinds</span> = <span class="default-value">const &lt;ZStudyKindSpec&gt;[]</span>, </span><span class="parameter" id="param-topicKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span> <span class="parameter-name">topicKinds</span> = <span class="default-value">const &lt;ZStudyKindSpec&gt;[]</span>, </span><span class="parameter" id="param-vocabularies"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyVocabularySpec.html">ZStudyVocabularySpec</a></span>&gt;</span></span> <span class="parameter-name">vocabularies</span> = <span class="default-value">const &lt;ZStudyVocabularySpec&gt;[]</span>, </span><span class="parameter" id="param-containmentRules"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyContainmentRule-class.html">ZStudyContainmentRule</a></span>&gt;</span></span> <span class="parameter-name">containmentRules</span> = <span class="default-value">const &lt;ZStudyContainmentRule&gt;[]</span>, </span><span class="parameter" id="param-displayRules"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyDisplayRules-class.html">ZStudyDisplayRules</a>?</span> <span class="parameter-name">displayRules</span></span>})</span>
+        </dt>
+        <dd>
+          Construit une ontologie.
+            <div class="constructor-modifier features">const</div>
+        </dd>
+        <dt id="ZStudyOntology.fromMap" class="callable">
+          <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/ZStudyOntology.fromMap.html">ZStudyOntology.fromMap</a></span><span class="signature">(<span class="parameter" id="fromMap-param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>)</span>
+        </dt>
+        <dd>
+          Reconstruit défensivement depuis une map persistée (invariant AD-10).
+            <div class="constructor-modifier features">factory</div>
+        </dd>
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="allKinds" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/allKinds.html">allKinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Tous les types déclarés, registres concaténés dans un ordre stable.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="containmentRules" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/containmentRules.html">containmentRules</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyContainmentRule-class.html">ZStudyContainmentRule</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Règles de contenance inter-registres.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="courseKinds" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/courseKinds.html">courseKinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Types de cours déclarés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="displayRules" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/displayRules.html">displayRules</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study_kernel/ZStudyDisplayRules-class.html">ZStudyDisplayRules</a>?</span>
+  
+
+</dt>
+<dd>
+  Préférences d'affichage, <code>null</code> si aucune.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="groupKinds" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/groupKinds.html">groupKinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Types de groupe déclarés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="hashCode" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">override</span></div>
+
+</dd>
+
+        <dt id="organizationKinds" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/organizationKinds.html">organizationKinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Types d'organisation déclarés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="orgUnitKinds" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/orgUnitKinds.html">orgUnitKinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Types d'unité d'organisation déclarés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="periodKinds" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/periodKinds.html">periodKinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Types de période déclarés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="programKinds" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/programKinds.html">programKinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Types de programme déclarés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="topicKinds" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/topicKinds.html">topicKinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Types de thème déclarés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="version" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/version.html">version</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Version de l'ontologie — chaîne opaque, défaut <code>''</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="vocabularies" class="property">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/vocabularies.html">vocabularies</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyVocabularySpec.html">ZStudyVocabularySpec</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Vocabulaires déclarés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="copyWith" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/copyWith.html">copyWith</a></span><span class="signature">(<wbr>{<span class="parameter" id="copyWith-param-version"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">version</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-organizationKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">organizationKinds</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-orgUnitKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">orgUnitKinds</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-groupKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">groupKinds</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-programKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">programKinds</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-periodKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">periodKinds</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-courseKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">courseKinds</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-topicKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">topicKinds</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-vocabularies"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">vocabularies</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-containmentRules"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">containmentRules</span> = <span class="default-value">_undefined</span>, </span><span class="parameter" id="copyWith-param-displayRules"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">displayRules</span> = <span class="default-value">_undefined</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study_kernel/ZStudyOntology-class.html">ZStudyOntology</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Copie à sentinelle (un argument omis préserve la valeur, <code>null</code> explicite
+remet à <code>null</code>).
+  
+
+</dd>
+
+        <dt id="kindSpec" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/kindSpec.html">kindSpec</a></span><span class="signature">(<wbr><span class="parameter" id="kindSpec-param-kind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Spécification du type <code>kind</code>, ou <code>null</code> si l'ontologie ne le déclare pas.
+  
+
+</dd>
+
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toMap" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/toMap.html">toMap</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Sérialise vers la map persistée ; une collection vide n'écrit pas de clé.
+  
+
+</dd>
+
+        <dt id="toString" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A string representation of this object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="vocabulary" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/vocabulary.html">vocabulary</a></span><span class="signature">(<wbr><span class="parameter" id="vocabulary-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">key</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../zcrud_study_kernel/ZStudyVocabularySpec.html">ZStudyVocabularySpec</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Vocabulaire de clé <code>key</code>, ou <code>null</code> si non déclaré.
+  
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyOntology/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The equality operator.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+    
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_study_kernel</a></li>
+    <li><a href="../zcrud_study_kernel/">zcrud_study_kernel</a></li>
+    <li class="self-crumb">ZStudyOntology class</li>
+</ol>
+
+    <h5>zcrud_study_kernel library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study_kernel
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

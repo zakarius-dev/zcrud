@@ -71,9 +71,8 @@ remplace chaque diacritique Latin par sa forme ASCII (table <code>_foldTable</co
 <strong>Idempotent</strong> (<code>zFoldDiacritics(zFoldDiacritics(x)) == zFoldDiacritics(x)</code>)
 et total (chaîne vide → chaîne vide ; ne lève jamais).</p>
 <p><code>folding</code> choisit la <strong>profondeur</strong> du pliage. Le défaut
-<a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacritics</a> conserve les blancs — comportement historique,
-inchangé pour tout appelant existant. <a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacriticsAndSpaces</a>
-supprime en plus <strong>tous</strong> les blancs :
+<a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacritics</a> conserve les blancs ;
+<a href="../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacriticsAndSpaces</a> supprime en plus <strong>tous</strong> les blancs :
 <code>zFoldDiacritics('SARL U', folding: ZSearchFolding.diacriticsAndSpaces)</code>
 vaut <code>'sarlu'</code>. Les deux modes restent idempotents.</p>
 </section>
@@ -126,7 +125,7 @@ vaut <code>'sarlu'</code>. Les deux modes restent idempotents.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

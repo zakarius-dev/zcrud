@@ -120,11 +120,50 @@ Widget build(BuildContext context) {
     seedTitle: title,
   );
   final int identitySlot = palette.indexOf(identityKey);
-  final ZColorPair pair = zResolveColorKeyOrSlot(
+  final ZColorPair resolvedPair = zResolveColorKeyOrSlot(
     context,
     identityKey,
     slotIndex: identitySlot,
   );
+
+  &#47;&#47; ── Dégradé de bande : demande explicite, puis repli de signature ────────
+  &#47;&#47; Le dégradé de bande et la couleur du dossier sont deux décisions
+  &#47;&#47; SÉPARÉES. Un dégradé demandé explicitement — par la spécification
+  &#47;&#47; [accentGradient], ou par une clé [gradientKey] résolue au seam de l&#39;hôte
+  &#47;&#47; — est consulté sans regarder la couleur : c&#39;est ce qui permet d&#39;obtenir
+  &#47;&#47; une carte teintée par la couleur du dossier ET portant sa bande.
+  final ZGradientSpec? requested =
+      accentGradient ??
+      ((gradientKey != null &amp;&amp; gradientKey!.isNotEmpty)
+          ? zResolveGradient(context, gradientKey!)
+          : null);
+
+  &#47;&#47; Une couleur DÉCLARÉE prime toujours, sous ses deux formes : la clé passée
+  &#47;&#47; à la carte, et la réponse du résolveur de couleurs de l&#39;hôte pour cette
+  &#47;&#47; identité. Le repli de signature n&#39;est donc consulté que là où la carte
+  &#47;&#47; se replierait sur un créneau de palette déduit du titre — c&#39;est-à-dire là
+  &#47;&#47; où personne n&#39;a rien choisi, et où rien n&#39;a été demandé non plus.
+  final bool declared =
+      (colorKey != null &amp;&amp; colorKey!.isNotEmpty) ||
+      ZcrudScope.maybeOf(context)?.colorKeyResolver?.call(
+            material.colorScheme,
+            identityKey,
+          ) !=
+          null;
+  final ZGradientSpec? signature =
+      requested ??
+      (declared ? null : zResolveGradient(context, zSignatureKey(identityKey)));
+  final List&lt;Color&gt;? stops = signature?.gradient.colors;
+  final bool hasSignature = stops != null &amp;&amp; stops.isNotEmpty;
+
+  &#47;&#47; Partage des rôles quand les deux coexistent : la couleur déclarée pilote
+  &#47;&#47; la MATIÈRE (tuile, badges, sous-titre, liseré) — c&#39;est le sens même de
+  &#47;&#47; « déclarer une couleur » — et le dégradé pilote la BANDE. Sans couleur
+  &#47;&#47; déclarée, la matière suit la tête du dégradé : bande, tuile, badges et
+  &#47;&#47; sous-titre partagent alors une seule teinte, jamais deux sources.
+  final ZColorPair pair = (hasSignature &amp;&amp; !declared)
+      ? ZColorPair(color: stops.first, onColor: signature!.onGradient)
+      : resolvedPair;
 
   final double resolvedTint =
       tintAlpha ??
@@ -172,7 +211,19 @@ Widget build(BuildContext context) {
           : SizedBox(
               key: accentKey,
               height: resolvedAccentHeight,
-              child: ColoredBox(color: readable),
+              child: hasSignature
+                  ? DecoratedBox(
+                      &#47;&#47; AD-13 : la bande adopte la géométrie du thème quand
+                      &#47;&#47; le dégradé n&#39;en déclare pas — sans jetons, la
+                      &#47;&#47; décoration reste identique au champ près.
+                      decoration: BoxDecoration(
+                        gradient: zApplyThemedGradientGeometry(
+                          signature!.gradient,
+                          theme,
+                        ),
+                      ),
+                    )
+                  : ColoredBox(color: readable),
             ));
 
   return ZFolderCard(
@@ -195,6 +246,10 @@ Widget build(BuildContext context) {
         footerPlacement ??
         theme.folderCardFooterPlacement ??
         ZFolderCardReference.footerPlacement,
+    &#47;&#47; Transmis TEL QUEL (donc `null` par défaut) : la carte par défaut n&#39;a
+    &#47;&#47; pas de répartition de référence propre — la primitive reste sur son
+    &#47;&#47; ancrage historique tant que l&#39;hôte n&#39;en demande pas un autre.
+    bodyPlacement: bodyPlacement,
     &#47;&#47; Laissé tel quel (donc `null` par défaut) : la primitive applique la
     &#47;&#47; MÊME chaîne jeton &gt; constante, et il n&#39;existe qu&#39;un seuil dans le socle.
     footerBesideMinWidth: footerBesideMinWidth,
@@ -245,7 +300,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

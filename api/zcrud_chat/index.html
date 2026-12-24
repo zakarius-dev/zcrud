@@ -81,29 +81,29 @@ d'annulation. <strong>N'utilisez pas ce paquet</strong> si vous traitez des conv
 hors Flutter (migration, script, traitement serveur) : passez directement
 par <code>zcrud_chat_kernel</code>, qui n'a aucune dépendance Flutter.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
 <pre class="language-dart"><code class="language-dart">import 'package:flutter/widgets.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
-import 'package:zcrud_core/domain.dart';
 
 /// Un contrôleur minimal : l'hôte fournit le transport, l'exécuteur de
-/// verbes, la confirmation et la fabrique d'identité de requête.
+/// verbes, la confirmation et le style de génération. `ZChatDraftRequestBuilder`
+/// recopie le texte et les pièces jointes dans la requête.
 ZChatController buildController({
   required ZChatStreamPort streamPort,
   required ZChatActionExecutor actionExecutor,
+  required ZChatGenerationStyle style,
 }) {
   return ZChatController(
     streamPort: streamPort,
     actionExecutor: actionExecutor,
     confirm: (ZChatActionPlan plan) async =&gt; true,
-    newRequestId: () =&gt; DateTime.now().microsecondsSinceEpoch.toString(),
-    buildRequest: (ZChatDraft draft) =&gt;
-        ZChatGenerationRequest(prompt: draft.text),
+    newRequestId: ZChatSequentialRequestIds('conversation-1').call,
+    buildRequest: ZChatDraftRequestBuilder(style: style).call,
   );
 }
 
@@ -355,7 +355,7 @@ ni Markdown, ni Syncfusion : un rendu riche se branche par
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

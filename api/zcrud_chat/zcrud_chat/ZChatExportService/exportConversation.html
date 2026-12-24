@@ -108,7 +108,7 @@
         ),
       );
       final ZResult&lt;Uint8List&gt; bytes = await composer.compose(source);
-      return bytes.fold(
+      return bytes.fold&lt;ZResult&lt;ZChatExportResult&gt;&gt;(
         Left&lt;ZFailure, ZChatExportResult&gt;.new,
         (Uint8List b) =&gt; Right&lt;ZFailure, ZChatExportResult&gt;(
           ZChatBinaryExport(
@@ -167,7 +167,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

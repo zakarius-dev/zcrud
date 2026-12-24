@@ -57,11 +57,13 @@
 <span class="returntype"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a></span>
 <span class="name ">slot</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="slot-param-artifacts"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_chat/ZChatArtifactSpec-class.html">ZChatArtifactSpec</a></span>&gt;</span></span> <span class="parameter-name">artifacts</span>, </span></li>
 <li><span class="parameter" id="slot-param-host"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">host</span>, </span></li>
+<li><span class="parameter" id="slot-param-hostPosition"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactHostPosition.html">ZChatArtifactHostPosition</a></span> <span class="parameter-name">hostPosition</span> = <span class="default-value">ZChatArtifactHostPosition.above</span>, </span></li>
 <li><span class="parameter" id="slot-param-skin"><span class="type-annotation"><a href="../../zcrud_chat/ZChatNotebookSkin-class.html">ZChatNotebookSkin</a>?</span> <span class="parameter-name">skin</span>, </span></li>
 <li><span class="parameter" id="slot-param-confirm"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactConfirm.html">ZChatArtifactConfirm</a>?</span> <span class="parameter-name">confirm</span>, </span></li>
 <li><span class="parameter" id="slot-param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span></li>
 <li><span class="parameter" id="slot-param-menuBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span></li>
 <li><span class="parameter" id="slot-param-menuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">menuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span>, </span></li>
+<li><span class="parameter" id="slot-param-menuAnchor"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span> <span class="parameter-name">menuAnchor</span> = <span class="default-value">ZChatArtifactMenuAnchor.adaptive</span>, </span></li>
 </ol>})
 
       
@@ -73,10 +75,13 @@
 quand rien n'est déclaré — le créneau est alors absent de l'arbre
 (invariant AD-4), et l'hôte passif retrouve son rendu au widget près.</p>
 <p><code>host</code> est le créneau d'actions que l'hôte avait déjà : les deux
-<strong>cohabitent</strong> — son contenu est rendu au-dessus de la rangée, jamais
-remplacé par elle. La composition vit ICI, et non dans
-<code>ZChatNotebookView</code> : la surface notebook doit rester une composition
-mince — elle relaie, elle ne dispose pas (garde CMP-F2).</p>
+<strong>cohabitent</strong> — son contenu n'est jamais remplacé par la rangée, et
+<code>hostPosition</code> dit où il va : au-dessus (défaut), en dessous, ou dans
+la grille elle-même (<a href="../../zcrud_chat/ZChatArtifactHostPosition.html">ZChatArtifactHostPosition.inline</a> — même <code>Wrap</code>,
+même repli responsive, même espacement que les glyphes). La composition
+vit ICI, et non dans <code>ZChatNotebookView</code> : la surface notebook doit
+rester une composition mince — elle relaie, elle ne dispose pas (garde
+CMP-F2).</p>
 </section>
 
 
@@ -86,14 +91,18 @@ mince — elle relaie, elle ne dispose pas (garde CMP-F2).</p>
   <pre class="language-dart"><code class="language-dart">static ZChatMessageSlotBuilder slot({
   required List&lt;ZChatArtifactSpec&gt; artifacts,
   ZChatMessageSlotBuilder? host,
+  ZChatArtifactHostPosition hostPosition = ZChatArtifactHostPosition.above,
   ZChatNotebookSkin? skin,
   ZChatArtifactConfirm? confirm,
   double? spacing,
   ZChatArtifactMenuBuilder? menuBuilder,
   int menuCrossAxisCount = kZChatArtifactMenuCrossAxisCount,
+  ZChatArtifactMenuAnchor menuAnchor = ZChatArtifactMenuAnchor.adaptive,
 }) =&gt; (BuildContext context, ZChatMessage message) {
   final Widget? own = host?.call(context, message);
   if (artifacts.isEmpty) return own;
+  final bool inline =
+      own != null &amp;&amp; hostPosition == ZChatArtifactHostPosition.inline;
   final Widget bar = ZChatArtifactBar(
     message: message,
     artifacts: artifacts,
@@ -102,12 +111,16 @@ mince — elle relaie, elle ne dispose pas (garde CMP-F2).</p>
     spacing: spacing,
     menuBuilder: menuBuilder,
     menuCrossAxisCount: menuCrossAxisCount,
+    menuAnchor: menuAnchor,
+    trailing: inline ? own : null,
   );
-  if (own == null) return bar;
+  if (own == null || inline) return bar;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
-    children: &lt;Widget&gt;[own, bar],
+    children: hostPosition == ZChatArtifactHostPosition.below
+        ? &lt;Widget&gt;[bar, own]
+        : &lt;Widget&gt;[own, bar],
   );
 };</code></pre>
 </section>
@@ -137,7 +150,7 @@ mince — elle relaie, elle ne dispose pas (garde CMP-F2).</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

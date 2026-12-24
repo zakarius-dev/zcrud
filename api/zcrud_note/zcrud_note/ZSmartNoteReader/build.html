@@ -112,11 +112,25 @@ Widget build(BuildContext context) {
   &#47;&#47; Pont IDENTITÉ : `note.content` EST la valeur neutre — aucune
   &#47;&#47; transformation, codec `ZDeltaCodec` (identité). `label` = titre de la note
   &#47;&#47; pour la sémantique.
-  return ZMarkdownReader(
+  final Widget body = ZMarkdownReader(
     value: note.content,
     codec: const ZDeltaCodec(),
     label: note.title,
     placeholder: placeholder ?? _kDefaultPlaceholder,
+  );
+  final ZAudioPlaybackPort? port = audioPort;
+  final ZAudioSource? source = ZNoteAudioPlayer.canPlay(note, port)
+      ? ZNoteAudioPlayer.sourceOf(note)
+      : null;
+  &#47;&#47; INERTIE : aucune des trois conditions réunies ⇒ on rend le lecteur riche
+  &#47;&#47; SEUL, sans le moindre conteneur ajouté (arbre identique à l&#39;existant).
+  if (source == null || port == null) return body;
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: &lt;Widget&gt;[
+      ZNoteAudioPlayer(source: source, port: port),
+      Expanded(child: body),
+    ],
   );
 }</code></pre>
 </section>
@@ -146,7 +160,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_note
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

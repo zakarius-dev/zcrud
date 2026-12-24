@@ -56,17 +56,32 @@
       const
       <span class="name ">ZChatComposer</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../../zcrud_chat/ZChatController-class.html">ZChatController</a></span> <span class="parameter-name">controller</span>, </span></li>
 <li><span class="parameter" id="param-cursorColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">cursorColor</span>, </span></li>
+<li><span class="parameter" id="param-status"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">status</span>, </span></li>
+<li><span class="parameter" id="param-editingBanner"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">editingBanner</span>, </span></li>
+<li><span class="parameter" id="param-progress"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">progress</span>, </span></li>
+<li><span class="parameter" id="param-suggestions"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">suggestions</span>, </span></li>
+<li><span class="parameter" id="param-attachments"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">attachments</span>, </span></li>
 <li><span class="parameter" id="param-leading"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">leading</span>, </span></li>
 <li><span class="parameter" id="param-trailing"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">trailing</span>, </span></li>
 <li><span class="parameter" id="param-tools"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">tools</span>, </span></li>
 <li><span class="parameter" id="param-capture"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">capture</span>, </span></li>
+<li><span class="parameter" id="param-counter"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">counter</span>, </span></li>
 <li><span class="parameter" id="param-hint"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a>?</span> <span class="parameter-name">hint</span>, </span></li>
 <li><span class="parameter" id="param-settings"><span class="type-annotation"><a href="../../zcrud_chat/ZChatSettingsController-class.html">ZChatSettingsController</a>?</span> <span class="parameter-name">settings</span>, </span></li>
+<li><span class="parameter" id="param-attachmentController"><span class="type-annotation"><a href="../../zcrud_chat/ZChatAttachmentController-class.html">ZChatAttachmentController</a>?</span> <span class="parameter-name">attachmentController</span>, </span></li>
+<li><span class="parameter" id="param-toolController"><span class="type-annotation"><a href="../../zcrud_chat/ZChatToolController-class.html">ZChatToolController</a>?</span> <span class="parameter-name">toolController</span>, </span></li>
+<li><span class="parameter" id="param-captureController"><span class="type-annotation"><a href="../../zcrud_chat/ZChatCaptureController-class.html">ZChatCaptureController</a>?</span> <span class="parameter-name">captureController</span>, </span></li>
+<li><span class="parameter" id="param-compact"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">compact</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-sendAlignment"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSendAlignment.html">ZChatComposerSendAlignment</a></span> <span class="parameter-name">sendAlignment</span> = <span class="default-value">ZChatComposerSendAlignment.bottom</span>, </span></li>
+<li><span class="parameter" id="param-bandPlacement"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerBandPlacement.html">ZChatComposerBandPlacement</a></span> <span class="parameter-name">bandPlacement</span> = <span class="default-value">ZChatComposerBandPlacement.below</span>, </span></li>
 <li><span class="parameter" id="param-focusNode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/FocusNode-class.html">FocusNode</a>?</span> <span class="parameter-name">focusNode</span>, </span></li>
 <li><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span></li>
 <li><span class="parameter" id="param-minLines"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">minLines</span> = <span class="default-value">1</span>, </span></li>
 <li><span class="parameter" id="param-maxLines"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxLines</span> = <span class="default-value">5</span>, </span></li>
 <li><span class="parameter" id="param-submitPolicy"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSubmitPolicy-class.html">ZChatComposerSubmitPolicy</a></span> <span class="parameter-name">submitPolicy</span> = <span class="default-value">ZChatComposerSubmitPolicy.standard</span>, </span></li>
+<li><span class="parameter" id="param-history"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerHistoryPort-class.html">ZChatComposerHistoryPort</a>?</span> <span class="parameter-name">history</span>, </span></li>
+<li><span class="parameter" id="param-affordance"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerAffordanceController-class.html">ZChatComposerAffordanceController</a>?</span> <span class="parameter-name">affordance</span>, </span></li>
+<li><span class="parameter" id="param-voice"><span class="type-annotation"><a href="../../zcrud_chat/ZChatVoiceSessionController-class.html">ZChatVoiceSessionController</a>?</span> <span class="parameter-name">voice</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -82,17 +97,32 @@
   <pre class="language-dart"><code class="language-dart">const ZChatComposer({
   required this.controller,
   required this.cursorColor,
+  this.status,
+  this.editingBanner,
+  this.progress,
+  this.suggestions,
+  this.attachments,
   this.leading,
   this.trailing,
   this.tools,
   this.capture,
+  this.counter,
   this.hint,
   this.settings,
+  this.attachmentController,
+  this.toolController,
+  this.captureController,
+  this.compact = false,
+  this.sendAlignment = ZChatComposerSendAlignment.bottom,
+  this.bandPlacement = ZChatComposerBandPlacement.below,
   this.focusNode,
   this.padding,
   this.minLines = 1,
   this.maxLines = 5,
   this.submitPolicy = ZChatComposerSubmitPolicy.standard,
+  this.history,
+  this.affordance,
+  this.voice,
   super.key,
 });</code></pre>
 </section>
@@ -122,7 +152,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

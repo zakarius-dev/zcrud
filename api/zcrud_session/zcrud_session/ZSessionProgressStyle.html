@@ -119,6 +119,44 @@ points deviendraient illisibles.</p>
 
 </dd>
 
+            <dt id="segmentedMarker" class="constant">
+    <span class="name ">segmentedMarker</span>
+  <span class="signature">&#8594; const <a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
+  
+
+</dt>
+<dd>
+  <p>Barre segmentée <strong>à marqueur</strong> — segments détachés, tous pleinement
+arrondis, surmontés d'un repère triangulaire sur le segment courant.</p>
+<p>Ce que ce style dit de plus que <a href="../zcrud_session/ZSessionProgressStyle.html">segmentedBar</a> : <em>où</em> on en est. La barre
+segmentée signale la carte courante en l'épaississant, ce qui se perd dès
+que la file est longue (un segment 1,5 fois plus haut au milieu de
+quarante segments ne saute pas aux yeux). Le marqueur, lui, est un repère
+<strong>hors bande</strong> : il vit au-dessus de la barre, il ne dispute sa place à
+aucun segment, et il reste repérable quelle que soit la longueur de la
+file.</p>
+<p>Les segments sont <strong>détachés</strong> : chacun garde ses quatre coins arrondis,
+séparé du suivant par un intervalle. Une barre dont seules les extrémités
+sont arrondies laisse croire à une jauge continue — ici chaque segment est
+une carte, et sa forme le dit.</p>
+<p>Rien n'est codé en dur : l'épaisseur vient de
+<a href="../zcrud_session/ZSessionProgressIndicator/segmentedMarkerThickness.html">ZSessionProgressIndicator.segmentedMarkerThickness</a> (défaut :
+<code>ZcrudTheme.gapS</code>), toute la géométrie (intervalle, rayon, taille du
+marqueur) en dérive, et les couleurs viennent du seam
+<code>zResolveColorKeyOrSlot</code> — le marqueur reprend la couleur du segment
+qu'il désigne, il n'introduit aucun rôle supplémentaire.</p>
+<p><strong>RTL</strong> (invariant AD-13) : le sens de lecture est celui du
+<code>Directionality</code> ambiant. Le premier segment est à gauche en LTR, à droite
+en RTL — aucune direction n'est présumée.</p>
+<p>Contrat a11y <strong>identique aux autres styles</strong> : le nœud
+<a href="../zcrud_session/ZSessionProgressIndicator/progressKey-constant.html">ZSessionProgressIndicator.progressKey</a> porte label et <code>value</code>. Le
+marqueur ne fait que redire visuellement la position déjà annoncée : il
+suit la <strong>même</strong> source bornée que le <code>Semantics(value:)</code>, les deux ne
+peuvent donc pas désigner deux cartes différentes.</p>
+  
+
+</dd>
+
             <dt id="linear" class="constant">
     <span class="name ">linear</span>
   <span class="signature">&#8594; const <a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
@@ -138,6 +176,34 @@ le rayon de <code>ZcrudTheme.radiusS</code> ; les deux couleurs des seams
 identique aux deux autres styles : le <code>Semantics(value: 'position/total')</code>
 reste porté par <a href="../zcrud_session/ZSessionProgressIndicator/progressKey-constant.html">ZSessionProgressIndicator.progressKey</a> — la couleur
 n'est donc jamais le seul canal (invariant AD-13).</p>
+  
+
+</dd>
+
+            <dt id="pill" class="constant">
+    <span class="name ">pill</span>
+  <span class="signature">&#8594; const <a href="../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span>
+  
+
+</dt>
+<dd>
+  <p>Pilule compacte — la position écrite <strong>en toutes lettres</strong> (« 3/12 »)
+dans une forme de stade, sans aucun élément par carte.</p>
+<p>Le seul style dont l'information passe par du <strong>texte</strong> plutôt que par
+une géométrie : il tient dans une barre d'outils ou un en-tête où même
+une barre continue prendrait toute la largeur, et il reste lisible quel
+que soit <code>total</code> (une file de 500 cartes s'y écrit aussi bien qu'une
+file de 3).</p>
+<p>Rien n'est codé en dur : le fond et le premier plan viennent du seam
+<code>zResolveColorKeyOrSlot</code> (<a href="../zcrud_session/ZSessionProgressIndicator/pillColorKey-constant.html">ZSessionProgressIndicator.pillColorKey</a> et sa
+couleur <code>on*</code> associée, donc un contraste garanti — invariant AD-13), la
+forme d'un <code>StadiumBorder</code> (le rayon suit la hauteur du texte, il n'y a
+donc pas de valeur à poser), les marges internes des tokens
+d'espacement du thème.</p>
+<p>Contrat a11y <strong>identique aux trois autres styles</strong> : le nœud
+<a href="../zcrud_session/ZSessionProgressIndicator/progressKey-constant.html">ZSessionProgressIndicator.progressKey</a> porte label et <code>value</code>, et le
+texte de la pilule est retiré de l'arbre sémantique — sans quoi la même
+position serait annoncée deux fois.</p>
   
 
 </dd>
@@ -305,7 +371,7 @@ n'est donc jamais le seul canal (invariant AD-13).</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

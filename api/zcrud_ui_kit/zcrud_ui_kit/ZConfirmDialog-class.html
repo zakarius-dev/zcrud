@@ -64,6 +64,32 @@ codée en dur). Confirmer → <code>Navigator.pop(context, true)</code>; annuler
 <code>Navigator.pop(context, false)</code>. Avec <code>title: null</code>, le titre est retiré
 entièrement de l'arbre du <code>AlertDialog</code> : ce widget n'invente délibérément
 aucun titre par défaut ou localisé.</p>
+<h2 id="ce-qui-dcide-du-pixel">Ce qui décide du pixel</h2>
+<p>Forme, styles du titre et du message, retrait des actions et couleur de
+l'action destructive viennent de <code>ZConfirmDialogStyle.resolve(context)</code>,
+donc des jetons <code>confirmDialog*</code> de <code>ZcrudTheme</code>. Ces jetons sont
+<strong>transportés <code>null</code></strong> jusqu'à <code>AlertDialog</code> : un <code>null</code> n'est pas une
+absence de style, c'est l'instruction « suis le <code>DialogTheme</code> ambiant, puis
+le défaut Material ». Sans aucun jeton posé, le dialogue est donc au pixel
+près celui d'un <code>AlertDialog</code> nu.</p>
+<p><a href="../zcrud_ui_kit/ZConfirmTone.html">ZConfirmTone.destructive</a> fait exception : la couleur destructive est
+<strong>toujours résolue</strong>, parce qu'aucun composant Material n'en porte. À
+défaut de jeton, elle vaut <code>ColorScheme.error</code>.</p>
+<h2 id="le-style-se-rsout-chez-lappelant">Le style se résout chez l'appelant</h2>
+<p>Une route de dialogue est poussée sur le <code>Navigator</code>, <strong>hors</strong> du sous-arbre
+de l'écran : elle hérite du <code>Theme</code> (capturé par <code>showDialog</code>) mais <strong>pas</strong>
+d'un <code>InheritedWidget</code> ordinaire comme <code>ZcrudScope</code>. Des jetons posés par
+<code>ZcrudScope(theme:)</code> seraient donc invisibles depuis le dialogue. C'est
+pourquoi <a href="../zcrud_ui_kit/ZConfirmDialog/style.html">style</a> existe : <a href="../zcrud_ui_kit/showZConfirmDialog.html">showZConfirmDialog</a> résout le style <strong>au point
+d'appel</strong>, dans le contexte de l'écran, et le transporte. Utilisé
+directement dans un arbre (<code>showDialog</code> fait maison, ou dialogue embarqué),
+ce widget résout lui-même depuis son propre contexte.</p>
+<h2 id="crneaux">Créneaux</h2>
+<p><a href="../zcrud_ui_kit/ZConfirmDialog/icon.html">icon</a> alimente l'<code>icon:</code> de l'<code>AlertDialog</code> (au-dessus du titre).
+<a href="../zcrud_ui_kit/ZConfirmDialog/content.html">content</a> <strong>remplace</strong> le rendu visuel du <a href="../zcrud_ui_kit/ZConfirmDialog/message.html">message</a> — qui reste requis et
+reste le libellé sémantique du dialogue sans titre : une confirmation dont
+la question ne vit que dans un widget graphique serait muette au lecteur
+d'écran.</p>
 <p>Généralement affiché via <a href="../zcrud_ui_kit/showZConfirmDialog.html">showZConfirmDialog</a>, mais utilisable directement
 avec <code>showDialog&lt;bool&gt;</code>.</p>
 </section>
@@ -99,7 +125,7 @@ avec <code>showDialog&lt;bool&gt;</code>.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZConfirmDialog.new" class="callable">
-          <span class="name"><a href="../zcrud_ui_kit/ZConfirmDialog/ZConfirmDialog.html">ZConfirmDialog</a></span><span class="signature">({<span class="parameter" id="param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-confirmLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">confirmLabel</span>, </span><span class="parameter" id="param-cancelLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cancelLabel</span>, </span><span class="parameter" id="param-tone"><span class="type-annotation"><a href="../zcrud_ui_kit/ZConfirmTone.html">ZConfirmTone</a></span> <span class="parameter-name">tone</span> = <span class="default-value">ZConfirmTone.neutral</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_ui_kit/ZConfirmDialog/ZConfirmDialog.html">ZConfirmDialog</a></span><span class="signature">({<span class="parameter" id="param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-content"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">content</span>, </span><span class="parameter" id="param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">icon</span>, </span><span class="parameter" id="param-confirmLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">confirmLabel</span>, </span><span class="parameter" id="param-cancelLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cancelLabel</span>, </span><span class="parameter" id="param-tone"><span class="type-annotation"><a href="../zcrud_ui_kit/ZConfirmTone.html">ZConfirmTone</a></span> <span class="parameter-name">tone</span> = <span class="default-value">ZConfirmTone.neutral</span>, </span><span class="parameter" id="param-style"><span class="type-annotation">ZConfirmDialogStyle?</span> <span class="parameter-name">style</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit le dialog. <code>message</code> est requis; les labels et la <code>tone</code> ont des
@@ -140,6 +166,19 @@ inventé par ce widget.
 
 </dd>
 
+        <dt id="content" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZConfirmDialog/content.html">content</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span>
+  
+
+</dt>
+<dd>
+  Corps <strong>remplaçant</strong> le rendu du <a href="../zcrud_ui_kit/ZConfirmDialog/message.html">message</a>, ou <code>null</code> pour le rendu
+texte par défaut.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -149,6 +188,18 @@ inventé par ce widget.
 <dd class="inherited">
   The hash code for this object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="icon" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZConfirmDialog/icon.html">icon</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span>
+  
+
+</dt>
+<dd>
+  Icône optionnelle affichée au-dessus du titre par <code>AlertDialog</code>.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -171,7 +222,8 @@ inventé par ce widget.
 
 </dt>
 <dd>
-  Message / question de confirmation.
+  Message / question de confirmation. Toujours requis : même remplacé
+visuellement par <a href="../zcrud_ui_kit/ZConfirmDialog/content.html">content</a>, il reste le canal sémantique du dialogue.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -185,6 +237,20 @@ inventé par ce widget.
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="style" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZConfirmDialog/style.html">style</a></span>
+  <span class="signature">&#8594; ZConfirmDialogStyle?</span>
+  
+
+</dt>
+<dd>
+  Style résolu <strong>à la place</strong> de ce widget, ou <code>null</code> pour le résoudre
+depuis son propre contexte. Sert à transporter les jetons de l'écran
+jusqu'à une route de dialogue, qui n'en hérite pas.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -403,7 +469,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

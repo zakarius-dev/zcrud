@@ -97,20 +97,30 @@ Stream&lt;List&lt;T&gt;&gt; watchAll() {
             try {
               controller.add(_snapshot());
             } on Object catch (e, s) {
-              _log(&#39;événement hive en erreur (kind=$_kind)&#39;,
-                  error: e, stackTrace: s);
+              _log(
+                &#39;événement hive en erreur (kind=$_kind)&#39;,
+                error: e,
+                stackTrace: s,
+              );
               controller.addError(_toFailure(e));
             }
           },
           onError: (Object e, StackTrace s) {
-            _log(&#39;flux hive en erreur (kind=$_kind)&#39;, error: e, stackTrace: s);
+            _log(
+              &#39;flux hive en erreur (kind=$_kind)&#39;,
+              error: e,
+              stackTrace: s,
+            );
             controller.addError(_toFailure(e));
           },
         );
         _subs.add(sub!);
       } on Object catch (e, s) {
-        _log(&#39;construction du flux hive en erreur (kind=$_kind)&#39;,
-            error: e, stackTrace: s);
+        _log(
+          &#39;construction du flux hive en erreur (kind=$_kind)&#39;,
+          error: e,
+          stackTrace: s,
+        );
         controller.addError(_toFailure(e));
       }
     },
@@ -158,7 +168,7 @@ Stream&lt;List&lt;T&gt;&gt; watchAll() {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

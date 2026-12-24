@@ -71,7 +71,12 @@ requis (<code>grid</code> = grille de cartes responsive, sans Syncfusion).</li>
 </li>
 <li>En présence d'une <a href="../zcrud_core/DynamicList/selection.html">selection</a> et/ou de <a href="../zcrud_core/DynamicList/rowActions.html">rowActions</a>, un
 <a href="../zcrud_core/ZListInteraction-class.html">ZListInteraction</a> neutre est construit (sélection keyée par <code>id</code>, actions
-filtrées par <code>ZcrudScope.acl</code>) et passé au renderer / rendu dans le cœur.</li>
+filtrées par <code>ZcrudScope.acl</code>) et passé au renderer / rendu dans le cœur.
+Un rappel de tri (<a href="../zcrud_core/DynamicList/onSortChanged.html">onSortChanged</a>), une teinte (<a href="../zcrud_core/DynamicList/rowTint.html">rowTint</a>) ou une
+identité de demande (<a href="../zcrud_core/DynamicList/queryKey.html">queryKey</a>) le font aussi construire, pour le seul
+renderer : ni le tri d'en-tête, ni la
+teinte, ni le déclencheur replié des actions (<a href="../zcrud_core/DynamicList/rowActionsTrigger.html">rowActionsTrigger</a>) ne
+sont rendus par les vues du cœur (<code>builder</code>, <code>grid</code>, <code>custom</code>).</li>
 </ul>
 </section>
 
@@ -106,14 +111,14 @@ filtrées par <code>ZcrudScope.acl</code>) et passé au renderer / rendu dans le
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="DynamicList.new" class="callable">
-          <span class="name"><a href="../zcrud_core/DynamicList/DynamicList.html">DynamicList</a></span><span class="signature">({<span class="parameter" id="param-fields"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">fields</span>, </span><span class="parameter" id="param-state"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZListViewState-class.html">ZListViewState</a></span> <span class="parameter-name">state</span>, </span><span class="parameter" id="param-layout"><span class="type-annotation"><a href="../zcrud_core/ZListLayout-class.html">ZListLayout</a></span> <span class="parameter-name">layout</span> = <span class="default-value">const ZListDataGridLayout()</span>, </span><span class="parameter" id="param-renderer"><span class="type-annotation"><a href="../zcrud_core/ZListRenderer-class.html">ZListRenderer</a>?</span> <span class="parameter-name">renderer</span>, </span><span class="parameter" id="param-columnPolicy"><span class="type-annotation"><a href="../zcrud_core/ZColumnPolicy-class.html">ZColumnPolicy</a>?</span> <span class="parameter-name">columnPolicy</span>, </span><span class="parameter" id="param-selection"><span class="type-annotation"><a href="../zcrud_core/ZListSelectionController-class.html">ZListSelectionController</a>?</span> <span class="parameter-name">selection</span>, </span><span class="parameter" id="param-selectionActivation"><span class="type-annotation"><a href="../zcrud_core/ZListSelectionActivation.html">ZListSelectionActivation</a></span> <span class="parameter-name">selectionActivation</span> = <span class="default-value">ZListSelectionActivation.always</span>, </span><span class="parameter" id="param-rowActions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZRowAction-class.html">ZRowAction</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span>?</span> <span class="parameter-name">rowActions</span>, </span><span class="parameter" id="param-entityFor"><span class="type-annotation">T?</span> <span class="parameter-name">entityFor</span>(<span class="parameter" id="param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="param-rowAcl"><span class="type-annotation"><a href="../zcrud_core/ZRowAclResolver.html">ZRowAclResolver</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span>?</span> <span class="parameter-name">rowAcl</span>, </span><span class="parameter" id="param-actionAclMode"><span class="type-annotation"><a href="../zcrud_core/ZActionAclMode.html">ZActionAclMode</a></span> <span class="parameter-name">actionAclMode</span> = <span class="default-value">ZActionAclMode.hide</span>, </span><span class="parameter" id="param-onSelectionChanged"><span class="type-annotation">void</span> <span class="parameter-name">onSelectionChanged</span>(<span class="parameter" id="param-selectedIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">selectedIds</span></span>)?, </span><span class="parameter" id="param-collectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">collectionId</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/DynamicList/DynamicList.html">DynamicList</a></span><span class="signature">({<span class="parameter" id="param-fields"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">fields</span>, </span><span class="parameter" id="param-state"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZListViewState-class.html">ZListViewState</a></span> <span class="parameter-name">state</span>, </span><span class="parameter" id="param-layout"><span class="type-annotation"><a href="../zcrud_core/ZListLayout-class.html">ZListLayout</a></span> <span class="parameter-name">layout</span> = <span class="default-value">const ZListDataGridLayout()</span>, </span><span class="parameter" id="param-renderer"><span class="type-annotation"><a href="../zcrud_core/ZListRenderer-class.html">ZListRenderer</a>?</span> <span class="parameter-name">renderer</span>, </span><span class="parameter" id="param-columnPolicy"><span class="type-annotation"><a href="../zcrud_core/ZColumnPolicy-class.html">ZColumnPolicy</a>?</span> <span class="parameter-name">columnPolicy</span>, </span><span class="parameter" id="param-selection"><span class="type-annotation"><a href="../zcrud_core/ZListSelectionController-class.html">ZListSelectionController</a>?</span> <span class="parameter-name">selection</span>, </span><span class="parameter" id="param-selectionActivation"><span class="type-annotation"><a href="../zcrud_core/ZListSelectionActivation.html">ZListSelectionActivation</a></span> <span class="parameter-name">selectionActivation</span> = <span class="default-value">ZListSelectionActivation.always</span>, </span><span class="parameter" id="param-rowActions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZRowAction-class.html">ZRowAction</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span>?</span> <span class="parameter-name">rowActions</span>, </span><span class="parameter" id="param-entityFor"><span class="type-annotation">T?</span> <span class="parameter-name">entityFor</span>(<span class="parameter" id="param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="param-rowAcl"><span class="type-annotation"><a href="../zcrud_core/ZRowAclResolver.html">ZRowAclResolver</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span>?</span> <span class="parameter-name">rowAcl</span>, </span><span class="parameter" id="param-actionAclMode"><span class="type-annotation"><a href="../zcrud_core/ZActionAclMode.html">ZActionAclMode</a></span> <span class="parameter-name">actionAclMode</span> = <span class="default-value">ZActionAclMode.hide</span>, </span><span class="parameter" id="param-onSelectionChanged"><span class="type-annotation">void</span> <span class="parameter-name">onSelectionChanged</span>(<span class="parameter" id="param-selectedIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">selectedIds</span></span>)?, </span><span class="parameter" id="param-collectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">collectionId</span>, </span><span class="parameter" id="param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">sorts</span> = <span class="default-value">const &lt;ZSort&gt;[]</span>, </span><span class="parameter" id="param-onSortChanged"><span class="type-annotation">void</span> <span class="parameter-name">onSortChanged</span>(<span class="parameter" id="param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">sorts</span></span>)?, </span><span class="parameter" id="param-rowActionsTrigger"><span class="type-annotation"><a href="../zcrud_core/ZRowActionsTriggerBuilder.html">ZRowActionsTriggerBuilder</a>?</span> <span class="parameter-name">rowActionsTrigger</span>, </span><span class="parameter" id="param-rowActionsCollapsed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">rowActionsCollapsed</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-rowTint"><span class="type-annotation"><a href="../zcrud_core/ZRowTint-class.html">ZRowTint</a>?</span> <span class="parameter-name">rowTint</span>(<span class="parameter" id="param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="param-queryKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">queryKey</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit l'hôte de liste piloté par <code>state</code> et <code>layout</code>.
             <div class="constructor-modifier features">const</div>
         </dd>
         <dt id="DynamicList.rows" class="callable">
-          <span class="name"><a href="../zcrud_core/DynamicList/DynamicList.rows.html">DynamicList.rows</a></span><span class="signature">(<span class="parameter" id="rows-param-fields"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">fields</span>, </span><span class="parameter" id="rows-param-rows"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span>&gt;</span></span> <span class="parameter-name">rows</span>, {</span><span class="parameter" id="rows-param-layout"><span class="type-annotation"><a href="../zcrud_core/ZListLayout-class.html">ZListLayout</a></span> <span class="parameter-name">layout</span> = <span class="default-value">const ZListDataGridLayout()</span>, </span><span class="parameter" id="rows-param-renderer"><span class="type-annotation"><a href="../zcrud_core/ZListRenderer-class.html">ZListRenderer</a>?</span> <span class="parameter-name">renderer</span>, </span><span class="parameter" id="rows-param-columnPolicy"><span class="type-annotation"><a href="../zcrud_core/ZColumnPolicy-class.html">ZColumnPolicy</a>?</span> <span class="parameter-name">columnPolicy</span>, </span><span class="parameter" id="rows-param-selection"><span class="type-annotation"><a href="../zcrud_core/ZListSelectionController-class.html">ZListSelectionController</a>?</span> <span class="parameter-name">selection</span>, </span><span class="parameter" id="rows-param-selectionActivation"><span class="type-annotation"><a href="../zcrud_core/ZListSelectionActivation.html">ZListSelectionActivation</a></span> <span class="parameter-name">selectionActivation</span> = <span class="default-value">ZListSelectionActivation.always</span>, </span><span class="parameter" id="rows-param-rowActions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZRowAction-class.html">ZRowAction</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span>?</span> <span class="parameter-name">rowActions</span>, </span><span class="parameter" id="rows-param-entityFor"><span class="type-annotation">T?</span> <span class="parameter-name">entityFor</span>(<span class="parameter" id="param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="rows-param-rowAcl"><span class="type-annotation"><a href="../zcrud_core/ZRowAclResolver.html">ZRowAclResolver</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span>?</span> <span class="parameter-name">rowAcl</span>, </span><span class="parameter" id="rows-param-actionAclMode"><span class="type-annotation"><a href="../zcrud_core/ZActionAclMode.html">ZActionAclMode</a></span> <span class="parameter-name">actionAclMode</span> = <span class="default-value">ZActionAclMode.hide</span>, </span><span class="parameter" id="rows-param-onSelectionChanged"><span class="type-annotation">void</span> <span class="parameter-name">onSelectionChanged</span>(<span class="parameter" id="param-selectedIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">selectedIds</span></span>)?, </span><span class="parameter" id="rows-param-collectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">collectionId</span>, </span><span class="parameter" id="rows-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/DynamicList/DynamicList.rows.html">DynamicList.rows</a></span><span class="signature">(<span class="parameter" id="rows-param-fields"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">fields</span>, </span><span class="parameter" id="rows-param-rows"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span>&gt;</span></span> <span class="parameter-name">rows</span>, {</span><span class="parameter" id="rows-param-layout"><span class="type-annotation"><a href="../zcrud_core/ZListLayout-class.html">ZListLayout</a></span> <span class="parameter-name">layout</span> = <span class="default-value">const ZListDataGridLayout()</span>, </span><span class="parameter" id="rows-param-renderer"><span class="type-annotation"><a href="../zcrud_core/ZListRenderer-class.html">ZListRenderer</a>?</span> <span class="parameter-name">renderer</span>, </span><span class="parameter" id="rows-param-columnPolicy"><span class="type-annotation"><a href="../zcrud_core/ZColumnPolicy-class.html">ZColumnPolicy</a>?</span> <span class="parameter-name">columnPolicy</span>, </span><span class="parameter" id="rows-param-selection"><span class="type-annotation"><a href="../zcrud_core/ZListSelectionController-class.html">ZListSelectionController</a>?</span> <span class="parameter-name">selection</span>, </span><span class="parameter" id="rows-param-selectionActivation"><span class="type-annotation"><a href="../zcrud_core/ZListSelectionActivation.html">ZListSelectionActivation</a></span> <span class="parameter-name">selectionActivation</span> = <span class="default-value">ZListSelectionActivation.always</span>, </span><span class="parameter" id="rows-param-rowActions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZRowAction-class.html">ZRowAction</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span>?</span> <span class="parameter-name">rowActions</span>, </span><span class="parameter" id="rows-param-entityFor"><span class="type-annotation">T?</span> <span class="parameter-name">entityFor</span>(<span class="parameter" id="param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="rows-param-rowAcl"><span class="type-annotation"><a href="../zcrud_core/ZRowAclResolver.html">ZRowAclResolver</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span>?</span> <span class="parameter-name">rowAcl</span>, </span><span class="parameter" id="rows-param-actionAclMode"><span class="type-annotation"><a href="../zcrud_core/ZActionAclMode.html">ZActionAclMode</a></span> <span class="parameter-name">actionAclMode</span> = <span class="default-value">ZActionAclMode.hide</span>, </span><span class="parameter" id="rows-param-onSelectionChanged"><span class="type-annotation">void</span> <span class="parameter-name">onSelectionChanged</span>(<span class="parameter" id="param-selectedIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">selectedIds</span></span>)?, </span><span class="parameter" id="rows-param-collectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">collectionId</span>, </span><span class="parameter" id="rows-param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">sorts</span> = <span class="default-value">const &lt;ZSort&gt;[]</span>, </span><span class="parameter" id="rows-param-onSortChanged"><span class="type-annotation">void</span> <span class="parameter-name">onSortChanged</span>(<span class="parameter" id="param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">sorts</span></span>)?, </span><span class="parameter" id="rows-param-rowActionsTrigger"><span class="type-annotation"><a href="../zcrud_core/ZRowActionsTriggerBuilder.html">ZRowActionsTriggerBuilder</a>?</span> <span class="parameter-name">rowActionsTrigger</span>, </span><span class="parameter" id="rows-param-rowActionsCollapsed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">rowActionsCollapsed</span> = <span class="default-value">false</span>, </span><span class="parameter" id="rows-param-rowTint"><span class="type-annotation"><a href="../zcrud_core/ZRowTint-class.html">ZRowTint</a>?</span> <span class="parameter-name">rowTint</span>(<span class="parameter" id="param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="rows-param-queryKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">queryKey</span>, </span><span class="parameter" id="rows-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Fabrique de commodité : enveloppe des <code>rows</code> prêtes dans un
@@ -236,6 +241,33 @@ collection-level quand l'entité ne suffit pas).
 
 </dd>
 
+        <dt id="onSortChanged" class="property">
+  <span class="name"><a href="../zcrud_core/DynamicList/onSortChanged.html">onSortChanged</a></span>
+  <span class="signature">&#8594; void Function<span class="signature">(<span class="parameter" id="param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">sorts</span></span>)</span>?</span>
+  
+
+</dt>
+<dd>
+  Remontée d'une demande de tri, transmise telle quelle à
+<code>ZListInteraction.onSortChanged</code> (défaut <code>null</code> : aucun tri offert).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="queryKey" class="property">
+  <span class="name"><a href="../zcrud_core/DynamicList/queryKey.html">queryKey</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>
+  
+
+</dt>
+<dd>
+  Identité de la <strong>demande</strong> (recherche, filtres, tri) à laquelle répondent
+les lignes de <a href="../zcrud_core/DynamicList/state.html">state</a>, comparée par <code>==</code> d'une reconstruction à l'autre
+(défaut <code>null</code> : non déclarée).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="renderer" class="property">
   <span class="name"><a href="../zcrud_core/DynamicList/renderer.html">renderer</a></span>
   <span class="signature">&#8594; <a href="../zcrud_core/ZListRenderer-class.html">ZListRenderer</a>?</span>
@@ -276,6 +308,45 @@ de l'entité <code>T</code>).
 
 </dd>
 
+        <dt id="rowActionsCollapsed" class="property">
+  <span class="name"><a href="../zcrud_core/DynamicList/rowActionsCollapsed.html">rowActionsCollapsed</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Présente les actions de chaque ligne par le seul <a href="../zcrud_core/DynamicList/rowActionsTrigger.html">rowActionsTrigger</a>,
+transmis tel quel à <code>ZListInteraction.actionsCollapsed</code> (défaut <code>false</code>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="rowActionsTrigger" class="property">
+  <span class="name"><a href="../zcrud_core/DynamicList/rowActionsTrigger.html">rowActionsTrigger</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_core/ZRowActionsTriggerBuilder.html">ZRowActionsTriggerBuilder</a>?</span>
+  
+
+</dt>
+<dd>
+  Déclencheur replié des actions d'une ligne, transmis tel quel à
+<code>ZListInteraction.actionsTrigger</code> (défaut <code>null</code>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="rowTint" class="property">
+  <span class="name"><a href="../zcrud_core/DynamicList/rowTint.html">rowTint</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_core/ZRowTint-class.html">ZRowTint</a>? Function<span class="signature">(<span class="parameter" id="param-row"><span class="type-annotation"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span>)</span>?</span>
+  
+
+</dt>
+<dd>
+  Teinte de chaque ligne, transmise telle quelle à
+<code>ZListInteraction.tintFor</code> (défaut <code>null</code> : aucune teinte).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
@@ -311,6 +382,19 @@ par <code>id</code>), jamais dans le renderer — immunisé contre un rebuild/sc
 <dd>
   <strong>Comment la sélection s'ouvre</strong> (défaut
 <a href="../zcrud_core/ZListSelectionActivation.html">ZListSelectionActivation.always</a>, comportement inchangé).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="sorts" class="property">
+  <span class="name"><a href="../zcrud_core/DynamicList/sorts.html">sorts</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Tri <strong>demandé</strong>, transmis tel quel à <code>ZListInteraction.sorts</code> (défaut :
+aucun).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -518,7 +602,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

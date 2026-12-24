@@ -88,8 +88,13 @@ référence, champ par champ. Ne lève jamais (invariant AD-10) : sans
         chrome?.padding ??
         theme?.formPadding ??
         ZChatComposerReference.outerPadding,
+    &#47;&#47; Le rayon du CADRE avant le rayon générique : `chatComposerRadius` est
+    &#47;&#47; le rôle précis, `radiusM` le rôle large. Un hôte qui n&#39;a réglé que
+    &#47;&#47; `radiusM` obtient exactement ce qu&#39;il obtenait — l&#39;insertion est
+    &#47;&#47; additive, elle ne déplace personne.
     containerRadius:
         chrome?.containerRadius ??
+        theme?.chatComposerRadius ??
         theme?.radiusM ??
         ZChatComposerReference.containerRadius,
     fieldContentPadding:
@@ -101,9 +106,14 @@ référence, champ par champ. Ne lève jamais (invariant AD-10) : sans
         theme?.badgeRadius ??
         ZChatComposerReference.badgeRadius,
     &#47;&#47; Une épaisseur négative est écrêtée à 0 (invariant AD-10 : un
-    &#47;&#47; paramètre absurde ne fait pas lever le rendu).
-    borderWidth: (chrome?.borderWidth ?? ZChatComposerReference.borderWidth)
-        .clamp(0.0, double.infinity),
+    &#47;&#47; paramètre absurde ne fait pas lever le rendu) — et l&#39;écrêtage vaut
+    &#47;&#47; aussi pour le jeton, dont la dartdoc annonce « nulle ou négative vaut
+    &#47;&#47; pas de filet ».
+    borderWidth:
+        (chrome?.borderWidth ??
+                theme?.chatComposerBorderWidth ??
+                ZChatComposerReference.borderWidth)
+            .clamp(0.0, double.infinity),
     &#47;&#47; Invariant AD-13 : écrêté au plancher — une cible tactile trop petite
     &#47;&#47; est inexprimable, par paramètre comme par jeton.
     sendTargetSize: requestedSend &lt; floor ? floor : requestedSend,
@@ -161,7 +171,7 @@ référence, champ par champ. Ne lève jamais (invariant AD-10) : sans
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -107,7 +107,12 @@ bool operator ==(Object other) =&gt;
     other is ZChatModelOption &amp;&amp;
         id == other.id &amp;&amp;
         label == other.label &amp;&amp;
-        labelKey == other.labelKey;</code></pre>
+        labelKey == other.labelKey &amp;&amp;
+        description == other.description &amp;&amp;
+        descriptionKey == other.descriptionKey &amp;&amp;
+        caption == other.caption &amp;&amp;
+        captionKey == other.captionKey &amp;&amp;
+        locked == other.locked;</code></pre>
 </section>
 
 
@@ -135,7 +140,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

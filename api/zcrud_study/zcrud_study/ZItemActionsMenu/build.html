@@ -109,30 +109,19 @@ and</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
-  &#47;&#47; Traduction 1:1, ordre PRÉSERVÉ. Le filtrage AD-4 n&#39;est PAS refait ici :
-  &#47;&#47; il a un site UNIQUE, `ZActionMenu` (`zVisibleMenuEntries`). Le refaire
-  &#47;&#47; serait la seconde source que ce lot supprime.
-  final entries = &lt;ZMenuEntry&gt;[];
-  &#47;&#47; Correspondance par IDENTITÉ : deux actions distinctes peuvent être ÉGALES
-  &#47;&#47; au sens de `==` (mêmes kind&#47;label&#47;icône&#47;callback). Une `Map` ordinaire les
-  &#47;&#47; confondrait ; `Map.identity()` non.
-  final versAction = Map&lt;ZMenuEntry, ZItemAction&gt;.identity();
-  final versEntree = Map&lt;ZItemAction, ZMenuEntry&gt;.identity();
-  for (final action in actions) {
-    final entry = action.toMenuEntry();
-    entries.add(entry);
-    versAction[entry] = action;
-    versEntree[action] = entry;
-  }
-
-  final hote = menuBuilder;
-  &#47;&#47; Un builder par défaut ne doit pas rendre actionnable un déclencheur dont
-  &#47;&#47; toutes les entrées seront filtrées par ZActionMenu. Cette lecture ne
-  &#47;&#47; produit ni ne transmet une seconde liste filtrée : ZActionMenu reste le
-  &#47;&#47; site unique qui applique effectivement la règle d&#39;absence.
-  final hasVisibleAction = zVisibleMenuEntries(entries).isNotEmpty;
+  &#47;&#47; Composition par le site UNIQUE, partagé avec [showZItemActionsMenu] :
+  &#47;&#47; aucune seconde traduction actions → entrées n&#39;existe dans ce paquet, donc
+  &#47;&#47; aucune divergence de rendu entre le déclencheur porté et l&#39;ouverture
+  &#47;&#47; impérative ne peut apparaître. Garde de source dédiée.
+  final composition = _composeItemActions(
+    actions: actions,
+    menuBuilder: menuBuilder,
+    crossAxisCount: crossAxisCount,
+  );
   return ZActionMenu(
-    entries: entries,
+    &#47;&#47; Liste NON filtrée : `ZActionMenu` applique lui-même la règle d&#39;absence
+    &#47;&#47; (site unique du filtrage). Le rendu du déclencheur est inchangé.
+    entries: composition.entries,
     renderer: renderer,
     trigger: ZMenuTrigger(
       icon: icon ?? _kMenuFallbackIcon,
@@ -144,32 +133,7 @@ Widget build(BuildContext context) {
       &#47;&#47; info-bulle qu&#39;avant : rendu INCHANGÉ pour un appelant sans tooltip.
       tooltip: tooltip,
     ),
-    contentBuilder: hote == null &amp;&amp; !hasVisibleAction
-        ? null
-        : (surfaceContext, visibles, select) {
-            if (hote != null) {
-              return hote(
-                surfaceContext,
-                &lt;ZItemAction&gt;[
-                  for (final entry in visibles) versAction[entry]!,
-                ],
-                &#47;&#47; MÊME chemin de sortie que le défaut : l&#39;hôte ne peut ni
-                &#47;&#47; oublier de fermer, ni invoquer deux fois, ni diverger.
-                (action) {
-                  final entry = versEntree[action];
-                  if (entry != null) select(entry);
-                },
-              );
-            }
-            return _ZDefaultItemActionGrid(
-              actions: &lt;ZItemAction&gt;[
-                for (final entry in visibles) versAction[entry]!,
-              ],
-              entries: visibles,
-              crossAxisCount: crossAxisCount,
-              onSelected: select,
-            );
-          },
+    contentBuilder: composition.contentBuilder,
   );
 }</code></pre>
 </section>
@@ -199,7 +163,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

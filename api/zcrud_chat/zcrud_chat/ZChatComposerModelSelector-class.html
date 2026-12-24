@@ -90,7 +90,7 @@ déclencheur, builder de menu).</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatComposerModelSelector.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatComposerModelSelector/ZChatComposerModelSelector.html">ZChatComposerModelSelector</a></span><span class="signature">({<span class="parameter" id="param-options"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">options</span>, </span><span class="parameter" id="param-onSelect"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">onSelect</span>, </span><span class="parameter" id="param-activeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">activeId</span>, </span><span class="parameter" id="param-selectionMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">selectionMark</span>, </span><span class="parameter" id="param-triggerBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelTriggerBuilder.html">ZChatModelTriggerBuilder</a>?</span> <span class="parameter-name">triggerBuilder</span>, </span><span class="parameter" id="param-menuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelMenuBuilder.html">ZChatModelMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span><span class="parameter" id="param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatComposerModelSelector/ZChatComposerModelSelector.html">ZChatComposerModelSelector</a></span><span class="signature">({<span class="parameter" id="param-options"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">options</span>, </span><span class="parameter" id="param-onSelect"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">onSelect</span>, </span><span class="parameter" id="param-activeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">activeId</span>, </span><span class="parameter" id="param-selectionMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">selectionMark</span>, </span><span class="parameter" id="param-triggerBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelTriggerBuilder.html">ZChatModelTriggerBuilder</a>?</span> <span class="parameter-name">triggerBuilder</span>, </span><span class="parameter" id="param-menuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelMenuBuilder.html">ZChatModelMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span><span class="parameter" id="param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span><span class="parameter" id="param-onLockedSelect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onLockedSelect</span>, </span><span class="parameter" id="param-lockedMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">lockedMark</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit le sélecteur. <code>options</code> ne doit pas être vide — un hôte sans
@@ -142,6 +142,20 @@ l'hôte, le socle ne présume rien, invariant AD-10).
 
 </dd>
 
+        <dt id="lockedMark" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatComposerModelSelector/lockedMark.html">lockedMark</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span>
+  
+
+</dt>
+<dd>
+  Glyphe d'hôte marquant une option verrouillée dans le menu. <code>null</code>
+signifie le libellé localisé <code>zchat.modelLocked</code> — le socle n'invente
+aucun glyphe.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="menuBuilder" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatComposerModelSelector/menuBuilder.html">menuBuilder</a></span>
   <span class="signature">&#8594; <a href="../zcrud_chat/ZChatModelMenuBuilder.html">ZChatModelMenuBuilder</a>?</span>
@@ -150,6 +164,20 @@ l'hôte, le socle ne présume rien, invariant AD-10).
 </dt>
 <dd>
   Remplace le menu entier. <code>null</code> signifie le menu par défaut du socle.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onLockedSelect" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatComposerModelSelector/onLockedSelect.html">onLockedSelect</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Appelé avec l'id d'une option <code>locked</code> que l'utilisateur a touchée — la
+place d'une explication ou d'une offre d'accès. Le menu se referme après
+l'appel. <code>null</code> — le défaut — rend les options verrouillées inertes.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -399,7 +427,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
     <h2>Static Methods</h2>
     <dl class="callables">
         <dt id="slot" class="callable">
-  <span class="name"><a href="../zcrud_chat/ZChatComposerModelSelector/slot.html">slot</a></span><span class="signature">(<wbr>{<span class="parameter" id="slot-param-options"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">options</span>, </span><span class="parameter" id="slot-param-onSelect"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">onSelect</span>, </span><span class="parameter" id="slot-param-activeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">activeId</span>, </span><span class="parameter" id="slot-param-selectionMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">selectionMark</span>, </span><span class="parameter" id="slot-param-triggerBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelTriggerBuilder.html">ZChatModelTriggerBuilder</a>?</span> <span class="parameter-name">triggerBuilder</span>, </span><span class="parameter" id="slot-param-menuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelMenuBuilder.html">ZChatModelMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span><span class="parameter" id="slot-param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span></span>})
+  <span class="name"><a href="../zcrud_chat/ZChatComposerModelSelector/slot.html">slot</a></span><span class="signature">(<wbr>{<span class="parameter" id="slot-param-options"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">options</span>, </span><span class="parameter" id="slot-param-onSelect"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">onSelect</span>, </span><span class="parameter" id="slot-param-activeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">activeId</span>, </span><span class="parameter" id="slot-param-selectionMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">selectionMark</span>, </span><span class="parameter" id="slot-param-triggerBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelTriggerBuilder.html">ZChatModelTriggerBuilder</a>?</span> <span class="parameter-name">triggerBuilder</span>, </span><span class="parameter" id="slot-param-menuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelMenuBuilder.html">ZChatModelMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span><span class="parameter" id="slot-param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span><span class="parameter" id="slot-param-onLockedSelect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onLockedSelect</span>, </span><span class="parameter" id="slot-param-lockedMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">lockedMark</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_chat/ZChatComposerSlotBuilder.html">ZChatComposerSlotBuilder</a></span>
   </span>
   
@@ -440,7 +468,7 @@ quand <code>options</code> est vide — le sélecteur est alors absent de l'arbr
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

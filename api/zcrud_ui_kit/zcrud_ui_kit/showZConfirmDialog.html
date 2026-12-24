@@ -58,9 +58,12 @@
 <span class="name ">showZConfirmDialog</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="showZConfirmDialog-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span></li>
 <li><span class="parameter" id="showZConfirmDialog-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span></li>
 <li><span class="parameter" id="showZConfirmDialog-param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span></li>
+<li><span class="parameter" id="showZConfirmDialog-param-content"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">content</span>, </span></li>
+<li><span class="parameter" id="showZConfirmDialog-param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">icon</span>, </span></li>
 <li><span class="parameter" id="showZConfirmDialog-param-confirmLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">confirmLabel</span>, </span></li>
 <li><span class="parameter" id="showZConfirmDialog-param-cancelLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cancelLabel</span>, </span></li>
 <li><span class="parameter" id="showZConfirmDialog-param-tone"><span class="type-annotation"><a href="../zcrud_ui_kit/ZConfirmTone.html">ZConfirmTone</a></span> <span class="parameter-name">tone</span> = <span class="default-value">ZConfirmTone.neutral</span>, </span></li>
+<li><span class="parameter" id="showZConfirmDialog-param-barrierDismissible"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">barrierDismissible</span> = <span class="default-value">true</span>, </span></li>
 </ol>})
 
         
@@ -76,6 +79,13 @@ uniquement <code>showDialog</code> + <code>Navigator.pop</code> (invariant AD-2)
 <p>Avec <code>title: null</code>, le titre est retiré entièrement de l'arbre du
 <code>AlertDialog</code>; cette fonction n'invente délibérément aucun titre par défaut
 ou localisé.</p>
+<p><code>icon</code> et <code>content</code> sont les créneaux de <a href="../zcrud_ui_kit/ZConfirmDialog-class.html">ZConfirmDialog</a> : une icône
+au-dessus du titre, et un corps qui remplace le rendu du <code>message</code>. Le
+style vient des jetons <code>confirmDialog*</code> de <code>ZcrudTheme</code> — aucun jeton posé,
+aucun changement de rendu.</p>
+<p><code>barrierDismissible</code> à <code>false</code> interdit la fermeture par le voile ; le
+résultat reste <code>false</code> pour toute sortie qui n'est pas une confirmation
+explicite (repli sûr AD-10).</p>
 </section>
 
 
@@ -86,15 +96,26 @@ ou localisé.</p>
   BuildContext context, {
   String? title,
   required String message,
+  Widget? content,
+  Widget? icon,
   String? confirmLabel,
   String? cancelLabel,
   ZConfirmTone tone = ZConfirmTone.neutral,
+  bool barrierDismissible = true,
 }) async {
+  &#47;&#47; Résolu ICI, dans le contexte de l&#39;écran : la route du dialogue n&#39;hérite
+  &#47;&#47; pas des `InheritedWidget` ordinaires de l&#39;appelant (`ZcrudScope`), et des
+  &#47;&#47; jetons posés par scope y seraient invisibles.
+  final ZConfirmDialogStyle style = ZConfirmDialogStyle.resolve(context);
   final result = await showDialog&lt;bool&gt;(
     context: context,
+    barrierDismissible: barrierDismissible,
     builder: (dialogContext) =&gt; ZConfirmDialog(
+      style: style,
       title: title,
       message: message,
+      content: content,
+      icon: icon,
       confirmLabel: confirmLabel,
       cancelLabel: cancelLabel,
       tone: tone,
@@ -128,7 +149,7 @@ ou localisé.</p>
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

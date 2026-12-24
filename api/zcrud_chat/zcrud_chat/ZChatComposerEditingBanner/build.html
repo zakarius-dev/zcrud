@@ -112,56 +112,49 @@ Widget build(BuildContext context) {
   return ValueListenableBuilder&lt;ZChatEditingSession?&gt;(
     &#47;&#47; LA tranche du mode édition, et elle seule.
     valueListenable: controller.editing,
-    builder:
-        (BuildContext context, ZChatEditingSession? session, Widget? _) {
-          if (session == null) return const SizedBox.shrink();
-          final String title = zChatLabel(context, kZChatLabelEditing);
-          final String cancel = zChatLabel(
-            context,
-            kZChatLabelEditingCancel,
-          );
-          final Widget? face = glyph;
-          return Padding(
-            padding: ZChatComposerReference.editingBannerPadding,
-            child: Row(
+    builder: (BuildContext context, ZChatEditingSession? session, Widget? _) {
+      if (session == null) return const SizedBox.shrink();
+      final String title = zChatLabel(context, kZChatLabelEditing);
+      final String cancel = zChatLabel(context, kZChatLabelEditingCancel);
+      final Widget? face = glyph;
+      return Padding(
+        padding: ZChatComposerReference.editingBannerPadding,
+        child: Row(
+          children: &lt;Widget&gt;[
+            if (face != null) ...&lt;Widget&gt;[
+              ExcludeSemantics(child: face),
+              const SizedBox(width: kZChatSettingsReferenceMarkGap),
+            ],
+            Expanded(
+              child: Semantics(
+                label: title,
+                excludeSemantics: true,
+                child: Text(
+                  title,
+                  textAlign: TextAlign.start,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+            _ZChatComposerBandTarget(
+              &#47;&#47; La cible de sortie est déclarée par la référence, et la
+              &#47;&#47; primitive l&#39;écrête au plancher : compacte visuellement,
+              &#47;&#47; jamais compacte au toucher.
+              minTarget: ZChatComposerReference.editingCancelTargetSize,
+              semanticsLabel: cancel,
+              &#47;&#47; Le verbe EXISTANT du contrôleur — la saisie d&#39;avant
+              &#47;&#47; l&#39;édition est restituée par lui.
+              onTap: controller.cancelEditing,
               children: &lt;Widget&gt;[
-                if (face != null) ...&lt;Widget&gt;[
-                  ExcludeSemantics(child: face),
-                  const SizedBox(
-                    width: kZChatSettingsReferenceMarkGap,
-                  ),
-                ],
-                Expanded(
-                  child: Semantics(
-                    label: title,
-                    excludeSemantics: true,
-                    child: Text(
-                      title,
-                      textAlign: TextAlign.start,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ),
-                _ZChatComposerBandTarget(
-                  &#47;&#47; La cible de sortie est déclarée par la référence, et la
-                  &#47;&#47; primitive l&#39;écrête au plancher : compacte visuellement,
-                  &#47;&#47; jamais compacte au toucher.
-                  minTarget:
-                      ZChatComposerReference.editingCancelTargetSize,
-                  semanticsLabel: cancel,
-                  &#47;&#47; Le verbe EXISTANT du contrôleur — la saisie d&#39;avant
-                  &#47;&#47; l&#39;édition est restituée par lui.
-                  onTap: controller.cancelEditing,
-                  children: &lt;Widget&gt;[
-                    cancelGlyph == null
-                        ? Text(cancel, textAlign: TextAlign.start)
-                        : ExcludeSemantics(child: cancelGlyph!),
-                  ],
-                ),
+                cancelGlyph == null
+                    ? Text(cancel, textAlign: TextAlign.start)
+                    : ExcludeSemantics(child: cancelGlyph!),
               ],
             ),
-          );
-        },
+          ],
+        ),
+      );
+    },
   );
 }</code></pre>
 </section>
@@ -191,7 +184,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

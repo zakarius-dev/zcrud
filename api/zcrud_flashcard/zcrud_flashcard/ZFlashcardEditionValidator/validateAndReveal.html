@@ -67,10 +67,12 @@
     </section>
     
 <section class="desc markdown">
-  <p>Valide les valeurs courantes de <code>controller</code> et, si invalide,
-déclenche <code>ZFormController.revealErrors</code> (révélation de toutes les
-familles sans <code>Form</code> global) puis retourne <code>false</code> (soumission à
-bloquer). Valide → <code>true</code> (aucune révélation superflue).</p>
+  <p>Écrit les saisies en attente de <code>controller</code>
+(<code>ZFormController.commitPendingInputs</code>), valide ses valeurs et, si l'une est
+invalide ou ne peut pas être écrite, déclenche
+<code>ZFormController.revealErrors</code> (révélation de toutes les familles sans
+<code>Form</code> global) puis retourne <code>false</code> (soumission à bloquer). Valide →
+<code>true</code> (aucune révélation superflue).</p>
 <p>C'est la brique d'intégration soumission : l'application la branche
 dans son propre seam <code>onSubmit</code>/bouton (le SRS et la persistance
 restent pilotés par l'application). Ne monte aucun <code>Form</code> global
@@ -88,6 +90,7 @@ restent pilotés par l'application). Ne monte aucun <code>Form</code> global
   String choicesKey = &#39;choices&#39;,
   ZFlashcardEditionMessages messages = defaultMessages,
 }) {
+  final written = controller.commitPendingInputs();
   final errors = validate(
     controller.values,
     questionKey: questionKey,
@@ -95,7 +98,7 @@ restent pilotés par l'application). Ne monte aucun <code>Form</code> global
     choicesKey: choicesKey,
     messages: messages,
   );
-  if (errors.isEmpty) return true;
+  if (written &amp;&amp; errors.isEmpty) return true;
   controller.revealErrors();
   return false;
 }</code></pre>
@@ -126,7 +129,7 @@ restent pilotés par l'application). Ne monte aucun <code>Form</code> global
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

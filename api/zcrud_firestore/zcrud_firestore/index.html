@@ -106,6 +106,15 @@ study (résolveur, codec legacy, migrateur, orchestrateur de sync).</p>
   Adaptateur Hive de <code>ZLocalStore</code> pour l'agrégat <code>T</code>.
 </dd>
 
+          <dt id="ZAdoptUnscopedReport">
+  <span class="name "><a href="../zcrud_firestore/ZAdoptUnscopedReport-class.html">ZAdoptUnscopedReport</a></span> 
+
+</dt>
+<dd>
+  Compte-rendu d'une reprise de la box non cloisonnée par
+<code>HiveZLocalStore.adoptUnscopedReport</code>.
+</dd>
+
           <dt id="ZAppFileFieldAliases">
   <span class="name "><a href="../zcrud_firestore/ZAppFileFieldAliases-class.html">ZAppFileFieldAliases</a></span> 
 
@@ -129,6 +138,14 @@ l'ordre : le <strong>premier</strong> alias présent avec une valeur exploitable
 </dt>
 <dd>
   Rapport <strong>observable</strong> d'une cascade : preuve structurelle du bornage.
+</dd>
+
+          <dt id="ZDeferredScopedLocalStore">
+  <span class="name "><a href="../zcrud_firestore/ZDeferredScopedLocalStore-class.html">ZDeferredScopedLocalStore</a><span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Ouvre une box cloisonnée à la demande.
 </dd>
 
           <dt id="ZDocumentMigrationOutcome">
@@ -180,6 +197,14 @@ de topologie littérale</strong> injectée à la construction.
   Règle de résolution <strong>littérale et immuable</strong> d'un <code>kind</code> de collection.
 </dd>
 
+          <dt id="ZFolderScopedLocalStore">
+  <span class="name "><a href="../zcrud_firestore/ZFolderScopedLocalStore-class.html">ZFolderScopedLocalStore</a><span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Filtre un <code>ZLocalStore</code> partagé sur l'identité d'un dossier.
+</dd>
+
           <dt id="ZLegacyMigrationReport">
   <span class="name "><a href="../zcrud_firestore/ZLegacyMigrationReport-class.html">ZLegacyMigrationReport</a></span> 
 
@@ -196,6 +221,15 @@ de topologie littérale</strong> injectée à la construction.
   Migrateur de corpus <strong>PUR, DÉFENSIF, IDEMPOTENT</strong>, confiné à l'adaptateur
 (<code>zcrud_firestore</code>). Sans état (<code>const</code>-constructible) : opère
 uniquement sur <code>Map&lt;String, dynamic&gt;</code>.
+</dd>
+
+          <dt id="ZNonOwningLocalStore">
+  <span class="name "><a href="../zcrud_firestore/ZNonOwningLocalStore-class.html">ZNonOwningLocalStore</a><span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Vue <strong>non propriétaire</strong> d'un store local : elle fait tout ce que fait le
+store qu'elle enveloppe, sauf le fermer.
 </dd>
 
           <dt id="ZOfflineFirstBoxRepository">
@@ -220,6 +254,14 @@ uniquement sur <code>Map&lt;String, dynamic&gt;</code>.
 </dt>
 <dd>
   Normaliseur PUR de <code>Map</code>, bidirectionnel, DÉFENSIF, confiné à l'adaptateur.
+</dd>
+
+          <dt id="ZStudyStructureRepositories">
+  <span class="name "><a href="../zcrud_firestore/ZStudyStructureRepositories-class.html">ZStudyStructureRepositories</a></span> 
+
+</dt>
+<dd>
+  Jeu <strong>immuable</strong> des dépôts de la structure d'étude, un par entité.
 </dd>
 
       </dl>
@@ -269,6 +311,18 @@ comportement historique, <strong>inchangé</strong>.
 
 </dd>
 
+          <dt id="kZStudyAncestorIdsKey" class="constant">
+    <span class="name "><a href="../zcrud_firestore/kZStudyAncestorIdsKey-constant.html">kZStudyAncestorIdsKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Nom persisté de la chaîne d'ancêtres.
+  
+
+</dd>
+
       </dl>
     </section>
 
@@ -292,7 +346,7 @@ aucun repo.
 </dd>
 
           <dt id="buildFolderScopedStudyRepository" class="callable">
-  <span class="name"><a href="../zcrud_firestore/buildFolderScopedStudyRepository.html">buildFolderScopedStudyRepository</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="buildFolderScopedStudyRepository-param-firestore"><span>required</span> <span class="type-annotation"><a href="https://pub.dev/documentation/cloud_firestore/6.7.1/cloud_firestore/FirebaseFirestore-class.html">FirebaseFirestore</a></span> <span class="parameter-name">firestore</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-local"><span>required</span> <span class="type-annotation">ZLocalStore<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">local</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-kind"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-collection"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">collection</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-parentCollection"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">parentCollection</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-decode"><span>required</span> <span class="type-annotation">T</span> <span class="parameter-name">decode</span>(<span class="parameter" id="param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>), </span><span class="parameter" id="buildFolderScopedStudyRepository-param-encode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">encode</span>(<span class="parameter" id="param-value"><span class="type-annotation">T</span> <span class="parameter-name">value</span></span>), </span><span class="parameter" id="buildFolderScopedStudyRepository-param-folderId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">folderId</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-userId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-userScoped"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">userScoped</span> = <span class="default-value">true</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-isConnected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span> <span class="parameter-name">isConnected</span>()?, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-logger"><span class="type-annotation"><a href="../zcrud_firestore/ZOfflineFirstBoxLog.html">ZOfflineFirstBoxLog</a>?</span> <span class="parameter-name">logger</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-autoListen"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autoListen</span> = <span class="default-value">true</span></span>})
+  <span class="name"><a href="../zcrud_firestore/buildFolderScopedStudyRepository.html">buildFolderScopedStudyRepository</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="buildFolderScopedStudyRepository-param-firestore"><span>required</span> <span class="type-annotation"><a href="https://pub.dev/documentation/cloud_firestore/7.3.0/cloud_firestore/FirebaseFirestore-class.html">FirebaseFirestore</a></span> <span class="parameter-name">firestore</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-local"><span>required</span> <span class="type-annotation">ZLocalStore<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">local</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-kind"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-collection"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">collection</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-parentCollection"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">parentCollection</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-decode"><span>required</span> <span class="type-annotation">T</span> <span class="parameter-name">decode</span>(<span class="parameter" id="param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>), </span><span class="parameter" id="buildFolderScopedStudyRepository-param-encode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">encode</span>(<span class="parameter" id="param-value"><span class="type-annotation">T</span> <span class="parameter-name">value</span></span>), </span><span class="parameter" id="buildFolderScopedStudyRepository-param-folderId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">folderId</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-folderIdOf"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">folderIdOf</span>(<span class="parameter" id="param-value"><span class="type-annotation">T</span> <span class="parameter-name">value</span></span>)?, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-userId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-userScoped"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">userScoped</span> = <span class="default-value">true</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-isConnected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span> <span class="parameter-name">isConnected</span>()?, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-logger"><span class="type-annotation"><a href="../zcrud_firestore/ZOfflineFirstBoxLog.html">ZOfflineFirstBoxLog</a>?</span> <span class="parameter-name">logger</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-autoListen"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autoListen</span> = <span class="default-value">true</span>, </span><span class="parameter" id="buildFolderScopedStudyRepository-param-isForeign"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isForeign</span>(<span class="parameter" id="param-entity"><span class="type-annotation">T</span> <span class="parameter-name">entity</span></span>)?</span>})
     <span class="returntype parameter">&#8594; ZStudyRepository<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
   </span>
   
@@ -305,8 +359,35 @@ topologie imbriquée <code>users/{userId}/{parentCollection}/{folderId}/{collect
 
 </dd>
 
+          <dt id="buildStudyStructureRegistry" class="callable">
+  <span class="name"><a href="../zcrud_firestore/buildStudyStructureRegistry.html">buildStudyStructureRegistry</a></span><span class="signature">(<wbr>{<span class="parameter" id="buildStudyStructureRegistry-param-decodeContext"><span class="type-annotation">ZDecodeContext?</span> <span class="parameter-name">decodeContext</span></span>})
+    <span class="returntype parameter">&#8594; ZcrudRegistry</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Construit un <code>ZcrudRegistry</code> portant les <strong>vingt-trois</strong> entités de
+structure du noyau d'étude, et rien d'autre.
+  
+
+</dd>
+
+          <dt id="buildStudyStructureRepositories" class="callable">
+  <span class="name"><a href="../zcrud_firestore/buildStudyStructureRepositories.html">buildStudyStructureRepositories</a></span><span class="signature">(<wbr>{<span class="parameter" id="buildStudyStructureRepositories-param-firestore"><span>required</span> <span class="type-annotation"><a href="https://pub.dev/documentation/cloud_firestore/7.3.0/cloud_firestore/FirebaseFirestore-class.html">FirebaseFirestore</a></span> <span class="parameter-name">firestore</span>, </span><span class="parameter" id="buildStudyStructureRepositories-param-collectionPathOf"><span>required</span> <span class="type-annotation"><a href="../zcrud_firestore/ZStudyCollectionPathOf.html">ZStudyCollectionPathOf</a></span> <span class="parameter-name">collectionPathOf</span>, </span><span class="parameter" id="buildStudyStructureRepositories-param-deletionSemantics"><span class="type-annotation"><a href="../zcrud_firestore/ZDeletionSemantics.html">ZDeletionSemantics</a></span> <span class="parameter-name">deletionSemantics</span> = <span class="default-value">ZDeletionSemantics.strict</span>, </span><span class="parameter" id="buildStudyStructureRepositories-param-legacyDeletedKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">legacyDeletedKey</span>, </span><span class="parameter" id="buildStudyStructureRepositories-param-decodeContext"><span class="type-annotation">ZDecodeContext?</span> <span class="parameter-name">decodeContext</span>, </span><span class="parameter" id="buildStudyStructureRepositories-param-logger"><span class="type-annotation"><a href="../zcrud_firestore/ZFirestoreLog.html">ZFirestoreLog</a>?</span> <span class="parameter-name">logger</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_firestore/ZStudyStructureRepositories-class.html">ZStudyStructureRepositories</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Construit les vingt-trois dépôts Firestore de la structure d'étude.
+  
+
+</dd>
+
           <dt id="buildUserScopedStudyRepository" class="callable">
-  <span class="name"><a href="../zcrud_firestore/buildUserScopedStudyRepository.html">buildUserScopedStudyRepository</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="buildUserScopedStudyRepository-param-firestore"><span>required</span> <span class="type-annotation"><a href="https://pub.dev/documentation/cloud_firestore/6.7.1/cloud_firestore/FirebaseFirestore-class.html">FirebaseFirestore</a></span> <span class="parameter-name">firestore</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-local"><span>required</span> <span class="type-annotation">ZLocalStore<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">local</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-kind"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-collection"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">collection</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-decode"><span>required</span> <span class="type-annotation">T</span> <span class="parameter-name">decode</span>(<span class="parameter" id="param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>), </span><span class="parameter" id="buildUserScopedStudyRepository-param-encode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">encode</span>(<span class="parameter" id="param-value"><span class="type-annotation">T</span> <span class="parameter-name">value</span></span>), </span><span class="parameter" id="buildUserScopedStudyRepository-param-userScoped"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">userScoped</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-userId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-isConnected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span> <span class="parameter-name">isConnected</span>()?, </span><span class="parameter" id="buildUserScopedStudyRepository-param-logger"><span class="type-annotation"><a href="../zcrud_firestore/ZOfflineFirstBoxLog.html">ZOfflineFirstBoxLog</a>?</span> <span class="parameter-name">logger</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-clock"><span class="type-annotation">ZClock?</span> <span class="parameter-name">clock</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-autoListen"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autoListen</span> = <span class="default-value">true</span></span>})
+  <span class="name"><a href="../zcrud_firestore/buildUserScopedStudyRepository.html">buildUserScopedStudyRepository</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="buildUserScopedStudyRepository-param-firestore"><span>required</span> <span class="type-annotation"><a href="https://pub.dev/documentation/cloud_firestore/7.3.0/cloud_firestore/FirebaseFirestore-class.html">FirebaseFirestore</a></span> <span class="parameter-name">firestore</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-local"><span>required</span> <span class="type-annotation">ZLocalStore<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">local</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-kind"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-collection"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">collection</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-decode"><span>required</span> <span class="type-annotation">T</span> <span class="parameter-name">decode</span>(<span class="parameter" id="param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>), </span><span class="parameter" id="buildUserScopedStudyRepository-param-encode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">encode</span>(<span class="parameter" id="param-value"><span class="type-annotation">T</span> <span class="parameter-name">value</span></span>), </span><span class="parameter" id="buildUserScopedStudyRepository-param-userScoped"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">userScoped</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-userId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-isConnected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span> <span class="parameter-name">isConnected</span>()?, </span><span class="parameter" id="buildUserScopedStudyRepository-param-logger"><span class="type-annotation"><a href="../zcrud_firestore/ZOfflineFirstBoxLog.html">ZOfflineFirstBoxLog</a>?</span> <span class="parameter-name">logger</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-clock"><span class="type-annotation">ZClock?</span> <span class="parameter-name">clock</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-autoListen"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autoListen</span> = <span class="default-value">true</span>, </span><span class="parameter" id="buildUserScopedStudyRepository-param-isForeign"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isForeign</span>(<span class="parameter" id="param-entity"><span class="type-annotation">T</span> <span class="parameter-name">entity</span></span>)?</span>})
     <span class="returntype parameter">&#8594; ZStudyRepository<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
   </span>
   
@@ -329,6 +410,33 @@ topologie imbriquée <code>users/{userId}/{parentCollection}/{folderId}/{collect
 </dt>
 <dd>
   Découpe <code>refs</code> en paquets d'au plus <code>size</code> éléments.
+  
+
+</dd>
+
+          <dt id="zStudyAncestorFilter" class="callable">
+  <span class="name"><a href="../zcrud_firestore/zStudyAncestorFilter.html">zStudyAncestorFilter</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyAncestorFilter-param-ancestorId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">ancestorId</span></span>)
+    <span class="returntype parameter">&#8594; ZFilter</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Filtre « descendants de <code>ancestorId</code>, à toute profondeur ».
+  
+
+</dd>
+
+          <dt id="zStudyAncestorRequest" class="callable">
+  <span class="name"><a href="../zcrud_firestore/zStudyAncestorRequest.html">zStudyAncestorRequest</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyAncestorRequest-param-ancestorId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">ancestorId</span>, {</span><span class="parameter" id="zStudyAncestorRequest-param-extraFilters"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFilter</span>&gt;</span></span> <span class="parameter-name">extraFilters</span> = <span class="default-value">const &lt;ZFilter&gt;[]</span>, </span><span class="parameter" id="zStudyAncestorRequest-param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZSort</span>&gt;</span></span> <span class="parameter-name">sorts</span> = <span class="default-value">const &lt;ZSort&gt;[]</span>, </span><span class="parameter" id="zStudyAncestorRequest-param-limit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">limit</span>, </span><span class="parameter" id="zStudyAncestorRequest-param-startAfter"><span class="type-annotation">ZCursor?</span> <span class="parameter-name">startAfter</span>, </span><span class="parameter" id="zStudyAncestorRequest-param-deletedScope"><span class="type-annotation">ZDeletedScope</span> <span class="parameter-name">deletedScope</span> = <span class="default-value">ZDeletedScope.aliveOnly</span></span>})
+    <span class="returntype parameter">&#8594; ZDataRequest</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Requête complète « descendants de <code>ancestorId</code> », prête pour un
+<code>ZRepository.getAll</code>/<code>watch</code>.
   
 
 </dd>
@@ -466,6 +574,20 @@ Miroir de <code>ZLocalStoreLog</code>/<code>ZFirestoreLog</code>.
 
   </dd>
 
+          
+  <dt id="ZStudyCollectionPathOf" class="callable">
+    <span class="name"><a href="../zcrud_firestore/ZStudyCollectionPathOf.html">ZStudyCollectionPathOf</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="param-kind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Résout le <strong>chemin de collection</strong> Firestore d'un <code>kind</code> de structure.
+    
+
+  </dd>
+
       </dl>
     </section>
 
@@ -509,7 +631,7 @@ Miroir de <code>ZLocalStoreLog</code>/<code>ZFirestoreLog</code>.
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

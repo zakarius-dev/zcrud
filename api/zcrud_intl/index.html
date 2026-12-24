@@ -53,11 +53,11 @@ lib tierce ne fuit dans le <code>ZFormController</code>, invariant <a href="../.
 (sélecteur pays inline), <code>address</code>/<code>addressSearchField</code> (sous-formulaire
 structuré, avec recherche géo optionnelle) — plus deux champs composables
 que l'app enregistre elle-même sous le <code>kind</code> de son choix : devise
-(<a href="zcrud_intl/ZCurrencyField-class.html">ZCurrencyField</a>) et état/province (<a href="zcrud_intl/ZStateField-class.html">ZStateField</a>). Chaque champ émet une
+(<code>ZCurrencyField</code>) et état/province (<code>ZStateField</code>). Chaque champ émet une
 valeur de tranche <strong>neutre</strong> : une <code>String</code> internationale pour le
 téléphone, un code ISO alpha-2 pour le pays, un code ISO 4217 (ou un
-<a href="zcrud_intl/ZMoney-class.html">ZMoney</a>) pour la devise, un code ISO 3166-2 pour l'état/province, un
-<a href="zcrud_intl/ZPostalAddress-class.html">ZPostalAddress</a> structuré pour l'adresse. Les catalogues pays/devise/
+<code>ZMoney</code>) pour la devise, un code ISO 3166-2 pour l'état/province, un
+<code>ZPostalAddress</code> structuré pour l'adresse. Les catalogues pays/devise/
 subdivisions sont servis depuis des <strong>assets JSON bundlés</strong>, chargés
 paresseusement et mis en cache.</p>
 <p>Ce paquet <strong>dépend de <code>zcrud_core</code></strong> et confine ses deux seules
@@ -67,16 +67,28 @@ exportés — aucun type de ces libs n'apparaît dans une signature publique
 ni dans une valeur de tranche (invariant <a href="../../docs/site/concepts/invariants.md#ad-1">AD-1</a>).</p>
 <p><strong>Utilisez ce paquet</strong> pour ajouter des champs téléphone/pays/devise/
 état/adresse à un formulaire <code>zcrud_core</code>, ou pour manipuler leurs valeurs
-neutres (<a href="zcrud_intl/ZPhoneNumber-class.html">ZPhoneNumber</a>, <a href="zcrud_intl/ZPostalAddress-class.html">ZPostalAddress</a>…) hors formulaire. <strong>N'utilisez
+neutres (<code>ZPhoneNumber</code>, <code>ZPostalAddress</code>…) hors formulaire. <strong>N'utilisez
 pas ce paquet</strong> si vous avez seulement besoin du formatage de date localisé
 (<code>ZIntlDateDisplayFormatter</code>) : c'est un point d'entrée séparé
 (<code>package:zcrud_intl/date_formatter.dart</code>), qui évite de payer le poids
 des données de locale CLDR à un hôte qui ne l'utilise pas.</p>
+<p>Le barrel principal fournit aussi le formatage des <strong>nombres</strong> de toute
+l'application, en grille comme en fiche :</p>
+<pre class="language-dart"><code class="language-dart">ZcrudScope(
+  numberDisplayFormatter: const ZIntlNumberDisplayFormatter(),
+  child: child,
+);
+</code></pre>
+<p><code>1500000.5</code> s'affiche alors <code>1 500 000,5</code> en français. Un code à zéros de tête,
+une année ou un numéro déclarés <code>number</code> seraient groupés eux aussi :
+déclarez-les <code>text</code>.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
+<p>Déclarez aussi la copie corrigée de <code>intl_phone_number_input</code>
+(<a href="../../docs/private-git-consumption.md#copies-tierces">overrides des copies tierces</a>) : sans elle, <code>pub get</code> échoue.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
 <pre class="language-dart"><code class="language-dart">import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_intl/zcrud_intl.dart';
@@ -104,11 +116,11 @@ void roundTrip() {
 <ul>
 <li><strong>Valeur de tranche toujours neutre</strong> — chaque champ n'émet que des types
 pur-Dart (<code>String</code>, <code>int</code>, ou un modèle de ce paquet comme
-<a href="zcrud_intl/ZPostalAddress-class.html">ZPostalAddress</a>). Le pont vers une lib tierce (<code>ZPhoneCodec</code>,
+<code>ZPostalAddress</code>). Le pont vers une lib tierce (<code>ZPhoneCodec</code>,
 <code>z_intl_phone_input_bridge.dart</code>) reste <strong>interne</strong>, jamais exporté par
 le barrel — vérifié par une garde de confinement.</li>
-<li><strong>Catalogues paresseux et partagés</strong> — <a href="zcrud_intl/ZCountryCatalog-class.html">ZCountryCatalog</a>,
-<a href="zcrud_intl/ZCurrencyCatalog-class.html">ZCurrencyCatalog</a> et <a href="zcrud_intl/ZSubdivisionCatalog-class.html">ZSubdivisionCatalog</a> chargent leur asset JSON à
+<li><strong>Catalogues paresseux et partagés</strong> — <code>ZCountryCatalog</code>,
+<code>ZCurrencyCatalog</code> et <code>ZSubdivisionCatalog</code> chargent leur asset JSON à
 la première demande, le mettent en cache (lecture seule, donc
 partageable), et ne lèvent jamais : asset absent ou JSON malformé
 retombent sur un catalogue vide.</li>
@@ -116,7 +128,7 @@ retombent sur un catalogue vide.</li>
 accepte une entrée hostile (<code>Map</code> non conforme, type inattendu, champ
 absent) et rend <code>null</code> plutôt que de lever ; un champ non désérialisable
 ne fait jamais échouer le parent.</li>
-<li><strong>Config additive par champ (invariant <a href="../../docs/site/concepts/invariants.md#ad-4">AD-4</a>)</strong> — <a href="zcrud_intl/ZIntlFieldConfig-class.html">ZIntlFieldConfig</a>, posée sur
+<li><strong>Config additive par champ (invariant <a href="../../docs/site/concepts/invariants.md#ad-4">AD-4</a>)</strong> — <code>ZIntlFieldConfig</code>, posée sur
 <code>ZFieldSpec.config</code>, porte les défauts par champ (pays initial, pays
 préférés/autorisés, validateur téléphonique national opt-in…) sans
 jamais modifier <code>zcrud_core</code> : <code>config == null</code> reproduit exactement le
@@ -208,6 +220,14 @@ comportement sans config.</li>
 <td>Port de recherche géographique injectable — l'implémentation (Google Places, OSM…) vit hors de ce paquet.</td>
 </tr>
 <tr>
+<td><strong>Formatage des nombres</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ZIntlNumberDisplayFormatter</code></td>
+<td>Implémentation <code>intl</code> du port <code>ZNumberDisplayFormatter</code> : milliers groupés et séparateur décimal de la locale, précision réglable.</td>
+</tr>
+<tr>
 <td><strong>Formatage de date (point d'entrée séparé)</strong></td>
 <td></td>
 </tr>
@@ -226,8 +246,8 @@ ambiante, puis des locales de l'appareil. Sans aucune source, aucun pays
 n'est transmis plutôt qu'un choix arbitraire.</li>
 <li><strong>Rupture de contrat assumée sur <code>phoneNumber</code></strong> — la valeur de tranche
 du champ téléphone est une <strong><code>String</code></strong> en forme internationale
-(<code>^\+[0-9]+$</code>), pas un <a href="zcrud_intl/ZPhoneNumber-class.html">ZPhoneNumber</a>. La lecture reste défensive : une
-valeur d'un ancien schéma <a href="zcrud_intl/ZPhoneNumber-class.html">ZPhoneNumber</a> (ou sa map sérialisée) est
+(<code>^\+[0-9]+$</code>), pas un <code>ZPhoneNumber</code>. La lecture reste défensive : une
+valeur d'un ancien schéma <code>ZPhoneNumber</code> (ou sa map sérialisée) est
 encore ingérée à l'amorçage, puis ré-émise en <code>String</code>.</li>
 <li><strong>Zéro secret, zéro réseau (invariant <a href="../../docs/site/concepts/invariants.md#ad-12">AD-12</a>)</strong> — aucune clé API, aucun endpoint en dur.
 La recherche géographique de <code>ZAddressFieldWidget</code> est optionnelle : sans
@@ -300,7 +320,7 @@ directionnel.</li>
 <footer>
   <span class="no-break">
     zcrud_intl
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

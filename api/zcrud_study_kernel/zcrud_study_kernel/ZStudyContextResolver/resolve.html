@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the resolve method from the ZStudyContextResolver class, for the Dart programming language.">
+  <title>resolve method - ZStudyContextResolver class - zcrud_study_kernel library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_study_kernel</a></li>
+    <li><a href="../../zcrud_study_kernel/">zcrud_study_kernel.dart</a></li>
+    <li><a href="../../zcrud_study_kernel/ZStudyContextResolver-class.html">ZStudyContextResolver</a></li>
+    <li class="self-crumb">resolve method</li>
+  </ol>
+  <div class="self-name">resolve</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_study_kernel&#47;ZStudyContextResolver-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">resolve</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_study_kernel/ZStudyContext-class.html">ZStudyContext</a></span>&gt;</span></span>
+<span class="name ">resolve</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="resolve-param-offeringRef"><span class="type-annotation"><a href="../../zcrud_study_kernel/ZStudyRef-class.html">ZStudyRef</a></span> <span class="parameter-name">offeringRef</span>, </span></li>
+<li><span class="parameter" id="resolve-param-snapshot"><span class="type-annotation"><a href="../../zcrud_study_kernel/ZStudyStructureSnapshot-class.html">ZStudyStructureSnapshot</a></span> <span class="parameter-name">snapshot</span>, {</span></li>
+<li><span class="parameter" id="resolve-param-at"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">at</span>, </span></li>
+</ol>})
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Résout le contexte de <code>offeringRef</code> dans <code>snapshot</code>.</p>
+<p><code>Left(ZNotFoundFailure)</code> si l'offre est absente de l'instantané —
+le seul échec possible, et il désigne bien un manque de l'appelant.</p>
+<p>Règles de résolution :</p>
+<ul>
+<li><strong>le porteur est cherché dans les deux registres.</strong>
+<code>ZStudyOffering.organizationId</code> est un identifiant opaque : le résolveur
+le cherche d'abord parmi les unités d'organisation, puis parmi les
+organisations. Trouvé comme unité, il remplit <a href="../../zcrud_study_kernel/ZStudyContext/orgUnitPath.html">ZStudyContext.orgUnitPath</a>
+<strong>et</strong> le chemin de l'organisation qui la porte ; trouvé comme
+organisation, il ne remplit que <a href="../../zcrud_study_kernel/ZStudyContext/organizationPath.html">ZStudyContext.organizationPath</a>. Le
+noyau ne décide donc jamais au nom du champ, toujours par la donnée.
+À défaut d'identifiant sur l'offre, le porteur est cherché sur le cours,
+puis sur le curriculum, puis sur la matière — le premier trouvé fait
+foi ;</li>
+<li>les <strong>chemins</strong> vont de la racine à la cible, cible incluse ;</li>
+<li>les <strong>groupes</strong> viennent des audiences de l'offre, dans l'ordre de
+l'instantané ;</li>
+<li>les <strong>programmes</strong> viennent des liaisons programme ↔ cours portant le
+cours de l'offre, dans l'ordre de l'instantané, suivis du programme du
+curriculum s'il n'y figure pas déjà ;</li>
+<li>la <strong>matière</strong> vient du cours, à défaut du curriculum ;</li>
+<li>les <strong>classifications</strong> sont celles qui visent une référence du
+contexte, dédoublonnées et triées. <code>at</code> les restreint à celles qui sont
+actives à cet instant ; omis, aucune restriction de date n'est
+appliquée.</li>
+</ul>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">ZResult&lt;ZStudyContext&gt; resolve(
+  ZStudyRef offeringRef,
+  ZStudyStructureSnapshot snapshot, {
+  DateTime? at,
+}) {
+  final offering = snapshot.offerings[offeringRef.id];
+  if (offering == null) {
+    return Left&lt;ZFailure, ZStudyContext&gt;(
+      ZNotFoundFailure(
+        &#39;Offre « ${offeringRef.id} » absente de l\&#39;instantané.&#39;,
+      ),
+    );
+  }
+
+  final course = snapshot.courses[offering.courseId];
+  final curriculum = offering.curriculumId == null
+      ? null
+      : snapshot.curricula[offering.curriculumId!];
+  final subjectId = course?.subjectId ?? curriculum?.subjectId;
+  final subject = subjectId == null ? null : snapshot.subjects[subjectId];
+
+  &#47;&#47; Porteur : le premier identifiant déclaré en remontant offre → cours →
+  &#47;&#47; curriculum → matière. Aucun n&#39;est privilégié par son type, seulement par
+  &#47;&#47; sa proximité avec l&#39;offre.
+  final holderId =
+      offering.organizationId ??
+      course?.organizationId ??
+      curriculum?.organizationId ??
+      subject?.organizationId;
+
+  var organizationPath = const &lt;ZStudyRef&gt;[];
+  var orgUnitPath = const &lt;ZStudyRef&gt;[];
+  if (holderId != null &amp;&amp; holderId.isNotEmpty) {
+    final unit = snapshot.orgUnits[holderId];
+    if (unit != null) {
+      orgUnitPath = _pathOf(
+        snapshot,
+        kZStudyRefTypeOrgUnit,
+        holderId,
+        unit.ancestorIds,
+      );
+      final ownerId = unit.organizationId;
+      if (ownerId.isNotEmpty) {
+        organizationPath = _pathOf(
+          snapshot,
+          kZStudyRefTypeOrganization,
+          ownerId,
+          snapshot.organizations[ownerId]?.ancestorIds ?? const &lt;String&gt;[],
+        );
+      }
+    } else {
+      final organization = snapshot.organizations[holderId];
+      if (organization != null) {
+        organizationPath = _pathOf(
+          snapshot,
+          kZStudyRefTypeOrganization,
+          holderId,
+          organization.ancestorIds,
+        );
+      }
+    }
+  }
+
+  final period = snapshot.periods[offering.periodId];
+  final periodPath = period == null
+      ? const &lt;ZStudyRef&gt;[]
+      : _pathOf(
+          snapshot,
+          kZStudyRefTypePeriod,
+          offering.periodId,
+          period.ancestorIds,
+        );
+
+  final groupRefs = &lt;ZStudyRef&gt;[];
+  final vusGroupes = &lt;String&gt;{};
+  for (final audience in snapshot.offeringAudiences.values) {
+    if (audience.offeringId != offering.id) continue;
+    if (audience.groupId.isEmpty) continue;
+    if (!vusGroupes.add(audience.groupId)) continue;
+    groupRefs.add(snapshot.refFor(kZStudyRefTypeGroup, audience.groupId));
+  }
+
+  final programRefs = &lt;ZStudyRef&gt;[];
+  final vusProgrammes = &lt;String&gt;{};
+  for (final link in snapshot.programCourses.values) {
+    if (link.courseId != offering.courseId) continue;
+    if (link.programId.isEmpty) continue;
+    if (!vusProgrammes.add(link.programId)) continue;
+    programRefs.add(snapshot.refFor(kZStudyRefTypeProgram, link.programId));
+  }
+  final programmeDuCurriculum = curriculum?.programId;
+  if (programmeDuCurriculum != null &amp;&amp;
+      programmeDuCurriculum.isNotEmpty &amp;&amp;
+      vusProgrammes.add(programmeDuCurriculum)) {
+    programRefs.add(
+      snapshot.refFor(kZStudyRefTypeProgram, programmeDuCurriculum),
+    );
+  }
+
+  final contexteSansClassification = ZStudyContext(
+    organizationPath: organizationPath,
+    orgUnitPath: orgUnitPath,
+    programRefs: List&lt;ZStudyRef&gt;.unmodifiable(programRefs),
+    groupRefs: List&lt;ZStudyRef&gt;.unmodifiable(groupRefs),
+    periodPath: periodPath,
+    subjectRef: subject == null
+        ? null
+        : snapshot.refFor(kZStudyRefTypeSubject, subjectId!),
+    courseRef: course == null
+        ? null
+        : snapshot.refFor(kZStudyRefTypeCourse, offering.courseId),
+    offeringRef: snapshot.refFor(kZStudyRefTypeOffering, offeringRef.id),
+    curriculumRef: curriculum == null
+        ? null
+        : snapshot.refFor(kZStudyRefTypeCurriculum, offering.curriculumId!),
+  );
+
+  return Right&lt;ZFailure, ZStudyContext&gt;(
+    contexteSansClassification.copyWith(
+      classifications: _classificationsOf(
+        contexteSansClassification,
+        snapshot,
+        at,
+      ),
+    ),
+  );
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_study_kernel</a></li>
+    <li><a href="../../zcrud_study_kernel/">zcrud_study_kernel</a></li>
+    <li><a href="../../zcrud_study_kernel/ZStudyContextResolver-class.html">ZStudyContextResolver</a></li>
+    <li class="self-crumb">resolve method</li>
+</ol>
+
+    <h5>ZStudyContextResolver class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study_kernel
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

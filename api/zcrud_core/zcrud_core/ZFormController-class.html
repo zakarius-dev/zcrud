@@ -57,13 +57,13 @@
   <p>Contrôleur d'un formulaire d'édition, réactif <strong>par tranche de champ</strong>.</p>
 <p>Invariants (AD-2 — NON-NÉGOCIABLES) :</p>
 <ul>
-<li><strong>Une tranche = un <a href="https://api.flutter.dev/flutter/foundation/ValueNotifier-class.html">ValueNotifier</a> mémoïsé</strong> : <a href="../zcrud_core/ZFormController/fieldListenable.html">fieldListenable</a> renvoie
+<li><strong>Une tranche = un <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueNotifier-class.html">ValueNotifier</a> mémoïsé</strong> : <a href="../zcrud_core/ZFormController/fieldListenable.html">fieldListenable</a> renvoie
 TOUJOURS la même instance pour un <code>name</code> donné (créée une fois, jamais
 recréée). C'est ce qui évite la recréation d'état au rebuild — cause racine
 du bug historique.</li>
 <li><strong><a href="../zcrud_core/ZFormController/setValue.html">setValue</a> ne provoque JAMAIS de rebuild global</strong> : écrire la valeur d'un
 champ ne notifie QUE les listeners de la tranche de ce champ. Le
-<a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html">ChangeNotifier</a> global (<code>notifyListeners()</code>) est réservé aux changements
+<a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier-class.html">ChangeNotifier</a> global (<code>notifyListeners()</code>) est réservé aux changements
 <strong>structurels</strong> (ensemble/visibilité de champs — canal <a href="../zcrud_core/ZFormController/visibleFields.html">visibleFields</a>).</li>
 <li><strong>Pas de ré-injection</strong> : le contrôleur DÉTIENT la valeur ; il n'écrit
 jamais dans un <code>TextEditingController</code> (<code>.text=</code>). La synchronisation
@@ -84,7 +84,7 @@ binding, jamais par une référence directe à un manager.</p>
   <dd>
     <ul class="gt-separated dark clazz-relationships">
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
-        <li><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html">ChangeNotifier</a></li>
+        <li><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier-class.html">ChangeNotifier</a></li>
       <li>ZFormController</li>
     </ul>
   </dd>
@@ -148,7 +148,7 @@ d'affichage tributaire de l'ordre de la Map de persistance,
 </dd>
 
         <dt id="hasListeners" class="property inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/hasListeners.html">hasListeners</a></span>
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/hasListeners.html">hasListeners</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -159,9 +159,36 @@ d'affichage tributaire de l'ordre de la Map de persistance,
 
 </dd>
 
+        <dt id="hasPendingInput" class="property">
+  <span class="name"><a href="../zcrud_core/ZFormController/hasPendingInput.html">hasPendingInput</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  <code>true</code> tant qu'au moins un champ signale une saisie en attente
+(<a href="../zcrud_core/ZFormController/setPendingInput.html">setPendingInput</a>). Ne notifie que lorsque sa valeur bascule.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="hasUnsavedChanges" class="property">
+  <span class="name"><a href="../zcrud_core/ZFormController/hasUnsavedChanges.html">hasUnsavedChanges</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  <code>true</code> tant qu'il y a quelque chose à perdre : une valeur écrite qui
+s'écarte de la baseline (<a href="../zcrud_core/ZFormController/isDirty.html">isDirty</a>) <strong>ou</strong> une saisie affichée et pas
+encore écrite (<a href="../zcrud_core/ZFormController/hasPendingInput.html">hasPendingInput</a>).
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="isDirty" class="property">
   <span class="name"><a href="../zcrud_core/ZFormController/isDirty.html">isDirty</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
   
 
 </dt>
@@ -169,6 +196,33 @@ d'affichage tributaire de l'ordre de la Map de persistance,
   <code>ValueListenable&lt;bool&gt;</code> <em>dirty</em> <strong>dédié</strong> : <code>true</code> dès qu'au moins un
 champ s'écarte de la baseline ; revient à <code>false</code> quand tous y reviennent
 (ou après <a href="../zcrud_core/ZFormController/reset.html">reset</a>/<a href="../zcrud_core/ZFormController/markPristine.html">markPristine</a>). Écoute CIBLÉE (jamais le canal global).
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="pendingInputErrors" class="property">
+  <span class="name"><a href="../zcrud_core/ZFormController/pendingInputErrors.html">pendingInputErrors</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Saisies affichées qui <strong>ne peuvent pas être écrites</strong> : <code>nom du champ → message</code>, pour un nombre illisible ou une coordonnée incomplète
+(<code>ZPendingInput.error</code>). Carte immuable, vide si aucune ; ne notifie que
+lorsqu'elle change.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="pendingInputNames" class="property">
+  <span class="name"><a href="../zcrud_core/ZFormController/pendingInputNames.html">pendingInputNames</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Noms des champs qui signalent une saisie en attente, dans l'ordre où ils
+l'ont signalée. Liste immuable, vide si aucun.
   <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
@@ -189,7 +243,7 @@ absents.
 
         <dt id="reseedRevision" class="property">
   <span class="name"><a href="../zcrud_core/ZFormController/reseedRevision.html">reseedRevision</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
   
 
 </dt>
@@ -202,7 +256,7 @@ interne pour se re-amorcer <strong>hors focus</strong> sur <a href="../zcrud_cor
 
         <dt id="reveal" class="property">
   <span class="name"><a href="../zcrud_core/ZFormController/reveal.html">reveal</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
   
 
 </dt>
@@ -232,14 +286,16 @@ leur message à une soumission agrégée en échec, texte comme non-texte.
 
 </dt>
 <dd>
-  Snapshot <strong>immuable</strong> des valeurs de toutes les tranches (<code>name → valeur</code>).
+  Snapshot <strong>immuable</strong> des valeurs de toutes les tranches (<code>name → valeur</code>),
+hors tranches compagnes du moteur de dérivation
+(<code>ZDerivationChannels.isDerivedChannel</code>).
   <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
 
         <dt id="visibleFields" class="property">
   <span class="name"><a href="../zcrud_core/ZFormController/visibleFields.html">visibleFields</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>&gt;</span></span>
   
 
 </dt>
@@ -259,7 +315,7 @@ leur message à une soumission agrégée en échec, texte comme non-texte.
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="addListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -287,6 +343,20 @@ intact).
 
 </dd>
 
+        <dt id="commitPendingInputs" class="callable">
+  <span class="name"><a href="../zcrud_core/ZFormController/commitPendingInputs.html">commitPendingInputs</a></span><span class="signature">(<wbr>{<span class="parameter" id="commitPendingInputs-param-names"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">names</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Écrit dans leurs tranches les saisies en attente qui peuvent l'être :
+toutes, ou celles des seuls champs <code>names</code>.
+  
+
+</dd>
+
         <dt id="dispose" class="callable">
   <span class="name"><a href="../zcrud_core/ZFormController/dispose.html">dispose</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
@@ -302,13 +372,26 @@ intact).
 
         <dt id="fieldListenable" class="callable">
   <span class="name"><a href="../zcrud_core/ZFormController/fieldListenable.html">fieldListenable</a></span><span class="signature">(<wbr><span class="parameter" id="fieldListenable-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
   Retourne la <strong>tranche réactive</strong> du champ <code>name</code>.
+  
+
+</dd>
+
+        <dt id="isInputPending" class="callable">
+  <span class="name"><a href="../zcrud_core/ZFormController/isInputPending.html">isInputPending</a></span><span class="signature">(<wbr><span class="parameter" id="isInputPending-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>true</code> si le champ <code>name</code> signale une saisie en attente.
   
 
 </dd>
@@ -328,17 +411,30 @@ remise à zéro (<a href="../zcrud_core/ZFormController/reset.html">reset</a>/<a
 </dd>
 
         <dt id="markPristine" class="callable">
-  <span class="name"><a href="../zcrud_core/ZFormController/markPristine.html">markPristine</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="../zcrud_core/ZFormController/markPristine.html">markPristine</a></span><span class="signature">(<wbr>{<span class="parameter" id="markPristine-param-saved"><span class="type-annotation"><a href="../zcrud_core/ZFormSnapshot-class.html">ZFormSnapshot</a>?</span> <span class="parameter-name">saved</span></span>})
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
 
 </dt>
 <dd>
-  Re-capture la <strong>baseline</strong> depuis les valeurs courantes ⇒ <a href="../zcrud_core/ZFormController/isDirty.html">isDirty</a> repasse
-à <code>false</code>. Appelé après une soumission réussie (<code>onSubmit</code> → <code>Right</code>).
-N'affecte NI la révélation NI la révision de re-seed. Les retraits de
-fichiers (<a href="../zcrud_core/ZFormController/removedFilesOf.html">removedFilesOf</a>) sont <strong>oubliés</strong> : ils ont été soumis.
+  Re-capture la <strong>baseline</strong> ⇒ <a href="../zcrud_core/ZFormController/isDirty.html">isDirty</a> repasse à <code>false</code>. À appeler après
+un enregistrement réussi. N'affecte NI la révélation NI la révision de
+re-seed.
+  
+
+</dd>
+
+        <dt id="normalizeValue" class="callable">
+  <span class="name"><a href="../zcrud_core/ZFormController/normalizeValue.html">normalizeValue</a></span><span class="signature">(<wbr><span class="parameter" id="normalizeValue-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="normalizeValue-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Remplace la valeur de <code>name</code> par <strong>la même, écrite autrement</strong> : un texte
+Markdown devenu Delta, un numéro mis au format international.
   
 
 </dd>
@@ -357,7 +453,7 @@ fichiers (<a href="../zcrud_core/ZFormController/removedFilesOf.html">removedFil
 </dd>
 
         <dt id="notifyListeners" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -398,7 +494,7 @@ jamais <code>null</code>.
 </dd>
 
         <dt id="removeListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -474,6 +570,20 @@ Appelé par la soumission agrégée en échec de validation.
 
 </dd>
 
+        <dt id="setPendingInput" class="callable">
+  <span class="name"><a href="../zcrud_core/ZFormController/setPendingInput.html">setPendingInput</a></span><span class="signature">(<wbr><span class="parameter" id="setPendingInput-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="setPendingInput-param-owner"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">owner</span>, </span><span class="parameter" id="setPendingInput-param-input"><span class="type-annotation"><a href="../zcrud_core/ZPendingInput-class.html">ZPendingInput</a>?</span> <span class="parameter-name">input</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Signale que le champ <code>name</code> <strong>affiche</strong> une saisie que sa tranche ne
+contient pas encore ; <code>input</code> <code>null</code> retire ce signal.
+  
+
+</dd>
+
         <dt id="setValue" class="callable">
   <span class="name"><a href="../zcrud_core/ZFormController/setValue.html">setValue</a></span><span class="signature">(<wbr><span class="parameter" id="setValue-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="setValue-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">value</span>, {</span><span class="parameter" id="setValue-param-derived"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">derived</span> = <span class="default-value">false</span></span>})
     <span class="returntype parameter">&#8594; void</span>
@@ -496,6 +606,19 @@ Appelé par la soumission agrégée en échec de validation.
 </dt>
 <dd>
   Remplace l'ensemble structurel des champs visibles.
+  
+
+</dd>
+
+        <dt id="snapshot" class="callable">
+  <span class="name"><a href="../zcrud_core/ZFormController/snapshot.html">snapshot</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="../zcrud_core/ZFormSnapshot-class.html">ZFormSnapshot</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Lit d'un coup ce qu'il faut envoyer, et retient l'instant de la lecture.
   
 
 </dd>
@@ -576,7 +699,7 @@ Appelé par la soumission agrégée en échec de validation.
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -49,12 +49,12 @@ qui coexistent délibérément (invariant <a href="../../docs/site/concepts/inva
 valeur par breakpoint Bootstrap réutilisant le cœur.</p>
 <h2 id="aperu-apercu">Aperçu {#apercu}</h2>
 <p><code>zcrud_responsive</code> fournit les briques dont le reste de la couche
-responsive a besoin : une <strong>classe de fenêtre</strong> (<a href="zcrud_responsive/ZWindowSizeClass.html">ZWindowSizeClass</a>, 3
+responsive a besoin : une <strong>classe de fenêtre</strong> (<code>ZWindowSizeClass</code>, 3
 paliers Material 3) pour un choix de présentation, une <strong>valeur par
-breakpoint</strong> (<a href="zcrud_responsive/ZBreakpointValue-class.html">ZBreakpointValue</a>) bâtie sur l'enum <code>ZBreakpoint</code> déjà
+breakpoint</strong> (<code>ZBreakpointValue</code>) bâtie sur l'enum <code>ZBreakpoint</code> déjà
 fourni par <code>zcrud_core</code>, et deux widgets qui consomment ces primitives :
-<a href="zcrud_responsive/ZResponsiveLayout-class.html">ZResponsiveLayout</a> (aiguilleur de disposition) et <a href="zcrud_responsive/ZAdaptiveGrid-class.html">ZAdaptiveGrid</a> /
-<a href="zcrud_responsive/ZReorderableAdaptiveGrid-class.html">ZReorderableAdaptiveGrid</a> (grille adaptative, éventuellement
+<code>ZResponsiveLayout</code> (aiguilleur de disposition) et <code>ZAdaptiveGrid</code> /
+<code>ZReorderableAdaptiveGrid</code> (grille adaptative, éventuellement
 réordonnable par glisser-déposer).</p>
 <p>Ce paquet <strong>dépend de <code>zcrud_core</code></strong> et <strong>réutilise</strong> ses primitives
 responsives (<code>ZBreakpoint</code>, <code>ZResponsiveBreakpoints</code>, <code>ZResponsiveSpan</code>) —
@@ -70,8 +70,8 @@ grille 12 colonnes de formulaire (<code>ZResponsiveGrid</code>, dans <code>zcrud
 ce paquet-ci dispose des <strong>cartes d'items</strong>, pas des champs d'un
 formulaire.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -105,17 +105,17 @@ Widget cardsGrid(List&lt;Widget&gt; cards) =&gt; ZAdaptiveGrid(
 <h2 id="concepts-cls-concepts-cles">Concepts clés {#concepts-cles}</h2>
 <ul>
 <li><strong>Deux échelles orthogonales, aucune ne remplace l'autre</strong> —
-<a href="zcrud_responsive/ZWindowSizeClass.html">ZWindowSizeClass</a> (M3, 600/840, 3 paliers) <strong>classe la fenêtre</strong> pour un
-choix de présentation ; <a href="zcrud_responsive/ZBreakpointValue-class.html">ZBreakpointValue</a> (Bootstrap,
+<code>ZWindowSizeClass</code> (M3, 600/840, 3 paliers) <strong>classe la fenêtre</strong> pour un
+choix de présentation ; <code>ZBreakpointValue</code> (Bootstrap,
 576/768/992/1200, 5 paliers, réutilisé de <code>zcrud_core</code>) porte une
 <strong>valeur d'authoring par palier fin</strong>. Les fusionner forcerait soit une
 perte de granularité, soit une politique à cinq branches.</li>
-<li><strong>Mesure locale, jamais globale</strong> — <a href="zcrud_responsive/ZResponsiveLayout-class.html">ZResponsiveLayout</a> et
-<a href="zcrud_responsive/ZAdaptiveGrid-class.html">ZAdaptiveGrid</a> mesurent la largeur <strong>du conteneur</strong> (<code>LayoutBuilder</code>),
+<li><strong>Mesure locale, jamais globale</strong> — <code>ZResponsiveLayout</code> et
+<code>ZAdaptiveGrid</code> mesurent la largeur <strong>du conteneur</strong> (<code>LayoutBuilder</code>),
 jamais <code>MediaQuery.sizeOf</code>/<code>Get.width</code> : la bonne disposition est
 obtenue en split-view, master-detail ou colonne d'une <code>Row</code>, où la
 largeur du widget diffère de la largeur écran.</li>
-<li><strong>Rebuild ciblé (invariant <a href="../../docs/site/concepts/invariants.md#ad-2">AD-2</a>)</strong> — <a href="zcrud_responsive/ZReorderableAdaptiveGrid-class.html">ZReorderableAdaptiveGrid</a> tient son
+<li><strong>Rebuild ciblé (invariant <a href="../../docs/site/concepts/invariants.md#ad-2">AD-2</a>)</strong> — <code>ZReorderableAdaptiveGrid</code> tient son
 ordre optimiste dans un <code>ValueNotifier</code> <strong>local</strong> ; réordonner ne
 reconstruit ni le parent ni la page. Aucun gestionnaire d'état.</li>
 <li><strong>Grille réordonnable sans paquet tiers (invariant <a href="../../docs/site/concepts/invariants.md#ad-1">AD-1</a>)</strong> — le glisser-déposer
@@ -243,7 +243,7 @@ virtualiser sont donc exclusifs.</li>
 <footer>
   <span class="no-break">
     zcrud_responsive
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

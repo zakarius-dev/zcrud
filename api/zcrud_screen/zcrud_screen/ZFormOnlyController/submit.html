@@ -62,7 +62,8 @@
     </section>
     
 <section class="desc markdown">
-  <p>Soumet le formulaire <strong>depuis l'extérieur</strong> : valide, et</p>
+  <p>Soumet le formulaire <strong>depuis l'extérieur</strong> : écrit les saisies en attente
+(ce qui est affiché est ce qui part), valide, et</p>
 <ul>
 <li>si un champ visible est en erreur ⇒ affiche les messages et retourne
 <code>null</code> — <strong>aucune donnée n'est rendue</strong>, jamais une demi-soumission ;</li>
@@ -76,6 +77,7 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Map&lt;String, dynamic&gt;? submit() {
+  form.commitPendingInputs();
   if (validate().isNotEmpty) {
     revealErrors();
     return null;
@@ -109,7 +111,7 @@
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

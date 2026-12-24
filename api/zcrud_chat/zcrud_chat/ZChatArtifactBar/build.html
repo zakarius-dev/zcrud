@@ -123,11 +123,14 @@ Widget build(BuildContext context) {
           confirm: confirm,
           menuBuilder: menuBuilder,
           menuCrossAxisCount: menuCrossAxisCount,
+          menuAnchor: menuAnchor,
         ),
   ];
+  final Widget? own = trailing;
   &#47;&#47; Aucun artefact à montrer sur ce message : rien dans l&#39;arbre, pas même
-  &#47;&#47; un conteneur vide (invariant AD-4).
-  if (entries.isEmpty) return const SizedBox.shrink();
+  &#47;&#47; un conteneur vide (invariant AD-4). Un contenu hôte en grille, lui,
+  &#47;&#47; reste rendu — c&#39;est le sien.
+  if (entries.isEmpty &amp;&amp; own == null) return const SizedBox.shrink();
   return Semantics(
     container: true,
     explicitChildNodes: true,
@@ -142,7 +145,10 @@ Widget build(BuildContext context) {
     child: Wrap(
       spacing: spacing ?? theme.gapS,
       runSpacing: spacing ?? theme.gapS,
-      children: entries,
+      &#47;&#47; Le contenu hôte APRÈS le dernier glyphe : la grille du legacy met
+      &#47;&#47; ses verbes de carte à la suite de ses artefacts. Sans [trailing],
+      &#47;&#47; la liste est `entries` à l&#39;identique.
+      children: own == null ? entries : &lt;Widget&gt;[...entries, own],
     ),
   );
 }</code></pre>
@@ -173,7 +179,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -112,28 +112,25 @@ Widget build(BuildContext context) {
   &#47;&#47; Aucune action offerte : la tuile est rendue telle quelle — ni
   &#47;&#47; déclencheur inerte, ni geste qui n&#39;ouvrirait rien (invariant AD-10).
   if (actions.isEmpty) return child;
+  &#47;&#47; Converties une seule fois : déclencheur et geste contextuel ouvrent le
+  &#47;&#47; même menu.
   final entries = zMenuEntriesOfRowActions(context, actions);
-  final trigger = ZMenuTrigger(
-    icon: triggerIcon,
-    semanticLabel: label(context, &#39;moreActions&#39;),
-  );
   Widget content = child;
   if (showTrigger) {
     content = Row(
       children: &lt;Widget&gt;[
         Expanded(child: child),
-        ZActionMenu(
-          key: const ValueKey&lt;String&gt;(&#39;zCrudRowMenuTrigger&#39;),
-          trigger: trigger,
-          entries: entries,
-        ),
+        ZRowActionsTrigger._converted(actions, entries, icon: triggerIcon),
       ],
     );
   }
   if (!secondaryTap &amp;&amp; !longPress) return content;
   return ZContextMenuRegion(
     entries: entries,
-    trigger: trigger,
+    trigger: ZMenuTrigger(
+      icon: triggerIcon,
+      semanticLabel: label(context, &#39;moreActions&#39;),
+    ),
     secondaryTap: secondaryTap,
     longPress: longPress,
     child: content,
@@ -166,7 +163,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

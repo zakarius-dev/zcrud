@@ -97,7 +97,7 @@
 
   final ZResult&lt;ZPendingAttachment?&gt; picked;
   try {
-    picked = await p.pick(source);
+    picked = await p.pick(source, maxBytes: maxFileSizeBytes);
   } catch (error) {
     &#47;&#47; Invariant AD-10 : un picker d&#39;hôte qui lève ne fait pas tomber la
     &#47;&#47; conversation.
@@ -109,7 +109,10 @@
   return picked.fold(
     (ZFailure failure) =&gt; Left&lt;ZFailure, ZPendingAttachment?&gt;(
       _fail(
-        ZChatAttachmentRejection.pickFailed,
+        &#47;&#47; Le motif vient du SÉLECTEUR quand il l&#39;a nommé, du repli sinon :
+        &#47;&#47; ce socle n&#39;a ni la permission système, ni l&#39;inventaire des
+        &#47;&#47; périphériques, ni le descripteur de fichier — il ne devine pas.
+        zChatPickRejectionOf(failure),
         failure.message,
         cause: failure,
       ),
@@ -119,9 +122,9 @@
         &#47;&#47; Annulation : issue NOMINALE, aucun échec enregistré.
         return const Right&lt;ZFailure, ZPendingAttachment?&gt;(null);
       }
-      return add(candidate).map&lt;ZPendingAttachment?&gt;(
-        (ZPendingAttachment a) =&gt; a,
-      );
+      return add(
+        candidate,
+      ).map&lt;ZPendingAttachment?&gt;((ZPendingAttachment a) =&gt; a);
     },
   );
 }</code></pre>
@@ -152,7 +155,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

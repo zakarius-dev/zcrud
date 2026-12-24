@@ -55,20 +55,28 @@
     
       <section class="multi-line-signature">
         
-        <a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>
+        <a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?
         <span class="name ">notebookBuilder</span>
         <div class="features"><span class="feature">final</span></div>
 
       </section>
       
 <section class="desc markdown">
-  <p>Constructeur du corps de l'onglet Notebook (slot).</p>
+  <p>Constructeur du corps de l'onglet Notebook (slot), <strong>forme historique</strong>
+sans sélection de fratrie.</p>
+<p>Un onglet dont le contenu dépend du sous-dossier affiché doit utiliser
+<a href="../../zcrud_study/ZStudyFolderDetail/notebookTabBuilder.html">notebookTabBuilder</a> : ce builder-ci n'est jamais réinvoqué avec la
+sélection courante, et un écran qui la filtre lui-même resterait figé sur
+le périmètre du montage pendant que l'onglet Matériel suit la navigation.</p>
+<p>Peut être <code>null</code> <strong>si et seulement si</strong> <a href="../../zcrud_study/ZStudyFolderDetail/notebookTabBuilder.html">notebookTabBuilder</a> est fourni ;
+quand les deux le sont, <a href="../../zcrud_study/ZStudyFolderDetail/notebookTabBuilder.html">notebookTabBuilder</a> <strong>prime</strong> (ce builder-ci n'est
+alors jamais invoqué).</p>
 </section>
 
       
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">final WidgetBuilder notebookBuilder;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final WidgetBuilder? notebookBuilder;</code></pre>
 </section>
 
 
@@ -97,7 +105,7 @@
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

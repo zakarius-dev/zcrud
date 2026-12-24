@@ -72,7 +72,7 @@
 <ul>
 <li><code>srsById</code> : état SRS indexé par <code>flashcardId</code> ⇒ lookup O(1) par carte,
 jamais un <code>firstWhere</code> ;</li>
-<li><code>filters</code> : maîtrise / sources / taille du tirage ;</li>
+<li><code>filters</code> : maîtrise / provenance / taille du tirage ;</li>
 <li><code>config</code> : propriétaire des bornes ;</li>
 <li><code>selector</code> : consommé pour dossier, tags et types — jamais réécrits ;</li>
 <li><code>random</code> : source d'aléa injectée — jamais un générateur capturé.</li>
@@ -82,7 +82,7 @@ jamais un <code>firstWhere</code> ;</li>
 <li><code>selector.matches(card)</code> — dossier, tags et types (délégué au noyau) ;</li>
 <li>seau de maîtrise (<code>zMasteryLevelOf</code>) — ce que le noyau ne sait pas
 faire ;</li>
-<li><code>kind</code> de source ;</li>
+<li><code>kind</code> puis identifiant de source, composés en ET ;</li>
 <li>tirage à <code>filters.questionCount</code> (aléatoire si excédent).</li>
 </ol>
 <p>On appelle <code>selector.matches</code> (le prédicat) et non <code>selectFrom</code> :
@@ -125,6 +125,9 @@ vue » (<code>bad</code>).</p>
     &#47;&#47;    unique `zMatchesSourceKind`, partagée avec `zApplyBrowseFilters`.
     if (!zMatchesSourceKind(card, filters.sources)) continue;
 
+    &#47;&#47; 3. Identifiant canonique de la provenance, en ET avec son `kind`.
+    if (!zMatchesSourceId(card, filters.sourceIds)) continue;
+
     eligible.add(card);
   }
 
@@ -157,7 +160,7 @@ vue » (<code>bad</code>).</p>
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

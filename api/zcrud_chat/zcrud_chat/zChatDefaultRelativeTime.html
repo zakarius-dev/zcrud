@@ -66,11 +66,9 @@
     
 <section class="desc markdown">
   <p>Formateur par défaut — buckets grossiers, entièrement résolus par clés.</p>
-<p>Aucune locale, aucun mot en dur : un mot écrit en toutes lettres dans une
-langue fixe resterait dans cette langue quelle que soit celle de
-l'application — et deux points d'un même écran qui appliquent des
-conventions différentes feraient changer la langue d'un même contenu
-selon l'endroit où on le regarde.</p>
+<p>Aucun mot en dur : un mot écrit en toutes lettres dans une langue fixe
+resterait dans cette langue quelle que soit celle de l'application.
+La locale ne sert qu'à choisir la forme du compte (singulier ou pluriel).</p>
 <p>Ici, chaque bucket est une clé : un hôte qui alimente son registre
 obtient sa langue, et un hôte qui veut un paquet de formatage de dates
 dédié passe son propre <a href="../zcrud_chat/ZChatRelativeTimeFormatter.html">ZChatRelativeTimeFormatter</a>. Le socle, lui, ne
@@ -93,21 +91,51 @@ dépend d'aucun paquet de dates.</p>
     return zChatLabel(context, kZChatLabelTimeNow);
   }
   if (d.inHours &lt; 1) {
-    return zChatCountLabel(context, kZChatLabelTimeMinutes, d.inMinutes);
+    return _relative(
+      context,
+      d.inMinutes,
+      kZChatLabelTimeMinutesOne,
+      kZChatLabelTimeMinutes,
+    );
   }
   if (d.inDays &lt; 1) {
-    return zChatCountLabel(context, kZChatLabelTimeHours, d.inHours);
+    return _relative(
+      context,
+      d.inHours,
+      kZChatLabelTimeHoursOne,
+      kZChatLabelTimeHours,
+    );
   }
   if (d.inDays &lt; 7) {
-    return zChatCountLabel(context, kZChatLabelTimeDays, d.inDays);
+    return _relative(
+      context,
+      d.inDays,
+      kZChatLabelTimeDaysOne,
+      kZChatLabelTimeDays,
+    );
   }
   if (d.inDays &lt; 30) {
-    return zChatCountLabel(context, kZChatLabelTimeWeeks, d.inDays ~&#47; 7);
+    return _relative(
+      context,
+      d.inDays ~&#47; 7,
+      kZChatLabelTimeWeeksOne,
+      kZChatLabelTimeWeeks,
+    );
   }
   if (d.inDays &lt; 365) {
-    return zChatCountLabel(context, kZChatLabelTimeMonths, d.inDays ~&#47; 30);
+    return _relative(
+      context,
+      d.inDays ~&#47; 30,
+      kZChatLabelTimeMonthsOne,
+      kZChatLabelTimeMonths,
+    );
   }
-  return zChatCountLabel(context, kZChatLabelTimeYears, d.inDays ~&#47; 365);
+  return _relative(
+    context,
+    d.inDays ~&#47; 365,
+    kZChatLabelTimeYearsOne,
+    kZChatLabelTimeYears,
+  );
 }</code></pre>
 </section>
 
@@ -135,7 +163,7 @@ dépend d'aucun paquet de dates.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

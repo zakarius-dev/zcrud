@@ -72,11 +72,14 @@
 <li><span class="parameter" id="param-thresholdLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">thresholdLabel</span> = <span class="default-value">&#39;Jours avant&#39;</span>, </span></li>
 <li><span class="parameter" id="param-thresholdHint"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">thresholdHint</span> = <span class="default-value">&#39;Ajouter un seuil (jours)&#39;</span>, </span></li>
 <li><span class="parameter" id="param-addThresholdSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">addThresholdSemanticLabel</span> = <span class="default-value">&#39;Ajouter un seuil de rappel&#39;</span>, </span></li>
-<li><span class="parameter" id="param-removeThresholdSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">removeThresholdSemanticLabel</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-threshold"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">threshold</span></span></li>
+<li><span class="parameter" id="param-removeThresholdSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">removeThresholdSemanticLabel</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-weekday"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">weekday</span></span></li>
 </ol>) = <span class="default-value">_defaultRemoveThresholdLabel</span>, </span></li>
 <li><span class="parameter" id="param-timeLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">timeLabel</span> = <span class="default-value">&#39;Heure du rappel&#39;</span>, </span></li>
 <li><span class="parameter" id="param-timeNotSetLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">timeNotSetLabel</span> = <span class="default-value">&#39;Choisir une heure&#39;</span>, </span></li>
 <li><span class="parameter" id="param-timeSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">timeSemanticLabel</span> = <span class="default-value">&#39;Choisir l\&#39;heure du rappel&#39;</span>, </span></li>
+<li><span class="parameter" id="param-showWeeklyReminders"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showWeeklyReminders</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-weeklyRemindersLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">weeklyRemindersLabel</span> = <span class="default-value">&#39;Rappels hebdomadaires&#39;</span>, </span></li>
+<li><span class="parameter" id="param-weekdayLabeler"><span class="type-annotation"><a href="../../zcrud_study/ZExamWeekdayLabeler.html">ZExamWeekdayLabeler</a>?</span> <span class="parameter-name">weekdayLabeler</span>, </span></li>
 <li><span class="parameter" id="param-submitLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">submitLabel</span> = <span class="default-value">&#39;Enregistrer&#39;</span>, </span></li>
 <li><span class="parameter" id="param-submitSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">submitSemanticLabel</span> = <span class="default-value">&#39;Enregistrer l\&#39;examen&#39;</span>, </span></li>
 <li><span class="parameter" id="param-addThresholdIcon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">addThresholdIcon</span>, </span></li>
@@ -116,6 +119,9 @@ documentés — AD-13/FR-26).</p>
   this.timeLabel = &#39;Heure du rappel&#39;,
   this.timeNotSetLabel = &#39;Choisir une heure&#39;,
   this.timeSemanticLabel = &#39;Choisir l\&#39;heure du rappel&#39;,
+  this.showWeeklyReminders = false,
+  this.weeklyRemindersLabel = &#39;Rappels hebdomadaires&#39;,
+  this.weekdayLabeler,
   this.submitLabel = &#39;Enregistrer&#39;,
   this.submitSemanticLabel = &#39;Enregistrer l\&#39;examen&#39;,
   this.addThresholdIcon,
@@ -149,7 +155,7 @@ documentés — AD-13/FR-26).</p>
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

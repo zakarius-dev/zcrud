@@ -64,6 +64,10 @@
 <section class="desc markdown">
   <p>Couleur du FILET — un <strong>rôle</strong> de bordure que l'hôte fournit. <code>null</code> ⇒
 jeton <code>chatComposerBorderColor</code>, sinon <strong>aucun filet</strong> (invariant AD-4).</p>
+<p>Un filet n'est peint que si une teinte ET une épaisseur utile sont
+connues : l'épaisseur vient de <a href="../../zcrud_chat/ZChatComposerChromeStyle/borderWidth.html">ZChatComposerChromeStyle.borderWidth</a>
+(paramètre <code>chrome</code>, puis jeton <code>chatComposerBorderWidth</code>, puis
+référence).</p>
 </section>
 
       
@@ -98,7 +102,7 @@ jeton <code>chatComposerBorderColor</code>, sinon <strong>aucun filet</strong> (
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

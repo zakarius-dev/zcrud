@@ -67,10 +67,15 @@
     </section>
     
 <section class="desc markdown">
-  <p>Snapshot <strong>immuable</strong> des valeurs de toutes les tranches (<code>name → valeur</code>).</p>
+  <p>Snapshot <strong>immuable</strong> des valeurs de toutes les tranches (<code>name → valeur</code>),
+hors tranches compagnes du moteur de dérivation
+(<code>ZDerivationChannels.isDerivedChannel</code>).</p>
 <p>Données <strong>pures</strong> (jamais un <code>Widget</code>/<code>callback</code>/<code>BuildContext</code> — AD-3) :
 c'est cet objet qui est transmis au seam <code>onSubmit</code> (voir
 <code>ZEditionSubmitController</code>), jamais le contrôleur ni une tranche.</p>
+<p>Lecture <strong>pure</strong> : une saisie affichée et pas encore écrite n'y figure
+pas. Une voie d'enregistrement appelle d'abord <a href="../../zcrud_core/ZFormController/commitPendingInputs.html">commitPendingInputs</a>, et
+s'arrête s'il rend <code>false</code>.</p>
 </section>
 
     
@@ -78,7 +83,9 @@ c'est cet objet qui est transmis au seam <code>onSubmit</code> (voir
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Map&lt;String, Object?&gt; get values =&gt; Map&lt;String, Object?&gt;.unmodifiable(
       &lt;String, Object?&gt;{
-        for (final e in _slices.entries) e.key: e.value.value,
+        for (final e in _slices.entries)
+          if (!ZDerivationChannels.isDerivedChannel(e.key))
+            e.key: e.value.value,
       },
     );</code></pre>
 </section>
@@ -110,7 +117,7 @@ c'est cet objet qui est transmis au seam <code>onSubmit</code> (voir
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

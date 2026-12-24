@@ -116,7 +116,7 @@ blockquote, texte brut. Il <strong>PERD</strong> :</p>
 </tr>
 <tr>
 <td>Retour <strong>souple</strong> (<code>\n</code> de continuation)</td>
-<td><strong>fusionné en espace</strong>, conformément à CommonMark — hors blockquote c'était déjà le cas ; dans un blockquote il RECOLLAIT les mots</td>
+<td><strong>fusionné en espace</strong>, conformément à CommonMark — hors blockquote c'était déjà le cas ; dans un blockquote il RECOLLAIT les mots. Déclarer <code>softBreak: ZSoftBreak.lineBreak</code> le rend visible au décodage (cf. <a href="../zcrud_markdown/ZSoftBreak.html">ZSoftBreak</a>)</td>
 </tr>
 <tr>
 <td>Vidéo (<code>video</code>)</td>
@@ -177,7 +177,7 @@ texte non-embed survit. La perte est cantonnée à l'embed lui-même.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZMarkdownCodec.new" class="callable">
-          <span class="name"><a href="../zcrud_markdown/ZMarkdownCodec/ZMarkdownCodec.html">ZMarkdownCodec</a></span><span class="signature">({<span class="parameter" id="param-bridges"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_markdown/ZMarkdownEmbedBridge-class.html">ZMarkdownEmbedBridge</a></span>&gt;</span></span> <span class="parameter-name">bridges</span> = <span class="default-value">const &lt;ZMarkdownEmbedBridge&gt;[]</span></span>})</span>
+          <span class="name"><a href="../zcrud_markdown/ZMarkdownCodec/ZMarkdownCodec.html">ZMarkdownCodec</a></span><span class="signature">({<span class="parameter" id="param-bridges"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_markdown/ZMarkdownEmbedBridge-class.html">ZMarkdownEmbedBridge</a></span>&gt;</span></span> <span class="parameter-name">bridges</span> = <span class="default-value">const &lt;ZMarkdownEmbedBridge&gt;[]</span>, </span><span class="parameter" id="param-softBreak"><span class="type-annotation"><a href="../zcrud_markdown/ZSoftBreak.html">ZSoftBreak</a></span> <span class="parameter-name">softBreak</span> = <span class="default-value">ZSoftBreak.space</span></span>})</span>
         </dt>
         <dd>
           Codec <code>const</code> (aucun état mutable).
@@ -225,6 +225,18 @@ motif qui correspond gagne (d'où <code>$$…$$</code> avant <code>$…$</code>)
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="softBreak" class="property">
+  <span class="name"><a href="../zcrud_markdown/ZMarkdownCodec/softBreak.html">softBreak</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_markdown/ZSoftBreak.html">ZSoftBreak</a></span>
+  
+
+</dt>
+<dd>
+  Sort d'un retour à la ligne <strong>souple</strong> au décodage.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -339,7 +351,7 @@ motif qui correspond gagne (d'où <code>$$…$$</code> avant <code>$…$</code>)
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

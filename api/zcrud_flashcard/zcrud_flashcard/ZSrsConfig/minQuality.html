@@ -70,6 +70,26 @@ sait honorer.</p>
 <p>Source unique de vérité de l'échelle : toute dérivation d'échelle doit
 lire ces bornes plutôt que les redéclarer — une seconde source
 divergerait silencieusement.</p>
+<h2 id="ce-nest-pas-seulement-une-borne-de-clamp--cest-une-note-crite">Ce n'est pas seulement une borne de clamp : c'est une note ÉCRITE</h2>
+<p>Cette valeur est la note que le geste le plus bas d'une session — « je
+ne sais pas » — fait réellement poser sur la répétition (voie unique
+décrite par <code>zApplyHintCeiling</code>). Elle part donc en persistance, telle
+quelle, sous le nom de <code>ZRepetitionInfo.lastQuality</code>.</p>
+<p><strong>Déclarez <code>minQuality: 1</code> si votre échelle persistée n'a pas de <code>0</code>.</strong>
+Une application dont l'énumération de notes commence à <code>1</code> reçoit sinon
+un <code>0</code> légal au regard de cette configuration — c'est l'échelle qu'elle
+a elle-même déclarée — mais qu'elle ne sait pas représenter : sa propre
+conversion le ramènera à « aucune note », sans exception, sans test
+rouge, et sans que la donnée écrite paraisse anormale. Cette
+configuration ne peut pas détecter la situation : elle ne connaît que
+l'échelle qu'on lui donne.</p>
+<h2 id="le-passage-de-0--1-nest-pas-gratuit">Le passage de <code>0</code> à <code>1</code> n'est pas gratuit</h2>
+<p><code>interval</code> et <code>repetitions</code> sont inchangés (les deux valeurs sont sous
+<a href="../../zcrud_flashcard/ZSrsConfig/passThreshold.html">passThreshold</a> : même branche de lapse), mais le <strong>facteur de
+facilité</strong> diffère — la formule SM-2 est en <code>(5 - q)</code>, donc <code>-0,80</code> pour
+<code>0</code> contre <code>-0,54</code> pour <code>1</code>. L'écart se reporte sur <strong>toutes</strong> les
+échéances ultérieures de la carte. C'est un arbitrage de produit, pas
+une correction sans effet.</p>
 </section>
 
       
@@ -104,7 +124,7 @@ divergerait silencieusement.</p>
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

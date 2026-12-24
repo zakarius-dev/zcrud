@@ -65,7 +65,7 @@ valeur).</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZFlashcardSubmission.new" class="callable">
-          <span class="name"><a href="../zcrud_session/ZFlashcardSubmission/ZFlashcardSubmission.html">ZFlashcardSubmission</a></span><span class="signature">({<span class="parameter" id="param-quality"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, </span><span class="parameter" id="param-timeTaken"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">timeTaken</span>, </span><span class="parameter" id="param-hintsUsed"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">hintsUsed</span>, </span><span class="parameter" id="param-isCorrect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">isCorrect</span>, </span><span class="parameter" id="param-feedback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">feedback</span></span>})</span>
+          <span class="name"><a href="../zcrud_session/ZFlashcardSubmission/ZFlashcardSubmission.html">ZFlashcardSubmission</a></span><span class="signature">({<span class="parameter" id="param-quality"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, </span><span class="parameter" id="param-timeTaken"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">timeTaken</span>, </span><span class="parameter" id="param-hintsUsed"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">hintsUsed</span>, </span><span class="parameter" id="param-isCorrect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">isCorrect</span>, </span><span class="parameter" id="param-feedback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">feedback</span>, </span><span class="parameter" id="param-skipped"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">skipped</span> = <span class="default-value">false</span></span>})</span>
         </dt>
         <dd>
           Construit une soumission advisory.
@@ -150,6 +150,19 @@ sollicité.
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="skipped" class="property">
+  <span class="name"><a href="../zcrud_session/ZFlashcardSubmission/skipped.html">skipped</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  La carte a été <strong>passée</strong> : l'apprenant a déclaré ne pas savoir, sans
+produire de réponse à corriger.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -251,7 +264,7 @@ minuteur est <code>ZTimerDisplay.hidden</code> : l'affichage n'est pas la mesure
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

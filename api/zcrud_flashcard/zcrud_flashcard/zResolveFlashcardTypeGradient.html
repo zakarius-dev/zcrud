@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the zResolveFlashcardTypeGradient function from the zcrud_flashcard library, for the Dart programming language.">
+  <title>zResolveFlashcardTypeGradient function - zcrud_flashcard library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_flashcard</a></li>
+    <li><a href="../zcrud_flashcard/">zcrud_flashcard.dart</a></li>
+    <li class="self-crumb">zResolveFlashcardTypeGradient function</li>
+  </ol>
+  <div class="self-name">zResolveFlashcardTypeGradient</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_flashcard&#47;zcrud_flashcard-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">zResolveFlashcardTypeGradient</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype">ZGradientSpec?</span>
+<span class="name ">zResolveFlashcardTypeGradient</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="zResolveFlashcardTypeGradient-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
+<li><span class="parameter" id="zResolveFlashcardTypeGradient-param-card"><span class="type-annotation"><a href="../zcrud_flashcard/ZFlashcard-class.html">ZFlashcard</a></span> <span class="parameter-name">card</span>, {</span></li>
+<li><span class="parameter" id="zResolveFlashcardTypeGradient-param-typeGradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">typeGradientKey</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>La spécification de dégradé qui identifie le type de <code>card</code>.</p>
+<p>Chaîne de résolution — <strong>seam &gt; jeton</strong>, l'ordre de priorité du socle :</p>
+<ol>
+<li><code>typeGradientKey</code>, s'il est posé : cette clé est soumise <strong>telle
+quelle</strong> au seam, et rien d'autre n'est consulté ;</li>
+<li>le seam <code>ZcrudScope.gradientResolver</code>, interrogé avec
+<code>'$kZFlashcardReviewTypeGradientKeyPrefix&lt;type.name&gt;'</code> ;</li>
+<li>le <strong>même seam</strong>, interrogé avec le nom de type <strong>nu</strong> — le format
+historique, pour les résolveurs qui ne connaissent que lui ;</li>
+<li>le jeton <code>ZcrudTheme.flashcardTypeGradients</code>, indexé par le nom de
+type : le repli quand le seam se tait sur les <strong>deux</strong> clés.</li>
+</ol>
+<p>Autrement dit : <strong>un résolveur d'hôte qui répond l'emporte toujours sur le
+jeton du thème</strong>, quel que soit celui des deux formats de clé auquel il
+répond. Un hôte qui veut au contraire que son jeton gagne ne pose pas de
+résolveur pour ces clés — ou pose <code>typeGradientKey</code>, qui court-circuite
+tout.</p>
+<p>Entre les deux clés du seam, la clé préfixée l'emporte : un résolveur qui
+répond aux deux voit le maillon 2 gagner.</p>
+<p>L'identité est le nom stable du type, jamais une position de liste.
+Chaque maillon est nullable, et <code>null</code> est une valeur <strong>fonctionnelle</strong> :
+« ce type ne porte pas de dégradé ». Un appelant qui fabriquerait une
+valeur à la place rendrait ce silence inexprimable.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">ZGradientSpec? zResolveFlashcardTypeGradient(
+  BuildContext context,
+  ZFlashcard card, {
+  String? typeGradientKey,
+}) {
+  if (typeGradientKey != null) return zResolveGradient(context, typeGradientKey);
+  final String typeName = card.type.name;
+  &#47;&#47; Le seam est interrogé sur ses DEUX formats de clé avant que le jeton ne
+  &#47;&#47; soit lu, et non « préfixe, jeton, nu » : couper le seam en deux ferait
+  &#47;&#47; dépendre la règle de priorité du FORMAT de clé auquel l&#39;hôte répond.
+  &#47;&#47; Un hôte au format nu verrait alors son résolveur battu par une table que
+  &#47;&#47; le thème du socle pose à sa place — exactement le défaut corrigé ici.
+  return zResolveGradient(
+        context,
+        &#39;$kZFlashcardReviewTypeGradientKeyPrefix$typeName&#39;,
+      ) ??
+      zResolveGradient(context, typeName) ??
+      ZcrudTheme.of(context).flashcardTypeGradients?[typeName];
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_flashcard</a></li>
+    <li><a href="../zcrud_flashcard/">zcrud_flashcard</a></li>
+    <li class="self-crumb">zResolveFlashcardTypeGradient function</li>
+</ol>
+
+    <h5>zcrud_flashcard library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_flashcard
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

@@ -95,8 +95,8 @@ domaine pur (agrégation de tâches, calcul de proximité, cascade
 kernel→satellite) sans aucune UI : passez directement par
 <code>zcrud_study_kernel</code>, qui n'a aucune dépendance Flutter.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -218,7 +218,15 @@ bouton désactivé.</li>
 </tr>
 <tr>
 <td><code>ZMultiFlashcardEditor</code> / <code>ZMultiFlashcardEditorController</code></td>
-<td>Édition en lot en régime de brouillon déclaré.</td>
+<td>Édition en lot en régime de brouillon déclaré : le formulaire de carte édite l'énoncé, la réponse, l'explication, l'indice, le type, <strong>les choix d'un QCM, la valeur d'un vrai/faux et les balises</strong>, et une carte invalide bloque le commit du lot.</td>
+</tr>
+<tr>
+<td><code>ZFlashcardCardFormSlot</code> / <code>cardFormBuilder</code></td>
+<td>Créneau de formulaire de carte <strong>entier</strong> : l'application monte son propre formulaire dans l'ossature de lot (liste, sélection, suppression groupée, aperçu, commit unique) et écrit dans le même brouillon.</td>
+</tr>
+<tr>
+<td><code>ZFlashcardCardValidator</code> / <code>cardValidator</code></td>
+<td>Règle de validité d'une carte, qui conditionne le commit du lot (défaut : énoncé requis, QCM à au moins deux choix dont un correct).</td>
 </tr>
 <tr>
 <td><code>zFlashcardCascadeDeleteRoot</code></td>
@@ -243,6 +251,18 @@ bouton désactivé.</li>
 <tr>
 <td><code>ZStudySessionView</code> / <code>ZStudySessionHost</code> / <code>ZStudySessionScaffold</code></td>
 <td>Corps composable, détenteur du runtime, enveloppe de page de la session de révision.</td>
+</tr>
+<tr>
+<td><code>ZStudySessionWiring</code></td>
+<td>Montage énuméré de la session : les 24 seams en champs <code>required</code> de type nullable, consommé par <code>ZStudySessionHost.wired</code>.</td>
+</tr>
+<tr>
+<td><code>ZStudySessionPreset</code></td>
+<td>Formes de référence de la session — en-tête, chrome de carte, style de progression — interprétées par l'écran lui-même.</td>
+</tr>
+<tr>
+<td><code>ZSessionHeaderSpec</code> / <code>ZCardChromeSpec</code></td>
+<td>Descripteurs de l'en-tête et de l'habillage de carte que le preset pose.</td>
 </tr>
 <tr>
 <td><strong>Examens et tâches du jour</strong></td>
@@ -286,8 +306,342 @@ bouton désactivé.</li>
 </tr>
 </tbody>
 </table>
+<h3 id="preset-de-session-preset">Preset de session {#preset}</h3>
+<p>Une session complète — en-tête à trois places, carte à liseré, progression
+compacte — se déclare d'un seul objet, que l'écran interprète lui-même :</p>
+<pre class="language-dart"><code class="language-dart">ZStudySessionScaffold(
+  title: l10n.sessionTitle,
+  mode: ZReviewMode.spaced,
+  queue: cards,
+  reviewer: reviewer,
+  preset: ZStudySessionPreset.classic(
+    title: l10n.sessionTitle,
+    counter: (ZStudySessionProgress p) =&gt; l10n.reviewedOf(p.reviewed, p.total),
+    streak: streak,                       // ZStudyStreak, jamais un pourcentage
+    accentHeight: 4,
+    cardTypeGradientKey: 'session.card',  // une CLÉ, résolue par votre seam
+    cardBackgroundColorKey: 'session.surface',
+  ),
+)
+</code></pre>
+<p>Trois règles tiennent tout le contrat :</p>
+<ul>
+<li><strong>Un paramètre explicite gagne toujours sur le preset</strong>, maillon par maillon.
+Poser <code>cardAccentHeight:</code> à côté d'un preset qui décrit une autre hauteur
+garde la vôtre, sans rien perdre du reste du chrome.</li>
+<li><strong><code>preset: null</code> ne prend aucune branche</strong> : l'arbre rendu et les couleurs
+peintes sont ceux d'avant que ce paramètre n'existe.</li>
+<li><strong>Les couleurs entrent par clé, les textes déjà localisés.</strong> Le compteur est
+composé par vous : en régime SRS <code>remaining + reviewed != total</code> (une carte
+ratée est réinsérée dans la file), et aucune formule ne convient à tous.</li>
+</ul>
+<p>L'<strong>ombre de la carte suit son type</strong> sous <code>classic</code> : sa teinte est la première
+couleur du dégradé qui identifie ce type, résolue carte par carte, par la même
+chaîne que le liseré et la pastille (<code>flashcard.type.&lt;type&gt;</code> soumis à votre
+résolveur, puis le nom de type nu, puis le jeton <code>flashcardTypeGradients</code>). Un
+thème ne peut pas décrire cette forme : il n'a qu'une teinte d'ombre, quand un
+écran montre plusieurs types côte à côte.</p>
+<pre class="language-dart"><code class="language-dart">preset: ZStudySessionPreset.classic(
+  cardShadowColor: theme.shadowColor,   // …ou une teinte UNIQUE, qui gagne
+),
+</code></pre>
+<p>Un type dont aucun dégradé n'est résoluble ne reçoit <strong>pas</strong> de teinte : le jeton
+de thème <code>flashcardCardShadowColor</code> garde alors la main, et sans lui la carte ne
+porte aucune ombre. Sans preset, aucune ombre n'entre dans l'arbre. La fonction
+qui résout la teinte, <code>zFlashcardTypeShadowColor</code>, est publique : elle se pose
+telle quelle sur <code>ZCardChromeSpec.shadowColorResolver</code>, ou s'enrobe pour n'agir
+que sur certains types.</p>
+<p>La <strong>forme</strong> de la progression se décrit au même endroit : <code>classic</code> pose la
+géométrie de sa direction de design — pastilles <code>14 × 10</code>, point courant allongé
+<code>2,4 ×</code>, écart <code>12</code>, file centrée sur une seule rangée — et l'épaisseur <code>8</code> de la
+barre segmentée à marqueur. Chaque réglage n'a d'effet que <strong>sous son style</strong> :</p>
+<pre class="language-dart"><code class="language-dart">preset: ZStudySessionPreset.classic(
+  progressStyle: ZSessionProgressStyle.dots,   // la géométrie devient visible
+),
+// …ou votre propre forme, qui bat celle du preset :
+progressDotsGeometry: const ZSessionDotsGeometry(
+  inactiveSize: Size(14, 10),
+  activeScale: 2.4,
+  gap: 12,
+  alignment: WrapAlignment.center,
+  scrollable: true,        // une seule rangée qui défile, hauteur stable
+),
+progressSegmentedMarkerThickness: 8,
+progressLinearThickness: 6,
+</code></pre>
+<p>Aucune de ces valeurs n'est imposée : laissées nulles, l'indicateur garde le
+rendu qu'il avait — point carré de <code>gapM</code>, point courant à <code>1,5 ×</code>, écart
+<code>gapS</code>, file alignée au bord de lecture qui passe à la ligne.</p>
+<p>La <strong>forme de la surface de saisie</strong> se décrit au même endroit — quatre réglages,
+tous nullables, résolus par la chaîne <code>paramètre de l'écran &gt; preset &gt; jeton </code>ZcrudTheme.answerInput*<code> &gt; référence</code> :</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Valeur de référence</th>
+<th>Ce que <code>classic</code> pose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>answerChoiceLayout</code></td>
+<td><code>compact</code> — ligne de choix nue</td>
+<td><code>tile</code> — fond, liseré, coins arrondis</td>
+</tr>
+<tr>
+<td><code>answerActionsLayout</code></td>
+<td><code>stacked</code> — « indice » et « je ne sais pas » empilés</td>
+<td><code>sideBySide</code> — même ligne, pourtour tracé</td>
+</tr>
+<tr>
+<td><code>answerSubmitWidth</code></td>
+<td><code>content</code> — soumission à la largeur du contenu</td>
+<td><code>full</code> — largeur entière</td>
+</tr>
+<tr>
+<td><code>answerGradingVisibility</code></td>
+<td><code>afterSubmit</code> — rangée de paliers après la réponse</td>
+<td><code>always</code> — rangée montée d'emblée</td>
+</tr>
+</tbody>
+</table>
+<pre class="language-dart"><code class="language-dart">ZStudySessionScaffold(
+  title: l10n.sessionTitle,
+  mode: ZReviewMode.spaced,
+  queue: cards,
+  reviewer: reviewer,
+  onQualitySelected: onQuality,          // sans lui, aucune rangée de paliers
+  preset: ZStudySessionPreset.classic(),
+  // …et le paramètre de l'écran bat le preset, forme par forme :
+  answerGradingVisibility: ZAnswerGradingVisibility.afterSubmit,
+)
+</code></pre>
+<blockquote>
+<p>⚠️ <strong><code>always</code> change l'ORDRE DES GESTES.</strong> La rangée de paliers est montée et
+<strong>active avant la réponse</strong>, et un palier tapé alors <strong>est une notation
+manuelle</strong> : elle part par <code>onQualitySelected</code> — la voie de notation
+habituelle, aucune autre — et <strong>verrouille</strong> la surface (saisie inerte,
+soumission et contrôles d'aide retirés). Une carte notée à la main produit
+<strong>exactement une</strong> notation, jamais deux, et aucune <code>ZFlashcardSubmission</code>
+n'est fabriquée. Sans <code>onQualitySelected</code>, aucune rangée n'est montée et le
+réglage n'a aucun effet. Pour garder l'ordre habituel — répondre, puis noter —
+posez <code>answerGradingVisibility: ZAnswerGradingVisibility.afterSubmit</code>.</p>
+</blockquote>
+<p>Ces quatre réglages n'ont d'effet que sur la surface <strong>du socle</strong> : un écran qui
+remplace la saisie entière par <code>gradingBuilder</code> en devient responsable.</p>
+<p>Pour un besoin plus fin, <code>ZStudySessionPreset</code> se construit champ par champ
+(<code>header</code>, <code>cardChrome</code>, <code>progressStyle</code>, <code>progressDotsGeometry</code>,
+<code>progressLinearThickness</code>, <code>progressSegmentedMarkerThickness</code>,
+<code>cardBackgroundColorKey</code>, <code>answerChoiceLayout</code>, <code>answerActionsLayout</code>,
+<code>answerSubmitWidth</code>, <code>answerGradingVisibility</code>) — et <code>ZSessionHeaderSpec .buildRow</code> rend la rangée d'en-tête seule, réutilisable dans un en-tête à vous.</p>
+<h3 id="trois-faons-de-monter-une-session-trois-facons">Trois façons de monter une session {#trois-facons}</h3>
+<p>Le même écran se monte de trois manières. Elles ne diffèrent pas par ce
+qu'elles rendent — l'arbre est le même, nœud pour nœud — mais par <strong>ce qui
+arrive à un seam oublié</strong>.</p>
+<p><strong>1. <code>.wired</code> — pour un écran d'application.</strong> Chaque seam est un champ
+<code>required</code> : en oublier un ne compile pas. Le prix est symétrique — ajouter un
+seam au socle vous oblige à vous prononcer.</p>
+<pre class="language-dart"><code class="language-dart">ZStudySessionHost.wired(
+  mode: ZReviewMode.spaced,
+  queue: cards,
+  wiring: ZStudySessionWiring(
+    reviewer: reviewer,
+    hintPort: null,   // …et les vingt autres, `null` compris
+    // …
+  ),
+)
+</code></pre>
+<p><strong>2. À plat + <code>seamAudit</code> — pour un montage existant qu'on ne réécrit pas.</strong>
+Rien ne change au code appelant : les renonciations se déclarent nominativement,
+et tout seam ni posé ni cité est signalé une fois, en debug, dans la console et
+les rapports de plantage.</p>
+<pre class="language-dart"><code class="language-dart">ZStudySessionHost(
+  mode: ZReviewMode.spaced,
+  queue: cards,
+  reviewer: reviewer,
+  seamAudit: const ZStudySeamAuditPolicy(waived: &lt;ZStudySeam&gt;{ZStudySeam.hintPort}),
+)
+</code></pre>
+<p><strong>3. À plat, sans rien — pour un banc d'essai ou un prototype.</strong> Aucun audit,
+aucun message, aucun coût. Le silence est complet, et c'est ce qu'on veut d'un
+montage jetable — jamais d'un écran destiné à un utilisateur.</p>
+<pre class="language-dart"><code class="language-dart">ZStudySessionHost(mode: ZReviewMode.list, queue: cards)
+</code></pre>
+<p>En cas de doute : <strong>(1) pour ce que vous livrez, (2) pour ce que vous reprenez,
+(3) pour ce que vous jetez.</strong> Passer de (3) à (2) ne coûte qu'une ligne, et de
+(2) à (1) ne change aucun comportement.</p>
+<p>Le preset n'entre dans aucun de ces choix : les <strong>formes</strong> viennent de
+<code>ZStudySessionPreset</code>, les <strong>seams</strong> du wiring — deux objets, deux
+responsabilités, aucun recouvrement, et un preset se pose de la même façon dans
+les trois régimes.</p>
+<h3 id="montage-complet-montage-complet">Montage complet {#montage-complet}</h3>
+<p><code>ZStudySessionHost</code> porte des dizaines de paramètres nommés, presque tous
+optionnels et à défaut silencieux. Un seam oublié ne produit <strong>ni erreur de
+compilation, ni test rouge</strong> : l'écran s'affiche, ce n'est simplement plus
+celui que vous vouliez — libellés du socle, bouton d'indice disparu, sortie
+sans issue.</p>
+<p><code>ZStudySessionWiring</code> ferme ce trou. Ses champs sont <code>required</code> <strong>et</strong>
+nullables : Dart vous oblige à <em>nommer</em> chaque seam, <code>null</code> compris.</p>
+<pre class="language-dart"><code class="language-dart">ZStudySessionHost.wired(
+  mode: ZReviewMode.spaced,
+  queue: cards,
+  wiring: ZStudySessionWiring(
+    reviewer: reviewer,                       // voie d'écriture SRS
+    cardBuilder: null,                        // on garde la carte du socle…
+    cardSlotBuilder: null,
+    contentBuilder: markdownContentBuilder,    // …avec VOTRE rendu de contenu
+    questionTypeBadgeBuilder: null,
+    instructionBanner: null,
+    evaluationPort: aiEvaluationPort,
+    hintPort: aiHintPort,
+    onQualitySelected: null,
+    qualityColorKeyFor: null,
+    qualityPreviewLabelFor: null,
+    qualityPreviewLabelForCard: (card, quality) =&gt;   // aperçu SM-2 par carte
+        l10n.inDays(scheduler.simulate(card, quality).intervalDays),
+    onSource: (card) =&gt; _openSource(card),     // « voir la source » sur la carte
+    headerBuilder: null,
+    counterBuilder: null,
+    gradingBuilder: null,
+    summaryBuilder: null,
+    emptyBuilder: null,
+    celebrationBuilder: null,
+    labels: ZStudySessionLabels(exitAction: l10n.close),
+    onSessionEnd: (result, duration) =&gt; _persist(result),
+    onExit: Navigator.of(context).pop,
+    indexController: null,
+    preset: ZStudySessionPreset.classic(title: l10n.sessionTitle),
+  ),
+  // Les cosmétiques restent à plat, sur le constructeur.
+  cardAccentHeight: 4,
+  progressStyle: ZSessionProgressStyle.pill,
+)
+</code></pre>
+<ul>
+<li><strong><code>null</code> veut toujours dire « absent »</strong> — le socle prend son défaut, aucune
+branche n'est prise. Seule la <em>nomination</em> devient obligatoire.</li>
+<li><strong>Aucun seam ne se pose à plat sur <code>.wired</code></strong> : pas de règle de fusion, pas
+de conflit possible entre deux façons de dire la même chose.</li>
+<li><strong><code>ZStudySessionWiring.none()</code></strong> renonce à tout d'un coup : banc d'essai,
+capture d'arbre, démonstration — jamais un écran destiné à un utilisateur.</li>
+<li><strong>Rien n'est requis sur <code>ZStudySessionHost</code></strong> : un montage à plat existant
+compile et rend exactement le même arbre. L'opt-in est le constructeur nommé.</li>
+<li>⚠️ <strong>Ajouter un seam à <code>ZStudySessionWiring</code> est cassant</strong> pour ses
+utilisateurs — le champ neuf est <code>required</code>. C'est ce qui interdit qu'une
+capacité neuve rejoigne l'écran sans qu'un montage existant ait à se
+prononcer.</li>
+</ul>
+<p>La <strong>page</strong> offre la même garantie, sans descendre d'un cran : le même wiring,
+les mêmes cosmétiques à plat, et tous les slots de page en pass-through.</p>
+<pre class="language-dart"><code class="language-dart">ZStudySessionScaffold.wired(
+  title: l10n.sessionTitle,
+  mode: ZReviewMode.spaced,
+  queue: cards,
+  wiring: wiring,                 // le MÊME objet que ci-dessus
+  // Cosmétiques et slots de page restent à plat.
+  cardAccentHeight: 4,
+  progressStyle: ZSessionProgressStyle.dots,
+  actions: &lt;ZAppBarAction&gt;[ZAppBarAction(icon: Icons.close, onPressed: _close)],
+)
+</code></pre>
+<p>L'enveloppe <strong>ne lit aucun champ</strong> du wiring : elle le remet entier au porteur.
+Un seam qui rejoindra le montage demain traverse donc la page sans qu'une ligne
+n'y soit écrite — et sans pouvoir y être oublié.</p>
+<h4 id="le-filet-daudit-pour-rester-au-montage--plat-audit-de-seams">Le filet d'audit, pour rester au montage à plat {#audit-de-seams}</h4>
+<p>Le montage énuméré n'est pas toujours souhaitable : il est cassant par
+construction, et un écran qui pose trois seams sur vingt-deux n'a pas envie
+d'en nommer dix-neuf. Pour ce cas — le plus courant — <code>auditSeams</code> donne le
+même signal <strong>sans changer le montage</strong>.</p>
+<p>C'est une fonction <strong>pure</strong> : aucun <code>BuildContext</code>, aucun <code>pump</code>. Elle
+s'appelle donc dans un test unitaire, sur le widget que vous construisez :</p>
+<pre class="language-dart"><code class="language-dart">test('mon écran de session pose tout ce qu\'il annonce', () {
+  final ZStudySeamReport report = maSessionWidget().auditSeams(
+    // Renonciations NOMMÉES : l'écran n'a ni indices, ni célébration.
+    waived: const &lt;ZStudySeam&gt;{ZStudySeam.hintPort, ZStudySeam.celebrationBuilder},
+  );
+  expect(report.isComplete, isTrue, reason: report.toString());
+});
+</code></pre>
+<p>Le rapport nomme chaque seam non posé <strong>et ce que le socle fait à sa place</strong> —
+<code>onExit → aucune issue de sortie dans les replis</code>, <code>labels → libellés du socle, résolus par clé de traduction</code>. Citer dans <code>waived</code> un seam pourtant <strong>posé</strong>
+est signalé en retour (<code>invalidWaivers</code>) : une déclaration doit décrire le
+montage dans les deux sens, sinon elle absorbera en silence la perte du jour où
+ce seam disparaîtra.</p>
+<p>Le même filet peut vivre <strong>à la construction de l'écran</strong>, en debug seulement :</p>
+<pre class="language-dart"><code class="language-dart">ZStudySessionHost(
+  mode: ZReviewMode.spaced,
+  queue: cards,
+  reviewer: reviewer,
+  onExit: Navigator.of(context).pop,
+  seamAudit: const ZStudySeamAuditPolicy(
+    waived: &lt;ZStudySeam&gt;{ZStudySeam.hintPort},
+  ),
+)
+</code></pre>
+<p>Posée, la politique fait relever <strong>une seule fois</strong>, dans la console et dans
+vos rapports de plantage, les seams que le montage n'a ni posés ni cités.
+L'écran s'affiche exactement pareil, nœud pour nœud : rien n'est levé, rien
+n'est ajouté à l'arbre, et le compilateur retire tout en release.</p>
+<p>Trois régimes, tous <strong>déclarés</strong> — rien n'est deviné :</p>
+<table>
+<thead>
+<tr>
+<th>Montage</th>
+<th>Ce qui vaut décision</th>
+<th>Ce qui vaut oubli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.wired</code></td>
+<td>le <code>null</code> écrit dans le wiring</td>
+<td>rien : le compilateur l'exige déjà</td>
+</tr>
+<tr>
+<td>à plat <strong>avec</strong> <code>seamAudit</code></td>
+<td>les seams cités dans <code>waived</code></td>
+<td>tous les autres seams non posés</td>
+</tr>
+<tr>
+<td>à plat <strong>sans</strong> <code>seamAudit</code></td>
+<td>—</td>
+<td>— : aucun audit, aucun message, aucun coût</td>
+</tr>
+</tbody>
+</table>
+<p>Un écran qui ne veut pas d'indices n'en reçoit donc jamais : ne rien poser
+<strong>est</strong> la déclaration par défaut.</p>
 <h2 id="cas-limites-et-invariants-cas-limites">Cas limites et invariants {#cas-limites}</h2>
 <ul>
+<li><strong>Une présentation de carte ne produit qu'UNE notation</strong> — la session écrit
+la révision une fois par carte affichée, quel que soit le geste qui la
+déclenche : soumettre une réponse, ou taper un palier de notation sur une
+rangée montée d'emblée. Une seconde soumission de la même présentation —
+y compris depuis une surface de saisie que vous fournissez — n'écrit rien de
+plus.</li>
+<li><strong>Quand un palier est actif AVANT la réponse, le taper note la carte</strong> —
+c'est le régime <code>answerGradingVisibility: always</code>. La carte est notée avec le
+cran tapé, puis part comme après une soumission (retenue comprise, en mode
+d'apprentissage). <strong>Après</strong> la réponse, c'est la soumission qui a noté : le
+palier n'est plus qu'un rappel, et <code>onQualitySelected</code> vous le rapporte sans
+rien réécrire. Ce rappel part dans les deux cas, avant toute décision
+d'écriture.</li>
+<li><strong>Une carte réinsérée au lapse repart vierge</strong> — même identité, présentation
+neuve : la surface de saisie est reconstruite (réponse effacée, correction
+retirée, verrou levé) et la carte revient face question.</li>
+<li><strong>La carte de session ne rend jamais ce que la saisie rend déjà</strong> — sur un
+QCM, l'écran monte une surface de saisie qui rend les choix, interactifs :
+la carte se réduit alors à l'énoncé sur sa face question (sa face réponse
+garde ses choix marqués, qui sont la correction). La décision se retire dès
+que l'hôte pose son propre <code>gradingBuilder</code> — l'écran ne sait pas ce que
+rend une surface qui n'est pas la sienne. <code>questionFaceChoices</code>, posé, bat
+la décision dans les deux sens.</li>
+<li><strong>Les cartes empilées derrière la carte de devant sont muettes</strong> — seule une
+bande de leur bord dépasse, et y laisser du texte donnait à lire la question
+suivante. Elles gardent leur chrome (fond, rayon, ombre, liseré), perdent
+tout contenu, tout geste et tout nœud d'accessibilité, et redeviennent
+pleines dès qu'elles passent devant. <code>backCardsContent: full</code> restitue leur
+contenu.</li>
 <li><strong>Un champ absent reste absent, jamais un espace réservé</strong> — un slot,
 une action ou une capacité IA sans port fourni est retirée de l'arbre par
 composition, jamais rendue grisée ni remplacée par un espace vide
@@ -369,7 +723,7 @@ centralisent les valeurs visuelles dérivées de <code>ZcrudTheme</code>/<code>C
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

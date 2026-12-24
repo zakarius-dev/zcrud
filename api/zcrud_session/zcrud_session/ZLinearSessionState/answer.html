@@ -79,7 +79,12 @@ la réussite consomme la carte. Aucune écriture SRS.</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">void answer(int quality) {
   final next = _state.mode == ZReviewMode.cramming
-      ? requeueCramming(_state, quality, passThreshold: _passThreshold)
+      ? requeueCramming(
+          _state,
+          quality,
+          passThreshold: _passThreshold,
+          policy: _lapsePolicy,
+        )
       : advanceLinear(_state);
   _setState(next);
 }</code></pre>
@@ -110,7 +115,7 @@ la réussite consomme la carte. Aucune écriture SRS.</li>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

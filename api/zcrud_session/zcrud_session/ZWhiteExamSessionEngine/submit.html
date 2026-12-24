@@ -55,7 +55,8 @@
     <section class="multi-line-signature">
       
 <span class="returntype">void</span>
-<span class="name ">submit</span>(<wbr>)
+<span class="name ">submit</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="submit-param-countUnansweredAsIncorrect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">countUnansweredAsIncorrect</span> = <span class="default-value">false</span>, </span></li>
+</ol>})
 
       
 
@@ -68,13 +69,26 @@ score via le seam <a href="../../zcrud_session/ZExamScoringPort.html">ZExamScori
 double soumission) : lève <code>StateError</code>, jamais un no-op silencieux.
 Le seuil correct/incorrect est le <code>passThreshold</code> réutilisé de la
 config (jamais un littéral en dur).</p>
+<h2 id="ce-que-compte-la-soumission">Ce que compte la soumission</h2>
+<p>Par défaut (<code>countUnansweredAsIncorrect</code> à <code>false</code>), seules les réponses
+enregistrées sont notées : une question sans réponse ne pèse ni sur
+<code>total</code> ni sur <code>correct</code>.</p>
+<p>Avec <code>countUnansweredAsIncorrect</code>, <strong>toute question de la file sans
+réponse compte fausse</strong> — elle entre au scoring à la borne basse de
+l'échelle, exactement comme « je ne sais pas » — et <code>total</code> vaut alors
+le nombre de questions de la file. C'est le régime d'une soumission
+incomplète assumée : une copie rendue blanche sur trois questions est
+notée sur toutes.</p>
+<p>Le scoring lui-même est le même dans les deux cas : une seule fonction,
+une seule frontière correct/incorrect. Seule change la liste de notes
+qu'on lui présente.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void submit() {
+  <pre class="language-dart"><code class="language-dart">void submit({bool countUnansweredAsIncorrect = false}) {
   if (_state.phase != ZWhiteExamPhase.running) {
     throw StateError(
       &#39;submit() illégal en phase ${_state.phase} : on ne peut soumettre &#39;
@@ -82,7 +96,12 @@ config (jamais un littéral en dur).</p>
       &#39;soumission avant start() sont interdites.&#39;,
     );
   }
-  final result = _scorer(_state.answers, passThreshold: _config.passThreshold);
+  final qualities = whiteExamQualities(
+    _state,
+    incorrectQuality: _config.minQuality,
+    includeUnanswered: countUnansweredAsIncorrect,
+  );
+  final result = _scorer(qualities, passThreshold: _config.passThreshold);
   _setState(
     _state.copyWith(phase: ZWhiteExamPhase.submitted, result: result),
   );
@@ -114,7 +133,7 @@ config (jamais un littéral en dur).</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

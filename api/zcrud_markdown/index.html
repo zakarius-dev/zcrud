@@ -75,13 +75,15 @@ reconstruire le moteur ;</li>
 rich-text (notes, descriptions, contenu structuré) qui doit rester
 interopérable au format Markdown ou HTML. <strong>N'utilisez pas ce paquet</strong> si vous
 avez seulement besoin d'un champ texte simple (<code>EditionFieldType.text</code> du
-cœur suffit), ou si vous voulez un éditeur HTML <strong>WYSIWYG</strong> natif (WebView) :
+cœur suffit), ou si vous avez des contenus HTML à conserver tels quels :
 c'est le rôle de <code>zcrud_html</code>, une voie exclusive de celle-ci.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
+<p>Déclarez aussi les copies corrigées de <code>flutter_quill</code>, <code>flutter_colorpicker</code>, <code>flutter_math_fork</code>
+(<a href="../../docs/private-git-consumption.md#copies-tierces">overrides des copies tierces</a>) : sans elles, <code>pub get</code> échoue.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
 <pre class="language-dart"><code class="language-dart">import 'package:flutter/widgets.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -105,7 +107,7 @@ Widget buildBody(ZFormController controller) =&gt; ZMarkdownField(
 
 /// Lecture seule du même contenu, hors formulaire.
 Widget buildPreview(List&lt;Map&lt;String, dynamic&gt;&gt; ops) =&gt;
-    ZMarkdownReader(ops: ops);
+    ZMarkdownReader(value: ops);
 </code></pre>
 <h2 id="concepts-cls-concepts-cles">Concepts clés {#concepts-cles}</h2>
 <ul>
@@ -240,7 +242,7 @@ cibles tactiles ≥ 48 dp, <code>Semantics</code> explicites, variantes directio
 partout dans le chrome et la toolbar.</li>
 <li><strong><code>html</code>/<code>inlineHtml</code> sont exclusifs avec <code>zcrud_html</code></strong> — les deux paquets
 peuvent enregistrer les mêmes <code>kind</code> sur des voies différentes (Delta ici,
-WYSIWYG WebView côté <code>zcrud_html</code>) ; une application choisit une seule voie
+HTML d'origine conservé côté <code>zcrud_html</code>) ; une application choisit une seule voie
 au démarrage, la collision d'enregistrement est détectée explicitement.</li>
 </ul>
 <h2 id="voir-aussi-voir-aussi">Voir aussi {#voir-aussi}</h2>
@@ -294,7 +296,7 @@ au démarrage, la collision d'enregistrement est détectée explicitement.</li>
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

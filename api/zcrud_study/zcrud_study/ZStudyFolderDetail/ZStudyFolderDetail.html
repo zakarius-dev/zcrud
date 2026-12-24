@@ -59,8 +59,10 @@
 <li><span class="parameter" id="param-notebookTabLabel"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">notebookTabLabel</span>, </span></li>
 <li><span class="parameter" id="param-progressionTabLabel"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">progressionTabLabel</span>, </span></li>
 <li><span class="parameter" id="param-materialSectionsBuilder"><span>required</span> <span class="type-annotation"><a href="../../zcrud_study/ZMaterialSectionsBuilder.html">ZMaterialSectionsBuilder</a></span> <span class="parameter-name">materialSectionsBuilder</span>, </span></li>
-<li><span class="parameter" id="param-notebookBuilder"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a></span> <span class="parameter-name">notebookBuilder</span>, </span></li>
 <li><span class="parameter" id="param-nav"><span>required</span> <span class="type-annotation"><a href="../../zcrud_study/ZSubfolderNavSpec-class.html">ZSubfolderNavSpec</a></span> <span class="parameter-name">nav</span>, </span></li>
+<li><span class="parameter" id="param-notebookBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">notebookBuilder</span>, </span></li>
+<li><span class="parameter" id="param-notebookTabBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudyTabBuilder.html">ZStudyTabBuilder</a>?</span> <span class="parameter-name">notebookTabBuilder</span>, </span></li>
+<li><span class="parameter" id="param-progressionTabBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZStudyTabBuilder.html">ZStudyTabBuilder</a>?</span> <span class="parameter-name">progressionTabBuilder</span>, </span></li>
 <li><span class="parameter" id="param-subtitle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">subtitle</span>, </span></li>
 <li><span class="parameter" id="param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">gradientKey</span>, </span></li>
 <li><span class="parameter" id="param-progressionBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">progressionBuilder</span>, </span></li>
@@ -77,8 +79,9 @@
 <li><span class="parameter" id="param-menuActions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZAppBarAction</span>&gt;</span></span> <span class="parameter-name">menuActions</span> = <span class="default-value">const &lt;ZAppBarAction&gt;[]</span>, </span></li>
 <li><span class="parameter" id="param-search"><span class="type-annotation">ZAppBarSearchConfig?</span> <span class="parameter-name">search</span>, </span></li>
 <li><span class="parameter" id="param-mode"><span class="type-annotation">ZPageAppBarMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZPageAppBarMode.fixed</span>, </span></li>
+<li><span class="parameter" id="param-tabAlignment"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/TabAlignment.html">TabAlignment</a>?</span> <span class="parameter-name">tabAlignment</span>, </span></li>
 <li><span class="parameter" id="param-floatingActionButton"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">floatingActionButton</span>, </span></li>
-<li><span class="parameter" id="param-floatingActionButtonLocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/FloatingActionButtonLocation-class.html">FloatingActionButtonLocation</a>?</span> <span class="parameter-name">floatingActionButtonLocation</span>, </span></li>
+<li><span class="parameter" id="param-floatingActionButtonLocation"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/FloatingActionButtonLocation-class.html">FloatingActionButtonLocation</a>?</span> <span class="parameter-name">floatingActionButtonLocation</span>, </span></li>
 <li><span class="parameter" id="param-persistentFooterButtons"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>&gt;</span>?</span> <span class="parameter-name">persistentFooterButtons</span>, </span></li>
 <li><span class="parameter" id="param-drawer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">drawer</span>, </span></li>
 <li><span class="parameter" id="param-endDrawer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">endDrawer</span>, </span></li>
@@ -118,8 +121,10 @@ absents (AD-4).</p>
   required this.notebookTabLabel,
   required this.progressionTabLabel,
   required this.materialSectionsBuilder,
-  required this.notebookBuilder,
   required this.nav,
+  this.notebookBuilder,
+  this.notebookTabBuilder,
+  this.progressionTabBuilder,
   this.subtitle,
   this.gradientKey,
   this.progressionBuilder,
@@ -136,6 +141,7 @@ absents (AD-4).</p>
   this.menuActions = const &lt;ZAppBarAction&gt;[],
   this.search,
   this.mode = ZPageAppBarMode.fixed,
+  this.tabAlignment,
   this.floatingActionButton,
   this.floatingActionButtonLocation,
   this.persistentFooterButtons,
@@ -161,6 +167,12 @@ absents (AD-4).</p>
 }) : assert(
        title is Widget || title is String,
        &#39;title doit être un Widget ou un String&#39;,
+     ),
+     assert(
+       notebookBuilder != null || notebookTabBuilder != null,
+       &#39;L\&#39;onglet Bloc-notes exige un corps : fournir notebookTabBuilder &#39;
+       &#39;(qui reçoit le sous-dossier sélectionné) ou, forme historique, &#39;
+       &#39;notebookBuilder.&#39;,
      );</code></pre>
 </section>
 
@@ -189,7 +201,7 @@ absents (AD-4).</p>
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

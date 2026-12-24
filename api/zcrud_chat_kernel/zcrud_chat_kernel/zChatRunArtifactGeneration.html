@@ -60,6 +60,7 @@
 <li><span class="parameter" id="zChatRunArtifactGeneration-param-notes"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">notes</span>, </span></li>
 <li><span class="parameter" id="zChatRunArtifactGeneration-param-subject"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">subject</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
 <li><span class="parameter" id="zChatRunArtifactGeneration-param-subjectRequired"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">subjectRequired</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="zChatRunArtifactGeneration-param-allowEmptyNotes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowEmptyNotes</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="zChatRunArtifactGeneration-param-mark"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat_kernel/ZChatArtifactOccupancyMarker.html">ZChatArtifactOccupancyMarker</a></span> <span class="parameter-name">mark</span>, </span></li>
 <li><span class="parameter" id="zChatRunArtifactGeneration-param-generate"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">generate</span>(), </span></li>
 <li><span class="parameter" id="zChatRunArtifactGeneration-param-isEmpty"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isEmpty</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-result"><span class="type-annotation">T</span> <span class="parameter-name">result</span></span></li>
@@ -96,12 +97,14 @@ réussi, le <code>Left</code> de l'étape qui a échoué sinon.</p>
   required String notes,
   String subject = &#39;&#39;,
   bool subjectRequired = false,
+  bool allowEmptyNotes = false,
   required ZChatArtifactOccupancyMarker mark,
   required Future&lt;ZResult&lt;T&gt;&gt; Function() generate,
   required bool Function(T result) isEmpty,
   required Future&lt;ZResult&lt;Unit&gt;&gt; Function(T result) write,
 }) async {
-  if (notes.trim().isEmpty || (subjectRequired &amp;&amp; subject.trim().isEmpty)) {
+  if ((!allowEmptyNotes &amp;&amp; notes.trim().isEmpty) ||
+      (subjectRequired &amp;&amp; subject.trim().isEmpty)) {
     return Left&lt;ZFailure, T&gt;(
       ZChatArtifactEmptyInputFailure(
         messageId: messageId,
@@ -185,7 +188,7 @@ réussi, le <code>Left</code> de l'étape qui a échoué sinon.</p>
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

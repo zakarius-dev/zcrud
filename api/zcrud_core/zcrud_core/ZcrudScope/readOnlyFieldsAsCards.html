@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the readOnlyFieldsAsCards property from the ZcrudScope class, for the Dart programming language.">
+  <title>readOnlyFieldsAsCards property - ZcrudScope class - zcrud_core library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core.dart</a></li>
+    <li><a href="../../zcrud_core/ZcrudScope-class.html">ZcrudScope</a></li>
+    <li class="self-crumb">readOnlyFieldsAsCards property</li>
+  </ol>
+  <div class="self-name">readOnlyFieldsAsCards</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_core&#47;ZcrudScope-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">readOnlyFieldsAsCards</span> property 
+</h1></div>
+
+    
+      <section class="multi-line-signature">
+        
+        <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?
+        <span class="name ">readOnlyFieldsAsCards</span>
+        <div class="features"><span class="feature">final</span></div>
+
+      </section>
+      
+<section class="desc markdown">
+  <p>Un champ déclaré <code>ZFieldSpec.readOnly</code> est-il présenté en <strong>fiche de
+consultation</strong> (<code>ZReadOnlyFieldCard</code>) plutôt qu'en champ de saisie ?</p>
+<p><code>null</code> (défaut) ⇒ <strong>oui</strong> : un champ non modifiable ne se présente pas
+comme un champ modifiable — il ne prend ni focus ni clavier, et sa forme
+l'annonce. Cela vaut pour un champ isolé au milieu d'un formulaire
+éditable, sans que la surface ait à passer en consultation.</p>
+<p><code>false</code> ⇒ un champ <code>readOnly</code> garde le rendu de saisie <strong>verrouillé</strong>
+(bordure, libellé flottant, ornements), comme une surface d'édition
+ordinaire. C'est le réglage d'une application qui se sert de <code>readOnly</code>
+comme d'un simple <strong>verrou fonctionnel</strong> et n'en attend aucun changement
+de forme.</p>
+<p>Ne concerne <strong>que</strong> ce déclencheur par champ : une surface entière ouverte
+en consultation (<code>DynamicEdition.readOnly</code>, <code>ZReadModeScope</code>) rend ses
+fiches quelle que soit la valeur posée ici.</p>
+<p>La portée est celle du scope : posé à la racine, le réglage vaut pour
+l'application ; re-posé (ou dérivé via <a href="../../zcrud_core/ZcrudScope/derive.html">derive</a>) autour d'un écran ou
+d'un seul champ, il ne vaut que là.</p>
+<p>Ne concerne que les familles <strong>fiche-ables</strong> : une famille qui n'a pas de
+rendu de fiche (sous-liste, item dynamique, signature, fichier…) conserve
+son rendu <code>readOnly</code> existant dans les deux réglages.</p>
+</section>
+
+      
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">final bool? readOnlyFieldsAsCards;</code></pre>
+</section>
+
+
+    
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/ZcrudScope-class.html">ZcrudScope</a></li>
+    <li class="self-crumb">readOnlyFieldsAsCards property</li>
+</ol>
+
+  <h5>ZcrudScope class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_core
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

@@ -110,7 +110,12 @@ and</li>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
   final theme = ZcrudTheme.of(context);
-  return Wrap(
+  &#47;&#47; Lu sur `padding`, jamais sur `viewPadding` : `padding` est ce qu&#39;un
+  &#47;&#47; `SafeArea` ancêtre a déjà consommé (il le remet à zéro pour son
+  &#47;&#47; sous-arbre). Le lire sur `viewPadding` rendrait une seconde gouttière
+  &#47;&#47; chez tout hôte qui gère déjà son inset.
+  final double inset = bottomInset ?? MediaQuery.paddingOf(context).bottom;
+  final Widget row = Wrap(
     spacing: theme.gapM,
     runSpacing: theme.gapM,
     alignment: WrapAlignment.start,
@@ -126,10 +131,17 @@ Widget build(BuildContext context) {
           &#47;&#47; (comportement historique strictement inchangé).
           selected: selectedQuality == quality,
           emphasis: emphasis,
+          square: square,
           previewLabel: previewLabelFor?.call(quality),
           onTap: () =&gt; onQualitySelected(quality),
         ),
     ],
+  );
+  if (inset &lt;= 0) return row;
+  return Padding(
+    key: bottomInsetKey,
+    padding: EdgeInsetsDirectional.only(bottom: inset),
+    child: row,
   );
 }</code></pre>
 </section>
@@ -159,7 +171,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

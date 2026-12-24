@@ -88,7 +88,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZDynamicItemFieldWidget.new" class="callable">
-          <span class="name"><a href="../zcrud_core/ZDynamicItemFieldWidget/ZDynamicItemFieldWidget.html">ZDynamicItemFieldWidget</a></span><span class="signature">({<span class="parameter" id="param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="param-initialValue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">initialValue</span>, </span><span class="parameter" id="param-onChanged"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span>&gt;</span></span> <span class="parameter-name">onChanged</span>, </span><span class="parameter" id="param-itemFieldBuilder"><span class="type-annotation"><a href="../zcrud_core/ZSubItemFieldBuilder.html">ZSubItemFieldBuilder</a>?</span> <span class="parameter-name">itemFieldBuilder</span>, </span><span class="parameter" id="param-fieldsResolver"><span class="type-annotation"><a href="../zcrud_core/ZDynamicItemFieldsResolver.html">ZDynamicItemFieldsResolver</a>?</span> <span class="parameter-name">fieldsResolver</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/ZDynamicItemFieldWidget/ZDynamicItemFieldWidget.html">ZDynamicItemFieldWidget</a></span><span class="signature">({<span class="parameter" id="param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="param-initialValue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">initialValue</span>, </span><span class="parameter" id="param-onChanged"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span>&gt;</span></span> <span class="parameter-name">onChanged</span>, </span><span class="parameter" id="param-setPendingInput"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZPendingInput-class.html">ZPendingInput</a>?</span>&gt;</span>?</span> <span class="parameter-name">setPendingInput</span>, </span><span class="parameter" id="param-itemFieldBuilder"><span class="type-annotation"><a href="../zcrud_core/ZSubItemFieldBuilder.html">ZSubItemFieldBuilder</a>?</span> <span class="parameter-name">itemFieldBuilder</span>, </span><span class="parameter" id="param-fieldsResolver"><span class="type-annotation"><a href="../zcrud_core/ZDynamicItemFieldsResolver.html">ZDynamicItemFieldsResolver</a>?</span> <span class="parameter-name">fieldsResolver</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit le champ item dynamique pour <code>field</code>, valeur initiale
@@ -201,6 +201,19 @@ sur <code>setValue</code> parent.
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="setPendingInput" class="property">
+  <span class="name"><a href="../zcrud_core/ZDynamicItemFieldWidget/setPendingInput.html">setPendingInput</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZPendingInput-class.html">ZPendingInput</a>?</span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Relaie au formulaire parent la saisie en attente d'un sous-champ. <code>null</code>
+hors formulaire.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -395,7 +408,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

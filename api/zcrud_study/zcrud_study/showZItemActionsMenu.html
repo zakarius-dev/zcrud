@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the showZItemActionsMenu function from the zcrud_study library, for the Dart programming language.">
+  <title>showZItemActionsMenu function - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study.dart</a></li>
+    <li class="self-crumb">showZItemActionsMenu function</li>
+  </ol>
+  <div class="self-name">showZItemActionsMenu</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_study&#47;zcrud_study-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">showZItemActionsMenu</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">showZItemActionsMenu</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="showZItemActionsMenu-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span></li>
+<li><span class="parameter" id="showZItemActionsMenu-param-actions"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZItemAction-class.html">ZItemAction</a></span>&gt;</span></span> <span class="parameter-name">actions</span>, </span></li>
+<li><span class="parameter" id="showZItemActionsMenu-param-anchorKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/GlobalKey-class.html">GlobalKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/widgets/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">anchorKey</span>, </span></li>
+<li><span class="parameter" id="showZItemActionsMenu-param-menuBuilder"><span class="type-annotation"><a href="../zcrud_study/ZItemActionsMenuBuilder.html">ZItemActionsMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span></li>
+<li><span class="parameter" id="showZItemActionsMenu-param-crossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">crossAxisCount</span> = <span class="default-value">3</span>, </span></li>
+<li><span class="parameter" id="showZItemActionsMenu-param-renderer"><span class="type-annotation"><a href="../zcrud_study/ZMenuRenderer-class.html">ZMenuRenderer</a>?</span> <span class="parameter-name">renderer</span>, </span></li>
+<li><span class="parameter" id="showZItemActionsMenu-param-semanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">semanticLabel</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Ouvre le menu d'actions d'item <strong>sans déclencheur fourni par le socle</strong>,
+ancré sur un widget que l'appelant garde dans son propre arbre.</p>
+<p>C'est la voie de l'application qui possède DÉJÀ son bouton (barre d'outils,
+en-tête, cellule de liste) et ne veut pas le remplacer par celui de
+<a href="../zcrud_study/ZItemActionsMenu-class.html">ZItemActionsMenu</a> : elle branche cette fonction sur son <code>onPressed</code> et
+conserve son bouton, sa position et son style.</p>
+<pre class="language-dart"><code class="language-dart">final GlobalKey _boutonKey = GlobalKey();
+// …
+IconButton(
+  key: _boutonKey,
+  icon: Icon(monGlyphe),
+  tooltip: l10n.moreOptions,
+  onPressed: () =&gt; showZItemActionsMenu(
+    context,
+    actions: mesActions,
+    anchorKey: _boutonKey,
+  ),
+)
+</code></pre>
+<p>Tout ce que rend <a href="../zcrud_study/ZItemActionsMenu-class.html">ZItemActionsMenu</a> est rendu ici À L'IDENTIQUE : mêmes
+entrées, même règle d'absence (AD-4), même grille par défaut gouvernée par
+<code>crossAxisCount</code>, même <code>menuBuilder</code> injectable, même renderer résolu par la
+chaîne <code>paramètre → ZMenuScope → repli</code>, et <strong>même voie unique de
+sélection</strong> — l'appelant n'a ni à fermer la surface, ni à invoquer
+<code>onSelected</code> lui-même.</p>
+<p><code>anchorKey</code> : clé du widget d'ancrage, déjà monté. La surface se pose sur sa
+boîte exactement comme elle se poserait sur le déclencheur du widget : elle
+s'aligne sur le bord de <strong>départ</strong> de l'ancre et grandit dans le sens de la
+lecture, et bascule sur son bord de <strong>fin</strong> quand l'ancre est plus proche du
+bord de fin de l'écran.</p>
+<p><code>semanticLabel</code> : nom accessible LOCALISÉ INJECTÉ de la surface ouverte.
+<code>null</code> ⇒ repli localisé du SDK (<code>MaterialLocalizations.showMenuTooltip</code>).</p>
+<p><strong>Ce qui ne produit AUCUNE surface</strong> (jamais une exception, invariant
+AD-10) : aucune action à montrer et aucun <code>menuBuilder</code> ; ancre non montée,
+détachée ou non mesurée ; contexte démonté ; aucun nom accessible
+disponible. Le dernier cas — déterministe, jamais une course — est en outre
+signalé par un <code>assert</code> en debug.</p>
+<p>Retourne quand la surface est refermée.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; showZItemActionsMenu(
+  BuildContext context, {
+  required List&lt;ZItemAction&gt; actions,
+  required GlobalKey anchorKey,
+  ZItemActionsMenuBuilder? menuBuilder,
+  int crossAxisCount = 3,
+  ZMenuRenderer? renderer,
+  String? semanticLabel,
+}) {
+  assert(
+    crossAxisCount &gt; 0,
+    &#39;showZItemActionsMenu: crossAxisCount doit être strictement positif.&#39;,
+  );
+  if (!context.mounted) return Future&lt;void&gt;.value();
+  &#47;&#47; Aucun `assert` ici, délibérément : une ancre démontée est une COURSE
+  &#47;&#47; normale (l&#39;utilisateur tape, l&#39;écran se démonte), pas une erreur de
+  &#47;&#47; programmation. La faire lever en debug serait la levée que l&#39;invariant
+  &#47;&#47; AD-10 proscrit. Le cas du nom accessible manquant, lui, est déterministe
+  &#47;&#47; et reste asserté ci-dessous.
+  final anchor = _zItemActionsAnchorPoint(context, anchorKey);
+  if (anchor == null) return Future&lt;void&gt;.value();
+  &#47;&#47; Lecture NON levante des localisations : `MaterialLocalizations.of` jette
+  &#47;&#47; hors Material, ce qu&#39;une fonction asynchrone ne doit pas faire.
+  final label =
+      semanticLabel ??
+      Localizations.of&lt;MaterialLocalizations&gt;(
+        context,
+        MaterialLocalizations,
+      )?.showMenuTooltip;
+  assert(
+    label != null &amp;&amp; label.isNotEmpty,
+    &#39;showZItemActionsMenu: aucun nom accessible disponible — ni semanticLabel &#39;
+    &#39;injecté, ni MaterialLocalizations dans le contexte. Une surface muette &#39;
+    &#39;pour un lecteur d\&#39;écran est proscrite (AD-13) : rien ne sera ouvert.&#39;,
+  );
+  if (label == null || label.isEmpty) return Future&lt;void&gt;.value();
+  final composition = _composeItemActions(
+    actions: actions,
+    menuBuilder: menuBuilder,
+    crossAxisCount: crossAxisCount,
+  );
+  final contentBuilder = composition.contentBuilder;
+  &#47;&#47; Rien à montrer ⇒ AUCUNE surface (invariant AD-10).
+  if (composition.visible.isEmpty &amp;&amp; contentBuilder == null) {
+    return Future&lt;void&gt;.value();
+  }
+  return zResolveMenuRenderer(context, override: renderer).openAt(
+    context,
+    ZMenuRequest(
+      &#47;&#47; Aucun déclencheur n&#39;est rendu par cette voie : la description ne sert
+      &#47;&#47; qu&#39;à NOMMER la surface ouverte.
+      trigger: ZMenuTrigger(icon: _kMenuFallbackIcon, semanticLabel: label),
+      entries: composition.visible,
+      contentBuilder: contentBuilder,
+      &#47;&#47; MÊME voie de sélection que le déclencheur porté.
+      select: zMenuSelectFor(composition.visible),
+    ),
+    anchor,
+  );
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study</a></li>
+    <li class="self-crumb">showZItemActionsMenu function</li>
+</ol>
+
+    <h5>zcrud_study library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

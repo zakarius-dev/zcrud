@@ -70,14 +70,18 @@
 de <code>fields</code> qui ont le droit d'être écrits.</p>
 <p>Sont <strong>écartés</strong> :</p>
 <ul>
-<li>les champs dont la condition d'affichage est fausse — ce que l'utilisateur
-ne voit pas, il ne l'a pas décidé ;</li>
+<li>les champs dont la condition d'affichage est fausse, jugée comme dans
+<a href="../zcrud_core/zValidateFormFields.html">zValidateFormFields</a> — ce que l'utilisateur ne voit pas, il ne l'a pas
+décidé ;</li>
 <li>les champs en <strong>lecture seule</strong> (<code>ZFieldSpec.readOnly</code>), qu'aucune saisie
 ne peut avoir modifiés.</li>
 </ul>
 <p>Chaque valeur retenue passe par <a href="../zcrud_core/zNormalizeFieldValue.html">zNormalizeFieldValue</a>. Le résultat est une
 carte <strong>immuable</strong> de données pures, prête à être persistée ou rendue à
 l'appelant — jamais l'état brut des contrôleurs de saisie.</p>
+<p>Lecture <strong>pure</strong> des valeurs écrites : avant un enregistrement, appeler
+<code>ZFormController.commitPendingInputs()</code> pour y verser ce que des champs
+affichent sans l'avoir encore écrit.</p>
 <p><strong>Champs fichier</strong> — chaque champ de la famille fichier
 (<code>file</code>/<code>image</code>/<code>document</code>) retenu ci-dessus ajoute une entrée compagne
 <a href="../zcrud_core/zRemovedFilesKey.html">zRemovedFilesKey</a> portant ce que l'utilisateur a <strong>retiré</strong> du champ : les
@@ -107,7 +111,7 @@ l'écrase jamais : le champ déclaré fait foi.</p>
     if (!zIsFieldActive(
       field,
       controller.valueOf,
-      persistedValueOf: persistedValueOf,
+      persistedValueOf: persistedValueOf ?? controller.baselineValueOf,
       contextValueOf: contextValueOf,
     )) {
       continue;
@@ -152,7 +156,7 @@ l'écrase jamais : le champ déclaré fait foi.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

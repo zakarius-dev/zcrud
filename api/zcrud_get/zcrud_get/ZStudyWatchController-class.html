@@ -76,14 +76,20 @@ contrat du port (invariants AD-5/AD-11).</li>
   <dd>
     <ul class="gt-separated dark clazz-relationships">
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
-        <li><a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/GetLifeCycle-class.html">GetLifeCycle</a></li>
-        <li><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_rx_flutter_rx_disposable/DisposableInterface-class.html">DisposableInterface</a></li>
-        <li><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_get_controllers/GetxController-class.html">GetxController</a></li>
+        <li>GetLifeCycle</li>
+        <li>DisposableInterface</li>
+        <li>GetxController</li>
       <li>ZStudyWatchController</li>
     </ul>
   </dd>
 
         
+  <dt>Implemented types</dt>
+  <dd>
+    <ul class="comma-separated clazz-relationships">
+        <li><a href="https://pub.dev/documentation/listen/1.0.1/listen/Listenable-class.html">Listenable</a></li>
+    </ul>
+  </dd>
         
 
 
@@ -113,6 +119,20 @@ contrat du port (invariants AD-5/AD-11).</li>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="error" class="property">
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/error.html">error</a></span>
+  <span class="signature">&#8594; Rxn<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Dernière erreur signalée par le flux du dépôt (par exemple un stockage
+local ouvert avant la connexion), ou <code>null</code>. Elle laisse <a href="../zcrud_get/ZStudyWatchController/items.html">items</a>
+inchangé, n'interrompt pas l'écoute, et s'efface à l'émission suivante.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -126,7 +146,7 @@ contrat du port (invariants AD-5/AD-11).</li>
 </dd>
 
         <dt id="hasListeners" class="property inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/hasListeners.html">hasListeners</a></span>
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/hasListeners.html">hasListeners</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -138,7 +158,7 @@ contrat du port (invariants AD-5/AD-11).</li>
 </dd>
 
         <dt id="initialized" class="property inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/GetLifeCycleBase/initialized.html">initialized</a></span>
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/initialized.html">initialized</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -150,7 +170,7 @@ contrat du port (invariants AD-5/AD-11).</li>
 </dd>
 
         <dt id="isClosed" class="property inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/GetLifeCycleBase/isClosed.html">isClosed</a></span>
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/isClosed.html">isClosed</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -163,7 +183,7 @@ contrat du port (invariants AD-5/AD-11).</li>
 
         <dt id="items" class="property">
   <span class="name"><a href="../zcrud_get/ZStudyWatchController/items.html">items</a></span>
-  <span class="signature">&#8594; <a href="https://pub.dev/documentation/get/4.7.3/rx_types/RxList-class.html">RxList</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
+  <span class="signature">&#8594; RxList<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
   
 
 </dt>
@@ -174,7 +194,7 @@ contrat du port (invariants AD-5/AD-11).</li>
 </dd>
 
         <dt id="listeners" class="property inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/listeners.html">listeners</a></span>
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/listeners.html">listeners</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
   
 
@@ -186,8 +206,8 @@ contrat du port (invariants AD-5/AD-11).</li>
 </dd>
 
         <dt id="onDelete" class="property inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/GetLifeCycleBase/onDelete.html">onDelete</a></span>
-  <span class="signature">&#8594; <a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/InternalFinalCallback-class.html">InternalFinalCallback</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/onDelete.html">onDelete</a></span>
+  <span class="signature">&#8594; InternalFinalCallback<span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   
 
 </dt>
@@ -198,8 +218,8 @@ contrat du port (invariants AD-5/AD-11).</li>
 </dd>
 
         <dt id="onStart" class="property inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/GetLifeCycleBase/onStart.html">onStart</a></span>
-  <span class="signature">&#8594; <a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/InternalFinalCallback-class.html">InternalFinalCallback</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/onStart.html">onStart</a></span>
+  <span class="signature">&#8594; InternalFinalCallback<span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   
 
 </dt>
@@ -247,7 +267,7 @@ non enveloppé).
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="$configureLifeCycle" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/GetLifeCycleBase/$configureLifeCycle.html">$configureLifeCycle</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/$configureLifeCycle.html">$configureLifeCycle</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -260,8 +280,8 @@ non enveloppé).
 </dd>
 
         <dt id="addListener" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/GetStateUpdate.html">GetStateUpdate</a></span> <span class="parameter-name">listener</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/Disposer.html">Disposer</a></span>
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation">GetStateUpdate</span> <span class="parameter-name">listener</span></span>)
+    <span class="returntype parameter">&#8594; Disposer</span>
   </span>
   
 
@@ -273,8 +293,8 @@ non enveloppé).
 </dd>
 
         <dt id="addListenerId" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/addListenerId.html">addListenerId</a></span><span class="signature">(<wbr><span class="parameter" id="addListenerId-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="addListenerId-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/GetStateUpdate.html">GetStateUpdate</a></span> <span class="parameter-name">listener</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/Disposer.html">Disposer</a></span>
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/addListenerId.html">addListenerId</a></span><span class="signature">(<wbr><span class="parameter" id="addListenerId-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="addListenerId-param-listener"><span class="type-annotation">GetStateUpdate</span> <span class="parameter-name">listener</span></span>)
+    <span class="returntype parameter">&#8594; Disposer</span>
   </span>
   
 
@@ -286,7 +306,7 @@ non enveloppé).
 </dd>
 
         <dt id="dispose" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/dispose.html">dispose</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/dispose.html">dispose</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -299,7 +319,7 @@ non enveloppé).
 </dd>
 
         <dt id="disposeId" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/disposeId.html">disposeId</a></span><span class="signature">(<wbr><span class="parameter" id="disposeId-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">id</span></span>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/disposeId.html">disposeId</a></span><span class="signature">(<wbr><span class="parameter" id="disposeId-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">id</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -327,7 +347,7 @@ the Widget from the Controller.
 </dd>
 
         <dt id="notifyChildrens" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/notifyChildrens.html">notifyChildrens</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/notifyChildrens.html">notifyChildrens</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -347,7 +367,7 @@ the Widget from the Controller.
 
 </dt>
 <dd>
-  Called before <a href="https://pub.dev/documentation/get/4.7.3/get_instance_src_lifecycle/GetLifeCycleBase/onDelete.html">onDelete</a> method. <a href="../zcrud_get/ZStudyWatchController/onClose.html">onClose</a> might be used to
+  Called before <a href="../zcrud_get/ZStudyWatchController/onDelete.html">onDelete</a> method. <a href="../zcrud_get/ZStudyWatchController/onClose.html">onClose</a> might be used to
 dispose resources used by the controller. Like closing events,
 or streams before the controller is destroyed.
 Or dispose objects that can potentially create some memory leaks,
@@ -372,7 +392,7 @@ You might use this to initialize something for the controller.
 </dd>
 
         <dt id="onReady" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_rx_flutter_rx_disposable/DisposableInterface/onReady.html">onReady</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/onReady.html">onReady</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -387,7 +407,7 @@ async request.
 </dd>
 
         <dt id="refresh" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/refresh.html">refresh</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/refresh.html">refresh</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -400,7 +420,7 @@ async request.
 </dd>
 
         <dt id="refreshGroup" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/refreshGroup.html">refreshGroup</a></span><span class="signature">(<wbr><span class="parameter" id="refreshGroup-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">id</span></span>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/refreshGroup.html">refreshGroup</a></span><span class="signature">(<wbr><span class="parameter" id="refreshGroup-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">id</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -413,7 +433,7 @@ async request.
 </dd>
 
         <dt id="removeListener" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -427,7 +447,7 @@ object notifies.
 </dd>
 
         <dt id="removeListenerId" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_list_notifier/ListNotifierMixin/removeListenerId.html">removeListenerId</a></span><span class="signature">(<wbr><span class="parameter" id="removeListenerId-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="removeListenerId-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/removeListenerId.html">removeListenerId</a></span><span class="signature">(<wbr><span class="parameter" id="removeListenerId-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="removeListenerId-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -453,7 +473,7 @@ object notifies.
 </dd>
 
         <dt id="update" class="callable inherited">
-  <span class="name"><a href="https://pub.dev/documentation/get/4.7.3/get_state_manager_src_simple_get_controllers/GetxController/update.html">update</a></span><span class="signature">(<wbr>[<span class="parameter" id="update-param-ids"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span>&gt;</span>?</span> <span class="parameter-name">ids</span>, </span><span class="parameter" id="update-param-condition"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">condition</span> = <span class="default-value">true</span></span>])
+  <span class="name"><a href="../zcrud_get/ZStudyWatchController/update.html">update</a></span><span class="signature">(<wbr>[<span class="parameter" id="update-param-ids"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span>&gt;</span>?</span> <span class="parameter-name">ids</span>, </span><span class="parameter" id="update-param-condition"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">condition</span> = <span class="default-value">true</span></span>])
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -519,7 +539,7 @@ The update will only notify the Widgets, if <code>condition</code> is true.
 <footer>
   <span class="no-break">
     zcrud_get
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

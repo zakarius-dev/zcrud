@@ -63,6 +63,8 @@
 <li><span class="parameter" id="param-colorKeyFor"><span class="type-annotation"><a href="../../zcrud_session/ZQualityColorKeyResolver.html">ZQualityColorKeyResolver</a>?</span> <span class="parameter-name">colorKeyFor</span>, </span></li>
 <li><span class="parameter" id="param-selectedQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">selectedQuality</span>, </span></li>
 <li><span class="parameter" id="param-emphasis"><span class="type-annotation"><a href="../../zcrud_session/ZSrsQualityEmphasis-class.html">ZSrsQualityEmphasis</a></span> <span class="parameter-name">emphasis</span> = <span class="default-value">ZSrsQualityEmphasis.none</span>, </span></li>
+<li><span class="parameter" id="param-square"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">square</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-bottomInset"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">bottomInset</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -78,7 +80,8 @@ jamais un littéral en dur) ;</li>
 <li><code>previewLabelFor</code> : seam d'intervalle prévisionnel (typiquement une
 projection pure du planificateur) ; <code>null</code> : aucun aperçu affiché ;</li>
 <li><code>labelKeyFor</code>/<code>colorKeyFor</code> : seams de libellé/couleur (défauts injectés) ;</li>
-<li><code>selectedQuality</code> : cran pré-sélectionné, ou <code>null</code>.</li>
+<li><code>selectedQuality</code> : cran pré-sélectionné, ou <code>null</code> ;</li>
+<li><code>bottomInset</code> : réserve sous la rangée (<code>null</code> : l'inset système).</li>
 </ul>
 </section>
 
@@ -95,6 +98,8 @@ projection pure du planificateur) ; <code>null</code> : aucun aperçu affiché ;
   this.colorKeyFor,
   this.selectedQuality,
   this.emphasis = ZSrsQualityEmphasis.none,
+  this.square = false,
+  this.bottomInset,
   super.key,
 });</code></pre>
 </section>
@@ -124,7 +129,7 @@ projection pure du planificateur) ; <code>null</code> : aucun aperçu affiché ;
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

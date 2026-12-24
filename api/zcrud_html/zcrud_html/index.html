@@ -60,19 +60,18 @@
 
     
 <section class="desc markdown">
-  <p>Barrel d'API publique de <code>zcrud_html</code> — satellite HTML WYSIWYG (fp-4-3, AD-50).</p>
-<p>Fournit la <strong>2ᵉ voie</strong> rich-text HTML de zcrud : édition <strong>WYSIWYG</strong> via une
-WebView à controller ISOLÉ (<code>html_editor_enhanced</code>) + lecture native
-(<code>flutter_html</code>). Le format persisté est du <strong>HTML <code>String</code></strong> (pas de Delta —
-c'est sa raison d'être vs la voie Delta de <code>zcrud_markdown</code>).</p>
+  <p>Champ HTML riche de zcrud : édition visuelle et lecture, format persisté
+HTML <code>String</code>.</p>
+<p>L'édition est native (aucun moteur web, toutes plateformes) et <strong>ne perd
+rien</strong> : ce que l'éditeur ne sait pas présenter — tableau, image, classe,
+style inconnu — est conservé et réémis tel quel, et un contenu que l'usager
+n'a pas modifié n'est jamais réécrit.</p>
 <p><strong>Enrôlement</strong> : <a href="../zcrud_html/registerZHtmlFields.html">registerZHtmlFields</a> enregistre les <code>kind</code> <code>html</code> et
 <code>inlineHtml</code> sur un <code>ZWidgetRegistry</code> injecté. Ces <code>kind</code> sont <strong>exclusifs</strong>
-avec ceux de <code>zcrud_markdown</code> — l'app en choisit UNE voie au bootstrap ; la
-collision fait <code>throw</code> (contrat cœur <code>ZWidgetRegistry.register</code>).</p>
-<p><strong>Isolation (AD-1/AD-40)</strong> : les dépendances lourdes <code>html_editor_enhanced</code> /
-<code>flutter_html</code> sont confinées à <code>lib/src/</code> ; AUCUN de leurs types n'apparaît
-dans ce barrel (gardé par <code>test/z_html_confinement_test.dart</code>).</p>
-<p>API publique = ce barrel ; implémentation sous <code>lib/src/</code>.</p>
+avec ceux de <code>zcrud_markdown</code> : l'application choisit une seule voie, et une
+collision lève une erreur à l'enregistrement.</p>
+<p>Aucun type d'une dépendance tierce n'apparaît dans cette API (invariants
+AD-1 et AD-40).</p>
 </section>
 
 
@@ -84,7 +83,7 @@ dans ce barrel (gardé par <code>test/z_html_confinement_test.dart</code>).</p>
 
 </dt>
 <dd>
-  Affiche du HTML en LECTURE via <code>flutter_html</code>.
+  Affiche du HTML en lecture, sans moteur web.
 </dd>
 
       </dl>
@@ -107,7 +106,7 @@ dans ce barrel (gardé par <code>test/z_html_confinement_test.dart</code>).</p>
 
 </dt>
 <dd>
-  Enregistre les builders <strong>HTML WYSIWYG</strong> <code>zcrud_html</code> dans <code>registry</code>.
+  Enregistre les champs HTML riches dans <code>registry</code>.
   
 
 </dd>
@@ -143,7 +142,7 @@ dans ce barrel (gardé par <code>test/z_html_confinement_test.dart</code>).</p>
 <footer>
   <span class="no-break">
     zcrud_html
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

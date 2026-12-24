@@ -55,8 +55,9 @@
     <section class="multi-line-signature">
       
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_chat/ZPendingAttachment-class.html">ZPendingAttachment</a>?</span>&gt;</span></span>&gt;</span></span>
-<span class="name ">pick</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="pick-param-source"><span class="type-annotation"><a href="../../zcrud_chat/ZChatAttachmentSource.html">ZChatAttachmentSource</a></span> <span class="parameter-name">source</span></span></li>
-</ol>)
+<span class="name ">pick</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="pick-param-source"><span class="type-annotation"><a href="../../zcrud_chat/ZChatAttachmentSource.html">ZChatAttachmentSource</a></span> <span class="parameter-name">source</span>, {</span></li>
+<li><span class="parameter" id="pick-param-maxBytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">maxBytes</span>, </span></li>
+</ol>})
 
       
 
@@ -69,13 +70,33 @@
 <li><code>Right(null)</code> — l'utilisateur a <strong>annulé</strong> (issue nominale) ;</li>
 <li><code>Left(ZFailure)</code> — le sélecteur a échoué.</li>
 </ul>
+<h2 id="nommer-la-cause-dun-chec">Nommer la cause d'un échec</h2>
+<p>Trois causes appellent trois messages différents — « fichier
+introuvable » n'est pas « accès caméra refusé ». Seule la plateforme les
+connaît : ce socle ne les devine pas et ne les infère d'aucun texte.</p>
+<p>Une implémentation qui sait laquelle s'est produite rend un
+<code>Left(ZChatAttachmentFailure(..., reason: …))</code> portant
+<a href="../../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection.permissionDenied</a>,
+<a href="../../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection.sourceUnavailable</a>,
+<a href="../../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection.fileUnreadable</a> ou
+<a href="../../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection.fileTooLarge</a> : le contrôleur relaie ce
+motif tel quel. Tout autre <code>ZFailure</code> — et toute implémentation qui ne
+sait pas discriminer — retombe sur
+<a href="../../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection.pickFailed</a>, sans exception (invariant AD-10).</p>
+<p><code>maxBytes</code>, quand il est fourni, est la borne locale de taille. Le
+sélecteur peut refuser avant de lire le fichier et nommer
+<a href="../../zcrud_chat/ZChatAttachmentRejection.html">ZChatAttachmentRejection.fileTooLarge</a>. <code>null</code> signifie qu'aucune
+borne ne lui a été transmise.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;ZResult&lt;ZPendingAttachment?&gt;&gt; pick(ZChatAttachmentSource source);</code></pre>
+  <pre class="language-dart"><code class="language-dart">Future&lt;ZResult&lt;ZPendingAttachment?&gt;&gt; pick(
+  ZChatAttachmentSource source, {
+  int? maxBytes,
+});</code></pre>
 </section>
 
 
@@ -103,7 +124,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

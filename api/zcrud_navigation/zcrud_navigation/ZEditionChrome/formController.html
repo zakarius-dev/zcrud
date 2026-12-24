@@ -62,9 +62,9 @@
       </section>
       
 <section class="desc markdown">
-  <p>Contrôleur de formulaire dont l'état <em>dirty</em> arme <code>ZDiscardGuard</code>.
-<code>null</code> ⇒ <strong>aucun</strong> garde d'abandon (et aucune neutralisation du
-glissement).</p>
+  <p>Contrôleur de formulaire dont les modifications et les saisies en attente
+(<code>ZFormController.hasUnsavedChanges</code>) arment <code>ZDiscardGuard</code>.
+<code>null</code> ⇒ <strong>aucun</strong> garde d'abandon (et un glissement jamais coupé).</p>
 </section>
 
       
@@ -99,7 +99,7 @@ glissement).</p>
 <footer>
   <span class="no-break">
     zcrud_navigation
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

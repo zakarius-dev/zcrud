@@ -98,6 +98,14 @@ Widget build(BuildContext context, ZReorderRenderRequest request) {
     padding: request.padding,
     autoScrollEdgeExtent: autoScrollEdgeExtent,
     autoScrollStep: autoScrollStep,
+    &#47;&#47; Canal d&#39;habillage de l&#39;aperçu, relayé TEL QUEL (`null` compris ⇒
+    &#47;&#47; identité). Ce satellite est bâti sur `package:flutter&#47;widgets.dart`
+    &#47;&#47; seul : il ne peut pas poser lui-même une feuille Material autour d&#39;un
+    &#47;&#47; aperçu, et n&#39;a pas à deviner ce dont les cellules de l&#39;appelant ont
+    &#47;&#47; besoin. Le relais couvre les DEUX déclencheurs — geste de cellule et
+    &#47;&#47; glissement parti d&#39;une poignée — puisque la grille les sert depuis un
+    &#47;&#47; aperçu unique.
+    dragPreviewWrapper: request.dragPreviewWrapper,
   );
 }</code></pre>
 </section>
@@ -127,7 +135,7 @@ Widget build(BuildContext context, ZReorderRenderRequest request) {
 <footer>
   <span class="no-break">
     zcrud_responsive
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -78,9 +78,9 @@ entité (celle-ci reste un soft-delete propagé au distant).</p>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Future&lt;ZResult&lt;Unit&gt;&gt; clear() =&gt; _guard(() async {
-      await _box.clear();
-      return Right&lt;ZFailure, Unit&gt;(unit);
-    });</code></pre>
+  await _box.clear();
+  return Right&lt;ZFailure, Unit&gt;(unit);
+});</code></pre>
 </section>
 
 
@@ -108,7 +108,7 @@ Future&lt;ZResult&lt;Unit&gt;&gt; clear() =&gt; _guard(() async {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

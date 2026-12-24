@@ -115,6 +115,7 @@ Widget build(BuildContext context) {
     inputFlex: inputFlex,
     contentPadding: contentPadding,
     dividerThickness: dividerThickness,
+    dividerColor: dividerColor,
     sectionGap: sectionGap,
     minTarget: minTarget,
     counterStyle: counterStyle,
@@ -125,25 +126,31 @@ Widget build(BuildContext context) {
     valueListenable: slices.phase,
     builder: (BuildContext context, ZStudySessionPhase phase, Widget? _) =&gt;
         switch (phase) {
-      ZStudySessionPhase.empty =&gt; _buildEmpty(
-          context,
-          chrome,
-          labels?.emptyMessage ??
-              label(context, emptyLabelKey,
-                  fallback: &#39;Aucune carte à étudier.&#39;),
-          emptyKey,
-        ),
-      ZStudySessionPhase.unavailable =&gt; _buildEmpty(
-          context,
-          chrome,
-          labels?.unavailableMessage ??
-              label(context, unavailableLabelKey,
-                  fallback: &#39;Session indisponible pour ce mode.&#39;),
-          unavailableKey,
-        ),
-      ZStudySessionPhase.celebrating =&gt; _buildSummary(context, chrome),
-      ZStudySessionPhase.studying =&gt; _buildStudying(context, chrome),
-    },
+          ZStudySessionPhase.empty =&gt; _buildEmpty(
+            context,
+            chrome,
+            labels?.emptyMessage ??
+                label(
+                  context,
+                  emptyLabelKey,
+                  fallback: &#39;Aucune carte à étudier.&#39;,
+                ),
+            emptyKey,
+          ),
+          ZStudySessionPhase.unavailable =&gt; _buildEmpty(
+            context,
+            chrome,
+            labels?.unavailableMessage ??
+                label(
+                  context,
+                  unavailableLabelKey,
+                  fallback: &#39;Session indisponible pour ce mode.&#39;,
+                ),
+            unavailableKey,
+          ),
+          ZStudySessionPhase.celebrating =&gt; _buildSummary(context, chrome),
+          ZStudySessionPhase.studying =&gt; _buildStudying(context, chrome),
+        },
   );
 }</code></pre>
 </section>
@@ -173,7 +180,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

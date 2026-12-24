@@ -129,6 +129,12 @@ Widget build(BuildContext context) {
           ),
         );
   }
+  final double? cornerRadius = entryCornerRadius ??
+      zDocumentLegacyOrNeutral&lt;double?&gt;(
+        ZcrudTheme.of(context).referenceProfile,
+        ZDocumentViewerReference.panelCornerRadius,
+        null,
+      );
   return ListView.builder(
     itemCount: annotations.length,
     itemBuilder: (context, index) {
@@ -138,6 +144,8 @@ Widget build(BuildContext context) {
             &#39;$kAnnotationPanelEntryKeyPrefix${annotation.id ?? index}&#39;),
         annotation: annotation,
         slotIndex: palette.indexOf(annotation.colorKey),
+        swatchColors: swatchColors,
+        cornerRadius: cornerRadius,
         onTap: onSelect == null ? null : () =&gt; onSelect!(annotation),
       );
     },
@@ -170,7 +178,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_document
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

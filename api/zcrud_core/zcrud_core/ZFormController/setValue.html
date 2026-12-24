@@ -70,11 +70,12 @@
 tranches et le <code>ChangeNotifier</code> global ne sont PAS notifiés (aucun
 <code>notifyListeners()</code> global — rebuilds granulaires, AD-2). Poser la même
 valeur (<code>==</code>)
-est un no-op natif de <a href="https://api.flutter.dev/flutter/foundation/ValueNotifier-class.html">ValueNotifier</a> (pas de notification superflue).</p>
+est un no-op natif de <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueNotifier-class.html">ValueNotifier</a> (pas de notification superflue).</p>
 <p><code>derived</code> (défaut <code>false</code> ⇒ appelants existants inchangés) marque une
 écriture <strong>du moteur de dérivation</strong>, pas de l'utilisateur : elle ne rend
 pas le champ <em>touché</em> (voir <a href="../../zcrud_core/ZFormController/isTouched.html">isTouched</a>). Les widgets d'édition appellent
 toujours la forme par défaut (<code>onChanged → setValue</code>).</p>
+<p>Sans effet une fois le contrôleur détruit (<a href="../../zcrud_core/ZFormController/dispose.html">dispose</a>).</p>
 </section>
 
 
@@ -82,6 +83,7 @@ toujours la forme par défaut (<code>onChanged → setValue</code>).</p>
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">void setValue(String name, Object? value, {bool derived = false}) {
+  if (_disposed) return;
   if (!derived) _touched.add(name);
   _slice(name).value = value;
   _updateDirty(name, value);
@@ -113,7 +115,7 @@ toujours la forme par défaut (<code>onChanged → setValue</code>).</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

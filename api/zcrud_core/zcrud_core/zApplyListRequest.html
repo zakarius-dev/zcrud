@@ -58,6 +58,8 @@
 <span class="name ">zApplyListRequest</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="zApplyListRequest-param-rows"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZListRow-class.html">ZListRow</a></span>&gt;</span></span> <span class="parameter-name">rows</span>, </span></li>
 <li><span class="parameter" id="zApplyListRequest-param-request"><span class="type-annotation"><a href="../zcrud_core/ZDataRequest-class.html">ZDataRequest</a></span> <span class="parameter-name">request</span>, {</span></li>
 <li><span class="parameter" id="zApplyListRequest-param-schema"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">schema</span>, </span></li>
+<li><span class="parameter" id="zApplyListRequest-param-subject"><span class="type-annotation"><a href="../zcrud_core/ZSearchSubject.html">ZSearchSubject</a></span> <span class="parameter-name">subject</span> = <span class="default-value">ZSearchSubject.rawValue</span>, </span></li>
+<li><span class="parameter" id="zApplyListRequest-param-displayText"><span class="type-annotation"><a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a>?</span> <span class="parameter-name">displayText</span>, </span></li>
 </ol>})
 
         
@@ -80,10 +82,17 @@ retirée des clauses d'une disjonction (un groupe qui n'en contient que de
 celles-là redevient inerte).</p>
 <p><strong>Ce qu'il ordonne sans jamais retrancher</strong> : une valeur absente est
 <strong>classée</strong>, pas retirée — dernière en ordre croissant, première en
-décroissant (la négation du même classement). C'est la différence avec un
+décroissant (la négation du même classement). Les booléens s'ordonnent
+<code>false</code> avant <code>true</code> en ordre croissant. C'est la différence avec un
 ordre servi par un backend documentaire, dont l'<code>orderBy</code> exclut
 silencieusement les documents dépourvus du champ : le listing ordonné en
 mémoire garde tout ce qu'il a lu.</p>
+<p><strong>Ex æquo</strong> : hors pagination, le tri est stable — les lignes de mêmes clés
+gardent leur ordre d'entrée. Sous pagination (<a href="../zcrud_core/ZDataRequest/limit.html">ZDataRequest.limit</a> ou
+<a href="../zcrud_core/ZDataRequest/startAfter.html">ZDataRequest.startAfter</a>), elles se départagent par <code>id</code> croissant, quel
+que soit le sens du tri : c'est la règle du curseur, et la seule qui
+garantisse qu'aucune ligne n'est perdue ni répétée d'une page à l'autre.
+Sans clé de tri, l'ordre d'entrée est gardé dans les deux cas.</p>
 <p>La sémantique du curseur (comparaison positionnelle par
 <code>ZCursor.values</code> alignées sur <code>request.sorts</code>, <code>id</code> en départage,
 <code>id: null</code> légitime, ancre introuvable gérée <strong>gracieusement</strong> — page vide
@@ -91,6 +100,9 @@ au-delà de la fin, sans exception) est celle qu'un backend réel doit
 reproduire pour rester interchangeable avec ce repli. Aucune comparaison
 ne lève (AD-10) : un type non comparable retombe sur « ne matche pas »
 (filtre) ou « égal » (tri, stable).</p>
+<p><code>subject</code> et <code>displayText</code> choisissent le texte que la recherche compare
+(voir <a href="../zcrud_core/zMatchesSearch.html">zMatchesSearch</a>) ; par défaut, la valeur brute. Filtres et tri
+portent toujours sur les valeurs brutes.</p>
 </section>
 
 
@@ -101,6 +113,8 @@ ne lève (AD-10) : un type non comparable retombe sur « ne matche pas »
   List&lt;ZListRow&gt; rows,
   ZDataRequest request, {
   required List&lt;ZFieldSpec&gt; schema,
+  ZSearchSubject subject = ZSearchSubject.rawValue,
+  ZListDisplayText? displayText,
 }) {
   &#47;&#47; (1) Filtres (conjonction) sur les cellules brutes. Une clause déclarée
   &#47;&#47; `ZFilter.servedBySource` est SAUTÉE : la source a promis de la servir, et
@@ -150,13 +164,21 @@ ne lève (AD-10) : un type non comparable retombe sur « ne matche pas »
           schema: schema,
           scope: request.searchScope,
           folding: folding,
+          subject: subject,
+          displayText: displayText,
         ))
           row,
     ];
   }
-  &#47;&#47; (3) Tri multi-clés STABLE (direction respectée ; `null` ordonné en dernier
-  &#47;&#47; dans le sens ascendant).
-  result = _sortRows(result, request.sorts);
+  &#47;&#47; (3) Tri multi-clés (direction respectée ; `null` ordonné en dernier dans le
+  &#47;&#47; sens ascendant). Une requête PAGINÉE départage les ex æquo comme le fait le
+  &#47;&#47; saut curseur (étape 4) : départagés autrement ici et là, ceux qui
+  &#47;&#47; chevauchent une frontière de page seraient perdus ou répétés.
+  result = _sortRows(
+    result,
+    request.sorts,
+    tiesById: request.limit != null || request.startAfter != null,
+  );
   &#47;&#47; (4) Saut curseur : ignore les lignes situées AVANT l&#39;ancre dans l&#39;ordre
   &#47;&#47; courant. Ancre introuvable → simple position d&#39;ordre, jamais
   &#47;&#47; d&#39;exception.
@@ -203,7 +225,7 @@ ne lève (AD-10) : un type non comparable retombe sur « ne matche pas »
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

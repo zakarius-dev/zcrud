@@ -77,13 +77,13 @@ l'hôte n'injecte pas ces seams).</li>
 <p><strong>Utilisez ce paquet</strong> pour construire une carte mentale éditable dans une
 application Flutter — vue graphe ou liste, édition outline, contenu riche
 opt-in. <strong>N'utilisez pas ce paquet</strong> pour un simple arbre de données sans
-rendu (le modèle <code>ZMindmap</code>/<code>ZMindmapTreeOps</code> suffit alors, sans tirer
-<code>graphite</code> ni les widgets de présentation) ni pour du rendu Markdown/LaTeX
-autonome, hors du contexte d'un nœud de carte (utilisez <code>zcrud_markdown</code>
-directement).</p>
+rendu (<code>ZMindmap</code> et <code>ZMindmapTreeOps</code> s'emploient sans les widgets, mais le
+paquet amène toujours <code>graphite</code> et <code>zcrud_markdown</code>, donc Quill) ni pour du
+rendu Markdown/LaTeX autonome, hors du contexte d'un nœud de carte (utilisez
+<code>zcrud_markdown</code> directement).</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -105,7 +105,7 @@ List&lt;ZMindmapNode&gt; buildInitialForest() {
 }
 
 /// Le rendu par défaut : graphe auto-agencé + vue liste accessible
-/// équivalente, sans aucune dépendance à `zcrud_markdown`.
+/// équivalente, en texte brut.
 Widget buildMindmap(List&lt;ZMindmapNode&gt; forest) {
   return ZMindmapView(roots: forest);
 }
@@ -126,7 +126,7 @@ surface d'accessibilité de référence, parcourue en profondeur-d'abord.</li>
 <code>ZMindmapMarkdownContent</code>/<code>ZMindmapMarkdownEditField</code> sont de fins
 adaptateurs vers <code>zcrud_markdown</code>, montés seulement par injection
 explicite (<code>nodeContentBuilder</code>, <code>editFieldBuilder</code>) ; sans eux, le
-contenu d'un nœud reste du texte brut, et ce paquet ne tire jamais Quill.</li>
+contenu d'un nœud reste du texte brut.</li>
 <li><strong>Réactivité granulaire (invariant <a href="../../docs/site/concepts/invariants.md#ad-2">AD-2</a>)</strong> —
 <code>ZMindmapOutlineController</code> et <code>ZMindmapViewController</code> sont des
 <code>ChangeNotifier</code>/agrégats de <code>ValueNotifier</code> purs Flutter ; une frappe de
@@ -319,7 +319,7 @@ seule racine.</li>
 <footer>
   <span class="no-break">
     zcrud_mindmap
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

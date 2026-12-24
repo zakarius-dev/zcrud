@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the neutralQuality property from the ZSrsConfig class, for the Dart programming language.">
+  <title>neutralQuality property - ZSrsConfig class - zcrud_flashcard library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_flashcard</a></li>
+    <li><a href="../../zcrud_flashcard/">zcrud_flashcard.dart</a></li>
+    <li><a href="../../zcrud_flashcard/ZSrsConfig-class.html">ZSrsConfig</a></li>
+    <li class="self-crumb">neutralQuality property</li>
+  </ol>
+  <div class="self-name">neutralQuality</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_flashcard&#47;ZSrsConfig-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">neutralQuality</span> property 
+</h1></div>
+
+    
+      <section class="multi-line-signature">
+        
+        <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?
+        <span class="name ">neutralQuality</span>
+        <div class="features"><span class="feature">final</span></div>
+
+      </section>
+      
+<section class="desc markdown">
+  <p>Qualité neutre posée quand <strong>aucune évaluation n'est disponible</strong> —
+<code>null</code> (le défaut) signifie « utiliser <a href="../../zcrud_flashcard/ZSrsConfig/passThreshold.html">passThreshold</a> ».</p>
+<p>Une soumission peut arriver sans note : le type de carte n'est pas
+évalué localement et le port d'évaluation est absent, indisponible ou
+rend <code>null</code>. La révision a pourtant eu lieu, et l'état de répétition
+espacée doit avancer. C'est cette qualité-là que le consommateur pose
+alors — ni la meilleure note (qui offrirait une réussite gratuite), ni
+la pire (qui punirait une panne d'infrastructure).</p>
+<p><code>null</code> ⇒ <a href="../../zcrud_flashcard/ZSrsConfig/passThreshold.html">passThreshold</a>, c'est-à-dire la plus petite note qui compte
+comme réussite : la carte progresse au minimum, sans cadeau. Une
+application qui veut faire retomber ces révisions sous le seuil
+(« aucune preuve d'apprentissage ») déclare la valeur explicitement.</p>
+<p>La valeur est <strong>bornée</strong> à <code>[minQuality, maxQuality]</code> à la construction
+(jamais une exception : une configuration hors échelle est corrigée, pas
+rejetée).</p>
+<p>Ce paquet ne consomme pas ce réglage : il ne décrit pas une variante de
+l'algorithme, mais la politique du <strong>flux de session</strong> qui appelle le
+planificateur. Il est déclaré ici parce que l'échelle de qualité est
+possédée ici — une seconde source de bornes divergerait.</p>
+</section>
+
+      
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">final int? neutralQuality;</code></pre>
+</section>
+
+
+    
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_flashcard</a></li>
+    <li><a href="../../zcrud_flashcard/">zcrud_flashcard</a></li>
+    <li><a href="../../zcrud_flashcard/ZSrsConfig-class.html">ZSrsConfig</a></li>
+    <li class="self-crumb">neutralQuality property</li>
+</ol>
+
+  <h5>ZSrsConfig class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_flashcard
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

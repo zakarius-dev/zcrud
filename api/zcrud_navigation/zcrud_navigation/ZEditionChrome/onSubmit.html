@@ -64,6 +64,11 @@
 <section class="desc markdown">
   <p>Callback d'enregistrement. <code>null</code> <strong>et</strong> <a href="../../zcrud_navigation/ZEditionChrome/submitController.html">submitController</a> <code>null</code> ⇒
 aucune action d'enregistrement dans l'arbre.</p>
+<p>Quand <a href="../../zcrud_navigation/ZEditionChrome/formController.html">formController</a> est fourni, ses saisies en attente (affichées et pas
+encore écrites) sont écrites juste avant l'appel : les valeurs lues ici
+sont celles de l'écran. Si l'une d'elles ne peut pas être écrite (nombre
+illisible, coordonnée incomplète), l'appel n'a pas lieu et le champ affiche
+son message.</p>
 </section>
 
       
@@ -98,7 +103,7 @@ aucune action d'enregistrement dans l'arbre.</p>
 <footer>
   <span class="no-break">
     zcrud_navigation
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -57,6 +57,8 @@
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">ZChatRequestToken</span>&gt;</span></span>&gt;</span></span>
 <span class="name ">send</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="send-param-settings"><span class="type-annotation">ZChatGenerationSettings?</span> <span class="parameter-name">settings</span>, </span></li>
 <li><span class="parameter" id="send-param-corpusScope"><span class="type-annotation">ZChatCorpusScope?</span> <span class="parameter-name">corpusScope</span>, </span></li>
+<li><span class="parameter" id="send-param-draft"><span class="type-annotation">ZChatDraft?</span> <span class="parameter-name">draft</span>, </span></li>
+<li><span class="parameter" id="send-param-emitsUserMessage"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">emitsUserMessage</span> = <span class="default-value">true</span>, </span></li>
 </ol>})
 
       
@@ -100,6 +102,8 @@ demande d'élargissement).</p>
   <pre class="language-dart"><code class="language-dart">Future&lt;ZResult&lt;ZChatRequestToken&gt;&gt; send({
   ZChatGenerationSettings? settings,
   ZChatCorpusScope? corpusScope,
+  ZChatDraft? draft,
+  bool emitsUserMessage = true,
 }) async {
   &#47;&#47; Pendant une ÉDITION, l&#39;envoi « nouveau message » est REFUSÉ, par un
   &#47;&#47; échec typé. La soumission d&#39;une édition passe par
@@ -115,8 +119,10 @@ demande d'élargissement).</p>
     _lastFailure.value = failure;
     return const Left&lt;ZFailure, ZChatRequestToken&gt;(failure);
   }
-  final ZChatDraft draft = currentDraft;
-  if (draft.text.trim().isEmpty &amp;&amp; draft.attachmentIds.isEmpty) {
+  final ZChatDraft used = draft ?? currentDraft;
+  if (emitsUserMessage &amp;&amp;
+      used.text.trim().isEmpty &amp;&amp;
+      used.attachmentIds.isEmpty) {
     const ZFailure failure = ZDomainFailure(
       &#39;chat send requires a non-empty draft&#39;,
     );
@@ -124,7 +130,13 @@ demande d'élargissement).</p>
     return const Left&lt;ZFailure, ZChatRequestToken&gt;(failure);
   }
 
-  return _launch(draft: draft, settings: settings, corpusScope: corpusScope);
+  return _launch(
+    draft: used,
+    settings: settings,
+    corpusScope: corpusScope,
+    emitsUserMessage: emitsUserMessage,
+    consumesComposer: draft == null &amp;&amp; emitsUserMessage,
+  );
 }</code></pre>
 </section>
 
@@ -153,7 +165,7 @@ demande d'élargissement).</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

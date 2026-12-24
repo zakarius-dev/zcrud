@@ -95,7 +95,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZDefaultExamCard.new" class="callable">
-          <span class="name"><a href="../zcrud_study/ZDefaultExamCard/ZDefaultExamCard.html">ZDefaultExamCard</a></span><span class="signature">({<span class="parameter" id="param-exam"><span>required</span> <span class="type-annotation">ZExam</span> <span class="parameter-name">exam</span>, </span><span class="parameter" id="param-untitledLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">untitledLabel</span>, </span><span class="parameter" id="param-dateLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">dateLabel</span>, </span><span class="parameter" id="param-reminderLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reminderLabel</span>, </span><span class="parameter" id="param-palette"><span class="type-annotation">ZColorPalette</span> <span class="parameter-name">palette</span> = <span class="default-value">const ZColorPalette.defaultStudy()</span>, </span><span class="parameter" id="param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">colorKey</span>, </span><span class="parameter" id="param-titleMaxLines"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">titleMaxLines</span> = <span class="default-value">2</span>, </span><span class="parameter" id="param-trailing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">trailing</span>, </span><span class="parameter" id="param-onTap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onTap</span>, </span><span class="parameter" id="param-onLongPress"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onLongPress</span>, </span><span class="parameter" id="param-semanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">semanticLabel</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_study/ZDefaultExamCard/ZDefaultExamCard.html">ZDefaultExamCard</a></span><span class="signature">({<span class="parameter" id="param-exam"><span>required</span> <span class="type-annotation">ZExam</span> <span class="parameter-name">exam</span>, </span><span class="parameter" id="param-untitledLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">untitledLabel</span>, </span><span class="parameter" id="param-dateLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">dateLabel</span>, </span><span class="parameter" id="param-reminderLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reminderLabel</span>, </span><span class="parameter" id="param-now"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">now</span>, </span><span class="parameter" id="param-pastLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">pastLabel</span>, </span><span class="parameter" id="param-palette"><span class="type-annotation">ZColorPalette</span> <span class="parameter-name">palette</span> = <span class="default-value">const ZColorPalette.defaultStudy()</span>, </span><span class="parameter" id="param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">colorKey</span>, </span><span class="parameter" id="param-titleMaxLines"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">titleMaxLines</span> = <span class="default-value">2</span>, </span><span class="parameter" id="param-trailing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">trailing</span>, </span><span class="parameter" id="param-onTap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onTap</span>, </span><span class="parameter" id="param-onLongPress"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onLongPress</span>, </span><span class="parameter" id="param-semanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">semanticLabel</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit la carte ; seul <code>exam</code> est requis.
@@ -175,6 +175,18 @@ formateur de date (le format est de la l10n — FR-26/AD-13). <code>null</code> 
 
 </dd>
 
+        <dt id="now" class="property">
+  <span class="name"><a href="../zcrud_study/ZDefaultExamCard/now.html">now</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span>
+  
+
+</dt>
+<dd>
+  Instant de référence qui décide de la variante « passé ».
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="onLongPress" class="property">
   <span class="name"><a href="../zcrud_study/ZDefaultExamCard/onLongPress.html">onLongPress</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span>
@@ -208,6 +220,21 @@ interactive.
 </dt>
 <dd>
   Palette <strong>INJECTÉE</strong> bornant la clé d'accent.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="pastLabel" class="property">
+  <span class="name"><a href="../zcrud_study/ZDefaultExamCard/pastLabel.html">pastLabel</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Libellé LOCALISÉ <strong>INJECTÉ</strong> de l'état « passé ». Rendu en puce quand la
+carte est passée : l'état est alors dit <strong>EN TEXTE</strong> (AD-13), jamais par
+la seule atténuation. <code>null</code> ⇒ puce absente — l'atténuation, elle,
+s'applique quand même.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -472,6 +499,42 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 
 </dd>
 
+        <dt id="pastChipKey" class="constant">
+    <span class="name "><a href="../zcrud_study/ZDefaultExamCard/pastChipKey-constant.html">pastChipKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clé de la puce « passé » (testabilité).
+  
+
+</dd>
+
+        <dt id="pastLabelKey" class="constant">
+    <span class="name "><a href="../zcrud_study/ZDefaultExamCard/pastLabelKey-constant.html">pastLabelKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clé du <strong>texte</strong> « passé » (testabilité — AD-13).
+  
+
+</dd>
+
+        <dt id="pastOverlayKey" class="constant">
+    <span class="name "><a href="../zcrud_study/ZDefaultExamCard/pastOverlayKey-constant.html">pastOverlayKey</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clé de l'enveloppe d'atténuation de la variante « passé » (testabilité).
+  
+
+</dd>
+
         <dt id="reminderChipKey" class="constant">
     <span class="name "><a href="../zcrud_study/ZDefaultExamCard/reminderChipKey-constant.html">reminderChipKey</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/foundation/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
@@ -521,7 +584,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -58,6 +58,11 @@
 <li><span class="parameter" id="param-mode"><span>required</span> <span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span>, </span></li>
 <li><span class="parameter" id="param-srsConfig"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">srsConfig</span> = <span class="default-value">const ZSrsConfig()</span>, </span></li>
 <li><span class="parameter" id="param-contentBuilder"><span class="type-annotation">ZFlashcardContentBuilder?</span> <span class="parameter-name">contentBuilder</span>, </span></li>
+<li><span class="parameter" id="param-choiceContentBuilder"><span class="type-annotation"><a href="../../zcrud_session/ZFlashcardChoiceContentBuilder.html">ZFlashcardChoiceContentBuilder</a>?</span> <span class="parameter-name">choiceContentBuilder</span>, </span></li>
+<li><span class="parameter" id="param-writtenAnswerFieldBuilder"><span class="type-annotation"><a href="../../zcrud_session/ZFlashcardWrittenAnswerFieldBuilder.html">ZFlashcardWrittenAnswerFieldBuilder</a>?</span> <span class="parameter-name">writtenAnswerFieldBuilder</span>, </span></li>
+<li><span class="parameter" id="param-initialAnswer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">initialAnswer</span>, </span></li>
+<li><span class="parameter" id="param-onAnswerChanged"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_session/ZFlashcardAnswerDraft-class.html">ZFlashcardAnswerDraft</a></span>&gt;</span>?</span> <span class="parameter-name">onAnswerChanged</span>, </span></li>
+<li><span class="parameter" id="param-isSubmitted"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">isSubmitted</span>, </span></li>
 <li><span class="parameter" id="param-evaluationPort"><span class="type-annotation">ZFlashcardAnswerEvaluationPort?</span> <span class="parameter-name">evaluationPort</span>, </span></li>
 <li><span class="parameter" id="param-allowSkipEvaluation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowSkipEvaluation</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-hintPort"><span class="type-annotation">ZFlashcardHintPort?</span> <span class="parameter-name">hintPort</span>, </span></li>
@@ -70,7 +75,32 @@
 <li><span class="parameter" id="param-correctionVisibility"><span class="type-annotation"><a href="../../zcrud_session/ZCorrectionVisibility.html">ZCorrectionVisibility</a></span> <span class="parameter-name">correctionVisibility</span> = <span class="default-value">ZCorrectionVisibility.immediate</span>, </span></li>
 <li><span class="parameter" id="param-onSubmitted"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_session/ZFlashcardSubmission-class.html">ZFlashcardSubmission</a></span>&gt;</span>?</span> <span class="parameter-name">onSubmitted</span>, </span></li>
 <li><span class="parameter" id="param-onQualitySelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">onQualitySelected</span>, </span></li>
+<li><span class="parameter" id="param-qualityLabelKeyFor"><span class="type-annotation"><a href="../../zcrud_session/ZQualityLabelKeyResolver.html">ZQualityLabelKeyResolver</a></span> <span class="parameter-name">qualityLabelKeyFor</span> = <span class="default-value">zDefaultQualityLabelKey</span>, </span></li>
+<li><span class="parameter" id="param-qualityColorKeyFor"><span class="type-annotation"><a href="../../zcrud_session/ZQualityColorKeyResolver.html">ZQualityColorKeyResolver</a>?</span> <span class="parameter-name">qualityColorKeyFor</span>, </span></li>
+<li><span class="parameter" id="param-qualityPreviewLabelFor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">qualityPreviewLabelFor</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-qualityPreviewLabelForCard"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">qualityPreviewLabelForCard</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span>, </span></li>
+<li><span class="parameter" id="param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-qualityEmphasis"><span class="type-annotation"><a href="../../zcrud_session/ZSrsQualityEmphasis-class.html">ZSrsQualityEmphasis</a></span> <span class="parameter-name">qualityEmphasis</span> = <span class="default-value">ZSrsQualityEmphasis.none</span>, </span></li>
 <li><span class="parameter" id="param-onAdvance"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onAdvance</span>, </span></li>
+<li><span class="parameter" id="param-onAdvanceWithQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">onAdvanceWithQuality</span>, </span></li>
+<li><span class="parameter" id="param-onConfirm"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span> <span class="parameter-name">onConfirm</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-confirmLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">confirmLabel</span>, </span></li>
+<li><span class="parameter" id="param-feedbackBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">feedbackBuilder</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
+<li><span class="parameter" id="param-feedback"><span class="type-annotation"><a href="../../zcrud_session/ZLearningFeedback-class.html">ZLearningFeedback</a></span> <span class="parameter-name">feedback</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-feedbackTitleFor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">feedbackTitleFor</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-explanationTitle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">explanationTitle</span>, </span></li>
+<li><span class="parameter" id="param-squareQualityButtons"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">squareQualityButtons</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-markSkippedSubmissions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">markSkippedSubmissions</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-bottomInset"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">bottomInset</span>, </span></li>
+<li><span class="parameter" id="param-choiceLayout"><span class="type-annotation">ZAnswerChoiceLayout?</span> <span class="parameter-name">choiceLayout</span>, </span></li>
+<li><span class="parameter" id="param-actionsLayout"><span class="type-annotation">ZAnswerActionsLayout?</span> <span class="parameter-name">actionsLayout</span>, </span></li>
+<li><span class="parameter" id="param-submitWidth"><span class="type-annotation">ZAnswerSubmitWidth?</span> <span class="parameter-name">submitWidth</span>, </span></li>
+<li><span class="parameter" id="param-gradingVisibility"><span class="type-annotation">ZAnswerGradingVisibility?</span> <span class="parameter-name">gradingVisibility</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -88,6 +118,11 @@
   required this.mode,
   this.srsConfig = const ZSrsConfig(),
   this.contentBuilder,
+  this.choiceContentBuilder,
+  this.writtenAnswerFieldBuilder,
+  this.initialAnswer,
+  this.onAnswerChanged,
+  this.isSubmitted,
   this.evaluationPort,
   this.allowSkipEvaluation = false,
   this.hintPort,
@@ -100,7 +135,25 @@
   this.correctionVisibility = ZCorrectionVisibility.immediate,
   this.onSubmitted,
   this.onQualitySelected,
+  this.qualityLabelKeyFor = zDefaultQualityLabelKey,
+  this.qualityColorKeyFor,
+  this.qualityPreviewLabelFor,
+  this.qualityPreviewLabelForCard,
+  this.qualityEmphasis = ZSrsQualityEmphasis.none,
   this.onAdvance,
+  this.onAdvanceWithQuality,
+  this.onConfirm,
+  this.confirmLabel,
+  this.feedbackBuilder,
+  this.feedbackTitleFor,
+  this.explanationTitle,
+  this.squareQualityButtons = false,
+  this.markSkippedSubmissions = false,
+  this.bottomInset,
+  this.choiceLayout,
+  this.actionsLayout,
+  this.submitWidth,
+  this.gradingVisibility,
   super.key,
 });</code></pre>
 </section>
@@ -130,7 +183,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

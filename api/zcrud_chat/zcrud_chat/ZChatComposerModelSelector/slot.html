@@ -62,6 +62,8 @@
 <li><span class="parameter" id="slot-param-triggerBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatModelTriggerBuilder.html">ZChatModelTriggerBuilder</a>?</span> <span class="parameter-name">triggerBuilder</span>, </span></li>
 <li><span class="parameter" id="slot-param-menuBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatModelMenuBuilder.html">ZChatModelMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span></li>
 <li><span class="parameter" id="slot-param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span></li>
+<li><span class="parameter" id="slot-param-onLockedSelect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onLockedSelect</span>, </span></li>
+<li><span class="parameter" id="slot-param-lockedMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">lockedMark</span>, </span></li>
 </ol>})
 
       
@@ -86,7 +88,10 @@ quand <code>options</code> est vide — le sélecteur est alors absent de l'arbr
   ZChatModelTriggerBuilder? triggerBuilder,
   ZChatModelMenuBuilder? menuBuilder,
   double? spacing,
-}) =&gt; (BuildContext context, ZChatComposerSlot slot) =&gt; options.isEmpty
+  ValueChanged&lt;String&gt;? onLockedSelect,
+  Widget? lockedMark,
+}) =&gt;
+    (BuildContext context, ZChatComposerSlot slot) =&gt; options.isEmpty
     ? null
     : ZChatComposerModelSelector(
         options: options,
@@ -96,6 +101,8 @@ quand <code>options</code> est vide — le sélecteur est alors absent de l'arbr
         triggerBuilder: triggerBuilder,
         menuBuilder: menuBuilder,
         spacing: spacing,
+        onLockedSelect: onLockedSelect,
+        lockedMark: lockedMark,
       );</code></pre>
 </section>
 
@@ -124,7 +131,7 @@ quand <code>options</code> est vide — le sélecteur est alors absent de l'arbr
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

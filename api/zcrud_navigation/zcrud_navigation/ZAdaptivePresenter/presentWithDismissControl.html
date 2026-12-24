@@ -123,14 +123,14 @@ intentions opposées, et elles se composent sans se contredire.</strong></p>
 <p>Conséquences <strong>mesurées</strong> de la combinaison (mode <code>sheet</code>) :</p>
 <ul>
 <li><code>allowImplicitDismiss: false</code> seul (ce que pose un <code>ZEditionChrome</code> qui
-garde l'abandon) ⇒ glissement mort, <strong>tap barrière vivant</strong> et passant
+garde l'abandon, sauf si le presenter est un <a href="../../zcrud_navigation/ZGuardedSheetDrag-class.html">ZGuardedSheetDrag</a>) ⇒
+glissement mort, <strong>tap barrière vivant</strong> et passant
 par <code>Navigator.maybePop</code>, donc par le garde d'abandon : l'utilisateur
 peut renoncer, on lui demande confirmation. C'est le comportement par
 défaut, <strong>inchangé</strong>.</li>
-<li><code>isDismissible: false</code> seul ⇒ glissement vivant (et <strong>non gardé</strong> :
-<code>BottomSheet.onClosing</code> appelle <code>Navigator.pop</code>), barrière morte. Un
-hôte qui coupe la barrière <strong>sans</strong> couper le glissement se retire la
-voie sûre en laissant la voie non gardée : combinaison déconseillée.</li>
+<li><code>isDismissible: false</code> seul ⇒ glissement vivant, barrière morte. Si le
+glissement du presenter n'est pas gardé, l'hôte se retire la voie sûre
+en laissant l'autre : combinaison déconseillée.</li>
 <li>les deux à <code>false</code> ⇒ <strong>aucune</strong> sortie implicite : ni glissement, ni
 barrière. La seule sortie est celle que le contenu offre (bouton
 « Annuler », <code>Navigator.pop</code>). C'est la voie « interdire le
@@ -207,11 +207,10 @@ Future&lt;T?&gt; presentWithDismissControl&lt;T&gt;(
         context: context,
         isScrollControlled: true,
         useSafeArea: useSafeArea,
-        &#47;&#47; La fermeture par GLISSEMENT passe par `Navigator.pop` et
-        &#47;&#47; COURT-CIRCUITE `PopScope` (donc `ZDiscardGuard`). Quand un garde
-        &#47;&#47; d&#39;abandon est armé, la voie est désactivée ; sinon `null` ⇒
-        &#47;&#47; défaut SDK, arbre INCHANGÉ (`true` est le défaut du SDK ⇒ voie
-        &#47;&#47; historique inchangée).
+        &#47;&#47; Le glissement honore `PopScope` ici (cf. `guardsSheetDrag`) :
+        &#47;&#47; `presentEdition` ne demande donc plus `false` pour protéger la
+        &#47;&#47; saisie, seulement pour interdire toute sortie implicite. `true`
+        &#47;&#47; est le défaut de `showModalBottomSheet`.
         enableDrag: allowImplicitDismiss,
         &#47;&#47; Voie ORTHOGONALE au glissement : `isDismissible` alimente
         &#47;&#47; `ModalBottomSheetRoute.barrierDismissible` (SDK). `false` ⇒ le
@@ -229,7 +228,24 @@ Future&lt;T?&gt; presentWithDismissControl&lt;T&gt;(
           maxHeight: effectiveMaxHeight,
           maxWidth: effectiveMaxWidth,
         ),
-        builder: builder,
+        &#47;&#47; `isScrollControlled: true` (ci-dessus) transfère à l&#39;appelant la
+        &#47;&#47; charge des encarts système : la feuille est posée au bas de
+        &#47;&#47; l&#39;écran ENTIER, clavier compris. Mesuré : sans cette enveloppe, le
+        &#47;&#47; champ qui prend le focus reste à sa place et se retrouve SOUS le
+        &#47;&#47; clavier, hors de portée du défilement.
+        &#47;&#47;
+        &#47;&#47; Le rembourrage est pris DANS la boîte (`constraints` inchangées) :
+        &#47;&#47; à encart nul il vaut zéro, donc ni les contraintes de la route ni
+        &#47;&#47; la géométrie rendue ne bougent. `maxHeight` — celui de l&#39;hôte
+        &#47;&#47; comme le défaut à 90 % — continue de borner la feuille ENTIÈRE,
+        &#47;&#47; réservation du clavier comprise.
+        &#47;&#47;
+        &#47;&#47; Retrancher l&#39;encart de `effectiveMaxHeight` à la place serait
+        &#47;&#47; INERTE : mesuré, une feuille plus courte reste ancrée au bas de
+        &#47;&#47; l&#39;écran, donc toujours sous le clavier. Et cumuler les deux
+        &#47;&#47; compterait l&#39;encart DEUX fois.
+        builder: (BuildContext sheetContext) =&gt;
+            ZSheetKeyboardInset(child: builder(sheetContext)),
       );
 
     case ZEditionPresentation.dialog:
@@ -281,7 +297,7 @@ Future&lt;T?&gt; presentWithDismissControl&lt;T&gt;(
 <footer>
   <span class="no-break">
     zcrud_navigation
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

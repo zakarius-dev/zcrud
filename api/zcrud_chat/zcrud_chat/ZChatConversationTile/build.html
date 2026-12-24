@@ -122,21 +122,36 @@ Widget build(BuildContext context) {
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
     children: &lt;Widget&gt;[
-      Row(
-        children: &lt;Widget&gt;[
-          Expanded(
-            child: ZChatHighlightedText(
-              text: conversation.title,
-              term: searchTerm,
-              maxLines: titleMaxLines,
-              strong: isStrongTitle?.call(conversation) ?? false,
-            ),
-          ),
-          if (time.isNotEmpty) ...&lt;Widget&gt;[
-            SizedBox(width: theme.gapM),
-            Text(time, textAlign: TextAlign.start),
-          ],
-        ],
+      LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final double cap = constraints.maxWidth.isFinite
+              ? constraints.maxWidth * 0.4
+              : double.infinity;
+          return Row(
+            children: &lt;Widget&gt;[
+              Expanded(
+                child: ZChatHighlightedText(
+                  text: conversation.title,
+                  term: searchTerm,
+                  maxLines: titleMaxLines,
+                  strong: isStrongTitle?.call(conversation) ?? false,
+                ),
+              ),
+              if (time.isNotEmpty) ...&lt;Widget&gt;[
+                SizedBox(width: theme.gapM),
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: cap),
+                  child: Text(
+                    time,
+                    textAlign: TextAlign.start,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
       ),
       if (shown.isNotEmpty) ...&lt;Widget&gt;[
         SizedBox(height: theme.gapS),
@@ -168,41 +183,60 @@ Widget build(BuildContext context) {
     label: _semanticLabel(context, time, shown),
     excludeSemantics: true,
     onTap: onTap == null ? null : () =&gt; onTap!(conversation),
-    onLongPress: onLongPress == null ? null : () =&gt; onLongPress!(conversation),
+    onLongPress: onLongPress == null
+        ? null
+        : () =&gt; onLongPress!(conversation),
     child: body,
   );
 
-  final Widget row = Row(
-    children: &lt;Widget&gt;[
-      ExcludeSemantics(child: _leading(context, theme)),
-      SizedBox(width: theme.gapM),
-      Expanded(child: announced),
-      if (trailing != null) ...&lt;Widget&gt;[
-        SizedBox(width: theme.gapM),
-        trailing!,
-      ],
-      for (final ZChatConversationAction a in visibleActions)
-        _ZActionButton(
-          key: ValueKey&lt;String&gt;(&#39;zchat.action#${a.labelKey}&#39;),
-          action: a,
-          conversation: conversation,
-        ),
-    ],
-  );
+  return LayoutBuilder(
+    builder: (BuildContext context, BoxConstraints constraints) {
+      final bool collapseActions =
+          constraints.maxWidth &lt; kZChatConversationActionsInlineMinWidth &amp;&amp;
+          visibleActions.isNotEmpty;
+      final Widget row = Row(
+        children: &lt;Widget&gt;[
+          ExcludeSemantics(child: _leading(context, theme)),
+          SizedBox(width: theme.gapM),
+          Expanded(child: announced),
+          if (trailing != null) ...&lt;Widget&gt;[
+            SizedBox(width: theme.gapM),
+            trailing!,
+          ],
+          if (collapseActions)
+            _ZActionMenu(
+              actions: visibleActions,
+              conversation: conversation,
+              glyph: actionsGlyph,
+              menuBuilder: actionsMenuBuilder,
+            )
+          else
+            for (final ZChatConversationAction a in visibleActions)
+              _ZActionButton(
+                key: ValueKey&lt;String&gt;(&#39;zchat.action#${a.labelKey}&#39;),
+                action: a,
+                conversation: conversation,
+              ),
+        ],
+      );
 
-  return GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onTap: onTap == null ? null : () =&gt; onTap!(conversation),
-    onLongPress: onLongPress == null ? null : () =&gt; onLongPress!(conversation),
-    child: ConstrainedBox(
-      constraints: BoxConstraints(minHeight: effectiveMinHeight),
-      child: Padding(
-        padding:
-            padding ??
-            EdgeInsetsDirectional.symmetric(horizontal: theme.gapM),
-        child: row,
-      ),
-    ),
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap == null ? null : () =&gt; onTap!(conversation),
+        onLongPress: onLongPress == null
+            ? null
+            : () =&gt; onLongPress!(conversation),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: effectiveMinHeight),
+          child: Padding(
+            padding:
+                padding ??
+                EdgeInsetsDirectional.symmetric(horizontal: theme.gapM),
+            child: row,
+          ),
+        ),
+      );
+    },
   );
 }</code></pre>
 </section>
@@ -232,7 +266,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

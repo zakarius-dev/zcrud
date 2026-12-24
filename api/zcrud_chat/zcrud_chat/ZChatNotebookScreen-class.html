@@ -89,7 +89,7 @@ résolveurs, confirmation) et un écran fonctionnel.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatNotebookScreen.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/ZChatNotebookScreen.html">ZChatNotebookScreen</a></span><span class="signature">({<span class="parameter" id="param-streamPort"><span>required</span> <span class="type-annotation">ZChatStreamPort</span> <span class="parameter-name">streamPort</span>, </span><span class="parameter" id="param-transcript"><span>required</span> <span class="type-annotation">ZChatTranscriptPort</span> <span class="parameter-name">transcript</span>, </span><span class="parameter" id="param-conversationId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">conversationId</span>, </span><span class="parameter" id="param-cursorColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">cursorColor</span>, </span><span class="parameter" id="param-registry"><span class="type-annotation">ZChatArtifactRegistry?</span> <span class="parameter-name">registry</span>, </span><span class="parameter" id="param-generationPort"><span class="type-annotation">ZChatArtifactGenerationPort?</span> <span class="parameter-name">generationPort</span>, </span><span class="parameter" id="param-store"><span class="type-annotation">ZChatArtifactStorePort?</span> <span class="parameter-name">store</span>, </span><span class="parameter" id="param-statePort"><span class="type-annotation">ZChatArtifactStatePort?</span> <span class="parameter-name">statePort</span>, </span><span class="parameter" id="param-actionExecutor"><span class="type-annotation">ZChatActionExecutor</span> <span class="parameter-name">actionExecutor</span> = <span class="default-value">const ZChatUnsupportedActionExecutor()</span>, </span><span class="parameter" id="param-confirm"><span class="type-annotation"><a href="../zcrud_chat/ZChatConfirm.html">ZChatConfirm</a></span> <span class="parameter-name">confirm</span> = <span class="default-value">zChatConfirmWithoutDialog</span>, </span><span class="parameter" id="param-confirmArtifactVerb"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactVerbConfirm.html">ZChatArtifactVerbConfirm</a></span> <span class="parameter-name">confirmArtifactVerb</span> = <span class="default-value">zChatConfirmArtifactWithoutDialog</span>, </span><span class="parameter" id="param-newRequestId"><span class="type-annotation"><a href="../zcrud_chat/ZChatRequestIdFactory.html">ZChatRequestIdFactory</a>?</span> <span class="parameter-name">newRequestId</span>, </span><span class="parameter" id="param-buildRequest"><span class="type-annotation"><a href="../zcrud_chat/ZChatRequestBuilder.html">ZChatRequestBuilder</a>?</span> <span class="parameter-name">buildRequest</span>, </span><span class="parameter" id="param-decorateRequest"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactRequestDecorator.html">ZChatArtifactRequestDecorator</a>?</span> <span class="parameter-name">decorateRequest</span>, </span><span class="parameter" id="param-lifecycle"><span class="type-annotation">ZChatConversationLifecyclePort?</span> <span class="parameter-name">lifecycle</span>, </span><span class="parameter" id="param-liveLabels"><span class="type-annotation"><a href="../zcrud_chat/ZChatLiveLabels-class.html">ZChatLiveLabels</a></span> <span class="parameter-name">liveLabels</span> = <span class="default-value">ZChatLiveLabels.none</span>, </span><span class="parameter" id="param-maxResumeAttempts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxResumeAttempts</span> = <span class="default-value">2</span>, </span><span class="parameter" id="param-readOnly"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">readOnly</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-resolvers"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactResolvers-class.html">ZChatArtifactResolvers</a></span> <span class="parameter-name">resolvers</span> = <span class="default-value">ZChatArtifactResolvers.none</span>, </span><span class="parameter" id="param-actionsBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">actionsBuilder</span>, </span><span class="parameter" id="param-skin"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookSkin-class.html">ZChatNotebookSkin</a>?</span> <span class="parameter-name">skin</span>, </span><span class="parameter" id="param-artifactMenuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">artifactMenuBuilder</span>, </span><span class="parameter" id="param-artifactMenuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">artifactMenuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span>, </span><span class="parameter" id="param-artifactSpacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">artifactSpacing</span>, </span><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-settings"><span class="type-annotation"><a href="../zcrud_chat/ZChatSettingsController-class.html">ZChatSettingsController</a>?</span> <span class="parameter-name">settings</span>, </span><span class="parameter" id="param-composerBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookComposerBuilder.html">ZChatNotebookComposerBuilder</a>?</span> <span class="parameter-name">composerBuilder</span>, </span><span class="parameter" id="param-composerChrome"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerChrome-class.html">ZChatComposerChrome</a>?</span> <span class="parameter-name">composerChrome</span>, </span><span class="parameter" id="param-composerBackgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerBackgroundColor</span>, </span><span class="parameter" id="param-composerBorderColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerBorderColor</span>, </span><span class="parameter" id="param-composerActiveAccent"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerActiveAccent</span>, </span><span class="parameter" id="param-composerFocusNode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/FocusNode-class.html">FocusNode</a>?</span> <span class="parameter-name">composerFocusNode</span>, </span><span class="parameter" id="param-hints"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">hints</span> = <span class="default-value">const &lt;String&gt;[]</span>, </span><span class="parameter" id="param-submitPolicy"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerSubmitPolicy-class.html">ZChatComposerSubmitPolicy</a></span> <span class="parameter-name">submitPolicy</span> = <span class="default-value">ZChatComposerSubmitPolicy.standard</span>, </span><span class="parameter" id="param-pickers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatComposerPickerAction-class.html">ZChatComposerPickerAction</a></span>&gt;</span></span> <span class="parameter-name">pickers</span> = <span class="default-value">const &lt;ZChatComposerPickerAction&gt;[]</span>, </span><span class="parameter" id="param-modelOptions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">modelOptions</span> = <span class="default-value">const &lt;ZChatModelOption&gt;[]</span>, </span><span class="parameter" id="param-modelActiveId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">modelActiveId</span>, </span><span class="parameter" id="param-onSelectModel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onSelectModel</span>, </span><span class="parameter" id="param-modelSelectionMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">modelSelectionMark</span>, </span><span class="parameter" id="param-routeSession"><span class="type-annotation"><a href="../zcrud_chat/ZChatRouteSession-class.html">ZChatRouteSession</a>?</span> <span class="parameter-name">routeSession</span>, </span><span class="parameter" id="param-routerOptions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">routerOptions</span> = <span class="default-value">const &lt;ZChatModelOption&gt;[]</span>, </span><span class="parameter" id="param-modelLabelOf"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelLabelResolver.html">ZChatModelLabelResolver</a>?</span> <span class="parameter-name">modelLabelOf</span>, </span><span class="parameter" id="param-taskLabelKeyOf"><span class="type-annotation"><a href="../zcrud_chat/ZChatTaskLabelKeyResolver.html">ZChatTaskLabelKeyResolver</a>?</span> <span class="parameter-name">taskLabelKeyOf</span>, </span><span class="parameter" id="param-routeSectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">routeSectionId</span>, </span><span class="parameter" id="param-toolCatalog"><span class="type-annotation">ZChatToolCatalog?</span> <span class="parameter-name">toolCatalog</span>, </span><span class="parameter" id="param-toolReasonOf"><span class="type-annotation"><a href="../zcrud_chat/ZChatToolTokenResolver.html">ZChatToolTokenResolver</a>?</span> <span class="parameter-name">toolReasonOf</span>, </span><span class="parameter" id="param-onToolCommand"><span class="type-annotation">void</span> <span class="parameter-name">onToolCommand</span>(<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">key</span></span>)?, </span><span class="parameter" id="param-corpusCatalog"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatCorpusOption-class.html">ZChatCorpusOption</a></span>&gt;</span></span> <span class="parameter-name">corpusCatalog</span> = <span class="default-value">const &lt;ZChatCorpusOption&gt;[]</span>, </span><span class="parameter" id="param-presetCatalog"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatSettingsPreset-class.html">ZChatSettingsPreset</a></span>&gt;</span></span> <span class="parameter-name">presetCatalog</span> = <span class="default-value">const &lt;ZChatSettingsPreset&gt;[]</span>, </span><span class="parameter" id="param-capabilityCatalog"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatSettingsHostOption-class.html">ZChatSettingsHostOption</a></span>&gt;</span></span> <span class="parameter-name">capabilityCatalog</span> = <span class="default-value">const &lt;ZChatSettingsHostOption&gt;[]</span>, </span><span class="parameter" id="param-presentTools"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookSheetPresenter.html">ZChatNotebookSheetPresenter</a>?</span> <span class="parameter-name">presentTools</span>, </span><span class="parameter" id="param-onCloseTools"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onCloseTools</span>, </span><span class="parameter" id="param-toolsSheetBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookToolsSheetBuilder.html">ZChatNotebookToolsSheetBuilder</a>?</span> <span class="parameter-name">toolsSheetBuilder</span>, </span><span class="parameter" id="param-failureBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookFailureBuilder.html">ZChatNotebookFailureBuilder</a>?</span> <span class="parameter-name">failureBuilder</span>, </span><span class="parameter" id="param-artifactFailureBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookArtifactFailureBuilder.html">ZChatNotebookArtifactFailureBuilder</a>?</span> <span class="parameter-name">artifactFailureBuilder</span>, </span><span class="parameter" id="param-headerBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookSlotBuilder.html">ZChatNotebookSlotBuilder</a>?</span> <span class="parameter-name">headerBuilder</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/ZChatNotebookScreen.html">ZChatNotebookScreen</a></span><span class="signature">({<span class="parameter" id="param-streamPort"><span class="type-annotation">ZChatStreamPort?</span> <span class="parameter-name">streamPort</span>, </span><span class="parameter" id="param-controller"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookController-class.html">ZChatNotebookController</a>?</span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-transcript"><span class="type-annotation">ZChatTranscriptPort?</span> <span class="parameter-name">transcript</span>, </span><span class="parameter" id="param-conversationId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">conversationId</span>, </span><span class="parameter" id="param-cursorColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">cursorColor</span>, </span><span class="parameter" id="param-registry"><span class="type-annotation">ZChatArtifactRegistry?</span> <span class="parameter-name">registry</span>, </span><span class="parameter" id="param-generationPort"><span class="type-annotation">ZChatArtifactGenerationPort?</span> <span class="parameter-name">generationPort</span>, </span><span class="parameter" id="param-store"><span class="type-annotation">ZChatArtifactStorePort?</span> <span class="parameter-name">store</span>, </span><span class="parameter" id="param-statePort"><span class="type-annotation">ZChatArtifactStatePort?</span> <span class="parameter-name">statePort</span>, </span><span class="parameter" id="param-actionExecutor"><span class="type-annotation">ZChatActionExecutor</span> <span class="parameter-name">actionExecutor</span> = <span class="default-value">const ZChatUnsupportedActionExecutor()</span>, </span><span class="parameter" id="param-confirm"><span class="type-annotation"><a href="../zcrud_chat/ZChatConfirm.html">ZChatConfirm</a></span> <span class="parameter-name">confirm</span> = <span class="default-value">zChatConfirmWithoutDialog</span>, </span><span class="parameter" id="param-confirmArtifactVerb"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactVerbConfirm.html">ZChatArtifactVerbConfirm</a></span> <span class="parameter-name">confirmArtifactVerb</span> = <span class="default-value">zChatConfirmArtifactWithoutDialog</span>, </span><span class="parameter" id="param-newRequestId"><span class="type-annotation"><a href="../zcrud_chat/ZChatRequestIdFactory.html">ZChatRequestIdFactory</a>?</span> <span class="parameter-name">newRequestId</span>, </span><span class="parameter" id="param-buildRequest"><span class="type-annotation"><a href="../zcrud_chat/ZChatRequestBuilder.html">ZChatRequestBuilder</a>?</span> <span class="parameter-name">buildRequest</span>, </span><span class="parameter" id="param-decorateRequest"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactRequestDecorator.html">ZChatArtifactRequestDecorator</a>?</span> <span class="parameter-name">decorateRequest</span>, </span><span class="parameter" id="param-lifecycle"><span class="type-annotation">ZChatConversationLifecyclePort?</span> <span class="parameter-name">lifecycle</span>, </span><span class="parameter" id="param-liveLabels"><span class="type-annotation"><a href="../zcrud_chat/ZChatLiveLabels-class.html">ZChatLiveLabels</a></span> <span class="parameter-name">liveLabels</span> = <span class="default-value">ZChatLiveLabels.none</span>, </span><span class="parameter" id="param-maxResumeAttempts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxResumeAttempts</span> = <span class="default-value">2</span>, </span><span class="parameter" id="param-readOnly"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">readOnly</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-resolvers"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactResolvers-class.html">ZChatArtifactResolvers</a></span> <span class="parameter-name">resolvers</span> = <span class="default-value">ZChatArtifactResolvers.none</span>, </span><span class="parameter" id="param-actionsBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">actionsBuilder</span>, </span><span class="parameter" id="param-skin"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookSkin-class.html">ZChatNotebookSkin</a>?</span> <span class="parameter-name">skin</span>, </span><span class="parameter" id="param-artifactMenuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">artifactMenuBuilder</span>, </span><span class="parameter" id="param-artifactMenuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">artifactMenuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span>, </span><span class="parameter" id="param-artifactMenuAnchor"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span> <span class="parameter-name">artifactMenuAnchor</span> = <span class="default-value">ZChatArtifactMenuAnchor.adaptive</span>, </span><span class="parameter" id="param-artifactSpacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">artifactSpacing</span>, </span><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-settings"><span class="type-annotation"><a href="../zcrud_chat/ZChatSettingsController-class.html">ZChatSettingsController</a>?</span> <span class="parameter-name">settings</span>, </span><span class="parameter" id="param-composerBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookComposerBuilder.html">ZChatNotebookComposerBuilder</a>?</span> <span class="parameter-name">composerBuilder</span>, </span><span class="parameter" id="param-composerSlots"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerSlots-class.html">ZChatComposerSlots</a>?</span> <span class="parameter-name">composerSlots</span>, </span><span class="parameter" id="param-composerChrome"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerChrome-class.html">ZChatComposerChrome</a>?</span> <span class="parameter-name">composerChrome</span>, </span><span class="parameter" id="param-composerBackgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerBackgroundColor</span>, </span><span class="parameter" id="param-composerBorderColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerBorderColor</span>, </span><span class="parameter" id="param-composerActiveAccent"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerActiveAccent</span>, </span><span class="parameter" id="param-composerFocusNode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/FocusNode-class.html">FocusNode</a>?</span> <span class="parameter-name">composerFocusNode</span>, </span><span class="parameter" id="param-hints"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">hints</span> = <span class="default-value">const &lt;String&gt;[]</span>, </span><span class="parameter" id="param-submitPolicy"><span class="type-annotation"><a href="../zcrud_chat/ZChatComposerSubmitPolicy-class.html">ZChatComposerSubmitPolicy</a></span> <span class="parameter-name">submitPolicy</span> = <span class="default-value">ZChatComposerSubmitPolicy.standard</span>, </span><span class="parameter" id="param-pickers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatComposerPickerAction-class.html">ZChatComposerPickerAction</a></span>&gt;</span></span> <span class="parameter-name">pickers</span> = <span class="default-value">const &lt;ZChatComposerPickerAction&gt;[]</span>, </span><span class="parameter" id="param-modelOptions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">modelOptions</span> = <span class="default-value">const &lt;ZChatModelOption&gt;[]</span>, </span><span class="parameter" id="param-modelActiveId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">modelActiveId</span>, </span><span class="parameter" id="param-onSelectModel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onSelectModel</span>, </span><span class="parameter" id="param-modelSelectionMark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">modelSelectionMark</span>, </span><span class="parameter" id="param-routeSession"><span class="type-annotation"><a href="../zcrud_chat/ZChatRouteSession-class.html">ZChatRouteSession</a>?</span> <span class="parameter-name">routeSession</span>, </span><span class="parameter" id="param-routerOptions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatModelOption-class.html">ZChatModelOption</a></span>&gt;</span></span> <span class="parameter-name">routerOptions</span> = <span class="default-value">const &lt;ZChatModelOption&gt;[]</span>, </span><span class="parameter" id="param-modelLabelOf"><span class="type-annotation"><a href="../zcrud_chat/ZChatModelLabelResolver.html">ZChatModelLabelResolver</a>?</span> <span class="parameter-name">modelLabelOf</span>, </span><span class="parameter" id="param-taskLabelKeyOf"><span class="type-annotation"><a href="../zcrud_chat/ZChatTaskLabelKeyResolver.html">ZChatTaskLabelKeyResolver</a>?</span> <span class="parameter-name">taskLabelKeyOf</span>, </span><span class="parameter" id="param-routeSectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">routeSectionId</span>, </span><span class="parameter" id="param-toolCatalog"><span class="type-annotation">ZChatToolCatalog?</span> <span class="parameter-name">toolCatalog</span>, </span><span class="parameter" id="param-toolReasonOf"><span class="type-annotation"><a href="../zcrud_chat/ZChatToolTokenResolver.html">ZChatToolTokenResolver</a>?</span> <span class="parameter-name">toolReasonOf</span>, </span><span class="parameter" id="param-onToolCommand"><span class="type-annotation">void</span> <span class="parameter-name">onToolCommand</span>(<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">key</span></span>)?, </span><span class="parameter" id="param-corpusCatalog"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatCorpusOption-class.html">ZChatCorpusOption</a></span>&gt;</span></span> <span class="parameter-name">corpusCatalog</span> = <span class="default-value">const &lt;ZChatCorpusOption&gt;[]</span>, </span><span class="parameter" id="param-presetCatalog"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatSettingsPreset-class.html">ZChatSettingsPreset</a></span>&gt;</span></span> <span class="parameter-name">presetCatalog</span> = <span class="default-value">const &lt;ZChatSettingsPreset&gt;[]</span>, </span><span class="parameter" id="param-capabilityCatalog"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatSettingsHostOption-class.html">ZChatSettingsHostOption</a></span>&gt;</span></span> <span class="parameter-name">capabilityCatalog</span> = <span class="default-value">const &lt;ZChatSettingsHostOption&gt;[]</span>, </span><span class="parameter" id="param-presentTools"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookSheetPresenter.html">ZChatNotebookSheetPresenter</a>?</span> <span class="parameter-name">presentTools</span>, </span><span class="parameter" id="param-onCloseTools"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onCloseTools</span>, </span><span class="parameter" id="param-toolsSheetBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookToolsSheetBuilder.html">ZChatNotebookToolsSheetBuilder</a>?</span> <span class="parameter-name">toolsSheetBuilder</span>, </span><span class="parameter" id="param-failureBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookFailureBuilder.html">ZChatNotebookFailureBuilder</a>?</span> <span class="parameter-name">failureBuilder</span>, </span><span class="parameter" id="param-artifactFailureBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookArtifactFailureBuilder.html">ZChatNotebookArtifactFailureBuilder</a>?</span> <span class="parameter-name">artifactFailureBuilder</span>, </span><span class="parameter" id="param-headerBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatNotebookSlotBuilder.html">ZChatNotebookSlotBuilder</a>?</span> <span class="parameter-name">headerBuilder</span>, </span><span class="parameter" id="param-thinkingBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">thinkingBuilder</span>, </span><span class="parameter" id="param-onCitationTap"><span class="type-annotation"><a href="../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a>?</span> <span class="parameter-name">onCitationTap</span>, </span><span class="parameter" id="param-sourcesPort"><span class="type-annotation">ZNotebookSourcesPort?</span> <span class="parameter-name">sourcesPort</span>, </span><span class="parameter" id="param-onAttachSource"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span> <span class="parameter-name">onAttachSource</span>()?, </span><span class="parameter" id="param-artifactScopeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">artifactScopeId</span>, </span><span class="parameter" id="param-transformPalette"><span class="type-annotation">ZTransformPalette?</span> <span class="parameter-name">transformPalette</span>, </span><span class="parameter" id="param-onLockedTransform"><span class="type-annotation">void</span> <span class="parameter-name">onLockedTransform</span>(<span class="parameter" id="param-entry"><span class="type-annotation">ZTransformPaletteEntry</span> <span class="parameter-name">entry</span></span>)?, </span><span class="parameter" id="param-accessLevel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">accessLevel</span>, </span><span class="parameter" id="param-exportPort"><span class="type-annotation"><a href="../zcrud_chat/ZChatExportPort-class.html">ZChatExportPort</a>?</span> <span class="parameter-name">exportPort</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit l'écran.
@@ -103,6 +103,18 @@ résolveurs, confirmation) et un écran fonctionnel.</p>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="accessLevel" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/accessLevel.html">accessLevel</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Niveau d'accès courant, transmis à la palette.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="actionExecutor" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/actionExecutor.html">actionExecutor</a></span>
   <span class="signature">&#8594; ZChatActionExecutor</span>
@@ -143,6 +155,19 @@ présentés.
 
 </dd>
 
+        <dt id="artifactMenuAnchor" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/artifactMenuAnchor.html">artifactMenuAnchor</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span>
+  
+
+</dt>
+<dd>
+  Où chaque menu d'artefact s'ouvre relativement à son glyphe — adaptatif
+par défaut (cf. <a href="../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="artifactMenuBuilder" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/artifactMenuBuilder.html">artifactMenuBuilder</a></span>
   <span class="signature">&#8594; <a href="../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span>
@@ -163,6 +188,19 @@ présentés.
 </dt>
 <dd>
   Colonnes de la grille de menu par défaut.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="artifactScopeId" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/artifactScopeId.html">artifactScopeId</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Conteneur des artefacts qui ne sont pas rattachés à un message.
+<code>null</code> : pas de barre de portée.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -290,6 +328,21 @@ conversation composée). Ignoré en lecture seule.
 
 </dd>
 
+        <dt id="composerSlots" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/composerSlots.html">composerSlots</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatComposerSlots-class.html">ZChatComposerSlots</a>?</span>
+  
+
+</dt>
+<dd>
+  Habille le composer par défaut <strong>pièce par pièce</strong>, sans remonter de
+composer : chaque créneau renseigné remplace la pièce correspondante,
+tout le reste du câblage de l'écran (réglages, déclencheur d'outils et
+son badge, sélecteur de routeur, chrome) est <strong>conservé</strong>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="confirm" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/confirm.html">confirm</a></span>
   <span class="signature">&#8594; <a href="../zcrud_chat/ZChatConfirm.html">ZChatConfirm</a></span>
@@ -313,6 +366,19 @@ verbe destructeur : brancher le dialogue de l'application.
   Confirmation des verbes d'artefact destructeurs. Le défaut <strong>refuse</strong> :
 brancher le dialogue de l'application, dont le message se choisit par
 <code>ZChatArtifactVerbAction.confirmToken</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="controller" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/controller.html">controller</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatNotebookController-class.html">ZChatNotebookController</a>?</span>
+  
+
+</dt>
+<dd>
+  Contrôleur déjà possédé par l'hôte. <code>null</code> : l'écran le crée et le
+libère.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -362,6 +428,18 @@ brancher le dialogue de l'application, dont le message se choisit par
 </dt>
 <dd>
   Ajustement de la requête de génération d'un artefact.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="exportPort" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/exportPort.html">exportPort</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatExportPort-class.html">ZChatExportPort</a>?</span>
+  
+
+</dt>
+<dd>
+  Export PDF du fil. <code>null</code> : pas de geste d'export.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -542,6 +620,30 @@ Sans résolveur, aucune entrée de repli n'est projetée.
 
 </dd>
 
+        <dt id="onAttachSource" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/onAttachSource.html">onAttachSource</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span> Function<span class="signature">()</span>?</span>
+  
+
+</dt>
+<dd>
+  Sélecteur de rattachement. <code>null</code> : le panneau ne propose pas l'ajout.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onCitationTap" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/onCitationTap.html">onCitationTap</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a>?</span>
+  
+
+</dt>
+<dd>
+  Renvoi <code>[n]</code> activé.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="onCloseTools" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/onCloseTools.html">onCloseTools</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span>
@@ -551,6 +653,18 @@ Sans résolveur, aucune entrée de repli n'est projetée.
 <dd>
   Geste de fermeture de la feuille par défaut — c'est l'hôte qui possède
 le conteneur. <code>null</code> signifie aucun en-tête de fermeture.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onLockedTransform" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/onLockedTransform.html">onLockedTransform</a></span>
+  <span class="signature">&#8594; void Function<span class="signature">(<span class="parameter" id="param-entry"><span class="type-annotation">ZTransformPaletteEntry</span> <span class="parameter-name">entry</span></span>)</span>?</span>
+  
+
+</dt>
+<dd>
+  Geste d'une entrée de palette verrouillée. <code>null</code> : aucun effet.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -758,6 +872,18 @@ en possède un, créé et libéré avec lui.
 
 </dd>
 
+        <dt id="sourcesPort" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/sourcesPort.html">sourcesPort</a></span>
+  <span class="signature">&#8594; ZNotebookSourcesPort?</span>
+  
+
+</dt>
+<dd>
+  Sources du notebook. <code>null</code> : pas de panneau.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="statePort" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/statePort.html">statePort</a></span>
   <span class="signature">&#8594; ZChatArtifactStatePort?</span>
@@ -784,12 +910,12 @@ en possède un, créé et libéré avec lui.
 
         <dt id="streamPort" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/streamPort.html">streamPort</a></span>
-  <span class="signature">&#8594; ZChatStreamPort</span>
+  <span class="signature">&#8594; ZChatStreamPort?</span>
   
 
 </dt>
 <dd>
-  Génération des réponses.
+  Génération des réponses. Ignorée lorsque <a href="../zcrud_chat/ZChatNotebookScreen/controller.html">controller</a> est fourni.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -815,6 +941,18 @@ en possède un, créé et libéré avec lui.
 <dd>
   Clé de libellé d'une tâche routée. <code>null</code> ⇒ tâche absente de la
 feuille. Sans résolveur, aucune entrée de repli n'est projetée.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="thinkingBuilder" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/thinkingBuilder.html">thinkingBuilder</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span>
+  
+
+</dt>
+<dd>
+  Créneau de réflexion relayé à la vue.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -861,12 +999,24 @@ projetées du catalogue d'outils).
 
         <dt id="transcript" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/transcript.html">transcript</a></span>
-  <span class="signature">&#8594; ZChatTranscriptPort</span>
+  <span class="signature">&#8594; ZChatTranscriptPort?</span>
   
 
 </dt>
 <dd>
-  Lecture et écriture du fil.
+  Lecture et écriture du fil. Ignorée lorsque <a href="../zcrud_chat/ZChatNotebookScreen/controller.html">controller</a> est fourni.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="transformPalette" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatNotebookScreen/transformPalette.html">transformPalette</a></span>
+  <span class="signature">&#8594; ZTransformPalette?</span>
+  
+
+</dt>
+<dd>
+  Transformations offertes pour <a href="../zcrud_chat/ZChatNotebookScreen/artifactScopeId.html">artifactScopeId</a>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -1062,7 +1212,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

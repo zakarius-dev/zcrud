@@ -55,22 +55,39 @@
     <section class="multi-line-signature">
       
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-<span class="name ">boxNameFor</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="boxNameFor-param-kind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span></span></li>
-</ol>)
+<span class="name ">boxNameFor</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="boxNameFor-param-kind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span>, {</span></li>
+<li><span class="parameter" id="boxNameFor-param-scope"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">scope</span>, </span></li>
+</ol>})
 
       
 
     </section>
     
 <section class="desc markdown">
-  <p>Nom de box <strong>dérivé du <code>kind</code></strong> (une box par entité/kind).</p>
+  <p>Nom de box dérivé du <code>kind</code>.</p>
+<p><code>scope</code> nul ou vide conserve <code>zcrud_$kind</code>. Un scope déjà composé de
+minuscules, chiffres, <code>_</code>, <code>-</code> et <code>~</code>, et qui ne commence pas par <code>zenc</code>,
+ouvre <code>zcrud_${kind}__$scope</code>. Tout autre scope (majuscules, séparateurs
+de chemin) est encodé en hexadécimal préfixé <code>zenc</code> : Hive met les noms
+de box en minuscules, et un nom doit rester un nom de fichier. Deux
+scopes qui ne diffèrent que par la casse n'ouvrent donc pas la même box.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">static String boxNameFor(String kind) =&gt; &#39;zcrud_$kind&#39;;</code></pre>
+  <pre class="language-dart"><code class="language-dart">static String boxNameFor(String kind, {String? scope}) {
+  if (scope == null || scope.isEmpty) return &#39;zcrud_$kind&#39;;
+  if (_scopePassthrough.hasMatch(scope) &amp;&amp; !scope.startsWith(&#39;zenc&#39;)) {
+    return &#39;zcrud_${kind}__$scope&#39;;
+  }
+  final StringBuffer hex = StringBuffer();
+  for (final int byte in utf8.encode(scope)) {
+    hex.write(byte.toRadixString(16).padLeft(2, &#39;0&#39;));
+  }
+  return &#39;zcrud_${kind}__zenc$hex&#39;;
+}</code></pre>
 </section>
 
 
@@ -98,7 +115,7 @@
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

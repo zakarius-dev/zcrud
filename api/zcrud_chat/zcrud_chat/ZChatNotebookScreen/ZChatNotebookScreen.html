@@ -54,8 +54,9 @@
 
     <section class="multi-line-signature">
       const
-      <span class="name ">ZChatNotebookScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-streamPort"><span>required</span> <span class="type-annotation">ZChatStreamPort</span> <span class="parameter-name">streamPort</span>, </span></li>
-<li><span class="parameter" id="param-transcript"><span>required</span> <span class="type-annotation">ZChatTranscriptPort</span> <span class="parameter-name">transcript</span>, </span></li>
+      <span class="name ">ZChatNotebookScreen</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-streamPort"><span class="type-annotation">ZChatStreamPort?</span> <span class="parameter-name">streamPort</span>, </span></li>
+<li><span class="parameter" id="param-controller"><span class="type-annotation"><a href="../../zcrud_chat/ZChatNotebookController-class.html">ZChatNotebookController</a>?</span> <span class="parameter-name">controller</span>, </span></li>
+<li><span class="parameter" id="param-transcript"><span class="type-annotation">ZChatTranscriptPort?</span> <span class="parameter-name">transcript</span>, </span></li>
 <li><span class="parameter" id="param-conversationId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">conversationId</span>, </span></li>
 <li><span class="parameter" id="param-cursorColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">cursorColor</span>, </span></li>
 <li><span class="parameter" id="param-registry"><span class="type-annotation">ZChatArtifactRegistry?</span> <span class="parameter-name">registry</span>, </span></li>
@@ -77,12 +78,14 @@
 <li><span class="parameter" id="param-skin"><span class="type-annotation"><a href="../../zcrud_chat/ZChatNotebookSkin-class.html">ZChatNotebookSkin</a>?</span> <span class="parameter-name">skin</span>, </span></li>
 <li><span class="parameter" id="param-artifactMenuBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">artifactMenuBuilder</span>, </span></li>
 <li><span class="parameter" id="param-artifactMenuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">artifactMenuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span>, </span></li>
+<li><span class="parameter" id="param-artifactMenuAnchor"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span> <span class="parameter-name">artifactMenuAnchor</span> = <span class="default-value">ZChatArtifactMenuAnchor.adaptive</span>, </span></li>
 <li><span class="parameter" id="param-artifactSpacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">artifactSpacing</span>, </span></li>
 <li><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span></li>
 <li><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span></li>
 <li><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-settings"><span class="type-annotation"><a href="../../zcrud_chat/ZChatSettingsController-class.html">ZChatSettingsController</a>?</span> <span class="parameter-name">settings</span>, </span></li>
 <li><span class="parameter" id="param-composerBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatNotebookComposerBuilder.html">ZChatNotebookComposerBuilder</a>?</span> <span class="parameter-name">composerBuilder</span>, </span></li>
+<li><span class="parameter" id="param-composerSlots"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlots-class.html">ZChatComposerSlots</a>?</span> <span class="parameter-name">composerSlots</span>, </span></li>
 <li><span class="parameter" id="param-composerChrome"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerChrome-class.html">ZChatComposerChrome</a>?</span> <span class="parameter-name">composerChrome</span>, </span></li>
 <li><span class="parameter" id="param-composerBackgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerBackgroundColor</span>, </span></li>
 <li><span class="parameter" id="param-composerBorderColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">composerBorderColor</span>, </span></li>
@@ -113,6 +116,16 @@
 <li><span class="parameter" id="param-failureBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatNotebookFailureBuilder.html">ZChatNotebookFailureBuilder</a>?</span> <span class="parameter-name">failureBuilder</span>, </span></li>
 <li><span class="parameter" id="param-artifactFailureBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatNotebookArtifactFailureBuilder.html">ZChatNotebookArtifactFailureBuilder</a>?</span> <span class="parameter-name">artifactFailureBuilder</span>, </span></li>
 <li><span class="parameter" id="param-headerBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatNotebookSlotBuilder.html">ZChatNotebookSlotBuilder</a>?</span> <span class="parameter-name">headerBuilder</span>, </span></li>
+<li><span class="parameter" id="param-thinkingBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">thinkingBuilder</span>, </span></li>
+<li><span class="parameter" id="param-onCitationTap"><span class="type-annotation"><a href="../../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a>?</span> <span class="parameter-name">onCitationTap</span>, </span></li>
+<li><span class="parameter" id="param-sourcesPort"><span class="type-annotation">ZNotebookSourcesPort?</span> <span class="parameter-name">sourcesPort</span>, </span></li>
+<li><span class="parameter" id="param-onAttachSource"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span> <span class="parameter-name">onAttachSource</span>()?, </span></li>
+<li><span class="parameter" id="param-artifactScopeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">artifactScopeId</span>, </span></li>
+<li><span class="parameter" id="param-transformPalette"><span class="type-annotation">ZTransformPalette?</span> <span class="parameter-name">transformPalette</span>, </span></li>
+<li><span class="parameter" id="param-onLockedTransform"><span class="type-annotation">void</span> <span class="parameter-name">onLockedTransform</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-entry"><span class="type-annotation">ZTransformPaletteEntry</span> <span class="parameter-name">entry</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-accessLevel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">accessLevel</span>, </span></li>
+<li><span class="parameter" id="param-exportPort"><span class="type-annotation"><a href="../../zcrud_chat/ZChatExportPort-class.html">ZChatExportPort</a>?</span> <span class="parameter-name">exportPort</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -134,8 +147,9 @@ chaque mise à jour.</p>
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">const ZChatNotebookScreen({
-  required this.streamPort,
-  required this.transcript,
+  this.streamPort,
+  this.controller,
+  this.transcript,
   required this.conversationId,
   required this.cursorColor,
   this.registry,
@@ -157,12 +171,14 @@ chaque mise à jour.</p>
   this.skin,
   this.artifactMenuBuilder,
   this.artifactMenuCrossAxisCount = kZChatArtifactMenuCrossAxisCount,
+  this.artifactMenuAnchor = ZChatArtifactMenuAnchor.adaptive,
   this.artifactSpacing,
   this.collapsedMaxHeight,
   this.padding,
   this.reverse = false,
   this.settings,
   this.composerBuilder,
+  this.composerSlots,
   this.composerChrome,
   this.composerBackgroundColor,
   this.composerBorderColor,
@@ -192,8 +208,24 @@ chaque mise à jour.</p>
   this.failureBuilder,
   this.artifactFailureBuilder,
   this.headerBuilder,
+  this.thinkingBuilder,
+  this.onCitationTap,
+  this.sourcesPort,
+  this.onAttachSource,
+  this.artifactScopeId,
+  this.transformPalette,
+  this.onLockedTransform,
+  this.accessLevel,
+  this.exportPort,
   super.key,
-});</code></pre>
+}) : assert(
+       controller != null || (streamPort != null &amp;&amp; transcript != null),
+       kZChatOwnedControllerAssertMessage,
+     ),
+     assert(
+       composerBuilder == null || composerSlots == null,
+       kZChatComposerSlotsExclusiveAssertMessage,
+     );</code></pre>
 </section>
 
 
@@ -221,7 +253,7 @@ chaque mise à jour.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -56,9 +56,12 @@
       const
       <span class="name ">ZConfirmDialog</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span></li>
 <li><span class="parameter" id="param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span></li>
+<li><span class="parameter" id="param-content"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">content</span>, </span></li>
+<li><span class="parameter" id="param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">icon</span>, </span></li>
 <li><span class="parameter" id="param-confirmLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">confirmLabel</span>, </span></li>
 <li><span class="parameter" id="param-cancelLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cancelLabel</span>, </span></li>
 <li><span class="parameter" id="param-tone"><span class="type-annotation"><a href="../../zcrud_ui_kit/ZConfirmTone.html">ZConfirmTone</a></span> <span class="parameter-name">tone</span> = <span class="default-value">ZConfirmTone.neutral</span>, </span></li>
+<li><span class="parameter" id="param-style"><span class="type-annotation">ZConfirmDialogStyle?</span> <span class="parameter-name">style</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -77,9 +80,12 @@ inventé par ce widget.</p>
   <pre class="language-dart"><code class="language-dart">const ZConfirmDialog({
   this.title,
   required this.message,
+  this.content,
+  this.icon,
   this.confirmLabel,
   this.cancelLabel,
   this.tone = ZConfirmTone.neutral,
+  this.style,
   super.key,
 });</code></pre>
 </section>
@@ -109,7 +115,7 @@ inventé par ce widget.</p>
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -83,6 +83,9 @@ méta concurrente.</li>
 <p>Le <strong>merge Last-Write-Wins</strong> sur <code>updated_at</code> (offline-first, préservation
 des écritures concurrentes) est la responsabilité de la couche de
 synchronisation offline-first — hors du périmètre de cet adaptateur.</p>
+<p>La voie <strong>fusionnante</strong> est <a href="../../zcrud_firestore/FirebaseZRepositoryImpl/saveMerging.html">saveMerging</a> : même contrat, mais les champs
+du document existant que la map écrite ne nomme pas y <strong>survivent</strong>. Un
+enregistrement qui ne décrit qu'une partie d'un document passe par elle.</p>
 <p><strong><code>collectionId</code> est un CHEMIN DE COLLECTION</strong>, pas une clé de droits :
 renseigné, il <strong>remplace</strong> le <code>collectionPath</code> du dépôt pour cette
 écriture — c'est une redirection délibérée. Firestore crée toute
@@ -97,31 +100,8 @@ passer l'identifiant de collection soumis à <code>ZAcl.can</code>.</p>
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
-Future&lt;ZResult&lt;T&gt;&gt; save(T item, {String? collectionId}) =&gt; _guard(() async {
-      final collection = _rawCollection(collectionId);
-      &#47;&#47; Matérialisation de l&#39;éphémère (AD-14, invariant porté par le repo).
-      &#47;&#47; `isEphemeral` fait foi, pas `id == null`.
-      final id = item.isEphemeral ? collection.doc().id : item.id!;
-      &#47;&#47; Le corps porte TOUJOURS son `id` logique (clé du tie-break) en
-      &#47;&#47; plus des métadonnées `ZSyncMeta` fusionnées par [_encode].
-      final map = _encode(item)..[_kId] = id;
-
-      &#47;&#47; Écriture ATOMIQUE via WriteBatch committé (jamais partielle).
-      final batch = _firestore.batch();
-      batch.set(collection.doc(id), map);
-      await batch.commit();
-
-      &#47;&#47; Round-trip fidèle : relecture via la collection **typée**
-      &#47;&#47; `withConverter&lt;T&gt;` — `fromFirestore` re-décode le document persisté.
-      final snap = await _typedCollection(collectionId).doc(id).get();
-      final decoded = snap.data();
-      if (decoded == null) {
-        return Left&lt;ZFailure, T&gt;(
-          ZDomainFailure(&#39;Entité écrite mais non re-décodable (kind=$_kind)&#39;),
-        );
-      }
-      return Right&lt;ZFailure, T&gt;(decoded);
-    });</code></pre>
+Future&lt;ZResult&lt;T&gt;&gt; save(T item, {String? collectionId}) =&gt;
+    _write(item, collectionId: collectionId, merging: false);</code></pre>
 </section>
 
 
@@ -149,7 +129,7 @@ Future&lt;ZResult&lt;T&gt;&gt; save(T item, {String? collectionId}) =&gt; _guard
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

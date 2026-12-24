@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the zSummarizeFolderProgress function from the zcrud_study library, for the Dart programming language.">
+  <title>zSummarizeFolderProgress function - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study.dart</a></li>
+    <li class="self-crumb">zSummarizeFolderProgress function</li>
+  </ol>
+  <div class="self-name">zSummarizeFolderProgress</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_study&#47;zcrud_study-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">zSummarizeFolderProgress</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="../zcrud_study/ZFolderProgressSummary-class.html">ZFolderProgressSummary</a></span>
+<span class="name ">zSummarizeFolderProgress</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="zSummarizeFolderProgress-param-cards"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span></span> <span class="parameter-name">cards</span>, </span></li>
+<li><span class="parameter" id="zSummarizeFolderProgress-param-repetitionInfos"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">ZRepetitionInfo</span>&gt;</span></span> <span class="parameter-name">repetitionInfos</span>, {</span></li>
+<li><span class="parameter" id="zSummarizeFolderProgress-param-now"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">now</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Agrège la progression de <code>cards</code> au regard de <code>repetitionInfos</code> — fonction
+<strong>pure</strong> : aucune E/S, aucune horloge implicite, mêmes entrées ⇒ même
+valeur.</p>
+<ul>
+<li><code>now</code> : instant de référence, <strong>paramètre obligatoire</strong> (<code>DateTime.now()</code>
+est interdit ici) ;</li>
+<li>une carte sans état SRS, ou dont <code>repetitions == 0</code>, compte dans
+<a href="../zcrud_study/ZFolderProgressSummary/toLearn.html">ZFolderProgressSummary.toLearn</a> ;</li>
+<li>une carte apprise dont l'échéance est atteinte compte dans
+<a href="../zcrud_study/ZFolderProgressSummary/toReview.html">ZFolderProgressSummary.toReview</a> ;</li>
+<li>toutes les autres comptent dans <a href="../zcrud_study/ZFolderProgressSummary/learned.html">ZFolderProgressSummary.learned</a>, y
+compris une carte apprise sans échéance (elle l'a été, et rien ne la
+réclame).</li>
+</ul>
+<h2 id="rgles-de-partition--une-seule-source">Règles de partition : une seule source</h2>
+<p>Les trois seaux sont dérivés de <code>zCategorize</code> — <code>toLearn</code> est
+<code>neverLearned.length</code>, <code>toReview</code> est <code>due.length</code>, et <code>learned</code> est le
+<strong>reste</strong> (<code>total - toLearn - toReview</code>). Aucune condition sur
+<code>repetitions</code> ou <code>nextReviewDate</code> n'est réécrite ici : réécrire ces
+conditions créerait une seconde définition de « apprise », qui divergerait
+silencieusement de celle du sélecteur de session.</p>
+<p>Il n'y a volontairement <strong>aucun paramètre de configuration SRS</strong> : la
+partition déléguée n'en prend pas. En introduire un ici obligerait à
+recalculer les seaux autrement — exactement la seconde formule que ce
+contrat exclut.</p>
+<h2 id="cot">Coût</h2>
+<p>Linéaire : les états SRS sont indexés <strong>une fois</strong> par <code>zIndexSrsById</code>,
+puis consultés en O(1) par carte. Cette fonction est faite pour être
+appelée quand les données changent, pas à chaque <code>build</code> — le widget qui
+l'affiche consomme la valeur, il ne l'appelle jamais.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">ZFolderProgressSummary zSummarizeFolderProgress(
+  Iterable&lt;ZFlashcard&gt; cards,
+  Iterable&lt;ZRepetitionInfo&gt; repetitionInfos, {
+  required DateTime now,
+}) {
+  final List&lt;ZFlashcard&gt; materialized =
+      cards is List&lt;ZFlashcard&gt; ? cards : cards.toList(growable: false);
+  final int total = materialized.length;
+  if (total == 0) return ZFolderProgressSummary.empty;
+
+  &#47;&#47; Délégation stricte : la partition est celle du domaine flashcard.
+  final ZSessionCategories categories = zCategorize(
+    materialized,
+    srsById: zIndexSrsById(repetitionInfos),
+    at: now,
+  );
+
+  final int toLearn = categories.neverLearned.length;
+  final int toReview = categories.due.length;
+  &#47;&#47; `learned` est le RESTE, jamais une troisième condition recalculée.
+  final int learned = total - toLearn - toReview;
+  final double ratio = (learned &#47; total).clamp(0.0, 1.0).toDouble();
+
+  return ZFolderProgressSummary(
+    learned: learned,
+    toReview: toReview,
+    toLearn: toLearn,
+    total: total,
+    ratio: ratio,
+  );
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study</a></li>
+    <li class="self-crumb">zSummarizeFolderProgress function</li>
+</ol>
+
+    <h5>zcrud_study library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

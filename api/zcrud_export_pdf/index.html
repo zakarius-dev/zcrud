@@ -72,8 +72,8 @@ assemblage d'images — sans dépendance tableur. <strong>N'utilisez pas ce paqu
 si vous avez aussi besoin d'Excel : dépendez alors de <code>zcrud_export</code>, qui
 réexporte celui-ci intégralement.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -104,12 +104,15 @@ signature publique ne porte un type <code>PdfDocument</code>/<code>PdfGrid</code
 <code>ZPdfHeaderSpec</code>) est un ajout purement additif : <code>options == null</code> ou
 <code>options.header == null</code> reproduit bit pour bit le rendu historique
 (titre seul, sans logo).</li>
-<li><strong>Chaîne de polices pour l'Unicode</strong> — sans <code>fontProvider</code>, seule la
-police WinAnsi standard est utilisée (latin-1 seulement, tout autre
-caractère devient <code>?</code>, visible plutôt qu'un <code>.notdef</code> silencieux). Une
-chaîne de <code>ZPdfFontProvider</code> (<code>fontProvider</code> + <code>fallbackFontProviders</code>)
-couvre plusieurs écritures dans un même document, chaque suite de
-caractères étant peinte avec la première police qui la porte.</li>
+<li><strong>Caractères hors latin-1</strong> — sans police fournie, les documents utilisent
+Helvetica, qui n'écrit que le latin-1. Un caractère courant y prend un
+équivalent (<code>€</code> devient <code>EUR</code>, <code>’</code> devient <code>'</code>, <code>œ</code> devient <code>oe</code>) ; tout autre
+devient <code>?</code>, une perte visible plutôt qu'un caractère effacé en silence.</li>
+<li><strong>Fournir une police</strong> — le tableau et le Markdown prennent
+<code>ZPdfExportOptions.fontBytes</code>. Les flashcards prennent une chaîne de
+<code>ZPdfFontProvider</code> (<code>fontProvider</code> + <code>fallbackFontProviders</code>), qui couvre
+plusieurs écritures dans un même document : chaque suite de caractères est
+peinte avec la première police qui la porte.</li>
 <li><strong>Aucune perte silencieuse de contenu</strong> — la composition inline
 texte/LaTeX réémet toujours les délimiteurs <code>$</code> en repli, et un saut de
 ligne dans un mot produit un véritable retour à la ligne plutôt que de
@@ -255,7 +258,7 @@ définitions canoniques AD-1 à AD-16.</li>
 <footer>
   <span class="no-break">
     zcrud_export_pdf
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

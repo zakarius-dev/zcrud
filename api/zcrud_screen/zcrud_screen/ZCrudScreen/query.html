@@ -80,9 +80,11 @@ exactement celles d'avant — aucun filtre, aucun tri, aucune limite, et une
 recherche qui n'interroge que les champs <code>searchable</code> en tenant compte des
 blancs.</p>
 <p>Pour retrouver le domaine de recherche des moteurs de liste historiques
-(toutes les colonnes déclarées, blancs ignorés) :</p>
+(toutes les colonnes déclarées, texte affiché, blancs ignorés) :</p>
 <pre class="language-dart"><code class="language-dart">query: const ZListQueryPolicy.legacySearch(),
 </code></pre>
+<p>Sur la voie dépôt, comparer le texte affiché fait lire le jeu filtré
+entier tant qu'un terme est saisi (<code>ZListQueryPolicy.searchSubject</code>).</p>
 <p>Composition avec le reste de l'écran :</p>
 <ul>
 <li>la <strong>vue corbeille</strong> garde sa portée de suppression ; le tri, les
@@ -132,7 +134,7 @@ directement le listing dont l'écran est propriétaire — la corbeille.</li>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

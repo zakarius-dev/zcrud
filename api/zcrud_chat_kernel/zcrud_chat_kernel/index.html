@@ -602,12 +602,29 @@ enregistré.
 <strong>intégralement</strong> le brouillon — texte <strong>et</strong> pièces jointes.
 </dd>
 
+          <dt id="ZChatDraftStore">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatDraftStore-class.html">ZChatDraftStore</a></span> 
+
+</dt>
+<dd>
+  Le port par lequel l'hôte <strong>conserve</strong> la saisie en cours d'une
+conversation.
+</dd>
+
           <dt id="ZChatEditAction">
   <span class="name "><a href="../zcrud_chat_kernel/ZChatEditAction-class.html">ZChatEditAction</a></span> 
 
 </dt>
 <dd>
   Éditer un message puis relancer la génération.
+</dd>
+
+          <dt id="ZChatEmptyMentionSource">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatEmptyMentionSource-class.html">ZChatEmptyMentionSource</a></span> 
+
+</dt>
+<dd>
+  Source <strong>inerte</strong> : elle ne propose jamais rien et n'échoue jamais.
 </dd>
 
           <dt id="ZChatFailureCodes">
@@ -679,6 +696,14 @@ valeur.
 contrat, utilisable en test et comme stockage volatil.
 </dd>
 
+          <dt id="ZChatInMemoryDraftStore">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatInMemoryDraftStore-class.html">ZChatInMemoryDraftStore</a></span> 
+
+</dt>
+<dd>
+  Store <strong>en mémoire</strong>, cloisonné par conversation.
+</dd>
+
           <dt id="ZChatInMemoryRouteCatalog">
   <span class="name "><a href="../zcrud_chat_kernel/ZChatInMemoryRouteCatalog-class.html">ZChatInMemoryRouteCatalog</a></span> 
 
@@ -721,6 +746,50 @@ et fil volatil pour les tests.
 rendent un <strong>nouvel</strong> annuaire.
 </dd>
 
+          <dt id="ZChatMentionCandidate">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatMentionCandidate-class.html">ZChatMentionCandidate</a></span> 
+
+</dt>
+<dd>
+  Un <strong>candidat de mention</strong> : une identité stable, de quoi la rendre, et la
+charge utile que l'hôte se remettra à lui-même.
+</dd>
+
+          <dt id="ZChatMentionMatch">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatMentionMatch-class.html">ZChatMentionMatch</a></span> 
+
+</dt>
+<dd>
+  Ce que la reconnaissance d'un déclencheur a établi sur le texte : rien de
+plus, rien de moins.
+</dd>
+
+          <dt id="ZChatMentionSource">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatMentionSource-class.html">ZChatMentionSource</a></span> 
+
+</dt>
+<dd>
+  Le port par lequel l'hôte <strong>fournit</strong> ses candidats.
+</dd>
+
+          <dt id="ZChatMentionSources">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatMentionSources-class.html">ZChatMentionSources</a></span> 
+
+</dt>
+<dd>
+  Annuaire <strong>de transport</strong> des sources déclarées par l'hôte, indexées par la
+clé que porte un déclencheur.
+</dd>
+
+          <dt id="ZChatMentionTrigger">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatMentionTrigger-class.html">ZChatMentionTrigger</a></span> 
+
+</dt>
+<dd>
+  Un <strong>déclencheur de mention</strong> déclaré : l'amorce qui ouvre un panneau, et
+les conditions qui font qu'elle est reconnue.
+</dd>
+
           <dt id="ZChatMessage">
   <span class="name "><a href="../zcrud_chat_kernel/ZChatMessage-class.html">ZChatMessage</a></span> 
 
@@ -752,6 +821,14 @@ rendent un <strong>nouvel</strong> annuaire.
 <dd>
   Le contenu a été <strong>refusé</strong> (entrée ou sortie) par la modération du
 fournisseur — ce n'est ni une panne, ni un quota.
+</dd>
+
+          <dt id="ZChatNullDraftStore">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatNullDraftStore-class.html">ZChatNullDraftStore</a></span> 
+
+</dt>
+<dd>
+  Store <strong>inerte</strong> : il ne conserve rien et n'échoue jamais.
 </dd>
 
           <dt id="ZChatOcrPort">
@@ -802,6 +879,14 @@ fournisseur — ce n'est ni une panne, ni un quota.
 </dt>
 <dd>
   Instantané de quota (valeurs déjà calculées par le backend), immuable.
+</dd>
+
+          <dt id="ZChatReasoningEvent">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatReasoningEvent-class.html">ZChatReasoningEvent</a></span> 
+
+</dt>
+<dd>
+  Fragment de raisonnement cumulé, sans agent.
 </dd>
 
           <dt id="ZChatRegenerateAction">
@@ -1010,6 +1095,32 @@ clés d'un backend vers le schéma canonique du routeur.
   Le lien de partage produit par <a href="../zcrud_chat_kernel/ZChatConversationSharePort/share.html">ZChatConversationSharePort.share</a>.
 </dd>
 
+          <dt id="ZChatSlashCatalog">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatSlashCatalog-class.html">ZChatSlashCatalog</a></span> 
+
+</dt>
+<dd>
+  Le <strong>catalogue</strong> des commandes déclarées, avec l'amorce qui les appelle.
+</dd>
+
+          <dt id="ZChatSlashCommand">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatSlashCommand-class.html">ZChatSlashCommand</a></span> 
+
+</dt>
+<dd>
+  Une <strong>commande déclarée</strong> : une identité, les jetons qui l'appellent, et de
+quoi la rendre.
+</dd>
+
+          <dt id="ZChatSlashInvocation">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatSlashInvocation-class.html">ZChatSlashInvocation</a></span> 
+
+</dt>
+<dd>
+  Ce que la reconnaissance a établi : <strong>quelle commande déclarée</strong> le texte
+appelle, et <strong>avec quoi</strong>.
+</dd>
+
           <dt id="ZChatSource">
   <span class="name "><a href="../zcrud_chat_kernel/ZChatSource-class.html">ZChatSource</a></span> 
 
@@ -1093,6 +1204,22 @@ l'ouvreur et le décodeur de l'hôte.
 embarqué d'un hôte ou le jeu d'un test.
 </dd>
 
+          <dt id="ZChatStatusEvent">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatStatusEvent-class.html">ZChatStatusEvent</a></span> 
+
+</dt>
+<dd>
+  Avis d'avancement, sans agent.
+</dd>
+
+          <dt id="ZChatStatusNotice">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatStatusNotice-class.html">ZChatStatusNotice</a></span> 
+
+</dt>
+<dd>
+  Un avis d'avancement reçu pendant un tour.
+</dd>
+
           <dt id="ZChatStreamEvent">
   <span class="name "><a href="../zcrud_chat_kernel/ZChatStreamEvent-class.html">ZChatStreamEvent</a></span> 
 
@@ -1139,6 +1266,23 @@ embarqué d'un hôte ou le jeu d'un test.
 </dt>
 <dd>
   Suggestions de relance, portées par le type <strong>EXISTANT</strong> <code>ZChatSuggestion</code>.
+</dd>
+
+          <dt id="ZChatTextMeasurement">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatTextMeasurement-class.html">ZChatTextMeasurement</a></span> 
+
+</dt>
+<dd>
+  Ce qu'un <a href="../zcrud_chat_kernel/ZChatTextMeasurePort-class.html">ZChatTextMeasurePort</a> a mesuré : une quantité, l'unité dans
+laquelle elle est exprimée, et le plafond éventuel.
+</dd>
+
+          <dt id="ZChatTextMeasurePort">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatTextMeasurePort-class.html">ZChatTextMeasurePort</a></span> 
+
+</dt>
+<dd>
+  Le port par lequel l'hôte <strong>mesure</strong> un texte de saisie.
 </dd>
 
           <dt id="ZChatThinkingEvent">
@@ -1268,6 +1412,14 @@ montrer quand elle mord.
   Source <strong>avec cache</strong> : mémorise les réponses de <a href="../zcrud_chat_kernel/ZChatTtlRouteCatalog/inner.html">inner</a> pendant <a href="../zcrud_chat_kernel/ZChatTtlRouteCatalog/ttl.html">ttl</a>.
 </dd>
 
+          <dt id="ZChatUnavailableTextMeasure">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatUnavailableTextMeasure-class.html">ZChatUnavailableTextMeasure</a></span> 
+
+</dt>
+<dd>
+  Port <strong>inerte</strong> : aucune mesure n'est disponible, jamais.
+</dd>
+
           <dt id="ZChatUnsupportedActionExecutor">
   <span class="name "><a href="../zcrud_chat_kernel/ZChatUnsupportedActionExecutor-class.html">ZChatUnsupportedActionExecutor</a></span> 
 
@@ -1336,6 +1488,30 @@ gate explicite.
   Diagramme Mermaid (titre optionnel + code source).
 </dd>
 
+          <dt id="ZNotebookArtifactKind">
+  <span class="name "><a href="../zcrud_chat_kernel/ZNotebookArtifactKind-class.html">ZNotebookArtifactKind</a></span> 
+
+</dt>
+<dd>
+  Catalogue de référence, additif.
+</dd>
+
+          <dt id="ZNotebookSource">
+  <span class="name "><a href="../zcrud_chat_kernel/ZNotebookSource-class.html">ZNotebookSource</a></span> 
+
+</dt>
+<dd>
+  Une source rattachée à un notebook.
+</dd>
+
+          <dt id="ZNotebookSourcesPort">
+  <span class="name "><a href="../zcrud_chat_kernel/ZNotebookSourcesPort-class.html">ZNotebookSourcesPort</a></span> 
+
+</dt>
+<dd>
+  Port des sources d'un notebook.
+</dd>
+
           <dt id="ZSourcesBlock">
   <span class="name "><a href="../zcrud_chat_kernel/ZSourcesBlock-class.html">ZSourcesBlock</a></span> 
 
@@ -1384,6 +1560,22 @@ gate explicite.
   Un évènement d'un <a href="../zcrud_chat_kernel/ZTimelineBlock-class.html">ZTimelineBlock</a>.
 </dd>
 
+          <dt id="ZTransformPalette">
+  <span class="name "><a href="../zcrud_chat_kernel/ZTransformPalette-class.html">ZTransformPalette</a></span> 
+
+</dt>
+<dd>
+  Catalogue ordonné des transformations offertes.
+</dd>
+
+          <dt id="ZTransformPaletteEntry">
+  <span class="name "><a href="../zcrud_chat_kernel/ZTransformPaletteEntry-class.html">ZTransformPaletteEntry</a></span> 
+
+</dt>
+<dd>
+  Une entrée de palette.
+</dd>
+
           <dt id="ZUnreviewedText">
   <span class="name "><a href="../zcrud_chat_kernel/ZUnreviewedText-class.html">ZUnreviewedText</a></span> 
 
@@ -1399,6 +1591,15 @@ direct inexprimable.
     <section class="summary offset-anchor" id="enums">
       <h2>Enums</h2>
       <dl>
+          <dt id="ZChatArtifactActivation">
+  <span class="name "><a href="../zcrud_chat_kernel/ZChatArtifactActivation.html">ZChatArtifactActivation</a></span> 
+
+</dt>
+<dd>
+  Ce que le <strong>toucher</strong> d'un artefact déclenche quand un <strong>seul</strong> verbe est
+offert.
+</dd>
+
           <dt id="ZChatArtifactPhase">
   <span class="name "><a href="../zcrud_chat_kernel/ZChatArtifactPhase.html">ZChatArtifactPhase</a></span> 
 
@@ -1570,6 +1771,14 @@ long »), orthogonal à <a href="../zcrud_chat_kernel/ZChatResponseLength.html">
 </dt>
 <dd>
   La surface qui interroge le catalogue.
+</dd>
+
+          <dt id="ZNotebookIngestionState">
+  <span class="name "><a href="../zcrud_chat_kernel/ZNotebookIngestionState.html">ZNotebookIngestionState</a></span> 
+
+</dt>
+<dd>
+  Où en est l'ingestion d'une source.
 </dd>
 
       </dl>
@@ -2298,7 +2507,7 @@ provenance</strong>.
 </dd>
 
           <dt id="zChatRunArtifactGeneration" class="callable">
-  <span class="name"><a href="../zcrud_chat_kernel/zChatRunArtifactGeneration.html">zChatRunArtifactGeneration</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="zChatRunArtifactGeneration-param-messageId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">messageId</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-artifactKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">artifactKey</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-notes"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">notes</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-subject"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">subject</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-subjectRequired"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">subjectRequired</span> = <span class="default-value">false</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-mark"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat_kernel/ZChatArtifactOccupancyMarker.html">ZChatArtifactOccupancyMarker</a></span> <span class="parameter-name">mark</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-generate"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">generate</span>(), </span><span class="parameter" id="zChatRunArtifactGeneration-param-isEmpty"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isEmpty</span>(<span class="parameter" id="param-result"><span class="type-annotation">T</span> <span class="parameter-name">result</span></span>), </span><span class="parameter" id="zChatRunArtifactGeneration-param-write"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">write</span>(<span class="parameter" id="param-result"><span class="type-annotation">T</span> <span class="parameter-name">result</span></span>)</span>})
+  <span class="name"><a href="../zcrud_chat_kernel/zChatRunArtifactGeneration.html">zChatRunArtifactGeneration</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="zChatRunArtifactGeneration-param-messageId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">messageId</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-artifactKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">artifactKey</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-notes"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">notes</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-subject"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">subject</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-subjectRequired"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">subjectRequired</span> = <span class="default-value">false</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-allowEmptyNotes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowEmptyNotes</span> = <span class="default-value">false</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-mark"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat_kernel/ZChatArtifactOccupancyMarker.html">ZChatArtifactOccupancyMarker</a></span> <span class="parameter-name">mark</span>, </span><span class="parameter" id="zChatRunArtifactGeneration-param-generate"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">generate</span>(), </span><span class="parameter" id="zChatRunArtifactGeneration-param-isEmpty"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isEmpty</span>(<span class="parameter" id="param-result"><span class="type-annotation">T</span> <span class="parameter-name">result</span></span>), </span><span class="parameter" id="zChatRunArtifactGeneration-param-write"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">write</span>(<span class="parameter" id="param-result"><span class="type-annotation">T</span> <span class="parameter-name">result</span></span>)</span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span></span>
   </span>
   
@@ -2546,7 +2755,7 @@ ici » ; une exception signifie une <strong>panne</strong>.
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

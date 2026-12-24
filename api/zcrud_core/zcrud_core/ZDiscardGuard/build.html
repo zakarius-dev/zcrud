@@ -109,15 +109,14 @@ and</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
-  &#47;&#47; N&#39;écoute QUE le canal dirty dédié (invariant AD-2) : rebuild seulement
-  &#47;&#47; au flip.
+  &#47;&#47; N&#39;écoute QUE le canal dédié (invariant AD-2) : rebuild seulement au flip.
   return ValueListenableBuilder&lt;bool&gt;(
-    valueListenable: controller.isDirty,
-    builder: (context, dirty, _) {
+    valueListenable: controller.hasUnsavedChanges,
+    builder: (context, unsaved, _) {
       return PopScope&lt;Object?&gt;(
-        canPop: !dirty,
+        canPop: !unsaved,
         onPopInvokedWithResult: (didPop, result) async {
-          if (didPop) return; &#47;&#47; pop déjà autorisé (non-dirty).
+          if (didPop) return; &#47;&#47; pop déjà autorisé (rien à perdre).
           final navigator = Navigator.of(context);
           final confirmed = await _confirm();
           if (confirmed &amp;&amp; navigator.mounted) {
@@ -156,7 +155,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

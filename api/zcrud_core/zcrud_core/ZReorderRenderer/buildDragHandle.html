@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the buildDragHandle method from the ZReorderRenderer class, for the Dart programming language.">
+  <title>buildDragHandle method - ZReorderRenderer class - zcrud_core library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core.dart</a></li>
+    <li><a href="../../zcrud_core/ZReorderRenderer-class.html">ZReorderRenderer</a></li>
+    <li class="self-crumb">buildDragHandle method</li>
+  </ol>
+  <div class="self-name">buildDragHandle</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_core&#47;ZReorderRenderer-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">buildDragHandle</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
+<span class="name ">buildDragHandle</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="buildDragHandle-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
+<li><span class="parameter" id="buildDragHandle-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span>, </span></li>
+<li><span class="parameter" id="buildDragHandle-param-handle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">handle</span></span></li>
+</ol>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Enveloppe la <strong>poignée de glissement</strong> de l'item d'index <code>index</code> pour que
+le geste de réorganisation s'y ancre.</p>
+<p>L'appelant rend une poignée visible en tête de chaque item (glyphe, cible
+tactile, libellé sémantique) et la soumet ici : c'est le renderer — seul à
+connaître son chassis de geste — qui décide si un glissement amorcé sur
+cette poignée démarre la réorganisation.</p>
+<p><code>context</code> appartient au sous-arbre du renderer : la poignée est construite
+par <code>ZReorderRenderRequest.itemBuilder</code>, que le renderer appelle
+lui-même. Une implémentation peut donc y retrouver sa propre machinerie
+(un <code>InheritedWidget</code> privé, un <code>State</code> ancêtre…) <strong>sans qu'aucun de ses
+types n'apparaisse dans ce port</strong>.</p>
+<p><strong>Ce qu'une implémentation qui l'honore doit garantir</strong> :</p>
+<ol>
+<li><strong>ancrer, et rien d'autre</strong> : un glissement démarré sur le sous-arbre
+retourné réorganise l'item <code>index</code> ;</li>
+<li><strong>rendre <code>handle</code> inchangé</strong> : ni taille, ni marge, ni décoration, ni
+sémantique ajoutée ou retirée — la poignée reste celle de l'appelant,
+qui porte déjà sa cible tactile et son libellé ;</li>
+<li><strong>ne pas confisquer le reste</strong> : le geste propre à l'item (appui long
+ou autre) et la voie non gestuelle restent tels quels.</li>
+</ol>
+<p><strong>Ne pas l'honorer est légitime.</strong> Un chassis dont l'API n'expose aucun
+déclencheur par poignée ne peut pas la tenir : il laisse alors ce défaut
+en place, la poignée reste une affordance visible et le glissement
+s'amorce par le geste de l'item. Rien ne lève, rien n'est masqué — et la
+voie non gestuelle (point 2 du contrat, AD-13) reste dans tous les cas le
+chemin qui rend la capacité atteignable au lecteur d'écran.</p>
+<p><strong>Défaut : l'identité.</strong> <code>handle</code> est retourné tel quel, sans geste
+ajouté. C'est le comportement de toute implémentation qui ne redéfinit
+pas ce membre.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Widget buildDragHandle(BuildContext context, int index, Widget handle) =&gt;
+    handle;</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/ZReorderRenderer-class.html">ZReorderRenderer</a></li>
+    <li class="self-crumb">buildDragHandle method</li>
+</ol>
+
+    <h5>ZReorderRenderer class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_core
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

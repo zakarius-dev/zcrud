@@ -69,6 +69,14 @@
 <li><span class="parameter" id="rows-param-onSelectionChanged"><span class="type-annotation">void</span> <span class="parameter-name">onSelectionChanged</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-selectedIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">selectedIds</span></span></li>
 </ol>)?, </span></li>
 <li><span class="parameter" id="rows-param-collectionId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">collectionId</span>, </span></li>
+<li><span class="parameter" id="rows-param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">sorts</span> = <span class="default-value">const &lt;ZSort&gt;[]</span>, </span></li>
+<li><span class="parameter" id="rows-param-onSortChanged"><span class="type-annotation">void</span> <span class="parameter-name">onSortChanged</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">sorts</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="rows-param-rowActionsTrigger"><span class="type-annotation"><a href="../../zcrud_core/ZRowActionsTriggerBuilder.html">ZRowActionsTriggerBuilder</a>?</span> <span class="parameter-name">rowActionsTrigger</span>, </span></li>
+<li><span class="parameter" id="rows-param-rowActionsCollapsed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">rowActionsCollapsed</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="rows-param-rowTint"><span class="type-annotation"><a href="../../zcrud_core/ZRowTint-class.html">ZRowTint</a>?</span> <span class="parameter-name">rowTint</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-row"><span class="type-annotation"><a href="../../zcrud_core/ZListRow-class.html">ZListRow</a></span> <span class="parameter-name">row</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="rows-param-queryKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">queryKey</span>, </span></li>
 <li><span class="parameter" id="rows-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -96,6 +104,12 @@
   this.actionAclMode = ZActionAclMode.hide,
   this.onSelectionChanged,
   this.collectionId,
+  this.sorts = const &lt;ZSort&gt;[],
+  this.onSortChanged,
+  this.rowActionsTrigger,
+  this.rowActionsCollapsed = false,
+  this.rowTint,
+  this.queryKey,
   super.key,
 }) : state = ZListReady(rows);</code></pre>
 </section>
@@ -125,7 +139,7 @@
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

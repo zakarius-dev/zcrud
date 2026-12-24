@@ -58,12 +58,15 @@
 <span class="name ">showZRichTextFullscreenDialog</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="showZRichTextFullscreenDialog-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span></li>
 <li><span class="parameter" id="showZRichTextFullscreenDialog-param-initialValue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">initialValue</span>, </span></li>
 <li><span class="parameter" id="showZRichTextFullscreenDialog-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span></li>
+<li><span class="parameter" id="showZRichTextFullscreenDialog-param-subtitle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">subtitle</span>, </span></li>
 <li><span class="parameter" id="showZRichTextFullscreenDialog-param-codec"><span class="type-annotation"><a href="../zcrud_markdown/ZCodec-class.html">ZCodec</a>?</span> <span class="parameter-name">codec</span>, </span></li>
 <li><span class="parameter" id="showZRichTextFullscreenDialog-param-placeholder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">placeholder</span>, </span></li>
 <li><span class="parameter" id="showZRichTextFullscreenDialog-param-styleSet"><span class="type-annotation"><a href="../zcrud_markdown/ZRichTextStyleSet-class.html">ZRichTextStyleSet</a>?</span> <span class="parameter-name">styleSet</span>, </span></li>
 <li><span class="parameter" id="showZRichTextFullscreenDialog-param-textScaleFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">textScaleFactor</span>, </span></li>
 <li><span class="parameter" id="showZRichTextFullscreenDialog-param-formulaSpec"><span class="type-annotation"><a href="../zcrud_markdown/ZRichTextFormulaSpec-class.html">ZRichTextFormulaSpec</a>?</span> <span class="parameter-name">formulaSpec</span>, </span></li>
 <li><span class="parameter" id="showZRichTextFullscreenDialog-param-toolbarConfig"><span class="type-annotation"><a href="../zcrud_markdown/ZRichTextToolbarConfig-class.html">ZRichTextToolbarConfig</a>?</span> <span class="parameter-name">toolbarConfig</span>, </span></li>
+<li><span class="parameter" id="showZRichTextFullscreenDialog-param-fullscreen"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">fullscreen</span>, </span></li>
+<li><span class="parameter" id="showZRichTextFullscreenDialog-param-extraEmbedRenderers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_markdown/ZEmbedRenderer-class.html">ZEmbedRenderer</a></span>&gt;</span></span> <span class="parameter-name">extraEmbedRenderers</span> = <span class="default-value">const &lt;ZEmbedRenderer&gt;[]</span>, </span></li>
 </ol>})
 
         
@@ -74,8 +77,16 @@
   <p>Ouvre l'éditeur rich-text plein-écran et retourne la <strong>valeur neutre</strong> éditée
 (Delta JSON) si l'utilisateur <strong>valide</strong>, ou <code>null</code> s'il <strong>annule</strong>/ferme.</p>
 <p><code>initialValue</code> pré-remplit l'éditeur (valeur neutre OU format persisté du
-<code>codec</code>). <code>title</code> est le titre affiché (défaut « Éditer »). AUCUN type Quill
-dans la signature (AD-7).</p>
+<code>codec</code>). <code>title</code> est le titre affiché (défaut « Éditer »), <code>subtitle</code> la
+ligne secondaire rendue sous lui. AUCUN type Quill dans la signature (AD-7).</p>
+<p><code>fullscreen</code> fige la présentation : <code>true</code> ⇒ plein cadre (<code>Scaffold</code>),
+<code>false</code> ⇒ dialogue centré 80 %×70 %. <code>null</code> (défaut) ⇒ arbitrage
+<strong>automatique</strong> sur la largeur de l'écran, le comportement historique — un
+hôte qui ne passe rien ne voit aucune différence, à aucune largeur.</p>
+<p>Le forçage sert l'hôte dont toutes les éditions ouvrent une ROUTE plein
+cadre : sans lui, il devait remonter le helper autour de
+<code>ZRichTextFullscreenDialog</code>, et figeait au passage <strong>sa</strong> valeur du seuil de
+bascule au lieu de suivre celle du socle.</p>
 </section>
 
 
@@ -86,30 +97,38 @@ dans la signature (AD-7).</p>
   BuildContext context, {
   required Object? initialValue,
   String? title,
+  String? subtitle,
   ZCodec? codec,
   String? placeholder,
   ZRichTextStyleSet? styleSet,
   double? textScaleFactor,
   ZRichTextFormulaSpec? formulaSpec,
   ZRichTextToolbarConfig? toolbarConfig,
+  bool? fullscreen,
+  List&lt;ZEmbedRenderer&gt; extraEmbedRenderers = const &lt;ZEmbedRenderer&gt;[],
 }) {
   final size = MediaQuery.sizeOf(context);
-  final bool fullscreen = size.width &lt; _kFullscreenBreakpoint;
+  &#47;&#47; `null` ⇒ arbitrage AUTOMATIQUE sur la largeur, exactement comme avant :
+  &#47;&#47; la valeur calculée est la même expression, au même endroit. Un booléen
+  &#47;&#47; explicite le REMPLACE et fige la présentation quelle que soit la largeur.
+  final bool isFullscreen = fullscreen ?? (size.width &lt; _kFullscreenBreakpoint);
   return showDialog&lt;Object?&gt;(
     context: context,
     &#47;&#47; Plein-écran (petit écran) : dialog opaque plein cadre ; sinon dialog
     &#47;&#47; centré dimensionné.
-    useSafeArea: !fullscreen,
+    useSafeArea: !isFullscreen,
     builder: (BuildContext dialogContext) =&gt; ZRichTextFullscreenDialog(
       initialValue: initialValue,
       title: title,
+      subtitle: subtitle,
       codec: codec,
       placeholder: placeholder,
       styleSet: styleSet,
       textScaleFactor: textScaleFactor,
       formulaSpec: formulaSpec,
       toolbarConfig: toolbarConfig,
-      fullscreen: fullscreen,
+      fullscreen: isFullscreen,
+      extraEmbedRenderers: extraEmbedRenderers,
     ),
   );
 }</code></pre>
@@ -139,7 +158,7 @@ dans la signature (AD-7).</p>
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

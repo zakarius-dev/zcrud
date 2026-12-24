@@ -118,14 +118,14 @@ intentions opposées, et elles se composent sans se contredire.</strong></p>
 <p>Conséquences <strong>mesurées</strong> de la combinaison (mode <code>sheet</code>) :</p>
 <ul>
 <li><code>allowImplicitDismiss: false</code> seul (ce que pose un <code>ZEditionChrome</code> qui
-garde l'abandon) ⇒ glissement mort, <strong>tap barrière vivant</strong> et passant
+garde l'abandon, sauf si le presenter est un <a href="../../zcrud_navigation/ZGuardedSheetDrag-class.html">ZGuardedSheetDrag</a>) ⇒
+glissement mort, <strong>tap barrière vivant</strong> et passant
 par <code>Navigator.maybePop</code>, donc par le garde d'abandon : l'utilisateur
 peut renoncer, on lui demande confirmation. C'est le comportement par
 défaut, <strong>inchangé</strong>.</li>
-<li><code>isDismissible: false</code> seul ⇒ glissement vivant (et <strong>non gardé</strong> :
-<code>BottomSheet.onClosing</code> appelle <code>Navigator.pop</code>), barrière morte. Un
-hôte qui coupe la barrière <strong>sans</strong> couper le glissement se retire la
-voie sûre en laissant la voie non gardée : combinaison déconseillée.</li>
+<li><code>isDismissible: false</code> seul ⇒ glissement vivant, barrière morte. Si le
+glissement du presenter n'est pas gardé, l'hôte se retire la voie sûre
+en laissant l'autre : combinaison déconseillée.</li>
 <li>les deux à <code>false</code> ⇒ <strong>aucune</strong> sortie implicite : ni glissement, ni
 barrière. La seule sortie est celle que le contenu offre (bouton
 « Annuler », <code>Navigator.pop</code>). C'est la voie « interdire le
@@ -185,7 +185,7 @@ barrière. Ces deux inerties sont <strong>mesurées</strong> par la matrice de p
 <footer>
   <span class="no-break">
     zcrud_navigation
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

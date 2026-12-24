@@ -83,6 +83,8 @@ bool operator ==(Object other) =&gt;
     other is ZChatStreamProgress &amp;&amp;
         phase == other.phase &amp;&amp;
         zListEquals(thinking, other.thinking) &amp;&amp;
+        zListEquals(statuses, other.statuses) &amp;&amp;
+        reasoning == other.reasoning &amp;&amp;
         zListEquals(sources, other.sources) &amp;&amp;
         zListEquals(suggestions, other.suggestions) &amp;&amp;
         quota == other.quota &amp;&amp;
@@ -116,7 +118,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

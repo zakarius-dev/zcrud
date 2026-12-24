@@ -61,6 +61,7 @@
 <li><span class="parameter" id="param-buildRequest"><span>required</span> <span class="type-annotation"><a href="../../zcrud_chat/ZChatRequestBuilder.html">ZChatRequestBuilder</a></span> <span class="parameter-name">buildRequest</span>, </span></li>
 <li><span class="parameter" id="param-lifecycle"><span class="type-annotation">ZChatConversationLifecyclePort?</span> <span class="parameter-name">lifecycle</span>, </span></li>
 <li><span class="parameter" id="param-routeResolver"><span class="type-annotation"><a href="../../zcrud_chat/ZChatRouteResolver.html">ZChatRouteResolver</a>?</span> <span class="parameter-name">routeResolver</span>, </span></li>
+<li><span class="parameter" id="param-draftStore"><span class="type-annotation">ZChatDraftStore?</span> <span class="parameter-name">draftStore</span>, </span></li>
 <li><span class="parameter" id="param-liveLabels"><span class="type-annotation"><a href="../../zcrud_chat/ZChatLiveLabels-class.html">ZChatLiveLabels</a></span> <span class="parameter-name">liveLabels</span> = <span class="default-value">ZChatLiveLabels.none</span>, </span></li>
 <li><span class="parameter" id="param-maxResumeAttempts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxResumeAttempts</span> = <span class="default-value">2</span>, </span></li>
 <li><span class="parameter" id="param-conversationId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">conversationId</span> = <span class="default-value">&#39;&#39;</span>, </span></li>
@@ -82,6 +83,10 @@ puis nouveau tour consommé par le même cycle de flux que <a href="../../zcrud_
 ces deux verbes restent délégués à <code>actionExecutor</code>.</p>
 <p><code>liveLabels</code> porte les libellés des annonces de région live ; omis,
 les jalons sans contenu sont silencieux (cf. <a href="../../zcrud_chat/ZChatLiveLabels-class.html">ZChatLiveLabels</a>).</p>
+<p><code>draftStore</code> est <strong>optionnel</strong> : présent, la saisie en cours est confiée
+au port quand la conversation change (et par <a href="../../zcrud_chat/ZChatController/saveDraft.html">saveDraft</a> à la demande),
+puis restituée au retour dans la conversation ; absent, la saisie ne
+survit pas à la session — sans qu'aucun appel n'échoue.</p>
 <p><code>routeResolver</code> est <strong>optionnel</strong> : présent, chaque requête — envoi,
 édition rejouée, régénération — lui est soumise après les réglages et
 avant toute trace dans le fil ; absent, la requête envoyée est celle du
@@ -100,6 +105,7 @@ builder, inchangée (cf. <a href="../../zcrud_chat/ZChatRouteResolver.html">ZCha
   required ZChatRequestBuilder buildRequest,
   ZChatConversationLifecyclePort? lifecycle,
   ZChatRouteResolver? routeResolver,
+  ZChatDraftStore? draftStore,
   ZChatLiveLabels liveLabels = ZChatLiveLabels.none,
   this.maxResumeAttempts = 2,
   String conversationId = &#39;&#39;,
@@ -122,6 +128,7 @@ builder, inchangée (cf. <a href="../../zcrud_chat/ZChatRouteResolver.html">ZCha
      _lifecycle = lifecycle,
      &#47;&#47; ignore: prefer_initializing_formals
      _routeResolver = routeResolver,
+     _draftStore = draftStore ?? const ZChatNullDraftStore(),
      &#47;&#47; ignore: prefer_initializing_formals
      _labels = liveLabels,
      &#47;&#47; ignore: prefer_initializing_formals
@@ -158,7 +165,7 @@ builder, inchangée (cf. <a href="../../zcrud_chat/ZChatRouteResolver.html">ZCha
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -72,10 +72,12 @@ gestion d'état et l'injection. <strong>N'utilisez pas ce paquet</strong> avec R
 (<code>zcrud_riverpod</code>) ou <code>provider</code> (<code>zcrud_provider</code>) : chaque idiome a son
 propre binding, et le cœur n'importe jamais aucun d'entre eux.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
+<p>Déclarez aussi la copie corrigée de <code>get</code>
+(<a href="../../docs/private-git-consumption.md#copies-tierces">overrides des copies tierces</a>) : sans elle, <code>pub get</code> échoue.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
 <pre class="language-dart"><code class="language-dart">import 'package:flutter/widgets.dart';
 import 'package:zcrud_get/zcrud_get.dart';
@@ -140,7 +142,7 @@ monorepo, allowlistée par un gate CI dédié ; le cœur n'en dépend jamais.</l
 </tr>
 <tr>
 <td><code>ZStudyWatchController</code> / <code>zPutStudySessionSelector</code></td>
-<td>Binding study générique GetX, paramétré par l'entité de l'application hôte.</td>
+<td>Binding study générique GetX, paramétré par l'entité de l'application hôte. <code>ZStudyWatchController.error</code> porte la dernière erreur du flux (un contenu encore inconnu) sans vider <code>items</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -207,7 +209,7 @@ définitions canoniques AD-1 à AD-16.</li>
 <footer>
   <span class="no-break">
     zcrud_get
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

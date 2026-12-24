@@ -86,8 +86,8 @@ footer a { color: var(--accent); }
 <p class="lede">Documentation générée par <code>dart doc</code> pour chaque paquet du monorepo, groupée par capacité — même découpage que le catalogue des paquets du <a href="../">site zcrud</a>.</p>
 </header>
 <div class="summary">
-<span class="pill"><strong>41</strong> paquets</span>
-<span class="pill"><strong>41</strong> documentés</span>
+<span class="pill"><strong>42</strong> paquets</span>
+<span class="pill"><strong>42</strong> documentés</span>
 </div>
 <section class="category">
 <h2>Cœur</h2>
@@ -97,21 +97,21 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_core/index.html">zcrud_core</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Domaine pur et moteur d'édition Flutter-natif : ZFieldSpec, ports, thème, l10n, ZcrudScope.</p>
+<p class="role">Domaine pur et moteur d'édition Flutter-natif : <code>ZFieldSpec</code>, ports, thème, l10n, <code>ZcrudScope</code>. Aucune dépendance lourde.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_annotations/index.html">zcrud_annotations</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Annotations @ZcrudModel/@ZcrudField/@ZcrudId, lues par le générateur.</p>
+<p class="role">Annotations <code>@ZcrudModel</code>/<code>@ZcrudField</code>/<code>@ZcrudId</code>, lues statiquement par le générateur.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_generator/index.html">zcrud_generator</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Générateur build_runner : (dé)sérialisation, ZFieldSpec[] et enregistrement au registre.</p>
+<p class="role">Générateur <code>build_runner</code> : (dé)sérialisation, <code>ZFieldSpec[]</code> et enregistrement au registre depuis un modèle annoté.</p>
 </li>
 </ul>
 </section>
@@ -123,21 +123,21 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_riverpod/index.html">zcrud_riverpod</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Binding état/injection Riverpod (optionnel) — cible lex_douane/IFFD.</p>
+<p class="role">Binding état/injection Riverpod (optionnel).</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_get/index.html">zcrud_get</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Binding état/injection GetX + get_it (optionnel) — cible DODLP.</p>
+<p class="role">Binding état/injection GetX + get_it (optionnel).</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_provider/index.html">zcrud_provider</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Binding état/injection provider (optionnel).</p>
+<p class="role">Binding état/injection <code>provider</code> (optionnel).</p>
 </li>
 </ul>
 </section>
@@ -149,7 +149,7 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_list/index.html">zcrud_list</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Backend de liste Syncfusion (SfDataGrid) derrière le port ZListRenderer du cœur.</p>
+<p class="role">Backend de <strong>rendu</strong> Syncfusion (<code>SfDataGrid</code>) du port <code>ZListRenderer</code> — pas l'écran de liste (voir <code>zcrud_screen</code>).</p>
 </li>
 <li class="pkg-card">
 <div class="row">
@@ -163,7 +163,7 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_select/index.html">zcrud_select</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Présentateur de sélection (page/dialogue/feuille) au-dessus d'un fork vendored d'awesome_select.</p>
+<p class="role">Présentateur de sélection (page/dialogue/feuille) au-dessus d'une copie corrigée d'<code>awesome_select</code>.</p>
 </li>
 </ul>
 </section>
@@ -175,14 +175,14 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_markdown/index.html">zcrud_markdown</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Édition/lecture Markdown riche (Quill) avec ZCodec pluggable et embeds LaTeX/tableaux.</p>
+<p class="role">Édition/lecture Markdown riche (Quill) avec <code>ZCodec</code> pluggable et embeds LaTeX/tableaux.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_html/index.html">zcrud_html</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Champ HTML riche via WebView à contrôleur isolé — exclusif de zcrud_markdown.</p>
+<p class="role">Champ HTML riche, édition et lecture natives — exclusif de <code>zcrud_markdown</code>.</p>
 </li>
 </ul>
 </section>
@@ -208,7 +208,7 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_session/index.html">zcrud_session</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Moteur de session (ZStudySessionEngine) : file SRS cyclique, écriture par seam reviewCard unique.</p>
+<p class="role">Moteur de session (<code>ZStudySessionEngine</code>) : file SRS cyclique, écriture par seam <code>reviewCard</code> unique.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
@@ -255,7 +255,7 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_chat/index.html">zcrud_chat</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Contrôleur de conversation Flutter-natif (tranches ValueListenable, flux reprenables).</p>
+<p class="role">Contrôleur de conversation Flutter-natif (tranches <code>ValueListenable</code>, flux reprenables).</p>
 </li>
 <li class="pkg-card">
 <div class="row">
@@ -269,14 +269,21 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_chat_markdown/index.html">zcrud_chat_markdown</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Rendu Markdown/LaTeX du chat, derrière le seam ZChatRenderer.</p>
+<p class="role">Rendu Markdown/LaTeX du chat, derrière le seam <code>ZChatRenderer</code>.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_chat_material/index.html">zcrud_chat_material</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Builders Material calqués sur la référence lex_douane pour le composeur et les réglages de chat.</p>
+<p class="role">Habillage Material du composer, de la feuille de réglages (riche par défaut) et de la feuille d'outils du chat.</p>
+</li>
+<li class="pkg-card">
+<div class="row">
+<a class="pkg-name" href="./zcrud_chat_firestore/index.html">zcrud_chat_firestore</a>
+<span class="badge ok">documenté</span>
+</div>
+<p class="role">Dépôt Firestore des routeurs IA (<code>ZChatRouter</code>) : fabrique sur le repository générique, codec legacy, sémantique de suppression au choix.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
@@ -290,7 +297,7 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_chat_syncfusion/index.html">zcrud_chat_syncfusion</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Coquille Syncfusion AI AssistView et normalisation de flux texte, derrière ZChatRenderer.</p>
+<p class="role">Coquille Syncfusion AI AssistView et normalisation de flux texte, derrière <code>ZChatRenderer</code>.</p>
 </li>
 </ul>
 </section>
@@ -302,35 +309,35 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_geo/index.html">zcrud_geo</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Champs géo (point/aire/cercle/tracé) avec adaptateur carte OpenStreetMap optionnel.</p>
+<p class="role">Champs géo (point/aire/cercle/tracé) avec adaptateurs carte OpenStreetMap et Google au choix.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_geo_location/index.html">zcrud_geo_location</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Résolveur de position courante (geolocator) pour zcrud_geo, sans fuite de type SDK.</p>
+<p class="role">Résolveur de position courante (<code>geolocator</code>) pour <code>zcrud_geo</code>, sans fuite de type SDK.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_intl/index.html">zcrud_intl</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Champs téléphone/pays/adresse avec métadonnées embarquées hors-ligne.</p>
+<p class="role">Champs téléphone/pays/adresse/devise/état avec métadonnées embarquées hors-ligne.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_media/index.html">zcrud_media</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Champ média (dépôt/aperçu/vignette vidéo) au-dessus du port ZFilePicker du cœur.</p>
+<p class="role">Champ média (dépôt/aperçu/vignette vidéo) au-dessus du port <code>ZFilePicker</code> du cœur.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_field_extras/index.html">zcrud_field_extras</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Champs spécialisés PIN / autocomplétion / tableau éditable / icône.</p>
+<p class="role">Champs spécialisés PIN / autocomplétion / tableau éditable.</p>
 </li>
 </ul>
 </section>
@@ -342,14 +349,14 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_export/index.html">zcrud_export</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Export tabulaire Excel/PDF (Syncfusion) derrière une API neutre en octets.</p>
+<p class="role">Export tabulaire Excel/PDF (Syncfusion) derrière une API neutre en octets, plus les exporteurs de liste CSV/Excel du port <code>ZListExporter</code>.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
 <a class="pkg-name" href="./zcrud_export_pdf/index.html">zcrud_export_pdf</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Export PDF (gabarits de flashcards et documents tabulaires), sans dépendance tableur.</p>
+<p class="role">Export PDF (gabarits de flashcards, documents tabulaires, exporteur de liste <code>ZListExporter</code>), sans dépendance tableur.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
@@ -368,7 +375,7 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_ui_kit/index.html">zcrud_ui_kit</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Widgets d'état de contenu (vide/chargement/erreur) et boîte de dialogue de confirmation thémée.</p>
+<p class="role">Coquille de page et app-bar recherchable, états de contenu (vide/chargement/erreur), confirmation thémée, pastille de comptage.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
@@ -382,7 +389,7 @@ footer a { color: var(--accent); }
 <a class="pkg-name" href="./zcrud_menu/index.html">zcrud_menu</a>
 <span class="badge ok">documenté</span>
 </div>
-<p class="role">Menus contextuels découplés derrière un seam neutre, avec repli Material sans dépendance tierce.</p>
+<p class="role">Menus déclarés en données derrière un seam neutre : rendus liste et grille, ouverture par clic droit / appui long, repli sans dépendance tierce.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
@@ -390,6 +397,13 @@ footer a { color: var(--accent); }
 <span class="badge ok">documenté</span>
 </div>
 <p class="role">Politique de présentation d'édition (page/feuille/dialogue) dérivée du point de rupture.</p>
+</li>
+<li class="pkg-card">
+<div class="row">
+<a class="pkg-name" href="./zcrud_screen/index.html">zcrud_screen</a>
+<span class="badge ok">documenté</span>
+</div>
+<p class="role">Écran CRUD assemblé et déclaratif : liste, recherche, onglets, création/édition, fiche de détail, corbeille à trois gestes, gouvernance par ligne, sélection multiple et export.</p>
 </li>
 <li class="pkg-card">
 <div class="row">
@@ -404,6 +418,13 @@ footer a { color: var(--accent); }
 <span class="badge ok">documenté</span>
 </div>
 <p class="role">Backend de réordonnancement opt-in, avec repli zéro-dépendance si non installé.</p>
+</li>
+<li class="pkg-card">
+<div class="row">
+<a class="pkg-name" href="./zcrud_themes/index.html">zcrud_themes</a>
+<span class="badge ok">documenté</span>
+</div>
+<p class="role">Thèmes nommés : palettes auditées et fabriques de <code>ZcrudTheme</code> prêtes à l'emploi, sans widget propre.</p>
 </li>
 </ul>
 </section>

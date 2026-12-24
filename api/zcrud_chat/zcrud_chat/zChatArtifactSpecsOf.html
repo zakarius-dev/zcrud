@@ -75,11 +75,10 @@
   <pre class="language-dart"><code class="language-dart">List&lt;ZChatArtifactSpec&gt; zChatArtifactSpecsOf(
   ZChatNotebookController controller, {
   ZChatArtifactResolvers resolvers = ZChatArtifactResolvers.none,
-}) =&gt;
-    List&lt;ZChatArtifactSpec&gt;.unmodifiable(&lt;ZChatArtifactSpec&gt;[
-      for (final ZChatArtifactDeclaration d in controller.registry.declarations)
-        zChatArtifactSpecOf(d, controller: controller, resolvers: resolvers),
-    ]);</code></pre>
+}) =&gt; List&lt;ZChatArtifactSpec&gt;.unmodifiable(&lt;ZChatArtifactSpec&gt;[
+  for (final ZChatArtifactDeclaration d in controller.registry.declarations)
+    zChatArtifactSpecOf(d, controller: controller, resolvers: resolvers),
+]);</code></pre>
 </section>
 
 
@@ -106,7 +105,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

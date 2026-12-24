@@ -58,6 +58,8 @@
 <li><span class="parameter" id="param-reviewer"><span>required</span> <span class="type-annotation"><a href="../../zcrud_session/ZSessionReviewer.html">ZSessionReviewer</a></span> <span class="parameter-name">reviewer</span>, </span></li>
 <li><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span></li>
 <li><span class="parameter" id="param-mode"><span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZReviewMode.spaced</span>, </span></li>
+<li><span class="parameter" id="param-lapsePolicy"><span class="type-annotation"><a href="../../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a></span> <span class="parameter-name">lapsePolicy</span> = <span class="default-value">const ZLapseRequeuePolicy()</span>, </span></li>
+<li><span class="parameter" id="param-queuePolicy"><span class="type-annotation"><a href="../../zcrud_session/ZQueuePolicy-class.html">ZQueuePolicy</a>?</span> <span class="parameter-name">queuePolicy</span>, </span></li>
 </ol>})
     </section>
     
@@ -65,7 +67,9 @@
   <p>Construit le moteur à partir d'une file déjà sélectionnée <code>queue</code> et
 d'un seam de review <code>reviewer</code> (= <code>reviewCard</code> en production). Le
 <code>config</code> fournit le seuil de lapse <code>passThreshold</code> (réutilisé, jamais
-recopié) ; <code>mode</code> est le mode de session (défaut <code>spaced</code>).</p>
+recopié) ; <code>mode</code> est le mode de session (défaut <code>spaced</code>) ;
+<code>lapsePolicy</code> règle les offsets de réinsertion d'une carte ratée (défaut
+= comportement historique, positions inchangées).</p>
 <p>Le moteur ne détient aucun <code>ZSrsScheduler</code>/<code>ZRepetitionStore</code> : seul le
 <code>reviewer</code> écrit du SRS, par construction.</p>
 <p>Garde de mode — ce moteur écrit du SRS via son <code>reviewer</code> : il n'accepte
@@ -90,6 +94,8 @@ mode non-SRS servi par ce moteur, sous couvert d'un reviewer inerte.</p>
   required ZSessionReviewer reviewer,
   ZSrsConfig config = const ZSrsConfig(),
   ZReviewMode mode = ZReviewMode.spaced,
+  ZLapseRequeuePolicy lapsePolicy = const ZLapseRequeuePolicy(),
+  ZQueuePolicy? queuePolicy,
 })  : assert(
         mode == ZReviewMode.spaced || mode == ZReviewMode.learn,
         &#39;ZStudySessionEngine ne supporte que les modes SRS (spaced&#47;learn) : &#39;
@@ -105,6 +111,13 @@ mode non-SRS servi par ce moteur, sous couvert d'un reviewer inerte.</p>
       &#47;&#47; Même cas que `z_flashcard_repository.dart`.
       &#47;&#47; ignore: prefer_initializing_formals
       _config = config,
+      &#47;&#47; Même faux positif `prefer_initializing_formals` : champ privé,
+      &#47;&#47; paramètre public.
+      &#47;&#47; ignore: prefer_initializing_formals
+      _lapsePolicy = lapsePolicy,
+      &#47;&#47; Paramètre public, champ privé : pas d&#39;initializing formal possible.
+      &#47;&#47; ignore: prefer_initializing_formals
+      _queuePolicy = queuePolicy,
       _state = ZSessionState.initial(queue, mode: mode);</code></pre>
 </section>
 
@@ -133,7 +146,7 @@ mode non-SRS servi par ce moteur, sous couvert d'un reviewer inerte.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the zResolveRoutedStudyPort function from the zcrud_chat_study library, for the Dart programming language.">
+  <title>zResolveRoutedStudyPort function - zcrud_chat_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_chat_study</a></li>
+    <li><a href="../zcrud_chat_study/">zcrud_chat_study.dart</a></li>
+    <li class="self-crumb">zResolveRoutedStudyPort&lt;<wbr><span class="type-parameter">P extends Object</span>&gt; function</li>
+  </ol>
+  <div class="self-name">zResolveRoutedStudyPort</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_chat_study&#47;zcrud_chat_study-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">zResolveRoutedStudyPort&lt;<wbr><span class="type-parameter">P extends Object</span>&gt;</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat_study/ZRoutedStudyTarget-class.html">ZRoutedStudyTarget</a><span class="signature">&lt;<wbr><span class="type-parameter">P</span>&gt;</span></span>&gt;</span></span>&gt;</span></span>
+<span class="name ">zResolveRoutedStudyPort</span>&lt;<wbr><span class="type-parameter">P extends Object</span>&gt;(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="zResolveRoutedStudyPort-param-catalog"><span>required</span> <span class="type-annotation">ZChatRouteCatalogPort</span> <span class="parameter-name">catalog</span>, </span></li>
+<li><span class="parameter" id="zResolveRoutedStudyPort-param-routerId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">routerId</span>, </span></li>
+<li><span class="parameter" id="zResolveRoutedStudyPort-param-gate"><span>required</span> <span class="type-annotation">ZChatRouteGate</span> <span class="parameter-name">gate</span>, </span></li>
+<li><span class="parameter" id="zResolveRoutedStudyPort-param-handlers"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">P</span>&gt;</span></span> <span class="parameter-name">handlers</span>, </span></li>
+<li><span class="parameter" id="zResolveRoutedStudyPort-param-taskKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">taskKey</span>, </span></li>
+<li><span class="parameter" id="zResolveRoutedStudyPort-param-requestRouteId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">requestRouteId</span>, </span></li>
+<li><span class="parameter" id="zResolveRoutedStudyPort-param-fallback"><span class="type-annotation">P?</span> <span class="parameter-name">fallback</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Résout la route de <code>taskKey</code> puis désigne le port qui l'exécute.</p>
+<p>Rend un <code>Left</code> typé — et <strong>n'appelle aucun port</strong> — dans trois cas : le
+routeur est introuvable ou inactif (refus du catalogue, rendu tel quel),
+le gate refuse (refus du gate, rendu tel quel), aucune identité ne
+désigne de port et aucun repli n'est déclaré (<code>ZNotFoundFailure</code>).</p>
+<p><code>requestRouteId</code> est la route que porte déjà la requête, ou <code>null</code> pour
+un contrat qui n'en transporte pas — la route vient alors entièrement de
+la configuration (clé de tâche + catalogue).</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Future&lt;ZResult&lt;ZRoutedStudyTarget&lt;P&gt;&gt;&gt; zResolveRoutedStudyPort&lt;P extends Object&gt;({
+  required ZChatRouteCatalogPort catalog,
+  required String routerId,
+  required ZChatRouteGate gate,
+  required Map&lt;String, P&gt; handlers,
+  required String taskKey,
+  required String? requestRouteId,
+  P? fallback,
+}) async {
+  final ZResult&lt;ZChatRouter&gt; router = await catalog.resolveRouter(routerId);
+  return router.fold(
+    (ZFailure failure) =&gt; Left&lt;ZFailure, ZRoutedStudyTarget&lt;P&gt;&gt;(failure),
+    (ZChatRouter r) {
+      final ZChatRouteResolution resolution =
+          ZChatRouteResolution.from(r, taskKey);
+      final ZResult&lt;Unit&gt; allowed = gate.canRoute(
+        taskKey,
+        tier: resolution.tier,
+        requiredAccessTokens: resolution.requiredAccessTokens,
+      );
+      final ZFailure? denied = zRoutedStudyFailureOf&lt;Unit&gt;(allowed);
+      if (denied != null) {
+        return Left&lt;ZFailure, ZRoutedStudyTarget&lt;P&gt;&gt;(denied);
+      }
+      &#47;&#47; Le choix explicite de l&#39;appelant prime sur la configuration : une
+      &#47;&#47; requête qui nomme déjà sa route n&#39;est jamais réécrite par le
+      &#47;&#47; catalogue (même règle que la projection de résolution du kernel).
+      final String? routeId = requestRouteId ?? resolution.routeName;
+      final List&lt;String&gt; ids = &lt;String&gt;[];
+      for (final String? candidate in &lt;String?&gt;[
+        resolution.handlerId,
+        routeId,
+        resolution.routeName,
+      ]) {
+        if (candidate != null &amp;&amp; !ids.contains(candidate)) ids.add(candidate);
+      }
+      P? port;
+      for (final String id in ids) {
+        port = handlers[id];
+        if (port != null) break;
+      }
+      port ??= fallback;
+      if (port == null) {
+        return Left&lt;ZFailure, ZRoutedStudyTarget&lt;P&gt;&gt;(
+          ZNotFoundFailure(
+            &#39;no study port handles this route&#39;,
+            id: ids.isEmpty ? taskKey : ids.first,
+            entity: kZRoutedStudyPortKind,
+          ),
+        );
+      }
+      return Right&lt;ZFailure, ZRoutedStudyTarget&lt;P&gt;&gt;(
+        ZRoutedStudyTarget&lt;P&gt;(port: port, routeId: routeId),
+      );
+    },
+  );
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_chat_study</a></li>
+    <li><a href="../zcrud_chat_study/">zcrud_chat_study</a></li>
+    <li class="self-crumb">zResolveRoutedStudyPort&lt;<wbr><span class="type-parameter">P extends Object</span>&gt; function</li>
+</ol>
+
+    <h5>zcrud_chat_study library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_chat_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

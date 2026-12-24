@@ -65,7 +65,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatBlockRenderRequest.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatBlockRenderRequest/ZChatBlockRenderRequest.html">ZChatBlockRenderRequest</a></span><span class="signature">({<span class="parameter" id="param-block"><span>required</span> <span class="type-annotation">ZContentBlock</span> <span class="parameter-name">block</span>, </span><span class="parameter" id="param-message"><span>required</span> <span class="type-annotation">ZChatMessage</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-blockIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">blockIndex</span> = <span class="default-value">0</span>, </span><span class="parameter" id="param-isStreaming"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isStreaming</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-streamingText"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">streamingText</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatBlockRenderRequest/ZChatBlockRenderRequest.html">ZChatBlockRenderRequest</a></span><span class="signature">({<span class="parameter" id="param-block"><span>required</span> <span class="type-annotation">ZContentBlock</span> <span class="parameter-name">block</span>, </span><span class="parameter" id="param-message"><span>required</span> <span class="type-annotation">ZChatMessage</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-blockIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">blockIndex</span> = <span class="default-value">0</span>, </span><span class="parameter" id="param-isStreaming"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isStreaming</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-streamingText"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">streamingText</span>, </span><span class="parameter" id="param-onCitationTap"><span class="type-annotation">void</span> <span class="parameter-name">onCitationTap</span>(<span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)?</span>})</span>
         </dt>
         <dd>
           Construit une requête de rendu de bloc.
@@ -140,6 +140,19 @@ métadonnées sans qu'il ait à les re-chercher.
 
 </dd>
 
+        <dt id="onCitationTap" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatBlockRenderRequest/onCitationTap.html">onCitationTap</a></span>
+  <span class="signature">&#8594; void Function<span class="signature">(<span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)</span>?</span>
+  
+
+</dt>
+<dd>
+  Renvoi <code>[index]</code> activé, indexé à partir de 1. <code>null</code> : le texte reste
+un <code>Text</code> ordinaire, y compris les crochets.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
@@ -154,7 +167,7 @@ métadonnées sans qu'il ait à les re-chercher.
 
         <dt id="streamingText" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatBlockRenderRequest/streamingText.html">streamingText</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span>
   
 
 </dt>
@@ -250,7 +263,7 @@ quand le bloc n'est pas celui d'une réponse en vol.
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

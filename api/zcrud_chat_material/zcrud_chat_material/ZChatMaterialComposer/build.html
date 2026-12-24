@@ -165,8 +165,34 @@ Widget build(BuildContext context) {
       color: scheme.error,
     ),
     &#47;&#47; Via le créneau du socle : même site d&#39;envoi que le geste « valider ».
-    sendBuilder: (BuildContext context, ZChatComposerSlot slot) =&gt;
-        ZChatMaterialSendFab(slot: slot, chrome: chrome),
+    &#47;&#47; Précédence : le builder de l&#39;hôte prime sur le disque Material —
+    &#47;&#47; l&#39;hôte remplace UNE pièce et garde toutes les autres. Pour les seize
+    &#47;&#47; autres créneaux, le socle applique lui-même cette précédence : un
+    &#47;&#47; builder fourni rend la pièce entière, le glyphe Material posé
+    &#47;&#47; ci-dessus n&#39;est alors pas consommé.
+    sendBuilder:
+        sendBuilder ??
+        (BuildContext context, ZChatComposerSlot slot) =&gt;
+            ZChatMaterialSendFab(slot: slot, chrome: chrome),
+    attachments: attachments,
+    onScanAttachment: onScanAttachment,
+    onSelectSuggestion: onSelectSuggestion,
+    plusBuilder: plusBuilder,
+    thinkingBuilder: thinkingBuilder,
+    webSearchBuilder: webSearchBuilder,
+    toolsBuilder: toolsBuilder,
+    effortBuilder: effortBuilder,
+    modelBuilder: modelBuilder,
+    stopBuilder: stopBuilder,
+    hintBuilder: hintBuilder,
+    attachmentsBuilder: attachmentsBuilder,
+    attachmentThumbnailBuilder: attachmentThumbnailBuilder,
+    dictationBuilder: dictationBuilder,
+    draftNoticeBuilder: draftNoticeBuilder,
+    editingBannerBuilder: editingBannerBuilder,
+    progressBuilder: progressBuilder,
+    suggestionsBuilder: suggestionsBuilder,
+    suggestionGlyphBuilder: suggestionGlyphBuilder,
   );
 }</code></pre>
 </section>
@@ -196,7 +222,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat_material
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

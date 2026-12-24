@@ -68,7 +68,7 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
   <dd>
     <ul class="gt-separated dark clazz-relationships">
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
-        <li><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html">ChangeNotifier</a></li>
+        <li><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier-class.html">ChangeNotifier</a></li>
       <li>ZWhiteExamSessionEngine</li>
     </ul>
   </dd>
@@ -89,7 +89,7 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZWhiteExamSessionEngine.new" class="callable">
-          <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/ZWhiteExamSessionEngine.html">ZWhiteExamSessionEngine</a></span><span class="signature">({<span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span><span class="parameter" id="param-scorer"><span class="type-annotation"><a href="../zcrud_session/ZExamScoringPort.html">ZExamScoringPort</a></span> <span class="parameter-name">scorer</span> = <span class="default-value">scoreWhiteExam</span></span>})</span>
+          <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/ZWhiteExamSessionEngine.html">ZWhiteExamSessionEngine</a></span><span class="signature">({<span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span><span class="parameter" id="param-scorer"><span class="type-annotation"><a href="../zcrud_session/ZExamScoringPort.html">ZExamScoringPort</a></span> <span class="parameter-name">scorer</span> = <span class="default-value">scoreWhiteExam</span>, </span><span class="parameter" id="param-successRatio"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">successRatio</span>, </span><span class="parameter" id="param-startImmediately"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">startImmediately</span> = <span class="default-value">false</span></span>})</span>
         </dt>
         <dd>
           Construit le moteur à partir d'une file déjà sélectionnée <code>queue</code>.
@@ -110,6 +110,31 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
 </dt>
 <dd>
   Nombre de cartes déjà répondues.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="answeredCount" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/answeredCount.html">answeredCount</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Nombre de questions de la file portant une réponse — donnée ou « je ne
+sais pas ».
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="answersByIndex" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/answersByIndex.html">answersByIndex</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>, <span class="type-parameter"><a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Réponses rangées sous l'index de leur question (lecture seule).
   <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
@@ -139,7 +164,7 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
 </dd>
 
         <dt id="hasListeners" class="property inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/hasListeners.html">hasListeners</a></span>
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/hasListeners.html">hasListeners</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -158,6 +183,18 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
 </dt>
 <dd>
   <code>true</code> si et seulement si l'examen est soumis et figé.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="marked" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/marked.html">marked</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Index des questions marquées par le candidat (lecture seule).
   <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
@@ -223,6 +260,43 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
 
 </dd>
 
+        <dt id="successRatio" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/successRatio.html">successRatio</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Taux de réussite exigé, borné à <code>[0, 1]</code>, ou <code>null</code> si l'application
+n'en a déclaré aucun (ou en a déclaré un inexploitable).
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="unansweredCount" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/unansweredCount.html">unansweredCount</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Nombre de questions de la file sans réponse.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="verdict" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/verdict.html">verdict</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_session/ZWhiteExamVerdict-class.html">ZWhiteExamVerdict</a>?</span>
+  
+
+</dt>
+<dd>
+  Verdict de réussite, ou <code>null</code> tant qu'il n'y a rien à juger.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
     </dl>
   </section>
 
@@ -233,7 +307,7 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="addListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -259,8 +333,22 @@ linéairement.
 
 </dd>
 
+        <dt id="answerAt" class="callable">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/answerAt.html">answerAt</a></span><span class="signature">(<wbr><span class="parameter" id="answerAt-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span>, </span><span class="parameter" id="answerAt-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre une réponse de <code>quality</code> pour la question <code>index</code>, quel que
+soit l'ordre de saisie.
+  
+
+</dd>
+
         <dt id="dispose" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/dispose.html">dispose</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/dispose.html">dispose</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -269,6 +357,19 @@ linéairement.
 <dd class="inherited">
   Discards any resources used by the object.
   <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="dontKnowAt" class="callable">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/dontKnowAt.html">dontKnowAt</a></span><span class="signature">(<wbr><span class="parameter" id="dontKnowAt-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre « je ne sais pas » pour la question <code>index</code>.
+  
 
 </dd>
 
@@ -286,7 +387,7 @@ linéairement.
 </dd>
 
         <dt id="notifyListeners" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -299,7 +400,7 @@ linéairement.
 </dd>
 
         <dt id="removeListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -326,7 +427,7 @@ notified when the object changes.
 </dd>
 
         <dt id="submit" class="callable">
-  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/submit.html">submit</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/submit.html">submit</a></span><span class="signature">(<wbr>{<span class="parameter" id="submit-param-countUnansweredAsIncorrect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">countUnansweredAsIncorrect</span> = <span class="default-value">false</span></span>})
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -335,6 +436,19 @@ notified when the object changes.
 <dd>
   Soumet l'examen : <code>running → submitted</code>, fige l'état et calcule le
 score via le seam <a href="../zcrud_session/ZExamScoringPort.html">ZExamScoringPort</a>.
+  
+
+</dd>
+
+        <dt id="toggleMarkAt" class="callable">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamSessionEngine/toggleMarkAt.html">toggleMarkAt</a></span><span class="signature">(<wbr><span class="parameter" id="toggleMarkAt-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Bascule le marquage de la question <code>index</code> — sans toucher à sa réponse.
   
 
 </dd>
@@ -402,7 +516,7 @@ score via le seam <a href="../zcrud_session/ZExamScoringPort.html">ZExamScoringP
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

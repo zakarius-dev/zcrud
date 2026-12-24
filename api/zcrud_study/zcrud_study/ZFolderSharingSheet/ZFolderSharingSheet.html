@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the ZFolderSharingSheet.new constructor from Class ZFolderSharingSheet from the zcrud_study library, for the Dart programming language.">
+  <title>ZFolderSharingSheet.new constructor - ZFolderSharingSheet - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/">zcrud_study.dart</a></li>
+    <li><a href="../../zcrud_study/ZFolderSharingSheet-class.html">ZFolderSharingSheet</a></li>
+    <li class="self-crumb">ZFolderSharingSheet.new const constructor</li>
+  </ol>
+  <div class="self-name">ZFolderSharingSheet.new</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_study&#47;ZFolderSharingSheet-class-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-constructor">ZFolderSharingSheet</span> constructor 
+</h1></div>
+
+    <section class="multi-line-signature">
+      const
+      <span class="name ">ZFolderSharingSheet</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-port"><span>required</span> <span class="type-annotation"><a href="../../zcrud_study/ZStudySharingPort-class.html">ZStudySharingPort</a></span> <span class="parameter-name">port</span>, </span></li>
+<li><span class="parameter" id="param-folderId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">folderId</span>, </span></li>
+<li><span class="parameter" id="param-labels"><span>required</span> <span class="type-annotation"><a href="../../zcrud_study/ZFolderSharingLabels-class.html">ZFolderSharingLabels</a></span> <span class="parameter-name">labels</span>, </span></li>
+<li><span class="parameter" id="param-roleLabel"><span>required</span> <span class="type-annotation"><a href="../../zcrud_study/ZMembershipRoleLabel.html">ZMembershipRoleLabel</a></span> <span class="parameter-name">roleLabel</span>, </span></li>
+<li><span class="parameter" id="param-adminPort"><span class="type-annotation"><a href="../../zcrud_study/ZStudySharingAdminPort-class.html">ZStudySharingAdminPort</a>?</span> <span class="parameter-name">adminPort</span>, </span></li>
+<li><span class="parameter" id="param-principalResolver"><span class="type-annotation"><a href="../../zcrud_study/ZPrincipalResolver.html">ZPrincipalResolver</a>?</span> <span class="parameter-name">principalResolver</span>, </span></li>
+<li><span class="parameter" id="param-onRevokeMembership"><span class="type-annotation"><a href="../../zcrud_study/ZMembershipRevoker.html">ZMembershipRevoker</a>?</span> <span class="parameter-name">onRevokeMembership</span>, </span></li>
+<li><span class="parameter" id="param-initialLink"><span class="type-annotation"><a href="../../zcrud_study/ZShareLink-class.html">ZShareLink</a>?</span> <span class="parameter-name">initialLink</span>, </span></li>
+<li><span class="parameter" id="param-initialPublicFolder"><span class="type-annotation"><a href="../../zcrud_study/ZPublicStudyFolder-class.html">ZPublicStudyFolder</a>?</span> <span class="parameter-name">initialPublicFolder</span>, </span></li>
+<li><span class="parameter" id="param-roles"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_study/ZMembershipRole.html">ZMembershipRole</a></span>&gt;</span></span> <span class="parameter-name">roles</span> = <span class="default-value">const &lt;ZMembershipRole&gt;[ZMembershipRole.contributor, ZMembershipRole.viewer]</span>, </span></li>
+<li><span class="parameter" id="param-onCopyLink"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_study/ZShareLink-class.html">ZShareLink</a></span>&gt;</span>?</span> <span class="parameter-name">onCopyLink</span>, </span></li>
+<li><span class="parameter" id="param-onSetJoinableWithLink"><span class="type-annotation"><a href="../../zcrud_study/ZSharingFlagUpdater.html">ZSharingFlagUpdater</a>?</span> <span class="parameter-name">onSetJoinableWithLink</span>, </span></li>
+<li><span class="parameter" id="param-onSetMembersCanInvite"><span class="type-annotation"><a href="../../zcrud_study/ZSharingFlagUpdater.html">ZSharingFlagUpdater</a>?</span> <span class="parameter-name">onSetMembersCanInvite</span>, </span></li>
+<li><span class="parameter" id="param-joinableWithLink"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">joinableWithLink</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-membersCanInvite"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">membersCanInvite</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-onFailure"><span class="type-annotation"><a href="../../zcrud_study/ZSharingFailureReporter.html">ZSharingFailureReporter</a>?</span> <span class="parameter-name">onFailure</span>, </span></li>
+<li><span class="parameter" id="param-availability"><span class="type-annotation"><a href="../../zcrud_study/ZFeatureAvailability-class.html">ZFeatureAvailability</a>?</span> <span class="parameter-name">availability</span>, </span></li>
+<li><span class="parameter" id="param-acl"><span class="type-annotation">ZAcl?</span> <span class="parameter-name">acl</span>, </span></li>
+<li><span class="parameter" id="param-featureKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">featureKey</span> = <span class="default-value">zFeatureKeyFolderSharing</span>, </span></li>
+<li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
+</ol>})
+    </section>
+    
+<section class="desc markdown">
+  <p>Construit la feuille autour du <code>port</code> et du dossier <code>folderId</code>.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">const ZFolderSharingSheet({
+  required this.port,
+  required this.folderId,
+  required this.labels,
+  required this.roleLabel,
+  this.adminPort,
+  this.principalResolver,
+  this.onRevokeMembership,
+  this.initialLink,
+  this.initialPublicFolder,
+  this.roles = const &lt;ZMembershipRole&gt;[
+    ZMembershipRole.contributor,
+    ZMembershipRole.viewer,
+  ],
+  this.onCopyLink,
+  this.onSetJoinableWithLink,
+  this.onSetMembersCanInvite,
+  this.joinableWithLink = false,
+  this.membersCanInvite = false,
+  this.onFailure,
+  this.availability,
+  this.acl,
+  this.featureKey = zFeatureKeyFolderSharing,
+  super.key,
+});</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/ZFolderSharingSheet-class.html">ZFolderSharingSheet</a></li>
+    <li class="self-crumb">ZFolderSharingSheet.new const constructor</li>
+</ol>
+
+    <h5>ZFolderSharingSheet class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

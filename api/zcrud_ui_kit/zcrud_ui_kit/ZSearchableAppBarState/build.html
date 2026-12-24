@@ -182,15 +182,19 @@ Widget build(BuildContext context) {
   return ValueListenableBuilder&lt;bool&gt;(
     valueListenable: _controller.isSearching,
     builder: (context, searching, _) {
-      &#47;&#47; Dégradé d&#39;identité: `null` (défaut, aucun resolver hôte) ⇒ ni
-      &#47;&#47; `flexibleSpace` ni `foregroundColor` ⇒ AppBar strictement inchangée.
-      final ZGradientSpec? gradient = _zAppBarGradient(
+      &#47;&#47; Chrome d&#39;identité: `none` (profil neutre, ou aucune identité
+      &#47;&#47; dérivable) ⇒ ni `flexibleSpace` ni `foregroundColor` ni `elevation`
+      &#47;&#47; ⇒ AppBar strictement inchangée.
+      final _ZAppBarChrome chrome = _zAppBarChrome(
         context,
-        widget.gradientKey,
+        gradientKey: widget.gradientKey,
+        signatureKey: widget.signatureKey,
+        title: widget.title,
       );
       return AppBar(
-        flexibleSpace: _zGradientFlexibleSpace(gradient),
-        foregroundColor: gradient?.onGradient,
+        flexibleSpace: chrome.flexibleSpace,
+        foregroundColor: chrome.foregroundColor,
+        elevation: chrome.elevation,
         leading: _zBuildLeading(
           context,
           _controller,
@@ -248,7 +252,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -91,7 +91,7 @@ hôte — qui dessine le sien depuis <code>ctx.field.label</code>).</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZFreeWidgetFieldWidget.new" class="callable">
-          <span class="name"><a href="../zcrud_core/ZFreeWidgetFieldWidget/ZFreeWidgetFieldWidget.html">ZFreeWidgetFieldWidget</a></span><span class="signature">({<span class="parameter" id="param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="param-value"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">value</span>, </span><span class="parameter" id="param-onChanged"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">onChanged</span>, </span><span class="parameter" id="param-valueOf"><span class="type-annotation"><a href="../zcrud_core/ZValueOf.html">ZValueOf</a>?</span> <span class="parameter-name">valueOf</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/ZFreeWidgetFieldWidget/ZFreeWidgetFieldWidget.html">ZFreeWidgetFieldWidget</a></span><span class="signature">({<span class="parameter" id="param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="param-value"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">value</span>, </span><span class="parameter" id="param-onChanged"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">onChanged</span>, </span><span class="parameter" id="param-valueOf"><span class="type-annotation"><a href="../zcrud_core/ZValueOf.html">ZValueOf</a>?</span> <span class="parameter-name">valueOf</span>, </span><span class="parameter" id="param-setPendingInput"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZPendingInput-class.html">ZPendingInput</a>?</span>&gt;</span>?</span> <span class="parameter-name">setPendingInput</span>, </span><span class="parameter" id="param-normalizeValue"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span>?</span> <span class="parameter-name">normalizeValue</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit le champ pour <code>field</code>, valeur courante <code>value</code> (lue par le widget
@@ -142,6 +142,19 @@ hôte), notifiant <code>onChanged</code> (branché sur <code>setValue</code> par
 
 </dd>
 
+        <dt id="normalizeValue" class="property">
+  <span class="name"><a href="../zcrud_core/ZFreeWidgetFieldWidget/normalizeValue.html">normalizeValue</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Réécrit la valeur sans la modifier, remis tel quel au builder hôte
+(<code>ZFieldWidgetContext.normalizeValue</code>). <code>null</code> hors formulaire.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="onChanged" class="property">
   <span class="name"><a href="../zcrud_core/ZFreeWidgetFieldWidget/onChanged.html">onChanged</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span>
@@ -163,6 +176,20 @@ hôte), notifiant <code>onChanged</code> (branché sur <code>setValue</code> par
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="setPendingInput" class="property">
+  <span class="name"><a href="../zcrud_core/ZFreeWidgetFieldWidget/setPendingInput.html">setPendingInput</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZPendingInput-class.html">ZPendingInput</a>?</span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Signale une saisie affichée et pas encore écrite, remis tel quel au
+builder hôte (<code>ZFieldWidgetContext.setPendingInput</code>). <code>null</code> hors
+formulaire.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -384,7 +411,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

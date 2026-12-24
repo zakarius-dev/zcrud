@@ -61,10 +61,14 @@
 <li><span class="parameter" id="param-confirmArtifactAction"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactConfirm.html">ZChatArtifactConfirm</a>?</span> <span class="parameter-name">confirmArtifactAction</span>, </span></li>
 <li><span class="parameter" id="param-artifactMenuBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">artifactMenuBuilder</span>, </span></li>
 <li><span class="parameter" id="param-artifactMenuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">artifactMenuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span>, </span></li>
+<li><span class="parameter" id="param-artifactMenuAnchor"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span> <span class="parameter-name">artifactMenuAnchor</span> = <span class="default-value">ZChatArtifactMenuAnchor.adaptive</span>, </span></li>
+<li><span class="parameter" id="param-artifactHostPosition"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactHostPosition.html">ZChatArtifactHostPosition</a></span> <span class="parameter-name">artifactHostPosition</span> = <span class="default-value">ZChatArtifactHostPosition.above</span>, </span></li>
 <li><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span></li>
 <li><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span></li>
 <li><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-composer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">composer</span>, </span></li>
+<li><span class="parameter" id="param-thinkingBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">thinkingBuilder</span>, </span></li>
+<li><span class="parameter" id="param-onCitationTap"><span class="type-annotation"><a href="../../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a>?</span> <span class="parameter-name">onCitationTap</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -87,10 +91,14 @@
   this.confirmArtifactAction,
   this.artifactMenuBuilder,
   this.artifactMenuCrossAxisCount = kZChatArtifactMenuCrossAxisCount,
+  this.artifactMenuAnchor = ZChatArtifactMenuAnchor.adaptive,
+  this.artifactHostPosition = ZChatArtifactHostPosition.above,
   this.collapsedMaxHeight,
   this.padding,
   this.reverse = false,
   this.composer,
+  this.thinkingBuilder,
+  this.onCitationTap,
   super.key,
 });</code></pre>
 </section>
@@ -120,7 +128,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

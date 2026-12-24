@@ -62,7 +62,14 @@
       </section>
       
 <section class="desc markdown">
-  <p><code>true</code> si la génération de cet artefact exige un <strong>sujet</strong> non vide, au
+  <p>L'accent de cet artefact est-il porté <strong>même quand il est absent</strong> ?</p>
+<p><code>false</code> (défaut) : la teinte dit l'<strong>état</strong> — un artefact vide est
+rendu éteint.</p>
+<p><code>true</code> : la teinte dit la <strong>nature</strong> de l'artefact et l'accompagne en
+permanence ; l'existence reste portée par le compte et par l'annonce
+d'accessibilité, qui continuent de distinguer « déjà généré » de
+« aucun contenu ».</p>
+<p><code>true</code> si la génération de cet artefact exige un <strong>sujet</strong> non vide, au
 même titre qu'une matière non vide (<code>ZChatArtifactGenerationRequest. subjectRequired</code>). Déclaré ici pour que le cas courant n'exige aucun
 ajusteur de requête.</p>
 </section>
@@ -99,7 +106,7 @@ ajusteur de requête.</p>
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

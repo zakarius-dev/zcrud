@@ -82,20 +82,18 @@ stable par <code>id</code> (ordre total). Erreur d'accès → <code>Left(ZCacheF
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Future&lt;ZResult&lt;List&lt;ZSyncEntry&lt;T&gt;&gt;&gt;&gt; syncEntries() =&gt; _guard(() async {
-      final out = &lt;ZSyncEntry&lt;T&gt;&gt;[];
-      for (final key in _box.keys) {
-        final id = key.toString();
-        final map = _rawMap(id, _box.get(key));
-        if (map == null) continue; &#47;&#47; corrompu → écarté + loggé par _rawMap
-        final entity = _decodeEntity(id, map);
-        if (entity == null) continue; &#47;&#47; non décodable → écarté (AD-10)
-        out.add(
-          ZSyncEntry&lt;T&gt;(entity: entity, meta: ZSyncMeta.fromJson(map)),
-        );
-      }
-      out.sort((a, b) =&gt; (a.id ?? &#39;&#39;).compareTo(b.id ?? &#39;&#39;));
-      return Right&lt;ZFailure, List&lt;ZSyncEntry&lt;T&gt;&gt;&gt;(out);
-    });</code></pre>
+  final out = &lt;ZSyncEntry&lt;T&gt;&gt;[];
+  for (final key in _box.keys) {
+    final id = key.toString();
+    final map = _rawMap(id, _box.get(key));
+    if (map == null) continue; &#47;&#47; corrompu → écarté + loggé par _rawMap
+    final entity = _decodeEntity(id, map);
+    if (entity == null) continue; &#47;&#47; non décodable → écarté (AD-10)
+    out.add(ZSyncEntry&lt;T&gt;(entity: entity, meta: ZSyncMeta.fromJson(map)));
+  }
+  out.sort((a, b) =&gt; (a.id ?? &#39;&#39;).compareTo(b.id ?? &#39;&#39;));
+  return Right&lt;ZFailure, List&lt;ZSyncEntry&lt;T&gt;&gt;&gt;(out);
+});</code></pre>
 </section>
 
 
@@ -123,7 +121,7 @@ Future&lt;ZResult&lt;List&lt;ZSyncEntry&lt;T&gt;&gt;&gt;&gt; syncEntries() =&gt;
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

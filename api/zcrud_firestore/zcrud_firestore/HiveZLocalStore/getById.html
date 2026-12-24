@@ -78,37 +78,37 @@ soft-deleted (<code>null ≠ erreur</code>, AD-11).</p>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Future&lt;ZResult&lt;T&gt;&gt; getById(String id) =&gt; _guard(() async {
-      if (!_box.containsKey(id)) {
-        return Left&lt;ZFailure, T&gt;(
-          ZNotFoundFailure(&#39;Entité introuvable&#39;, id: id, entity: _kind),
-        );
-      }
-      final map = _rawMap(id, _box.get(id));
-      if (map == null) {
-        return Left&lt;ZFailure, T&gt;(
-          ZNotFoundFailure(&#39;Entrée corrompue&#39;, id: id, entity: _kind),
-        );
-      }
-      if (!_isVisible(map)) {
-        return Left&lt;ZFailure, T&gt;(
-          ZNotFoundFailure(
-            map[_kIsDeleted] == true
-                ? &#39;Entité soft-deleted&#39;
-                : &#39;Entité non visible (is_deleted absent — hors invariant &#39;
-                    &#39;zcrud-native)&#39;,
-            id: id,
-            entity: _kind,
-          ),
-        );
-      }
-      final entity = _decodeEntity(id, map);
-      if (entity == null) {
-        return Left&lt;ZFailure, T&gt;(
-          ZNotFoundFailure(&#39;Entrée corrompue&#39;, id: id, entity: _kind),
-        );
-      }
-      return Right&lt;ZFailure, T&gt;(entity);
-    });</code></pre>
+  if (!_box.containsKey(id)) {
+    return Left&lt;ZFailure, T&gt;(
+      ZNotFoundFailure(&#39;Entité introuvable&#39;, id: id, entity: _kind),
+    );
+  }
+  final map = _rawMap(id, _box.get(id));
+  if (map == null) {
+    return Left&lt;ZFailure, T&gt;(
+      ZNotFoundFailure(&#39;Entrée corrompue&#39;, id: id, entity: _kind),
+    );
+  }
+  if (!_isVisible(map)) {
+    return Left&lt;ZFailure, T&gt;(
+      ZNotFoundFailure(
+        map[_kIsDeleted] == true
+            ? &#39;Entité soft-deleted&#39;
+            : &#39;Entité non visible (is_deleted absent — hors invariant &#39;
+                  &#39;zcrud-native)&#39;,
+        id: id,
+        entity: _kind,
+      ),
+    );
+  }
+  final entity = _decodeEntity(id, map);
+  if (entity == null) {
+    return Left&lt;ZFailure, T&gt;(
+      ZNotFoundFailure(&#39;Entrée corrompue&#39;, id: id, entity: _kind),
+    );
+  }
+  return Right&lt;ZFailure, T&gt;(entity);
+});</code></pre>
 </section>
 
 
@@ -136,7 +136,7 @@ Future&lt;ZResult&lt;T&gt;&gt; getById(String id) =&gt; _guard(() async {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

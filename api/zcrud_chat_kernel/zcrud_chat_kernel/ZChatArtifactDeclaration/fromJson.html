@@ -92,6 +92,8 @@
           ZChatArtifactVerb.fromJson,
         ) ??
         const &lt;ZChatArtifactVerb&gt;[],
+    activation: ZChatArtifactActivation.fromJson(map[&#39;activation&#39;]),
+    activationPromptToken: zJsonStringOrNull(map[&#39;activation_prompt_token&#39;]),
     hasCount: zJsonBool(map[&#39;has_count&#39;], false),
     subjectRequired: zJsonBool(map[&#39;subject_required&#39;], false),
     &#47;&#47; Le style est à PLAT sur la déclaration, sous ses propres clés
@@ -129,7 +131,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -73,6 +73,8 @@ la tranche ; aucun <code>children: [...]</code> de lignes n'est construit).</p>
 mémoire : il est <strong>orthogonal</strong> à <a href="../../zcrud_list/ZSfDataGridRenderer/onLoadMore.html">onLoadMore</a> (pagination backend par
 curseur). Les deux peuvent coexister, mais un hôte qui pagine côté
 backend n'a normalement pas besoin de celui-ci.</p>
+<p>La page courante survit aux mutations ; une demande nouvelle
+(<code>ZListInteraction.queryKey</code> ou tri reçu différents) ramène à la première.</p>
 </section>
 
       
@@ -107,7 +109,7 @@ backend n'a normalement pas besoin de celui-ci.</p>
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

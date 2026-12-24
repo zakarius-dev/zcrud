@@ -63,6 +63,7 @@
 <li><span class="parameter" id="zChatNotebookArtifactsSlot-param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span></li>
 <li><span class="parameter" id="zChatNotebookArtifactsSlot-param-menuBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span></li>
 <li><span class="parameter" id="zChatNotebookArtifactsSlot-param-menuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">menuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span>, </span></li>
+<li><span class="parameter" id="zChatNotebookArtifactsSlot-param-menuAnchor"><span class="type-annotation"><a href="../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span> <span class="parameter-name">menuAnchor</span> = <span class="default-value">ZChatArtifactMenuAnchor.adaptive</span>, </span></li>
 </ol>})
 
         
@@ -93,9 +94,12 @@ l'hôte, rendu au-dessus de la barre. Les autres paramètres sont relayés à
   double? spacing,
   ZChatArtifactMenuBuilder? menuBuilder,
   int menuCrossAxisCount = kZChatArtifactMenuCrossAxisCount,
+  ZChatArtifactMenuAnchor menuAnchor = ZChatArtifactMenuAnchor.adaptive,
 }) {
-  final List&lt;ZChatArtifactSpec&gt; specs =
-      zChatArtifactSpecsOf(controller, resolvers: resolvers);
+  final List&lt;ZChatArtifactSpec&gt; specs = zChatArtifactSpecsOf(
+    controller,
+    resolvers: resolvers,
+  );
   final ZChatMessageSlotBuilder bar = ZChatArtifactBar.slot(
     artifacts: specs,
     skin: skin,
@@ -103,6 +107,7 @@ l'hôte, rendu au-dessus de la barre. Les autres paramètres sont relayés à
     spacing: spacing,
     menuBuilder: menuBuilder,
     menuCrossAxisCount: menuCrossAxisCount,
+    menuAnchor: menuAnchor,
   );
   return (BuildContext context, ZChatMessage message) {
     final Widget? own = host?.call(context, message);
@@ -150,7 +155,7 @@ l'hôte, rendu au-dessus de la barre. Les autres paramètres sont relayés à
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

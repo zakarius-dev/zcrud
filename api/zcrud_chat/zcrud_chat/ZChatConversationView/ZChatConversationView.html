@@ -56,10 +56,18 @@
       const
       <span class="name ">ZChatConversationView</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../../zcrud_chat/ZChatController-class.html">ZChatController</a></span> <span class="parameter-name">controller</span>, </span></li>
 <li><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span></li>
+<li><span class="parameter" id="param-summaryDetail"><span class="type-annotation"><a href="../../zcrud_chat/ZChatSummaryDetail-class.html">ZChatSummaryDetail</a>?</span> <span class="parameter-name">summaryDetail</span>, </span></li>
 <li><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span></li>
 <li><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-scrollController"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/ScrollController-class.html">ScrollController</a>?</span> <span class="parameter-name">scrollController</span>, </span></li>
+<li><span class="parameter" id="param-emptyBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">emptyBuilder</span>, </span></li>
+<li><span class="parameter" id="param-footerBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">footerBuilder</span>, </span></li>
+<li><span class="parameter" id="param-threadOverlayBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">threadOverlayBuilder</span>, </span></li>
 <li><span class="parameter" id="param-identityBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">identityBuilder</span>, </span></li>
+<li><span class="parameter" id="param-thinkingBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">thinkingBuilder</span>, </span></li>
+<li><span class="parameter" id="param-onCitationTap"><span class="type-annotation"><a href="../../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a>?</span> <span class="parameter-name">onCitationTap</span>, </span></li>
 <li><span class="parameter" id="param-actionsBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">actionsBuilder</span>, </span></li>
+<li><span class="parameter" id="param-itemFrameBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatItemFrameBuilder.html">ZChatItemFrameBuilder</a>?</span> <span class="parameter-name">itemFrameBuilder</span>, </span></li>
 <li><span class="parameter" id="param-shell"><span class="type-annotation"><a href="../../zcrud_chat/ZChatTileShell-class.html">ZChatTileShell</a>?</span> <span class="parameter-name">shell</span>, </span></li>
 <li><span class="parameter" id="param-composer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">composer</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
@@ -77,10 +85,18 @@
   <pre class="language-dart"><code class="language-dart">const ZChatConversationView({
   required this.controller,
   this.collapsedMaxHeight,
+  this.summaryDetail,
   this.padding,
   this.reverse = false,
+  this.scrollController,
+  this.emptyBuilder,
+  this.footerBuilder,
+  this.threadOverlayBuilder,
   this.identityBuilder,
+  this.thinkingBuilder,
+  this.onCitationTap,
   this.actionsBuilder,
+  this.itemFrameBuilder,
   this.shell,
   this.composer,
   super.key,
@@ -112,7 +128,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

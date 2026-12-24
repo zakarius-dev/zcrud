@@ -386,7 +386,18 @@ Widget build(BuildContext context) {
             if (bounded)
               Expanded(
                 child: Align(
-                  alignment: AlignmentDirectional.bottomStart,
+                  &#47;&#47; La hauteur résiduelle est absorbée par cet `Align` : son
+                  &#47;&#47; ancrage décide donc DE QUEL CÔTÉ le vide s&#39;ouvre. Ancré
+                  &#47;&#47; en bas (défaut historique), le vide se loge entre la
+                  &#47;&#47; pastille et le titre ; ancré en haut, il descend sous le
+                  &#47;&#47; bloc de tête. Dans les deux cas le titre est ellipsé,
+                  &#47;&#47; jamais débordé — c&#39;est l&#39;`Align` qui prête la place, pas
+                  &#47;&#47; un `Spacer` à hauteurs fixes.
+                  alignment:
+                      (bodyPlacement ?? ZFolderCardBodyPlacement.bottom) ==
+                          ZFolderCardBodyPlacement.top
+                      ? AlignmentDirectional.topStart
+                      : AlignmentDirectional.bottomStart,
                   child: titleBlockFor(bounded: true),
                 ),
               )
@@ -545,7 +556,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -56,6 +56,9 @@
       const
       <span class="name ">ZSelectTileMetrics</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-borderColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">borderColor</span>, </span></li>
 <li><span class="parameter" id="param-borderWidth"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">borderWidth</span>, </span></li>
+<li><span class="parameter" id="param-selectedBorderColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">selectedBorderColor</span>, </span></li>
+<li><span class="parameter" id="param-selectedBorderWidth"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">selectedBorderWidth</span>, </span></li>
+<li><span class="parameter" id="param-emptyAdornmentAlpha"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">emptyAdornmentAlpha</span>, </span></li>
 <li><span class="parameter" id="param-radius"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">radius</span>, </span></li>
 <li><span class="parameter" id="param-elevation"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">elevation</span>, </span></li>
 <li><span class="parameter" id="param-minHeight"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">minHeight</span>, </span></li>
@@ -68,6 +71,9 @@
 <li><span class="parameter" id="param-chipFontSize"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">chipFontSize</span>, </span></li>
 <li><span class="parameter" id="param-chipSpacing"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">chipSpacing</span>, </span></li>
 <li><span class="parameter" id="param-chipRunSpacing"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">chipRunSpacing</span>, </span></li>
+<li><span class="parameter" id="param-chipRadius"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">chipRadius</span>, </span></li>
+<li><span class="parameter" id="param-chipPadding"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a></span> <span class="parameter-name">chipPadding</span>, </span></li>
+<li><span class="parameter" id="param-summaryMaxChips"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">summaryMaxChips</span>, </span></li>
 <li><span class="parameter" id="param-placeholderColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">placeholderColor</span>, </span></li>
 <li><span class="parameter" id="param-valueColor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">valueColor</span>, </span></li>
 <li><span class="parameter" id="param-contentPadding"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a></span> <span class="parameter-name">contentPadding</span>, </span></li>
@@ -87,6 +93,9 @@
   <pre class="language-dart"><code class="language-dart">const ZSelectTileMetrics({
   required this.borderColor,
   required this.borderWidth,
+  required this.selectedBorderColor,
+  required this.selectedBorderWidth,
+  required this.emptyAdornmentAlpha,
   required this.radius,
   required this.elevation,
   required this.minHeight,
@@ -99,6 +108,9 @@
   required this.chipFontSize,
   required this.chipSpacing,
   required this.chipRunSpacing,
+  required this.chipRadius,
+  required this.chipPadding,
+  required this.summaryMaxChips,
   required this.placeholderColor,
   required this.valueColor,
   required this.contentPadding,
@@ -132,7 +144,7 @@
 <footer>
   <span class="no-break">
     zcrud_select
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

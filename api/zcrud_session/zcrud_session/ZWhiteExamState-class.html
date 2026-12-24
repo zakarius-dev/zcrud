@@ -79,7 +79,7 @@ uniquement en phase <a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPh
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -92,7 +92,7 @@ uniquement en phase <a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPh
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZWhiteExamState.new" class="callable">
-          <span class="name"><a href="../zcrud_session/ZWhiteExamState/ZWhiteExamState.html">ZWhiteExamState</a></span><span class="signature">({<span class="parameter" id="param-phase"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPhase</a></span> <span class="parameter-name">phase</span>, </span><span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="param-cursor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">cursor</span>, </span><span class="parameter" id="param-answers"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">answers</span>, </span><span class="parameter" id="param-result"><span class="type-annotation">ZStudySessionResult?</span> <span class="parameter-name">result</span></span>})</span>
+          <span class="name"><a href="../zcrud_session/ZWhiteExamState/ZWhiteExamState.html">ZWhiteExamState</a></span><span class="signature">({<span class="parameter" id="param-phase"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPhase</a></span> <span class="parameter-name">phase</span>, </span><span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="param-cursor"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">cursor</span>, </span><span class="parameter" id="param-answers"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">answers</span>, </span><span class="parameter" id="param-result"><span class="type-annotation">ZStudySessionResult?</span> <span class="parameter-name">result</span>, </span><span class="parameter" id="param-answersByIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>, <span class="type-parameter"><a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>&gt;</span></span> <span class="parameter-name">answersByIndex</span> = <span class="default-value">const &lt;int, ZExamAnswer&gt;{}</span>, </span><span class="parameter" id="param-marked"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">marked</span> = <span class="default-value">const &lt;int&gt;{}</span></span>})</span>
         </dt>
         <dd>
           Construit un état d'examen blanc immuable.
@@ -118,6 +118,19 @@ uniquement en phase <a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPh
 
 </dd>
 
+        <dt id="answeredCount" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamState/answeredCount.html">answeredCount</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Nombre de questions <strong>de la file</strong> portant une réponse — donnée ou
+« je ne sais pas », jamais « sans réponse ».
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="answers" class="property">
   <span class="name"><a href="../zcrud_session/ZWhiteExamState/answers.html">answers</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
@@ -128,6 +141,18 @@ uniquement en phase <a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPh
   Réponses enregistrées dans l'ordre d'arrivée (qualité SM-2 <code>0..5</code>),
 c'est-à-dire l'ordre des appels à <a href="../zcrud_session/ZWhiteExamSessionEngine/answer.html">ZWhiteExamSessionEngine.answer</a>. Sa
 longueur est le nombre de cartes déjà répondues.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="answersByIndex" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamState/answersByIndex.html">answersByIndex</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>, <span class="type-parameter"><a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Réponses rangées sous l'index de leur question dans <a href="../zcrud_session/ZWhiteExamState/queue.html">queue</a>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -179,6 +204,18 @@ longueur est le nombre de cartes déjà répondues.
   <code>true</code> si et seulement si l'examen est soumis et figé (phase
 <a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPhase.submitted</a>).
   <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="marked" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamState/marked.html">marked</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Index des questions marquées par le candidat pour y revenir.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -244,6 +281,19 @@ strictement linéaire, aucune ré-insertion, aucun ré-ordonnancement).
 
 </dd>
 
+        <dt id="unansweredCount" class="property">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamState/unansweredCount.html">unansweredCount</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Nombre de questions de la file <strong>sans réponse</strong>
+(<code>queue.length - answeredCount</code>, donc jamais négatif).
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
     </dl>
   </section>
 
@@ -253,8 +303,21 @@ strictement linéaire, aucune ré-insertion, aucun ré-ordonnancement).
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
+        <dt id="answerFor" class="callable">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamState/answerFor.html">answerFor</a></span><span class="signature">(<wbr><span class="parameter" id="answerFor-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Réponse rangée sous <code>index</code>, ou « sans réponse » s'il n'y en a aucune.
+  
+
+</dd>
+
         <dt id="copyWith" class="callable">
-  <span class="name"><a href="../zcrud_session/ZWhiteExamState/copyWith.html">copyWith</a></span><span class="signature">(<wbr>{<span class="parameter" id="copyWith-param-phase"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPhase</a>?</span> <span class="parameter-name">phase</span>, </span><span class="parameter" id="copyWith-param-queue"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span>?</span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="copyWith-param-cursor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">cursor</span>, </span><span class="parameter" id="copyWith-param-answers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">answers</span>, </span><span class="parameter" id="copyWith-param-result"><span class="type-annotation">ZStudySessionResult?</span> <span class="parameter-name">result</span></span>})
+  <span class="name"><a href="../zcrud_session/ZWhiteExamState/copyWith.html">copyWith</a></span><span class="signature">(<wbr>{<span class="parameter" id="copyWith-param-phase"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPhase</a>?</span> <span class="parameter-name">phase</span>, </span><span class="parameter" id="copyWith-param-queue"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span>?</span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="copyWith-param-cursor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">cursor</span>, </span><span class="parameter" id="copyWith-param-answers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">answers</span>, </span><span class="parameter" id="copyWith-param-result"><span class="type-annotation">ZStudySessionResult?</span> <span class="parameter-name">result</span>, </span><span class="parameter" id="copyWith-param-answersByIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>, <span class="type-parameter"><a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>&gt;</span>?</span> <span class="parameter-name">answersByIndex</span>, </span><span class="parameter" id="copyWith-param-marked"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">marked</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_session/ZWhiteExamState-class.html">ZWhiteExamState</a></span>
   </span>
   
@@ -264,6 +327,19 @@ strictement linéaire, aucune ré-insertion, aucun ré-ordonnancement).
   Copie modifiée (les champs non fournis sont conservés). <code>result</code> ne peut
 être que posé, jamais effacé : l'examen ne calcule un score qu'à la
 soumission, et ne revient jamais à un état sans score.
+  
+
+</dd>
+
+        <dt id="isMarkedAt" class="callable">
+  <span class="name"><a href="../zcrud_session/ZWhiteExamState/isMarkedAt.html">isMarkedAt</a></span><span class="signature">(<wbr><span class="parameter" id="isMarkedAt-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  La question <code>index</code> est-elle marquée ?
   
 
 </dd>
@@ -344,7 +420,7 @@ soumission, et ne revient jamais à un état sans score.
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

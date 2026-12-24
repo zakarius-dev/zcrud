@@ -76,6 +76,11 @@
 <li><span class="parameter" id="sectionSpec-param-enterReadSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">enterReadSemanticLabel</span> = <span class="default-value">&#39;Afficher la carte mentale&#39;</span>, </span></li>
 <li><span class="parameter" id="sectionSpec-param-enterEditIcon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">enterEditIcon</span>, </span></li>
 <li><span class="parameter" id="sectionSpec-param-enterReadIcon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">enterReadIcon</span>, </span></li>
+<li><span class="parameter" id="sectionSpec-param-generationPort"><span class="type-annotation"><a href="../../zcrud_study/ZMindmapGenerationPort-class.html">ZMindmapGenerationPort</a>?</span> <span class="parameter-name">generationPort</span>, </span></li>
+<li><span class="parameter" id="sectionSpec-param-onGenerate"><span class="type-annotation">void</span> <span class="parameter-name">onGenerate</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-port"><span class="type-annotation"><a href="../../zcrud_study/ZMindmapGenerationPort-class.html">ZMindmapGenerationPort</a></span> <span class="parameter-name">port</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="sectionSpec-param-generateSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">generateSemanticLabel</span>, </span></li>
+<li><span class="parameter" id="sectionSpec-param-generateIcon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">generateIcon</span>, </span></li>
 <li><span class="parameter" id="sectionSpec-param-addAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">addAction</span>, </span></li>
 <li><span class="parameter" id="sectionSpec-param-addActionIcon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">addActionIcon</span>, </span></li>
 <li><span class="parameter" id="sectionSpec-param-addActionSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">addActionSemanticLabel</span>, </span></li>
@@ -122,6 +127,10 @@ action d'ajout ABSENTE (AD-4 — jamais un no-op).</p>
   String enterReadSemanticLabel = &#39;Afficher la carte mentale&#39;,
   IconData? enterEditIcon,
   IconData? enterReadIcon,
+  ZMindmapGenerationPort? generationPort,
+  void Function(ZMindmapGenerationPort port)? onGenerate,
+  String? generateSemanticLabel,
+  IconData? generateIcon,
   VoidCallback? addAction,
   IconData? addActionIcon,
   String? addActionSemanticLabel,
@@ -153,6 +162,10 @@ action d'ajout ABSENTE (AD-4 — jamais un no-op).</p>
       enterReadSemanticLabel: enterReadSemanticLabel,
       enterEditIcon: enterEditIcon,
       enterReadIcon: enterReadIcon,
+      generationPort: generationPort,
+      onGenerate: onGenerate,
+      generateSemanticLabel: generateSemanticLabel,
+      generateIcon: generateIcon,
     ),
   );
 }</code></pre>
@@ -183,7 +196,7 @@ action d'ajout ABSENTE (AD-4 — jamais un no-op).</p>
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

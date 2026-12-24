@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the zValidatePlacement function from the zcrud_study_kernel library, for the Dart programming language.">
+  <title>zValidatePlacement function - zcrud_study_kernel library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_study_kernel</a></li>
+    <li><a href="../zcrud_study_kernel/">zcrud_study_kernel.dart</a></li>
+    <li class="self-crumb">zValidatePlacement function</li>
+  </ol>
+  <div class="self-name">zValidatePlacement</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_study_kernel&#47;zcrud_study_kernel-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">zValidatePlacement</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>
+<span class="name ">zValidatePlacement</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="zValidatePlacement-param-ontology"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyOntology-class.html">ZStudyOntology</a>?</span> <span class="parameter-name">ontology</span>, </span></li>
+<li><span class="parameter" id="zValidatePlacement-param-parentKindSpec"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a>?</span> <span class="parameter-name">parentKindSpec</span>, </span></li>
+<li><span class="parameter" id="zValidatePlacement-param-child"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span> <span class="parameter-name">child</span>, {</span></li>
+<li><span class="parameter" id="zValidatePlacement-param-depth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">depth</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Valide le placement de <code>child</code> sous <code>parentKindSpec</code>.</p>
+<p>Rend <code>Right(unit)</code> si le placement est permis, <code>Left(ZDomainFailure)</code>
+sinon. Pure : ni horloge, ni entrée/sortie.</p>
+<p>Ordre exact des décisions, au premier échec :</p>
+<ol>
+<li><code>ontology</code> <code>null</code> ⇒ <code>Right</code> — aucune contrainte déclarée ;</li>
+<li><code>parentKindSpec</code> <code>null</code> (placement à la racine) ⇒ <code>Right</code> ;</li>
+<li><code>child</code> sans la capacité <code>hierarchical</code> ⇒ <code>Left</code> — un type qui n'admet
+pas de parent ne peut pas en recevoir un ;</li>
+<li><a href="../zcrud_study_kernel/ZStudyKindSpec/allowedParentKinds.html">ZStudyKindSpec.allowedParentKinds</a> de <code>child</code> non vide et ne contenant
+pas le parent ⇒ <code>Left</code> ;</li>
+<li><a href="../zcrud_study_kernel/ZStudyKindSpec/allowedChildKinds.html">ZStudyKindSpec.allowedChildKinds</a> du parent non vide et ne contenant
+pas <code>child</code> ⇒ <code>Left</code> ;</li>
+<li>si au moins une règle de contenance couvre le type de <code>child</code> et
+qu'aucune de ces règles n'autorise ce parent ⇒ <code>Left</code> ;</li>
+<li>si une règle applicable borne la profondeur et que <code>depth</code> la dépasse
+⇒ <code>Left</code>.</li>
+</ol>
+<p><code>depth</code> est la profondeur visée de l'enfant (racine = <code>0</code>) ; omise, aucune
+borne de profondeur n'est évaluée.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">ZResult&lt;Unit&gt; zValidatePlacement(
+  ZStudyOntology? ontology,
+  ZStudyKindSpec? parentKindSpec,
+  ZStudyKindSpec child, {
+  int? depth,
+}) {
+  if (ontology == null) return const Right&lt;ZFailure, Unit&gt;(unit);
+  if (parentKindSpec == null) return const Right&lt;ZFailure, Unit&gt;(unit);
+
+  if (!child.hasCapability(kZStudyCapabilityHierarchical)) {
+    return Left&lt;ZFailure, Unit&gt;(
+      ZDomainFailure(
+        &#39;Le type « ${child.key} » ne déclare pas la capacité &#39;
+        &#39;« $kZStudyCapabilityHierarchical » : il ne peut pas recevoir de &#39;
+        &#39;parent.&#39;,
+      ),
+    );
+  }
+  if (child.allowedParentKinds.isNotEmpty &amp;&amp;
+      !child.allowedParentKinds.contains(parentKindSpec.key)) {
+    return Left&lt;ZFailure, Unit&gt;(
+      ZDomainFailure(
+        &#39;Le type « ${child.key} » n\&#39;autorise pas le parent &#39;
+        &#39;« ${parentKindSpec.key} ».&#39;,
+      ),
+    );
+  }
+  if (parentKindSpec.allowedChildKinds.isNotEmpty &amp;&amp;
+      !parentKindSpec.allowedChildKinds.contains(child.key)) {
+    return Left&lt;ZFailure, Unit&gt;(
+      ZDomainFailure(
+        &#39;Le type « ${parentKindSpec.key} » n\&#39;accepte pas l\&#39;enfant &#39;
+        &#39;« ${child.key} ».&#39;,
+      ),
+    );
+  }
+
+  final covering = &lt;ZStudyContainmentRule&gt;[
+    for (final rule in ontology.containmentRules)
+      if (rule.coversChild(child.key)) rule,
+  ];
+  if (covering.isNotEmpty) {
+    final allowing = &lt;ZStudyContainmentRule&gt;[
+      for (final rule in covering)
+        if (rule.allowsParent(parentKindSpec.key)) rule,
+    ];
+    if (allowing.isEmpty) {
+      return Left&lt;ZFailure, Unit&gt;(
+        ZDomainFailure(
+          &#39;Aucune règle de contenance n\&#39;autorise « ${child.key} » sous &#39;
+          &#39;« ${parentKindSpec.key} ».&#39;,
+        ),
+      );
+    }
+    if (depth != null) {
+      &#47;&#47; Les règles sont des permissions : il suffit qu&#39;UNE règle applicable
+      &#47;&#47; tolère la profondeur visée pour que le placement passe.
+      final tolerated = allowing.any(
+        (ZStudyContainmentRule rule) =&gt;
+            rule.maxDepth == null || depth &lt;= rule.maxDepth!,
+      );
+      if (!tolerated) {
+        return Left&lt;ZFailure, Unit&gt;(
+          ZDomainFailure(
+            &#39;La profondeur $depth dépasse la borne déclarée pour &#39;
+            &#39;« ${child.key} ».&#39;,
+          ),
+        );
+      }
+    }
+  }
+  return const Right&lt;ZFailure, Unit&gt;(unit);
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_study_kernel</a></li>
+    <li><a href="../zcrud_study_kernel/">zcrud_study_kernel</a></li>
+    <li class="self-crumb">zValidatePlacement function</li>
+</ol>
+
+    <h5>zcrud_study_kernel library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study_kernel
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

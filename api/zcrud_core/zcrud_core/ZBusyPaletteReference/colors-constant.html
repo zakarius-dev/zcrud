@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the colors constant from the ZBusyPaletteReference class, for the Dart programming language.">
+  <title>colors constant - ZBusyPaletteReference class - zcrud_core library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core.dart</a></li>
+    <li><a href="../../zcrud_core/ZBusyPaletteReference-class.html">ZBusyPaletteReference</a></li>
+    <li class="self-crumb">colors constant</li>
+  </ol>
+  <div class="self-name">colors</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_core&#47;ZBusyPaletteReference-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">colors</span> constant 
+</h1></div>
+
+    
+      <section class="multi-line-signature">
+        
+        <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span>
+        const <span class="name ">colors</span>
+        
+
+      </section>
+      
+<section class="desc markdown">
+  <p>Séquence des <strong>7</strong> teintes parcourues en boucle, dans cet ordre.</p>
+<p>Non dérivable : aucun rôle de <code>ColorScheme</code> ne porte une <em>séquence</em>.
+Remplaçable par jeton (<a href="../../zcrud_core/ZcrudTheme/busyPalette.html">ZcrudTheme.busyPalette</a>) et, au dernier maillon,
+neutralisable par <a href="../../zcrud_core/ZReferenceProfile.html">ZReferenceProfile.neutral</a>.</p>
+<p>Ces teintes sont sous le plancher de contraste sur certaines surfaces :
+un appelant qui les pose sur un fond connu passe par
+<a href="../../zcrud_core/ZColorCycle/surface.html">ZColorCycle.surface</a>, qui les y porte.</p>
+</section>
+
+      
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">&#47;&#47;
+&#47;&#47; Valeurs recopiées à l&#39;octet près de la table de référence du chat,
+&#47;&#47; `packages&#47;zcrud_chat&#47;lib&#47;src&#47;presentation&#47;view&#47;z_chat_notebook_reference.dart:476`
+&#47;&#47; (`ZChatNotebookReference.busyPalette`) — elle-même relevée sur le legacy.
+&#47;&#47; Une garde de ce paquet fige la table et exige l&#39;égalité stricte des sept
+&#47;&#47; teintes : les deux listes ne peuvent plus diverger en silence.
+static const List&lt;Color&gt; colors = &lt;Color&gt;[
+  Color(0xFF2196F3), &#47;&#47; Colors.blue
+  Color(0xFFF44336), &#47;&#47; Colors.red
+  Color(0xFFFFEB3B), &#47;&#47; Colors.yellow
+  Color(0xFFFF9800), &#47;&#47; Colors.orange
+  Color(0xFF795548), &#47;&#47; Colors.brown
+  Color(0xFF009688), &#47;&#47; Colors.teal
+  Color(0xFF4CAF50), &#47;&#47; Colors.green
+];</code></pre>
+</section>
+
+
+    
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/ZBusyPaletteReference-class.html">ZBusyPaletteReference</a></li>
+    <li class="self-crumb">colors constant</li>
+</ol>
+
+  <h5>ZBusyPaletteReference class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_core
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

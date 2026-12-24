@@ -57,6 +57,8 @@
       <span class="name ">ZWhiteExamSessionEngine</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span></li>
 <li><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span></li>
 <li><span class="parameter" id="param-scorer"><span class="type-annotation"><a href="../../zcrud_session/ZExamScoringPort.html">ZExamScoringPort</a></span> <span class="parameter-name">scorer</span> = <span class="default-value">scoreWhiteExam</span>, </span></li>
+<li><span class="parameter" id="param-successRatio"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">successRatio</span>, </span></li>
+<li><span class="parameter" id="param-startImmediately"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">startImmediately</span> = <span class="default-value">false</span>, </span></li>
 </ol>})
     </section>
     
@@ -68,6 +70,19 @@ détient un seam. <code>config</code> fournit le seuil correct/incorrect
 <code>passThreshold</code> (réutilisé, jamais recopié). <code>scorer</code> est le seam de
 scoring pur (défaut <a href="../../zcrud_session/scoreWhiteExam.html">scoreWhiteExam</a>). L'état initial est en phase
 <a href="../../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPhase.setup</a> (curseur 0, aucune réponse, aucun résultat).</p>
+<p><code>successRatio</code> est le <strong>taux de réussite exigé par l'application</strong>, dans
+<code>[0, 1]</code> — la part des réponses correctes à partir de laquelle l'examen
+est réussi. C'est une donnée de l'application : le socle n'en porte
+aucune valeur. Son défaut <code>null</code> signifie « aucun verdict » — <a href="../../zcrud_session/ZWhiteExamSessionEngine/verdict.html">verdict</a>
+reste alors <code>null</code> même après <a href="../../zcrud_session/ZWhiteExamSessionEngine/submit.html">submit</a>, et rien d'autre ne change.
+Une valeur hors bornes est ramenée dans <code>[0, 1]</code> et <code>NaN</code> vaut <code>null</code>
+(invariant AD-10 : jamais d'exception, jamais un échec inventé).</p>
+<p><code>startImmediately</code> fait naître l'examen en phase
+<a href="../../zcrud_session/ZWhiteExamPhase.html">ZWhiteExamPhase.running</a> : il n'y a alors <strong>pas de phase de réglage</strong>,
+l'épreuve commence à l'ouverture de la surface. C'est le régime d'une
+épreuve à chronomètre libre, sans écran de démarrage. La phase <code>setup</code>
+n'existant plus, <a href="../../zcrud_session/ZWhiteExamSessionEngine/start.html">start</a> devient une transition illégale et lève —
+exactement comme un second <a href="../../zcrud_session/ZWhiteExamSessionEngine/start.html">start</a> sur un examen déjà commencé.</p>
 </section>
 
 
@@ -78,7 +93,9 @@ scoring pur (défaut <a href="../../zcrud_session/scoreWhiteExam.html">scoreWhit
   required List&lt;ZSessionItem&gt; queue,
   ZSrsConfig config = const ZSrsConfig(),
   ZExamScoringPort scorer = scoreWhiteExam,
-})  :
+  double? successRatio,
+  bool startImmediately = false,
+})  : _successRatio = zClampSuccessRatio(successRatio),
       &#47;&#47; `prefer_initializing_formals` : faux positif — les champs sont
       &#47;&#47; privés (`_config`&#47;`_scorer`) et les paramètres publics ;
       &#47;&#47; `this._config` en paramètre nommé est illégal en Dart
@@ -88,7 +105,9 @@ scoring pur (défaut <a href="../../zcrud_session/scoreWhiteExam.html">scoreWhit
       &#47;&#47; ignore: prefer_initializing_formals
       _scorer = scorer,
       _state = ZWhiteExamState(
-        phase: ZWhiteExamPhase.setup,
+        phase: startImmediately
+            ? ZWhiteExamPhase.running
+            : ZWhiteExamPhase.setup,
         queue: List&lt;ZSessionItem&gt;.unmodifiable(queue),
         cursor: 0,
         answers: const &lt;int&gt;[],
@@ -121,7 +140,7 @@ scoring pur (défaut <a href="../../zcrud_session/scoreWhiteExam.html">scoreWhit
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

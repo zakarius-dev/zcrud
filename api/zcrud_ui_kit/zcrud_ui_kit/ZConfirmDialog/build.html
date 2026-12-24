@@ -111,17 +111,40 @@ and</li>
 Widget build(BuildContext context) {
   final materialL10n = MaterialLocalizations.of(context);
   final scheme = Theme.of(context).colorScheme;
+  final ZConfirmDialogStyle resolved =
+      style ?? ZConfirmDialogStyle.resolve(context);
   &#47;&#47; Couleur du bouton de confirmation dérivée du ColorScheme selon la tonalité.
   final confirmColor = switch (tone) {
     ZConfirmTone.neutral =&gt; scheme.primary,
-    ZConfirmTone.destructive =&gt; scheme.error,
+    ZConfirmTone.destructive =&gt; resolved.destructiveColor,
+  };
+  &#47;&#47; Premier plan de l&#39;action destructive. Tant que la teinte destructive EST
+  &#47;&#47; `ColorScheme.error`, `onError` reste rendu tel quel : c&#39;est le rôle que
+  &#47;&#47; Material lui a apparié, et le recalculer ferait bouger un rendu que
+  &#47;&#47; personne n&#39;a demandé de changer. Dès qu&#39;un jeton impose une AUTRE teinte,
+  &#47;&#47; `onError` n&#39;a plus aucune raison de contraster avec elle — il est alors
+  &#47;&#47; remonté au plancher de lisibilité des objets non textuels.
+  final Color onConfirmColor = switch (tone) {
+    ZConfirmTone.neutral =&gt; scheme.onPrimary,
+    ZConfirmTone.destructive =&gt;
+      resolved.destructiveColor == scheme.error
+          ? scheme.onError
+          : zReadableTintOn(
+              scheme.onError,
+              surface: resolved.destructiveColor,
+            ),
   };
   final resolvedConfirm = confirmLabel ?? materialL10n.okButtonLabel;
   final resolvedCancel = cancelLabel ?? materialL10n.cancelButtonLabel;
 
   final dialog = AlertDialog(
+    icon: icon,
+    shape: resolved.shape,
+    titleTextStyle: resolved.titleStyle,
+    contentTextStyle: resolved.contentStyle,
+    actionsPadding: resolved.actionsPadding,
     title: title == null ? null : Text(title!),
-    content: Text(message),
+    content: content ?? Text(message),
     &#47;&#47; `actions` disposées par le framework de façon directionnelle (RTL-safe).
     actions: &lt;Widget&gt;[
       TextButton(
@@ -135,10 +158,7 @@ Widget build(BuildContext context) {
         style: FilledButton.styleFrom(
           minimumSize: const Size(_kMinTouchTarget, _kMinTouchTarget),
           backgroundColor: confirmColor,
-          foregroundColor: switch (tone) {
-            ZConfirmTone.neutral =&gt; scheme.onPrimary,
-            ZConfirmTone.destructive =&gt; scheme.onError,
-          },
+          foregroundColor: onConfirmColor,
         ),
         onPressed: () =&gt; Navigator.pop(context, true),
         child: Text(resolvedConfirm),
@@ -186,7 +206,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

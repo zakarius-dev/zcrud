@@ -65,6 +65,13 @@
 <li><span class="parameter" id="param-onEdit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onEdit</span>, </span></li>
 <li><span class="parameter" id="param-onDelete"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onDelete</span>, </span></li>
 <li><span class="parameter" id="param-onSource"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onSource</span>, </span></li>
+<li><span class="parameter" id="param-accentHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">accentHeight</span>, </span></li>
+<li><span class="parameter" id="param-typeGradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">typeGradientKey</span>, </span></li>
+<li><span class="parameter" id="param-backgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">backgroundColor</span>, </span></li>
+<li><span class="parameter" id="param-shadowColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">shadowColor</span>, </span></li>
+<li><span class="parameter" id="param-radius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Radius-class.html">Radius</a>?</span> <span class="parameter-name">radius</span>, </span></li>
+<li><span class="parameter" id="param-questionFaceChoices"><span class="type-annotation"><a href="../../zcrud_flashcard/ZFlashcardQuestionFaceChoices.html">ZFlashcardQuestionFaceChoices</a></span> <span class="parameter-name">questionFaceChoices</span> = <span class="default-value">ZFlashcardQuestionFaceChoices.shown</span>, </span></li>
+<li><span class="parameter" id="param-faceContent"><span class="type-annotation"><a href="../../zcrud_flashcard/ZFlashcardFaceContent.html">ZFlashcardFaceContent</a></span> <span class="parameter-name">faceContent</span> = <span class="default-value">ZFlashcardFaceContent.full</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -83,7 +90,22 @@ l'override, puis <code>ZcrudTheme.flipDuration</code>, puis 250 ms ;</li>
 carte ne cède jamais la propriété de son état — invariant AD-2) ;</li>
 <li><code>onEdit</code>/<code>onDelete</code>/<code>onSource</code> : actions injectées — <code>null</code> ⇒ action
 <strong>absente</strong>, exactement comme <a href="../../zcrud_flashcard/ZFlashcard/isReadOnly.html">ZFlashcard.isReadOnly</a> : une seule
-règle.</li>
+règle ;</li>
+<li><code>accentHeight</code> : hauteur du liseré de tête. Priorité paramètre, puis
+<code>ZcrudTheme.accentBarHeight</code> ; les deux nuls ⇒ <strong>aucun liseré</strong> ;</li>
+<li><code>typeGradientKey</code> : clé de dégradé explicite, soumise <strong>telle quelle</strong>
+au seam — elle court-circuite toute la chaîne par type ;</li>
+<li><code>backgroundColor</code> : fond de la carte. Priorité paramètre, puis
+<code>ZcrudTheme.flashcardCardBackgroundColor</code>, puis
+<code>ZcrudTheme.surfaceColor</code>, puis le rôle <code>ColorScheme.surface</code> ;</li>
+<li><code>shadowColor</code> : teinte de l'ombre portée. Priorité paramètre, puis
+<code>ZcrudTheme.flashcardCardShadowColor</code> ; les deux nuls ⇒ <strong>aucune
+ombre</strong> ;</li>
+<li><code>radius</code> : rayon des coins. Priorité paramètre, puis
+<code>ZcrudTheme.flashcardCardRadius</code>, puis <code>ZcrudTheme.radiusM</code> ;</li>
+<li><code>questionFaceChoices</code> : sort des choix d'un QCM sur la face question
+(la face réponse n'est jamais concernée) ;</li>
+<li><code>faceContent</code> : contenu rendu, ou carte muette réduite à son chrome.</li>
 </ul>
 </section>
 
@@ -103,6 +125,13 @@ règle.</li>
   this.onEdit,
   this.onDelete,
   this.onSource,
+  this.accentHeight,
+  this.typeGradientKey,
+  this.backgroundColor,
+  this.shadowColor,
+  this.radius,
+  this.questionFaceChoices = ZFlashcardQuestionFaceChoices.shown,
+  this.faceContent = ZFlashcardFaceContent.full,
   super.key,
 });</code></pre>
 </section>
@@ -132,7 +161,7 @@ règle.</li>
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the emptyStateBuilder property from the ZCrudScreen class, for the Dart programming language.">
+  <title>emptyStateBuilder property - ZCrudScreen class - zcrud_screen library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_screen</a></li>
+    <li><a href="../../zcrud_screen/">zcrud_screen.dart</a></li>
+    <li><a href="../../zcrud_screen/ZCrudScreen-class.html">ZCrudScreen<span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></a></li>
+    <li class="self-crumb">emptyStateBuilder property</li>
+  </ol>
+  <div class="self-name">emptyStateBuilder</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_screen&#47;ZCrudScreen-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">emptyStateBuilder</span> property 
+</h1></div>
+
+    
+      <section class="multi-line-signature">
+        
+        <a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?
+        <span class="name ">emptyStateBuilder</span>
+        <div class="features"><span class="feature">final</span></div>
+
+      </section>
+      
+<section class="desc markdown">
+  <p>Rendu de l'écran <strong>quand la source ne contient rien</strong> — le premier écran
+d'une collection neuve, celui qui doit expliquer et proposer le geste de
+création.</p>
+<p><code>null</code> (défaut) ⇒ <strong>rien ne change</strong> : l'état vide reste celui que la
+liste rend elle-même.</p>
+<h2 id="ce-qui-est--vide--et-ce-qui-ne-lest-pas">Ce qui est « vide », et ce qui ne l'est pas</h2>
+<p>Le constructeur est appelé pour le seul état <strong>source vide</strong>. Il ne l'est
+pas :</p>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Rendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>source vide</td>
+<td><strong>ce constructeur</strong></td>
+</tr>
+<tr>
+<td>chargement en cours</td>
+<td>l'attente de la liste — un écran vide affiché pendant une lecture annoncerait une collection vide qui ne l'est pas</td>
+</tr>
+<tr>
+<td>recherche/filtre sans résultat</td>
+<td>l'état « aucun résultat » de la liste : la collection n'est pas vide, c'est le critère qui ne rend rien</td>
+</tr>
+<tr>
+<td>erreur de lecture</td>
+<td>l'état d'erreur de la liste</td>
+</tr>
+<tr>
+<td><code>ZCrudAction.view</code> refusé</td>
+<td>l'état <strong>accès refusé</strong> de l'écran, qui prime : le refus est décidé avant toute lecture de la source (refus par défaut, cf. <a href="../../zcrud_screen/ZCrudScreen/acl.html">acl</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Le constructeur reçoit un contexte situé <strong>sous</strong> l'ACL de l'écran quand
+<a href="../../zcrud_screen/ZCrudScreen/acl.html">acl</a> en déclare une : ce qu'il monte lit donc la même autorisation que
+la liste qu'il remplace.</p>
+<p>La vue corbeille et les onglets assemblés passent par le même chemin :
+une corbeille vide, ou un onglet vide, rend ce même constructeur.</p>
+</section>
+
+      
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">final WidgetBuilder? emptyStateBuilder;</code></pre>
+</section>
+
+
+    
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_screen</a></li>
+    <li><a href="../../zcrud_screen/">zcrud_screen</a></li>
+    <li><a href="../../zcrud_screen/ZCrudScreen-class.html">ZCrudScreen<span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></a></li>
+    <li class="self-crumb">emptyStateBuilder property</li>
+</ol>
+
+  <h5>ZCrudScreen class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_screen
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

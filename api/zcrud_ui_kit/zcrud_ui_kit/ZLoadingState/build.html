@@ -114,12 +114,13 @@ Widget build(BuildContext context) {
   &#47;&#47; `const ZLoadingState()` sans message). Libellé dérivé de la l10n injectée
   &#47;&#47; par composition DÉFENSIVE (jamais `.of()` qui pourrait lever; que des
   &#47;&#47; `maybeOf`&#47;`maybeResolve`), jamais un `Semantics.label` nul.
-  final String a11yLabel = message ??
+  final String a11yLabel =
+      message ??
       ZcrudScope.maybeOf(context)?.labels?.maybeResolve(&#39;loading&#39;) ??
       ZcrudLocalizations.maybeOf(context)?.maybeResolve(&#39;loading&#39;) ??
       &#39;Loading…&#39;;
   final children = &lt;Widget&gt;[
-    const CircularProgressIndicator(),
+    const ZLoadingIndicator(),
     if (message != null) ...[
       const SizedBox(height: 16),
       Text(
@@ -136,10 +137,7 @@ Widget build(BuildContext context) {
     child: Center(
       child: Padding(
         padding: const EdgeInsetsDirectional.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: children,
-        ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: children),
       ),
     ),
   );
@@ -171,7 +169,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

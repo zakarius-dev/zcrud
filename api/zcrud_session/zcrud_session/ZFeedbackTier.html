@@ -140,6 +140,26 @@ seau.</p>
 
 </dd>
 
+            <dt id="skipped" class="constant">
+    <span class="name ">skipped</span>
+  <span class="signature">&#8594; const <a href="../zcrud_session/ZFeedbackTier.html">ZFeedbackTier</a></span>
+  
+
+</dt>
+<dd>
+  <p>Carte <strong>passée</strong> : l'apprenant a déclaré ne pas savoir, sans produire de
+réponse à corriger.</p>
+<p>Ce seau ne se déduit d'aucune note : il n'est atteint que si l'appelant
+déclare explicitement la soumission passée
+(<code>zFeedbackTierFor(skipped: true)</code>, alimenté par
+<code>ZFlashcardSubmission.skipped</code>). Une note basse seule reste
+<a href="../zcrud_session/ZFeedbackTier.html">motivation</a> — « s'être trompé » et « ne pas avoir essayé » méritent des
+messages différents, et confondre les deux revient à reprocher une
+erreur à qui n'a rien tenté.</p>
+  
+
+</dd>
+
         </dl>
       </section>
 
@@ -303,7 +323,7 @@ seau.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

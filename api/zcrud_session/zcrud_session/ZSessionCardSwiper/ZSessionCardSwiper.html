@@ -55,15 +55,24 @@
     <section class="multi-line-signature">
       const
       <span class="name ">ZSessionCardSwiper</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span></li>
-<li><span class="parameter" id="param-cardBuilder"><span>required</span> <span class="type-annotation"><a href="../../zcrud_session/ZSessionCardBuilder.html">ZSessionCardBuilder</a></span> <span class="parameter-name">cardBuilder</span>, </span></li>
 <li><span class="parameter" id="param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span>, </span></li>
+<li><span class="parameter" id="param-cardBuilder"><span class="type-annotation"><a href="../../zcrud_session/ZSessionCardBuilder.html">ZSessionCardBuilder</a>?</span> <span class="parameter-name">cardBuilder</span>, </span></li>
+<li><span class="parameter" id="param-cardSlotBuilder"><span class="type-annotation"><a href="../../zcrud_session/ZSessionCardSlotBuilder.html">ZSessionCardSlotBuilder</a>?</span> <span class="parameter-name">cardSlotBuilder</span>, </span></li>
+<li><span class="parameter" id="param-visibleCardCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">visibleCardCount</span>, </span></li>
 <li><span class="parameter" id="param-onIndexChanged"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">onIndexChanged</span>, </span></li>
 <li><span class="parameter" id="param-onStackEnd"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onStackEnd</span>, </span></li>
 <li><span class="parameter" id="param-emptyBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">emptyBuilder</span>, </span></li>
 <li><span class="parameter" id="param-progressStyle"><span class="type-annotation"><a href="../../zcrud_session/ZSessionProgressStyle.html">ZSessionProgressStyle</a></span> <span class="parameter-name">progressStyle</span> = <span class="default-value">ZSessionProgressStyle.dots</span>, </span></li>
+<li><span class="parameter" id="param-progressDotsGeometry"><span class="type-annotation"><a href="../../zcrud_session/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a>?</span> <span class="parameter-name">progressDotsGeometry</span>, </span></li>
+<li><span class="parameter" id="param-progressLinearThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">progressLinearThickness</span>, </span></li>
+<li><span class="parameter" id="param-progressSegmentedMarkerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">progressSegmentedMarkerThickness</span>, </span></li>
 <li><span class="parameter" id="param-qualityOf"><span class="type-annotation"><a href="../../zcrud_session/ZSessionQualityAtIndex.html">ZSessionQualityAtIndex</a>?</span> <span class="parameter-name">qualityOf</span>, </span></li>
 <li><span class="parameter" id="param-swipeDuration"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">swipeDuration</span> = <span class="default-value">const Duration(milliseconds: 200)</span>, </span></li>
 <li><span class="parameter" id="param-indexController"><span class="type-annotation">ZIndexController?</span> <span class="parameter-name">indexController</span>, </span></li>
+<li><span class="parameter" id="param-preserveIndexOnMutation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">preserveIndexOnMutation</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-onSwipeDirection"><span class="type-annotation">void</span> <span class="parameter-name">onSwipeDirection</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span>, </span></li>
+<li><span class="parameter" id="param-direction"><span class="type-annotation"><a href="../../zcrud_session/ZSwipeDirection.html">ZSwipeDirection</a></span> <span class="parameter-name">direction</span></span></li>
+</ol>)?, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -73,7 +82,12 @@
 <ul>
 <li><code>queue</code> : file déjà sélectionnée — ce widget ne sélectionne jamais,
 il ne connaît ni filtre, ni échéance, ni mode ;</li>
-<li><code>cardBuilder</code> : carte d'affichage d'un item ;</li>
+<li><code>cardBuilder</code> : carte d'affichage d'un item — invoqué pour <strong>chaque</strong>
+carte visible de la pile ;</li>
+<li><code>cardSlotBuilder</code> : même rôle, mais reçoit le créneau
+(<a href="../../zcrud_session/ZSessionCardSlot-class.html">ZSessionCardSlot</a> : item, rang, <code>isFront</code>) ; prioritaire sur
+<code>cardBuilder</code> quand il est fourni ;</li>
+<li><code>visibleCardCount</code> : nombre de cartes empilées (<code>null</code> : <code>min(2, n)</code>) ;</li>
 <li><code>onIndexChanged</code> : navigation seule — émis à chaque avancée, quelle
 qu'en soit l'origine (geste ou bouton d'accessibilité : une seule
 voie d'émission) ;</li>
@@ -81,10 +95,18 @@ voie d'émission) ;</li>
 aucune UI de fin — l'écran de fin est composé par l'hôte ;</li>
 <li><code>emptyBuilder</code> : repli file vide (invariant AD-10) ;</li>
 <li><code>progressStyle</code> : variante d'indicateur (enum) ;</li>
+<li><code>progressDotsGeometry</code> / <code>progressLinearThickness</code> /
+<code>progressSegmentedMarkerThickness</code> : réglages de rendu relayés tels
+quels à l'indicateur, chacun sans effet hors de son style ;</li>
 <li><code>qualityOf</code> : seam « qualité obtenue à l'index i » (indicateur) ;</li>
 <li><code>passThreshold</code> : frontière réussite/lapse injectée (jamais un
 littéral en dur) ;</li>
-<li><code>swipeDuration</code> : durée d'animation, ramenée à zéro sous Reduce Motion.</li>
+<li><code>swipeDuration</code> : durée d'animation, ramenée à zéro sous Reduce Motion ;</li>
+<li><code>preserveIndexOnMutation</code> : conserve la carte courante quand la file
+change (défaut <code>false</code> = remise à zéro historique) ;</li>
+<li><code>onSwipeDirection</code> : seam de <strong>direction du geste</strong> — vers où l'a
+emporté le doigt, et sur quelle carte. Aucune évaluation n'en est
+dérivée ici.</li>
 </ul>
 <p>Aucun paramètre de notation — c'est un invariant du type, pas un oubli.</p>
 </section>
@@ -95,17 +117,32 @@ littéral en dur) ;</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">const ZSessionCardSwiper({
   required this.queue,
-  required this.cardBuilder,
   required this.passThreshold,
+  this.cardBuilder,
+  this.cardSlotBuilder,
+  this.visibleCardCount,
   this.onIndexChanged,
   this.onStackEnd,
   this.emptyBuilder,
   this.progressStyle = ZSessionProgressStyle.dots,
+  this.progressDotsGeometry,
+  this.progressLinearThickness,
+  this.progressSegmentedMarkerThickness,
   this.qualityOf,
   this.swipeDuration = const Duration(milliseconds: 200),
   this.indexController,
+  this.preserveIndexOnMutation = false,
+  this.onSwipeDirection,
   super.key,
-});</code></pre>
+}) : assert(
+       cardBuilder != null || cardSlotBuilder != null,
+       &#39;la pile a besoin d\&#39;un constructeur de carte : `cardSlotBuilder` &#39;
+       &#39;(qui reçoit le rang et `isFront`) ou, à défaut, `cardBuilder`&#39;,
+     ),
+     assert(
+       visibleCardCount == null || visibleCardCount &gt;= 1,
+       &#39;la pile affiche au moins une carte&#39;,
+     );</code></pre>
 </section>
 
 
@@ -133,7 +170,7 @@ littéral en dur) ;</li>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

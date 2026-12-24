@@ -72,11 +72,31 @@ rowActionsPresentation: ZRowActionsPresentation.contextMenu,
 ambiant : poser <code>ZMenuScope(renderer: const ZGridMenuRenderer())</code>
 au-dessus de l'écran suffit à le rendre en grille, et brancher son propre
 renderer suffit à le rendre autrement. L'écran n'en code aucun en dur.</p>
-<p><strong>Portée</strong> : la présentation en menu s'applique aux tuiles dont l'écran
-est propriétaire — le rendu dérivé, ou celui d'<a href="../../zcrud_screen/ZCrudScreen/itemBuilder.html">itemBuilder</a>. Un <a href="../../zcrud_screen/ZCrudScreen/layout.html">layout</a>
-portant déjà sa <strong>propre</strong> tuile de ligne, ou le rendu délégué à un
-backend de grille de données, garde ses actions <strong>en ligne</strong> : l'écran ne
-s'insère jamais dans une tuile qu'il n'a pas construite.</p>
+<p><strong>Portée</strong> : sur les tuiles dont l'écran est propriétaire — le rendu
+dérivé, ou celui d'<a href="../../zcrud_screen/ZCrudScreen/itemBuilder.html">itemBuilder</a> — la présentation s'applique telle que
+décrite par <a href="../../zcrud_screen/ZRowActionsPresentation.html">ZRowActionsPresentation</a>. Ailleurs, l'écran ne s'insère
+jamais dans une tuile qu'il n'a pas construite, et les actions sont
+remises à la liste, quelle que soit la présentation :</p>
+<ul>
+<li><strong>grille de données</strong> (<code>ZListDataGridLayout</code>) : le renderer reçoit les
+actions et le <strong>même</strong> déclencheur de menu que la voie tuiles
+(<a href="../../zcrud_screen/ZRowActionsTrigger-class.html">ZRowActionsTrigger</a>). En <a href="../../zcrud_screen/ZRowActionsPresentation.html">ZRowActionsPresentation.menu</a>,
+<a href="../../zcrud_screen/ZRowActionsPresentation.html">ZRowActionsPresentation.contextMenu</a> et en
+<a href="../../zcrud_screen/ZRowActionsPresentation.html">ZRowActionsPresentation.auto</a> au-delà de <a href="../../zcrud_screen/ZCrudScreen/inlineActionLimit.html">inlineActionLimit</a>, chaque
+ligne présente ce seul déclencheur ; en
+<a href="../../zcrud_screen/ZRowActionsPresentation.html">ZRowActionsPresentation.inline</a> et en <code>auto</code> sous le seuil, des
+boutons, et le déclencheur quand ils ne tiennent pas dans leur
+cellule. Le geste contextuel (clic droit, appui long) n'est pas posé
+sur une ligne de grille : <a href="../../zcrud_screen/ZRowActionsPresentation.html">ZRowActionsPresentation.contextMenu</a> y vaut
+<a href="../../zcrud_screen/ZRowActionsPresentation.html">ZRowActionsPresentation.menu</a> ;</li>
+<li><strong>layout portant sa propre tuile</strong> (<code>ZListGridLayout(itemBuilder: …)</code>,
+<code>ZListBuilderLayout(itemBuilder: …)</code>) : les actions y restent des
+boutons, rendus par la liste ;</li>
+<li><strong>vue personnalisée</strong> (<code>ZListCustomLayout</code>) : elle occupe tout le
+listing et ne reçoit <strong>aucune</strong> action. Elle pose ses propres gestes —
+par <code>ZListCustomLayout.forEntity</code>, qui lui donne l'entité de chaque
+ligne, et <a href="../../zcrud_screen/ZCrudScreenScope-class.html">ZCrudScreenScope</a>, qui lui donne ceux de l'écran.</li>
+</ul>
 </section>
 
       
@@ -111,7 +131,7 @@ s'insère jamais dans une tuile qu'il n'a pas construite.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

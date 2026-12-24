@@ -57,8 +57,10 @@
   <p>Requête de rendu <strong>neutre et immuable</strong> consommée par <a href="../zcrud_core/ZListRenderer-class.html">ZListRenderer</a>.</p>
 <p>Porte les <a href="../zcrud_core/ZListRenderRequest/columns.html">columns</a> <strong>dérivées</strong> (<code>ZListColumn</code> : en-tête non résolu,
 largeur, format pur — cf. <a href="../zcrud_core/ZListRenderRequest/ZListRenderRequest.fromSchema.html">ZListRenderRequest.fromSchema</a>) et les <a href="../zcrud_core/ZListRenderRequest/rows.html">rows</a>. Le
-backend consomme le format neutre partagé (<code>col.format(row.cells[col.name])</code>)
-sans re-dériver ni dupliquer de logique de format. Aucun état
+backend consomme le format neutre partagé
+(<code>col.formatRow(row.cells[col.name], row.cells)</code>, qui honore aussi la devise
+portée par la ligne et le format recevant la ligne) sans re-dériver ni
+dupliquer de logique de format. Aucun état
 <code>loading</code>/<code>empty</code>/<code>noResults</code>/<code>error</code> (dans <code>DynamicList</code>/<code>ZListViewState</code>),
 aucun tri/filtre.</p>
 <p>Immuable (<code>const</code> + champs <code>final</code>) ; égalité de <strong>valeur profonde</strong> (listes
@@ -269,7 +271,7 @@ n'est pas demandée.
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

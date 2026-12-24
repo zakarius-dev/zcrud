@@ -135,20 +135,20 @@ son envoi (cf. <a href="../../zcrud_chat/ZChatArtifactRouteResolver.html">ZChatA
   &#47;&#47; sont interdits en Dart, et rendre ces champs publics élargirait la
   &#47;&#47; surface du contrôleur. Même arbitrage que `ZChatController`.
   &#47;&#47; ignore: prefer_initializing_formals
-})  : _artifactRouteResolver = artifactRouteResolver,
-      _conversationId = conversationId,
-      _registry = registry ?? ZChatArtifactRegistry.empty,
-      &#47;&#47; ignore: prefer_initializing_formals
-      _generationPort = generationPort,
-      _store = store ?? ZChatInMemoryArtifactStore(),
-      &#47;&#47; ignore: prefer_initializing_formals
-      _statePort = statePort,
-      &#47;&#47; ignore: prefer_initializing_formals
-      _confirmArtifactVerb = confirmArtifactVerb,
-      &#47;&#47; ignore: prefer_initializing_formals
-      _decorateRequest = decorateRequest,
-      _labels = liveLabels,
-      _readOnly = ValueNotifier&lt;bool&gt;(readOnly) {
+}) : _artifactRouteResolver = artifactRouteResolver,
+     _conversationId = conversationId,
+     _registry = registry ?? ZChatArtifactRegistry.empty,
+     &#47;&#47; ignore: prefer_initializing_formals
+     _generationPort = generationPort,
+     _store = store ?? ZChatInMemoryArtifactStore(),
+     &#47;&#47; ignore: prefer_initializing_formals
+     _statePort = statePort,
+     &#47;&#47; ignore: prefer_initializing_formals
+     _confirmArtifactVerb = confirmArtifactVerb,
+     &#47;&#47; ignore: prefer_initializing_formals
+     _decorateRequest = decorateRequest,
+     _labels = liveLabels,
+     _readOnly = ValueNotifier&lt;bool&gt;(readOnly) {
   final ZChatRequestIdFactory ids =
       newRequestId ?? ZChatSequentialRequestIds(conversationId).call;
   _newRequestId = ids;
@@ -157,7 +157,8 @@ son envoi (cf. <a href="../../zcrud_chat/ZChatArtifactRouteResolver.html">ZChatA
     actionExecutor: actionExecutor,
     confirm: confirm,
     newRequestId: ids,
-    buildRequest: buildRequest ??
+    buildRequest:
+        buildRequest ??
         ZChatDraftRequestBuilder(
           style: ZChatGenerationStyle.converse,
           conversationId: conversationId,
@@ -206,7 +207,7 @@ son envoi (cf. <a href="../../zcrud_chat/ZChatArtifactRouteResolver.html">ZChatA
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

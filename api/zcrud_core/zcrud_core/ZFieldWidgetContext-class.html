@@ -92,11 +92,37 @@ formulaire qui rend le champ.</li>
 <p><a href="../zcrud_core/ZFieldWidgetContext/valueOf.html">valueOf</a> peut être <code>null</code> lorsque le widget est rendu <strong>hors</strong> d'un
 formulaire (composition manuelle, prévisualisation) : le builder doit donc
 l'appeler avec <code>?.call(...)</code> et prévoir le repli.</p>
+<h2 id="afficher-une-saisie-avant-de-lcrire-setpendinginput">Afficher une saisie avant de l'écrire (<a href="../zcrud_core/ZFieldWidgetContext/setPendingInput.html">setPendingInput</a>)</h2>
+<p>Un widget qui appelle <a href="../zcrud_core/ZFieldWidgetContext/onChanged.html">onChanged</a> à chaque frappe n'a rien de plus à faire.
+Un widget qui <strong>attend</strong> (la sortie du champ, un délai, une saisie complète)
+affiche un texte que le formulaire ne contient pas encore : sans signal, une
+fermeture gardée le laisserait partir sans demander, et « Enregistrer »
+enverrait l'ancienne valeur. Il le signale par <a href="../zcrud_core/ZFieldWidgetContext/setPendingInput.html">setPendingInput</a> :</p>
+<pre class="language-dart"><code class="language-dart">void _surFrappe(String texte) {
+  ctx.setPendingInput?.call(_estComplet(texte)
+      ? ZPendingInput(commit: _ecrire, discard: _relireLaValeur)
+      : ZPendingInput.invalid('Référence incomplète',
+          discard: _relireLaValeur));
+}
+
+void _ecrire() {
+  ctx.onChanged(_texteAffiche);     // écrire d'abord…
+  ctx.setPendingInput?.call(null);  // …retirer le signal ensuite
+}
+</code></pre>
+<p>Le socle fait le reste : la garde demande confirmation, l'enregistrement et
+le changement d'étape écrivent la saisie avant de valider, ou s'arrêtent et
+affichent son message sous le champ si elle ne peut pas l'être. Le champ
+reste monté tant qu'elle est en attente, même défilé hors de l'écran, et
+<code>reset()</code> l'abandonne par <code>discard</code>. Le signal est retiré d'office quand le
+champ est démonté ; pour ne pas perdre la saisie à ce moment-là, l'écrire
+depuis <code>dispose</code> par <code>zRunOutsideBuild</code>.</p>
 <h2 id="ornements-zfieldadornmentwidget">Ornements (<code>ZFieldAdornment.widget</code>)</h2>
 <p>Le même contexte sert les ornements <code>leading</code>/<code>prefix</code>/<code>suffix</code> de type
 <code>.widget</code>. Ils reçoivent <a href="../zcrud_core/ZFieldWidgetContext/value.html">value</a> (la valeur du champ qu'ils ornent) et
-<a href="../zcrud_core/ZFieldWidgetContext/valueOf.html">valueOf</a>, mais leur <a href="../zcrud_core/ZFieldWidgetContext/onChanged.html">onChanged</a> est <strong>inerte</strong> : un ornement est un
-affichage. Lire n'est pas écrire.</p>
+<a href="../zcrud_core/ZFieldWidgetContext/valueOf.html">valueOf</a>, mais leur <a href="../zcrud_core/ZFieldWidgetContext/onChanged.html">onChanged</a> est <strong>inerte</strong>, et leurs <a href="../zcrud_core/ZFieldWidgetContext/setPendingInput.html">setPendingInput</a>
+et <a href="../zcrud_core/ZFieldWidgetContext/normalizeValue.html">normalizeValue</a> valent <code>null</code> : un ornement est un affichage. Lire n'est
+pas écrire.</p>
 <h2 id="champ-custom--valeur-structure">Champ custom à valeur <strong>STRUCTURÉE</strong></h2>
 <p>Un champ composite (ex. <code>ressource → opérations autorisées</code>) n'a <strong>rien de
 spécial</strong> à obtenir : le socle le porte déjà de bout en bout.</p>
@@ -151,7 +177,7 @@ le moyen (tranche typée <code>Object?</code>, requis, granularité), jamais l'�
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -164,7 +190,7 @@ le moyen (tranche typée <code>Object?</code>, requis, granularité), jamais l'�
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZFieldWidgetContext.new" class="callable">
-          <span class="name"><a href="../zcrud_core/ZFieldWidgetContext/ZFieldWidgetContext.html">ZFieldWidgetContext</a></span><span class="signature">({<span class="parameter" id="param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="param-value"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">value</span>, </span><span class="parameter" id="param-onChanged"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">onChanged</span>, </span><span class="parameter" id="param-valueOf"><span class="type-annotation"><a href="../zcrud_core/ZValueOf.html">ZValueOf</a>?</span> <span class="parameter-name">valueOf</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/ZFieldWidgetContext/ZFieldWidgetContext.html">ZFieldWidgetContext</a></span><span class="signature">({<span class="parameter" id="param-field"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span> <span class="parameter-name">field</span>, </span><span class="parameter" id="param-value"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">value</span>, </span><span class="parameter" id="param-onChanged"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">onChanged</span>, </span><span class="parameter" id="param-valueOf"><span class="type-annotation"><a href="../zcrud_core/ZValueOf.html">ZValueOf</a>?</span> <span class="parameter-name">valueOf</span>, </span><span class="parameter" id="param-setPendingInput"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZPendingInput-class.html">ZPendingInput</a>?</span>&gt;</span>?</span> <span class="parameter-name">setPendingInput</span>, </span><span class="parameter" id="param-normalizeValue"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span>?</span> <span class="parameter-name">normalizeValue</span></span>})</span>
         </dt>
         <dd>
           Construit le contexte d'un champ servi par le registre.
@@ -202,6 +228,35 @@ le moyen (tranche typée <code>Object?</code>, requis, granularité), jamais l'�
 
 </dd>
 
+        <dt id="liveValue" class="property">
+  <span class="name"><a href="../zcrud_core/ZFieldWidgetContext/liveValue.html">liveValue</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>
+  
+
+</dt>
+<dd>
+  Valeur de la tranche <strong>à l'instant de l'appel</strong>, là où <a href="../zcrud_core/ZFieldWidgetContext/value.html">value</a> date de la
+dernière construction. C'est elle qu'il faut relire dans
+<code>ZPendingInput.discard</code>, que <code>ZFormController.reset()</code> appelle avant de
+reconstruire le champ. Rend <a href="../zcrud_core/ZFieldWidgetContext/value.html">value</a> hors d'un formulaire.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="normalizeValue" class="property">
+  <span class="name"><a href="../zcrud_core/ZFieldWidgetContext/normalizeValue.html">normalizeValue</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Remplace <a href="../zcrud_core/ZFieldWidgetContext/value.html">value</a> par <strong>la même, écrite autrement</strong>, sans que le champ
+compte comme modifié : un éditeur qui convertit à l'ouverture ce qu'il
+reçoit (un texte Markdown en Delta) passe par ici, pas par <a href="../zcrud_core/ZFieldWidgetContext/onChanged.html">onChanged</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="onChanged" class="property">
   <span class="name"><a href="../zcrud_core/ZFieldWidgetContext/onChanged.html">onChanged</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span>
@@ -223,6 +278,19 @@ le moyen (tranche typée <code>Object?</code>, requis, granularité), jamais l'�
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="setPendingInput" class="property">
+  <span class="name"><a href="../zcrud_core/ZFieldWidgetContext/setPendingInput.html">setPendingInput</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZPendingInput-class.html">ZPendingInput</a>?</span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Signale une saisie <strong>affichée et pas encore écrite</strong> par <a href="../zcrud_core/ZFieldWidgetContext/onChanged.html">onChanged</a> ;
+<code>null</code> retire le signal.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -336,7 +404,7 @@ formulaire.
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

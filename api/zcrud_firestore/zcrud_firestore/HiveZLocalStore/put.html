@@ -80,25 +80,25 @@ soft-deletée la <strong>RESSUSCITE</strong> (<code>is_deleted</code> forcé à 
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Future&lt;ZResult&lt;T&gt;&gt; put(T item) =&gt; _guard(() async {
-      &#47;&#47; Matérialisation de l&#39;éphémère (AD-14, invariant porté par le store).
-      &#47;&#47; Consulter `isEphemeral`, pas `id == null` : une entité
-      &#47;&#47; dont l&#39;`id` est NON-NULLABLE (ex. `ZMindmap`, `isEphemeral =&gt;
-      &#47;&#47; id.isEmpty`) n&#39;est jamais `null` — le test direct la déclarerait à
-      &#47;&#47; tort matérialisée et écrirait un document de clé VIDE.
-      final id = item.isEphemeral ? _idFactory() : item.id!;
-      final map = _encode(item, id);
-      await _box.put(id, jsonEncode(map));
+  &#47;&#47; Matérialisation de l&#39;éphémère (AD-14, invariant porté par le store).
+  &#47;&#47; Consulter `isEphemeral`, pas `id == null` : une entité
+  &#47;&#47; dont l&#39;`id` est NON-NULLABLE (ex. `ZMindmap`, `isEphemeral =&gt;
+  &#47;&#47; id.isEmpty`) n&#39;est jamais `null` — le test direct la déclarerait à
+  &#47;&#47; tort matérialisée et écrirait un document de clé VIDE.
+  final id = item.isEphemeral ? _idFactory() : item.id!;
+  final map = _encode(item, id);
+  await _box.put(id, jsonEncode(map));
 
-      &#47;&#47; Round-trip fidèle : relecture + re-décodage de l&#39;entrée persistée.
-      final reread = _rawMap(id, _box.get(id));
-      final decoded = reread == null ? null : _decodeEntity(id, reread);
-      if (decoded == null) {
-        return Left&lt;ZFailure, T&gt;(
-          ZDomainFailure(&#39;Entité écrite mais non re-décodable (kind=$_kind)&#39;),
-        );
-      }
-      return Right&lt;ZFailure, T&gt;(decoded);
-    });</code></pre>
+  &#47;&#47; Round-trip fidèle : relecture + re-décodage de l&#39;entrée persistée.
+  final reread = _rawMap(id, _box.get(id));
+  final decoded = reread == null ? null : _decodeEntity(id, reread);
+  if (decoded == null) {
+    return Left&lt;ZFailure, T&gt;(
+      ZDomainFailure(&#39;Entité écrite mais non re-décodable (kind=$_kind)&#39;),
+    );
+  }
+  return Right&lt;ZFailure, T&gt;(decoded);
+});</code></pre>
 </section>
 
 
@@ -126,7 +126,7 @@ Future&lt;ZResult&lt;T&gt;&gt; put(T item) =&gt; _guard(() async {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

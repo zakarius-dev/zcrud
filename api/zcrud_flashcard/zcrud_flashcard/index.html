@@ -95,6 +95,14 @@ défauts et perdrait silencieusement des données).</p>
     <section class="summary offset-anchor" id="classes">
       <h2>Classes</h2>
       <dl>
+          <dt id="ZCanonicalEaseFactorAdjustment">
+  <span class="name "><a href="../zcrud_flashcard/ZCanonicalEaseFactorAdjustment-class.html">ZCanonicalEaseFactorAdjustment</a></span> 
+
+</dt>
+<dd>
+  Formule SuperMemo-2 canonique — voir <a href="../zcrud_flashcard/ZEaseFactorAdjustment/ZEaseFactorAdjustment.canonical.html">ZEaseFactorAdjustment.canonical</a>.
+</dd>
+
           <dt id="ZChoice">
   <span class="name "><a href="../zcrud_flashcard/ZChoice-class.html">ZChoice</a></span> 
 
@@ -133,6 +141,14 @@ défauts et perdrait silencieusement des données).</p>
 </dt>
 <dd>
   Provenance : document importé (<code>kind = 'document'</code>).
+</dd>
+
+          <dt id="ZEaseFactorAdjustment">
+  <span class="name "><a href="../zcrud_flashcard/ZEaseFactorAdjustment-class.html">ZEaseFactorAdjustment</a></span> 
+
+</dt>
+<dd>
+  Comment le facteur de facilité varie à chaque révision.
 </dd>
 
           <dt id="ZFlashcard">
@@ -431,6 +447,14 @@ invariants au repository).
   Proposition de tag par un port IA (value object immuable).
 </dd>
 
+          <dt id="ZTableEaseFactorAdjustment">
+  <span class="name "><a href="../zcrud_flashcard/ZTableEaseFactorAdjustment-class.html">ZTableEaseFactorAdjustment</a></span> 
+
+</dt>
+<dd>
+  Delta <strong>additif</strong> par qualité — voir <a href="../zcrud_flashcard/ZEaseFactorAdjustment/ZEaseFactorAdjustment.table.html">ZEaseFactorAdjustment.table</a>.
+</dd>
+
           <dt id="ZTrueFalseFieldWidget">
   <span class="name "><a href="../zcrud_flashcard/ZTrueFalseFieldWidget-class.html">ZTrueFalseFieldWidget</a></span> 
 
@@ -451,6 +475,22 @@ invariants au repository).
 </dt>
 <dd>
   Famille de widget d'édition flashcard-spécifique servie via le registre.
+</dd>
+
+          <dt id="ZFlashcardFaceContent">
+  <span class="name "><a href="../zcrud_flashcard/ZFlashcardFaceContent.html">ZFlashcardFaceContent</a></span> 
+
+</dt>
+<dd>
+  Sort du <strong>contenu</strong> de la carte, chrome mis à part.
+</dd>
+
+          <dt id="ZFlashcardQuestionFaceChoices">
+  <span class="name "><a href="../zcrud_flashcard/ZFlashcardQuestionFaceChoices.html">ZFlashcardQuestionFaceChoices</a></span> 
+
+</dt>
+<dd>
+  Sort des choix d'un QCM <strong>sur la face question</strong>.
 </dd>
 
           <dt id="ZFlashcardSearchField">
@@ -746,6 +786,272 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
 </dd>
 
+          <dt id="$ZStudyCalendarFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCalendarFieldSpecs-constant.html">$ZStudyCalendarFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCalendarPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCalendarPersistedKeys-constant.html">$ZStudyCalendarPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCalendar.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCalendarTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCalendarTimestampFields-constant.html">$ZStudyCalendarTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyClassificationFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyClassificationFieldSpecs-constant.html">$ZStudyClassificationFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyClassificationPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyClassificationPersistedKeys-constant.html">$ZStudyClassificationPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyClassification.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyClassificationTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyClassificationTimestampFields-constant.html">$ZStudyClassificationTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCompetencyFieldSpecs-constant.html">$ZStudyCompetencyFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyFrameworkFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCompetencyFrameworkFieldSpecs-constant.html">$ZStudyCompetencyFrameworkFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyFrameworkPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCompetencyFrameworkPersistedKeys-constant.html">$ZStudyCompetencyFrameworkPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCompetencyFramework.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyFrameworkTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCompetencyFrameworkTimestampFields-constant.html">$ZStudyCompetencyFrameworkTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCompetencyPersistedKeys-constant.html">$ZStudyCompetencyPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCompetency.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCompetencyTimestampFields-constant.html">$ZStudyCompetencyTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyCourseFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCourseFieldSpecs-constant.html">$ZStudyCourseFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCoursePersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCoursePersistedKeys-constant.html">$ZStudyCoursePersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCourse.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCourseTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCourseTimestampFields-constant.html">$ZStudyCourseTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyCurriculumFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCurriculumFieldSpecs-constant.html">$ZStudyCurriculumFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCurriculumPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCurriculumPersistedKeys-constant.html">$ZStudyCurriculumPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCurriculum.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCurriculumTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyCurriculumTimestampFields-constant.html">$ZStudyCurriculumTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyExplanationFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyExplanationFieldSpecs-constant.html">$ZStudyExplanationFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyExplanationPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyExplanationPersistedKeys-constant.html">$ZStudyExplanationPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyExplanation.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyExplanationTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyExplanationTimestampFields-constant.html">$ZStudyExplanationTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
           <dt id="$ZStudyFolderFieldSpecs" class="constant">
     <span class="name "><a href="../zcrud_flashcard/$ZStudyFolderFieldSpecs-constant.html">$ZStudyFolderFieldSpecs</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
@@ -774,6 +1080,272 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
           <dt id="$ZStudyFolderTimestampFields" class="constant">
     <span class="name "><a href="../zcrud_flashcard/$ZStudyFolderTimestampFields-constant.html">$ZStudyFolderTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyGroupFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyGroupFieldSpecs-constant.html">$ZStudyGroupFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyGroupPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyGroupPersistedKeys-constant.html">$ZStudyGroupPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyGroup.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyGroupTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyGroupTimestampFields-constant.html">$ZStudyGroupTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingAudienceFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOfferingAudienceFieldSpecs-constant.html">$ZStudyOfferingAudienceFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingAudiencePersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOfferingAudiencePersistedKeys-constant.html">$ZStudyOfferingAudiencePersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyOfferingAudience.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingAudienceTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOfferingAudienceTimestampFields-constant.html">$ZStudyOfferingAudienceTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOfferingFieldSpecs-constant.html">$ZStudyOfferingFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOfferingPersistedKeys-constant.html">$ZStudyOfferingPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyOffering.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOfferingTimestampFields-constant.html">$ZStudyOfferingTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyOrganizationFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOrganizationFieldSpecs-constant.html">$ZStudyOrganizationFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyOrganizationPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOrganizationPersistedKeys-constant.html">$ZStudyOrganizationPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyOrganization.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyOrganizationTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOrganizationTimestampFields-constant.html">$ZStudyOrganizationTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyOrgUnitFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOrgUnitFieldSpecs-constant.html">$ZStudyOrgUnitFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyOrgUnitPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOrgUnitPersistedKeys-constant.html">$ZStudyOrgUnitPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyOrgUnit.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyOrgUnitTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyOrgUnitTimestampFields-constant.html">$ZStudyOrgUnitTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyParticipationFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyParticipationFieldSpecs-constant.html">$ZStudyParticipationFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyParticipationPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyParticipationPersistedKeys-constant.html">$ZStudyParticipationPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyParticipation.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyParticipationTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyParticipationTimestampFields-constant.html">$ZStudyParticipationTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyPeriodFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyPeriodFieldSpecs-constant.html">$ZStudyPeriodFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyPeriodPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyPeriodPersistedKeys-constant.html">$ZStudyPeriodPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyPeriod.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyPeriodTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyPeriodTimestampFields-constant.html">$ZStudyPeriodTimestampFields</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
   
 
@@ -822,6 +1394,158 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
 </dd>
 
+          <dt id="$ZStudyPrincipalFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyPrincipalFieldSpecs-constant.html">$ZStudyPrincipalFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyPrincipalPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyPrincipalPersistedKeys-constant.html">$ZStudyPrincipalPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyPrincipal.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyPrincipalTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyPrincipalTimestampFields-constant.html">$ZStudyPrincipalTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramCourseFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyProgramCourseFieldSpecs-constant.html">$ZStudyProgramCourseFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramCoursePersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyProgramCoursePersistedKeys-constant.html">$ZStudyProgramCoursePersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyProgramCourse.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramCourseTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyProgramCourseTimestampFields-constant.html">$ZStudyProgramCourseTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyProgramFieldSpecs-constant.html">$ZStudyProgramFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyProgramPersistedKeys-constant.html">$ZStudyProgramPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyProgram.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyProgramTimestampFields-constant.html">$ZStudyProgramTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyRoleBindingFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyRoleBindingFieldSpecs-constant.html">$ZStudyRoleBindingFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyRoleBindingPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyRoleBindingPersistedKeys-constant.html">$ZStudyRoleBindingPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyRoleBinding.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyRoleBindingTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyRoleBindingTimestampFields-constant.html">$ZStudyRoleBindingTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
           <dt id="$ZStudySessionConfigFieldSpecs" class="constant">
     <span class="name "><a href="../zcrud_flashcard/$ZStudySessionConfigFieldSpecs-constant.html">$ZStudySessionConfigFieldSpecs</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
@@ -850,6 +1574,82 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
           <dt id="$ZStudySessionConfigTimestampFields" class="constant">
     <span class="name "><a href="../zcrud_flashcard/$ZStudySessionConfigTimestampFields-constant.html">$ZStudySessionConfigTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudySessionFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudySessionFieldSpecs-constant.html">$ZStudySessionFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudySessionPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudySessionPersistedKeys-constant.html">$ZStudySessionPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudySession.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudySessionTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudySessionTimestampFields-constant.html">$ZStudySessionTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyShareGrantFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyShareGrantFieldSpecs-constant.html">$ZStudyShareGrantFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyShareGrantPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyShareGrantPersistedKeys-constant.html">$ZStudyShareGrantPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyShareGrant.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyShareGrantTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyShareGrantTimestampFields-constant.html">$ZStudyShareGrantTimestampFields</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
   
 
@@ -898,6 +1698,120 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
 </dd>
 
+          <dt id="$ZStudySubjectFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudySubjectFieldSpecs-constant.html">$ZStudySubjectFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudySubjectPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudySubjectPersistedKeys-constant.html">$ZStudySubjectPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudySubject.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudySubjectTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudySubjectTimestampFields-constant.html">$ZStudySubjectTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyTopicFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyTopicFieldSpecs-constant.html">$ZStudyTopicFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyTopicPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyTopicPersistedKeys-constant.html">$ZStudyTopicPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyTopic.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyTopicTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyTopicTimestampFields-constant.html">$ZStudyTopicTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyWorkspaceFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyWorkspaceFieldSpecs-constant.html">$ZStudyWorkspaceFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyWorkspacePersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyWorkspacePersistedKeys-constant.html">$ZStudyWorkspacePersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyWorkspace.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyWorkspaceTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/$ZStudyWorkspaceTimestampFields-constant.html">$ZStudyWorkspaceTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
           <dt id="$ZSuggestedTagFieldSpecs" class="constant">
     <span class="name "><a href="../zcrud_flashcard/$ZSuggestedTagFieldSpecs-constant.html">$ZSuggestedTagFieldSpecs</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
@@ -932,6 +1846,20 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 </dt>
 <dd>
   Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="kZFlashcardReviewTypeGradientKeyPrefix" class="constant">
+    <span class="name "><a href="../zcrud_flashcard/kZFlashcardReviewTypeGradientKeyPrefix-constant.html">kZFlashcardReviewTypeGradientKeyPrefix</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Préfixe de la clé de dégradé par type soumise au seam
+<code>ZcrudScope.gradientResolver</code> : la clé complète est
+<code>'$kZFlashcardReviewTypeGradientKeyPrefix&lt;type.name&gt;'</code>.
   
 
 </dd>
@@ -1092,6 +2020,97 @@ de <code>existingTagIds</code> — les références orphelines.
 
 </dd>
 
+          <dt id="registerZStudyCalendar" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyCalendar.html">registerZStudyCalendar</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCalendar-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCalendar</code> (kind "study_calendar") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyClassification" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyClassification.html">registerZStudyClassification</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyClassification-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyClassification</code> (kind "study_classification") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyCompetency" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyCompetency.html">registerZStudyCompetency</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCompetency-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCompetency</code> (kind "study_competency") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyCompetencyFramework" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyCompetencyFramework.html">registerZStudyCompetencyFramework</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCompetencyFramework-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCompetencyFramework</code> (kind "study_competency_framework") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyCourse" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyCourse.html">registerZStudyCourse</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCourse-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCourse</code> (kind "study_course") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyCurriculum" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyCurriculum.html">registerZStudyCurriculum</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCurriculum-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCurriculum</code> (kind "study_curriculum") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyExplanation" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyExplanation.html">registerZStudyExplanation</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyExplanation-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyExplanation</code> (kind "study_explanation") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
           <dt id="registerZStudyFolder" class="callable">
   <span class="name"><a href="../zcrud_flashcard/registerZStudyFolder.html">registerZStudyFolder</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyFolder-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
     <span class="returntype parameter">&#8594; void</span>
@@ -1101,6 +2120,97 @@ de <code>existingTagIds</code> — les références orphelines.
 </dt>
 <dd>
   Enregistre <code>ZStudyFolder</code> (kind "study_folder") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyGroup" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyGroup.html">registerZStudyGroup</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyGroup-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyGroup</code> (kind "study_group") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyOffering" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyOffering.html">registerZStudyOffering</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyOffering-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyOffering</code> (kind "study_offering") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyOfferingAudience" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyOfferingAudience.html">registerZStudyOfferingAudience</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyOfferingAudience-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyOfferingAudience</code> (kind "study_offering_audience") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyOrganization" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyOrganization.html">registerZStudyOrganization</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyOrganization-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyOrganization</code> (kind "study_organization") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyOrgUnit" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyOrgUnit.html">registerZStudyOrgUnit</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyOrgUnit-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyOrgUnit</code> (kind "study_org_unit") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyParticipation" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyParticipation.html">registerZStudyParticipation</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyParticipation-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyParticipation</code> (kind "study_participation") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyPeriod" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyPeriod.html">registerZStudyPeriod</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyPeriod-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyPeriod</code> (kind "study_period") sur <code>registry</code> : (dé)sérialisation + schéma.
   
 
 </dd>
@@ -1118,6 +2228,71 @@ de <code>existingTagIds</code> — les références orphelines.
 
 </dd>
 
+          <dt id="registerZStudyPrincipal" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyPrincipal.html">registerZStudyPrincipal</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyPrincipal-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyPrincipal</code> (kind "study_principal") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyProgram" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyProgram.html">registerZStudyProgram</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyProgram-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyProgram</code> (kind "study_program") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyProgramCourse" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyProgramCourse.html">registerZStudyProgramCourse</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyProgramCourse-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyProgramCourse</code> (kind "study_program_course") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyRoleBinding" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyRoleBinding.html">registerZStudyRoleBinding</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyRoleBinding-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyRoleBinding</code> (kind "study_role_binding") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudySession" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudySession.html">registerZStudySession</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudySession-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudySession</code> (kind "study_session") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
           <dt id="registerZStudySessionConfig" class="callable">
   <span class="name"><a href="../zcrud_flashcard/registerZStudySessionConfig.html">registerZStudySessionConfig</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudySessionConfig-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
     <span class="returntype parameter">&#8594; void</span>
@@ -1131,6 +2306,19 @@ de <code>existingTagIds</code> — les références orphelines.
 
 </dd>
 
+          <dt id="registerZStudyShareGrant" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyShareGrant.html">registerZStudyShareGrant</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyShareGrant-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyShareGrant</code> (kind "study_share_grant") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
           <dt id="registerZStudyStreak" class="callable">
   <span class="name"><a href="../zcrud_flashcard/registerZStudyStreak.html">registerZStudyStreak</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyStreak-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
     <span class="returntype parameter">&#8594; void</span>
@@ -1140,6 +2328,45 @@ de <code>existingTagIds</code> — les références orphelines.
 </dt>
 <dd>
   Enregistre <code>ZStudyStreak</code> (kind "study_streak") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudySubject" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudySubject.html">registerZStudySubject</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudySubject-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudySubject</code> (kind "study_subject") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyTopic" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyTopic.html">registerZStudyTopic</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyTopic-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyTopic</code> (kind "study_topic") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyWorkspace" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/registerZStudyWorkspace.html">registerZStudyWorkspace</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyWorkspace-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyWorkspace</code> (kind "study_workspace") sur <code>registry</code> : (dé)sérialisation + schéma.
   
 
 </dd>
@@ -1372,6 +2599,19 @@ applicatif.
 
 </dd>
 
+          <dt id="zMatchesSourceId" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/zMatchesSourceId.html">zMatchesSourceId</a></span><span class="signature">(<wbr><span class="parameter" id="zMatchesSourceId-param-card"><span class="type-annotation"><a href="../zcrud_flashcard/ZFlashcard-class.html">ZFlashcard</a></span> <span class="parameter-name">card</span>, </span><span class="parameter" id="zMatchesSourceId-param-sourceIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sourceIds</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Prédicat d'identifiant de source — implémentation unique.
+  
+
+</dd>
+
           <dt id="zMatchesSourceKind" class="callable">
   <span class="name"><a href="../zcrud_flashcard/zMatchesSourceKind.html">zMatchesSourceKind</a></span><span class="signature">(<wbr><span class="parameter" id="zMatchesSourceKind-param-card"><span class="type-annotation"><a href="../zcrud_flashcard/ZFlashcard-class.html">ZFlashcard</a></span> <span class="parameter-name">card</span>, </span><span class="parameter" id="zMatchesSourceKind-param-sources"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sources</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
@@ -1394,6 +2634,19 @@ applicatif.
 </dt>
 <dd>
   Vrai si l'utilisateur a demandé la réduction des animations.
+  
+
+</dd>
+
+          <dt id="zResolveFlashcardTypeGradient" class="callable">
+  <span class="name"><a href="../zcrud_flashcard/zResolveFlashcardTypeGradient.html">zResolveFlashcardTypeGradient</a></span><span class="signature">(<wbr><span class="parameter" id="zResolveFlashcardTypeGradient-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="zResolveFlashcardTypeGradient-param-card"><span class="type-annotation"><a href="../zcrud_flashcard/ZFlashcard-class.html">ZFlashcard</a></span> <span class="parameter-name">card</span>, {</span><span class="parameter" id="zResolveFlashcardTypeGradient-param-typeGradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">typeGradientKey</span></span>})
+    <span class="returntype parameter">&#8594; ZGradientSpec?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  La spécification de dégradé qui identifie le type de <code>card</code>.
   
 
 </dd>
@@ -1587,7 +2840,7 @@ l'application).
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

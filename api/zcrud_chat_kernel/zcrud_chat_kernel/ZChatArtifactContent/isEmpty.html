@@ -67,13 +67,14 @@
     </section>
     
 <section class="desc markdown">
-  <p><code>true</code> si <a href="../../zcrud_chat_kernel/ZChatArtifactContent/data.html">data</a> est blanc — un tel contenu n'est <strong>jamais</strong> écrit.</p>
+  <p><code>true</code> si <a href="../../zcrud_chat_kernel/ZChatArtifactContent/data.html">data</a> est blanc et <a href="../../zcrud_chat_kernel/ZChatArtifactContent/structured.html">structured</a> est vide.</p>
+<p>Un tel contenu n'est <strong>jamais</strong> écrit.</p>
 </section>
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">bool get isEmpty =&gt; data.trim().isEmpty;</code></pre>
+  <pre class="language-dart"><code class="language-dart">bool get isEmpty =&gt; data.trim().isEmpty &amp;&amp; structured.isEmpty;</code></pre>
 </section>
 
   </section>
@@ -103,7 +104,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

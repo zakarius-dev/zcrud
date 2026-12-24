@@ -62,6 +62,8 @@
 <li><span class="parameter" id="param-passThreshold"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span> = <span class="default-value">3</span>, </span></li>
 <li><span class="parameter" id="param-minQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">minQuality</span> = <span class="default-value">0</span>, </span></li>
 <li><span class="parameter" id="param-maxQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxQuality</span> = <span class="default-value">5</span>, </span></li>
+<li><span class="parameter" id="param-neutralQuality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">neutralQuality</span>, </span></li>
+<li><span class="parameter" id="param-easeFactorAdjustment"><span class="type-annotation"><a href="../../zcrud_flashcard/ZEaseFactorAdjustment-class.html">ZEaseFactorAdjustment</a></span> <span class="parameter-name">easeFactorAdjustment</span> = <span class="default-value">const ZEaseFactorAdjustment.canonical()</span>, </span></li>
 </ol>})
     </section>
     
@@ -83,7 +85,19 @@ paramètre peut être surchargé pour ajuster la courbe.</p>
   this.passThreshold = 3,
   this.minQuality = 0,
   this.maxQuality = 5,
-})  : assert(
+  int? neutralQuality,
+  this.easeFactorAdjustment = const ZEaseFactorAdjustment.canonical(),
+})  :
+      &#47;&#47; Bornage DÉFENSIF, jamais une levée (invariant AD-10) : une qualité
+      &#47;&#47; neutre hors échelle est ramenée sur l&#39;échelle déclarée. Écrit en
+      &#47;&#47; ternaire plutôt qu&#39;avec `clamp` parce que le constructeur est
+      &#47;&#47; `const` — `clamp` n&#39;est pas évaluable à la compilation.
+      neutralQuality = neutralQuality == null
+          ? null
+          : (neutralQuality &lt; minQuality
+              ? minQuality
+              : (neutralQuality &gt; maxQuality ? maxQuality : neutralQuality)),
+      assert(
         minQuality &lt; maxQuality,
         &#39;minQuality doit être STRICTEMENT inférieur à maxQuality : une échelle &#39;
         &#39;vide ou inversée ne peut porter aucun cran de notation. Reçu : &#39;
@@ -148,7 +162,7 @@ paramètre peut être surchargé pour ajuster la courbe.</p>
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

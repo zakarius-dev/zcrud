@@ -92,8 +92,22 @@ sur les contrats existants.</p>
 <td><code>z_chat_study_launch.dart</code></td>
 <td>les modes offerts pour démarrer une session d'étude depuis une conversation</td>
 </tr>
+<tr>
+<td><code>routing/</code></td>
+<td>adaptateurs <strong>par route</strong> des six ports de génération d'étude, et leur câblage d'ensemble</td>
+</tr>
 </tbody>
 </table>
+<h2 id="le-transport--par-route-">Le transport « par route »</h2>
+<p>Deux modes de transport coexistent chez les hôtes : un endpoint unique à
+corps riche, et <strong>une route par intention de génération</strong> — mode qui porte
+la gouvernance (une route et ses accès associés à un palier d'abonnement)
+et permet de déclarer par tâche le modèle par défaut. Les ports d'étude
+restent NEUTRES : une route y est une <strong>donnée</strong>, jamais une URL. Les
+adaptateurs de <code>routing/</code> sont la couche qui lit cette route dans un
+catalogue, la soumet à une gouvernance, puis délègue au port branché sur
+elle. Ils vivent ici parce que ce paquet est le seul à connaître les deux
+côtés — le domaine d'étude n'a aucune arête vers le domaine du chat.</p>
 <h2 id="pourquoi-un-paquet-spar-invariant-ad-1">Pourquoi un paquet séparé (invariant AD-1)</h2>
 <p><code>zcrud_chat</code>/<code>zcrud_chat_kernel</code> ne dépendent jamais de <code>zcrud_flashcard</code> :
 un consommateur qui utilise le chat sans le domaine d'étude n'en porte pas
@@ -114,6 +128,80 @@ ne dépend.</p>
 <dd>
   Générateur de flashcards depuis une conversation, composant le port de
 génération existant.
+</dd>
+
+          <dt id="ZChatRoutedAiExplanationPort">
+  <span class="name "><a href="../zcrud_chat_study/ZChatRoutedAiExplanationPort-class.html">ZChatRoutedAiExplanationPort</a></span> 
+
+</dt>
+<dd>
+  Répartit chaque explication vers le port de sa route.
+</dd>
+
+          <dt id="ZChatRoutedAiExplanationStreamPort">
+  <span class="name "><a href="../zcrud_chat_study/ZChatRoutedAiExplanationStreamPort-class.html">ZChatRoutedAiExplanationStreamPort</a></span> 
+
+</dt>
+<dd>
+  Répartit chaque explication progressive vers le port de sa route.
+</dd>
+
+          <dt id="ZChatRoutedFlashcardGenerationPort">
+  <span class="name "><a href="../zcrud_chat_study/ZChatRoutedFlashcardGenerationPort-class.html">ZChatRoutedFlashcardGenerationPort</a></span> 
+
+</dt>
+<dd>
+  Répartit chaque génération de flashcards vers le port de sa route.
+</dd>
+
+          <dt id="ZChatRoutedMindmapGenerationPort">
+  <span class="name "><a href="../zcrud_chat_study/ZChatRoutedMindmapGenerationPort-class.html">ZChatRoutedMindmapGenerationPort</a></span> 
+
+</dt>
+<dd>
+  Répartit chaque génération de carte mentale vers le port de sa route.
+</dd>
+
+          <dt id="ZChatRoutedNoteSummaryPort">
+  <span class="name "><a href="../zcrud_chat_study/ZChatRoutedNoteSummaryPort-class.html">ZChatRoutedNoteSummaryPort</a></span> 
+
+</dt>
+<dd>
+  Répartit chaque résumé de note vers le port de sa route.
+</dd>
+
+          <dt id="ZChatRoutedPodcastGenerationPort">
+  <span class="name "><a href="../zcrud_chat_study/ZChatRoutedPodcastGenerationPort-class.html">ZChatRoutedPodcastGenerationPort</a></span> 
+
+</dt>
+<dd>
+  Répartit chaque génération de podcast vers le port de sa route.
+</dd>
+
+          <dt id="ZRoutedStudyPorts">
+  <span class="name "><a href="../zcrud_chat_study/ZRoutedStudyPorts-class.html">ZRoutedStudyPorts</a></span> 
+
+</dt>
+<dd>
+  Les six ports d'étude routés, câblés sur un même catalogue et un même
+gate. Valeur immuable : aucun état, aucun cycle de vie à gérer.
+</dd>
+
+          <dt id="ZRoutedStudyTarget">
+  <span class="name "><a href="../zcrud_chat_study/ZRoutedStudyTarget-class.html">ZRoutedStudyTarget</a><span class="signature">&lt;<wbr><span class="type-parameter">P extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Ce qu'une répartition réussie a retenu : le port à appeler et la route
+effective à faire porter à la requête.
+</dd>
+
+          <dt id="ZRoutedStudyTaskKeys">
+  <span class="name "><a href="../zcrud_chat_study/ZRoutedStudyTaskKeys-class.html">ZRoutedStudyTaskKeys</a></span> 
+
+</dt>
+<dd>
+  Les clés de tâche sous lesquelles le routeur de l'hôte déclare ses routes.
 </dd>
 
           <dt id="ZStudyPool">
@@ -192,6 +280,18 @@ conversation.
 
 </dd>
 
+          <dt id="kZRoutedStudyPortKind" class="constant">
+    <span class="name "><a href="../zcrud_chat_study/kZRoutedStudyPortKind-constant.html">kZRoutedStudyPortKind</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Nom logique d'entité porté par le refus « aucun port pour cette route ».
+  
+
+</dd>
+
       </dl>
     </section>
 
@@ -199,6 +299,19 @@ conversation.
     <section class="summary offset-anchor" id="functions">
       <h2>Functions</h2>
       <dl class="callables">
+          <dt id="buildRoutedStudyPorts" class="callable">
+  <span class="name"><a href="../zcrud_chat_study/buildRoutedStudyPorts.html">buildRoutedStudyPorts</a></span><span class="signature">(<wbr>{<span class="parameter" id="buildRoutedStudyPorts-param-catalog"><span>required</span> <span class="type-annotation">ZChatRouteCatalogPort</span> <span class="parameter-name">catalog</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-routerId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">routerId</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-taskKeys"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat_study/ZRoutedStudyTaskKeys-class.html">ZRoutedStudyTaskKeys</a></span> <span class="parameter-name">taskKeys</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-gate"><span class="type-annotation">ZChatRouteGate</span> <span class="parameter-name">gate</span> = <span class="default-value">const ZDenyAllChatRouteGate()</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-mindmapHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZMindmapGenerationPort</span>&gt;</span></span> <span class="parameter-name">mindmapHandlers</span> = <span class="default-value">const &lt;String, ZMindmapGenerationPort&gt;{}</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-mindmapFallback"><span class="type-annotation">ZMindmapGenerationPort?</span> <span class="parameter-name">mindmapFallback</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-noteSummaryHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZNoteSummaryPort</span>&gt;</span></span> <span class="parameter-name">noteSummaryHandlers</span> = <span class="default-value">const &lt;String, ZNoteSummaryPort&gt;{}</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-noteSummaryFallback"><span class="type-annotation">ZNoteSummaryPort?</span> <span class="parameter-name">noteSummaryFallback</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-explanationHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZAiExplanationPort</span>&gt;</span></span> <span class="parameter-name">explanationHandlers</span> = <span class="default-value">const &lt;String, ZAiExplanationPort&gt;{}</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-explanationFallback"><span class="type-annotation">ZAiExplanationPort?</span> <span class="parameter-name">explanationFallback</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-explanationStreamHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZAiExplanationStreamPort</span>&gt;</span></span> <span class="parameter-name">explanationStreamHandlers</span> = <span class="default-value">const &lt;String, ZAiExplanationStreamPort&gt;{}</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-explanationStreamFallback"><span class="type-annotation">ZAiExplanationStreamPort?</span> <span class="parameter-name">explanationStreamFallback</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-podcastHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZPodcastGenerationPort</span>&gt;</span></span> <span class="parameter-name">podcastHandlers</span> = <span class="default-value">const &lt;String, ZPodcastGenerationPort&gt;{}</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-podcastFallback"><span class="type-annotation">ZPodcastGenerationPort?</span> <span class="parameter-name">podcastFallback</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-flashcardHandlers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">ZFlashcardGenerationPort</span>&gt;</span></span> <span class="parameter-name">flashcardHandlers</span> = <span class="default-value">const &lt;String, ZFlashcardGenerationPort&gt;{}</span>, </span><span class="parameter" id="buildRoutedStudyPorts-param-flashcardFallback"><span class="type-annotation">ZFlashcardGenerationPort?</span> <span class="parameter-name">flashcardFallback</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_chat_study/ZRoutedStudyPorts-class.html">ZRoutedStudyPorts</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Câble les six ports d'étude sur <code>catalog</code> et <code>routerId</code> en une expression.
+  
+
+</dd>
+
           <dt id="zBuildStudyPool" class="callable">
   <span class="name"><a href="../zcrud_chat_study/zBuildStudyPool.html">zBuildStudyPool</a></span><span class="signature">(<wbr><span class="parameter" id="zBuildStudyPool-param-request"><span class="type-annotation"><a href="../zcrud_chat_study/ZStudyPoolRequest-class.html">ZStudyPoolRequest</a></span> <span class="parameter-name">request</span></span>)
     <span class="returntype parameter">&#8594; <a href="../zcrud_chat_study/ZStudyPool-class.html">ZStudyPool</a></span>
@@ -303,6 +416,58 @@ conversation.
 
 </dd>
 
+          <dt id="zResolveRoutedStudyPort" class="callable">
+  <span class="name"><a href="../zcrud_chat_study/zResolveRoutedStudyPort.html">zResolveRoutedStudyPort</a></span><span class="signature">&lt;<wbr><span class="type-parameter">P extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="zResolveRoutedStudyPort-param-catalog"><span>required</span> <span class="type-annotation">ZChatRouteCatalogPort</span> <span class="parameter-name">catalog</span>, </span><span class="parameter" id="zResolveRoutedStudyPort-param-routerId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">routerId</span>, </span><span class="parameter" id="zResolveRoutedStudyPort-param-gate"><span>required</span> <span class="type-annotation">ZChatRouteGate</span> <span class="parameter-name">gate</span>, </span><span class="parameter" id="zResolveRoutedStudyPort-param-handlers"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">P</span>&gt;</span></span> <span class="parameter-name">handlers</span>, </span><span class="parameter" id="zResolveRoutedStudyPort-param-taskKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">taskKey</span>, </span><span class="parameter" id="zResolveRoutedStudyPort-param-requestRouteId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">requestRouteId</span>, </span><span class="parameter" id="zResolveRoutedStudyPort-param-fallback"><span class="type-annotation">P?</span> <span class="parameter-name">fallback</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat_study/ZRoutedStudyTarget-class.html">ZRoutedStudyTarget</a><span class="signature">&lt;<wbr><span class="type-parameter">P</span>&gt;</span></span>&gt;</span></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Résout la route de <code>taskKey</code> puis désigne le port qui l'exécute.
+  
+
+</dd>
+
+          <dt id="zRoutedStudyFailureOf" class="callable">
+  <span class="name"><a href="../zcrud_chat_study/zRoutedStudyFailureOf.html">zRoutedStudyFailureOf</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zRoutedStudyFailureOf-param-result"><span class="type-annotation">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">result</span></span>)
+    <span class="returntype parameter">&#8594; ZFailure?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  L'échec porté par <code>result</code>, ou <code>null</code> s'il a réussi.
+  
+
+</dd>
+
+          <dt id="zRoutedStudyThrowFailure" class="callable">
+  <span class="name"><a href="../zcrud_chat_study/zRoutedStudyThrowFailure.html">zRoutedStudyThrowFailure</a></span><span class="signature">(<wbr><span class="parameter" id="zRoutedStudyThrowFailure-param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">error</span></span>)
+    <span class="returntype parameter">&#8594; ZFailure</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enveloppe une exception d'un port d'hôte en <code>Left(ZDomainFailure)</code>.
+  
+
+</dd>
+
+          <dt id="zRoutedStudyValueOf" class="callable">
+  <span class="name"><a href="../zcrud_chat_study/zRoutedStudyValueOf.html">zRoutedStudyValueOf</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T extends <a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zRoutedStudyValueOf-param-result"><span class="type-annotation">ZResult<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">result</span></span>)
+    <span class="returntype parameter">&#8594; T?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  La valeur portée par <code>result</code>, ou <code>null</code> s'il a échoué.
+  
+
+</dd>
+
           <dt id="zStampChatProvenance" class="callable">
   <span class="name"><a href="../zcrud_chat_study/zStampChatProvenance.html">zStampChatProvenance</a></span><span class="signature">(<wbr><span class="parameter" id="zStampChatProvenance-param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span>, {</span><span class="parameter" id="zStampChatProvenance-param-provenance"><span class="type-annotation">ZFlashcardSource?</span> <span class="parameter-name">provenance</span>, </span><span class="parameter" id="zStampChatProvenance-param-folderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">folderId</span>, </span><span class="parameter" id="zStampChatProvenance-param-subFolderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">subFolderId</span></span>})
     <span class="returntype parameter">&#8594; ZFlashcard</span>
@@ -360,7 +525,7 @@ conversation.
 <footer>
   <span class="no-break">
     zcrud_chat_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -80,8 +80,10 @@ offline-first du package). Le flux nu complet est renvoyé — jamais un
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Stream&lt;List&lt;T&gt;&gt; watch(ZDataRequest request) {
-  _log(&#39;ZOfflineFirstBoxRepository: request non traduit vers le cache &#39;
-      &#39;(snapshot local complet) [watch] — dette E9&#39;);
+  _log(
+    &#39;ZOfflineFirstBoxRepository: request non traduit vers le cache &#39;
+    &#39;(snapshot local complet) [watch] — dette E9&#39;,
+  );
   return _local.watchAll();
 }</code></pre>
 </section>
@@ -111,7 +113,7 @@ Stream&lt;List&lt;T&gt;&gt; watch(ZDataRequest request) {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

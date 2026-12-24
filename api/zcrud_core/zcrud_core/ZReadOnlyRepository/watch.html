@@ -64,9 +64,26 @@
     
 <section class="desc markdown">
   <p>Flux temps réel <strong>nu</strong> filtré/trié/paginé selon <code>request</code>.</p>
+<p><strong>La première émission de chaque abonnement est l'état courant</strong> de la
+requête, remise dès l'abonnement — une liste vide si rien n'y répond.
+<strong>Chaque émission suivante signale une mutation.</strong></p>
+<p>Ce contrat engage l'implémentation, pour chaque abonné et non une fois
+pour le dépôt : un listing qui écoute ce flux pour savoir quand se relire
+(<code>ZListController</code>) ignore la première émission. Un dépôt qui n'émettrait
+rien à l'abonnement verrait donc sa <strong>première mutation passée sous
+silence</strong>. Un état courant <strong>inconnu</strong> (source fermée, accès impossible)
+se dit par une <strong>erreur</strong> du flux, jamais par son silence. Un flux de
+diffusion se sème ainsi :</p>
+<pre class="language-dart"><code class="language-dart">@override
+Stream&lt;List&lt;T&gt;&gt; watch(ZDataRequest request) =&gt;
+    Stream&lt;List&lt;T&gt;&gt;.multi((out) {
+      out.add(_select(request)); // l'état courant, pour CET abonné
+      final sub = _changes.stream.listen((_) =&gt; out.add(_select(request)));
+      out.onCancel = sub.cancel;
+    });
+</code></pre>
 <p>La portée de suppression est choisie par <a href="../../zcrud_core/ZDataRequest/deletedScope.html">ZDataRequest.deletedScope</a>
-(défaut <a href="../../zcrud_core/ZDeletedScope.html">ZDeletedScope.aliveOnly</a> — comportement historique). Flux
-corbeille en une ligne :
+(défaut <a href="../../zcrud_core/ZDeletedScope.html">ZDeletedScope.aliveOnly</a>). Flux corbeille en une ligne :
 <code>watch(request.copyWith(deletedScope: ZDeletedScope.deletedOnly))</code>.</p>
 </section>
 
@@ -102,7 +119,7 @@ corbeille en une ligne :
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

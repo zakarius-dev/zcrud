@@ -60,17 +60,21 @@
 <li><span class="parameter" id="legacySearch-param-itemFilter"><span class="type-annotation">ZItemFilter?</span> <span class="parameter-name">itemFilter</span>, </span></li>
 <li><span class="parameter" id="legacySearch-param-pageSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">pageSize</span>, </span></li>
 <li><span class="parameter" id="legacySearch-param-paginationMode"><span class="type-annotation">ZListPaginationMode</span> <span class="parameter-name">paginationMode</span> = <span class="default-value">ZListPaginationMode.backendCursor</span>, </span></li>
+<li><span class="parameter" id="legacySearch-param-mutationScope"><span class="type-annotation">ZListMutationScope</span> <span class="parameter-name">mutationScope</span> = <span class="default-value">ZListMutationScope.query</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
   <p>Raccourci de la <strong>parité avec les moteurs de liste historiques</strong> : la
-recherche interroge <strong>toutes</strong> les colonnes déclarées et ignore les
-blancs.</p>
+recherche interroge <strong>toutes</strong> les colonnes déclarées, compare le <strong>texte
+affiché</strong> et ignore les blancs.</p>
 <pre class="language-dart"><code class="language-dart">query: const ZListQueryPolicy.legacySearch(),
 </code></pre>
-<p>C'est exactement <code>ZListQueryPolicy(searchScope: ZSearchScope.allColumns, searchFolding: ZSearchFolding.diacriticsAndSpaces)</code> — les autres réglages
-restent déclarables.</p>
+<p>C'est exactement <code>ZListQueryPolicy(searchScope: ZSearchScope.allColumns, searchFolding: ZSearchFolding.diacriticsAndSpaces, searchSubject: ZSearchSubject.displayedText)</code> — les autres réglages
+restent déclarables. « oui » y trouve une cellule booléenne affichée
+« Oui », un choix se trouve par son libellé, et « 1500000 » trouve un
+montant affiché « 1 500 000 ». La recherche est alors évaluée en mémoire
+(voir <a href="../../zcrud_screen/ZListQueryPolicy/searchSubject.html">searchSubject</a>).</p>
 </section>
 
 
@@ -84,8 +88,14 @@ restent déclarables.</p>
   this.itemFilter,
   this.pageSize,
   this.paginationMode = ZListPaginationMode.backendCursor,
+  this.mutationScope = ZListMutationScope.query,
 })  : searchScope = ZSearchScope.allColumns,
-      searchFolding = ZSearchFolding.diacriticsAndSpaces;</code></pre>
+      searchFolding = ZSearchFolding.diacriticsAndSpaces,
+      &#47;&#47; Le texte affiché est ce que comparaient les moteurs de liste
+      &#47;&#47; historiques. Aucun des hôtes connus n&#39;appelait cette fabrique au
+      &#47;&#47; moment où elle a pris ce réglage : son changement de contrat ne
+      &#47;&#47; déplace aucun écran existant.
+      searchSubject = ZSearchSubject.displayedText;</code></pre>
 </section>
 
 
@@ -113,7 +123,7 @@ restent déclarables.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

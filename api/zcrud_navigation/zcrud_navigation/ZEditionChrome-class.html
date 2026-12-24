@@ -67,10 +67,9 @@ invariant AD-2 : elle n'écoute QUE <code>state</code>) et se désactive pendant
 <li><a href="../zcrud_navigation/ZEditionChrome/formController.html">formController</a> + <a href="../zcrud_navigation/ZEditionChrome/onConfirmDiscard.html">onConfirmDiscard</a> : <code>ZDiscardGuard</code> de <code>zcrud_core</code> —
 quand <a href="../zcrud_navigation/ZEditionChrome/formController.html">formController</a> est fourni, <a href="../zcrud_navigation/ZEditionScaffold-class.html">ZEditionScaffold</a> enveloppe <strong>tout</strong>
 le chrome dans un <code>ZDiscardGuard</code>, et <code>presentEdition</code> <strong>neutralise les
-voies de fermeture implicites qui court-circuitent <code>PopScope</code></strong>
-(mesuré : la fermeture d'une feuille <strong>par glissement</strong> appelle
-<code>Navigator.pop</code> — jamais <code>maybePop</code> — et perd donc la saisie sans
-confirmation).</li>
+voies de fermeture implicites qui court-circuitent <code>PopScope</code></strong> : le
+glissement d'une feuille qui se ferme par <code>Navigator.pop</code> perdrait la
+saisie sans confirmation (cf. <code>ZGuardedSheetDrag</code>).</li>
 </ul>
 </section>
 
@@ -127,9 +126,9 @@ AD-4/AD-10).
 
 </dt>
 <dd>
-  Contrôleur de formulaire dont l'état <em>dirty</em> arme <code>ZDiscardGuard</code>.
-<code>null</code> ⇒ <strong>aucun</strong> garde d'abandon (et aucune neutralisation du
-glissement).
+  Contrôleur de formulaire dont les modifications et les saisies en attente
+(<code>ZFormController.hasUnsavedChanges</code>) arment <code>ZDiscardGuard</code>.
+<code>null</code> ⇒ <strong>aucun</strong> garde d'abandon (et un glissement jamais coupé).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -372,7 +371,7 @@ héritage sérialisé).
 <footer>
   <span class="no-break">
     zcrud_navigation
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

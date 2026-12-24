@@ -69,6 +69,13 @@
 bufferisés hors focus. Sert le chargement asynchrone d'un enregistrement.
 Les retraits de fichiers en attente (<a href="../../zcrud_core/ZFormController/removedFilesOf.html">removedFilesOf</a>) sont effacés : ils
 portaient sur l'état remplacé.</p>
+<p>Une saisie affichée et pas encore écrite <strong>reste signalée</strong> : elle n'est
+pas dans les valeurs rechargées, et l'utilisateur la voit toujours. C'est
+son champ qui la retire quand il remplace son texte. Pour charger une autre
+fiche dans le même formulaire, appeler <a href="../../zcrud_core/ZFormController/reset.html">reset</a> d'abord : il l'abandonne.</p>
+<p>C'est aussi la voie par laquelle un <code>onSubmit</code> écrit la réponse du
+serveur : une valeur rechargée est tenue pour enregistrée
+(<a href="../../zcrud_core/ZFormController/markPristine.html">markPristine</a>).</p>
 </section>
 
 
@@ -79,11 +86,13 @@ portaient sur l'état remplacé.</p>
   values.forEach((name, value) {
     _slice(name).value = value;
     _baseline[name] = value;
+    _reseededAt[name] = _reseedRevision.value + 1;
   });
   _dirtyFields.clear();
   _touched.clear();
   _removedFiles.clear();
   if (_isDirty.value) _isDirty.value = false;
+  _updateUnsavedChanges();
   _reseedRevision.value = _reseedRevision.value + 1;
 }</code></pre>
 </section>
@@ -113,7 +122,7 @@ portaient sur l'état remplacé.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

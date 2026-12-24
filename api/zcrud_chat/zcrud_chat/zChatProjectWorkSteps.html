@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the zChatProjectWorkSteps function from the zcrud_chat library, for the Dart programming language.">
+  <title>zChatProjectWorkSteps function - zcrud_chat library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_chat</a></li>
+    <li><a href="../zcrud_chat/">zcrud_chat.dart</a></li>
+    <li class="self-crumb">zChatProjectWorkSteps function</li>
+  </ol>
+  <div class="self-name">zChatProjectWorkSteps</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_chat&#47;zcrud_chat-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">zChatProjectWorkSteps</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatWorkStep-class.html">ZChatWorkStep</a></span>&gt;</span></span>
+<span class="name ">zChatProjectWorkSteps</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="zChatProjectWorkSteps-param-notices"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZChatStatusNotice</span>&gt;</span></span> <span class="parameter-name">notices</span>, {</span></li>
+<li><span class="parameter" id="zChatProjectWorkSteps-param-settled"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">settled</span>, </span></li>
+<li><span class="parameter" id="zChatProjectWorkSteps-param-labelOf"><span class="type-annotation"><a href="../zcrud_chat/ZChatWorkStepLabel.html">ZChatWorkStepLabel</a>?</span> <span class="parameter-name">labelOf</span>, </span></li>
+<li><span class="parameter" id="zChatProjectWorkSteps-param-announced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatWorkStep-class.html">ZChatWorkStep</a></span>&gt;</span></span> <span class="parameter-name">announced</span> = <span class="default-value">const &lt;ZChatWorkStep&gt;[]</span>, </span></li>
+<li><span class="parameter" id="zChatProjectWorkSteps-param-completeAnnounced"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">completeAnnounced</span> = <span class="default-value">false</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Projette les avis d'un tour en étapes de travail.</p>
+<ul>
+<li>Les avis vides sont ignorés, de même que ceux que <code>labelOf</code> écarte.</li>
+<li>Deux avis <strong>consécutifs</strong> de même phase ne font qu'une étape, qui garde
+le libellé du plus récent : un serveur qui répète « lecture » à chaque
+document ne produit pas dix lignes.</li>
+<li>Tant que le tour est en vol (<code>settled</code> à <code>false</code>), la dernière étape est
+<a href="../zcrud_chat/ZChatWorkStepState.html">ZChatWorkStepState.active</a> et les précédentes
+<a href="../zcrud_chat/ZChatWorkStepState.html">ZChatWorkStepState.done</a>. Une fois le tour réglé, toutes sont faites.</li>
+<li>Les étapes <code>announced</code> — celles que l'hôte sait devoir venir — suivent,
+en <a href="../zcrud_chat/ZChatWorkStepState.html">ZChatWorkStepState.pending</a>, tant que le flux ne les a pas atteintes.
+Une étape annoncée est reconnue par sa <code>phase</code> : quand un avis de cette
+phase arrive, l'étape annoncée cède la place à l'étape réelle.</li>
+<li>Une fois le tour réglé, une étape annoncée que le flux n'a jamais
+atteinte <strong>disparaît</strong> : rien n'atteste qu'elle a eu lieu. Passer
+<code>completeAnnounced</code> à <code>true</code> pour la marquer faite quand l'hôte sait
+qu'elle l'est (une vérification faite côté serveur sans avis dédié).</li>
+</ul>
+<p>La fonction est pure : mêmes entrées, même liste.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">List&lt;ZChatWorkStep&gt; zChatProjectWorkSteps(
+  List&lt;ZChatStatusNotice&gt; notices, {
+  required bool settled,
+  ZChatWorkStepLabel? labelOf,
+  List&lt;ZChatWorkStep&gt; announced = const &lt;ZChatWorkStep&gt;[],
+  bool completeAnnounced = false,
+}) {
+  final List&lt;ZChatWorkStep&gt; steps = &lt;ZChatWorkStep&gt;[];
+  for (final ZChatStatusNotice notice in notices) {
+    if (notice.isEmpty) continue;
+    final String label =
+        labelOf?.call(notice) ??
+        (notice.detail.isNotEmpty ? notice.detail : notice.phase);
+    if (label.isEmpty) continue;
+    final ZChatWorkStep step = ZChatWorkStep(
+      label: label,
+      state: ZChatWorkStepState.done,
+      phase: notice.phase,
+    );
+    &#47;&#47; Fusion des phases consécutives. Sans phase, deux avis ne sont la même
+    &#47;&#47; étape que s&#39;ils disent la même chose.
+    if (steps.isNotEmpty) {
+      final ZChatWorkStep last = steps.last;
+      final bool same = notice.phase.isNotEmpty
+          ? last.phase == notice.phase
+          : last.phase.isEmpty &amp;&amp; last.label == label;
+      if (same) {
+        steps[steps.length - 1] = step;
+        continue;
+      }
+    }
+    steps.add(step);
+  }
+  if (!settled &amp;&amp; steps.isNotEmpty) {
+    steps[steps.length - 1] = steps.last.withState(ZChatWorkStepState.active);
+  }
+  final Set&lt;String&gt; reached = &lt;String&gt;{
+    for (final ZChatWorkStep s in steps)
+      if (s.phase.isNotEmpty) s.phase,
+  };
+  final Set&lt;String&gt; labels = &lt;String&gt;{
+    for (final ZChatWorkStep s in steps) s.label,
+  };
+  for (final ZChatWorkStep step in announced) {
+    final bool seen = step.phase.isNotEmpty
+        ? reached.contains(step.phase)
+        : labels.contains(step.label);
+    if (seen) continue;
+    if (!settled) {
+      steps.add(step.withState(ZChatWorkStepState.pending));
+    } else if (completeAnnounced) {
+      steps.add(step.withState(ZChatWorkStepState.done));
+    }
+  }
+  return List&lt;ZChatWorkStep&gt;.unmodifiable(steps);
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_chat</a></li>
+    <li><a href="../zcrud_chat/">zcrud_chat</a></li>
+    <li class="self-crumb">zChatProjectWorkSteps function</li>
+</ol>
+
+    <h5>zcrud_chat library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_chat
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

@@ -57,9 +57,11 @@
   <p>Backend concret rendant un <code>ZListRenderRequest</code> neutre en <code>SfDataGrid</code>.</p>
 <p><code>const</code>-constructible : injectable tel quel via
 <code>ZcrudScope(listRenderer: const ZSfDataGridRenderer(), child: ...)</code>.</p>
-<p>Tous les paramètres sont <strong>additifs et opt-in</strong> : omis, le rendu produit
-est <strong>strictement identique</strong> à la version historique (mêmes valeurs
-Syncfusion par défaut).</p>
+<p>Tous les paramètres sont <strong>optionnels</strong>. Omis, ils laissent à la grille
+les valeurs par défaut de Syncfusion, sauf ce que décrivent
+<a href="../zcrud_list/ZSfDataGridRenderer/columnWidthMode.html">columnWidthMode</a> (mode de largeur des colonnes, dérivé), <a href="../zcrud_list/ZSfDataGridRenderer/columnSizing.html">columnSizing</a>
+(largeur de la colonne d'actions, dérivée de ses actions) et
+<a href="../zcrud_list/ZSfDataGridRenderer/freezeActionsColumn.html">freezeActionsColumn</a> (colonne d'actions figée en fin de grille).</p>
 </section>
 
 
@@ -69,7 +71,7 @@ Syncfusion par défaut).</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZSfDataGridRenderer.new" class="callable">
-          <span class="name"><a href="../zcrud_list/ZSfDataGridRenderer/ZSfDataGridRenderer.html">ZSfDataGridRenderer</a></span><span class="signature">({<span class="parameter" id="param-onLoadMore"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span> <span class="parameter-name">onLoadMore</span>()?, </span><span class="parameter" id="param-headerRowHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">headerRowHeight</span> = <span class="default-value">_kMinRowHeight</span>, </span><span class="parameter" id="param-columnWidthMode"><span class="type-annotation"><a href="https://pub.dev/documentation/syncfusion_flutter_datagrid/34.1.31/datagrid/ColumnWidthMode.html">ColumnWidthMode</a>?</span> <span class="parameter-name">columnWidthMode</span>, </span><span class="parameter" id="param-withOrderNumber"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">withOrderNumber</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-orderColumnHeader"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">orderColumnHeader</span> = <span class="default-value">&#39;#&#39;</span>, </span><span class="parameter" id="param-cellColorBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">cellColorBuilder</span>(<span class="parameter" id="param-row"><span class="type-annotation">ZListRow</span> <span class="parameter-name">row</span>, </span><span class="parameter" id="param-column"><span class="type-annotation">ZListColumn</span> <span class="parameter-name">column</span></span>)?, </span><span class="parameter" id="param-rowsPerPage"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">rowsPerPage</span>, </span><span class="parameter" id="param-copyCellOnLongPress"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">copyCellOnLongPress</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-copiedMessageKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">copiedMessageKey</span> = <span class="default-value">_kCopiedMessageKey</span>, </span><span class="parameter" id="param-swipeToRevealActions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">swipeToRevealActions</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-swipeMaxOffset"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">swipeMaxOffset</span>, </span><span class="parameter" id="param-stackedHeaders"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_list/ZSfStackedHeader-class.html">ZSfStackedHeader</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">stackedHeaders</span> = <span class="default-value">const &lt;List&lt;ZSfStackedHeader&gt;&gt;[]</span>, </span><span class="parameter" id="param-columnSizing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="../zcrud_list/ZSfColumnSizing-class.html">ZSfColumnSizing</a></span>&gt;</span></span> <span class="parameter-name">columnSizing</span> = <span class="default-value">const &lt;String, ZSfColumnSizing&gt;{}</span>, </span><span class="parameter" id="param-allowColumnResizing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowColumnResizing</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-adaptiveRowHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">adaptiveRowHeight</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-maxRowHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxRowHeight</span>, </span><span class="parameter" id="param-cellStyleBuilder"><span class="type-annotation"><a href="../zcrud_list/ZSfCellStyle-class.html">ZSfCellStyle</a>?</span> <span class="parameter-name">cellStyleBuilder</span>(<span class="parameter" id="param-row"><span class="type-annotation">ZListRow</span> <span class="parameter-name">row</span>, </span><span class="parameter" id="param-column"><span class="type-annotation">ZListColumn</span> <span class="parameter-name">column</span></span>)?</span>})</span>
+          <span class="name"><a href="../zcrud_list/ZSfDataGridRenderer/ZSfDataGridRenderer.html">ZSfDataGridRenderer</a></span><span class="signature">({<span class="parameter" id="param-onLoadMore"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span> <span class="parameter-name">onLoadMore</span>()?, </span><span class="parameter" id="param-headerRowHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">headerRowHeight</span> = <span class="default-value">_kMinRowHeight</span>, </span><span class="parameter" id="param-columnWidthMode"><span class="type-annotation"><a href="https://pub.dev/documentation/syncfusion_flutter_datagrid/36.1.30/datagrid/ColumnWidthMode.html">ColumnWidthMode</a>?</span> <span class="parameter-name">columnWidthMode</span>, </span><span class="parameter" id="param-withOrderNumber"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">withOrderNumber</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-orderColumnHeader"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">orderColumnHeader</span> = <span class="default-value">&#39;#&#39;</span>, </span><span class="parameter" id="param-cellColorBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">cellColorBuilder</span>(<span class="parameter" id="param-row"><span class="type-annotation">ZListRow</span> <span class="parameter-name">row</span>, </span><span class="parameter" id="param-column"><span class="type-annotation">ZListColumn</span> <span class="parameter-name">column</span></span>)?, </span><span class="parameter" id="param-rowsPerPage"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">rowsPerPage</span>, </span><span class="parameter" id="param-copyCellOnLongPress"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">copyCellOnLongPress</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-copiedMessageKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">copiedMessageKey</span> = <span class="default-value">_kCopiedMessageKey</span>, </span><span class="parameter" id="param-swipeToRevealActions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">swipeToRevealActions</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-swipeMaxOffset"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">swipeMaxOffset</span>, </span><span class="parameter" id="param-stackedHeaders"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_list/ZSfStackedHeader-class.html">ZSfStackedHeader</a></span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">stackedHeaders</span> = <span class="default-value">const &lt;List&lt;ZSfStackedHeader&gt;&gt;[]</span>, </span><span class="parameter" id="param-columnSizing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="../zcrud_list/ZSfColumnSizing-class.html">ZSfColumnSizing</a></span>&gt;</span></span> <span class="parameter-name">columnSizing</span> = <span class="default-value">const &lt;String, ZSfColumnSizing&gt;{}</span>, </span><span class="parameter" id="param-allowColumnResizing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowColumnResizing</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-adaptiveRowHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">adaptiveRowHeight</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-maxRowHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxRowHeight</span>, </span><span class="parameter" id="param-cellStyleBuilder"><span class="type-annotation"><a href="../zcrud_list/ZSfCellStyle-class.html">ZSfCellStyle</a>?</span> <span class="parameter-name">cellStyleBuilder</span>(<span class="parameter" id="param-row"><span class="type-annotation">ZListRow</span> <span class="parameter-name">row</span>, </span><span class="parameter" id="param-column"><span class="type-annotation">ZListColumn</span> <span class="parameter-name">column</span></span>)?, </span><span class="parameter" id="param-freezeActionsColumn"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">freezeActionsColumn</span> = <span class="default-value">true</span></span>})</span>
         </dt>
         <dd>
           Construit le renderer (sans état ; immuable).
@@ -123,10 +125,7 @@ la bordure d'en-tête). Défaut <code>false</code> (rendu inchangé).
 publics de <code>zcrud_core</code> (<code>ZListRow</code> complet de la ligne + <code>ZListColumn</code>
 courante), SANS exposer de type Syncfusion à l'appelant ni ajouter de
 champ à <code>ZListColumn</code>/<code>ZListRow</code> (<code>zcrud_core</code> intact). Défaut <code>null</code> :
-aucune coloration, comportement inchangé. Ne doit jamais lever (invariant
-AD-10) ; une exception de l'appelant est <strong>propagée telle quelle</strong> (pas
-de <code>try/catch</code> silencieux ici — l'appelant reste responsable de son
-builder).
+aucune coloration, comportement inchangé.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -166,14 +165,17 @@ Syncfusion pour le reste).
 
         <dt id="columnWidthMode" class="property">
   <span class="name"><a href="../zcrud_list/ZSfDataGridRenderer/columnWidthMode.html">columnWidthMode</a></span>
-  <span class="signature">&#8594; <a href="https://pub.dev/documentation/syncfusion_flutter_datagrid/34.1.31/datagrid/ColumnWidthMode.html">ColumnWidthMode</a>?</span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/syncfusion_flutter_datagrid/36.1.30/datagrid/ColumnWidthMode.html">ColumnWidthMode</a>?</span>
   
 
 </dt>
 <dd>
   Mode de répartition des largeurs de colonnes, ou <code>null</code> (défaut) pour
 le laisser <strong>dériver</strong> de (plateforme × nombre de colonnes visibles) par
-<a href="../zcrud_list/ZSfDataGridRenderer/responsiveColumnWidthMode.html">responsiveColumnWidthMode</a> — parité legacy.
+<a href="../zcrud_list/ZSfDataGridRenderer/responsiveColumnWidthMode.html">responsiveColumnWidthMode</a> : <code>fill</code> tant que les colonnes sont peu
+nombreuses (au plus 3 sur le web et le bureau, 1 sur mobile), <code>auto</code>
+au-delà. Pour répartir la largeur disponible en toute circonstance, passer
+<code>ColumnWidthMode.fill</code>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -208,6 +210,21 @@ presse-papiers + toast de confirmation. Défaut <code>false</code> : AUCUN
 
 </dd>
 
+        <dt id="freezeActionsColumn" class="property">
+  <span class="name"><a href="../zcrud_list/ZSfDataGridRenderer/freezeActionsColumn.html">freezeActionsColumn</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  <strong>Fige la colonne d'actions de ligne en fin de grille</strong> — à droite en
+lecture gauche-à-droite, à gauche en lecture droite-à-gauche — pour
+qu'elle reste à l'écran quand les colonnes de données défilent
+horizontalement. Défaut <code>true</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -228,10 +245,7 @@ presse-papiers + toast de confirmation. Défaut <code>false</code> : AUCUN
 </dt>
 <dd>
   Hauteur de la ligne d'en-tête. Défaut <code>_kMinRowHeight</code> (48 dp, invariant
-AD-13) : valeur strictement inchangée par rapport au rendu historique.
-L'en-tête n'étant pas une cible tactile dans ce renderer (aucun tri par
-tap câblé), l'appelant reste libre d'y descendre sous 48 dp sous sa
-propre responsabilité.
+AD-13).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -257,8 +271,7 @@ propre responsabilité.
 </dt>
 <dd>
   Auto-<code>loadMore</code> au scroll. <code>null</code> (défaut) : AUCUN <code>loadMoreViewBuilder</code>
-n'est posé sur le <code>SfDataGrid</code> — comportement STRICTEMENT identique au
-rendu sans pagination automatique.
+n'est posé sur le <code>SfDataGrid</code>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -329,9 +342,8 @@ simple, rendu strictement inchangé.
 <dd>
   Offset maximal de swipe (px logiques), ou <code>null</code> (défaut) pour le
 <strong>dériver</strong> du nombre maximal d'actions d'une ligne
-(<code>n × 56 + 12</code> — parité legacy <code>n × 36 + 12</code>, relevé au plancher
-tactile de 48 dp, AD-13). Sans effet si <a href="../zcrud_list/ZSfDataGridRenderer/swipeToRevealActions.html">swipeToRevealActions</a> est
-<code>false</code>.
+(<code>n × 56 + 12</code>, cible tactile de 48 dp comprise — AD-13). Sans effet si
+<a href="../zcrud_list/ZSfDataGridRenderer/swipeToRevealActions.html">swipeToRevealActions</a> est <code>false</code>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -442,14 +454,14 @@ requête n'en déclare pas</strong> (<code>ZListRenderRequest.ordinal</code>). D
     <dl class="callables">
         <dt id="responsiveColumnWidthMode" class="callable">
   <span class="name"><a href="../zcrud_list/ZSfDataGridRenderer/responsiveColumnWidthMode.html">responsiveColumnWidthMode</a></span><span class="signature">(<wbr>{<span class="parameter" id="responsiveColumnWidthMode-param-visibleColumnCount"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">visibleColumnCount</span>, </span><span class="parameter" id="responsiveColumnWidthMode-param-platform"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/TargetPlatform.html">TargetPlatform</a></span> <span class="parameter-name">platform</span>, </span><span class="parameter" id="responsiveColumnWidthMode-param-isWeb"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isWeb</span> = <span class="default-value">false</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/syncfusion_flutter_datagrid/34.1.31/datagrid/ColumnWidthMode.html">ColumnWidthMode</a></span>
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/syncfusion_flutter_datagrid/36.1.30/datagrid/ColumnWidthMode.html">ColumnWidthMode</a></span>
   </span>
   
 
 </dt>
 <dd>
   Dérive le mode de largeur de colonnes <strong>PUREMENT</strong> (aucun
-<code>BuildContext</code>), en reproduisant la RÈGLE legacy DODLP :
+<code>BuildContext</code>), selon la règle suivante :
   
 
 </dd>
@@ -481,7 +493,7 @@ requête n'en déclare pas</strong> (<code>ZListRenderRequest.ordinal</code>). D
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

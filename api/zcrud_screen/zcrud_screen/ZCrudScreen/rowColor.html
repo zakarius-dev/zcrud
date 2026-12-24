@@ -77,11 +77,19 @@ métier, pas une cellule formatée — un renommage de champ devient une
 </code></pre>
 <p>La teinte est peinte <strong>derrière</strong> la tuile : celle du paquet comme celle
 de l'application (<a href="../../zcrud_screen/ZCrudScreen/itemBuilder.html">itemBuilder</a>), dans la liste comme dans la grille de
-cartes. Elle ne s'applique <strong>pas</strong> à un <a href="../../zcrud_screen/ZCrudScreen/layout.html">layout</a> qui porte déjà sa propre
-tuile (<code>ZListGridLayout(itemBuilder: …)</code>) — cette tuile appartient à
-l'application, qui la colore elle-même — ni à la grille de données
-(<code>ZListDataGridLayout</code>), dont le backend a sa propre coloration de
-cellules.</p>
+cartes. Sur la <strong>grille de données</strong> (<code>ZListDataGridLayout</code>), elle est
+transmise au renderer ligne par ligne (<code>DynamicList.rowTint</code>), qui la
+peint en fond de ligne et annonce <code>ZRowTint.semanticLabel</code> : une couleur
+de cellule déclarée au renderer la recouvre, et la couleur de sélection
+la remplace tant que la ligne est sélectionnée. Elle ne s'applique
+<strong>pas</strong> à un <a href="../../zcrud_screen/ZCrudScreen/layout.html">layout</a> qui porte déjà sa propre tuile
+(<code>ZListGridLayout(itemBuilder: …)</code>) — cette tuile appartient à
+l'application, qui la colore elle-même.</p>
+<p>Le seam est appelé à chaque construction de ligne : il doit rester bon
+marché. Le contexte reçu est situé sous l'ACL de l'écran, sur les tuiles
+comme sur la grille. Une exception levée est signalée par
+<code>FlutterError.reportError</code> — une fois pour un même jeu de données —, et la
+ligne est rendue <strong>sans teinte</strong>.</p>
 <p>🔴 <strong>Doublez la couleur.</strong> Une information portée par la seule couleur est
 perdue pour un usager daltonien, en plein soleil, à l'impression et pour
 un lecteur d'écran (invariant AD-13). <code>ZRowTint.semanticLabel</code> la rend
@@ -124,7 +132,7 @@ passé au seam.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

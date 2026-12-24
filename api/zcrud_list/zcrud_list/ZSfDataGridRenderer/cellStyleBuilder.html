@@ -68,14 +68,14 @@ complet + <code>ZListColumn</code> courante), et renvoyant un <a href="../../zcr
 style de texte, alignement, marge, <code>maxLines</code>) ou <code>null</code> pour laisser la
 cellule au rendu par défaut. Défaut <code>null</code> : aucun style conditionnel,
 rendu strictement inchangé.</p>
-<p>C'est la généralisation de <a href="../../zcrud_list/ZSfDataGridRenderer/cellColorBuilder.html">cellColorBuilder</a> (conservé, rétro-compatible)
-: si les DEUX sont fournis, le fond de <a href="../../zcrud_list/ZSfDataGridRenderer/cellStyleBuilder.html">cellStyleBuilder</a> est
+<p>Il généralise <a href="../../zcrud_list/ZSfDataGridRenderer/cellColorBuilder.html">cellColorBuilder</a> : si les DEUX sont fournis, le fond de <a href="../../zcrud_list/ZSfDataGridRenderer/cellStyleBuilder.html">cellStyleBuilder</a> est
 <strong>prioritaire</strong>, et il retombe sur celui de <a href="../../zcrud_list/ZSfDataGridRenderer/cellColorBuilder.html">cellColorBuilder</a> quand il
 ne déclare pas de fond.</p>
 <p>Aucun type Syncfusion n'est exposé à l'appelant et AUCUN champ n'est
-ajouté à <code>zcrud_core</code>. Ne doit jamais lever (AD-10) ; une exception de
-l'appelant est <strong>propagée telle quelle</strong> (l'appelant reste responsable de
-son builder).</p>
+ajouté à <code>zcrud_core</code>.</p>
+<p>Une exception levée ici ne fait tomber que sa cellule, rendue comme sans
+style conditionnel : elle est signalée par <code>FlutterError.reportError</code>, une
+fois par colonne pour un même jeu de données.</p>
 </section>
 
       
@@ -111,7 +111,7 @@ son builder).</p>
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

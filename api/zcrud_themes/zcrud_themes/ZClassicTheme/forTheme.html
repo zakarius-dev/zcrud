@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the forTheme method from the ZClassicTheme class, for the Dart programming language.">
+  <title>forTheme method - ZClassicTheme class - zcrud_themes library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_themes</a></li>
+    <li><a href="../../zcrud_themes/">zcrud_themes.dart</a></li>
+    <li><a href="../../zcrud_themes/ZClassicTheme-class.html">ZClassicTheme</a></li>
+    <li class="self-crumb">forTheme static method</li>
+  </ol>
+  <div class="self-name">forTheme</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_themes&#47;ZClassicTheme-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">forTheme</span> static method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype">ZcrudTheme</span>
+<span class="name ">forTheme</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="forTheme-param-themeData"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/ThemeData-class.html">ThemeData</a></span> <span class="parameter-name">themeData</span></span></li>
+</ol>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Le thème Classic construit sur <code>themeData</code>.</p>
+<p>Utile hors arbre de widgets (tests, prévisualisation d'un choix de thème
+dans un sélecteur).</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">static ZcrudTheme forTheme(ThemeData themeData) {
+  final Brightness brightness = themeData.brightness;
+  return ZcrudTheme.fallback(themeData).copyWith(
+    &#47;&#47; Surfaces et rayons mesurés.
+    surfaceColor: ZClassicSurfaceReference.cardFor(brightness),
+    &#47;&#47; Fond de la carte de flashcard — la plus grande surface de l&#39;écran de
+    &#47;&#47; révision. Sans ce jeton, la carte retombe sur le rôle
+    &#47;&#47; `scaffoldBackgroundColor`, c&#39;est-à-dire le fond de PAGE : elle se
+    &#47;&#47; confond alors avec son écran. Le code de référence distingue les deux
+    &#47;&#47; (`…&#47;widgets&#47;interactive_flashcard_repetition_card.dart:424` pour la
+    &#47;&#47; carte, `…&#47;pages&#47;folder_flashcards_repetitions_page.dart:239` pour la
+    &#47;&#47; page) ; le jeton restitue cette distinction.
+    flashcardCardBackgroundColor:
+        ZClassicSurfaceReference.cardFor(brightness),
+    &#47;&#47; ⚠️ `flashcardCardShadowColor` est DÉLIBÉRÉMENT NON POSÉ.
+    &#47;&#47; La référence dérive la teinte de l&#39;ombre du dégradé du TYPE de carte
+    &#47;&#47; (`…&#47;widgets&#47;interactive_flashcard_repetition_card.dart:414` —
+    &#47;&#47; `_cardGradient.first.withAlpha(isDark ? 30 : 50)`) : elle vaut quatre
+    &#47;&#47; couleurs, une par type, là où le jeton n&#39;en porte qu&#39;une. Y figer
+    &#47;&#47; l&#39;une des quatre repeindrait les trois autres. Aucune valeur unique
+    &#47;&#47; n&#39;étant mesurable, le rôle `shadowColor` de l&#39;hôte reste le repli.
+    &#47;&#47;
+    &#47;&#47; ⚠️ `studySessionDividerColor` est DÉLIBÉRÉMENT NON POSÉ.
+    &#47;&#47; L&#39;écran de référence ne trace AUCUN trait entre la pile et la zone de
+    &#47;&#47; notation : la notation y vit à l&#39;intérieur de la carte, et la page de
+    &#47;&#47; session ne déclare ni `Divider` ni `Border`. Il n&#39;y a donc rien à
+    &#47;&#47; relever ; le rôle `outlineVariant` reste le repli.
+    radiusM: ZClassicSurfaceReference.cardRadius,
+    radiusS: ZClassicSurfaceReference.tileRadius,
+    badgeRadius: ZClassicSurfaceReference.tileRadius,
+    studyCardRadius: ZClassicSurfaceReference.cardRadius,
+    folderCardRadius: ZClassicSurfaceReference.cardRadius,
+    &#47;&#47; Rayon de la carte de flashcard. Mesuré à 20 là où les cartes et les
+    &#47;&#47; champs valent 14 — sans ce jeton, la carte suivrait `radiusM`, c&#39;est-
+    &#47;&#47; à-dire le rayon des CHAMPS de saisie, et la relever obligerait à
+    &#47;&#47; arrondir aussi toutes les zones de texte. Portée mesurée : la carte de
+    &#47;&#47; révision est le SEUL consommateur du jeton dans tout le dépôt (garde
+    &#47;&#47; `z_classic_review_card_radius_test.dart`, qui balaie les `lib&#47;`) ; le
+    &#47;&#47; poser n&#39;atteint donc aucune autre surface.
+    flashcardCardRadius: ZClassicSurfaceReference.flashcardCardRadius,
+    &#47;&#47; ⚠️ Le TRIO de géométrie d&#39;ombre (`cardShadowBlurRadius`,
+    &#47;&#47; `cardShadowOffset`, `cardShadowAlpha`) est DÉLIBÉRÉMENT NON POSÉ, et
+    &#47;&#47; pas seulement parce qu&#39;il est global (il gouverne aussi les cartes de
+    &#47;&#47; dossier et les cartes d&#39;outils d&#39;étude, via
+    &#47;&#47; `zResolveCardShadowDecoration`). La raison décisive est mesurée dans
+    &#47;&#47; `z_flashcard_review_card.dart` : la branche du trio est testée AVANT
+    &#47;&#47; celle de la teinte et rend immédiatement, sa couleur venant du rôle
+    &#47;&#47; `CardThemeData.shadowColor`. Poser le trio rendrait donc le paramètre
+    &#47;&#47; `shadowColor` de la carte INERTE — c&#39;est-à-dire supprimerait la seule
+    &#47;&#47; voie par laquelle un assemblage peut donner à chaque carte l&#39;ombre
+    &#47;&#47; teintée de son type.
+    &#47;&#47; Formes de la surface de SAISIE notée. Ce sont des formes, et une forme
+    &#47;&#47; est ce qu&#39;un thème pose : la matière (fonds, liserés) reste résolue
+    &#47;&#47; par les rôles du `ColorScheme` et par les clés du seam, jamais par une
+    &#47;&#47; valeur écrite ici.
+    answerInputChoiceLayout: ZAnswerChoiceLayout.tile,
+    answerInputActionsLayout: ZAnswerActionsLayout.sideBySide,
+    answerInputSubmitWidth: ZAnswerSubmitWidth.full,
+    &#47;&#47; ⚠️ `answerInputGradingVisibility` est DÉLIBÉRÉMENT NON POSÉ.
+    &#47;&#47; Les trois réglages ci-dessus déplacent des pixels ; celui-là déplace
+    &#47;&#47; un GESTE. En `always`, la rangée de paliers est active avant toute
+    &#47;&#47; réponse, et un palier tapé y vaut notation manuelle : la saisie
+    &#47;&#47; devient inerte et la soumission disparaît. Un thème qui le poserait
+    &#47;&#47; changerait l&#39;ordre des gestes de toutes les sessions de l&#39;application
+    &#47;&#47; sans que personne l&#39;ait demandé. La voie précise existe : le paramètre
+    &#47;&#47; `gradingVisibility` de la surface, ou l&#39;assemblage d&#39;écran de session
+    &#47;&#47; que l&#39;hôte choisit explicitement.
+    &#47;&#47; Dégradés par type de carte : le maillon JETON, qui est un REPLI et non
+    &#47;&#47; une décision. Les deux cartes consultent d&#39;abord le seam
+    &#47;&#47; (`z_flashcard_review_card.dart:912-928`,
+    &#47;&#47; `z_default_flashcard_card.dart:439-457` : le seam AVANT le jeton) ;
+    &#47;&#47; un hôte qui branche son résolveur voit donc le sien peindre, et ce
+    &#47;&#47; jeton ne sert qu&#39;au silence du résolveur. La table posée est
+    &#47;&#47; STRICTEMENT ÉGALE à celle du socle (`ZFlashcardCardReference`) — le
+    &#47;&#47; thème rend explicite au maillon jeton ce que le socle applique déjà au
+    &#47;&#47; dernier maillon, et une garde de source prouve l&#39;égalité.
+    flashcardTypeGradients: ZClassicCardGradientsReference.typeGradients,
+    &#47;&#47; ⚠️ `accentBarHeight` est DÉLIBÉRÉMENT NON POSÉ.
+    &#47;&#47; Le liseré de tête d&#39;une carte de révision vaut 4 dp
+    &#47;&#47; (`ZClassicSurfaceReference.cardAccentHeight`), mais ce jeton-là est
+    &#47;&#47; GLOBAL : il gouverne aussi le liseré des cartes de dossier
+    &#47;&#47; (`z_folder_card_chrome.dart:32`) et celui des champs de formulaire
+    &#47;&#47; (`z_field_widget.dart:613`), deux surfaces qui le lisent NU — aucun
+    &#47;&#47; paramètre ne permet de s&#39;y soustraire. Mesuré : posé ici, il fait
+    &#47;&#47; apparaître le liseré de la carte (60 → 67 nœuds) et, chez un hôte qui
+    &#47;&#47; branche un résolveur large, celui de chaque champ (61 → 64 nœuds).
+    &#47;&#47; Le rendu dépendrait donc de ce que l&#39;hôte branche par ailleurs. La
+    &#47;&#47; voie précise existe : `cardAccentHeight` sur l&#39;écran de session, ou
+    &#47;&#47; `accentHeight` sur la carte.
+    &#47;&#47;
+    &#47;&#47; ⚠️ Les HUIT jetons de chrome de page (`appBarWashAlphas`,
+    &#47;&#47; `appBarWashElevation`, `fabShape`, `fabElevation`, `fabIconSize`,
+    &#47;&#47; `fabLabelStyle`, `choiceChipShape`, `choiceChipShowCheckmark`) sont
+    &#47;&#47; DÉLIBÉRÉMENT NON POSÉS. Leur valeur mesurée est déjà celle que le
+    &#47;&#47; dernier maillon peint : `ZPageShellReference` (`zcrud_ui_kit`) porte
+    &#47;&#47; la rampe de lavis `[0.15, 0.10, 0.05, 0.02]` et les métriques de
+    &#47;&#47; bouton et de puce, et chaque consommateur résout `jeton ?? référence`
+    &#47;&#47; sans condition. Les poser ici écrirait la valeur déjà peinte : un
+    &#47;&#47; SECOND CANAL vers le même pixel, jamais une valeur de plus.
+    &#47;&#47; Palette signature : le bandeau de tête, indexé de façon STABLE (le
+    &#47;&#47; `hashCode` d&#39;une chaîne varie d&#39;une plateforme à l&#39;autre — une même
+    &#47;&#47; matière ne doit pas changer de couleur entre le web et le mobile).
+    &#47;&#47;
+    &#47;&#47; ⚠️ L&#39;ORDRE des quatre dernières entrées est celui de la PALETTE du
+    &#47;&#47; socle (`ZSignaturePaletteReference.gradients`, quatre premières), et
+    &#47;&#47; NON celui des types de carte : c&#39;est lui qui décide quelle couleur
+    &#47;&#47; reçoit une identité de section. Réordonner cette liste en suivant les
+    &#47;&#47; noms de type repeindrait les sections sans que rien ne le demande —
+    &#47;&#47; une garde compare les deux listes, entrée par entrée.
+    signaturePalette: &lt;ZGradientSpec&gt;[
+      ZClassicSurfaceReference.heroGradientFor(brightness),
+      ZClassicCardGradientsReference.multipleChoice, &#47;&#47; violet → pourpre
+      ZClassicCardGradientsReference.trueOrFalse, &#47;&#47; sarcelle → vert
+      ZClassicCardGradientsReference.exercise, &#47;&#47; rose → corail
+      ZClassicCardGradientsReference.openQuestion, &#47;&#47; bleu → cyan
+    ],
+    signaturePaletteIndexStrategy: ZPaletteIndexStrategy.stableFnv,
+    referenceProfile: ZReferenceProfile.legacy,
+    &#47;&#47; Plancher tactile : jamais réduit par un thème (invariant AD-13).
+    studySessionMinTarget: ZClassicSurfaceReference.minTapTarget,
+  );
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_themes</a></li>
+    <li><a href="../../zcrud_themes/">zcrud_themes</a></li>
+    <li><a href="../../zcrud_themes/ZClassicTheme-class.html">ZClassicTheme</a></li>
+    <li class="self-crumb">forTheme static method</li>
+</ol>
+
+    <h5>ZClassicTheme class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_themes
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

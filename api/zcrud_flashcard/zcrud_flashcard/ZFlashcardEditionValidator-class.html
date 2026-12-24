@@ -178,10 +178,12 @@ table <code>name → message</code> des champs invalides (vide si tout est valid
 
 </dt>
 <dd>
-  Valide les valeurs courantes de <code>controller</code> et, si invalide,
-déclenche <code>ZFormController.revealErrors</code> (révélation de toutes les
-familles sans <code>Form</code> global) puis retourne <code>false</code> (soumission à
-bloquer). Valide → <code>true</code> (aucune révélation superflue).
+  Écrit les saisies en attente de <code>controller</code>
+(<code>ZFormController.commitPendingInputs</code>), valide ses valeurs et, si l'une est
+invalide ou ne peut pas être écrite, déclenche
+<code>ZFormController.revealErrors</code> (révélation de toutes les familles sans
+<code>Form</code> global) puis retourne <code>false</code> (soumission à bloquer). Valide →
+<code>true</code> (aucune révélation superflue).
   
 
 </dd>
@@ -259,7 +261,7 @@ choix »).
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

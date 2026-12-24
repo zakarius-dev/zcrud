@@ -61,8 +61,13 @@
         </section>
         
 <section class="desc markdown">
-  <p>Offset de réinsertion d'un lapse dur (<code>quality</code> 2 ou plus, en-deçà du
-seuil) : la carte ratée réapparaît comme la 4ᵉ carte à venir.</p>
+  <p>Offset de réinsertion <strong>long</strong> (+4) : la carte ratée réapparaît comme la
+4ᵉ carte à venir.</p>
+<p>⚠️ « Hard » qualifie la <strong>longueur de l'offset</strong>, pas la sévérité de
+l'échec. Cet offset long sert le lapse le plus <strong>LÉGER</strong>
+(<code>quality &gt; [kLapseSoftMaxQuality]</code>, mais sous le seuil de réussite) :
+une carte presque sue peut attendre davantage. Propriété correspondante
+de <a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a> : <code>offsetLight</code>.</p>
 </section>
 
         
@@ -96,7 +101,7 @@ seuil) : la carte ratée réapparaît comme la 4ᵉ carte à venir.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

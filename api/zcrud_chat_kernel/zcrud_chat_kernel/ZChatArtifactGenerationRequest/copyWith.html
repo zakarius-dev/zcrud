@@ -56,10 +56,12 @@
       
 <span class="returntype"><a href="../../zcrud_chat_kernel/ZChatArtifactGenerationRequest-class.html">ZChatArtifactGenerationRequest</a></span>
 <span class="name ">copyWith</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="copyWith-param-messageId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">messageId</span> = <span class="default-value">_unset</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-scopeId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">scopeId</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-artifactKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">artifactKey</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-notes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">notes</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-subject"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">subject</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-subjectRequired"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">subjectRequired</span> = <span class="default-value">_unset</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-allowEmptyNotes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">allowEmptyNotes</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-style"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">style</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-conversationId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">conversationId</span> = <span class="default-value">_unset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-languageTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">languageTag</span> = <span class="default-value">_unset</span>, </span></li>
@@ -87,10 +89,12 @@ C'est ce qui permet à un ajusteur d'hôte de poser <code>subjectRequired</code>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">ZChatArtifactGenerationRequest copyWith({
   Object? messageId = _unset,
+  Object? scopeId = _unset,
   Object? artifactKey = _unset,
   Object? notes = _unset,
   Object? subject = _unset,
   Object? subjectRequired = _unset,
+  Object? allowEmptyNotes = _unset,
   Object? style = _unset,
   Object? conversationId = _unset,
   Object? languageTag = _unset,
@@ -102,6 +106,7 @@ C'est ce qui permet à un ajusteur d'hôte de poser <code>subjectRequired</code>
   messageId: identical(messageId, _unset)
       ? this.messageId
       : messageId! as String,
+  scopeId: identical(scopeId, _unset) ? this.scopeId : scopeId as String?,
   artifactKey: identical(artifactKey, _unset)
       ? this.artifactKey
       : artifactKey! as String,
@@ -110,6 +115,9 @@ C'est ce qui permet à un ajusteur d'hôte de poser <code>subjectRequired</code>
   subjectRequired: identical(subjectRequired, _unset)
       ? this.subjectRequired
       : subjectRequired! as bool,
+  allowEmptyNotes: identical(allowEmptyNotes, _unset)
+      ? this.allowEmptyNotes
+      : allowEmptyNotes! as bool,
   style: identical(style, _unset)
       ? this.style
       : style as ZChatGenerationStyle?,
@@ -157,7 +165,7 @@ C'est ce qui permet à un ajusteur d'hôte de poser <code>subjectRequired</code>
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

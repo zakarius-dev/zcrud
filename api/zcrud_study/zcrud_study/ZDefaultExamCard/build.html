@@ -112,7 +112,7 @@ Widget build(BuildContext context) {
   final ZcrudTheme theme = ZcrudTheme.of(context);
   final ZColorPair pair = _accent(context);
 
-  return ZStudyToolsItemCard(
+  final Widget card = ZStudyToolsItemCard(
     accent: SizedBox(
       key: accentKey,
       height: kZDefaultExamAccentHeight,
@@ -121,12 +121,21 @@ Widget build(BuildContext context) {
     title: _effectiveTitle,
     titleMaxLines: titleMaxLines,
     subtitle: dateLabel,
-    belowSubtitle:
-        _showsReminderChip ? _buildReminderChip(context, theme, pair) : null,
+    belowSubtitle: _buildBelowSubtitle(context, theme, pair),
     trailing: trailing,
     onTap: onTap,
     onLongPress: onLongPress,
     semanticLabel: semanticLabel ?? _defaultSemanticLabel,
+  );
+
+  &#47;&#47; Atténuation d&#39;un examen passé : opacité seule — aucune couleur
+  &#47;&#47; sémantique inventée, aucun rôle détourné. L&#39;information reste portée par
+  &#47;&#47; le texte (puce « passé » quand l&#39;hôte l&#39;a injectée) et par l&#39;annonce.
+  if (!_isPast) return card;
+  return Opacity(
+    key: pastOverlayKey,
+    opacity: kZDefaultExamPastOpacity,
+    child: card,
   );
 }</code></pre>
 </section>
@@ -156,7 +165,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -104,26 +104,30 @@ like <a href="https://api.flutter.dev/flutter/dart-collection/HashSet-class.html
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
-int get hashCode =&gt; Object.hash(
-      id,
-      conversationId,
-      role,
-      zListHash(contentBlocks),
-      zListHash(sources),
-      zListHash(attachments),
-      createdAt,
-      zListHash(thinking),
-      zListHash(suggestions),
-      feedbackRating,
-      feedbackCategory,
-      feedbackComment,
-      zListHash(agentsCalled),
-      confidence,
-      zListHash(sourceFreshness),
-      versionKey,
-      extension,
-      zJsonHash(extra),
-    );</code></pre>
+int get hashCode =&gt; Object.hashAll(&lt;Object?&gt;[
+  id,
+  conversationId,
+  role,
+  zListHash(contentBlocks),
+  zListHash(sources),
+  zListHash(attachments),
+  createdAt,
+  zListHash(thinking),
+  zListHash(statusNotices),
+  zListHash(suggestions),
+  feedbackRating,
+  feedbackCategory,
+  feedbackComment,
+  zListHash(agentsCalled),
+  confidence,
+  zListHash(sourceFreshness),
+  versionKey,
+  grounded,
+  unverified,
+  level,
+  extension,
+  zJsonHash(extra),
+]);</code></pre>
 </section>
 
   </section>
@@ -153,7 +157,7 @@ int get hashCode =&gt; Object.hash(
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

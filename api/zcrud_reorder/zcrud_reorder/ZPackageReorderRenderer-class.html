@@ -74,6 +74,25 @@ sur <code>request.itemIds</code> dès que l'hôte en repousse un nouveau ;</li>
 <li><strong>invariant AD-10</strong> — un <code>onReorder</code> qui lève restaure l'ordre affiché et
 n'est pas propagé (jamais de crash de rendu au milieu d'un geste).</li>
 </ol>
+<p><strong>Ce qu'il ne tient PAS — la capacité facultative de poignée.</strong> Le port
+permet d'ancrer le geste sur une poignée (<code>buildDragHandle</code>) ; ce renderer
+laisse le <strong>défaut identité</strong> en place, son châssis n'exposant aucun
+déclencheur par sous-arbre. Conséquence, à connaître avant d'injecter ce
+renderer : <strong>une poignée reste une affordance visible, et le glissement
+s'amorce par le geste de la cellule (appui long), poignée comprise.</strong> Elle
+n'est ni morte ni masquée — simplement pas un point d'ancrage privilégié.
+La voie non gestuelle, elle, reste offerte dans tous les cas.</p>
+<p>Un appelant qui a besoin d'une poignée <strong>vivante</strong> (glissement immédiat
+depuis la poignée, ligne non glissable) doit choisir, là où cette exigence
+porte, un renderer qui honore la capacité — à défaut de renderer injecté,
+le repli interne du champ prend la main et ancre, lui, le geste sur la
+poignée.</p>
+<p><strong><code>ZReorderRenderRequest.dragPreviewWrapper</code> n'est pas consulté</strong> — et n'a
+pas à l'être : le châssis construit son propre aperçu de glissement et
+l'enveloppe déjà dans une feuille <code>Material</code>. Un contenu de cellule qui
+exige cet ancêtre (<code>TextField</code>…) est donc rendu sans lever dans l'aperçu,
+que l'appelant remplisse le canal ou non. Un appelant qui remplit ce canal
+pour un autre besoin doit savoir qu'il restera sans effet ici.</p>
 </section>
 
 
@@ -170,6 +189,20 @@ la capacité au lecteur d'écran (AD-13).
 
 </dd>
 
+        <dt id="buildDragHandle" class="callable inherited">
+  <span class="name"><a href="../zcrud_reorder/ZPackageReorderRenderer/buildDragHandle.html">buildDragHandle</a></span><span class="signature">(<wbr><span class="parameter" id="buildDragHandle-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="buildDragHandle-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span>, </span><span class="parameter" id="buildDragHandle-param-handle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">handle</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Enveloppe la <strong>poignée de glissement</strong> de l'item d'index <code>index</code> pour que
+le geste de réorganisation s'y ancre.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
         <dt id="noSuchMethod" class="callable inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
     <span class="returntype parameter">&#8594; dynamic</span>
@@ -246,7 +279,7 @@ la capacité au lecteur d'écran (AD-13).
 <footer>
   <span class="no-break">
     zcrud_reorder
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

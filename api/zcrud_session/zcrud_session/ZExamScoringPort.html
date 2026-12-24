@@ -77,12 +77,17 @@ croyant tenir <code>queue[0]</code> — noterait la mauvaise question sous saisi
 désordonnée ou avec sauts : une note fausse pour l'apprenant, sans aucune
 exception. Ce seam est public : la contrainte doit être lue comme une
 précondition d'implémentation, pas comme un détail.</p>
-<p>Seule une fonction commutative de <code>qualities</code> est admissible (un
-comptage ou un agrégat insensible à la permutation), tant que le moteur
-reste strictement linéaire. <a href="../zcrud_session/scoreWhiteExam.html">scoreWhiteExam</a> l'est.</p>
-<p>Rendre <code>qualities[i]</code> interprétable positionnellement exigerait de faire
-porter l'index de la carte au moteur (<code>answer({index, quality})</code>) : ce
-serait un changement de contrat du domaine, hors périmètre de ce port.</p>
+<p>Seule une fonction commutative de <code>qualities</code> est admissible : un
+comptage, ou un agrégat insensible à la permutation. <a href="../zcrud_session/scoreWhiteExam.html">scoreWhiteExam</a>
+l'est.</p>
+<p>La saisie par index (<a href="../zcrud_session/ZWhiteExamSessionEngine/answerAt.html">ZWhiteExamSessionEngine.answerAt</a>) ne lève <strong>pas</strong>
+cette contrainte. Elle ordonne bien <code>qualities</code> par index — mais une
+question sans réponse n'y occupe aucune place : sur une file de quatre
+questions dont la troisième est restée blanche, <code>qualities[2]</code> est la note
+de la <strong>quatrième</strong> question. Un scorer positionnel noterait encore la
+mauvaise. C'est l'état par index
+(<a href="../zcrud_session/ZWhiteExamState/answersByIndex.html">ZWhiteExamState.answersByIndex</a>) qui porte la correspondance
+question ↔ réponse, jamais cette liste.</p>
 </section>
 
     
@@ -117,7 +122,7 @@ serait un changement de contrat du domaine, hors périmètre de ce port.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -71,8 +71,9 @@ accessible à qui ne la voit pas.</p>
 <p>🔴 <strong>Une information portée par la seule couleur est perdue</strong> pour un
 usager daltonien, sur un écran en plein soleil, à l'impression et pour un
 lecteur d'écran. Renseigner ce libellé rend la teinte audible ; il reste à
-la rendre <strong>visible</strong> autrement, ce que seule la tuile peut faire — une
-icône, une pastille, un mot d'état dans <code>ZCrudScreen.itemBuilder</code> :</p>
+la rendre <strong>visible</strong> autrement, ce que seule la ligne elle-même peut
+faire — une icône, une pastille, un mot d'état dans la tuile
+(<code>ZCrudScreen.itemBuilder</code>) ou dans une colonne :</p>
 <pre class="language-dart"><code class="language-dart">itemBuilder: (context, convocation, columns) =&gt; ListTile(
   // Le même état, dit trois fois : par la teinte, par l'icône, par le mot.
   leading: Icon(convocation.statut.icone),
@@ -114,7 +115,7 @@ icône, une pastille, un mot d'état dans <code>ZCrudScreen.itemBuilder</code> :
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

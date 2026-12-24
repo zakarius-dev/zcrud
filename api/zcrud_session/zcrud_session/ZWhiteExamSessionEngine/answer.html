@@ -88,13 +88,11 @@ positionnellement ininterprétable. Deux conséquences :</p>
 <li><a href="../../zcrud_session/ZWhiteExamSessionEngine/current.html">current</a>/<a href="../../zcrud_session/ZWhiteExamSessionEngine/remaining.html">remaining</a>/<code>cursor</code> ne sont fiables que sous un hôte
 strictement linéaire.</li>
 </ol>
-<p><code>ZListSessionView</code> rend les cartes simultanément et toutes
-saisissables : son hôte est donc non linéaire par conception. Il
-n'exploite en conséquence que l'agrégat commutatif (<a href="../../zcrud_session/ZWhiteExamSessionEngine/result.html">result</a>) et sa
-propre correspondance indexée par position — jamais
-<code>answers</code>/<code>current</code>/<code>cursor</code>. Aligner ces derniers exigerait
-<code>answer({index, quality})</code>, un changement de contrat du domaine hors
-périmètre de ce port.</p>
+<p>Une surface qui présente les questions simultanément est non linéaire
+par conception : elle n'emprunte pas cette voie. Elle enregistre par
+<a href="../../zcrud_session/ZWhiteExamSessionEngine/answerAt.html">answerAt</a>/<a href="../../zcrud_session/ZWhiteExamSessionEngine/dontKnowAt.html">dontKnowAt</a>, qui rangent la note sous sa question et
+rendent <a href="../../zcrud_session/ZWhiteExamState/answersByIndex.html">ZWhiteExamState.answersByIndex</a> positionnellement lisible.
+<code>current</code>/<code>cursor</code> n'ont alors pas de sens et ne sont pas consultés.</p>
 </section>
 
 
@@ -106,6 +104,19 @@ périmètre de ce port.</p>
     throw StateError(
       &#39;answer() illégal en phase ${_state.phase} : on ne peut répondre que &#39;
       &#39;pendant ZWhiteExamPhase.running (après start(), avant submit()).&#39;,
+    );
+  }
+  &#47;&#47; Les deux voies d&#39;écriture sont EXCLUSIVES sur un même examen : le
+  &#47;&#47; parcours linéaire enregistre sous le curseur, la saisie par index
+  &#47;&#47; enregistre sous l&#39;index désigné. Les mêler ferait compter deux fois la
+  &#47;&#47; question déjà répondue par l&#39;autre voie — une note fausse, sans
+  &#47;&#47; exception. On refuse, plutôt que de la produire.
+  if (_state.answersByIndex.containsKey(_state.cursor)) {
+    throw StateError(
+      &#39;answer() illégal : la question ${_state.cursor} porte déjà une &#39;
+      &#39;réponse rangée par index (answerAt&#47;dontKnowAt). Un même examen &#39;
+      &#39;emprunte une seule voie d\&#39;écriture — le parcours linéaire OU la &#39;
+      &#39;saisie par index.&#39;,
     );
   }
   _setState(recordAnswer(_state, quality));
@@ -137,7 +148,7 @@ périmètre de ce port.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

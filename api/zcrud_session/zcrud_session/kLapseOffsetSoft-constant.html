@@ -61,9 +61,15 @@
         </section>
         
 <section class="desc markdown">
-  <p>Offset de réinsertion d'un lapse léger (<code>quality</code> 0 ou 1) : la carte
-ratée réapparaît comme la 2ᵉ carte à venir. Propre à la file de session —
-jamais une constante SM-2 recopiée.</p>
+  <p>Offset de réinsertion <strong>court</strong> (+2) : la carte ratée réapparaît comme la
+2ᵉ carte à venir. Propre à la file de session — jamais une constante SM-2
+recopiée.</p>
+<p>⚠️ « Soft » qualifie la <strong>longueur de l'offset</strong>, pas la sévérité de
+l'échec. Cet offset court sert le lapse le plus <strong>SÉVÈRE</strong>
+(<code>quality ≤ [kLapseSoftMaxQuality]</code>) : une carte totalement ratée doit
+revenir <strong>plus tôt</strong>, pas plus tard. Le nom est conservé pour la
+compatibilité de l'API ; la propriété correspondante de
+<a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a> s'appelle, elle, <code>offsetSevere</code>.</p>
 </section>
 
         
@@ -97,7 +103,7 @@ jamais une constante SM-2 recopiée.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -118,22 +118,15 @@ Widget build(BuildContext context) {
     backgroundColor: backgroundColor,
     borderColor: borderColor,
     clipBehavior: clipBehavior,
-    child: ZChatComposer(
-      controller: controller,
-      cursorColor: cursorColor,
-      &#47;&#47; Le contrôleur de réglages est câblé d&#39;office — la feuille et la
-      &#47;&#47; bande écrivent dans ce contrôleur, `send()` le lit.
-      settings: settings,
-      focusNode: focusNode,
-      minLines: ZChatComposerReference.fieldMinLines,
-      maxLines: ZChatComposerReference.fieldMaxLines,
-      submitPolicy: submitPolicy,
-      padding: style.fieldContentPadding,
-      hint: _hintSlot(),
-      capture: _captureSlot(),
-      trailing: _trailingSlot(),
-      tools: _bandSlotOrNull(style),
-    ),
+    &#47;&#47; La surface ne dépend pas de la disposition : seule la zone de saisie
+    &#47;&#47; change de forme quand la saisie se vide ou se remplit.
+    child: restLayout == ZChatComposerRestLayout.stacked
+        ? _composer(style, atRest: false)
+        : _ZChatComposerRestSwitch(
+            composer: controller.composer,
+            builder: (BuildContext context, bool atRest) =&gt;
+                _composer(style, atRest: atRest),
+          ),
   );
 }</code></pre>
 </section>
@@ -163,7 +156,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

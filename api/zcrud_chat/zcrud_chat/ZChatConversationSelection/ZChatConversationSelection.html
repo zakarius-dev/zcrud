@@ -65,7 +65,7 @@ sélection se gouverne seule (comportement par défaut). Fourni, il
 devient la source de vérité de <a href="../../zcrud_chat/ZChatConversationSelection/active.html">active</a> : aucun miroir n'est conservé
 ici (cf. <code>ZDisplayStateBinding</code>), donc les deux états ne peuvent pas
 diverger. <a href="../../zcrud_chat/ZChatConversationSelection/begin.html">begin</a> et <a href="../../zcrud_chat/ZChatConversationSelection/clear.html">clear</a> écrivent à travers lui, et
-<a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/notifyListeners.html">ChangeNotifier.notifyListeners</a> est émis dans les deux sens.</p>
+<a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/notifyListeners.html">ChangeNotifier.notifyListeners</a> est émis dans les deux sens.</p>
 <p>Le contrôleur doit être possédé hors de <code>build</code>
 (<code>ZDisplayStateOwnerMixin</code>) — la même règle que pour cette sélection
 elle-même et pour <code>ZChatGroupExpansion</code> : un contrôleur créé dans
@@ -110,7 +110,7 @@ elle-même et pour <code>ZChatGroupExpansion</code> : un contrôleur créé dans
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

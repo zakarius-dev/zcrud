@@ -61,8 +61,12 @@
 <section class="desc markdown">
   <p>Seam applicatif de soumission (invariant AD-11) : reçoit un <strong>snapshot de
 données</strong> (<code>Map&lt;String, Object?&gt;</code>) et retourne <code>Future&lt;Either&lt;ZFailure, T&gt;&gt;</code>.
-Détenu HORS du <code>ZFormController</code> (jamais sérialisé — invariant AD-3).
-L'implémentation réelle (repository create/update) vit dans l'app hôte ;
+Détenu HORS du <code>ZFormController</code> (jamais sérialisé — invariant AD-3).</p>
+<p>Pour écrire dans le formulaire la réponse du serveur (un identifiant créé, un
+texte normalisé), employer <code>ZFormController.reseed</code> : une valeur posée par
+<code>setValue</code> pendant l'envoi compte pour une modification pas encore
+enregistrée, et le formulaire resterait modifié.</p>
+<p>L'implémentation réelle (repository create/update) vit dans l'app hôte ;
 ce contrôleur se teste avec un <code>onSubmit</code> factice.</p>
 </section>
 
@@ -95,7 +99,7 @@ ce contrôleur se teste avec un <code>onSubmit</code> factice.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

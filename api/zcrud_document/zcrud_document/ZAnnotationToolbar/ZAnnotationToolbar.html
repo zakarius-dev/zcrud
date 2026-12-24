@@ -56,8 +56,11 @@
       const
       <span class="name ">ZAnnotationToolbar</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-controller"><span class="type-annotation"><a href="../../zcrud_document/ZAnnotationToolController-class.html">ZAnnotationToolController</a>?</span> <span class="parameter-name">controller</span>, </span></li>
 <li><span class="parameter" id="param-palette"><span class="type-annotation">ZColorPalette</span> <span class="parameter-name">palette</span> = <span class="default-value">const ZColorPalette.defaultStudy()</span>, </span></li>
+<li><span class="parameter" id="param-kinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_document/ZDocumentAnnotationKind.html">ZDocumentAnnotationKind</a></span>&gt;</span></span> <span class="parameter-name">kinds</span> = <span class="default-value">ZDocumentAnnotationKind.values</span>, </span></li>
 <li><span class="parameter" id="param-onKindSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_document/ZDocumentAnnotationKind.html">ZDocumentAnnotationKind</a></span>&gt;</span>?</span> <span class="parameter-name">onKindSelected</span>, </span></li>
 <li><span class="parameter" id="param-onColorSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onColorSelected</span>, </span></li>
+<li><span class="parameter" id="param-swatchColors"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span>?</span> <span class="parameter-name">swatchColors</span>, </span></li>
+<li><span class="parameter" id="param-swatchSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">swatchSize</span>, </span></li>
 <li><span class="parameter" id="param-onDebugBuild"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_document/ZAnnotationToolController-class.html">ZAnnotationToolController</a></span>&gt;</span>?</span> <span class="parameter-name">onDebugBuild</span>, </span></li>
 <li><span class="parameter" id="param-onDebugKindRowBuild"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onDebugKindRowBuild</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
@@ -72,6 +75,7 @@ propriété/le cycle de vie) ; <code>null</code> ⇒ la toolbar en possède un e
 <code>dispose</code> ;</li>
 <li><code>palette</code> : registre borné de <code>colorKey</code> proposées (défaut
 <code>ZColorPalette.defaultStudy()</code>) ;</li>
+<li><code>kinds</code> : natures proposées, dans l'ordre (défaut : toutes) ;</li>
 <li><code>onKindSelected</code> / <code>onColorSelected</code> : callbacks de remontée (<code>null</code>
 = action absente, invariant AD-4) — la <code>colorKey</code> remonte brute
 (<code>String</code>).</li>
@@ -85,8 +89,11 @@ propriété/le cycle de vie) ; <code>null</code> ⇒ la toolbar en possède un e
   <pre class="language-dart"><code class="language-dart">const ZAnnotationToolbar({
   this.controller,
   this.palette = const ZColorPalette.defaultStudy(),
+  this.kinds = ZDocumentAnnotationKind.values,
   this.onKindSelected,
   this.onColorSelected,
+  this.swatchColors,
+  this.swatchSize,
   this.onDebugBuild,
   this.onDebugKindRowBuild,
   super.key,
@@ -118,7 +125,7 @@ propriété/le cycle de vie) ; <code>null</code> ⇒ la toolbar en possède un e
 <footer>
   <span class="no-break">
     zcrud_document
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

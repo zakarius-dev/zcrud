@@ -59,6 +59,7 @@
 <li><span class="parameter" id="copyWith-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">title</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-colorKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">colorKey</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-parentId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">parentId</span> = <span class="default-value">_$undefined</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-subjectId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">subjectId</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-ownerId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">ownerId</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-archivedAt"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">archivedAt</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-createdAt"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">createdAt</span> = <span class="default-value">_$undefined</span>, </span></li>
@@ -68,6 +69,9 @@
 <li><span class="parameter" id="copyWith-param-canBeJoinedWithLink"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">canBeJoinedWithLink</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-coWorkersCanInviteOthers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">coWorkersCanInviteOthers</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-shareId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">shareId</span> = <span class="default-value">_$undefined</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-ownerRef"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">ownerRef</span> = <span class="default-value">_$undefined</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-primaryScopeRef"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">primaryScopeRef</span> = <span class="default-value">_$undefined</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-bindings"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">bindings</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-extension"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">extension</span> = <span class="default-value">_$undefined</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-extra"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">extra</span> = <span class="default-value">_$undefined</span>, </span></li>
 </ol>})
@@ -93,6 +97,7 @@ toute perte silencieuse.</p>
   Object? title = _$undefined,
   Object? colorKey = _$undefined,
   Object? parentId = _$undefined,
+  Object? subjectId = _$undefined,
   Object? ownerId = _$undefined,
   Object? archivedAt = _$undefined,
   Object? createdAt = _$undefined,
@@ -102,49 +107,66 @@ toute perte silencieuse.</p>
   Object? canBeJoinedWithLink = _$undefined,
   Object? coWorkersCanInviteOthers = _$undefined,
   Object? shareId = _$undefined,
+  Object? ownerRef = _$undefined,
+  Object? primaryScopeRef = _$undefined,
+  Object? bindings = _$undefined,
   Object? extension = _$undefined,
   Object? extra = _$undefined,
-}) =&gt;
-    ZStudyFolder(
-      id: identical(id, _$undefined) ? this.id : id as String?,
-      title: identical(title, _$undefined) ? this.title : title as String,
-      colorKey:
-          identical(colorKey, _$undefined) ? this.colorKey : colorKey as String,
-      parentId:
-          identical(parentId, _$undefined) ? this.parentId : parentId as String?,
-      ownerId:
-          identical(ownerId, _$undefined) ? this.ownerId : ownerId as String,
-      archivedAt: identical(archivedAt, _$undefined)
-          ? this.archivedAt
-          : archivedAt as DateTime?,
-      createdAt: identical(createdAt, _$undefined)
-          ? this.createdAt
-          : createdAt as DateTime?,
-      updatedAt: identical(updatedAt, _$undefined)
-          ? this.updatedAt
-          : updatedAt as DateTime?,
-      isPublic:
-          identical(isPublic, _$undefined) ? this.isPublic : isPublic as bool,
-      sharedWith: identical(sharedWith, _$undefined)
-          ? this.sharedWith
-          : sharedWith as List&lt;String&gt;,
-      canBeJoinedWithLink: identical(canBeJoinedWithLink, _$undefined)
-          ? this.canBeJoinedWithLink
-          : canBeJoinedWithLink as bool,
-      coWorkersCanInviteOthers: identical(coWorkersCanInviteOthers, _$undefined)
-          ? this.coWorkersCanInviteOthers
-          : coWorkersCanInviteOthers as bool,
-      shareId:
-          identical(shareId, _$undefined) ? this.shareId : shareId as String?,
-      extension: identical(extension, _$undefined)
-          ? this.extension
-          : extension as ZExtension?,
-      &#47;&#47; La garde est la même fonction nommée qu&#39;en `fromMap` —
-      &#47;&#47; `copyWith` ne peut pas rouvrir le filtre des clés réservées.
-      extra: identical(extra, _$undefined)
-          ? this.extra
-          : _sanitizeExtra(extra as Map&lt;String, dynamic&gt;),
-    );</code></pre>
+}) =&gt; ZStudyFolder(
+  id: identical(id, _$undefined) ? this.id : id as String?,
+  title: identical(title, _$undefined) ? this.title : title as String,
+  colorKey: identical(colorKey, _$undefined)
+      ? this.colorKey
+      : colorKey as String,
+  parentId: identical(parentId, _$undefined)
+      ? this.parentId
+      : parentId as String?,
+  subjectId: identical(subjectId, _$undefined)
+      ? this.subjectId
+      : subjectId as String?,
+  ownerId: identical(ownerId, _$undefined) ? this.ownerId : ownerId as String,
+  archivedAt: identical(archivedAt, _$undefined)
+      ? this.archivedAt
+      : archivedAt as DateTime?,
+  createdAt: identical(createdAt, _$undefined)
+      ? this.createdAt
+      : createdAt as DateTime?,
+  updatedAt: identical(updatedAt, _$undefined)
+      ? this.updatedAt
+      : updatedAt as DateTime?,
+  isPublic: identical(isPublic, _$undefined)
+      ? this.isPublic
+      : isPublic as bool,
+  sharedWith: identical(sharedWith, _$undefined)
+      ? this.sharedWith
+      : sharedWith as List&lt;String&gt;,
+  canBeJoinedWithLink: identical(canBeJoinedWithLink, _$undefined)
+      ? this.canBeJoinedWithLink
+      : canBeJoinedWithLink as bool,
+  coWorkersCanInviteOthers: identical(coWorkersCanInviteOthers, _$undefined)
+      ? this.coWorkersCanInviteOthers
+      : coWorkersCanInviteOthers as bool,
+  shareId: identical(shareId, _$undefined)
+      ? this.shareId
+      : shareId as String?,
+  ownerRef: identical(ownerRef, _$undefined)
+      ? this.ownerRef
+      : ownerRef as ZStudyRef?,
+  primaryScopeRef: identical(primaryScopeRef, _$undefined)
+      ? this.primaryScopeRef
+      : primaryScopeRef as ZStudyRef?,
+  bindings: identical(bindings, _$undefined)
+      ? this.bindings
+      : bindings as List&lt;ZStudyBinding&gt;,
+  extension: identical(extension, _$undefined)
+      ? this.extension
+      : extension as ZExtension?,
+  &#47;&#47; La garde est la même fonction nommée qu&#39;en `fromMap` —
+  &#47;&#47; `copyWith` ne peut pas rouvrir le filtre des clés réservées.
+  extra: identical(extra, _$undefined)
+      ? this.extra
+      : _sanitizeExtra(extra as Map&lt;String, dynamic&gt;),
+);</code></pre>
 </section>
 
 
@@ -172,7 +194,7 @@ toute perte silencieuse.</p>
 <footer>
   <span class="no-break">
     zcrud_study_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

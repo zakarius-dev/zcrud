@@ -159,6 +159,14 @@ du cœur (invariant AD-1).
   Port d'autorisation <strong>synchrone</strong> fourni par l'application hôte.
 </dd>
 
+          <dt id="ZActionKey">
+  <span class="name "><a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span> 
+
+</dt>
+<dd>
+  Clé d'action <strong>ouverte</strong> soumise à autorisation.
+</dd>
+
           <dt id="ZAllowAllAcl">
   <span class="name "><a href="../zcrud_core/ZAllowAllAcl-class.html">ZAllowAllAcl</a></span> 
 
@@ -173,6 +181,22 @@ du cœur (invariant AD-1).
 </dt>
 <dd>
   Port <strong>abstrait</strong> (neutre) de résolution de références de fichiers.
+</dd>
+
+          <dt id="ZAudioPlaybackPort">
+  <span class="name "><a href="../zcrud_core/ZAudioPlaybackPort-class.html">ZAudioPlaybackPort</a></span> 
+
+</dt>
+<dd>
+  Contrat de lecture audio d'une source unique.
+</dd>
+
+          <dt id="ZAudioSource">
+  <span class="name "><a href="../zcrud_core/ZAudioSource-class.html">ZAudioSource</a></span> 
+
+</dt>
+<dd>
+  Média audio à charger : une provenance et une localisation.
 </dd>
 
           <dt id="ZBooleanConfig">
@@ -483,7 +507,7 @@ accent uni utilise <a href="../zcrud_core/ZFieldTintPreset/start.html">start</a>
 
 </dt>
 <dd>
-  Présets <strong>copiables</strong> de teinte par type de champ. Jamais lus par le socle.
+  Présets <strong>copiables</strong> de teinte par type de champ. Le socle ne les lit pas.
 </dd>
 
           <dt id="ZFilter">
@@ -503,12 +527,37 @@ accent uni utilise <a href="../zcrud_core/ZFieldTintPreset/start.html">start</a>
 des <a href="../zcrud_core/ZFilterGroup/clauses.html">clauses</a> la retient.
 </dd>
 
+          <dt id="ZFixedNumberDisplayFormatter">
+  <span class="name "><a href="../zcrud_core/ZFixedNumberDisplayFormatter-class.html">ZFixedNumberDisplayFormatter</a></span> 
+
+</dt>
+<dd>
+  Capacité <strong>optionnelle</strong> d'un <a href="../zcrud_core/ZNumberDisplayFormatter-class.html">ZNumberDisplayFormatter</a> : rendre un nombre
+avec un nombre de décimales <strong>imposé par l'appelant</strong>.
+</dd>
+
           <dt id="ZHistoryEntry">
   <span class="name "><a href="../zcrud_core/ZHistoryEntry-class.html">ZHistoryEntry</a></span> 
 
 </dt>
 <dd>
   Une version antérieure fournie par l'hôte.
+</dd>
+
+          <dt id="ZInertAudioPlaybackPort">
+  <span class="name "><a href="../zcrud_core/ZInertAudioPlaybackPort-class.html">ZInertAudioPlaybackPort</a></span> 
+
+</dt>
+<dd>
+  Repli <strong>inerte</strong> : aucun moteur, aucun son, aucune émission.
+</dd>
+
+          <dt id="ZKeyedAcl">
+  <span class="name "><a href="../zcrud_core/ZKeyedAcl-class.html">ZKeyedAcl</a></span> 
+
+</dt>
+<dd>
+  Port d'autorisation à <strong>vocabulaire ouvert</strong> — opt-in de l'application.
 </dd>
 
           <dt id="ZLocalStore">
@@ -942,6 +991,22 @@ produit par le générateur).
   État d'upload d'un <a href="../zcrud_core/AppFile-class.html">AppFile</a> (valeurs <strong>camelCase</strong>, persistées telles quelles).
 </dd>
 
+          <dt id="ZAudioPlaybackState">
+  <span class="name "><a href="../zcrud_core/ZAudioPlaybackState.html">ZAudioPlaybackState</a></span> 
+
+</dt>
+<dd>
+  États de lecture observables d'un <a href="../zcrud_core/ZAudioPlaybackPort-class.html">ZAudioPlaybackPort</a>.
+</dd>
+
+          <dt id="ZAudioSourceKind">
+  <span class="name "><a href="../zcrud_core/ZAudioSourceKind.html">ZAudioSourceKind</a></span> 
+
+</dt>
+<dd>
+  Provenance d'un média audio, indépendante de tout moteur.
+</dd>
+
           <dt id="ZBooleanStyle">
   <span class="name "><a href="../zcrud_core/ZBooleanStyle.html">ZBooleanStyle</a></span> 
 
@@ -1166,6 +1231,17 @@ déterministe vit en présentation, invariants AD-2/AD-15).
     <section class="summary offset-anchor" id="extensions">
       <h2>Extensions</h2>
       <dl>
+          <dt id="ZAclActionKey">
+  <span class="name "><a href="../zcrud_core/ZAclActionKey.html">ZAclActionKey</a></span>
+  on <a href="../zcrud_core/ZAcl-class.html">ZAcl</a>
+  
+
+</dt>
+<dd>
+  Décision d'autorisation sur une <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a>, pour <strong>toute</strong> <a href="../zcrud_core/ZAcl-class.html">ZAcl</a> —
+y compris celles écrites avant l'ouverture du vocabulaire.
+</dd>
+
           <dt id="ZCrudActionMutation">
   <span class="name "><a href="../zcrud_core/ZCrudActionMutation.html">ZCrudActionMutation</a></span>
   on <a href="../zcrud_core/ZCrudAction.html">ZCrudAction</a>
@@ -1220,7 +1296,7 @@ Surchargeable par le constructeur.
 </dd>
 
           <dt id="unit" class="constant">
-    <span class="name "><a href="../zcrud_core/unit-constant.html">unit</a></span>
+    <span class="name "><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/unit-constant.html">unit</a></span>
   <span class="signature">&#8594; const <a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>
   
 
@@ -1373,6 +1449,20 @@ le widget d'édition ET par les voies de lecture, jamais recopiée).
   Lecture <strong>typée défensive</strong> d'une clé d'<code>extra</code> : renvoie la valeur si elle
 est présente <strong>et</strong> du type <code>T</code> attendu, sinon <code>null</code> (jamais de throw,
 AD-10). Commodité pour consommer l'échappatoire non typée sans cast risqué.
+  
+
+</dd>
+
+          <dt id="zFixedNumberDisplayTextOf" class="callable">
+  <span class="name"><a href="../zcrud_core/zFixedNumberDisplayTextOf.html">zFixedNumberDisplayTextOf</a></span><span class="signature">(<wbr><span class="parameter" id="zFixedNumberDisplayTextOf-param-formatter"><span class="type-annotation"><a href="../zcrud_core/ZNumberDisplayFormatter-class.html">ZNumberDisplayFormatter</a>?</span> <span class="parameter-name">formatter</span>, </span><span class="parameter" id="zFixedNumberDisplayTextOf-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">value</span>, {</span><span class="parameter" id="zFixedNumberDisplayTextOf-param-fractionDigits"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">fractionDigits</span>, </span><span class="parameter" id="zFixedNumberDisplayTextOf-param-localeTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">localeTag</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Rend <code>value</code> à <code>fractionDigits</code> décimales <strong>déclarées</strong>, en passant par le
+port <code>formatter</code> sans jamais y perdre de décimale.
   
 
 </dd>
@@ -2265,7 +2355,7 @@ registre (collision).
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

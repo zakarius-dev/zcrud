@@ -67,7 +67,7 @@ seam <a href="../zcrud_session/ZSessionReviewer.html">ZSessionReviewer</a> injec
   <dd>
     <ul class="gt-separated dark clazz-relationships">
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
-        <li><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html">ChangeNotifier</a></li>
+        <li><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier-class.html">ChangeNotifier</a></li>
       <li>ZStudySessionEngine</li>
     </ul>
   </dd>
@@ -88,13 +88,15 @@ seam <a href="../zcrud_session/ZSessionReviewer.html">ZSessionReviewer</a> injec
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZStudySessionEngine.new" class="callable">
-          <span class="name"><a href="../zcrud_session/ZStudySessionEngine/ZStudySessionEngine.html">ZStudySessionEngine</a></span><span class="signature">({<span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="param-reviewer"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZSessionReviewer.html">ZSessionReviewer</a></span> <span class="parameter-name">reviewer</span>, </span><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span><span class="parameter" id="param-mode"><span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZReviewMode.spaced</span></span>})</span>
+          <span class="name"><a href="../zcrud_session/ZStudySessionEngine/ZStudySessionEngine.html">ZStudySessionEngine</a></span><span class="signature">({<span class="parameter" id="param-queue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_session/ZSessionItem-class.html">ZSessionItem</a></span>&gt;</span></span> <span class="parameter-name">queue</span>, </span><span class="parameter" id="param-reviewer"><span>required</span> <span class="type-annotation"><a href="../zcrud_session/ZSessionReviewer.html">ZSessionReviewer</a></span> <span class="parameter-name">reviewer</span>, </span><span class="parameter" id="param-config"><span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span> = <span class="default-value">const ZSrsConfig()</span>, </span><span class="parameter" id="param-mode"><span class="type-annotation">ZReviewMode</span> <span class="parameter-name">mode</span> = <span class="default-value">ZReviewMode.spaced</span>, </span><span class="parameter" id="param-lapsePolicy"><span class="type-annotation"><a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a></span> <span class="parameter-name">lapsePolicy</span> = <span class="default-value">const ZLapseRequeuePolicy()</span>, </span><span class="parameter" id="param-queuePolicy"><span class="type-annotation"><a href="../zcrud_session/ZQueuePolicy-class.html">ZQueuePolicy</a>?</span> <span class="parameter-name">queuePolicy</span></span>})</span>
         </dt>
         <dd>
           Construit le moteur à partir d'une file déjà sélectionnée <code>queue</code> et
 d'un seam de review <code>reviewer</code> (= <code>reviewCard</code> en production). Le
 <code>config</code> fournit le seuil de lapse <code>passThreshold</code> (réutilisé, jamais
-recopié) ; <code>mode</code> est le mode de session (défaut <code>spaced</code>).
+recopié) ; <code>mode</code> est le mode de session (défaut <code>spaced</code>) ;
+<code>lapsePolicy</code> règle les offsets de réinsertion d'une carte ratée (défaut
+= comportement historique, positions inchangées).
         </dd>
     </dl>
   </section>
@@ -129,7 +131,7 @@ recopié) ; <code>mode</code> est le mode de session (défaut <code>spaced</code
 </dd>
 
         <dt id="hasListeners" class="property inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/hasListeners.html">hasListeners</a></span>
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/hasListeners.html">hasListeners</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -183,7 +185,7 @@ recopié) ; <code>mode</code> est le mode de session (défaut <code>spaced</code
 
 </dt>
 <dd>
-  Nombre de cartes réussies.
+  Nombre de cartes consommées selon la politique de file.
   <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
@@ -222,7 +224,7 @@ recopié) ; <code>mode</code> est le mode de session (défaut <code>spaced</code
     <h2>Methods</h2>
     <dl class="callables">
         <dt id="addListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -234,16 +236,16 @@ recopié) ; <code>mode</code> est le mode de session (défaut <code>spaced</code
 
 </dd>
 
-        <dt id="dispose" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/dispose.html">dispose</a></span><span class="signature">(<wbr>)
+        <dt id="dispose" class="callable">
+  <span class="name"><a href="../zcrud_session/ZStudySessionEngine/dispose.html">dispose</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
 
 </dt>
-<dd class="inherited">
+<dd>
   Discards any resources used by the object.
-  <div class="features"><span class="feature">inherited</span></div>
+  <div class="features"><span class="feature">override</span></div>
 
 </dd>
 
@@ -275,7 +277,7 @@ courante, de façon atomique et ordonnée :
 </dd>
 
         <dt id="notifyListeners" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -288,7 +290,7 @@ courante, de façon atomique et ordonnée :
 </dd>
 
         <dt id="removeListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -311,6 +313,20 @@ notified when the object changes.
 <dd class="inherited">
   A string representation of this object.
   <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="updateQueuePolicy" class="callable">
+  <span class="name"><a href="../zcrud_session/ZStudySessionEngine/updateQueuePolicy.html">updateQueuePolicy</a></span><span class="signature">(<wbr><span class="parameter" id="updateQueuePolicy-param-policy"><span class="type-annotation"><a href="../zcrud_session/ZQueuePolicy-class.html">ZQueuePolicy</a>?</span> <span class="parameter-name">policy</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Change la politique des prochaines notations, sans réamorcer la file.
+Une notation déjà en cours conserve sa politique initiale.
+  
 
 </dd>
 
@@ -364,7 +380,7 @@ notified when the object changes.
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

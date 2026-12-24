@@ -111,7 +111,11 @@ and</li>
 Widget build(BuildContext context) =&gt; Column(
   crossAxisAlignment: CrossAxisAlignment.stretch,
   children: &lt;Widget&gt;[
-    _TimerRegion(remaining: remaining, labels: labels),
+    if (remaining case final countdown?)
+      _TimerRegion(remaining: countdown, labels: labels)
+    else if (elapsed case final chrono?)
+      if (labels.elapsedSemanticsLabel case final announce?)
+        _ElapsedRegion(elapsed: chrono, announce: announce),
     ValueListenableBuilder&lt;ZWhiteExamSessionViewState&gt;(
       valueListenable: controller.state,
       builder: (context, state, _) =&gt; _ExamStateRegion(
@@ -152,7 +156,7 @@ Widget build(BuildContext context) =&gt; Column(
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -66,6 +66,7 @@
 <li><span class="parameter" id="param-feedbackKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">feedbackKey</span>, </span></li>
 <li><span class="parameter" id="param-feedbackBank"><span class="type-annotation"><a href="../../zcrud_session/ZFeedbackBank-class.html">ZFeedbackBank</a>?</span> <span class="parameter-name">feedbackBank</span>, </span></li>
 <li><span class="parameter" id="param-breakdownCoverage"><span class="type-annotation"><a href="../../zcrud_session/ZQualityBreakdownCoverage.html">ZQualityBreakdownCoverage</a></span> <span class="parameter-name">breakdownCoverage</span> = <span class="default-value">ZQualityBreakdownCoverage.presentKeysOnly</span>, </span></li>
+<li><span class="parameter" id="param-verdict"><span class="type-annotation"><a href="../../zcrud_session/ZWhiteExamVerdict-class.html">ZWhiteExamVerdict</a>?</span> <span class="parameter-name">verdict</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -90,7 +91,9 @@ dur ni redérivé ici ;</li>
 calculée par l'hôte via la fonction pure <code>zFeedbackTierFor</code> — ce
 widget ne connaît aucune soumission) ;</li>
 <li><code>feedbackBank</code> : banque de messages — remplace intégralement la
-banque par défaut.</li>
+banque par défaut ;</li>
+<li><code>verdict</code> : verdict de réussite calculé par l'application (défaut
+<code>null</code> : aucun verdict, écran strictement inchangé).</li>
 </ul>
 </section>
 
@@ -111,6 +114,7 @@ banque par défaut.</li>
   this.feedbackKey,
   this.feedbackBank,
   this.breakdownCoverage = ZQualityBreakdownCoverage.presentKeysOnly,
+  this.verdict,
   super.key,
 });</code></pre>
 </section>
@@ -140,7 +144,7 @@ banque par défaut.</li>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

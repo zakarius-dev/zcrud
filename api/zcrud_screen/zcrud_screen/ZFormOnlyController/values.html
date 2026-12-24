@@ -73,7 +73,9 @@ valeurs d'énumération en camelCase.</p>
 fausse en sont <strong>absents</strong> : ce qui n'était pas modifiable, ou pas
 visible, n'a pas été décidé par l'utilisateur.</p>
 <p>Ces valeurs ne sont <strong>pas</strong> validées : <code>values</code> répond « qu'y a-t-il dans
-le formulaire », <a href="../../zcrud_screen/ZFormOnlyController/submit.html">submit</a> répond « qu'est-ce qui peut être enregistré ».</p>
+le formulaire », <a href="../../zcrud_screen/ZFormOnlyController/submit.html">submit</a> répond « qu'est-ce qui peut être enregistré ».
+Lecture pure : pour y trouver les saisies en attente, appeler d'abord
+<code>form.commitPendingInputs()</code>.</p>
 </section>
 
     
@@ -114,7 +116,7 @@ le formulaire », <a href="../../zcrud_screen/ZFormOnlyController/submit.html">s
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -64,7 +64,9 @@ résolution l10n est faite au <strong>rendu</strong> via <code>label(context, he
 <li><a href="../zcrud_core/ZListColumn/type.html">type</a> : <code>EditionFieldType</code> source (info de rendu/alignement au backend) ;</li>
 <li><a href="../zcrud_core/ZListColumn/order.html">order</a> : rang stable (index dans le schéma) ;</li>
 <li><a href="../zcrud_core/ZListColumn/width.html">width</a> : largeur indicative (<code>null</code> = laissé au backend) ;</li>
-<li><a href="../zcrud_core/ZListColumn/format.html">format</a> : fonction de <strong>format PURE</strong> <code>raw → String</code> (locale-neutre).</li>
+<li><a href="../zcrud_core/ZListColumn/format.html">format</a> : fonction de <strong>format PURE</strong> <code>raw → String</code> (locale-neutre) ;</li>
+<li><a href="../zcrud_core/ZListColumn/sortable.html">sortable</a> / <a href="../zcrud_core/ZListColumn/sortField.html">sortField</a> : la colonne peut-elle être triée, et sur quelle
+cellule (cf. <a href="../zcrud_core/ZListColumn/sortKey.html">sortKey</a>).</li>
 </ul>
 <p><strong>Égalité de valeur</strong> sur <code>name/header/type/order/width</code> UNIQUEMENT : la
 closure <a href="../zcrud_core/ZListColumn/format.html">format</a> est <strong>dérivée du <code>type</code></strong> (deux colonnes de mêmes champs de
@@ -87,7 +89,7 @@ pas comparées).</p>
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -100,7 +102,7 @@ pas comparées).</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZListColumn.new" class="callable">
-          <span class="name"><a href="../zcrud_core/ZListColumn/ZListColumn.html">ZListColumn</a></span><span class="signature">({<span class="parameter" id="param-name"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="param-header"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">header</span>, </span><span class="parameter" id="param-type"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/EditionFieldType.html">EditionFieldType</a></span> <span class="parameter-name">type</span>, </span><span class="parameter" id="param-order"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">order</span>, </span><span class="parameter" id="param-format"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">format</span>(<span class="parameter" id="param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>), </span><span class="parameter" id="param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">width</span>, </span><span class="parameter" id="param-minWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minWidth</span>, </span><span class="parameter" id="param-maxWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxWidth</span>, </span><span class="parameter" id="param-currency"><span class="type-annotation"><a href="../zcrud_core/ZCurrencyFormat-class.html">ZCurrencyFormat</a>?</span> <span class="parameter-name">currency</span>, </span><span class="parameter" id="param-formatWithRow"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">formatWithRow</span>(<span class="parameter" id="param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="param-row"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="param-formatting"><span class="type-annotation"><a href="../zcrud_core/ZListFormat-class.html">ZListFormat</a></span> <span class="parameter-name">formatting</span> = <span class="default-value">const ZListFormat()</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/ZListColumn/ZListColumn.html">ZListColumn</a></span><span class="signature">({<span class="parameter" id="param-name"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="param-header"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">header</span>, </span><span class="parameter" id="param-type"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/EditionFieldType.html">EditionFieldType</a></span> <span class="parameter-name">type</span>, </span><span class="parameter" id="param-order"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">order</span>, </span><span class="parameter" id="param-format"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">format</span>(<span class="parameter" id="param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>), </span><span class="parameter" id="param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">width</span>, </span><span class="parameter" id="param-minWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minWidth</span>, </span><span class="parameter" id="param-maxWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxWidth</span>, </span><span class="parameter" id="param-currency"><span class="type-annotation"><a href="../zcrud_core/ZCurrencyFormat-class.html">ZCurrencyFormat</a>?</span> <span class="parameter-name">currency</span>, </span><span class="parameter" id="param-formatWithRow"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">formatWithRow</span>(<span class="parameter" id="param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="param-row"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="param-formatting"><span class="type-annotation"><a href="../zcrud_core/ZListFormat-class.html">ZListFormat</a></span> <span class="parameter-name">formatting</span> = <span class="default-value">const ZListFormat()</span>, </span><span class="parameter" id="param-sortable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">sortable</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-sortField"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">sortField</span></span>})</span>
         </dt>
         <dd>
           Construit une colonne <code>const</code>.
@@ -254,6 +256,44 @@ borne). Même nature que <a href="../zcrud_core/ZListColumn/minWidth.html">minWi
 
 </dd>
 
+        <dt id="sortable" class="property">
+  <span class="name"><a href="../zcrud_core/ZListColumn/sortable.html">sortable</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  La colonne <strong>peut-elle être triée</strong> (défaut <code>true</code>) ?
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="sortField" class="property">
+  <span class="name"><a href="../zcrud_core/ZListColumn/sortField.html">sortField</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Nom de la cellule qui porte la valeur à <strong>ordonner</strong>, ou <code>null</code> (défaut)
+pour la cellule de la colonne elle-même (<a href="../zcrud_core/ZListColumn/name.html">name</a>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="sortKey" class="property">
+  <span class="name"><a href="../zcrud_core/ZListColumn/sortKey.html">sortKey</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Clé portée par une demande de tri sur cette colonne (<code>ZSort.field</code>) :
+<a href="../zcrud_core/ZListColumn/sortField.html">sortField</a> s'il est déclaré, sinon <a href="../zcrud_core/ZListColumn/name.html">name</a>.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="type" class="property">
   <span class="name"><a href="../zcrud_core/ZListColumn/type.html">type</a></span>
   <span class="signature">&#8594; <a href="../zcrud_core/EditionFieldType.html">EditionFieldType</a></span>
@@ -377,7 +417,7 @@ toute la ligne</strong>.
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -80,6 +80,10 @@
         &#39;verbs&#39;: &lt;Map&lt;String, dynamic&gt;&gt;[
           for (final ZChatArtifactVerb v in verbs) v.toJson(),
         ],
+      if (activation != ZChatArtifactActivation.menu)
+        &#39;activation&#39;: activation.jsonValue,
+      if (activationPromptToken != null)
+        &#39;activation_prompt_token&#39;: activationPromptToken,
       if (hasCount) &#39;has_count&#39;: true,
       if (subjectRequired) &#39;subject_required&#39;: true,
       if (style != null) ...style!.toJson(typeRegistry: typeRegistry),
@@ -114,7 +118,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

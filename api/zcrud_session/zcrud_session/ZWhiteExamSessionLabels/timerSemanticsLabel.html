@@ -55,20 +55,21 @@
     
       <section class="multi-line-signature">
         
-        <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="param-remaining"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">remaining</span></span>)</span>
+        <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="param-remaining"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">remaining</span></span>)</span>?
         <span class="name ">timerSemanticsLabel</span>
         <div class="features"><span class="feature">final</span></div>
 
       </section>
       
 <section class="desc markdown">
-  <p>Annonce du minuteur ; les chiffres visibles ne contiennent aucun mot.</p>
+  <p>Annonce du minuteur ; les chiffres visibles ne contiennent aucun mot.
+<code>null</code> : l'annonce de l'application est rendue.</p>
 </section>
 
       
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">final String Function(Duration remaining) timerSemanticsLabel;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final String Function(Duration remaining)? timerSemanticsLabel;</code></pre>
 </section>
 
 
@@ -97,7 +98,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

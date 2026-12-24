@@ -68,8 +68,9 @@
     
 <section class="desc markdown">
   <p>Flux temps réel <strong>nu</strong> de tous les éléments <strong>vivants</strong>.</p>
-<p>Équivalent du <code>dataChanges</code> canonique : seed immédiat puis diffusion des
-mutations (sémantique broadcast portée par l'implémentation). Jamais enveloppé
+<p><strong>La première émission de chaque abonnement est l'état courant</strong>, remise
+dès l'abonnement ; chaque émission suivante signale une mutation (voir
+<code>ZReadOnlyRepository.watch</code>, dont le contrat vaut ici). Jamais enveloppé
 dans un <code>Either</code> (invariant AD-11).</p>
 <p>Chemin <strong>sans</strong> <code>ZDataRequest</code> : portée <strong>figée</strong> à
 <code>ZDeletedScope.aliveOnly</code> — pour la corbeille, passer par <a href="../../zcrud_firestore/ZOfflineFirstBoxRepository/watch.html">watch</a> avec un
@@ -109,7 +110,7 @@ Stream&lt;List&lt;T&gt;&gt; watchAll() =&gt; _local.watchAll();</code></pre>
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

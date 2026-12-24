@@ -91,9 +91,12 @@ aucun et ne le paraphrase pas.</p>
   }
 
   final ZResult&lt;ZChatAttachment&gt; result;
+  _uploadsInFlight += 1;
+  _uploading.value = true;
   try {
     result = await u.upload(attachment);
   } catch (error) {
+    _releaseFailed(attachment);
     return Left&lt;ZFailure, ZChatAttachment&gt;(
       _fail(
         ZChatAttachmentRejection.uploadFailed,
@@ -101,29 +104,38 @@ aucun et ne le paraphrase pas.</p>
         fileName: attachment.fileName,
       ),
     );
+  } finally {
+    &#47;&#47; `finally` et non deux sites de remise au repos : le chemin
+    &#47;&#47; d&#39;exception d&#39;hôte est justement celui qu&#39;on oublie, et une tranche
+    &#47;&#47; restée à `true` bloquerait l&#39;envoi pour toujours.
+    _uploadsInFlight -= 1;
+    if (_uploadsInFlight == 0 &amp;&amp; !_disposed) _uploading.value = false;
   }
 
   return result.fold(
-    (ZFailure failure) =&gt; Left&lt;ZFailure, ZChatAttachment&gt;(
-      _fail(
-        &#47;&#47; Un refus du serveur reste un refus du SERVEUR : il ne devient pas un
-        &#47;&#47; « échec de téléversement » du client sous prétexte qu&#39;il transite ici.
-        ZChatAttachmentRejection.rejectedByServer,
-        failure.message,
-        fileName: attachment.fileName,
-        cause: failure,
-      ),
-    ),
-    (ZChatAttachment stored) {
-      _uploaded.value = List&lt;ZChatAttachment&gt;.unmodifiable(
-        &lt;ZChatAttachment&gt;[..._uploaded.value, stored],
+    (ZFailure failure) {
+      _releaseFailed(attachment);
+      return Left&lt;ZFailure, ZChatAttachment&gt;(
+        _fail(
+          &#47;&#47; Un refus du serveur reste un refus du SERVEUR : il ne devient pas un
+          &#47;&#47; « échec de téléversement » du client sous prétexte qu&#39;il transite ici.
+          ZChatAttachmentRejection.rejectedByServer,
+          failure.message,
+          fileName: attachment.fileName,
+          cause: failure,
+        ),
       );
-      _pending.value = List&lt;ZPendingAttachment&gt;.unmodifiable(&lt;
-        ZPendingAttachment
-      &gt;[
-        for (final ZPendingAttachment a in _pending.value)
-          if (!identical(a, attachment)) a,
+    },
+    (ZChatAttachment stored) {
+      _uploaded.value = List&lt;ZChatAttachment&gt;.unmodifiable(&lt;ZChatAttachment&gt;[
+        ..._uploaded.value,
+        stored,
       ]);
+      _pending.value =
+          List&lt;ZPendingAttachment&gt;.unmodifiable(&lt;ZPendingAttachment&gt;[
+            for (final ZPendingAttachment a in _pending.value)
+              if (!identical(a, attachment)) a,
+          ]);
       _lastFailure.value = null;
       return Right&lt;ZFailure, ZChatAttachment&gt;(stored);
     },
@@ -156,7 +168,7 @@ aucun et ne le paraphrase pas.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

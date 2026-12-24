@@ -61,9 +61,11 @@
         </section>
         
 <section class="desc markdown">
-  <p>Frontière léger/dur : un lapse de <code>quality ≤ kLapseSoftMaxQuality</code> utilise
-<a href="../zcrud_session/kLapseOffsetSoft-constant.html">kLapseOffsetSoft</a>, au-delà <a href="../zcrud_session/kLapseOffsetHard-constant.html">kLapseOffsetHard</a>. Garantit que <code>q=0</code> et
+  <p>Frontière de sévérité : un lapse de <code>quality ≤ kLapseSoftMaxQuality</code> est
+<strong>sévère</strong> et prend l'offset court <a href="../zcrud_session/kLapseOffsetSoft-constant.html">kLapseOffsetSoft</a> ; au-delà, il est
+<strong>léger</strong> et prend l'offset long <a href="../zcrud_session/kLapseOffsetHard-constant.html">kLapseOffsetHard</a>. Garantit que <code>q=0</code> et
 <code>q=1</code> produisent le même offset (+2) et que <code>q=2</code> bascule sur +4.</p>
+<p>Propriété correspondante de <a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a> : <code>severeMaxQuality</code>.</p>
 </section>
 
         
@@ -97,7 +99,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

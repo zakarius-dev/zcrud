@@ -58,6 +58,7 @@
 <span class="name ">presentFormEdition</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="presentFormEdition-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span></li>
 <li><span class="parameter" id="presentFormEdition-param-fields"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span> <span class="parameter-name">fields</span>, </span></li>
 <li><span class="parameter" id="presentFormEdition-param-initialValues"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span>?</span> <span class="parameter-name">initialValues</span>, </span></li>
+<li><span class="parameter" id="presentFormEdition-param-preserveInitialValues"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">preserveInitialValues</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="presentFormEdition-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span></li>
 <li><span class="parameter" id="presentFormEdition-param-submitLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">submitLabel</span>, </span></li>
 <li><span class="parameter" id="presentFormEdition-param-discardLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">discardLabel</span>, </span></li>
@@ -77,6 +78,10 @@
 <li><span class="parameter" id="presentFormEdition-param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">padding</span>, </span></li>
 <li><span class="parameter" id="presentFormEdition-param-collapseStore"><span class="type-annotation">ZSectionCollapseStore?</span> <span class="parameter-name">collapseStore</span>, </span></li>
 <li><span class="parameter" id="presentFormEdition-param-formId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">formId</span>, </span></li>
+<li><span class="parameter" id="presentFormEdition-param-maxWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxWidth</span>, </span></li>
+<li><span class="parameter" id="presentFormEdition-param-maxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxHeight</span>, </span></li>
+<li><span class="parameter" id="presentFormEdition-param-sheetFrame"><span class="type-annotation"><a href="../zcrud_screen/ZFormSheetFrame.html">ZFormSheetFrame</a>?</span> <span class="parameter-name">sheetFrame</span>, </span></li>
+<li><span class="parameter" id="presentFormEdition-param-floatingActionButton"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">floatingActionButton</span>, </span></li>
 </ol>})
 
         
@@ -229,6 +234,121 @@ reste celui de la vie du widget.</p>
 propre portée</strong>, dérivée de <code>formId</code> et du titre de l'étape). Un
 <code>bodyBuilder</code>, lui, compose son corps : c'est à lui de les passer au
 <code>ZFormOnly</code> ou au <code>DynamicEdition</code> qu'il monte.</p>
+<h2 id="ce-que-la-fentre-rend-preserveinitialvalues">Ce que la fenêtre REND (<code>preserveInitialValues</code>)</h2>
+<p>Par défaut, la carte rendue est la <strong>projection du formulaire</strong> : les
+champs déclarés, actifs et modifiables, et <strong>rien d'autre</strong>. Une clé
+d'<code>initialValues</code> qu'aucun <code>ZFieldSpec</code> ne déclare n'y figure donc pas —
+pas plus qu'un champ en lecture seule ou masqué par une condition.
+C'est le contrat juste quand la carte décrit <strong>une décision de
+l'utilisateur</strong> : un jeu de filtres, un réglage d'export, une saisie neuve.</p>
+<p>Ce n'est pas celui qui convient quand la carte rendue est <strong>réécrite telle
+quelle</strong> sur un document existant : tout ce que le formulaire ne déclare
+pas — l'identifiant, le dossier de rattachement, un champ technique — est
+alors absent de l'écriture, et une persistance en écrasement total le perd.</p>
+<p><code>preserveInitialValues: true</code> change la carte rendue : les valeurs du
+formulaire sont <strong>posées sur</strong> <code>initialValues</code>, qui devient le fond.</p>
+<table>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Valeur rendue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>déclarée, active, modifiable</td>
+<td>celle du <strong>formulaire</strong> — elle gagne toujours</td>
+</tr>
+<tr>
+<td>déclarée en lecture seule</td>
+<td>celle d'<code>initialValues</code>, <strong>conservée</strong></td>
+</tr>
+<tr>
+<td>déclarée mais masquée par une condition</td>
+<td>celle d'<code>initialValues</code>, <strong>conservée</strong></td>
+</tr>
+<tr>
+<td>absente du catalogue</td>
+<td>celle d'<code>initialValues</code>, <strong>conservée telle quelle</strong></td>
+</tr>
+<tr>
+<td>absente d'<code>initialValues</code></td>
+<td>celle du formulaire</td>
+</tr>
+</tbody>
+</table>
+<p>Autrement dit : le formulaire <strong>écrase</strong> ce qu'il décide, et ce dont il ne
+décide pas <strong>survit</strong>. Aucune clé n'est jamais retirée, aucune valeur
+conservée n'est renormalisée — elle sort telle qu'elle est entrée.</p>
+<pre class="language-dart"><code class="language-dart">final maj = await presentFormEdition(
+  context,
+  fields: documentFields,
+  initialValues: document.toMap(),
+  preserveInitialValues: true, // la carte rendue reste un document COMPLET
+);
+</code></pre>
+<p><code>false</code> (défaut) ⇒ <strong>rien ne change</strong> : la carte rendue est exactement la
+projection du formulaire, <code>initialValues</code> ne servant qu'à pré-remplir.</p>
+<h2 id="ce-qui-se-rgle-par-voie-maxwidth-maxheight-sheetframe">Ce qui se règle PAR VOIE (<code>maxWidth</code>, <code>maxHeight</code>, <code>sheetFrame</code>,</h2>
+<p><code>floatingActionButton</code>)</p>
+<p>Le conteneur est choisi par la politique ; ces quatre paramètres décrivent
+ce que la fenêtre doit devenir <strong>une fois le conteneur choisi</strong>. Chacun est
+<code>null</code> par défaut, et <code>null</code> ⇒ <strong>rien n'entre dans l'arbre</strong> : la fenêtre
+est exactement celle d'avant, nœud pour nœud.</p>
+<p>Chaque paramètre est soit <strong>honoré</strong> sur une voie, soit <strong>inerte</strong> sur
+elle. Il n'y a pas de troisième statut, et rien n'est promis ailleurs :</p>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th><code>page</code></th>
+<th><code>sheet</code></th>
+<th><code>dialog</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maxWidth</code></td>
+<td>inerte</td>
+<td><strong>honoré</strong></td>
+<td><strong>honoré</strong></td>
+</tr>
+<tr>
+<td><code>maxHeight</code></td>
+<td>inerte</td>
+<td><strong>honoré</strong></td>
+<td><strong>honoré</strong></td>
+</tr>
+<tr>
+<td><code>sheetFrame</code></td>
+<td>inerte</td>
+<td><strong>honoré</strong></td>
+<td>inerte</td>
+</tr>
+<tr>
+<td><code>floatingActionButton</code></td>
+<td><strong>honoré</strong></td>
+<td>inerte</td>
+<td>inerte</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>maxWidth</code> / <code>maxHeight</code> bornent la <strong>surface</strong> (dp). Ils sont relayés
+tels quels au présentateur : c'est lui qui les exécute. En mode <code>page</code> la
+route occupe l'écran, et le présentateur par défaut les ignore — un
+présentateur tiers reste libre de les honorer, cette table décrit le
+présentateur du socle.</li>
+<li><code>sheetFrame</code> enveloppe le <strong>corps</strong> de la feuille (cf. <a href="../zcrud_screen/ZFormSheetFrame.html">ZFormSheetFrame</a>).</li>
+<li><code>floatingActionButton</code> est le bouton flottant de la <strong>page</strong> : la fenêtre
+ouverte en page reçoit alors un <code>Scaffold</code> qui le porte, au-dessus du
+chrome. C'est le seul mode où un bouton flottant a une place — une
+feuille et un dialogue n'en ont pas.</li>
+</ul>
+<p>Un présentateur <strong>tiers</strong> substitué par <code>ZFormPresenterScope</code> reste
+pleinement maître de la surface : <code>sheetFrame</code> et <code>floatingActionButton</code>
+lui sont transmis sous forme de corps déjà décoré, sans jamais lui imposer
+de paramètre nouveau (invariant AD-4).</p>
 </section>
 
 
@@ -239,6 +359,7 @@ propre portée</strong>, dérivée de <code>formId</code> et du titre de l'étap
   BuildContext context, {
   required List&lt;ZFieldSpec&gt; fields,
   Map&lt;String, Object?&gt;? initialValues,
+  bool preserveInitialValues = false,
   String? title,
   String? submitLabel,
   String? discardLabel,
@@ -258,6 +379,10 @@ propre portée</strong>, dérivée de <code>formId</code> et du titre de l'étap
   EdgeInsetsGeometry? padding,
   ZSectionCollapseStore? collapseStore,
   String? formId,
+  double? maxWidth,
+  double? maxHeight,
+  ZFormSheetFrame? sheetFrame,
+  Widget? floatingActionButton,
 }) {
   assert(
     bodyBuilder == null || steps.isEmpty,
@@ -297,7 +422,13 @@ propre portée</strong>, dérivée de <code>formId</code> et du titre de l'étap
     &#47;&#47; l&#39;est plus, sinon la fermeture demanderait de confirmer un abandon qui
     &#47;&#47; n&#39;a pas lieu.
     controller.form.markPristine();
-    Navigator.of(ctx).pop(values);
+    Navigator.of(ctx).pop(
+      _projectedValues(
+        values,
+        initialValues,
+        preserveInitialValues: preserveInitialValues,
+      ),
+    );
   }
 
   &#47;&#47; Préséance DÉFINIE (AD-10) : le corps de l&#39;appelant, puis les étapes, puis
@@ -306,11 +437,73 @@ propre portée</strong>, dérivée de <code>formId</code> et du titre de l'étap
   final bool stepped = bodyBuilder == null &amp;&amp; steps.isNotEmpty;
   if (stepped) _warnFieldsOutsideSteps(fields, steps);
 
+  &#47;&#47; Le mode EFFECTIF n&#39;est pas recalculé ici : il est relevé au passage, par
+  &#47;&#47; l&#39;adaptateur, à l&#39;instant où `presentEdition` appelle le présentateur —
+  &#47;&#47; donc AVANT que le corps ne soit construit (la route ne bâtit son contenu
+  &#47;&#47; qu&#39;à la trame suivante). Le recalculer localement dupliquerait la
+  &#47;&#47; résolution `forcedMode ?? policy.resolve(classe de fenêtre)` et finirait
+  &#47;&#47; par en diverger ; le lire au passage ne le peut pas.
+  ZEditionPresentation? resolvedMode;
+  &#47;&#47; Adaptateur monté SEULEMENT si un slot par voie est déclaré : sans cela,
+  &#47;&#47; `presenter` reste `null` et `presentEdition` résout le seam lui-même,
+  &#47;&#47; exactement comme avant.
+  final ZFormPresenter? presenter = (sheetFrame == null &amp;&amp;
+          floatingActionButton == null)
+      ? null
+      : _slotPresenter(
+          ZFormPresenterScope.of(context),
+          onMode: (ZEditionPresentation mode) =&gt; resolvedMode = mode,
+          floatingActionButton: floatingActionButton,
+        );
+
+  &#47;&#47;&#47; Le corps tel que les voies historiques le montent — inchangé.
+  Widget rawBody(BuildContext ctx) {
+    final custom = bodyBuilder;
+    if (custom != null) return custom(ctx, controller);
+    if (stepped) {
+      return ZStepperEdition(
+        controller: controller.form,
+        &#47;&#47; Le CATALOGUE complet : les étapes n&#39;en nomment que des
+        &#47;&#47; sous-ensembles, et la soumission valide l&#39;ensemble.
+        fields: controller.fields,
+        steps: steps,
+        config: stepperConfig,
+        padding: padding,
+        readOnly: readOnly,
+        layout: layout,
+        &#47;&#47; Une étape porte ses propres sections repliables : le seam la suit
+        &#47;&#47; jusque-là. Le stepper donne à chaque étape SA portée (dérivée de
+        &#47;&#47; `formId`), sinon la dernière étape repliée effacerait le repli des
+        &#47;&#47; autres.
+        collapseStore: collapseStore,
+        formId: formId,
+        &#47;&#47; Le bouton final de la dernière étape soumet par la MÊME voie que le
+        &#47;&#47; bouton d&#39;enregistrement du chrome — une seconde voie de soumission
+        &#47;&#47; finirait par diverger de la première.
+        onComplete: readOnly ? null : submit,
+      );
+    }
+    return ZFormOnly(
+      controller: controller,
+      readOnly: readOnly,
+      sections: sections,
+      layout: layout,
+      padding: padding,
+      shrinkWrap: true,
+      &#47;&#47; Relayés tels quels jusqu&#39;à `DynamicEdition`, qui porte le seam.
+      collapseStore: collapseStore,
+      formId: formId,
+    );
+  }
+
   return presentEdition&lt;Map&lt;String, dynamic&gt;&gt;(
     context,
     policy: policy,
     formWeight: formWeight,
     forcedMode: forcedMode,
+    presenter: presenter,
+    maxWidth: maxWidth,
+    maxHeight: maxHeight,
     bodyFit: bodyFit ??
         (stepped ? ZEditionBodyFit.scrollable : ZEditionBodyFit.intrinsic),
     chrome: ZEditionChrome(
@@ -323,42 +516,14 @@ propre portée</strong>, dérivée de <code>formId</code> et du titre de l'étap
     ),
     builder: (ctx) {
       body = ctx;
-      final custom = bodyBuilder;
-      if (custom != null) return custom(ctx, controller);
-      if (stepped) {
-        return ZStepperEdition(
-          controller: controller.form,
-          &#47;&#47; Le CATALOGUE complet : les étapes n&#39;en nomment que des
-          &#47;&#47; sous-ensembles, et la soumission valide l&#39;ensemble.
-          fields: controller.fields,
-          steps: steps,
-          config: stepperConfig,
-          padding: padding,
-          readOnly: readOnly,
-          layout: layout,
-          &#47;&#47; Une étape porte ses propres sections repliables : le seam la suit
-          &#47;&#47; jusque-là. Le stepper donne à chaque étape SA portée (dérivée de
-          &#47;&#47; `formId`), sinon la dernière étape repliée effacerait le repli des
-          &#47;&#47; autres.
-          collapseStore: collapseStore,
-          formId: formId,
-          &#47;&#47; Le bouton final de la dernière étape soumet par la MÊME voie que le
-          &#47;&#47; bouton d&#39;enregistrement du chrome — une seconde voie de soumission
-          &#47;&#47; finirait par diverger de la première.
-          onComplete: readOnly ? null : submit,
-        );
+      final Widget content = rawBody(ctx);
+      final ZFormSheetFrame? frame = sheetFrame;
+      &#47;&#47; Slot absent, ou voie qui ne le porte pas ⇒ le corps est rendu TEL
+      &#47;&#47; QUEL : aucun nœud d&#39;enveloppe, pas même neutre (invariant AD-4).
+      if (frame == null || resolvedMode != ZEditionPresentation.sheet) {
+        return content;
       }
-      return ZFormOnly(
-        controller: controller,
-        readOnly: readOnly,
-        sections: sections,
-        layout: layout,
-        padding: padding,
-        shrinkWrap: true,
-        &#47;&#47; Relayés tels quels jusqu&#39;à `DynamicEdition`, qui porte le seam.
-        collapseStore: collapseStore,
-        formId: formId,
-      );
+      return frame(ctx, content);
     },
   ).whenComplete(controller.dispose);
 }</code></pre>
@@ -388,7 +553,7 @@ propre portée</strong>, dérivée de <code>formId</code> et du titre de l'étap
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

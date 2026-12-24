@@ -56,6 +56,7 @@
       const
       <span class="name ">ZTestFiltersDialog</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-initial"><span class="type-annotation">ZFlashcardTestFilters</span> <span class="parameter-name">initial</span> = <span class="default-value">const ZFlashcardTestFilters()</span>, </span></li>
 <li><span class="parameter" id="param-availableSources"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">availableSources</span> = <span class="default-value">const &lt;String&gt;[]</span>, </span></li>
+<li><span class="parameter" id="param-availableSourceIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">availableSourceIds</span> = <span class="default-value">const &lt;String&gt;[]</span>, </span></li>
 <li><span class="parameter" id="param-minQuestionCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">minQuestionCount</span> = <span class="default-value">1</span>, </span></li>
 <li><span class="parameter" id="param-maxQuestionCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxQuestionCount</span> = <span class="default-value">100</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
@@ -69,6 +70,8 @@
 seau, donc tous) ;</li>
 <li><code>availableSources</code> : <code>kind</code> de source proposés (registre ouvert,
 invariant AD-4) — vide, la section n'est pas affichée ;</li>
+<li><code>availableSourceIds</code> : identifiants de provenance proposés (<code>noteId</code>,
+<code>documentId</code>, <code>messageId</code>…) — vide, la section n'est pas affichée ;</li>
 <li><code>minQuestionCount</code> / <code>maxQuestionCount</code> : bornes du réglage du nombre
 de questions — injectées, jamais des littéraux enfouis dans le
 <code>build</code> (un hôte à gros dossiers voudra plus de 100).</li>
@@ -82,6 +85,7 @@ de questions — injectées, jamais des littéraux enfouis dans le
   <pre class="language-dart"><code class="language-dart">const ZTestFiltersDialog({
   this.initial = const ZFlashcardTestFilters(),
   this.availableSources = const &lt;String&gt;[],
+  this.availableSourceIds = const &lt;String&gt;[],
   this.minQuestionCount = 1,
   this.maxQuestionCount = 100,
   super.key,
@@ -113,7 +117,7 @@ de questions — injectées, jamais des littéraux enfouis dans le
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

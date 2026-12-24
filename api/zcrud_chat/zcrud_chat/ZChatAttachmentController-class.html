@@ -56,7 +56,8 @@
 <section class="desc markdown">
   <p>État réactif des pièces jointes du composer.</p>
 <p>Tranches granulaires (invariant AD-2) : la liste des pièces en attente,
-celle des pièces téléversées et le dernier échec changent indépendamment.
+celle des pièces téléversées, le dernier échec et le transfert en cours
+changent indépendamment.
 Le canal global de <code>ChangeNotifier</code> reste réservé aux changements
 structurels — ici <a href="../zcrud_chat/ZChatAttachmentController/reset.html">reset</a>, qui change de composer.</p>
 </section>
@@ -69,7 +70,7 @@ structurels — ici <a href="../zcrud_chat/ZChatAttachmentController/reset.html"
   <dd>
     <ul class="gt-separated dark clazz-relationships">
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
-        <li><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html">ChangeNotifier</a></li>
+        <li><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier-class.html">ChangeNotifier</a></li>
       <li>ZChatAttachmentController</li>
     </ul>
   </dd>
@@ -90,7 +91,7 @@ structurels — ici <a href="../zcrud_chat/ZChatAttachmentController/reset.html"
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatAttachmentController.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatAttachmentController/ZChatAttachmentController.html">ZChatAttachmentController</a></span><span class="signature">({<span class="parameter" id="param-picker"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentPicker-class.html">ZChatAttachmentPicker</a>?</span> <span class="parameter-name">picker</span>, </span><span class="parameter" id="param-uploader"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentUploader-class.html">ZChatAttachmentUploader</a>?</span> <span class="parameter-name">uploader</span>, </span><span class="parameter" id="param-maxFiles"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxFiles</span> = <span class="default-value">kZChatDefaultMaxAttachments</span>, </span><span class="parameter" id="param-maxFileSizeBytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxFileSizeBytes</span> = <span class="default-value">kZChatDefaultMaxAttachmentBytes</span>, </span><span class="parameter" id="param-allowedMimeTypes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">allowedMimeTypes</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatAttachmentController/ZChatAttachmentController.html">ZChatAttachmentController</a></span><span class="signature">({<span class="parameter" id="param-picker"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentPicker-class.html">ZChatAttachmentPicker</a>?</span> <span class="parameter-name">picker</span>, </span><span class="parameter" id="param-uploader"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentUploader-class.html">ZChatAttachmentUploader</a>?</span> <span class="parameter-name">uploader</span>, </span><span class="parameter" id="param-maxFiles"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxFiles</span> = <span class="default-value">kZChatDefaultMaxAttachments</span>, </span><span class="parameter" id="param-maxFileSizeBytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxFileSizeBytes</span> = <span class="default-value">kZChatDefaultMaxAttachmentBytes</span>, </span><span class="parameter" id="param-retainFailed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">retainFailed</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-allowedMimeTypes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">allowedMimeTypes</span></span>})</span>
         </dt>
         <dd>
           Construit le contrôleur.
@@ -140,7 +141,7 @@ structurels — ici <a href="../zcrud_chat/ZChatAttachmentController/reset.html"
 </dd>
 
         <dt id="hasListeners" class="property inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/hasListeners.html">hasListeners</a></span>
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/hasListeners.html">hasListeners</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
   
 
@@ -153,7 +154,7 @@ structurels — ici <a href="../zcrud_chat/ZChatAttachmentController/reset.html"
 
         <dt id="lastFailure" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatAttachmentController/lastFailure.html">lastFailure</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatAttachmentFailure-class.html">ZChatAttachmentFailure</a>?</span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatAttachmentFailure-class.html">ZChatAttachmentFailure</a>?</span>&gt;</span></span>
   
 
 </dt>
@@ -189,7 +190,7 @@ structurels — ici <a href="../zcrud_chat/ZChatAttachmentController/reset.html"
 
         <dt id="pending" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatAttachmentController/pending.html">pending</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZPendingAttachment-class.html">ZPendingAttachment</a></span>&gt;</span></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZPendingAttachment-class.html">ZPendingAttachment</a></span>&gt;</span></span>&gt;</span></span>
   
 
 </dt>
@@ -211,6 +212,19 @@ structurels — ici <a href="../zcrud_chat/ZChatAttachmentController/reset.html"
 
 </dd>
 
+        <dt id="retainFailed" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatAttachmentController/retainFailed.html">retainFailed</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  <code>true</code> (défaut) : un téléversement refusé laisse la pièce dans <a href="../zcrud_chat/ZChatAttachmentController/pending.html">pending</a>,
+pour qu'un hôte puisse réessayer sans rouvrir le sélecteur.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
@@ -225,7 +239,7 @@ structurels — ici <a href="../zcrud_chat/ZChatAttachmentController/reset.html"
 
         <dt id="uploaded" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatAttachmentController/uploaded.html">uploaded</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZChatAttachment</span>&gt;</span></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZChatAttachment</span>&gt;</span></span>&gt;</span></span>
   
 
 </dt>
@@ -262,6 +276,18 @@ deux contrôleurs.
 
 </dd>
 
+        <dt id="uploading" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatAttachmentController/uploading.html">uploading</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  <code>true</code> tant qu'au moins un <a href="../zcrud_chat/ZChatAttachmentController/upload.html">upload</a> est en vol.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
     </dl>
   </section>
 
@@ -286,7 +312,7 @@ puis type, puis taille.
 </dd>
 
         <dt id="addListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -339,7 +365,7 @@ puis type, puis taille.
 </dd>
 
         <dt id="notifyListeners" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -379,7 +405,7 @@ un retrait ne peut pas casser la saisie.
 </dd>
 
         <dt id="removeListener" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+  <span class="name"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
     <span class="returntype parameter">&#8594; void</span>
   </span>
   
@@ -483,7 +509,7 @@ ce fichier qui notifie le canal global (même patron que
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

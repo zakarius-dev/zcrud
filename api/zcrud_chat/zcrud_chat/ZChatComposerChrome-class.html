@@ -73,7 +73,7 @@ niveau suivant (jeton s'il existe, puis référence).</p>
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -133,7 +133,9 @@ référence, telle que mesurée » (aux jetons de l'hôte près).
 
 </dt>
 <dd>
-  Rayon du conteneur. <code>null</code> ⇒ jeton <code>radiusM</code>, puis référence (12).
+  Rayon du conteneur — le SEUL rayon du cadre : fond, filet et rognage le
+partagent, ils ne peuvent pas diverger. <code>null</code> ⇒ jeton
+<code>chatComposerRadius</code>, puis <code>radiusM</code>, puis référence (12).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -379,7 +381,7 @@ puis référence (48). Toujours <strong>écrêté</strong> à <code>kZChatMinTap
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

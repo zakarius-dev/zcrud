@@ -89,7 +89,7 @@ dépli <strong>inline</strong>.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatMessageTile.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatMessageTile/ZChatMessageTile.html">ZChatMessageTile</a></span><span class="signature">({<span class="parameter" id="param-message"><span>required</span> <span class="type-annotation">ZChatMessage</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span><span class="parameter" id="param-isStreaming"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isStreaming</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-expandController"><span class="type-annotation">ZToggleController?</span> <span class="parameter-name">expandController</span>, </span><span class="parameter" id="param-identityBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">identityBuilder</span>, </span><span class="parameter" id="param-actionsBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">actionsBuilder</span>, </span><span class="parameter" id="param-shell"><span class="type-annotation"><a href="../zcrud_chat/ZChatTileShell-class.html">ZChatTileShell</a>?</span> <span class="parameter-name">shell</span>, </span><span class="parameter" id="param-topic"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">topic</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatMessageTile/ZChatMessageTile.html">ZChatMessageTile</a></span><span class="signature">({<span class="parameter" id="param-message"><span>required</span> <span class="type-annotation">ZChatMessage</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span><span class="parameter" id="param-isStreaming"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isStreaming</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-expandController"><span class="type-annotation">ZToggleController?</span> <span class="parameter-name">expandController</span>, </span><span class="parameter" id="param-identityBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">identityBuilder</span>, </span><span class="parameter" id="param-thinkingBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">thinkingBuilder</span>, </span><span class="parameter" id="param-actionsBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">actionsBuilder</span>, </span><span class="parameter" id="param-onCitationTap"><span class="type-annotation">void</span> <span class="parameter-name">onCitationTap</span>(<span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)?, </span><span class="parameter" id="param-shell"><span class="type-annotation"><a href="../zcrud_chat/ZChatTileShell-class.html">ZChatTileShell</a>?</span> <span class="parameter-name">shell</span>, </span><span class="parameter" id="param-topic"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">topic</span>, </span><span class="parameter" id="param-summaryDetail"><span class="type-annotation"><a href="../zcrud_chat/ZChatSummaryDetail-class.html">ZChatSummaryDetail</a>?</span> <span class="parameter-name">summaryDetail</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit la tuile d'un message.
@@ -204,6 +204,19 @@ seule (comportement par défaut).
 
 </dd>
 
+        <dt id="onCitationTap" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatMessageTile/onCitationTap.html">onCitationTap</a></span>
+  <span class="signature">&#8594; void Function<span class="signature">(<span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)</span>?</span>
+  
+
+</dt>
+<dd>
+  Renvoi de citation activé dans les blocs de texte. <code>null</code> : les
+crochets restent du texte.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
@@ -225,6 +238,31 @@ seule (comportement par défaut).
 <dd>
   La <strong>coquille</strong> de cette tuile : carte, filet, horodatage, style du
 bouton de dépli.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="summaryDetail" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatMessageTile/summaryDetail.html">summaryDetail</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatSummaryDetail-class.html">ZChatSummaryDetail</a>?</span>
+  
+
+</dt>
+<dd>
+  Présentation « résumé puis détail ». <code>null</code> — le défaut — rend tous les
+blocs du message dans leur ordre.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="thinkingBuilder" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatMessageTile/thinkingBuilder.html">thinkingBuilder</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span>
+  
+
+</dt>
+<dd>
+  Créneau entre l'identité et le premier bloc. <code>null</code> : absent de l'arbre.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -433,7 +471,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

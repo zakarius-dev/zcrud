@@ -56,6 +56,7 @@
       const
       <span class="name ">ZRichTextFullscreenDialog</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-initialValue"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">initialValue</span>, </span></li>
 <li><span class="parameter" id="param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span></li>
+<li><span class="parameter" id="param-subtitle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">subtitle</span>, </span></li>
 <li><span class="parameter" id="param-codec"><span class="type-annotation"><a href="../../zcrud_markdown/ZCodec-class.html">ZCodec</a>?</span> <span class="parameter-name">codec</span>, </span></li>
 <li><span class="parameter" id="param-placeholder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">placeholder</span>, </span></li>
 <li><span class="parameter" id="param-styleSet"><span class="type-annotation"><a href="../../zcrud_markdown/ZRichTextStyleSet-class.html">ZRichTextStyleSet</a>?</span> <span class="parameter-name">styleSet</span>, </span></li>
@@ -63,6 +64,7 @@
 <li><span class="parameter" id="param-formulaSpec"><span class="type-annotation"><a href="../../zcrud_markdown/ZRichTextFormulaSpec-class.html">ZRichTextFormulaSpec</a>?</span> <span class="parameter-name">formulaSpec</span>, </span></li>
 <li><span class="parameter" id="param-toolbarConfig"><span class="type-annotation"><a href="../../zcrud_markdown/ZRichTextToolbarConfig-class.html">ZRichTextToolbarConfig</a>?</span> <span class="parameter-name">toolbarConfig</span>, </span></li>
 <li><span class="parameter" id="param-fullscreen"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">fullscreen</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-extraEmbedRenderers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_markdown/ZEmbedRenderer-class.html">ZEmbedRenderer</a></span>&gt;</span></span> <span class="parameter-name">extraEmbedRenderers</span> = <span class="default-value">const &lt;ZEmbedRenderer&gt;[]</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -79,6 +81,7 @@ plein-écran ; <code>false</code> ⇒ dialog centré 80 %×70 %.</p>
   <pre class="language-dart"><code class="language-dart">const ZRichTextFullscreenDialog({
   required this.initialValue,
   this.title,
+  this.subtitle,
   this.codec,
   this.placeholder,
   this.styleSet,
@@ -86,6 +89,7 @@ plein-écran ; <code>false</code> ⇒ dialog centré 80 %×70 %.</p>
   this.formulaSpec,
   this.toolbarConfig,
   this.fullscreen = false,
+  this.extraEmbedRenderers = const &lt;ZEmbedRenderer&gt;[],
   super.key,
 });</code></pre>
 </section>
@@ -115,7 +119,7 @@ plein-écran ; <code>false</code> ⇒ dialog centré 80 %×70 %.</p>
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

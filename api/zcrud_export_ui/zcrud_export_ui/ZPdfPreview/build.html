@@ -119,6 +119,7 @@ Widget build(BuildContext context) {
       canChangeOrientation: false,
       allowPrinting: canPrint,
       allowSharing: canShare,
+      loadingWidget: const Center(child: ZLoadingIndicator()),
     ),
   );
 }</code></pre>
@@ -149,7 +150,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_export_ui
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

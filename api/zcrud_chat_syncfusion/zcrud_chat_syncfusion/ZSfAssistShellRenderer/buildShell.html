@@ -86,28 +86,34 @@ Widget? buildShell(BuildContext context, ZChatShellRenderRequest request) {
   );
 
   final List&lt;AssistMessage&gt; assistMessages = &lt;AssistMessage&gt;[
-    for (final ZChatMessage m in request.messages)
-      if (m.role == ZChatRole.user)
+    for (final ZChatShellSlot slot in request.slots)
+      if (slot.requestId != null)
+        &#47;&#47; `data` vide, et c&#39;est correct : le texte en cours n&#39;est pas une
+        &#47;&#47; donnée figée. Il arrive par la tranche `ValueListenable` que le
+        &#47;&#47; socle fait traverser le port de rendu de bloc — s&#39;il transitait
+        &#47;&#47; par `data`, la liste entière se reconstruirait à chaque jeton.
+        AssistMessage.response(
+          data: &#39;&#39;,
+          author: AssistMessageAuthor(
+            id: slot.requestId,
+            name: assistantName,
+          ),
+        )
+      else if (slot.message!.role == ZChatRole.user)
         AssistMessage.request(
-          data: _summary(context, m),
-          time: m.createdAt,
-          author: AssistMessageAuthor(id: m.id, name: userName),
+          data: _summary(context, slot.message!),
+          time: slot.message!.createdAt,
+          author: AssistMessageAuthor(id: slot.message!.id, name: userName),
         )
       else
         AssistMessage.response(
-          data: _summary(context, m),
-          time: m.createdAt,
-          author: AssistMessageAuthor(id: m.id, name: assistantName),
+          data: _summary(context, slot.message!),
+          time: slot.message!.createdAt,
+          author: AssistMessageAuthor(
+            id: slot.message!.id,
+            name: assistantName,
+          ),
         ),
-    for (final String requestId in request.activeRequestIds)
-      &#47;&#47; `data` vide, et c&#39;est correct : le texte en cours n&#39;est pas une
-      &#47;&#47; donnée figée. Il arrive par la tranche `ValueListenable` que le
-      &#47;&#47; socle fait traverser le port de rendu de bloc — s&#39;il transitait
-      &#47;&#47; par `data`, la liste entière se reconstruirait à chaque jeton.
-      AssistMessage.response(
-        data: &#39;&#39;,
-        author: AssistMessageAuthor(id: requestId, name: assistantName),
-      ),
   ];
 
   &#47;&#47; `null` ⇒ on passe le même objet que le défaut de `SfAIAssistView`
@@ -172,7 +178,7 @@ Widget? buildShell(BuildContext context, ZChatShellRenderRequest request) {
 <footer>
   <span class="no-break">
     zcrud_chat_syncfusion
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

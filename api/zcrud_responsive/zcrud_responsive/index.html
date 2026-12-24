@@ -74,10 +74,15 @@ expanded) en cascade descendante, mesure <strong>locale</strong> via <code>Layou
 <li><a href="../zcrud_responsive/computeCrossAxisCount.html">computeCrossAxisCount</a> + <a href="../zcrud_responsive/ZAdaptiveGrid-class.html">ZAdaptiveGrid</a> : nombre de colonnes borné
 (<strong>clamp ≥ 1</strong>) et grille d'items par largeur-min ;</li>
 <li><a href="../zcrud_responsive/ZReorderableAdaptiveGrid-class.html">ZReorderableAdaptiveGrid</a> : la MÊME grille, <strong>réordonnable</strong> par appui
-long (+ actions sémantiques a11y), autoscroll de bord, ordre LINÉAIRE
+long OU par glissement <strong>immédiat</strong> depuis une poignée que l'item soumet
+(+ actions sémantiques a11y), autoscroll de bord, ordre LINÉAIRE
 inter-lignes — bâtie <strong>sur</strong> <a href="../zcrud_responsive/ZAdaptiveGrid-class.html">ZAdaptiveGrid</a> (donc sur
 <a href="../zcrud_responsive/computeCrossAxisCount.html">computeCrossAxisCount</a>) et <strong>sur le seul SDK</strong> (aucun paquet tiers,
-invariant AD-1).</li>
+invariant AD-1) ;</li>
+<li><a href="../zcrud_responsive/ZDefaultReorderRenderer-class.html">ZDefaultReorderRenderer</a> : le repli zéro-dépendance du port
+<code>ZReorderRenderer</code>, qui <strong>honore sa capacité de poignée</strong> — une poignée
+rendue en tête d'item y devient un vrai déclencheur de glissement, et non
+une affordance décorative.</li>
 </ul>
 <p><strong>Dépendance</strong> : ce package <strong>dépend de <code>zcrud_core</code></strong> et <strong>réutilise</strong>
 ses primitives responsives — l'enum <code>ZBreakpoint</code> (axe de
@@ -248,7 +253,7 @@ borné à <strong>au moins</strong> <code>minColumns</code> (<strong>≥ 1 garan
 <footer>
   <span class="no-break">
     zcrud_responsive
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -64,8 +64,11 @@
 <section class="desc markdown">
   <p>Valide tous les champs <strong>visibles</strong> et retourne la table
 <code>nom du champ → message</code> (vide ⇒ formulaire valide).</p>
-<p>Lecture <strong>pure</strong> : aucun message n'est affiché. Pour faire apparaître les
-erreurs à l'écran, utilisez <a href="../../zcrud_screen/ZFormOnlyController/revealErrors.html">revealErrors</a> ou <a href="../../zcrud_screen/ZFormOnlyController/submit.html">submit</a>.</p>
+<p>Une saisie qui ne peut pas être écrite (nombre illisible, coordonnée
+incomplète) est une erreur, même sur un champ sans validateur.</p>
+<p>Lecture <strong>pure</strong> : aucun message n'est affiché, aucune saisie en attente
+n'est écrite (<code>form.commitPendingInputs()</code> le fait). Pour faire apparaître
+les erreurs à l'écran, utilisez <a href="../../zcrud_screen/ZFormOnlyController/revealErrors.html">revealErrors</a> ou <a href="../../zcrud_screen/ZFormOnlyController/submit.html">submit</a>.</p>
 </section>
 
 
@@ -105,7 +108,7 @@ erreurs à l'écran, utilisez <a href="../../zcrud_screen/ZFormOnlyController/re
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

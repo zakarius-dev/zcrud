@@ -102,7 +102,7 @@ les libellés du hint/tooltips sont résolus par l10n injectée (repli
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZSearchableAppBar.new" class="callable">
-          <span class="name"><a href="../zcrud_ui_kit/ZSearchableAppBar/ZSearchableAppBar.html">ZSearchableAppBar</a></span><span class="signature">({<span class="parameter" id="param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="param-subtitle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">subtitle</span>, </span><span class="parameter" id="param-leading"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">leading</span>, </span><span class="parameter" id="param-actions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_ui_kit/ZAppBarAction-class.html">ZAppBarAction</a></span>&gt;</span></span> <span class="parameter-name">actions</span> = <span class="default-value">const &lt;ZAppBarAction&gt;[]</span>, </span><span class="parameter" id="param-search"><span class="type-annotation"><a href="../zcrud_ui_kit/ZAppBarSearchConfig-class.html">ZAppBarSearchConfig</a>?</span> <span class="parameter-name">search</span>, </span><span class="parameter" id="param-bottom"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/PreferredSizeWidget-class.html">PreferredSizeWidget</a>?</span> <span class="parameter-name">bottom</span>, </span><span class="parameter" id="param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">gradientKey</span>, </span><span class="parameter" id="param-titleTextStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">titleTextStyle</span>, </span><span class="parameter" id="param-subtitleTextStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">subtitleTextStyle</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_ui_kit/ZSearchableAppBar/ZSearchableAppBar.html">ZSearchableAppBar</a></span><span class="signature">({<span class="parameter" id="param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="param-subtitle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">subtitle</span>, </span><span class="parameter" id="param-leading"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">leading</span>, </span><span class="parameter" id="param-actions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_ui_kit/ZAppBarAction-class.html">ZAppBarAction</a></span>&gt;</span></span> <span class="parameter-name">actions</span> = <span class="default-value">const &lt;ZAppBarAction&gt;[]</span>, </span><span class="parameter" id="param-search"><span class="type-annotation"><a href="../zcrud_ui_kit/ZAppBarSearchConfig-class.html">ZAppBarSearchConfig</a>?</span> <span class="parameter-name">search</span>, </span><span class="parameter" id="param-bottom"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/PreferredSizeWidget-class.html">PreferredSizeWidget</a>?</span> <span class="parameter-name">bottom</span>, </span><span class="parameter" id="param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">gradientKey</span>, </span><span class="parameter" id="param-signatureKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">signatureKey</span>, </span><span class="parameter" id="param-titleTextStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">titleTextStyle</span>, </span><span class="parameter" id="param-subtitleTextStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">subtitleTextStyle</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit l'app-bar. <code>title</code> est un <code>Widget</code> ou un <code>String</code> (→ <code>Text</code>).
@@ -225,6 +225,19 @@ dossier), passée à la couture <code>zResolveGradient</code> de <code>zcrud_cor
 </dt>
 <dd>
   Configuration de recherche (nulle ⇒ pas de loupe, pas de champ).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="signatureKey" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZSearchableAppBar/signatureKey.html">signatureKey</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Identité alimentant le <strong>lavis de palette signature</strong> de la barre quand
+<a href="../zcrud_ui_kit/ZSearchableAppBar/gradientKey.html">gradientKey</a> n'est pas déclarée.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -475,7 +488,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

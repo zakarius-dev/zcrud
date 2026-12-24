@@ -68,8 +68,8 @@ ce paquet</strong> pour orchestrer une session de révision complète (minuteur,
 notation, enchaînement de cartes, port d'évaluation) : cette couche vit dans
 <code>zcrud_session</code>, en aval.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -81,11 +81,15 @@ void main() {
     question: 'Capitale de la France ?',
     answer: 'Paris',
   );
+  print(card.type); // ZFlashcardType.openQuestion
 
   // L'état SRS est un objet séparé — jamais un champ de la carte.
   final scheduler = const ZSm2Scheduler();
   final now = DateTime(2026, 8, 11);
-  final fresh = scheduler.initial('carte-1');
+  final fresh = scheduler.initial(
+    flashcardId: 'carte-1',
+    folderId: 'dossier-1',
+  );
 
   // Voie d'écriture unique : reviewCard() délègue à scheduler.apply.
   final advanced = scheduler.apply(fresh, 5, now: now);
@@ -250,7 +254,7 @@ définitions canoniques AD-1 à AD-16.</li>
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

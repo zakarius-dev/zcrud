@@ -69,7 +69,8 @@ présentes, tri par défaut si la requête n'en porte aucun, taille de page
 si la requête n'en fixe aucune, et sémantique de recherche déclarée.</p>
 <p>Le <strong>post-filtre</strong> (<a href="../../zcrud_screen/ZListQueryPolicy/itemFilter.html">itemFilter</a>) n'entre pas dans la requête : il ne
 s'exprime pas en clauses, et c'est le listing qui l'applique aux entités
-lues.</p>
+lues. Le <strong>sujet</strong> de la recherche (<a href="../../zcrud_screen/ZListQueryPolicy/searchSubject.html">searchSubject</a>) non plus : le texte
+affiché n'est connu que du listing, qui le reçoit à sa construction.</p>
 <p>Tout le reste de la requête est transmis tel quel — la portée de
 suppression d'une vue corbeille, le terme de recherche et le curseur de
 page ne sont jamais touchés.</p>
@@ -114,7 +115,7 @@ page ne sont jamais touchés.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

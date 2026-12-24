@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="zcrud_themes API docs, for the Dart programming language.">
+  <title>zcrud_themes - Dart API docs</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="static-assets/github.css?v1">
+  <link rel="stylesheet" href="static-assets/styles.css?v1">
+  <link rel="icon" href="static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="https://github.com/zakarius-dev/zcrud">zcrud_themes package</a></li>
+  </ol>
+  <div class="self-name">zcrud_themes</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div id="dartdoc-main-content" class="main-content">
+      
+<section class="desc markdown">
+  <h1 id="zcrud_themes">zcrud_themes</h1>
+<p>Thèmes visuels <strong>nommés</strong> pour zcrud : des palettes auditées et des fabriques de
+<code>ZcrudTheme</code> prêtes à poser, qui habillent les widgets <strong>existants</strong> de la boîte
+à outils.</p>
+<h2 id="ce-que-ce-paquet-est">Ce que ce paquet est</h2>
+<p>Un <strong>lieu</strong>, pas un mécanisme. Le socle savait déjà habiller ses widgets —
+<code>ZcrudTheme</code> et ses jetons, <code>ZReferenceProfile</code>, la chaîne
+<code>paramètre &gt; jeton &gt; référence</code>, les seams <code>colorKeyResolver</code> /
+<code>gradientResolver</code>. Ce qui manquait, c'était un endroit où loger des palettes
+nommées, complètes et cohérentes, sans les imposer à personne.</p>
+<p>Un thème d'ici ne fait que <strong>remplir des jetons</strong> et <strong>alimenter des seams</strong> que
+le socle interroge déjà.</p>
+<h2 id="ce-que-ce-paquet-nest-pas">Ce que ce paquet n'est PAS</h2>
+<p><strong>Il ne rend aucun widget.</strong> Il n'exporte que des valeurs de design et des
+fabriques. Un widget ici créerait un second rendu, concurrent de celui des
+paquets d'écrans — le doublon exact qu'une boîte à outils partagée existe pour
+supprimer. Une garde le vérifie sur toute la surface publique
+(<code>test/z_no_widget_export_test.dart</code>).</p>
+<p>Il ne rend pas non plus de <strong>texte affiché</strong> : il produit des <strong>clés</strong> l10n, que
+l'application traduit dans sa langue.</p>
+<p>Enfin, il n'est le défaut de personne. Aucun écran ne change tant qu'un hôte n'a
+pas posé le thème explicitement — une garde d'inertie mesure les couleurs
+réellement peintes avec et sans les résolveurs branchés, et exige l'égalité
+stricte.</p>
+<h2 id="adoption--une-ligne--la-racine">Adoption — une ligne, à la racine</h2>
+<pre class="language-dart"><code class="language-dart">ZcrudScope(
+  theme: ZClassicTheme.of(context),
+  colorKeyResolver: ZClassicTheme.colorKeys,
+  gradientResolver: ZClassicTheme.gradients,
+  child: MonApp(),
+)
+</code></pre>
+<p>Pour que les crans de notation prennent l'identité du thème, les quatre seams de
+la surface de session :</p>
+<pre class="language-dart"><code class="language-dart">ZFlashcardAnswerInput(
+  qualityColorKeyFor: ZClassicTheme.qualityColorKeyFor,
+  qualityLabelKeyFor: ZClassicTheme.qualityLabelKeyFor,
+  qualityPreviewLabelFor: ZClassicTheme.previewLabelFor(monResolveurL10n),
+  qualityEmphasis: ZClassicTheme.qualityEmphasis,
+  // …
+)
+</code></pre>
+<p><code>previewLabelFor</code> prend le résolveur l10n de l'application, parce que l'aperçu
+d'intervalle est une phrase : le paquet fournit la clé, l'hôte fournit le texte.</p>
+<h2 id="le-thme--classic-">Le thème « Classic »</h2>
+<p>Cinq paliers de notation (teinte, premier plan, glyphe), quatre dégradés par type
+de carte, deux fonds de page et deux fonds de carte, quatre rayons, trois formes
+de la surface de saisie, deux bandeaux de tête, six confettis et une médaille de
+fin de session.</p>
+<p>Toutes les valeurs sont <strong>mesurées</strong> sur un rendu réel et recopiées avec leur
+<code>fichier:ligne</code> d'origine ; une table figée dans les tests les compare une à une.
+Les couleurs vivent exclusivement dans les quatre fichiers de référence audités
+de <code>lib/src/themes/classic/</code> — jamais éparpillées dans le code.</p>
+<h3 id="le-fond-de-la-carte-de-flashcard">Le fond de la carte de flashcard</h3>
+<p>Le thème pose <code>ZcrudTheme.flashcardCardBackgroundColor</code>, <strong>par luminosité</strong> : la
+carte reçoit son propre fond au lieu de retomber sur le rôle
+<code>scaffoldBackgroundColor</code>, c'est-à-dire sur le fond de page qui la confondait
+avec son écran. C'est la plus grande surface de l'écran de révision.</p>
+<p>Le contraste est vérifié contre le texte que l'hôte y peint réellement
+(<code>onSurface</code> et <code>onSurfaceVariant</code> du <code>ColorScheme</code> de la luminosité), au
+plancher texte 4,5:1 — jamais contre un candidat théorique.</p>
+<h3 id="le-rayon-de-la-carte-de-flashcard">Le rayon de la carte de flashcard</h3>
+<p>Le thème pose <code>ZcrudTheme.flashcardCardRadius</code> à <strong>20</strong>, là où les cartes et les
+champs valent 14. Sans ce jeton, la carte de révision suivait <code>radiusM</code>,
+c'est-à-dire le rayon des <strong>champs de saisie</strong> : la relever aurait obligé à
+arrondir aussi toutes les zones de texte de l'application.</p>
+<p>Ce jeton n'est <strong>pas</strong> global, et c'est mesuré : une garde balaie les <code>lib/</code> de
+tous les paquets et vérifie que la carte de révision en est le <strong>seul</strong> lecteur.
+Le poser n'atteint donc aucune autre surface — ni les cartes de liste, ni les
+cartes de dossier, ni les champs. Le jour où une seconde surface se met à le
+lire, la garde rougit et l'arbitrage est à refaire.</p>
+<h3 id="les-formes-de-la-surface-de-saisie-note">Les formes de la surface de saisie notée</h3>
+<p>Trois réglages de <strong>forme</strong> sont posés, tous mesurés sur le rendu de référence en
+largeur mobile :</p>
+<table>
+<thead>
+<tr>
+<th>Jeton</th>
+<th>Valeur</th>
+<th>Rendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>answerInputChoiceLayout</code></td>
+<td><code>tile</code></td>
+<td>la ligne de choix devient une tuile : fond, liseré, coins ; le liseré s'épaissit sur la ligne sélectionnée</td>
+</tr>
+<tr>
+<td><code>answerInputActionsLayout</code></td>
+<td><code>sideBySide</code></td>
+<td>« indice » et « je ne sais pas » partagent une ligne, à parts égales, pourtour tracé</td>
+</tr>
+<tr>
+<td><code>answerInputSubmitWidth</code></td>
+<td><code>full</code></td>
+<td>le contrôle de soumission occupe la largeur entière</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aucune couleur n'est posée avec elles.</strong> Le fond de la tuile est le
+<code>surfaceColor</code> que le thème pose déjà ; le liseré et les pourtours restent des
+rôles du <code>ColorScheme</code> de l'hôte et des clés du seam de couleur. Le contraste des
+combinaisons réelles est recalculé par une garde, aux deux luminosités : le texte
+d'une tuile tient 4,5:1 (9,3:1 au pire mesuré) et le liseré <strong>sélectionné</strong> —
+celui qui porte l'information — tient 3,0:1 (6,4:1 au pire).</p>
+<p>Les traits qui ne font que <strong>grouper</strong> (pourtour d'une tuile non sélectionnée,
+pourtours des deux contrôles d'aide) restent sous 3,0:1 : ils retombent sur
+<code>outlineVariant</code> et sur des rôles conteneur, qu'aucun jeton de ce thème
+n'atteint. Ce n'est pas un défaut d'accessibilité — ce qui identifie ces éléments
+est leur libellé, et la sélection est portée par l'<strong>épaisseur</strong> du trait, jamais
+par sa seule teinte. L'arbitrage est figé par une garde qui rougira si ces rôles
+changent.</p>
+<h3 id="trois-jetons-dlibrment-laisss-vides">Trois jetons délibérément laissés vides</h3>
+<table>
+<thead>
+<tr>
+<th>Jeton</th>
+<th>Pourquoi il reste <code>null</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flashcardCardShadowColor</code></td>
+<td>Le rendu de référence dérive la teinte de l'ombre du dégradé du <strong>type</strong> de carte : elle vaut quatre couleurs, là où le jeton n'en porte qu'une. En figer une repeindrait les trois autres.</td>
+</tr>
+<tr>
+<td><code>studySessionDividerColor</code></td>
+<td>L'écran de référence ne trace <strong>aucun</strong> trait entre la pile et la zone de notation : la notation y vit dans la carte. Il n'y a rien à relever.</td>
+</tr>
+<tr>
+<td><code>answerInputGradingVisibility</code></td>
+<td>Ce n'est pas une forme : <code>always</code> rend la rangée de paliers active <strong>avant</strong> toute réponse, et un palier tapé y vaut notation manuelle — la saisie devient inerte et la soumission disparaît. Un thème ne change pas l'ordre des gestes d'une session.</td>
+</tr>
+</tbody>
+</table>
+<p>Dans les trois cas, le repli (<code>shadowColor</code>, <code>outlineVariant</code>, la référence de la
+surface) reste en place, et une garde vérifie que ces jetons ne se remplissent
+pas en silence. Un jeton vide est une valeur non mesurée, ou une décision qui
+n'appartient pas à un thème ; ce n'est pas un oubli.</p>
+<p>La géométrie d'ombre (<code>cardShadowBlurRadius</code>, <code>cardShadowOffset</code>,
+<code>cardShadowAlpha</code>) reste vide elle aussi, et pour une raison plus forte que sa
+portée globale : la carte de révision teste ce trio <strong>avant</strong> la teinte et rend
+immédiatement, en prenant sa couleur du rôle <code>CardThemeData.shadowColor</code>. Le
+poser rendrait donc le paramètre <code>shadowColor</code> de la carte <strong>inerte</strong> — c'est la
+seule voie par laquelle un écran peut donner à chaque carte l'ombre teintée de
+son type.</p>
+<p>L'ordre des gestes se règle là où il se décide, jamais dans la peinture :</p>
+<pre class="language-dart"><code class="language-dart">ZFlashcardAnswerInput(
+  gradingVisibility: ZAnswerGradingVisibility.always,
+  // …
+)
+</code></pre>
+<h3 id="le-liser-de-carte--une-valeur-mesure-passe-en-paramtre">Le liseré de carte : une valeur mesurée, passée en paramètre</h3>
+<p>Le liseré de tête d'une carte de révision vaut <strong>4 dp</strong> dans le rendu de
+référence, et cette valeur est publiée —
+<code>ZClassicSurfaceReference.cardAccentHeight</code>. Elle n'est <strong>pas</strong> posée sur le
+jeton <code>ZcrudTheme.accentBarHeight</code>, qui est global : il gouverne aussi le liseré
+des cartes de dossier et celui des champs de formulaire, deux surfaces qui le
+lisent <strong>nu</strong>, sans paramètre pour s'y soustraire. Mesuré au montage : posé, il
+fait apparaître le liseré de la carte, <strong>et</strong> celui de chaque champ dès que
+l'hôte branche un résolveur de dégradés large. Le rendu dépendrait donc de ce
+que l'hôte a branché par ailleurs.</p>
+<p>La valeur se passe donc là où elle a été mesurée :</p>
+<pre class="language-dart"><code class="language-dart">ZStudySessionScaffold(
+  cardAccentHeight: ZClassicSurfaceReference.cardAccentHeight,
+  // …
+)
+</code></pre>
+<p>Un hôte qui veut bel et bien les trois liserés pose lui-même
+<code>accentBarHeight</code> — c'est son arbitrage, et il reste possible.</p>
+<h3 id="le-chrome-de-page--rien--poser">Le chrome de page : rien à poser</h3>
+<p>Les huit jetons de chrome de page (<code>appBarWashAlphas</code>, <code>appBarWashElevation</code>,
+<code>fabShape</code>, <code>fabElevation</code>, <code>fabIconSize</code>, <code>fabLabelStyle</code>, <code>choiceChipShape</code>,
+<code>choiceChipShowCheckmark</code>) restent <code>null</code>, et c'est <strong>mesuré</strong> : leur valeur
+d'origine est déjà celle que le dernier maillon peint. <code>ZPageShellReference</code>
+(<code>zcrud_ui_kit</code>) porte la rampe de lavis <code>[0.15, 0.10, 0.05, 0.02]</code>, l'élévation
+nulle sous lavis et les métriques de bouton et de puce, et chaque consommateur
+résout <code>jeton ?? référence</code> <strong>sans condition</strong>. Les poser ici écrirait la valeur
+déjà peinte : un second canal vers le même pixel. Une garde compare la rampe de
+référence à la valeur mesurée et rougit si l'une des deux bouge — c'est alors
+qu'il faudra poser le jeton, pas avant.</p>
+<h3 id="les-dgrads-par-type-sont-ceux-du-socle">Les dégradés par type sont ceux du socle</h3>
+<p>Le thème pose explicitement le jeton <code>ZcrudTheme.flashcardTypeGradients</code> avec
+une table <strong>strictement égale</strong> à <code>ZFlashcardCardReference.typeGradients</code> : mêmes
+clés, mêmes arrêts, même sens, mêmes premiers plans. Adopter Classic ne change
+donc aucun dégradé de carte par rapport au rendu par défaut — le thème rend
+seulement explicite, au maillon jeton, ce que le socle applique déjà au dernier
+maillon.</p>
+<p><strong>Ce jeton est un repli, pas une décision.</strong> Les deux cartes qui le lisent
+consultent d'abord le seam <code>ZcrudScope.gradientResolver</code> : la chaîne réelle est
+<code>paramètre &gt; seam &gt; jeton &gt; référence</code>. Un hôte qui branche son propre résolveur
+de dégradés par type voit <strong>son</strong> résolveur peindre, thème posé ou non ; le
+jeton ne sert que là où le résolveur se tait. Un hôte qui veut au contraire que
+sa table l'emporte ne pose pas de résolveur pour ces clés. Une garde monte la
+carte réelle et vérifie les deux sens.</p>
+<p>Ce n'est pas une promesse : une garde lit la <strong>source réelle</strong> du socle sur
+disque et compare entrée par entrée, sans ouvrir la moindre arête de dépendance
+vers <code>zcrud_study</code>. Elle rougit si l'un <strong>ou l'autre</strong> des deux côtés bouge — et
+neuf contre-preuves vérifient qu'elle mord dans les deux sens.</p>
+<p><strong>Améliorations non divergentes.</strong> Quatre valeurs d'origine échouaient les
+planchers de contraste WCAG et ont été corrigées au minimum nécessaire : trois
+teintes de palier (invisibles sur le fond clair du thème) et le premier plan de
+la médaille (illisible, 1.66:1). Le détail est dans le <code>CHANGELOG.md</code> et dans les
+commentaires des fichiers de référence. Une garde recalcule les ratios : rien
+n'est affirmé sur parole.</p>
+<h2 id="ajouter-un-thme">Ajouter un thème</h2>
+<p>Le registre est <strong>ouvert</strong> : ni <code>enum</code>, ni hiérarchie <code>sealed</code>.</p>
+<pre class="language-dart"><code class="language-dart">ZThemeCatalog.register(const ZThemeSpec(id: 'nuit', labelKey: 'app.theme.nuit'));
+</code></pre>
+<h2 id="dpendances">Dépendances</h2>
+<p><code>zcrud_core</code> (la cible produite et les seams alimentés), <code>zcrud_session</code> (les
+seams de notation), <code>zcrud_flashcard</code> (les types de carte). Aucune dépendance
+tierce.</p>
+</section>
+
+
+      <section class="summary">
+          <h2>Libraries</h2>
+        <dl>
+          <dt id="zcrud_themes">
+  <span class="name"><a href="zcrud_themes/">zcrud_themes</a></span> 
+
+</dt>
+<dd>Thèmes visuels nommés pour zcrud : des palettes auditées et des fabriques
+de <code>ZcrudTheme</code> prêtes à poser, qui habillent les widgets EXISTANTS de la
+boîte à outils.
+</dd>
+
+        </dl>
+      </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="https://github.com/zakarius-dev/zcrud">zcrud_themes package</a></li>
+</ol>
+
+    <h5 class="hidden-xs"><span class="package-name">zcrud_themes</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="zcrud_themes/">zcrud_themes</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div>
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_themes
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="static-assets/highlight.pack.js?v1"></script>
+<script src="static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

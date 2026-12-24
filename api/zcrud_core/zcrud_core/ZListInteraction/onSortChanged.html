@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the onSortChanged property from the ZListInteraction class, for the Dart programming language.">
+  <title>onSortChanged property - ZListInteraction class - zcrud_core library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core.dart</a></li>
+    <li><a href="../../zcrud_core/ZListInteraction-class.html">ZListInteraction</a></li>
+    <li class="self-crumb">onSortChanged property</li>
+  </ol>
+  <div class="self-name">onSortChanged</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_core&#47;ZListInteraction-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">onSortChanged</span> property 
+</h1></div>
+
+    
+      <section class="multi-line-signature">
+        
+        void Function<span class="signature">(<span class="parameter" id="param-sorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">sorts</span></span>)</span>?
+        <span class="name ">onSortChanged</span>
+        <div class="features"><span class="feature">final</span></div>
+
+      </section>
+      
+<section class="desc markdown">
+  <p>Remontée d'une <strong>demande</strong> de tri, ou <code>null</code> (défaut).</p>
+<p><code>null</code> : aucun tri n'est offert — aucun en-tête n'est actionnable pour
+trier, <a href="../../zcrud_core/ZListInteraction/sorts.html">sorts</a> est ignoré, et le renderer garde son comportement propre.</p>
+<p>Fourni, il fait du renderer un <strong>afficheur</strong> du tri :</p>
+<ul>
+<li>un geste sur l'en-tête d'une colonne <code>ZListColumn.sortable</code> remonte la
+liste <strong>complète</strong> des clés désormais demandées, dans l'ordre de
+priorité, chacune portant le <code>ZListColumn.sortKey</code> de sa colonne. La
+traduction du geste (ajouter une clé, inverser un sens, retirer une
+clé) appartient au renderer ;</li>
+<li>une liste vide signifie que l'usager retire toute demande : l'appelant
+rend alors l'ordre par défaut du listing ;</li>
+<li>le renderer <strong>n'ordonne jamais</strong> les lignes lui-même : il les peint dans
+l'ordre reçu ;</li>
+<li>il ne change pas son indicateur sur la foi du geste : il continue
+d'afficher <a href="../../zcrud_core/ZListInteraction/sorts.html">sorts</a> jusqu'à ce que l'appelant lui transmette une
+interaction portant le nouvel état. Un appelant qui ignore la demande
+laisse donc l'indicateur inchangé ;</li>
+<li>une colonne <code>ZListColumn.sortable == false</code>, et toute colonne technique
+(numéro d'ordre, actions), n'est pas actionnable.</li>
+</ul>
+<p>L'appelant applique la demande (requête à la source, ordre en mémoire)
+puis reconstruit la liste avec ses lignes réordonnées et <a href="../../zcrud_core/ZListInteraction/sorts.html">sorts</a> à jour.</p>
+</section>
+
+      
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">final void Function(List&lt;ZSort&gt; sorts)? onSortChanged;</code></pre>
+</section>
+
+
+    
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/">zcrud_core</a></li>
+    <li><a href="../../zcrud_core/ZListInteraction-class.html">ZListInteraction</a></li>
+    <li class="self-crumb">onSortChanged property</li>
+</ol>
+
+  <h5>ZListInteraction class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_core
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

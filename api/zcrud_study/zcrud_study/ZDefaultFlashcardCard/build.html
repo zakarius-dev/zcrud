@@ -132,7 +132,11 @@ Widget build(BuildContext context) {
   &#47;&#47; fenêtre HSL seule ne borne pas le contraste (elle rendrait 2.13:1 sur
   &#47;&#47; un jaune). Sur les quatre types de référence la correction ne mord pas
   &#47;&#47; (contrastes mesurés 5.28 à 13.00) : rendu bit-identique.
-  final Color cardSurface = backgroundColor ?? material.scaffoldBackgroundColor;
+  &#47;&#47; Chaîne TOTALE : paramètre &gt; jeton &gt; rôle. `null` partout ⇒ le rôle
+  &#47;&#47; `scaffoldBackgroundColor`, c&#39;est-à-dire le rendu historique.
+  final Color cardSurface = backgroundColor ??
+      theme.flashcardCardBackgroundColor ??
+      material.scaffoldBackgroundColor;
   final Color readable = zReadableTypeTint(
     primary,
     isDark: isDark,
@@ -144,7 +148,10 @@ Widget build(BuildContext context) {
     borderRadius: BorderRadius.all(corner),
     boxShadow: &lt;BoxShadow&gt;[
       BoxShadow(
-        color: material.shadowColor.withValues(
+        color: (shadowColor ??
+                theme.flashcardCardShadowColor ??
+                material.shadowColor)
+            .withValues(
           alpha: isDark
               ? ZFlashcardCardReference.shadowAlphaDark
               : ZFlashcardCardReference.shadowAlphaLight,
@@ -181,7 +188,15 @@ Widget build(BuildContext context) {
       child: DecoratedBox(
         decoration: spec == null
             ? BoxDecoration(color: pair.color)
-            : BoxDecoration(gradient: spec.gradient),
+            : BoxDecoration(
+                &#47;&#47; Même geste que la bande de la carte de dossier : la
+                &#47;&#47; géométrie du thème complète celle que le dégradé ne
+                &#47;&#47; déclare pas (AD-13).
+                gradient: zApplyThemedGradientGeometry(
+                  spec.gradient,
+                  theme,
+                ),
+              ),
       ),
     ),
     &#47;&#47; ② + ③ Ligne d&#39;EN-TÊTE de référence : tuile d&#39;icône ET zone de
@@ -245,7 +260,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

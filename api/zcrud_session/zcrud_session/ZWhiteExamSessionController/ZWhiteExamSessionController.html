@@ -69,7 +69,7 @@
   <pre class="language-dart"><code class="language-dart">ZWhiteExamSessionController({required ZWhiteExamSessionEngine engine})
   : _engine = engine,
     state = ValueNotifier&lt;ZWhiteExamSessionViewState&gt;(
-      _project(engine.state),
+      _project(engine.state, engine.verdict),
     ) {
   _engine.addListener(_syncState);
 }</code></pre>
@@ -100,7 +100,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

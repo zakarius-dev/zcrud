@@ -88,7 +88,8 @@ le slot <code>extension</code>.</p>
     id: zJsonStringOrNull(map[&#39;id&#39;]),
     conversationId: zJsonString(map[&#39;conversation_id&#39;]),
     role: ZChatRole.fromJson(map[&#39;role&#39;]),
-    contentBlocks: zJsonDecodeList&lt;ZContentBlock&gt;(
+    contentBlocks:
+        zJsonDecodeList&lt;ZContentBlock&gt;(
           map[&#39;content_blocks&#39;],
           (Object? e) =&gt; ZContentBlock.fromJson(
             e,
@@ -110,13 +111,18 @@ le slot <code>extension</code>.</p>
       map[&#39;thinking&#39;],
       ZChatThinkingStep.fromJson,
     ),
+    statusNotices: zJsonDecodeList&lt;ZChatStatusNotice&gt;(
+      map[&#39;status_notices&#39;],
+      ZChatStatusNotice.fromJson,
+    ),
     suggestions: zJsonDecodeList&lt;ZChatSuggestion&gt;(
       map[&#39;suggestions&#39;],
       ZChatSuggestion.fromJson,
     ),
     feedbackRating: ZChatFeedbackRating.fromJson(map[&#39;feedback_rating&#39;]),
-    feedbackCategory:
-        ZChatFeedbackCategory.fromJson(map[&#39;feedback_category&#39;]),
+    feedbackCategory: ZChatFeedbackCategory.fromJson(
+      map[&#39;feedback_category&#39;],
+    ),
     feedbackComment: zJsonStringOrNull(map[&#39;feedback_comment&#39;]),
     agentsCalled: zJsonStringList(map[&#39;agents_called&#39;]),
     confidence: ZChatResponseConfidence.fromJson(map[&#39;confidence&#39;]),
@@ -125,6 +131,9 @@ le slot <code>extension</code>.</p>
       ZChatSourceFreshness.fromJson,
     ),
     versionKey: zJsonStringOrNull(map[&#39;version_key&#39;]),
+    grounded: zJsonBoolOrNull(map[&#39;grounded&#39;]),
+    unverified: zJsonBoolOrNull(map[&#39;unverified&#39;]),
+    level: zJsonStringOrNull(map[&#39;level&#39;]),
     extension: zDecodeExtension(map[&#39;extension&#39;], extensionParser),
     &#47;&#47; Normalisation EAGER à la frontière d&#39;entrée : le slot stocké est
     &#47;&#47; déjà propre ⇒ la lecture d&#39;`extra` est sans copie.
@@ -158,7 +167,7 @@ le slot <code>extension</code>.</p>
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

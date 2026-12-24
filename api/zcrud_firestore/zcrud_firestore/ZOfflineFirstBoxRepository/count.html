@@ -81,8 +81,10 @@ compris quand <code>request</code> est omis).</p>
   <pre class="language-dart"><code class="language-dart">@override
 Future&lt;ZResult&lt;int&gt;&gt; count({ZDataRequest? request}) async {
   if (request != null) {
-    _log(&#39;ZOfflineFirstBoxRepository: request non traduit vers le cache &#39;
-        &#39;(snapshot local complet) [count] — dette E9&#39;);
+    _log(
+      &#39;ZOfflineFirstBoxRepository: request non traduit vers le cache &#39;
+      &#39;(snapshot local complet) [count] — dette E9&#39;,
+    );
   }
   final res = await _local.getAll();
   return res.map((list) =&gt; list.length);
@@ -114,7 +116,7 @@ Future&lt;ZResult&lt;int&gt;&gt; count({ZDataRequest? request}) async {
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

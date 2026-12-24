@@ -58,14 +58,17 @@
 <code>ZChatNotebookReference.composerRadius</code> et
 <code>ZChatComposerReference.containerRadius</code> publient déjà (tous deux à 12).</p>
 <ul>
-<li><strong>rayon</strong> : chaîne du chrome (paramètre &gt; jeton <code>radiusM</code> &gt; référence
-<ol start="12">
-<li>;</li>
-</ol>
-</li>
-<li><strong>fond</strong> : <a href="../zcrud_chat/ZChatComposerSurface/backgroundColor.html">backgroundColor</a> &gt; jeton <code>surfaceColor</code> &gt; <strong>rien</strong> — le
-socle n'invente aucune couleur : sans fond résolu, l'enfant est rendu
-tel quel, jamais une décoration inerte (invariant AD-4).</li>
+<li><strong>rayon</strong> : chaîne du chrome (paramètre &gt; jeton <code>chatComposerRadius</code> &gt;
+jeton <code>radiusM</code> &gt; référence 12) — UN seul rayon pour le fond, le filet
+et le rognage, ils ne peuvent pas diverger ;</li>
+<li><strong>fond</strong> : <a href="../zcrud_chat/ZChatComposerSurface/backgroundColor.html">backgroundColor</a> &gt; jeton <code>chatComposerFill</code> &gt; jeton
+<code>surfaceColor</code> &gt; <strong>rien</strong> — le socle n'invente aucune couleur : sans
+fond résolu, l'enfant est rendu tel quel, jamais une décoration inerte
+(invariant AD-4) ;</li>
+<li><strong>filet</strong> : <a href="../zcrud_chat/ZChatComposerSurface/borderColor.html">borderColor</a> &gt; jeton <code>chatComposerBorderColor</code> &gt; <strong>rien</strong>,
+et son épaisseur suit la chaîne du chrome (paramètre &gt; jeton
+<code>chatComposerBorderWidth</code> &gt; référence 1). Teinte et épaisseur sont
+deux réglages séparés parce qu'ils se posent séparément.</li>
 </ul>
 <h2 id="le-canal-de-bordure">Le canal de BORDURE</h2>
 <p>Poser un filet sans point de câblage dédié obligerait l'hôte à envelopper
@@ -145,7 +148,8 @@ accorder.</p>
 
 </dt>
 <dd>
-  Fond du conteneur. <code>null</code> ⇒ jeton <code>surfaceColor</code>, sinon aucun fond.
+  Fond du conteneur. <code>null</code> ⇒ jeton <code>chatComposerFill</code>, puis
+<code>surfaceColor</code>, sinon aucun fond.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -427,7 +431,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

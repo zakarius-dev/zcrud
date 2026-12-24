@@ -113,11 +113,16 @@ Widget build(BuildContext context) {
     context,
     chrome: chrome,
   );
+  final ZcrudTheme? theme = ZcrudScope.maybeOf(context)?.theme;
+  &#47;&#47; Le rôle PRÉCIS (le fond du cadre du composer) avant le rôle LARGE (la
+  &#47;&#47; surface de l&#39;application) : un hôte qui n&#39;a réglé que `surfaceColor`
+  &#47;&#47; obtient exactement ce qu&#39;il obtenait.
   final Color? fill =
-      backgroundColor ?? ZcrudScope.maybeOf(context)?.theme?.surfaceColor;
-  &#47;&#47; Le jeton `chatComposerBorderColor` de `zcrud_core`, quand il existera,
-  &#47;&#47; s&#39;insérera ici, entre le paramètre et le « rien ».
-  final Color? line = borderColor;
+      backgroundColor ?? theme?.chatComposerFill ?? theme?.surfaceColor;
+  &#47;&#47; Le jeton `chatComposerBorderColor` s&#39;insère ici, entre le paramètre et
+  &#47;&#47; le « rien » : sans paramètre NI jeton, il n&#39;y a toujours aucun filet —
+  &#47;&#47; le socle n&#39;invente pas de contour.
+  final Color? line = borderColor ?? theme?.chatComposerBorderColor;
   &#47;&#47; Symétrique : un rayon uniforme n&#39;a pas de côté (AD-13). UN seul rayon
   &#47;&#47; pour le fond, le filet et le rognage — ils ne peuvent pas diverger.
   final BorderRadius radius = BorderRadius.all(style.containerRadius);
@@ -178,7 +183,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -58,6 +58,7 @@
 <span class="name ">requeueCramming</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="requeueCramming-param-state"><span class="type-annotation"><a href="../zcrud_session/ZSessionState-class.html">ZSessionState</a></span> <span class="parameter-name">state</span>, </span></li>
 <li><span class="parameter" id="requeueCramming-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, {</span></li>
 <li><span class="parameter" id="requeueCramming-param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span>, </span></li>
+<li><span class="parameter" id="requeueCramming-param-policy"><span class="type-annotation"><a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a></span> <span class="parameter-name">policy</span> = <span class="default-value">const ZLapseRequeuePolicy()</span>, </span></li>
 </ol>})
 
         
@@ -74,12 +75,16 @@ la carte re-boucle si et seulement si <code>quality &lt; passThreshold</code>.</
 <li>Lapse (<code>quality &lt; passThreshold</code>) : la carte courante est retirée de sa
 position puis réinsérée parmi les cartes à venir à l'index
 <code>cursor + offset - 1</code> (0-based dans la file post-retrait), clampé à la
-fin de file — la carte réapparaît comme la Nᵉ carte à venir (N = 2 si
-<code>quality ≤ kLapseSoftMaxQuality</code>, sinon 4). <code>lapses</code> est incrémenté (la
-carte reste comptée dans <code>remaining</code>). Aucune écriture SRS.</li>
+fin de file — la carte réapparaît comme la Nᵉ carte à venir, N étant
+donné par <a href="../zcrud_session/ZLapseRequeuePolicy/offsetFor.html">ZLapseRequeuePolicy.offsetFor</a> (par défaut 2 sur un échec
+sévère, 4 sur un échec léger). <code>lapses</code> est incrémenté (la carte reste
+comptée dans <code>remaining</code>). Aucune écriture SRS.</li>
 <li>Réussite (<code>quality ≥ passThreshold</code>) : la carte est consommée (retirée,
 jamais réinsérée). <code>reviewed</code> est incrémenté. Aucune écriture SRS.</li>
 </ul>
+<p><code>policy</code> est la politique de réinsertion. Son défaut reproduit exactement
+les positions historiques : l'omettre laisse la file inchangée par rapport
+au comportement d'avant son existence.</p>
 <p>Une file déjà complète (aucune carte courante) est renvoyée telle quelle
 (no-op défensif). L'erreur éventuelle est effacée (transition aboutie).</p>
 </section>
@@ -92,6 +97,7 @@ jamais réinsérée). <code>reviewed</code> est incrémenté. Aucune écriture S
   ZSessionState state,
   int quality, {
   required int passThreshold,
+  ZLapseRequeuePolicy policy = const ZLapseRequeuePolicy(),
 }) {
   if (state.isComplete || state.current == null) {
     return state; &#47;&#47; no-op défensif : aucune carte courante.
@@ -106,8 +112,9 @@ jamais réinsérée). <code>reviewed</code> est incrémenté. Aucune écriture S
   var lapses = state.lapses;
 
   if (isLapse) {
-    final offset =
-        quality &lt;= kLapseSoftMaxQuality ? kLapseOffsetSoft : kLapseOffsetHard;
+    &#47;&#47; Voie unique de choix d&#39;offset : la politique décide (mêmes défauts que
+    &#47;&#47; le moteur SRS), ce reducer ne recopie plus la comparaison.
+    final offset = policy.offsetFor(quality);
     &#47;&#47; Index de réinsertion parmi les cartes à venir (post-retrait), clampé à la
     &#47;&#47; fin de file si moins de `offset` cartes restent à venir.
     final insertIndex = math.min(cursor + offset - 1, queue.length);
@@ -155,7 +162,7 @@ jamais réinsérée). <code>reviewed</code> est incrémenté. Aucune écriture S
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

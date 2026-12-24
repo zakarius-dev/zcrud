@@ -116,7 +116,7 @@ Widget build(BuildContext context) {
     keyboardType: _isInteger
         ? const TextInputType.numberWithOptions(signed: true)
         : const TextInputType.numberWithOptions(signed: true, decimal: true),
-    inputFormatters: _formatters,
+    inputFormatters: _formatters(context),
     style: ZcrudTheme.of(context).inputTextStyle,
     autovalidateMode: autovalidateMode,
     validator: validator,
@@ -154,7 +154,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

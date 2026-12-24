@@ -56,8 +56,8 @@
       
   <div>
     <ol class="annotation-list">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/protected-constant.html">protected</a></li>
-        <li>@<a href="https://api.flutter.dev/flutter/meta/mustCallSuper-constant.html">mustCallSuper</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/protected-constant.html">protected</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/mustCallSuper-constant.html">mustCallSuper</a></li>
     </ol>
   </div>
 <span class="returntype">void</span>
@@ -79,6 +79,8 @@ calls <a href="https://api.flutter.dev/flutter/widgets/State/build.html">build</
 this method because they need to do some expensive work (e.g., network
 fetches) when their dependencies change, and that work would be too
 expensive to do for every build.</p>
+<p>Implementations of this method should start with a call to the inherited
+method, as in <code>super.didChangeDependencies</code>.</p>
 </section>
 
 
@@ -115,7 +117,7 @@ void didChangeDependencies() {}</code></pre>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

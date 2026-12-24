@@ -61,11 +61,9 @@
 <section class="desc markdown">
   <p>Sélection de <strong>suppression logique</strong> d'une requête de lecture (listing
 corbeille). Valeurs en <strong>camelCase</strong> (canonique §5).</p>
-<p>Étend <code>ZDataRequest</code> de façon <strong>additive</strong> : le défaut <a href="../zcrud_core/ZDeletedScope.html">aliveOnly</a> reproduit
-le comportement historique (exclusion des soft-deleted, invariant AD-9) —
-aucun appelant existant n'est affecté. La sémantique exacte de « supprimé »
-(drapeau <code>is_deleted</code> hors-entité <code>ZSyncMeta</code>, éventuelle clé préexistante
-côté hôte) est tranchée par l'<strong>adaptateur</strong> backend : ce membre reste
+<p>Le défaut <a href="../zcrud_core/ZDeletedScope.html">aliveOnly</a> exclut les soft-deleted (invariant AD-9). La
+sémantique exacte de « supprimé » (drapeau <code>is_deleted</code> hors-entité
+<code>ZSyncMeta</code>, éventuelle clé préexistante côté hôte) est tranchée par l'<strong>adaptateur</strong> backend : ce membre reste
 backend-agnostique (invariant AD-5).</p>
 </section>
 
@@ -105,8 +103,7 @@ backend-agnostique (invariant AD-5).</p>
 
 </dt>
 <dd>
-  <p>Seuls les documents <strong>vivants</strong> (non soft-deleted) — défaut, comportement
-historique inchangé.</p>
+  <p>Seuls les documents <strong>vivants</strong> (non soft-deleted) — défaut.</p>
   
 
 </dd>
@@ -298,7 +295,7 @@ historique inchangé.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

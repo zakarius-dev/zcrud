@@ -63,6 +63,14 @@
       
 <section class="desc markdown">
   <p>Navigation de sous-dossiers (données + labels + bornes, tout injecté).</p>
+<p><strong><code>subfolders</code> vide ⇒ AUCUNE navigation n'est montée</strong>, sous aucun
+<a href="../../zcrud_study/ZStudyFolderDetail/subfolderNavPlacement.html">subfolderNavPlacement</a> et à aucune largeur : ni barre latérale, ni surface
+étroite, ni bande hissée, ni hauteur réservée dans l'app-bar. Le corps
+occupe alors toute la largeur (et toute la hauteur) de sa zone, exactement
+comme si cette page n'avait pas de navigation de fratrie.</p>
+<p>La borne est <code>subfolders</code>, et rien d'autre — voir
+<a href="../../zcrud_study/zSubfolderNavHasDestinations.html">zSubfolderNavHasDestinations</a>, y compris pour ce que devient
+<code>ZSubfolderNavSpec.addAction</code> dans ce cas.</p>
 </section>
 
       
@@ -97,7 +105,7 @@
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

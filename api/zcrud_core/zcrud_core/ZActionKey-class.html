@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the ZActionKey class from the zcrud_core library, for the Dart programming language.">
+  <title>ZActionKey class - zcrud_core library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_core</a></li>
+    <li><a href="../zcrud_core/">zcrud_core.dart</a></li>
+    <li class="self-crumb">ZActionKey class</li>
+  </ol>
+  <div class="self-name">ZActionKey</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_core&#47;zcrud_core-library-sidebar.html"
+    data-below-sidebar="zcrud_core&#47;ZActionKey-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">ZActionKey</span> class 
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>Clé d'action <strong>ouverte</strong> soumise à autorisation.</p>
+<p>Le vocabulaire des actions n'est pas clos par <a href="../zcrud_core/ZCrudAction.html">ZCrudAction</a> : une
+application peut gouverner des gestes qui lui sont propres (générations
+assistées, workflows métier…) avec la même matrice de droits que les verbes
+canoniques. Une <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a> transporte ce droit sous forme de <strong>clé
+opaque</strong> : le socle la véhicule de la déclaration au point de décision
+<strong>sans l'interpréter</strong> — il ne sait pas ce que la clé signifie, et n'a pas
+à le savoir.</p>
+<p>Deux familles de clés :</p>
+<ul>
+<li>les <strong>clés canoniques</strong> — une par valeur de <a href="../zcrud_core/ZCrudAction.html">ZCrudAction</a>, de même nom
+camelCase (<a href="../zcrud_core/ZActionKey/view-constant.html">view</a>…<a href="../zcrud_core/ZActionKey/move-constant.html">move</a>). Elles sont décidées par le chemin typé
+existant (<a href="../zcrud_core/ZAcl/can.html">ZAcl.can</a>) : une ACL déjà écrite les gouverne à l'identique,
+qu'elles arrivent par l'enum ou par la clé.</li>
+<li>les <strong>clés libres</strong> — n'importe quelle autre chaîne, déclarée par
+l'application (<code>const ZActionKey('monGeste')</code>). Elles ne sont décidées
+que par une ACL qui a <strong>choisi</strong> de les comprendre (<a href="../zcrud_core/ZKeyedAcl-class.html">ZKeyedAcl</a>) ;
+partout ailleurs, elles sont <strong>refusées</strong> (fail-closed).</li>
+</ul>
+<p><strong>Sérialisation défensive</strong> : une clé est une chaîne — si elle voyage en
+persistance, une valeur inconnue à la relecture reste une <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a>
+valide (opaque) et sera simplement refusée par une ACL qui ne la connaît
+pas ; <a href="../zcrud_core/ZActionKey/asCrudAction.html">asCrudAction</a> retourne <code>null</code> plutôt que d'échouer.</p>
+</section>
+
+
+
+    
+  <section class="summary offset-anchor" id="constructors">
+    <h2>Constructors</h2>
+    <dl class="constructor-summary-list">
+        <dt id="ZActionKey.new" class="callable">
+          <span class="name"><a href="../zcrud_core/ZActionKey/ZActionKey.html">ZActionKey</a></span><span class="signature">(<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">key</span></span>)</span>
+        </dt>
+        <dd>
+          Construit une clé d'action à partir de sa chaîne opaque (<code>const</code>).
+            <div class="constructor-modifier features">const</div>
+        </dd>
+        <dt id="ZActionKey.of" class="callable">
+          <span class="name"><a href="../zcrud_core/ZActionKey/ZActionKey.of.html">ZActionKey.of</a></span><span class="signature">(<span class="parameter" id="of-param-action"><span class="type-annotation"><a href="../zcrud_core/ZCrudAction.html">ZCrudAction</a></span> <span class="parameter-name">action</span></span>)</span>
+        </dt>
+        <dd>
+          Clé canonique équivalente à <code>action</code> (même nom camelCase).
+        </dd>
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="asCrudAction" class="property">
+  <span class="name"><a href="../zcrud_core/ZActionKey/asCrudAction.html">asCrudAction</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_core/ZCrudAction.html">ZCrudAction</a>?</span>
+  
+
+</dt>
+<dd>
+  Valeur canonique équivalente, ou <code>null</code> si la clé est <strong>libre</strong> (ou
+inconnue — posture défensive AD-10 : jamais d'exception).
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="hashCode" class="property">
+  <span class="name"><a href="../zcrud_core/ZActionKey/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">override</span></div>
+
+</dd>
+
+        <dt id="key" class="property">
+  <span class="name"><a href="../zcrud_core/ZActionKey/key.html">key</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Chaîne opaque de l'action. Convention : <strong>camelCase</strong>, comme les valeurs
+canoniques.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toString" class="callable">
+  <span class="name"><a href="../zcrud_core/ZActionKey/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  A string representation of this object.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable">
+  <span class="name"><a href="../zcrud_core/ZActionKey/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The equality operator.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+    
+
+  <section class="summary offset-anchor" id="constants">
+    <h2>Constants</h2>
+    <dl class="properties">
+        <dt id="archive" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/archive-constant.html">archive</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « archiver » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.archive</a>).
+  
+
+</dd>
+
+        <dt id="clear" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/clear-constant.html">clear</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « vider / réinitialiser » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.clear</a>).
+  
+
+</dd>
+
+        <dt id="copy" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/copy-constant.html">copy</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « dupliquer » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.copy</a>).
+  
+
+</dd>
+
+        <dt id="create" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/create-constant.html">create</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « créer » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.create</a>).
+  
+
+</dd>
+
+        <dt id="delete" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/delete-constant.html">delete</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « supprimer » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.delete</a>).
+  
+
+</dd>
+
+        <dt id="history" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/history-constant.html">history</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « consulter l'historique » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.history</a>).
+  
+
+</dd>
+
+        <dt id="move" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/move-constant.html">move</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « déplacer » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.move</a>).
+  
+
+</dd>
+
+        <dt id="publish" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/publish-constant.html">publish</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « publier » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.publish</a>).
+  
+
+</dd>
+
+        <dt id="restore" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/restore-constant.html">restore</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « restaurer » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.restore</a>).
+  
+
+</dd>
+
+        <dt id="update" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/update-constant.html">update</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « modifier » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.update</a>).
+  
+
+</dd>
+
+        <dt id="validate" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/validate-constant.html">validate</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « valider » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.validate</a>).
+  
+
+</dd>
+
+        <dt id="view" class="constant">
+    <span class="name "><a href="../zcrud_core/ZActionKey/view-constant.html">view</a></span>
+  <span class="signature">&#8594; const <a href="../zcrud_core/ZActionKey-class.html">ZActionKey</a></span>
+  
+
+</dt>
+<dd>
+  Clé canonique « consulter / lister » (<a href="../zcrud_core/ZCrudAction.html">ZCrudAction.view</a>).
+  
+
+</dd>
+
+    </dl>
+  </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_core</a></li>
+    <li><a href="../zcrud_core/">zcrud_core</a></li>
+    <li class="self-crumb">ZActionKey class</li>
+</ol>
+
+    <h5>zcrud_core library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_core
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

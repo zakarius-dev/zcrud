@@ -68,6 +68,9 @@ les retraits de fichiers en attente (<a href="../../zcrud_core/ZFormController/r
 puis incrémente <a href="../../zcrud_core/ZFormController/reseedRevision.html">reseedRevision</a> pour re-amorcer les widgets bufferisés
 <strong>hors focus</strong>. Une saisie en cours (champ focalisé) n'est pas écrasée : le
 re-amorçage est différé à la perte de focus par le widget.</p>
+<p>Les saisies affichées et pas encore écrites sont <strong>abandonnées</strong>, même
+pendant la frappe : chaque champ concerné remet son affichage sur la valeur
+restaurée (<code>ZPendingInput.discard</code>), puis leurs signaux sont oubliés.</p>
 </section>
 
 
@@ -76,12 +79,23 @@ re-amorçage est différé à la perte de focus par le widget.</p>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">void reset() {
   for (final entry in _slices.entries) {
+    &#47;&#47; Options, bornes et lecture seule dérivées suivent leurs sources.
+    if (ZDerivationChannels.isDerivedChannel(entry.key)) continue;
     entry.value.value = _baseline[entry.key];
   }
   _dirtyFields.clear();
   _touched.clear();
   _removedFiles.clear();
   if (_isDirty.value) _isDirty.value = false;
+  for (final (String name, _, ZPendingInput input) in _pendingInputsCopy()) {
+    final discard = input.discard;
+    if (discard != null) _guarded(discard, &#39;reset&#39;, name);
+  }
+  _pendingInputs.clear();
+  if (_pendingInputErrors.value.isNotEmpty) {
+    _pendingInputErrors.value = const &lt;String, String&gt;{};
+  }
+  _updatePendingInputs();
   _reveal.value = 0;
   _reseedRevision.value = _reseedRevision.value + 1;
 }</code></pre>
@@ -112,7 +126,7 @@ re-amorçage est différé à la perte de focus par le widget.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

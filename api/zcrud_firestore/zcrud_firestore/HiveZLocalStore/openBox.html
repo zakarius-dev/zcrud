@@ -65,6 +65,7 @@
 <li><span class="parameter" id="openBox-param-idFactory"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">idFactory</span>()?, </span></li>
 <li><span class="parameter" id="openBox-param-logger"><span class="type-annotation"><a href="../../zcrud_firestore/ZLocalStoreLog.html">ZLocalStoreLog</a>?</span> <span class="parameter-name">logger</span>, </span></li>
 <li><span class="parameter" id="openBox-param-clock"><span class="type-annotation">ZClock?</span> <span class="parameter-name">clock</span>, </span></li>
+<li><span class="parameter" id="openBox-param-scope"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">scope</span>, </span></li>
 </ol>})
 
       
@@ -90,8 +91,9 @@ la ferme).</p>
   String Function()? idFactory,
   ZLocalStoreLog? logger,
   ZClock? clock,
+  String? scope,
 }) async {
-  final box = await Hive.openBox&lt;dynamic&gt;(boxNameFor(kind));
+  final box = await Hive.openBox&lt;dynamic&gt;(boxNameFor(kind, scope: scope));
   return HiveZLocalStore&lt;T&gt;(
     box: box,
     kind: kind,
@@ -131,7 +133,7 @@ la ferme).</p>
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

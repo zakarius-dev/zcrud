@@ -59,6 +59,23 @@
 implicite. En particulier, <a href="../zcrud_document/ZDocumentViewerChrome/document.html">document</a> absent ne crée aucun sous-arbre de
 contenu. Les états <a href="../zcrud_document/ZDocumentViewerChrome/loading.html">loading</a>, <a href="../zcrud_document/ZDocumentViewerChrome/error.html">error</a> et <a href="../zcrud_document/ZDocumentViewerChrome/empty.html">empty</a> sont des widgets injectés
 par l'hôte ; leurs libellés restent donc dans la couche l10n de l'application.</p>
+<h2 id="geste--reconnatre-le-texte-">Geste « reconnaître le texte »</h2>
+<p>L'action n'est montée que si <a href="../zcrud_document/ZDocumentViewerChrome/ocrPort.html">ocrPort</a> est fourni <strong>et</strong> que son
+<code>isAvailable</code> vaut <code>true</code> au moment du <code>build</code>. Sans port — le cas par
+défaut — l'arbre produit est exactement celui d'une coque sans OCR : aucun
+bouton, aucune ligne d'action, aucun <code>Semantics</code> supplémentaire.</p>
+<p>Le résultat suit strictement le contrat de <a href="../zcrud_document/ZDocumentOcrPort-class.html">ZDocumentOcrPort</a> :</p>
+<ul>
+<li><code>Right(ZDocumentText)</code> — <a href="../zcrud_document/ZDocumentViewerChrome/onTextRecognized.html">onTextRecognized</a> reçoit le texte ;</li>
+<li><code>Left(ZFailure)</code> — <a href="../zcrud_document/ZDocumentViewerChrome/onTextRecognized.html">onTextRecognized</a> n'est <strong>pas</strong> appelé,
+<a href="../zcrud_document/ZDocumentViewerChrome/onTextRecognitionFailed.html">onTextRecognitionFailed</a> reçoit l'échec ; ce callback absent, l'échec
+est relayé à <code>FlutterError.onError</code> pour rester observable ;</li>
+<li>une exception levée par le port viole son contrat : elle est capturée,
+enveloppée en <code>ZDomainFailure</code> et routée comme un <code>Left</code>. La coque ne
+relaie jamais une levée à l'arbre de widgets (AD-10).</li>
+</ul>
+<p>Le slot <a href="../zcrud_document/ZDocumentViewerChrome/error.html">error</a> et <a href="../zcrud_document/ZDocumentViewerChrome/loadState.html">loadState</a> ne sont <strong>jamais</strong> modifiés par la coque :
+l'affichage d'un échec d'OCR reste une décision de l'hôte.</p>
 </section>
 
 
@@ -71,7 +88,7 @@ par l'hôte ; leurs libellés restent donc dans la couche l10n de l'application.
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
         <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
-        <li><a href="https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html">StatelessWidget</a></li>
+        <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
       <li>ZDocumentViewerChrome</li>
     </ul>
   </dd>
@@ -92,7 +109,7 @@ par l'hôte ; leurs libellés restent donc dans la couche l10n de l'application.
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZDocumentViewerChrome.new" class="callable">
-          <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/ZDocumentViewerChrome.html">ZDocumentViewerChrome</a></span><span class="signature">({<span class="parameter" id="param-document"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">document</span>, </span><span class="parameter" id="param-topBar"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">topBar</span>, </span><span class="parameter" id="param-bottomBar"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">bottomBar</span>, </span><span class="parameter" id="param-loadState"><span class="type-annotation"><a href="../zcrud_document/ZDocumentViewerLoadState.html">ZDocumentViewerLoadState</a></span> <span class="parameter-name">loadState</span> = <span class="default-value">ZDocumentViewerLoadState.content</span>, </span><span class="parameter" id="param-loading"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">loading</span>, </span><span class="parameter" id="param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">error</span>, </span><span class="parameter" id="param-empty"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">empty</span>, </span><span class="parameter" id="param-pageNavigation"><span class="type-annotation"><a href="../zcrud_document/ZDocumentPageNavigation-class.html">ZDocumentPageNavigation</a>?</span> <span class="parameter-name">pageNavigation</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/ZDocumentViewerChrome.html">ZDocumentViewerChrome</a></span><span class="signature">({<span class="parameter" id="param-document"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">document</span>, </span><span class="parameter" id="param-topBar"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">topBar</span>, </span><span class="parameter" id="param-bottomBar"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">bottomBar</span>, </span><span class="parameter" id="param-loadState"><span class="type-annotation"><a href="../zcrud_document/ZDocumentViewerLoadState.html">ZDocumentViewerLoadState</a></span> <span class="parameter-name">loadState</span> = <span class="default-value">ZDocumentViewerLoadState.content</span>, </span><span class="parameter" id="param-loading"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">loading</span>, </span><span class="parameter" id="param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">error</span>, </span><span class="parameter" id="param-empty"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">empty</span>, </span><span class="parameter" id="param-pageNavigation"><span class="type-annotation"><a href="../zcrud_document/ZDocumentPageNavigation-class.html">ZDocumentPageNavigation</a>?</span> <span class="parameter-name">pageNavigation</span>, </span><span class="parameter" id="param-documentId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">documentId</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="param-ocrPort"><span class="type-annotation"><a href="../zcrud_document/ZDocumentOcrPort-class.html">ZDocumentOcrPort</a>?</span> <span class="parameter-name">ocrPort</span>, </span><span class="parameter" id="param-onTextRecognized"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentText-class.html">ZDocumentText</a></span>&gt;</span>?</span> <span class="parameter-name">onTextRecognized</span>, </span><span class="parameter" id="param-onTextRecognitionFailed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFailure</span>&gt;</span>?</span> <span class="parameter-name">onTextRecognitionFailed</span>, </span><span class="parameter" id="param-recognizeTextIcon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a></span> <span class="parameter-name">recognizeTextIcon</span> = <span class="default-value">Icons.document_scanner_outlined</span>, </span><span class="parameter" id="param-recognizeTextLabelKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">recognizeTextLabelKey</span> = <span class="default-value">kZDocumentRecognizeTextLabelKey</span>, </span><span class="parameter" id="param-navigationBarMinHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">navigationBarMinHeight</span>, </span><span class="parameter" id="param-navigationIconSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">navigationIconSize</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Crée une coquille de viewer optionnelle.
@@ -126,6 +143,18 @@ par l'hôte ; leurs libellés restent donc dans la couche l10n de l'application.
 </dt>
 <dd>
   Contenu rendu par le moteur choisi par l'hôte.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="documentId" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/documentId.html">documentId</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Identifiant opaque du document, transmis tel quel au port d'OCR.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -202,6 +231,66 @@ par l'hôte ; leurs libellés restent donc dans la couche l10n de l'application.
 
 </dd>
 
+        <dt id="navigationBarMinHeight" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/navigationBarMinHeight.html">navigationBarMinHeight</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Hauteur <strong>minimale</strong> de la barre de navigation de pages.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="navigationIconSize" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/navigationIconSize.html">navigationIconSize</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Taille des glyphes des actions de navigation de pages.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="ocrPort" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/ocrPort.html">ocrPort</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_document/ZDocumentOcrPort-class.html">ZDocumentOcrPort</a>?</span>
+  
+
+</dt>
+<dd>
+  Port d'OCR fourni par l'hôte, ou <code>null</code> pour ne monter aucune action.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onTextRecognitionFailed" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/onTextRecognitionFailed.html">onTextRecognitionFailed</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFailure</span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Reçoit l'échec quand le port rend un <code>Left</code> — ou qu'il lève.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onTextRecognized" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/onTextRecognized.html">onTextRecognized</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentText-class.html">ZDocumentText</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Reçoit le texte uniquement quand le port rend un <code>Right</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="pageNavigation" class="property">
   <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/pageNavigation.html">pageNavigation</a></span>
   <span class="signature">&#8594; <a href="../zcrud_document/ZDocumentPageNavigation-class.html">ZDocumentPageNavigation</a>?</span>
@@ -210,6 +299,31 @@ par l'hôte ; leurs libellés restent donc dans la couche l10n de l'application.
 </dt>
 <dd>
   Navigation sans connaissance du moteur, ou <code>null</code> si absente.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="recognizeTextIcon" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/recognizeTextIcon.html">recognizeTextIcon</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a></span>
+  
+
+</dt>
+<dd>
+  Icône de l'action d'OCR, remplaçable par l'hôte.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="recognizeTextLabelKey" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/recognizeTextLabelKey.html">recognizeTextLabelKey</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Clé de libellé résolue par <code>ZcrudScope.labels</code> ; par défaut
+<a href="../zcrud_document/kZDocumentRecognizeTextLabelKey-constant.html">kZDocumentRecognizeTextLabelKey</a>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -223,6 +337,19 @@ par l'hôte ; leurs libellés restent donc dans la couche l10n de l'application.
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="source" class="property">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/source.html">source</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Référence source opaque, transmise telle quelle au port d'OCR ; le port
+seul sait la résoudre (chemin de stockage, URI, jeton…).
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -247,29 +374,29 @@ par l'hôte ; leurs libellés restent donc dans la couche l10n de l'application.
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
-        <dt id="build" class="callable">
-  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/build.html">build</a></span><span class="signature">(<wbr><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Describes the part of the user interface represented by this widget.
-  <div class="features"><span class="feature">override</span></div>
-
-</dd>
-
         <dt id="createElement" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/StatelessWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/StatelessElement-class.html">StatelessElement</a></span>
+  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/StatefulElement-class.html">StatefulElement</a></span>
   </span>
   
 
 </dt>
 <dd class="inherited">
-  Creates a <a href="https://api.flutter.dev/flutter/widgets/StatelessElement-class.html">StatelessElement</a> to manage this widget's location in the tree.
+  Creates a <a href="https://api.flutter.dev/flutter/widgets/StatefulElement-class.html">StatefulElement</a> to manage this widget's location in the tree.
   <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="createState" class="callable">
+  <span class="name"><a href="../zcrud_document/ZDocumentViewerChrome/createState.html">createState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentViewerChrome-class.html">ZDocumentViewerChrome</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Creates the mutable state for this widget at a given location in the tree.
+  <div class="features"><span class="feature">override</span></div>
 
 </dd>
 
@@ -429,7 +556,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_document
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

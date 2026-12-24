@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the headerSort property from the ZCrudScreen class, for the Dart programming language.">
+  <title>headerSort property - ZCrudScreen class - zcrud_screen library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_screen</a></li>
+    <li><a href="../../zcrud_screen/">zcrud_screen.dart</a></li>
+    <li><a href="../../zcrud_screen/ZCrudScreen-class.html">ZCrudScreen<span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></a></li>
+    <li class="self-crumb">headerSort property</li>
+  </ol>
+  <div class="self-name">headerSort</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_screen&#47;ZCrudScreen-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">headerSort</span> property 
+</h1></div>
+
+    
+      <section class="multi-line-signature">
+        
+        <a href="../../zcrud_screen/ZHeaderSortMode.html">ZHeaderSortMode</a>
+        <span class="name ">headerSort</span>
+        <div class="features"><span class="feature">final</span></div>
+
+      </section>
+      
+<section class="desc markdown">
+  <p>Où le <strong>tri au geste sur l'en-tête</strong> d'une colonne est offert (défaut
+<a href="../../zcrud_screen/ZHeaderSortMode.html">ZHeaderSortMode.auto</a>).</p>
+<p>Le tri d'en-tête est rendu par la grille de données
+(<code>ZListDataGridLayout</code>) : les rendus à tuiles n'ont pas d'en-tête et n'en
+offrent pas. Quand il est offert, l'écran transmet à la liste le tri
+<strong>demandé</strong> en cours, que la grille affiche, et reçoit chaque nouvelle
+demande par le chemin de <a href="../../zcrud_screen/ZCrudScreenActions/sortBy.html">ZCrudScreenActions.sortBy</a> :</p>
+<ul>
+<li>le tri demandé <strong>remplace</strong> le tri par défaut de <a href="../../zcrud_screen/ZCrudScreen/query.html">query</a> ;</li>
+<li>retirer toute demande (liste vide) rend le tri par défaut ;</li>
+<li>le tri suit l'onglet et la vue (vivants, corbeille) devenus actifs, là
+où l'en-tête y offre aussi le tri. Ailleurs le tri par défaut s'y
+applique : un onglet servi par la source ne reçoit pas un tri demandé
+sur un onglet ordonné en mémoire, qu'aucun geste n'y annulerait. Un tri
+demandé par <a href="../../zcrud_screen/ZCrudScreenActions/sortBy.html">ZCrudScreenActions.sortBy</a> suit, lui, partout ;</li>
+<li>un tri <strong>par défaut</strong> n'est pas une demande : il ordonne la liste sans
+que l'en-tête l'indique ;</li>
+<li>l'ordre peint, l'export et <a href="../../zcrud_screen/ZCrudScreenActions/entitiesInView.html">ZCrudScreenActions.entitiesInView</a> suivent
+le même ordre : la grille n'ordonne rien elle-même.</li>
+</ul>
+<p>Règle d'offre :</p>
+<ul>
+<li><a href="../../zcrud_screen/ZHeaderSortMode.html">ZHeaderSortMode.auto</a> — offert sur la voie <code>items</code>, et sur un listing
+de dépôt que le socle lit en entier puis ordonne lui-même
+(<code>ZListPaginationMode.inMemory</code>, <code>itemFilter</code>, <code>baseFilterGroups</code>) ;
+<strong>non</strong> offert sur un listing servi par la source, où chaque tri
+deviendrait une requête ordonnée par la source (index par colonne et
+par sens, éléments sans le champ écartés) ;</li>
+<li><a href="../../zcrud_screen/ZHeaderSortMode.html">ZHeaderSortMode.always</a> — offert partout ; l'application répond alors
+des index et des exclusions côté source ;</li>
+<li><a href="../../zcrud_screen/ZHeaderSortMode.html">ZHeaderSortMode.never</a> — jamais offert.</li>
+</ul>
+<p>Une colonne dont la cellule n'est pas la valeur à ordonner (un libellé
+composé, par exemple) se déclare triable sur un autre champ par
+<code>ZColumnOverride.sortField</code>, ou non triable par
+<code>ZColumnOverride.sortable</code>.</p>
+</section>
+
+      
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">final ZHeaderSortMode headerSort;</code></pre>
+</section>
+
+
+    
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_screen</a></li>
+    <li><a href="../../zcrud_screen/">zcrud_screen</a></li>
+    <li><a href="../../zcrud_screen/ZCrudScreen-class.html">ZCrudScreen<span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></a></li>
+    <li class="self-crumb">headerSort property</li>
+</ol>
+
+  <h5>ZCrudScreen class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_screen
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

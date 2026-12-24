@@ -62,12 +62,13 @@
       </section>
       
 <section class="desc markdown">
-  <p>Configuration GRANULAIRE par bouton de la toolbar (M20).</p>
-<p>RÉTRO-COMPAT : <code>null</code> (défaut) ⇒ comportement INCHANGÉ — préset
-<a href="../../zcrud_markdown/ZRichTextToolbarConfig/full-constant.html">ZRichTextToolbarConfig.full</a> pour la voie <code>controller</code>/plein-écran,
-<a href="../../zcrud_markdown/ZRichTextToolbarConfig/minimal-constant.html">ZRichTextToolbarConfig.minimal</a> pour le mode <code>inline</code>. Fournie ⇒ pilote
-chaque bouton (natif + custom LaTeX/table/image/vidéo). <code>showToolbar</code>
-(voie <code>controller</code>) reste prioritaire pour AFFICHER/MASQUER toute la barre.</p>
+  <p>Configuration GRANULAIRE de la barre d'outils (boutons + habillage).</p>
+<p><code>null</code> (défaut) ⇒ préset du MODE : <a href="../../zcrud_markdown/ZRichTextToolbarConfig/inline-constant.html">ZRichTextToolbarConfig.inline</a> pour le
+mode <code>inline</code>, <a href="../../zcrud_markdown/ZRichTextToolbarConfig/full-constant.html">ZRichTextToolbarConfig.full</a> pour la voie
+<code>controller</code>/plein-écran. Fournie ⇒ elle pilote chaque bouton (natif +
+custom formule/tableau/image/vidéo) ET l'habillage, et REMPLACE le préset
+du mode. <code>showToolbar</code> (voie <code>controller</code>) reste prioritaire pour
+AFFICHER/MASQUER toute la barre.</p>
 </section>
 
       
@@ -102,7 +103,7 @@ chaque bouton (natif + custom LaTeX/table/image/vidéo). <code>showToolbar</code
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

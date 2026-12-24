@@ -162,6 +162,14 @@ vrai, triés par date d'échéance croissante, après la ligne dues.
 Immuable, <code>==</code>/<code>hashCode</code> de valeur (sur <a href="../zcrud_study_kernel/ZExamTask/exam.html">exam</a> + <a href="../zcrud_study_kernel/ZExamTask/daysUntil.html">daysUntil</a>).
 </dd>
 
+          <dt id="ZExternalRef">
+  <span class="name "><a href="../zcrud_study_kernel/ZExternalRef-class.html">ZExternalRef</a></span> 
+
+</dt>
+<dd>
+  Référence vers un enregistrement d'un système tiers.
+</dd>
+
           <dt id="ZFlashcardTag">
   <span class="name "><a href="../zcrud_study_kernel/ZFlashcardTag-class.html">ZFlashcardTag</a></span> 
 
@@ -178,6 +186,30 @@ opaque).
 <dd>
   Ordre de contenu personnel d'un dossier — clé par <a href="../zcrud_study_kernel/ZFolderContentsOrder/folderId.html">folderId</a> (pas un
 <code>ZEntity</code>).
+</dd>
+
+          <dt id="ZInertStudyPrincipalResolver">
+  <span class="name "><a href="../zcrud_study_kernel/ZInertStudyPrincipalResolver-class.html">ZInertStudyPrincipalResolver</a></span> 
+
+</dt>
+<dd>
+  Résolveur de mandant ne résolvant rien.
+</dd>
+
+          <dt id="ZInertStudyStructureImportPort">
+  <span class="name "><a href="../zcrud_study_kernel/ZInertStudyStructureImportPort-class.html">ZInertStudyStructureImportPort</a></span> 
+
+</dt>
+<dd>
+  Port d'import n'important rien.
+</dd>
+
+          <dt id="ZInertStudyStructurePort">
+  <span class="name "><a href="../zcrud_study_kernel/ZInertStudyStructurePort-class.html">ZInertStudyStructurePort</a></span> 
+
+</dt>
+<dd>
+  Port de structure ne servant <strong>aucune</strong> entité.
 </dd>
 
           <dt id="ZSessionCandidate">
@@ -199,6 +231,110 @@ explique ce qui s'est passé (l'hôte s'en sert pour décider d'une
 notification).
 </dd>
 
+          <dt id="ZStudyBinding">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyBinding-class.html">ZStudyBinding</a></span> 
+
+</dt>
+<dd>
+  Rattachement daté d'une source à une cible.
+</dd>
+
+          <dt id="ZStudyCalendar">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyCalendar-class.html">ZStudyCalendar</a></span> 
+
+</dt>
+<dd>
+  Calendrier immuable.
+</dd>
+
+          <dt id="ZStudyClassification">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyClassification-class.html">ZStudyClassification</a></span> 
+
+</dt>
+<dd>
+  Classification immuable.
+</dd>
+
+          <dt id="ZStudyClassificationConstraint">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyClassificationConstraint-class.html">ZStudyClassificationConstraint</a></span> 
+
+</dt>
+<dd>
+  Contrainte de classification : un couple vocabulaire/valeur exigé.
+</dd>
+
+          <dt id="ZStudyCompetency">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyCompetency-class.html">ZStudyCompetency</a></span> 
+
+</dt>
+<dd>
+  Compétence immuable.
+</dd>
+
+          <dt id="ZStudyCompetencyFramework">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyCompetencyFramework-class.html">ZStudyCompetencyFramework</a></span> 
+
+</dt>
+<dd>
+  Cadre de compétences immuable.
+</dd>
+
+          <dt id="ZStudyCompetencyRelation">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyCompetencyRelation-class.html">ZStudyCompetencyRelation</a></span> 
+
+</dt>
+<dd>
+  Arête orientée entre deux compétences.
+</dd>
+
+          <dt id="ZStudyContainmentRule">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyContainmentRule-class.html">ZStudyContainmentRule</a></span> 
+
+</dt>
+<dd>
+  Règle de contenance entre deux types, <strong>de famille quelconque</strong>.
+</dd>
+
+          <dt id="ZStudyContext">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyContext-class.html">ZStudyContext</a></span> 
+
+</dt>
+<dd>
+  Position résolue et immuable dans la structure d'étude.
+</dd>
+
+          <dt id="ZStudyContextResolver">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyContextResolver-class.html">ZStudyContextResolver</a></span> 
+
+</dt>
+<dd>
+  Résout la position d'une offre dans la structure, sans effet de bord.
+</dd>
+
+          <dt id="ZStudyCourse">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyCourse-class.html">ZStudyCourse</a></span> 
+
+</dt>
+<dd>
+  Cours immuable du catalogue.
+</dd>
+
+          <dt id="ZStudyCurriculum">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyCurriculum-class.html">ZStudyCurriculum</a></span> 
+
+</dt>
+<dd>
+  Curriculum immuable.
+</dd>
+
+          <dt id="ZStudyDisplayRules">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyDisplayRules-class.html">ZStudyDisplayRules</a></span> 
+
+</dt>
+<dd>
+  Préférences d'affichage déclarées par l'ontologie.
+</dd>
+
           <dt id="ZStudyDocumentRef">
   <span class="name "><a href="../zcrud_study_kernel/ZStudyDocumentRef-class.html">ZStudyDocumentRef</a></span> 
 
@@ -207,6 +343,14 @@ notification).
   Référence neutre d'un document d'étude (implémentée côté satellite — par
 exemple une entité de document, un adaptateur d'hôte, ou tout autre
 porteur).
+</dd>
+
+          <dt id="ZStudyExplanation">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyExplanation-class.html">ZStudyExplanation</a></span> 
+
+</dt>
+<dd>
+  Explication immuable.
 </dd>
 
           <dt id="ZStudyFolder">
@@ -218,6 +362,22 @@ porteur).
 invariants au repository).
 </dd>
 
+          <dt id="ZStudyGroup">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyGroup-class.html">ZStudyGroup</a></span> 
+
+</dt>
+<dd>
+  Groupe immuable.
+</dd>
+
+          <dt id="ZStudyKindSpec">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span> 
+
+</dt>
+<dd>
+  Déclaration immuable d'un type de structure.
+</dd>
+
           <dt id="ZStudyNoteRef">
   <span class="name "><a href="../zcrud_study_kernel/ZStudyNoteRef-class.html">ZStudyNoteRef</a></span> 
 
@@ -225,6 +385,70 @@ invariants au repository).
 <dd>
   Référence neutre d'une note d'étude (implémentée côté satellite — par
 exemple une entité de note, un adaptateur d'hôte, ou tout autre porteur).
+</dd>
+
+          <dt id="ZStudyOffering">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyOffering-class.html">ZStudyOffering</a></span> 
+
+</dt>
+<dd>
+  Offre immuable.
+</dd>
+
+          <dt id="ZStudyOfferingAudience">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyOfferingAudience-class.html">ZStudyOfferingAudience</a></span> 
+
+</dt>
+<dd>
+  Audience immuable d'une offre.
+</dd>
+
+          <dt id="ZStudyOntology">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyOntology-class.html">ZStudyOntology</a></span> 
+
+</dt>
+<dd>
+  Description immuable d'un contexte pédagogique.
+</dd>
+
+          <dt id="ZStudyOntologyPresets">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyOntologyPresets-class.html">ZStudyOntologyPresets</a></span> 
+
+</dt>
+<dd>
+  Préréglages d'ontologie prêts à l'emploi.
+</dd>
+
+          <dt id="ZStudyOrganization">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyOrganization-class.html">ZStudyOrganization</a></span> 
+
+</dt>
+<dd>
+  Organisation immuable.
+</dd>
+
+          <dt id="ZStudyOrgUnit">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyOrgUnit-class.html">ZStudyOrgUnit</a></span> 
+
+</dt>
+<dd>
+  Unité d'organisation immuable.
+</dd>
+
+          <dt id="ZStudyParticipation">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyParticipation-class.html">ZStudyParticipation</a></span> 
+
+</dt>
+<dd>
+  Participation immuable.
+</dd>
+
+          <dt id="ZStudyPeriod">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyPeriod-class.html">ZStudyPeriod</a></span> 
+
+</dt>
+<dd>
+  Nœud immuable de l'arbre temporel.
 </dd>
 
           <dt id="ZStudyPodcast">
@@ -236,6 +460,54 @@ exemple une entité de note, un adaptateur d'hôte, ou tout autre porteur).
 top-level à identité propre (invariant AD-14).
 </dd>
 
+          <dt id="ZStudyPrincipal">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyPrincipal-class.html">ZStudyPrincipal</a></span> 
+
+</dt>
+<dd>
+  Mandant immuable.
+</dd>
+
+          <dt id="ZStudyPrincipalResolver">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyPrincipalResolver-class.html">ZStudyPrincipalResolver</a></span> 
+
+</dt>
+<dd>
+  Port de résolution d'un mandant à partir de son identifiant.
+</dd>
+
+          <dt id="ZStudyProgram">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyProgram-class.html">ZStudyProgram</a></span> 
+
+</dt>
+<dd>
+  Programme immuable.
+</dd>
+
+          <dt id="ZStudyProgramCourse">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyProgramCourse-class.html">ZStudyProgramCourse</a></span> 
+
+</dt>
+<dd>
+  Prescription immuable d'un cours par un programme.
+</dd>
+
+          <dt id="ZStudyRef">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyRef-class.html">ZStudyRef</a></span> 
+
+</dt>
+<dd>
+  Référence universelle vers un élément de structure d'étude.
+</dd>
+
+          <dt id="ZStudyRelation">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyRelation-class.html">ZStudyRelation</a></span> 
+
+</dt>
+<dd>
+  Arête datée et typée entre deux éléments de structure.
+</dd>
+
           <dt id="ZStudyRepository">
   <span class="name "><a href="../zcrud_study_kernel/ZStudyRepository-class.html">ZStudyRepository</a><span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></span> 
 
@@ -244,6 +516,30 @@ top-level à identité propre (invariant AD-14).
   Contrat abstrait (port) d'un dépôt d'agrégat d'étude <code>T</code>, offline-first
 et synchronisable, doté d'un hook de validation métier par override
 garanti d'être exécuté avant toute persistance.
+</dd>
+
+          <dt id="ZStudyRoleBinding">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyRoleBinding-class.html">ZStudyRoleBinding</a></span> 
+
+</dt>
+<dd>
+  Attribution de rôle immuable.
+</dd>
+
+          <dt id="ZStudyScopeFilter">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyScopeFilter-class.html">ZStudyScopeFilter</a></span> 
+
+</dt>
+<dd>
+  Filtre de portée immuable.
+</dd>
+
+          <dt id="ZStudySession">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudySession-class.html">ZStudySession</a></span> 
+
+</dt>
+<dd>
+  Séance immuable.
 </dd>
 
           <dt id="ZStudySessionConfig">
@@ -271,6 +567,14 @@ garanti d'être exécuté avant toute persistance.
 <a href="../zcrud_study_kernel/ZStudySessionConfig-class.html">ZStudySessionConfig</a>).
 </dd>
 
+          <dt id="ZStudyShareGrant">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyShareGrant-class.html">ZStudyShareGrant</a></span> 
+
+</dt>
+<dd>
+  Fait de partage immuable.
+</dd>
+
           <dt id="ZStudyStreak">
   <span class="name "><a href="../zcrud_study_kernel/ZStudyStreak-class.html">ZStudyStreak</a></span> 
 
@@ -278,6 +582,102 @@ garanti d'être exécuté avant toute persistance.
 <dd>
   Série d'assiduité (« flamme ») — compteur de jours civils consécutifs
 portant au moins une répétition notée.
+</dd>
+
+          <dt id="ZStudyStructureImport">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyStructureImport-class.html">ZStudyStructureImport</a></span> 
+
+</dt>
+<dd>
+  Demande d'import de structure, dans un format <strong>neutre</strong>.
+</dd>
+
+          <dt id="ZStudyStructureImportPort">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyStructureImportPort-class.html">ZStudyStructureImportPort</a></span> 
+
+</dt>
+<dd>
+  Port d'import d'une structure au format neutre.
+</dd>
+
+          <dt id="ZStudyStructureImportReport">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyStructureImportReport-class.html">ZStudyStructureImportReport</a></span> 
+
+</dt>
+<dd>
+  Compte rendu d'un import de structure.
+</dd>
+
+          <dt id="ZStudyStructurePort">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyStructurePort-class.html">ZStudyStructurePort</a></span> 
+
+</dt>
+<dd>
+  Composition des dépôts de structure exposés par un hôte.
+</dd>
+
+          <dt id="ZStudyStructureSnapshot">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyStructureSnapshot-class.html">ZStudyStructureSnapshot</a></span> 
+
+</dt>
+<dd>
+  Vue immuable de la structure, indexée par identifiant.
+</dd>
+
+          <dt id="ZStudySubject">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudySubject-class.html">ZStudySubject</a></span> 
+
+</dt>
+<dd>
+  Matière immuable.
+</dd>
+
+          <dt id="ZStudySubjectRef">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudySubjectRef-class.html">ZStudySubjectRef</a></span> 
+
+</dt>
+<dd>
+  Valeur immuable représentant une matière sans introduire son entité.
+</dd>
+
+          <dt id="ZStudyTopic">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyTopic-class.html">ZStudyTopic</a></span> 
+
+</dt>
+<dd>
+  Thème immuable.
+</dd>
+
+          <dt id="ZStudyTopicCompetency">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyTopicCompetency-class.html">ZStudyTopicCompetency</a></span> 
+
+</dt>
+<dd>
+  Liaison pondérée entre un thème et une compétence.
+</dd>
+
+          <dt id="ZStudyVocabulary">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyVocabulary-class.html">ZStudyVocabulary</a></span> 
+
+</dt>
+<dd>
+  Vocabulaire immuable : une clé et ses valeurs.
+</dd>
+
+          <dt id="ZStudyVocabularyValue">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyVocabularyValue-class.html">ZStudyVocabularyValue</a></span> 
+
+</dt>
+<dd>
+  Valeur d'un vocabulaire.
+</dd>
+
+          <dt id="ZStudyWorkspace">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyWorkspace-class.html">ZStudyWorkspace</a></span> 
+
+</dt>
+<dd>
+  Espace de travail immuable.
 </dd>
 
           <dt id="ZSuggestedTag">
@@ -355,6 +755,19 @@ booléen ne saurait pas dire <em>pourquoi</em> rien n'a bougé.
       </dl>
     </section>
 
+    <section class="summary offset-anchor" id="mixins">
+      <h2>Mixins</h2>
+      <dl>
+          <dt id="ZStudyArtifact">
+  <span class="name "><a href="../zcrud_study_kernel/ZStudyArtifact-mixin.html">ZStudyArtifact</a></span> 
+
+</dt>
+<dd>
+  Protocole de rattachement d'un artefact à la structure d'étude.
+</dd>
+
+      </dl>
+    </section>
 
 
     <section class="summary offset-anchor" id="extensions">
@@ -462,6 +875,272 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
 </dd>
 
+          <dt id="$ZStudyCalendarFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCalendarFieldSpecs-constant.html">$ZStudyCalendarFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCalendarPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCalendarPersistedKeys-constant.html">$ZStudyCalendarPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCalendar.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCalendarTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCalendarTimestampFields-constant.html">$ZStudyCalendarTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyClassificationFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyClassificationFieldSpecs-constant.html">$ZStudyClassificationFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyClassificationPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyClassificationPersistedKeys-constant.html">$ZStudyClassificationPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyClassification.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyClassificationTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyClassificationTimestampFields-constant.html">$ZStudyClassificationTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCompetencyFieldSpecs-constant.html">$ZStudyCompetencyFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyFrameworkFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCompetencyFrameworkFieldSpecs-constant.html">$ZStudyCompetencyFrameworkFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyFrameworkPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCompetencyFrameworkPersistedKeys-constant.html">$ZStudyCompetencyFrameworkPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCompetencyFramework.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyFrameworkTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCompetencyFrameworkTimestampFields-constant.html">$ZStudyCompetencyFrameworkTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCompetencyPersistedKeys-constant.html">$ZStudyCompetencyPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCompetency.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCompetencyTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCompetencyTimestampFields-constant.html">$ZStudyCompetencyTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyCourseFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCourseFieldSpecs-constant.html">$ZStudyCourseFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCoursePersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCoursePersistedKeys-constant.html">$ZStudyCoursePersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCourse.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCourseTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCourseTimestampFields-constant.html">$ZStudyCourseTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyCurriculumFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCurriculumFieldSpecs-constant.html">$ZStudyCurriculumFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyCurriculumPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCurriculumPersistedKeys-constant.html">$ZStudyCurriculumPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyCurriculum.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyCurriculumTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyCurriculumTimestampFields-constant.html">$ZStudyCurriculumTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyExplanationFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyExplanationFieldSpecs-constant.html">$ZStudyExplanationFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyExplanationPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyExplanationPersistedKeys-constant.html">$ZStudyExplanationPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyExplanation.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyExplanationTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyExplanationTimestampFields-constant.html">$ZStudyExplanationTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
           <dt id="$ZStudyFolderFieldSpecs" class="constant">
     <span class="name "><a href="../zcrud_study_kernel/$ZStudyFolderFieldSpecs-constant.html">$ZStudyFolderFieldSpecs</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
@@ -490,6 +1169,272 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
           <dt id="$ZStudyFolderTimestampFields" class="constant">
     <span class="name "><a href="../zcrud_study_kernel/$ZStudyFolderTimestampFields-constant.html">$ZStudyFolderTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyGroupFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyGroupFieldSpecs-constant.html">$ZStudyGroupFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyGroupPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyGroupPersistedKeys-constant.html">$ZStudyGroupPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyGroup.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyGroupTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyGroupTimestampFields-constant.html">$ZStudyGroupTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingAudienceFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOfferingAudienceFieldSpecs-constant.html">$ZStudyOfferingAudienceFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingAudiencePersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOfferingAudiencePersistedKeys-constant.html">$ZStudyOfferingAudiencePersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyOfferingAudience.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingAudienceTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOfferingAudienceTimestampFields-constant.html">$ZStudyOfferingAudienceTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOfferingFieldSpecs-constant.html">$ZStudyOfferingFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOfferingPersistedKeys-constant.html">$ZStudyOfferingPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyOffering.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyOfferingTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOfferingTimestampFields-constant.html">$ZStudyOfferingTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyOrganizationFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOrganizationFieldSpecs-constant.html">$ZStudyOrganizationFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyOrganizationPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOrganizationPersistedKeys-constant.html">$ZStudyOrganizationPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyOrganization.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyOrganizationTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOrganizationTimestampFields-constant.html">$ZStudyOrganizationTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyOrgUnitFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOrgUnitFieldSpecs-constant.html">$ZStudyOrgUnitFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyOrgUnitPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOrgUnitPersistedKeys-constant.html">$ZStudyOrgUnitPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyOrgUnit.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyOrgUnitTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyOrgUnitTimestampFields-constant.html">$ZStudyOrgUnitTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyParticipationFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyParticipationFieldSpecs-constant.html">$ZStudyParticipationFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyParticipationPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyParticipationPersistedKeys-constant.html">$ZStudyParticipationPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyParticipation.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyParticipationTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyParticipationTimestampFields-constant.html">$ZStudyParticipationTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyPeriodFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyPeriodFieldSpecs-constant.html">$ZStudyPeriodFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyPeriodPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyPeriodPersistedKeys-constant.html">$ZStudyPeriodPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyPeriod.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyPeriodTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyPeriodTimestampFields-constant.html">$ZStudyPeriodTimestampFields</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
   
 
@@ -538,6 +1483,158 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
 </dd>
 
+          <dt id="$ZStudyPrincipalFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyPrincipalFieldSpecs-constant.html">$ZStudyPrincipalFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyPrincipalPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyPrincipalPersistedKeys-constant.html">$ZStudyPrincipalPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyPrincipal.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyPrincipalTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyPrincipalTimestampFields-constant.html">$ZStudyPrincipalTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramCourseFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyProgramCourseFieldSpecs-constant.html">$ZStudyProgramCourseFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramCoursePersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyProgramCoursePersistedKeys-constant.html">$ZStudyProgramCoursePersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyProgramCourse.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramCourseTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyProgramCourseTimestampFields-constant.html">$ZStudyProgramCourseTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyProgramFieldSpecs-constant.html">$ZStudyProgramFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyProgramPersistedKeys-constant.html">$ZStudyProgramPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyProgram.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyProgramTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyProgramTimestampFields-constant.html">$ZStudyProgramTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyRoleBindingFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyRoleBindingFieldSpecs-constant.html">$ZStudyRoleBindingFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyRoleBindingPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyRoleBindingPersistedKeys-constant.html">$ZStudyRoleBindingPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyRoleBinding.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyRoleBindingTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyRoleBindingTimestampFields-constant.html">$ZStudyRoleBindingTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
           <dt id="$ZStudySessionConfigFieldSpecs" class="constant">
     <span class="name "><a href="../zcrud_study_kernel/$ZStudySessionConfigFieldSpecs-constant.html">$ZStudySessionConfigFieldSpecs</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
@@ -576,6 +1673,82 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
 </dd>
 
+          <dt id="$ZStudySessionFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudySessionFieldSpecs-constant.html">$ZStudySessionFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudySessionPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudySessionPersistedKeys-constant.html">$ZStudySessionPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudySession.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudySessionTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudySessionTimestampFields-constant.html">$ZStudySessionTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyShareGrantFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyShareGrantFieldSpecs-constant.html">$ZStudyShareGrantFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyShareGrantPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyShareGrantPersistedKeys-constant.html">$ZStudyShareGrantPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyShareGrant.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyShareGrantTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyShareGrantTimestampFields-constant.html">$ZStudyShareGrantTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
           <dt id="$ZStudyStreakFieldSpecs" class="constant">
     <span class="name "><a href="../zcrud_study_kernel/$ZStudyStreakFieldSpecs-constant.html">$ZStudyStreakFieldSpecs</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
@@ -604,6 +1777,120 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 
           <dt id="$ZStudyStreakTimestampFields" class="constant">
     <span class="name "><a href="../zcrud_study_kernel/$ZStudyStreakTimestampFields-constant.html">$ZStudyStreakTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudySubjectFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudySubjectFieldSpecs-constant.html">$ZStudySubjectFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudySubjectPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudySubjectPersistedKeys-constant.html">$ZStudySubjectPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudySubject.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudySubjectTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudySubjectTimestampFields-constant.html">$ZStudySubjectTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyTopicFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyTopicFieldSpecs-constant.html">$ZStudyTopicFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyTopicPersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyTopicPersistedKeys-constant.html">$ZStudyTopicPersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyTopic.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyTopicTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyTopicTimestampFields-constant.html">$ZStudyTopicTimestampFields</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés persistées à encoder en <code>Timestamp</code> Firestore natif (gap B14, AD-5).
+  
+
+</dd>
+
+          <dt id="$ZStudyWorkspaceFieldSpecs" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyWorkspaceFieldSpecs-constant.html">$ZStudyWorkspaceFieldSpecs</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFieldSpec</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Schéma déclaratif projeté depuis @ZcrudField.
+  
+
+</dd>
+
+          <dt id="$ZStudyWorkspacePersistedKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyWorkspacePersistedKeys-constant.html">$ZStudyWorkspacePersistedKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés que <code>ZStudyWorkspace.toMap()</code> PEUT produire — surensemble
+stable, champs nuls compris. Source unique pour une garde d'exhaustivité
+côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
+  
+
+</dd>
+
+          <dt id="$ZStudyWorkspaceTimestampFields" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/$ZStudyWorkspaceTimestampFields-constant.html">$ZStudyWorkspaceTimestampFields</a></span>
   <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
   
 
@@ -660,6 +1947,836 @@ côté hôte : un champ ajouté par un tag futur apparaît ici sans action.
 </dt>
 <dd>
   Clé persistée du canal hors-codegen <a href="../zcrud_study_kernel/ZFolderContentsOrder/sectionOrders.html">ZFolderContentsOrder.sectionOrders</a>.
+  
+
+</dd>
+
+          <dt id="kZStudyAccessComment" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyAccessComment-constant.html">kZStudyAccessComment</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Accès en lecture et commentaire.
+  
+
+</dd>
+
+          <dt id="kZStudyAccessKeys" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyAccessKeys-constant.html">kZStudyAccessKeys</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Clés d'accès que le noyau nomme, dans un ordre stable.
+  
+
+</dd>
+
+          <dt id="kZStudyAccessManage" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyAccessManage-constant.html">kZStudyAccessManage</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Accès permettant de repartager.
+  
+
+</dd>
+
+          <dt id="kZStudyAccessRead" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyAccessRead-constant.html">kZStudyAccessRead</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Accès en lecture.
+  
+
+</dd>
+
+          <dt id="kZStudyAccessWrite" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyAccessWrite-constant.html">kZStudyAccessWrite</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Accès en écriture.
+  
+
+</dd>
+
+          <dt id="kZStudyAcyclicCompetencyRelations" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyAcyclicCompetencyRelations-constant.html">kZStudyAcyclicCompetencyRelations</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Natures de relation dont le sous-graphe doit rester <strong>acyclique</strong>.
+  
+
+</dd>
+
+          <dt id="kZStudyCapabilityAcceptsParticipation" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCapabilityAcceptsParticipation-constant.html">kZStudyCapabilityAcceptsParticipation</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le type peut recevoir des participations (des personnes s'y rattachent).
+  
+
+</dd>
+
+          <dt id="kZStudyCapabilityCanBeOfferingAudience" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCapabilityCanBeOfferingAudience-constant.html">kZStudyCapabilityCanBeOfferingAudience</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le type peut être l'audience d'une offre.
+  
+
+</dd>
+
+          <dt id="kZStudyCapabilityCanBeScoped" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCapabilityCanBeScoped-constant.html">kZStudyCapabilityCanBeScoped</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le type peut servir de portée dans un filtre.
+  
+
+</dd>
+
+          <dt id="kZStudyCapabilityCanOwnResources" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCapabilityCanOwnResources-constant.html">kZStudyCapabilityCanOwnResources</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le type peut posséder des ressources (dossiers, notes, cartes…).
+  
+
+</dd>
+
+          <dt id="kZStudyCapabilityHierarchical" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCapabilityHierarchical-constant.html">kZStudyCapabilityHierarchical</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le type admet un parent de son propre registre (arbre de contenance).
+  
+
+</dd>
+
+          <dt id="kZStudyCompetencyRelationContains" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCompetencyRelationContains-constant.html">kZStudyCompetencyRelationContains</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  La compétence d'origine contient celle d'arrivée (décomposition).
+  
+
+</dd>
+
+          <dt id="kZStudyCompetencyRelationEquivalent" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCompetencyRelationEquivalent-constant.html">kZStudyCompetencyRelationEquivalent</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Les deux compétences se valent d'un cadre à l'autre.
+  
+
+</dd>
+
+          <dt id="kZStudyCompetencyRelationPrerequisite" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCompetencyRelationPrerequisite-constant.html">kZStudyCompetencyRelationPrerequisite</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  La compétence d'origine doit être acquise avant celle d'arrivée.
+  
+
+</dd>
+
+          <dt id="kZStudyCompetencyRelationRelated" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCompetencyRelationRelated-constant.html">kZStudyCompetencyRelationRelated</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Lien libre, sans ordre ni décomposition.
+  
+
+</dd>
+
+          <dt id="kZStudyCompetencyRelations" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyCompetencyRelations-constant.html">kZStudyCompetencyRelations</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Natures de relation que le noyau nomme, dans un ordre stable.
+  
+
+</dd>
+
+          <dt id="kZStudyFamilyCourse" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyFamilyCourse-constant.html">kZStudyFamilyCourse</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Famille des types de cours.
+  
+
+</dd>
+
+          <dt id="kZStudyFamilyGroup" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyFamilyGroup-constant.html">kZStudyFamilyGroup</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Famille des types de groupe.
+  
+
+</dd>
+
+          <dt id="kZStudyFamilyOrganization" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyFamilyOrganization-constant.html">kZStudyFamilyOrganization</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Famille des types d'organisation.
+  
+
+</dd>
+
+          <dt id="kZStudyFamilyOrgUnit" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyFamilyOrgUnit-constant.html">kZStudyFamilyOrgUnit</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Famille des types d'unité d'organisation.
+  
+
+</dd>
+
+          <dt id="kZStudyFamilyPeriod" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyFamilyPeriod-constant.html">kZStudyFamilyPeriod</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Famille des types de période.
+  
+
+</dd>
+
+          <dt id="kZStudyFamilyProgram" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyFamilyProgram-constant.html">kZStudyFamilyProgram</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Famille des types de programme.
+  
+
+</dd>
+
+          <dt id="kZStudyFamilyTopic" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyFamilyTopic-constant.html">kZStudyFamilyTopic</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Famille des types de thème.
+  
+
+</dd>
+
+          <dt id="kZStudyInheritanceDescendants" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyInheritanceDescendants-constant.html">kZStudyInheritanceDescendants</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  L'attribution vaut aussi pour les descendants de la portée.
+  
+
+</dd>
+
+          <dt id="kZStudyInheritanceExact" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyInheritanceExact-constant.html">kZStudyInheritanceExact</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  L'attribution ne vaut que pour la portée désignée.
+  
+
+</dd>
+
+          <dt id="kZStudyInheritanceNone" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyInheritanceNone-constant.html">kZStudyInheritanceNone</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  L'attribution ne vaut pour rien — désactivée sans être supprimée.
+  
+
+</dd>
+
+          <dt id="kZStudyInheritances" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyInheritances-constant.html">kZStudyInheritances</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Modes d'héritage que le noyau nomme, dans un ordre stable.
+  
+
+</dd>
+
+          <dt id="kZStudyOfferingStatusActive" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyOfferingStatusActive-constant.html">kZStudyOfferingStatusActive</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Offre en cours — valeur de repli d'une offre au statut absent.
+  
+
+</dd>
+
+          <dt id="kZStudyOfferingStatusArchived" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyOfferingStatusArchived-constant.html">kZStudyOfferingStatusArchived</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Offre archivée — soft-archive réversible, jamais une cascade.
+  
+
+</dd>
+
+          <dt id="kZStudyOfferingStatusCancelled" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyOfferingStatusCancelled-constant.html">kZStudyOfferingStatusCancelled</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Offre annulée avant son terme (distincte d'une offre archivée : elle n'a
+pas eu lieu).
+  
+
+</dd>
+
+          <dt id="kZStudyOfferingStatusCompleted" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyOfferingStatusCompleted-constant.html">kZStudyOfferingStatusCompleted</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Offre menée à son terme.
+  
+
+</dd>
+
+          <dt id="kZStudyOfferingStatusDraft" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyOfferingStatusDraft-constant.html">kZStudyOfferingStatusDraft</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Offre en préparation, pas encore datée ni ouverte.
+  
+
+</dd>
+
+          <dt id="kZStudyOfferingStatuses" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyOfferingStatuses-constant.html">kZStudyOfferingStatuses</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Statuts d'offre que le noyau nomme, dans un ordre stable.
+  
+
+</dd>
+
+          <dt id="kZStudyOfferingStatusScheduled" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyOfferingStatusScheduled-constant.html">kZStudyOfferingStatusScheduled</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Offre datée mais pas encore commencée.
+  
+
+</dd>
+
+          <dt id="kZStudyPropagationAncestors" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyPropagationAncestors-constant.html">kZStudyPropagationAncestors</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le rattachement vaut aussi pour les ancêtres de la cible.
+  
+
+</dd>
+
+          <dt id="kZStudyPropagationDescendants" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyPropagationDescendants-constant.html">kZStudyPropagationDescendants</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le rattachement vaut aussi pour les descendants de la cible.
+  
+
+</dd>
+
+          <dt id="kZStudyPropagationExact" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyPropagationExact-constant.html">kZStudyPropagationExact</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Propagation par défaut : le rattachement ne vaut que pour la cible exacte.
+  
+
+</dd>
+
+          <dt id="kZStudyPropagationMembers" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyPropagationMembers-constant.html">kZStudyPropagationMembers</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le rattachement vaut aussi pour les membres (participants) de la cible.
+  
+
+</dd>
+
+          <dt id="kZStudyPropagationNone" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyPropagationNone-constant.html">kZStudyPropagationNone</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le rattachement ne propage rien, pas même vers la cible exacte.
+  
+
+</dd>
+
+          <dt id="kZStudyPropagationOfferings" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyPropagationOfferings-constant.html">kZStudyPropagationOfferings</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Le rattachement vaut aussi pour les offres portées par la cible.
+  
+
+</dd>
+
+          <dt id="kZStudyPropagations" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyPropagations-constant.html">kZStudyPropagations</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Modes de propagation interprétés par le noyau, dans un ordre stable.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeCompetency" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeCompetency-constant.html">kZStudyRefTypeCompetency</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers une compétence.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeCompetencyFramework" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeCompetencyFramework-constant.html">kZStudyRefTypeCompetencyFramework</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un cadre de compétences.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeCourse" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeCourse-constant.html">kZStudyRefTypeCourse</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un cours.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeCurriculum" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeCurriculum-constant.html">kZStudyRefTypeCurriculum</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un référentiel de progression (curriculum).
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeExplanation" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeExplanation-constant.html">kZStudyRefTypeExplanation</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers une explication attachée à un dossier.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeFolder" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeFolder-constant.html">kZStudyRefTypeFolder</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un dossier d'organisation.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeGroup" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeGroup-constant.html">kZStudyRefTypeGroup</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un groupe.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeOffering" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeOffering-constant.html">kZStudyRefTypeOffering</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers une offre (concrétisation d'un cours).
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeOrganization" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeOrganization-constant.html">kZStudyRefTypeOrganization</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers une organisation.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeOrgUnit" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeOrgUnit-constant.html">kZStudyRefTypeOrgUnit</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers une unité d'organisation.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypePeriod" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypePeriod-constant.html">kZStudyRefTypePeriod</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers une période.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypePrincipal" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypePrincipal-constant.html">kZStudyRefTypePrincipal</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un mandant (personne, groupe de sécurité, service).
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeProgram" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeProgram-constant.html">kZStudyRefTypeProgram</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un programme.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeSubject" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeSubject-constant.html">kZStudyRefTypeSubject</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers une matière.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeTopic" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeTopic-constant.html">kZStudyRefTypeTopic</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un thème de programme.
+  
+
+</dd>
+
+          <dt id="kZStudyRefTypeWorkspace" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRefTypeWorkspace-constant.html">kZStudyRefTypeWorkspace</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Type de référence vers un espace de travail.
+  
+
+</dd>
+
+          <dt id="kZStudyRoleAssistant" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRoleAssistant-constant.html">kZStudyRoleAssistant</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Rôle de celui qui seconde la conduite du contenu.
+  
+
+</dd>
+
+          <dt id="kZStudyRoleCoordinator" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRoleCoordinator-constant.html">kZStudyRoleCoordinator</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Rôle d'encadrement administratif.
+  
+
+</dd>
+
+          <dt id="kZStudyRoleLearner" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRoleLearner-constant.html">kZStudyRoleLearner</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Rôle de celui qui suit le contenu.
+  
+
+</dd>
+
+          <dt id="kZStudyRoleObserver" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRoleObserver-constant.html">kZStudyRoleObserver</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Rôle de présence sans participation active.
+  
+
+</dd>
+
+          <dt id="kZStudyRoles" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRoles-constant.html">kZStudyRoles</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Rôles de participation que le noyau nomme, dans un ordre stable.
+  
+
+</dd>
+
+          <dt id="kZStudyRoleTeacher" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRoleTeacher-constant.html">kZStudyRoleTeacher</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Rôle de celui qui conduit le contenu.
+  
+
+</dd>
+
+          <dt id="kZStudyRoleTutor" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyRoleTutor-constant.html">kZStudyRoleTutor</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Rôle d'accompagnement individuel, hors conduite du contenu.
+  
+
+</dd>
+
+          <dt id="kZStudyScopableRefTypes" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyScopableRefTypes-constant.html">kZStudyScopableRefTypes</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Types de référence utilisables comme <strong>portée</strong> d'un filtre.
+  
+
+</dd>
+
+          <dt id="kZStudyStatusActive" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyStatusActive-constant.html">kZStudyStatusActive</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Statut de repli d'un enregistrement dont le statut est absent ou illisible.
+  
+
+</dd>
+
+          <dt id="kZStudyStatusArchived" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyStatusArchived-constant.html">kZStudyStatusArchived</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Enregistrement archivé — soft-archive réversible, jamais une suppression
+et jamais une cascade sur ce qui s'y rattache.
+  
+
+</dd>
+
+          <dt id="kZStudyStatusClosed" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyStatusClosed-constant.html">kZStudyStatusClosed</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Enregistrement clos : plus d'entrée, lecture toujours possible.
+  
+
+</dd>
+
+          <dt id="kZStudyStatusDraft" class="constant">
+    <span class="name "><a href="../zcrud_study_kernel/kZStudyStatusDraft-constant.html">kZStudyStatusDraft</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Enregistrement en préparation, non encore ouvert.
   
 
 </dd>
@@ -783,6 +2900,97 @@ empreintes opaques — aucun calcul de hash, aucune horloge.
 
 </dd>
 
+          <dt id="registerZStudyCalendar" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyCalendar.html">registerZStudyCalendar</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCalendar-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCalendar</code> (kind "study_calendar") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyClassification" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyClassification.html">registerZStudyClassification</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyClassification-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyClassification</code> (kind "study_classification") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyCompetency" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyCompetency.html">registerZStudyCompetency</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCompetency-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCompetency</code> (kind "study_competency") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyCompetencyFramework" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyCompetencyFramework.html">registerZStudyCompetencyFramework</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCompetencyFramework-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCompetencyFramework</code> (kind "study_competency_framework") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyCourse" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyCourse.html">registerZStudyCourse</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCourse-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCourse</code> (kind "study_course") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyCurriculum" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyCurriculum.html">registerZStudyCurriculum</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyCurriculum-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyCurriculum</code> (kind "study_curriculum") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyExplanation" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyExplanation.html">registerZStudyExplanation</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyExplanation-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyExplanation</code> (kind "study_explanation") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
           <dt id="registerZStudyFolder" class="callable">
   <span class="name"><a href="../zcrud_study_kernel/registerZStudyFolder.html">registerZStudyFolder</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyFolder-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
     <span class="returntype parameter">&#8594; void</span>
@@ -792,6 +3000,97 @@ empreintes opaques — aucun calcul de hash, aucune horloge.
 </dt>
 <dd>
   Enregistre <code>ZStudyFolder</code> (kind "study_folder") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyGroup" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyGroup.html">registerZStudyGroup</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyGroup-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyGroup</code> (kind "study_group") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyOffering" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyOffering.html">registerZStudyOffering</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyOffering-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyOffering</code> (kind "study_offering") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyOfferingAudience" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyOfferingAudience.html">registerZStudyOfferingAudience</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyOfferingAudience-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyOfferingAudience</code> (kind "study_offering_audience") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyOrganization" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyOrganization.html">registerZStudyOrganization</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyOrganization-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyOrganization</code> (kind "study_organization") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyOrgUnit" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyOrgUnit.html">registerZStudyOrgUnit</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyOrgUnit-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyOrgUnit</code> (kind "study_org_unit") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyParticipation" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyParticipation.html">registerZStudyParticipation</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyParticipation-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyParticipation</code> (kind "study_participation") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyPeriod" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyPeriod.html">registerZStudyPeriod</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyPeriod-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyPeriod</code> (kind "study_period") sur <code>registry</code> : (dé)sérialisation + schéma.
   
 
 </dd>
@@ -809,6 +3108,71 @@ empreintes opaques — aucun calcul de hash, aucune horloge.
 
 </dd>
 
+          <dt id="registerZStudyPrincipal" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyPrincipal.html">registerZStudyPrincipal</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyPrincipal-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyPrincipal</code> (kind "study_principal") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyProgram" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyProgram.html">registerZStudyProgram</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyProgram-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyProgram</code> (kind "study_program") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyProgramCourse" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyProgramCourse.html">registerZStudyProgramCourse</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyProgramCourse-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyProgramCourse</code> (kind "study_program_course") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyRoleBinding" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyRoleBinding.html">registerZStudyRoleBinding</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyRoleBinding-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyRoleBinding</code> (kind "study_role_binding") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudySession" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudySession.html">registerZStudySession</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudySession-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudySession</code> (kind "study_session") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
           <dt id="registerZStudySessionConfig" class="callable">
   <span class="name"><a href="../zcrud_study_kernel/registerZStudySessionConfig.html">registerZStudySessionConfig</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudySessionConfig-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
     <span class="returntype parameter">&#8594; void</span>
@@ -822,6 +3186,19 @@ empreintes opaques — aucun calcul de hash, aucune horloge.
 
 </dd>
 
+          <dt id="registerZStudyShareGrant" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyShareGrant.html">registerZStudyShareGrant</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyShareGrant-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyShareGrant</code> (kind "study_share_grant") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
           <dt id="registerZStudyStreak" class="callable">
   <span class="name"><a href="../zcrud_study_kernel/registerZStudyStreak.html">registerZStudyStreak</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyStreak-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
     <span class="returntype parameter">&#8594; void</span>
@@ -831,6 +3208,45 @@ empreintes opaques — aucun calcul de hash, aucune horloge.
 </dt>
 <dd>
   Enregistre <code>ZStudyStreak</code> (kind "study_streak") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudySubject" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudySubject.html">registerZStudySubject</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudySubject-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudySubject</code> (kind "study_subject") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyTopic" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyTopic.html">registerZStudyTopic</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyTopic-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyTopic</code> (kind "study_topic") sur <code>registry</code> : (dé)sérialisation + schéma.
+  
+
+</dd>
+
+          <dt id="registerZStudyWorkspace" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/registerZStudyWorkspace.html">registerZStudyWorkspace</a></span><span class="signature">(<wbr><span class="parameter" id="registerZStudyWorkspace-param-registry"><span class="type-annotation">ZcrudRegistry</span> <span class="parameter-name">registry</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Enregistre <code>ZStudyWorkspace</code> (kind "study_workspace") sur <code>registry</code> : (dé)sérialisation + schéma.
   
 
 </dd>
@@ -887,6 +3303,19 @@ empreintes opaques — aucun calcul de hash, aucune horloge.
 
 </dd>
 
+          <dt id="zArtifactIsVisibleFrom" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zArtifactIsVisibleFrom.html">zArtifactIsVisibleFrom</a></span><span class="signature">(<wbr><span class="parameter" id="zArtifactIsVisibleFrom-param-artifact"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyArtifact-mixin.html">ZStudyArtifact</a></span> <span class="parameter-name">artifact</span>, </span><span class="parameter" id="zArtifactIsVisibleFrom-param-context"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyContext-class.html">ZStudyContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="zArtifactIsVisibleFrom-param-snapshot"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyStructureSnapshot-class.html">ZStudyStructureSnapshot</a></span> <span class="parameter-name">snapshot</span> = <span class="default-value">ZStudyStructureSnapshot.empty</span>, </span><span class="parameter" id="zArtifactIsVisibleFrom-param-principalRef"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyRef-class.html">ZStudyRef</a>?</span> <span class="parameter-name">principalRef</span>, </span><span class="parameter" id="zArtifactIsVisibleFrom-param-at"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">at</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>true</code> si <code>artifact</code> est visible depuis <code>context</code>.
+  
+
+</dd>
+
           <dt id="zCivilDayNumber" class="callable">
   <span class="name"><a href="../zcrud_study_kernel/zCivilDayNumber.html">zCivilDayNumber</a></span><span class="signature">(<wbr><span class="parameter" id="zCivilDayNumber-param-year"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">year</span>, </span><span class="parameter" id="zCivilDayNumber-param-month"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">month</span>, </span><span class="parameter" id="zCivilDayNumber-param-day"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">day</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -897,6 +3326,33 @@ empreintes opaques — aucun calcul de hash, aucune horloge.
 <dd>
   Numéro de jour civil (jours depuis l'époque civile 1970-01-01) — pure
 arithmétique entière, algorithme <em>days_from_civil</em> de Howard Hinnant.
+  
+
+</dd>
+
+          <dt id="zDepthOf" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zDepthOf.html">zDepthOf</a></span><span class="signature">(<wbr><span class="parameter" id="zDepthOf-param-ancestorIds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">ancestorIds</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Profondeur d'un nœud à partir de sa chaîne d'ancêtres (racine = <code>0</code>).
+  
+
+</dd>
+
+          <dt id="zDetectCycle" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zDetectCycle.html">zDetectCycle</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zDetectCycle-param-edges"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">edges</span>, {</span><span class="parameter" id="zDetectCycle-param-fromIdOf"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">fromIdOf</span>(<span class="parameter" id="param-edge"><span class="type-annotation">T</span> <span class="parameter-name">edge</span></span>), </span><span class="parameter" id="zDetectCycle-param-toIdOf"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">toIdOf</span>(<span class="parameter" id="param-edge"><span class="type-annotation">T</span> <span class="parameter-name">edge</span></span>)</span>})
+    <span class="returntype parameter">&#8594; ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>Right(unit)</code> si le graphe décrit par <code>edges</code> est <strong>acyclique</strong>,
+<code>Left(ZDomainFailure)</code> au premier cycle rencontré.
   
 
 </dd>
@@ -924,6 +3380,19 @@ exécutions, appareils et <strong>plateforme web</strong>.
 </dt>
 <dd>
   Formate un triplet civil en <code>yyyy-MM-dd</code> (zéro-padding strict).
+  
+
+</dd>
+
+          <dt id="zHasCapability" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zHasCapability.html">zHasCapability</a></span><span class="signature">(<wbr><span class="parameter" id="zHasCapability-param-ontology"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyOntology-class.html">ZStudyOntology</a>?</span> <span class="parameter-name">ontology</span>, </span><span class="parameter" id="zHasCapability-param-kind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span>, </span><span class="parameter" id="zHasCapability-param-capability"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">capability</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>true</code> si le type <code>kind</code> porte <code>capability</code> selon <code>ontology</code>.
   
 
 </dd>
@@ -956,6 +3425,19 @@ flamme) ? Voir <code>_gradedModes</code> pour la règle et son périmètre.
 
 </dd>
 
+          <dt id="zIsVisibleFrom" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zIsVisibleFrom.html">zIsVisibleFrom</a></span><span class="signature">(<wbr><span class="parameter" id="zIsVisibleFrom-param-binding"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyBinding-class.html">ZStudyBinding</a></span> <span class="parameter-name">binding</span>, </span><span class="parameter" id="zIsVisibleFrom-param-context"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyContext-class.html">ZStudyContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="zIsVisibleFrom-param-snapshot"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyStructureSnapshot-class.html">ZStudyStructureSnapshot</a></span> <span class="parameter-name">snapshot</span> = <span class="default-value">ZStudyStructureSnapshot.empty</span>, </span><span class="parameter" id="zIsVisibleFrom-param-principalRef"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyRef-class.html">ZStudyRef</a>?</span> <span class="parameter-name">principalRef</span>, </span><span class="parameter" id="zIsVisibleFrom-param-at"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">at</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>true</code> si <code>binding</code> atteint <code>context</code>, propagation <strong>calculée</strong>.
+  
+
+</dd>
+
           <dt id="zLocalCivilDay" class="callable">
   <span class="name"><a href="../zcrud_study_kernel/zLocalCivilDay.html">zLocalCivilDay</a></span><span class="signature">(<wbr><span class="parameter" id="zLocalCivilDay-param-at"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a></span> <span class="parameter-name">at</span></span>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -966,6 +3448,19 @@ flamme) ? Voir <code>_gradedModes</code> pour la règle et son périmètre.
 <dd>
   Jour civil local de <code>at</code>, au format ISO-8601 <code>yyyy-MM-dd</code> (défaut de
 <a href="../zcrud_study_kernel/ZCivilDayOf.html">ZCivilDayOf</a>).
+  
+
+</dd>
+
+          <dt id="zMatchesScopeFilter" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zMatchesScopeFilter.html">zMatchesScopeFilter</a></span><span class="signature">(<wbr><span class="parameter" id="zMatchesScopeFilter-param-artifact"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyArtifact-mixin.html">ZStudyArtifact</a></span> <span class="parameter-name">artifact</span>, </span><span class="parameter" id="zMatchesScopeFilter-param-filter"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyScopeFilter-class.html">ZStudyScopeFilter</a></span> <span class="parameter-name">filter</span>, {</span><span class="parameter" id="zMatchesScopeFilter-param-snapshot"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyStructureSnapshot-class.html">ZStudyStructureSnapshot</a></span> <span class="parameter-name">snapshot</span> = <span class="default-value">ZStudyStructureSnapshot.empty</span>, </span><span class="parameter" id="zMatchesScopeFilter-param-at"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">at</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>true</code> si <code>artifact</code> satisfait <code>filter</code>.
   
 
 </dd>
@@ -984,6 +3479,19 @@ illisible (jamais de <code>throw</code> — invariant AD-10).
 
 </dd>
 
+          <dt id="zRecomputeAncestorIds" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zRecomputeAncestorIds.html">zRecomputeAncestorIds</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zRecomputeAncestorIds-param-nodes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">nodes</span>, {</span><span class="parameter" id="zRecomputeAncestorIds-param-idOf"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">idOf</span>(<span class="parameter" id="param-node"><span class="type-annotation">T</span> <span class="parameter-name">node</span></span>), </span><span class="parameter" id="zRecomputeAncestorIds-param-parentIdOf"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">parentIdOf</span>(<span class="parameter" id="param-node"><span class="type-annotation">T</span> <span class="parameter-name">node</span></span>)</span>})
+    <span class="returntype parameter">&#8594; ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>&gt;</span></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Recalcule la chaîne d'ancêtres de chaque nœud, racine d'abord.
+  
+
+</dd>
+
           <dt id="zSectionKey" class="callable">
   <span class="name"><a href="../zcrud_study_kernel/zSectionKey.html">zSectionKey</a></span><span class="signature">(<wbr>{<span class="parameter" id="zSectionKey-param-contentType"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">contentType</span>, </span><span class="parameter" id="zSectionKey-param-subfolderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">subfolderId</span></span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -993,6 +3501,265 @@ illisible (jamais de <code>throw</code> — invariant AD-10).
 </dt>
 <dd>
   Compose la clé canonique de la section <code>(contentType, subfolderId)</code>.
+  
+
+</dd>
+
+          <dt id="zStringListEquals" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStringListEquals.html">zStringListEquals</a></span><span class="signature">(<wbr><span class="parameter" id="zStringListEquals-param-a"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">a</span>, </span><span class="parameter" id="zStringListEquals-param-b"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">b</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Égalité élément par élément de deux listes de chaînes (ordre significatif).
+  
+
+</dd>
+
+          <dt id="zStringSetEquals" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStringSetEquals.html">zStringSetEquals</a></span><span class="signature">(<wbr><span class="parameter" id="zStringSetEquals-param-a"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">a</span>, </span><span class="parameter" id="zStringSetEquals-param-b"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">b</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Égalité de deux ensembles de chaînes (ordre non significatif).
+  
+
+</dd>
+
+          <dt id="zStringSetHash" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStringSetHash.html">zStringSetHash</a></span><span class="signature">(<wbr><span class="parameter" id="zStringSetHash-param-values"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">values</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Hachage stable d'un ensemble de chaînes (indépendant de l'ordre
+d'itération).
+  
+
+</dd>
+
+          <dt id="zStudyAsJsonMap" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyAsJsonMap.html">zStudyAsJsonMap</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyAsJsonMap-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une map d'objets <code>Map</code> en <code>Map&lt;String, dynamic&gt;</code>, ou <code>null</code>.
+  
+
+</dd>
+
+          <dt id="zStudyDecodeBindings" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeBindings.html">zStudyDecodeBindings</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeBindings-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyBinding-class.html">ZStudyBinding</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une liste de rattachements (repli <code>const []</code>, éléments illisibles
+ignorés).
+  
+
+</dd>
+
+          <dt id="zStudyDecodeClassificationConstraints" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeClassificationConstraints.html">zStudyDecodeClassificationConstraints</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeClassificationConstraints-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyClassificationConstraint-class.html">ZStudyClassificationConstraint</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une liste de contraintes (repli <code>const []</code>).
+  
+
+</dd>
+
+          <dt id="zStudyDecodeCompetencyRelations" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeCompetencyRelations.html">zStudyDecodeCompetencyRelations</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeCompetencyRelations-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyCompetencyRelation-class.html">ZStudyCompetencyRelation</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une liste de relations de compétences (repli <code>const []</code>, éléments
+illisibles ignorés).
+  
+
+</dd>
+
+          <dt id="zStudyDecodeExternalRefs" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeExternalRefs.html">zStudyDecodeExternalRefs</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeExternalRefs-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZExternalRef-class.html">ZExternalRef</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une liste de références externes (repli <code>const []</code>, éléments
+illisibles ignorés).
+  
+
+</dd>
+
+          <dt id="zStudyDecodeList" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeList.html">zStudyDecodeList</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeList-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="zStudyDecodeList-param-decode"><span class="type-annotation">T</span> <span class="parameter-name">decode</span>(<span class="parameter" id="param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>)</span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une liste d'objets depuis une valeur persistée quelconque.
+  
+
+</dd>
+
+          <dt id="zStudyDecodeRefs" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeRefs.html">zStudyDecodeRefs</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeRefs-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyRef-class.html">ZStudyRef</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une liste de références (repli <code>const []</code>, éléments illisibles
+ignorés).
+  
+
+</dd>
+
+          <dt id="zStudyDecodeRelations" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeRelations.html">zStudyDecodeRelations</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeRelations-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyRelation-class.html">ZStudyRelation</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une liste de relations (repli <code>const []</code>, éléments illisibles
+ignorés).
+  
+
+</dd>
+
+          <dt id="zStudyDecodeStringSet" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeStringSet.html">zStudyDecodeStringSet</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeStringSet-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode un ensemble de chaînes (repli <code>const {}</code>), en préservant l'ordre
+d'apparition pour la stabilité du round-trip.
+  
+
+</dd>
+
+          <dt id="zStudyDecodeTopicCompetencies" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyDecodeTopicCompetencies.html">zStudyDecodeTopicCompetencies</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyDecodeTopicCompetencies-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyTopicCompetency-class.html">ZStudyTopicCompetency</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Décode une liste de liaisons thème ↔ compétence (repli <code>const []</code>, éléments
+illisibles ignorés).
+  
+
+</dd>
+
+          <dt id="zStudyEncodeList" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyEncodeList.html">zStudyEncodeList</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zStudyEncodeList-param-items"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">items</span>, </span><span class="parameter" id="zStudyEncodeList-param-encode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">encode</span>(<span class="parameter" id="param-item"><span class="type-annotation">T</span> <span class="parameter-name">item</span></span>)</span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Encode une liste d'objets en liste de maps persistées.
+  
+
+</dd>
+
+          <dt id="zStudyListEquals" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyListEquals.html">zStudyListEquals</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="zStudyListEquals-param-a"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">a</span>, </span><span class="parameter" id="zStudyListEquals-param-b"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">b</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Égalité élément par élément de deux listes quelconques (ordre
+significatif), déléguant à l'<code>==</code> des éléments.
+  
+
+</dd>
+
+          <dt id="zStudyPrune" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zStudyPrune.html">zStudyPrune</a></span><span class="signature">(<wbr><span class="parameter" id="zStudyPrune-param-map"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">map</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Retire de <code>map</code> toutes les entrées de valeur <code>null</code> (règle d'émission :
+une valeur absente n'écrit aucune clé).
+  
+
+</dd>
+
+          <dt id="zValidateCompetencyGraph" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zValidateCompetencyGraph.html">zValidateCompetencyGraph</a></span><span class="signature">(<wbr><span class="parameter" id="zValidateCompetencyGraph-param-relations"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study_kernel/ZStudyCompetencyRelation-class.html">ZStudyCompetencyRelation</a></span>&gt;</span></span> <span class="parameter-name">relations</span>, {</span><span class="parameter" id="zValidateCompetencyGraph-param-acyclicKinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">acyclicKinds</span> = <span class="default-value">kZStudyAcyclicCompetencyRelations</span></span>})
+    <span class="returntype parameter">&#8594; ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>Right(unit)</code> si aucune nature à acyclicité obligatoire ne forme de cycle,
+<code>Left(ZDomainFailure)</code> au premier cycle rencontré.
+  
+
+</dd>
+
+          <dt id="zValidatePlacement" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zValidatePlacement.html">zValidatePlacement</a></span><span class="signature">(<wbr><span class="parameter" id="zValidatePlacement-param-ontology"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyOntology-class.html">ZStudyOntology</a>?</span> <span class="parameter-name">ontology</span>, </span><span class="parameter" id="zValidatePlacement-param-parentKindSpec"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a>?</span> <span class="parameter-name">parentKindSpec</span>, </span><span class="parameter" id="zValidatePlacement-param-child"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyKindSpec-class.html">ZStudyKindSpec</a></span> <span class="parameter-name">child</span>, {</span><span class="parameter" id="zValidatePlacement-param-depth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">depth</span></span>})
+    <span class="returntype parameter">&#8594; ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Valide le placement de <code>child</code> sous <code>parentKindSpec</code>.
+  
+
+</dd>
+
+          <dt id="zValidateVocabularyUse" class="callable">
+  <span class="name"><a href="../zcrud_study_kernel/zValidateVocabularyUse.html">zValidateVocabularyUse</a></span><span class="signature">(<wbr><span class="parameter" id="zValidateVocabularyUse-param-ontology"><span class="type-annotation"><a href="../zcrud_study_kernel/ZStudyOntology-class.html">ZStudyOntology</a>?</span> <span class="parameter-name">ontology</span>, </span><span class="parameter" id="zValidateVocabularyUse-param-kind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">kind</span>, </span><span class="parameter" id="zValidateVocabularyUse-param-vocabularyKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">vocabularyKey</span></span>)
+    <span class="returntype parameter">&#8594; ZResult<span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/dartz/0.10.1/dartz/Unit-class.html">Unit</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Valide qu'un type peut porter une classification du vocabulaire
+<code>vocabularyKey</code>.
   
 
 </dd>
@@ -1093,6 +3860,202 @@ kernel d'un paquet cryptographique.
   </dd>
 
           
+  <dt id="ZStudyCalendarExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyCalendarExtensionParser.html">ZStudyCalendarExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyClassificationExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyClassificationExtensionParser.html">ZStudyClassificationExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyCompetencyExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyCompetencyExtensionParser.html">ZStudyCompetencyExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyCompetencyFrameworkExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyCompetencyFrameworkExtensionParser.html">ZStudyCompetencyFrameworkExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyCourseExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyCourseExtensionParser.html">ZStudyCourseExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyCurriculumExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyCurriculumExtensionParser.html">ZStudyCurriculumExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyExplanationExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyExplanationExtensionParser.html">ZStudyExplanationExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyGroupExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyGroupExtensionParser.html">ZStudyGroupExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyOfferingAudienceExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyOfferingAudienceExtensionParser.html">ZStudyOfferingAudienceExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyOfferingExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyOfferingExtensionParser.html">ZStudyOfferingExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyOrganizationExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyOrganizationExtensionParser.html">ZStudyOrganizationExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyOrgUnitExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyOrgUnitExtensionParser.html">ZStudyOrgUnitExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyParticipationExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyParticipationExtensionParser.html">ZStudyParticipationExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyPeriodExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyPeriodExtensionParser.html">ZStudyPeriodExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
   <dt id="ZStudyPodcastExtensionParser" class="callable">
     <span class="name"><a href="../zcrud_study_kernel/ZStudyPodcastExtensionParser.html">ZStudyPodcastExtensionParser</a></span><span class="signature">
       <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
@@ -1103,6 +4066,147 @@ kernel d'un paquet cryptographique.
   <dd>
     Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>
 (invariant AD-4).
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyPrincipalExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyPrincipalExtensionParser.html">ZStudyPrincipalExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyProgramCourseExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyProgramCourseExtensionParser.html">ZStudyProgramCourseExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyProgramExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyProgramExtensionParser.html">ZStudyProgramExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyRoleBindingExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyRoleBindingExtensionParser.html">ZStudyRoleBindingExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudySessionExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudySessionExtensionParser.html">ZStudySessionExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyShareGrantExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyShareGrantExtensionParser.html">ZStudyShareGrantExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudySubjectExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudySubjectExtensionParser.html">ZStudySubjectExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyTopicExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyTopicExtensionParser.html">ZStudyTopicExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
+    
+
+  </dd>
+
+          
+  <dt id="ZStudyVocabularySpec" class="">
+  <span class="name"><a href="../zcrud_study_kernel/ZStudyVocabularySpec.html">ZStudyVocabularySpec</a></span>
+    = <a href="../zcrud_study_kernel/ZStudyVocabulary-class.html">ZStudyVocabulary</a>
+  </span>
+  
+
+</dt>
+<dd>
+  Nom que porte un vocabulaire lorsqu'il est <strong>déclaré dans une ontologie</strong>.
+  
+
+</dd>
+
+
+          
+  <dt id="ZStudyWorkspaceExtensionParser" class="callable">
+    <span class="name"><a href="../zcrud_study_kernel/ZStudyWorkspaceExtensionParser.html">ZStudyWorkspaceExtensionParser</a></span><span class="signature">
+      <span class="returntype parameter">= ZExtension? Function<span class="signature">(<span class="parameter" id="param-json"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span></span> <span class="parameter-name">json</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reconstruit une <code>ZExtension</code> concrète depuis sa map JSON, ou <code>null</code>.
     
 
   </dd>
@@ -1137,7 +4241,7 @@ kernel d'un paquet cryptographique.
 <footer>
   <span class="no-break">
     zcrud_study_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

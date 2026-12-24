@@ -105,10 +105,11 @@ like <a href="https://api.flutter.dev/flutter/dart-collection/HashSet-class.html
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 int get hashCode =&gt; Object.hash(
-      questionCount,
-      Object.hashAllUnordered(masteryLevels),
-      Object.hashAllUnordered(sources),
-    );</code></pre>
+  questionCount,
+  Object.hashAllUnordered(masteryLevels),
+  Object.hashAllUnordered(sources),
+  Object.hashAllUnordered(sourceIds),
+);</code></pre>
 </section>
 
   </section>
@@ -138,7 +139,7 @@ int get hashCode =&gt; Object.hash(
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

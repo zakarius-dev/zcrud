@@ -55,9 +55,11 @@
     <section class="multi-line-signature">
       
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-<span class="name ">textFor</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="textFor-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span></li>
-<li><span class="parameter" id="textFor-param-row"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">row</span></span></li>
-</ol>)
+<span class="name ">textFor</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="textFor-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span></li>
+<li><span class="parameter" id="textFor-param-row"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">row</span>, {</span></li>
+<li><span class="parameter" id="textFor-param-numberFormatter"><span class="type-annotation"><a href="../../zcrud_core/ZNumberDisplayFormatter-class.html">ZNumberDisplayFormatter</a>?</span> <span class="parameter-name">numberFormatter</span>, </span></li>
+<li><span class="parameter" id="textFor-param-localeTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">localeTag</span>, </span></li>
+</ol>})
 
       
 
@@ -65,6 +67,11 @@
     
 <section class="desc markdown">
   <p>Rend le montant <code>raw</code> de la ligne <code>row</code> avec <strong>sa</strong> devise.</p>
+<p><code>numberFormatter</code> met le montant en forme (groupement des milliers,
+séparateur décimal de la locale <code>localeTag</code>) ; <code>null</code> ⇒ montant brut,
+arrondi à <a href="../../zcrud_core/ZCurrencyFormat/decimalDigits.html">decimalDigits</a> s'il est déclaré. Le port suit la règle de
+repli commune (<code>zNumberDisplayTextOf</code>) : s'il s'abstient ou lève, le
+montant est rendu exactement comme sans port.</p>
 <p>Ne lève jamais (AD-10) : un montant <code>null</code> rend la chaîne vide (et non un
 code devise esseulé) ; un montant non numérique est rendu tel quel, avec
 sa devise.</p>
@@ -74,13 +81,25 @@ sa devise.</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">String textFor(Object? raw, Map&lt;String, Object?&gt; row) {
+  <pre class="language-dart"><code class="language-dart">String textFor(
+  Object? raw,
+  Map&lt;String, Object?&gt; row, {
+  ZNumberDisplayFormatter? numberFormatter,
+  String? localeTag,
+}) {
   if (raw == null) return &#39;&#39;;
   final digits = decimalDigits;
   final number = raw is num ? raw : num.tryParse(raw.toString());
+  &#47;&#47; Décimales déclarées : règle commune qui n&#39;en perd aucune, et dont le repli
+  &#47;&#47; est le montant arrondi, zéros de fin compris (`1500.50`, pas `1500.5`).
   final amount = (number != null &amp;&amp; digits != null)
-      ? number.toStringAsFixed(digits)
-      : raw.toString();
+      ? zFixedNumberDisplayTextOf(
+          numberFormatter,
+          number,
+          fractionDigits: digits,
+          localeTag: localeTag,
+        )
+      : zNumberDisplayTextOf(numberFormatter, raw, localeTag: localeTag);
   final code = codeFor(row);
   return placement == ZCurrencyPlacement.prefix
       ? &#39;$code$separator$amount&#39;
@@ -113,7 +132,7 @@ sa devise.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

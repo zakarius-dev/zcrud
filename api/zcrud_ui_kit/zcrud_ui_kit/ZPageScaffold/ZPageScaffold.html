@@ -57,6 +57,7 @@
       <span class="name ">ZPageScaffold</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">title</span>, </span></li>
 <li><span class="parameter" id="param-subtitle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">subtitle</span>, </span></li>
 <li><span class="parameter" id="param-gradientKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">gradientKey</span>, </span></li>
+<li><span class="parameter" id="param-signatureKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">signatureKey</span>, </span></li>
 <li><span class="parameter" id="param-leading"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">leading</span>, </span></li>
 <li><span class="parameter" id="param-actions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_ui_kit/ZAppBarAction-class.html">ZAppBarAction</a></span>&gt;</span></span> <span class="parameter-name">actions</span> = <span class="default-value">const &lt;ZAppBarAction&gt;[]</span>, </span></li>
 <li><span class="parameter" id="param-search"><span class="type-annotation"><a href="../../zcrud_ui_kit/ZAppBarSearchConfig-class.html">ZAppBarSearchConfig</a>?</span> <span class="parameter-name">search</span>, </span></li>
@@ -66,10 +67,10 @@
 <li><span class="parameter" id="param-aboveTabBarHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">aboveTabBarHeight</span>, </span></li>
 <li><span class="parameter" id="param-aboveTabViews"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">aboveTabViews</span>, </span></li>
 <li><span class="parameter" id="param-mode"><span class="type-annotation"><a href="../../zcrud_ui_kit/ZPageAppBarMode.html">ZPageAppBarMode</a></span> <span class="parameter-name">mode</span> = <span class="default-value">ZPageAppBarMode.fixed</span>, </span></li>
-<li><span class="parameter" id="param-tabController"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/TabController-class.html">TabController</a>?</span> <span class="parameter-name">tabController</span>, </span></li>
-<li><span class="parameter" id="param-tabAlignment"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/TabAlignment.html">TabAlignment</a>?</span> <span class="parameter-name">tabAlignment</span>, </span></li>
+<li><span class="parameter" id="param-tabController"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/TabController-class.html">TabController</a>?</span> <span class="parameter-name">tabController</span>, </span></li>
+<li><span class="parameter" id="param-tabAlignment"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/TabAlignment.html">TabAlignment</a>?</span> <span class="parameter-name">tabAlignment</span>, </span></li>
 <li><span class="parameter" id="param-floatingActionButton"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">floatingActionButton</span>, </span></li>
-<li><span class="parameter" id="param-floatingActionButtonLocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/material/FloatingActionButtonLocation-class.html">FloatingActionButtonLocation</a>?</span> <span class="parameter-name">floatingActionButtonLocation</span>, </span></li>
+<li><span class="parameter" id="param-floatingActionButtonLocation"><span class="type-annotation"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/FloatingActionButtonLocation-class.html">FloatingActionButtonLocation</a>?</span> <span class="parameter-name">floatingActionButtonLocation</span>, </span></li>
 <li><span class="parameter" id="param-persistentFooterButtons"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>&gt;</span>?</span> <span class="parameter-name">persistentFooterButtons</span>, </span></li>
 <li><span class="parameter" id="param-drawer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">drawer</span>, </span></li>
 <li><span class="parameter" id="param-endDrawer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">endDrawer</span>, </span></li>
@@ -103,6 +104,7 @@ conservent les défauts de <code>Scaffold</code> (cf. doc de classe).</p>
   required this.title,
   this.subtitle,
   this.gradientKey,
+  this.signatureKey,
   this.leading,
   this.actions = const &lt;ZAppBarAction&gt;[],
   this.search,
@@ -161,7 +163,7 @@ conservent les défauts de <code>Scaffold</code> (cf. doc de classe).</p>
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

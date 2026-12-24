@@ -59,7 +59,7 @@
   <section id="getter">
     <section class="multi-line-signature">
       
-      <span class="returntype"><a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_core/ZListViewState-class.html">ZListViewState</a></span>&gt;</span></span>
+      <span class="returntype"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_core/ZListViewState-class.html">ZListViewState</a></span>&gt;</span></span>
       get
       <span class="name ">state</span>
       
@@ -67,7 +67,13 @@
     </section>
     
 <section class="desc markdown">
-  <p>Tranche réactive de l'état de vue (unique surface observée par l'UI).</p>
+  <p>Tranche réactive de l'état de vue (surface de données observée par l'UI).</p>
+<p><code>ZListLoading</code> n'y paraît que lorsque rien n'est affichable : au premier
+chargement, et quand une relecture suit une erreur (sans quoi un nouvel
+essai qui échoue de même ne montrerait rien). Partout ailleurs, l'état en
+place — lignes, liste vide, aucun résultat — y reste jusqu'à la réponse,
+puis est remplacé par elle ; une relecture qui échoue mène à <code>ZListError</code>.
+L'activité d'une relecture se lit sur <a href="../../zcrud_core/ZListController/refreshing.html">refreshing</a>.</p>
 </section>
 
     
@@ -103,7 +109,7 @@
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -73,16 +73,30 @@ tranches par requête sont libérées, la saisie est remise à zéro.</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">void attach({required String conversationId, List&lt;ZChatMessage&gt; messages = const &lt;ZChatMessage&gt;[]}) {
+  <pre class="language-dart"><code class="language-dart">void attach({
+  required String conversationId,
+  List&lt;ZChatMessage&gt; messages = const &lt;ZChatMessage&gt;[],
+}) {
+  &#47;&#47; La saisie de la conversation QUITTÉE est confiée au port AVANT toute
+  &#47;&#47; remise à zéro : lue après `_setComposer(const ZChatDraft())`, elle
+  &#47;&#47; serait déjà vide, et le changement de conversation effacerait le
+  &#47;&#47; brouillon au lieu de le conserver.
+  final String leaving = _conversationId;
+  final ZChatDraft outgoing = currentDraft;
   for (final ZChatRequestToken token in _tokens.values) {
     token.cancel();
   }
   _tokens.clear();
+  _adopted.clear();
   _states.clear();
   for (final ValueNotifier&lt;String&gt; n in _streamTexts.values) {
     n.dispose();
   }
   _streamTexts.clear();
+  for (final ValueNotifier&lt;List&lt;ZContentBlock&gt;&gt; n in _streamBlocks.values) {
+    n.dispose();
+  }
+  _streamBlocks.clear();
   for (final ValueNotifier&lt;ZChatStreamProgress&gt; n in _progress.values) {
     n.dispose();
   }
@@ -100,7 +114,16 @@ tranches par requête sont libérées, la saisie est remise à zéro.</p>
   &#47;&#47; (c&#39;est un signal de geste, pas un état de conversation).
   _editing.value = null;
   _preEditingDraft = null;
+  &#47;&#47; L&#39;agrégat appartient à SA conversation : gardé, il ferait apparaître
+  &#47;&#47; les propositions de la précédente sous le champ de la suivante.
+  _suggestions.value = const &lt;ZChatSuggestion&gt;[];
+  _draftRestored.value = false;
   _setComposer(const ZChatDraft());
+  &#47;&#47; Ni la sauvegarde ni la restitution ne retiennent le changement de
+  &#47;&#47; conversation : le fil s&#39;affiche tout de suite, le brouillon rejoint le
+  &#47;&#47; champ quand le port a répondu — et seulement s&#39;il est encore libre.
+  unawaited(_saveDraftFor(leaving, outgoing));
+  unawaited(restoreDraft());
   notifyListeners();
 }</code></pre>
 </section>
@@ -130,7 +153,7 @@ tranches par requête sont libérées, la saisie est remise à zéro.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

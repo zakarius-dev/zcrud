@@ -57,6 +57,7 @@
       <span class="name ">ZChatComposerSendTarget</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-slot"><span>required</span> <span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSlot-class.html">ZChatComposerSlot</a></span> <span class="parameter-name">slot</span>, </span></li>
 <li><span class="parameter" id="param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span></li>
 <li><span class="parameter" id="param-chrome"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerChrome-class.html">ZChatComposerChrome</a>?</span> <span class="parameter-name">chrome</span>, </span></li>
+<li><span class="parameter" id="param-state"><span class="type-annotation"><a href="../../zcrud_chat/ZChatComposerSendState.html">ZChatComposerSendState</a></span> <span class="parameter-name">state</span> = <span class="default-value">ZChatComposerSendState.idle</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -73,6 +74,7 @@
   required this.slot,
   required this.child,
   this.chrome,
+  this.state = ZChatComposerSendState.idle,
   super.key,
 });</code></pre>
 </section>
@@ -102,7 +104,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

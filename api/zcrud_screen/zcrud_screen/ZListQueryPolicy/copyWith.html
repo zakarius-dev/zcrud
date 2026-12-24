@@ -62,7 +62,9 @@
 <li><span class="parameter" id="copyWith-param-pageSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">pageSize</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-searchScope"><span class="type-annotation">ZSearchScope?</span> <span class="parameter-name">searchScope</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-searchFolding"><span class="type-annotation">ZSearchFolding?</span> <span class="parameter-name">searchFolding</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-searchSubject"><span class="type-annotation">ZSearchSubject?</span> <span class="parameter-name">searchSubject</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-paginationMode"><span class="type-annotation">ZListPaginationMode?</span> <span class="parameter-name">paginationMode</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-mutationScope"><span class="type-annotation">ZListMutationScope?</span> <span class="parameter-name">mutationScope</span>, </span></li>
 </ol>})
 
       
@@ -85,7 +87,9 @@
   int? pageSize,
   ZSearchScope? searchScope,
   ZSearchFolding? searchFolding,
+  ZSearchSubject? searchSubject,
   ZListPaginationMode? paginationMode,
+  ZListMutationScope? mutationScope,
 }) =&gt;
     ZListQueryPolicy(
       sort: sort ?? this.sort,
@@ -95,7 +99,9 @@
       pageSize: pageSize ?? this.pageSize,
       searchScope: searchScope ?? this.searchScope,
       searchFolding: searchFolding ?? this.searchFolding,
+      searchSubject: searchSubject ?? this.searchSubject,
       paginationMode: paginationMode ?? this.paginationMode,
+      mutationScope: mutationScope ?? this.mutationScope,
     );</code></pre>
 </section>
 
@@ -124,7 +130,7 @@
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -65,13 +65,24 @@ arbre de widgets n'existe). Lui passer un <code>BuildContext</code> casserait la
 signature publique du port de liste ET serait impossible à honorer côté
 export. La projection <strong>capture</strong> donc, au moment de la dérivation (qui, elle,
 a un contexte : <code>DynamicList._buildReady</code>), les seules valeurs dont elle a
-besoin. Cf. <code>ZListFormat.of</code> (fabrique contextuelle, dans <code>dynamic_list.dart</code>).</p>
-<h2 id="hte-passif-immobile-ad-10">Hôte passif immobile (AD-10)</h2>
-<p>Chaque champ est <strong>nullable</strong>, et <code>null</code> ⇒ <strong>exactement</strong> le rendu d'avant :</p>
+besoin. Cf. <code>zListFormatOf</code>, la fabrique contextuelle.</p>
+<h2 id="ce-que-chaque-seam-change-et-son-repli-ad-10">Ce que chaque seam change, et son repli (AD-10)</h2>
+<p>Chaque champ est <strong>nullable</strong>, et <code>null</code> ⇒ le rendu brut du type :</p>
 <ul>
 <li><a href="../zcrud_core/ZListFormat/orphanChoiceLabel.html">orphanChoiceLabel</a> <code>null</code> ⇒ une valeur orpheline retombe sur <code>raw.toString()</code> ;</li>
-<li><a href="../zcrud_core/ZListFormat/dateFormatter.html">dateFormatter</a> <code>null</code> ⇒ la date reste rendue en ISO/brut.</li>
+<li><a href="../zcrud_core/ZListFormat/dateFormatter.html">dateFormatter</a> <code>null</code> ⇒ la date reste rendue en ISO/brut ;</li>
+<li><a href="../zcrud_core/ZListFormat/numberFormatter.html">numberFormatter</a> <code>null</code> ⇒ un nombre reste rendu par <code>toString()</code>
+(<code>1500000.0</code>) ;</li>
+<li><a href="../zcrud_core/ZListFormat/trueLabel.html">trueLabel</a> / <a href="../zcrud_core/ZListFormat/falseLabel.html">falseLabel</a> <code>null</code> ⇒ un booléen reste rendu <code>true</code> /
+<code>false</code>.</li>
 </ul>
+<p>Une construction <strong>sans arbre de widgets</strong> (<code>deriveColumns(schema)</code> nu,
+export headless) rend donc le texte brut. Sous un arbre, <code>zListFormatOf</code>
+renseigne <strong>toujours</strong> les libellés de booléens (clés l10n <code>yes</code> / <code>no</code>) :
+une liste affiche par défaut « Oui » / « Non » en français, « Yes » / « No »
+en anglais. Les nombres, eux, ne sont mis en forme que si l'application
+injecte un port (<code>ZcrudScope.numberDisplayFormatter</code>) : le cœur n'a pas de
+règle de groupement propre.</p>
 <h2 id="galit-de-valeur--non-dcorative">Égalité de valeur — NON décorative</h2>
 <p><code>ZListColumn</code>/<code>ZListRenderRequest</code> ont une égalité de <strong>valeur</strong> dont le
 backend se sert pour décider s'il doit reconstruire ses cellules
@@ -80,9 +91,10 @@ identiques rendues sous des seams différents produisent des <strong>textes
 différents</strong>, <a href="../zcrud_core/ZListFormat-class.html">ZListFormat</a> participe à <code>==</code>/<code>hashCode</code> de <a href="../zcrud_core/ZListColumn-class.html">ZListColumn</a> :
 sans cela, un changement de locale ou d'injection du port laisserait la
 grille afficher ses anciennes chaînes.</p>
-<p>Corollaire (AD-2) : l'instance de <a href="../zcrud_core/ZListFormat/dateFormatter.html">dateFormatter</a> doit être <strong>stable</strong>
-(<code>const</code> ou mémoïsée hors <code>build</code>) — une instance recréée à chaque build
-rendrait les requêtes perpétuellement inégales.</p>
+<p>Corollaire (AD-2) : les instances de <a href="../zcrud_core/ZListFormat/dateFormatter.html">dateFormatter</a> et de
+<a href="../zcrud_core/ZListFormat/numberFormatter.html">numberFormatter</a> doivent être <strong>stables</strong> (<code>const</code> ou mémoïsées hors
+<code>build</code>) — une instance recréée à chaque build rendrait les requêtes
+perpétuellement inégales.</p>
 </section>
 
 
@@ -99,7 +111,7 @@ rendrait les requêtes perpétuellement inégales.</p>
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -112,10 +124,11 @@ rendrait les requêtes perpétuellement inégales.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZListFormat.new" class="callable">
-          <span class="name"><a href="../zcrud_core/ZListFormat/ZListFormat.html">ZListFormat</a></span><span class="signature">({<span class="parameter" id="param-orphanChoiceLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">orphanChoiceLabel</span>, </span><span class="parameter" id="param-dateFormatter"><span class="type-annotation"><a href="../zcrud_core/ZDateDisplayFormatter-class.html">ZDateDisplayFormatter</a>?</span> <span class="parameter-name">dateFormatter</span>, </span><span class="parameter" id="param-localeTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">localeTag</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/ZListFormat/ZListFormat.html">ZListFormat</a></span><span class="signature">({<span class="parameter" id="param-orphanChoiceLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">orphanChoiceLabel</span>, </span><span class="parameter" id="param-dateFormatter"><span class="type-annotation"><a href="../zcrud_core/ZDateDisplayFormatter-class.html">ZDateDisplayFormatter</a>?</span> <span class="parameter-name">dateFormatter</span>, </span><span class="parameter" id="param-localeTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">localeTag</span>, </span><span class="parameter" id="param-numberFormatter"><span class="type-annotation"><a href="../zcrud_core/ZNumberDisplayFormatter-class.html">ZNumberDisplayFormatter</a>?</span> <span class="parameter-name">numberFormatter</span>, </span><span class="parameter" id="param-trueLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">trueLabel</span>, </span><span class="parameter" id="param-falseLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">falseLabel</span></span>})</span>
         </dt>
         <dd>
-          Construit les seams d'affichage. Tout champ omis ⇒ rendu d'origine.
+          Construit les seams d'affichage. Tout champ omis ⇒ rendu brut du type
+(voir la section <em>Ce que chaque seam change</em>).
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -139,6 +152,20 @@ rendrait les requêtes perpétuellement inégales.</p>
 
 </dd>
 
+        <dt id="falseLabel" class="property">
+  <span class="name"><a href="../zcrud_core/ZListFormat/falseLabel.html">falseLabel</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Libellé <strong>déjà résolu</strong> d'une cellule dont la valeur est le booléen
+<code>false</code> (clé l10n <code>no</code> sous un arbre). <code>null</code> ou vide ⇒ <code>false</code>. Mêmes
+règles que <a href="../zcrud_core/ZListFormat/trueLabel.html">trueLabel</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property">
   <span class="name"><a href="../zcrud_core/ZListFormat/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -158,8 +185,22 @@ rendrait les requêtes perpétuellement inégales.</p>
 
 </dt>
 <dd>
-  BCP-47 de la locale ambiante transmise au port (<code>null</code> ⇒ locale par défaut
-de l'implémentation).
+  BCP-47 de la locale ambiante transmise aux ports (<code>null</code> ⇒ locale par
+défaut de l'implémentation).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="numberFormatter" class="property">
+  <span class="name"><a href="../zcrud_core/ZListFormat/numberFormatter.html">numberFormatter</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_core/ZNumberDisplayFormatter-class.html">ZNumberDisplayFormatter</a>?</span>
+  
+
+</dt>
+<dd>
+  Port d'affichage des nombres (<code>ZcrudScope.numberDisplayFormatter</code>),
+capturé. Appliqué aux colonnes <code>number</code>, <code>integer</code> et <code>float</code>, et au
+montant d'une colonne monétaire (<a href="../zcrud_core/ZCurrencyFormat-class.html">ZCurrencyFormat</a>).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -186,6 +227,19 @@ de l'implémentation).
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="trueLabel" class="property">
+  <span class="name"><a href="../zcrud_core/ZListFormat/trueLabel.html">trueLabel</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Libellé <strong>déjà résolu</strong> (jamais une clé) d'une cellule dont la valeur est
+le booléen <code>true</code>. <code>null</code> ou vide ⇒ <code>true</code>.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -274,7 +328,7 @@ de l'implémentation).
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

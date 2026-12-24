@@ -62,10 +62,18 @@
       </section>
       
 <section class="desc markdown">
-  <p><strong>Articulation legacy de l'écriture</strong> (inline uniquement, OPT-IN) :
-<code>true</code> ⇒ la tranche n'est écrite QUE sur « Valider » ou sur perte de
-focus (mesuré sur le legacy) — plus d'écriture à la frappe. <code>false</code>
-(défaut) ⇒ l'auto-save actuel des hôtes existants est CONSERVÉ.</p>
+  <p><strong>Écriture DIFFÉRÉE</strong> (modes éditeur, opt-in).</p>
+<p><code>false</code> (DÉFAUT) ⇒ chaque mutation écrit la tranche. <code>true</code> ⇒ rien n'est
+écrit à la frappe ; la tranche l'est par la pilule d'action, à la perte de
+focus, à l'enregistrement, au changement d'étape et au démontage du champ.</p>
+<p>Entre-temps, le texte est <strong>signalé</strong> au formulaire
+(<code>ZFormController.hasUnsavedChanges</code>) : une fermeture gardée demande
+confirmation, et <code>ZEditionSubmitController</code>, <code>ZFormOnlyController</code> et
+<code>ZStepperEdition</code> l'écrivent avant de valider, sans que le champ ait à
+perdre le focus.</p>
+<p>⚠️ Un écran qui lit <code>ZFormController.values</code> lui-même, sans passer par ces
+voies, appelle d'abord <code>ZFormController.commitPendingInputs()</code>. Sans cela
+il enregistre la valeur d'avant la saisie.</p>
 </section>
 
       
@@ -100,7 +108,7 @@ focus (mesuré sur le legacy) — plus d'écriture à la frappe. <code>false</co
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

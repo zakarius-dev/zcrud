@@ -66,7 +66,7 @@ cohérent avec <code>ZListRenderRequest</code> et <a href="../zcrud_chat/ZChatBl
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatShellRenderRequest.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatShellRenderRequest/ZChatShellRenderRequest.html">ZChatShellRenderRequest</a></span><span class="signature">({<span class="parameter" id="param-messages"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZChatMessage</span>&gt;</span></span> <span class="parameter-name">messages</span>, </span><span class="parameter" id="param-activeRequestIds"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">activeRequestIds</span>, </span><span class="parameter" id="param-itemBuilder"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatShellItemBuilder.html">ZChatShellItemBuilder</a></span> <span class="parameter-name">itemBuilder</span>, </span><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatShellRenderRequest/ZChatShellRenderRequest.html">ZChatShellRenderRequest</a></span><span class="signature">({<span class="parameter" id="param-messages"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">ZChatMessage</span>&gt;</span></span> <span class="parameter-name">messages</span>, </span><span class="parameter" id="param-activeRequestIds"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">activeRequestIds</span>, </span><span class="parameter" id="param-itemBuilder"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatShellItemBuilder.html">ZChatShellItemBuilder</a></span> <span class="parameter-name">itemBuilder</span>, </span><span class="parameter" id="param-streamAnchors"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">streamAnchors</span> = <span class="default-value">const &lt;String, int&gt;{}</span>, </span><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span></span>})</span>
         </dt>
         <dd>
           Construit une requête de rendu de coquille.
@@ -174,6 +174,30 @@ signifie que la coquille applique la sienne.
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="slots" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatShellRenderRequest/slots.html">slots</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_chat/ZChatShellSlot-class.html">ZChatShellSlot</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Éléments dans l'ordre d'affichage. Même ordre que <a href="../zcrud_chat/ZChatShellRenderRequest/itemBuilder.html">itemBuilder</a>.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="streamAnchors" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatShellRenderRequest/streamAnchors.html">streamAnchors</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Index d'insertion de chaque requête ancrée, dans <a href="../zcrud_chat/ZChatShellRenderRequest/messages.html">messages</a>.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -305,7 +329,7 @@ d'une réponse en cours. Ne lève jamais (invariant AD-10).
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

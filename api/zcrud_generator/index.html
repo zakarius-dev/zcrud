@@ -69,8 +69,8 @@ application porte <code>@ZcrudModel</code>. <strong>N'utilisez pas ce paquet</st
 <code>dependency</code> (runtime) : il n'a rien à offrir hors du <code>build_runner</code>, et
 tirerait <code>analyzer</code>/<code>build</code> dans votre application.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>. Déclarez-le en <code>dev_dependency</code>, aux côtés de
 <code>build_runner</code>.</p>
@@ -78,11 +78,15 @@ les arêtes inter-<code>zcrud_*</code>. Déclarez-le en <code>dev_dependency</co
 <pre class="language-yaml"><code class="language-yaml"># pubspec.yaml
 dev_dependencies:
   build_runner: ^2.5.0
-  zcrud_generator: ^0.1.0
+  zcrud_generator:
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.0, path: packages/zcrud_generator }
 </code></pre>
 <pre class="language-bash"><code class="language-bash"># Régénère les compagnons *.g.dart :
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 </code></pre>
+<p>Excluez <code>**/*.g.dart</code> de l'analyse de votre application (<code>analyzer: exclude:</code> dans
+<code>analysis_options.yaml</code>) : le fichier généré porte toutes les fonctions de lecture, et
+l'analyseur signale celles que votre modèle n'emploie pas.</p>
 <h2 id="concepts-cls-concepts-cles">Concepts clés {#concepts-cles}</h2>
 <ul>
 <li><strong>Le modèle est la source unique de vérité (invariant <a href="../../docs/site/concepts/invariants.md#ad-3">AD-3</a>)</strong> —
@@ -243,7 +247,7 @@ fourni).</li>
 <footer>
   <span class="no-break">
     zcrud_generator
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

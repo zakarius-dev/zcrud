@@ -59,7 +59,7 @@
   <section id="getter">
     <section class="multi-line-signature">
       
-      <span class="returntype"><a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+      <span class="returntype"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
       get
       <span class="name ">isDirty</span>
       
@@ -70,6 +70,8 @@
   <p><code>ValueListenable&lt;bool&gt;</code> <em>dirty</em> <strong>dédié</strong> : <code>true</code> dès qu'au moins un
 champ s'écarte de la baseline ; revient à <code>false</code> quand tous y reviennent
 (ou après <a href="../../zcrud_core/ZFormController/reset.html">reset</a>/<a href="../../zcrud_core/ZFormController/markPristine.html">markPristine</a>). Écoute CIBLÉE (jamais le canal global).</p>
+<p>Ne regarde que les valeurs <strong>écrites</strong> : pour décider d'une fermeture,
+écouter <a href="../../zcrud_core/ZFormController/hasUnsavedChanges.html">hasUnsavedChanges</a>, qui compte aussi les saisies en attente.</p>
 </section>
 
     
@@ -105,7 +107,7 @@ champ s'écarte de la baseline ; revient à <code>false</code> quand tous y revi
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

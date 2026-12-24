@@ -85,7 +85,7 @@ ligne. Tout champ omis laisse la valeur dérivée intacte.</p>
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -98,7 +98,7 @@ ligne. Tout champ omis laisse la valeur dérivée intacte.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZColumnOverride.new" class="callable">
-          <span class="name"><a href="../zcrud_core/ZColumnOverride/ZColumnOverride.html">ZColumnOverride</a></span><span class="signature">({<span class="parameter" id="param-header"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">header</span>, </span><span class="parameter" id="param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">width</span>, </span><span class="parameter" id="param-minWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minWidth</span>, </span><span class="parameter" id="param-maxWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxWidth</span>, </span><span class="parameter" id="param-currency"><span class="type-annotation"><a href="../zcrud_core/ZCurrencyFormat-class.html">ZCurrencyFormat</a>?</span> <span class="parameter-name">currency</span>, </span><span class="parameter" id="param-formatWithRow"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">formatWithRow</span>(<span class="parameter" id="param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="param-row"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">row</span></span>)?</span>})</span>
+          <span class="name"><a href="../zcrud_core/ZColumnOverride/ZColumnOverride.html">ZColumnOverride</a></span><span class="signature">({<span class="parameter" id="param-header"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">header</span>, </span><span class="parameter" id="param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">width</span>, </span><span class="parameter" id="param-minWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minWidth</span>, </span><span class="parameter" id="param-maxWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxWidth</span>, </span><span class="parameter" id="param-currency"><span class="type-annotation"><a href="../zcrud_core/ZCurrencyFormat-class.html">ZCurrencyFormat</a>?</span> <span class="parameter-name">currency</span>, </span><span class="parameter" id="param-formatWithRow"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">formatWithRow</span>(<span class="parameter" id="param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="param-row"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">row</span></span>)?, </span><span class="parameter" id="param-sortable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">sortable</span>, </span><span class="parameter" id="param-sortField"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">sortField</span></span>})</span>
         </dt>
         <dd>
           Construit des réglages de colonne. Tout champ omis ⇒ valeur dérivée.
@@ -195,6 +195,32 @@ ligne. Tout champ omis laisse la valeur dérivée intacte.</p>
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="sortable" class="property">
+  <span class="name"><a href="../zcrud_core/ZColumnOverride/sortable.html">sortable</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span>
+  
+
+</dt>
+<dd>
+  Remplace la décision dérivée « la colonne peut-elle être triée ? » (cf.
+<a href="../zcrud_core/ZListColumn/sortable.html">ZListColumn.sortable</a>). <code>null</code> ⇒ valeur dérivée du type du champ.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="sortField" class="property">
+  <span class="name"><a href="../zcrud_core/ZColumnOverride/sortField.html">sortField</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Clé à trier quand la colonne est triée (cf. <a href="../zcrud_core/ZListColumn/sortField.html">ZListColumn.sortField</a>).
+<code>null</code> ⇒ le nom de la colonne.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -295,7 +321,7 @@ ligne. Tout champ omis laisse la valeur dérivée intacte.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

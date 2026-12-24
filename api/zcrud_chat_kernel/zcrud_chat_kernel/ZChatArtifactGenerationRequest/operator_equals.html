@@ -106,10 +106,12 @@ bool operator ==(Object other) =&gt;
     identical(this, other) ||
     other is ZChatArtifactGenerationRequest &amp;&amp;
         messageId == other.messageId &amp;&amp;
+        scopeId == other.scopeId &amp;&amp;
         artifactKey == other.artifactKey &amp;&amp;
         notes == other.notes &amp;&amp;
         subject == other.subject &amp;&amp;
         subjectRequired == other.subjectRequired &amp;&amp;
+        allowEmptyNotes == other.allowEmptyNotes &amp;&amp;
         style == other.style &amp;&amp;
         conversationId == other.conversationId &amp;&amp;
         languageTag == other.languageTag &amp;&amp;
@@ -144,7 +146,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

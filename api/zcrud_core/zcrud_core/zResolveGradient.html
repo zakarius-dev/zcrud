@@ -92,9 +92,31 @@ arbitraire que l'hôte y branche.</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">ZGradientSpec? zResolveGradient(BuildContext context, String gradientKey) {
   final ColorScheme scheme = Theme.of(context).colorScheme;
-  return ZcrudScope.maybeOf(context)?.gradientResolver?.call(
-    scheme,
-    gradientKey,
+  final ZGradientSpec? fromHost = ZcrudScope.maybeOf(
+    context,
+  )?.gradientResolver?.call(scheme, gradientKey);
+  if (fromHost != null) return fromHost;
+  &#47;&#47; Dernier maillon : les clés `zcrud.signature.*` — et ELLES SEULES — portent
+  &#47;&#47; une valeur de référence. Les préfixes `fieldType`&#47;`fieldAccent` restent
+  &#47;&#47; seam-only : un formulaire sans résolveur ne se teinte pas.
+  if (!gradientKey.startsWith(zSignatureKeyPrefix)) return null;
+  final String identity = gradientKey.substring(zSignatureKeyPrefix.length);
+  if (identity.isEmpty) return null;
+  final ZcrudTheme theme = ZcrudTheme.of(context);
+  &#47;&#47; Priorité paramètre &gt; jeton &gt; référence : le jeton d&#39;abord, la référence
+  &#47;&#47; seulement s&#39;il se tait ET si le profil est `legacy`.
+  final List&lt;ZGradientSpec&gt;? palette =
+      theme.signaturePalette ??
+      zLegacyOrIn&lt;List&lt;ZGradientSpec&gt;&gt;(
+        theme.referenceProfile,
+        ZSignaturePaletteReference.gradients,
+      );
+  if (palette == null) return null;
+  return zSignatureGradientFor(
+    identity,
+    palette: palette,
+    strategy:
+        theme.signaturePaletteIndexStrategy ?? ZPaletteIndexStrategy.titleHash,
   );
 }</code></pre>
 </section>
@@ -123,7 +145,7 @@ arbitraire que l'hôte y branche.</li>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

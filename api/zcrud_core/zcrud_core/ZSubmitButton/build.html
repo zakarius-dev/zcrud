@@ -152,7 +152,10 @@ Widget build(BuildContext context) {
                       ? const SizedBox(
                           height: 20,
                           width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: ZLoadingIndicator(
+                            size: ZLoadingIndicatorSize.inline,
+                            strokeWidth: 2,
+                          ),
                         )
                       : Text(label, textAlign: TextAlign.start),
                 ),
@@ -191,7 +194,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

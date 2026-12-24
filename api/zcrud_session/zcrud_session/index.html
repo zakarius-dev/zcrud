@@ -85,6 +85,14 @@ de <code>*.g.dart</code>.</p>
     <section class="summary offset-anchor" id="classes">
       <h2>Classes</h2>
       <dl>
+          <dt id="ZAnswerInputReference">
+  <span class="name "><a href="../zcrud_session/ZAnswerInputReference-class.html">ZAnswerInputReference</a></span> 
+
+</dt>
+<dd>
+  Géométries de référence des formes de la surface de saisie notée.
+</dd>
+
           <dt id="ZCelebrationSpec">
   <span class="name "><a href="../zcrud_session/ZCelebrationSpec-class.html">ZCelebrationSpec</a></span> 
 
@@ -99,6 +107,14 @@ de <code>*.g.dart</code>.</p>
 </dt>
 <dd>
   Banque par défaut FR/EN, embarquée dans <code>zcrud_session</code>.
+</dd>
+
+          <dt id="ZExamAnswer">
+  <span class="name "><a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span> 
+
+</dt>
+<dd>
+  Réponse enregistrée pour une question d'examen blanc.
 </dd>
 
           <dt id="ZFeedbackBank">
@@ -118,6 +134,14 @@ de <code>*.g.dart</code>.</p>
 dur dans un <code>build()</code>.
 </dd>
 
+          <dt id="ZFlashcardAnswerDraft">
+  <span class="name "><a href="../zcrud_session/ZFlashcardAnswerDraft-class.html">ZFlashcardAnswerDraft</a></span> 
+
+</dt>
+<dd>
+  Représentation courante de la réponse en cours de saisie.
+</dd>
+
           <dt id="ZFlashcardAnswerInput">
   <span class="name "><a href="../zcrud_session/ZFlashcardAnswerInput-class.html">ZFlashcardAnswerInput</a></span> 
 
@@ -133,6 +157,23 @@ dur dans un <code>build()</code>.
 <dd>
   Fait immuable d'une réponse soumise (value-object, <code>==</code>/<code>hashCode</code> par
 valeur).
+</dd>
+
+          <dt id="ZLapseRequeuePolicy">
+  <span class="name "><a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a></span> 
+
+</dt>
+<dd>
+  Politique de réinsertion d'une carte ratée dans la file de session
+(value-object pur, <code>const</code>).
+</dd>
+
+          <dt id="ZLearningFeedback">
+  <span class="name "><a href="../zcrud_session/ZLearningFeedback-class.html">ZLearningFeedback</a></span> 
+
+</dt>
+<dd>
+  Retour pédagogique d'une réponse, indépendant de son rendu.
 </dd>
 
           <dt id="ZLinearSessionState">
@@ -169,12 +210,36 @@ aucun seam/scheduler/store SRS à appeler, par construction.
   Échelle de qualité dérivée du domaine (value-object pur).
 </dd>
 
+          <dt id="ZQueuePolicy">
+  <span class="name "><a href="../zcrud_session/ZQueuePolicy-class.html">ZQueuePolicy</a></span> 
+
+</dt>
+<dd>
+  Politique de consommation indépendante du seuil de réussite SRS.
+</dd>
+
+          <dt id="ZSessionCardSlot">
+  <span class="name "><a href="../zcrud_session/ZSessionCardSlot-class.html">ZSessionCardSlot</a></span> 
+
+</dt>
+<dd>
+  Créneau de construction d'une carte de la pile.
+</dd>
+
           <dt id="ZSessionCardSwiper">
   <span class="name "><a href="../zcrud_session/ZSessionCardSwiper-class.html">ZSessionCardSwiper</a></span> 
 
 </dt>
 <dd>
   Pile de session swipeable — navigation seule.
+</dd>
+
+          <dt id="ZSessionDotsGeometry">
+  <span class="name "><a href="../zcrud_session/ZSessionDotsGeometry-class.html">ZSessionDotsGeometry</a></span> 
+
+</dt>
+<dd>
+  Géométrie du style « points » de la progression de session.
 </dd>
 
           <dt id="ZSessionFeedbackText">
@@ -301,12 +366,36 @@ seam <a href="../zcrud_session/ZSessionReviewer.html">ZSessionReviewer</a> injec
   Dialog de composition des filtres test/examen.
 </dd>
 
+          <dt id="ZWhiteExamListQuestion">
+  <span class="name "><a href="../zcrud_session/ZWhiteExamListQuestion-class.html">ZWhiteExamListQuestion</a></span> 
+
+</dt>
+<dd>
+  Contexte réel remis au slot de carte d'une question.
+</dd>
+
+          <dt id="ZWhiteExamListView">
+  <span class="name "><a href="../zcrud_session/ZWhiteExamListView-class.html">ZWhiteExamListView</a></span> 
+
+</dt>
+<dd>
+  Surface d'examen blanc en liste, branchée sur le contrôleur du moteur.
+</dd>
+
           <dt id="ZWhiteExamQuestionContext">
   <span class="name "><a href="../zcrud_session/ZWhiteExamQuestionContext-class.html">ZWhiteExamQuestionContext</a></span> 
 
 </dt>
 <dd>
   Contexte réel remis au slot de question.
+</dd>
+
+          <dt id="ZWhiteExamScoreBanner">
+  <span class="name "><a href="../zcrud_session/ZWhiteExamScoreBanner-class.html">ZWhiteExamScoreBanner</a></span> 
+
+</dt>
+<dd>
+  Bandeau de fin d'examen : taux atteint, verdict, et trois statistiques.
 </dd>
 
           <dt id="ZWhiteExamSessionController">
@@ -360,6 +449,22 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
   État immuable dédié d'un examen blanc (value-object).
 </dd>
 
+          <dt id="ZWhiteExamSubmitPolicy">
+  <span class="name "><a href="../zcrud_session/ZWhiteExamSubmitPolicy-class.html">ZWhiteExamSubmitPolicy</a></span> 
+
+</dt>
+<dd>
+  Règles de confirmation et de comptage à la soumission.
+</dd>
+
+          <dt id="ZWhiteExamVerdict">
+  <span class="name "><a href="../zcrud_session/ZWhiteExamVerdict-class.html">ZWhiteExamVerdict</a></span> 
+
+</dt>
+<dd>
+  Verdict d'un examen blanc : le parcours atteint-il le seuil déclaré ?
+</dd>
+
       </dl>
     </section>
 
@@ -371,7 +476,7 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
 
 </dt>
 <dd>
-  Comportement d'avance à la carte suivante après soumission (2 valeurs).
+  Comportement d'avance à la carte suivante après soumission.
 </dd>
 
           <dt id="ZCorrectionVisibility">
@@ -380,6 +485,14 @@ déjà sélectionnée et produit un <code>ZStudySessionResult</code> à la soumi
 </dt>
 <dd>
   Régime d'apparition de la correction d'une carte.
+</dd>
+
+          <dt id="ZExamAnswerKind">
+  <span class="name "><a href="../zcrud_session/ZExamAnswerKind.html">ZExamAnswerKind</a></span> 
+
+</dt>
+<dd>
+  Nature d'une <a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a> — trois états, et un seul porte une note.
 </dd>
 
           <dt id="ZExamViewPhase">
@@ -439,6 +552,14 @@ plutôt qu'un booléen, chaque variante étant un choix nommé explicite.
 </dt>
 <dd>
   Variante de célébration de l'écran de fin — un enum, jamais un booléen.
+</dd>
+
+          <dt id="ZSwipeDirection">
+  <span class="name "><a href="../zcrud_session/ZSwipeDirection.html">ZSwipeDirection</a></span> 
+
+</dt>
+<dd>
+  Direction logique d'un swipe, résolue contre la <a href="https://api.flutter.dev/flutter/dart-ui/TextDirection.html">TextDirection</a> ambiante.
 </dd>
 
           <dt id="ZSwipeEmotion">
@@ -506,8 +627,8 @@ démarrage, <a href="../zcrud_session/ZWhiteExamSessionViewPhase.html">running</
 
 </dt>
 <dd>
-  Offset de réinsertion d'un lapse dur (<code>quality</code> 2 ou plus, en-deçà du
-seuil) : la carte ratée réapparaît comme la 4ᵉ carte à venir.
+  Offset de réinsertion <strong>long</strong> (+4) : la carte ratée réapparaît comme la
+4ᵉ carte à venir.
   
 
 </dd>
@@ -519,9 +640,9 @@ seuil) : la carte ratée réapparaît comme la 4ᵉ carte à venir.
 
 </dt>
 <dd>
-  Offset de réinsertion d'un lapse léger (<code>quality</code> 0 ou 1) : la carte
-ratée réapparaît comme la 2ᵉ carte à venir. Propre à la file de session —
-jamais une constante SM-2 recopiée.
+  Offset de réinsertion <strong>court</strong> (+2) : la carte ratée réapparaît comme la
+2ᵉ carte à venir. Propre à la file de session — jamais une constante SM-2
+recopiée.
   
 
 </dd>
@@ -533,8 +654,9 @@ jamais une constante SM-2 recopiée.
 
 </dt>
 <dd>
-  Frontière léger/dur : un lapse de <code>quality ≤ kLapseSoftMaxQuality</code> utilise
-<a href="../zcrud_session/kLapseOffsetSoft-constant.html">kLapseOffsetSoft</a>, au-delà <a href="../zcrud_session/kLapseOffsetHard-constant.html">kLapseOffsetHard</a>. Garantit que <code>q=0</code> et
+  Frontière de sévérité : un lapse de <code>quality ≤ kLapseSoftMaxQuality</code> est
+<strong>sévère</strong> et prend l'offset court <a href="../zcrud_session/kLapseOffsetSoft-constant.html">kLapseOffsetSoft</a> ; au-delà, il est
+<strong>léger</strong> et prend l'offset long <a href="../zcrud_session/kLapseOffsetHard-constant.html">kLapseOffsetHard</a>. Garantit que <code>q=0</code> et
 <code>q=1</code> produisent le même offset (+2) et que <code>q=2</code> bascule sur +4.
   
 
@@ -578,8 +700,23 @@ aucune horloge, aucun symbole SRS.
 
 </dd>
 
+          <dt id="recordAnswerAt" class="callable">
+  <span class="name"><a href="../zcrud_session/recordAnswerAt.html">recordAnswerAt</a></span><span class="signature">(<wbr><span class="parameter" id="recordAnswerAt-param-state"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamState-class.html">ZWhiteExamState</a></span> <span class="parameter-name">state</span>, </span><span class="parameter" id="recordAnswerAt-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span>, </span><span class="parameter" id="recordAnswerAt-param-answer"><span class="type-annotation"><a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span> <span class="parameter-name">answer</span>, {</span><span class="parameter" id="recordAnswerAt-param-incorrectQuality"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">incorrectQuality</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_session/ZWhiteExamState-class.html">ZWhiteExamState</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Reducer pur : range <code>answer</code> sous la question <code>index</code>, en <strong>remplaçant</strong>
+toute réponse déjà enregistrée à cet index. Le curseur linéaire n'avance
+pas — cette écriture n'est pas un parcours.
+  
+
+</dd>
+
           <dt id="reduceGrade" class="callable">
-  <span class="name"><a href="../zcrud_session/reduceGrade.html">reduceGrade</a></span><span class="signature">(<wbr><span class="parameter" id="reduceGrade-param-state"><span class="type-annotation"><a href="../zcrud_session/ZSessionState-class.html">ZSessionState</a></span> <span class="parameter-name">state</span>, </span><span class="parameter" id="reduceGrade-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, {</span><span class="parameter" id="reduceGrade-param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span></span>})
+  <span class="name"><a href="../zcrud_session/reduceGrade.html">reduceGrade</a></span><span class="signature">(<wbr><span class="parameter" id="reduceGrade-param-state"><span class="type-annotation"><a href="../zcrud_session/ZSessionState-class.html">ZSessionState</a></span> <span class="parameter-name">state</span>, </span><span class="parameter" id="reduceGrade-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, {</span><span class="parameter" id="reduceGrade-param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span>, </span><span class="parameter" id="reduceGrade-param-policy"><span class="type-annotation"><a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a></span> <span class="parameter-name">policy</span> = <span class="default-value">const ZLapseRequeuePolicy()</span>, </span><span class="parameter" id="reduceGrade-param-queuePolicy"><span class="type-annotation"><a href="../zcrud_session/ZQueuePolicy-class.html">ZQueuePolicy</a>?</span> <span class="parameter-name">queuePolicy</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_session/ZSessionState-class.html">ZSessionState</a></span>
   </span>
   
@@ -590,13 +727,14 @@ aucune horloge, aucun symbole SRS.
 <code>state</code> et retourne un nouvel état (aucun effet de bord, aucune horloge,
 aucune I/O). Le <code>passThreshold</code> est injecté (lu de <code>ZSrsConfig</code>, jamais
 codé en dur) : la carte re-boucle si et seulement si
-<code>quality &lt; passThreshold</code>.
+<code>quality &lt; passThreshold</code>, sauf si <code>queuePolicy</code> indique un autre seuil
+de retrait. Le compteur de lapses garde toujours le seuil SRS.
   
 
 </dd>
 
           <dt id="requeueCramming" class="callable">
-  <span class="name"><a href="../zcrud_session/requeueCramming.html">requeueCramming</a></span><span class="signature">(<wbr><span class="parameter" id="requeueCramming-param-state"><span class="type-annotation"><a href="../zcrud_session/ZSessionState-class.html">ZSessionState</a></span> <span class="parameter-name">state</span>, </span><span class="parameter" id="requeueCramming-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, {</span><span class="parameter" id="requeueCramming-param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span></span>})
+  <span class="name"><a href="../zcrud_session/requeueCramming.html">requeueCramming</a></span><span class="signature">(<wbr><span class="parameter" id="requeueCramming-param-state"><span class="type-annotation"><a href="../zcrud_session/ZSessionState-class.html">ZSessionState</a></span> <span class="parameter-name">state</span>, </span><span class="parameter" id="requeueCramming-param-quality"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, {</span><span class="parameter" id="requeueCramming-param-passThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">passThreshold</span>, </span><span class="parameter" id="requeueCramming-param-policy"><span class="type-annotation"><a href="../zcrud_session/ZLapseRequeuePolicy-class.html">ZLapseRequeuePolicy</a></span> <span class="parameter-name">policy</span> = <span class="default-value">const ZLapseRequeuePolicy()</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_session/ZSessionState-class.html">ZSessionState</a></span>
   </span>
   
@@ -634,6 +772,46 @@ codé en dur) : la carte re-boucle si et seulement si
 <dd>
   Reducer pur : <code>setup → running</code> (amorce le parcours). Aucun effet de
 bord, aucune horloge, aucun symbole SRS.
+  
+
+</dd>
+
+          <dt id="toggleExamMark" class="callable">
+  <span class="name"><a href="../zcrud_session/toggleExamMark.html">toggleExamMark</a></span><span class="signature">(<wbr><span class="parameter" id="toggleExamMark-param-state"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamState-class.html">ZWhiteExamState</a></span> <span class="parameter-name">state</span>, </span><span class="parameter" id="toggleExamMark-param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../zcrud_session/ZWhiteExamState-class.html">ZWhiteExamState</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Reducer pur : bascule le marquage de la question <code>index</code>, sans toucher à
+sa réponse. Aucun effet de bord, aucune horloge, aucun symbole SRS.
+  
+
+</dd>
+
+          <dt id="whiteExamQualities" class="callable">
+  <span class="name"><a href="../zcrud_session/whiteExamQualities.html">whiteExamQualities</a></span><span class="signature">(<wbr><span class="parameter" id="whiteExamQualities-param-state"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamState-class.html">ZWhiteExamState</a></span> <span class="parameter-name">state</span>, {</span><span class="parameter" id="whiteExamQualities-param-incorrectQuality"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">incorrectQuality</span>, </span><span class="parameter" id="whiteExamQualities-param-includeUnanswered"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">includeUnanswered</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Notes portées au scoring d'un <code>state</code> au moment de la soumission.
+  
+
+</dd>
+
+          <dt id="zClampSuccessRatio" class="callable">
+  <span class="name"><a href="../zcrud_session/zClampSuccessRatio.html">zClampSuccessRatio</a></span><span class="signature">(<wbr><span class="parameter" id="zClampSuccessRatio-param-successRatio"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">successRatio</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Borne un seuil de réussite déclaré par l'hôte à <code>[0, 1]</code>.
   
 
 </dd>
@@ -691,7 +869,7 @@ bord, aucune horloge, aucun symbole SRS.
 </dd>
 
           <dt id="zFeedbackTierFor" class="callable">
-  <span class="name"><a href="../zcrud_session/zFeedbackTierFor.html">zFeedbackTierFor</a></span><span class="signature">(<wbr>{<span class="parameter" id="zFeedbackTierFor-param-quality"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, </span><span class="parameter" id="zFeedbackTierFor-param-timeTaken"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">timeTaken</span>, </span><span class="parameter" id="zFeedbackTierFor-param-hintsUsed"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">hintsUsed</span>, </span><span class="parameter" id="zFeedbackTierFor-param-config"><span>required</span> <span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span>, </span><span class="parameter" id="zFeedbackTierFor-param-masteredThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">masteredThreshold</span>, </span><span class="parameter" id="zFeedbackTierFor-param-thresholds"><span class="type-annotation"><a href="../zcrud_session/ZFeedbackThresholds-class.html">ZFeedbackThresholds</a></span> <span class="parameter-name">thresholds</span> = <span class="default-value">const ZFeedbackThresholds()</span></span>})
+  <span class="name"><a href="../zcrud_session/zFeedbackTierFor.html">zFeedbackTierFor</a></span><span class="signature">(<wbr>{<span class="parameter" id="zFeedbackTierFor-param-quality"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">quality</span>, </span><span class="parameter" id="zFeedbackTierFor-param-timeTaken"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">timeTaken</span>, </span><span class="parameter" id="zFeedbackTierFor-param-hintsUsed"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">hintsUsed</span>, </span><span class="parameter" id="zFeedbackTierFor-param-config"><span>required</span> <span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span>, </span><span class="parameter" id="zFeedbackTierFor-param-masteredThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">masteredThreshold</span>, </span><span class="parameter" id="zFeedbackTierFor-param-thresholds"><span class="type-annotation"><a href="../zcrud_session/ZFeedbackThresholds-class.html">ZFeedbackThresholds</a></span> <span class="parameter-name">thresholds</span> = <span class="default-value">const ZFeedbackThresholds()</span>, </span><span class="parameter" id="zFeedbackTierFor-param-skipped"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">skipped</span> = <span class="default-value">false</span></span>})
     <span class="returntype parameter">&#8594; <a href="../zcrud_session/ZFeedbackTier.html">ZFeedbackTier</a></span>
   </span>
   
@@ -784,6 +962,46 @@ s'afficher — fonction pure (testable sans widget).
 
 </dd>
 
+          <dt id="zWhiteExamDigits" class="callable">
+  <span class="name"><a href="../zcrud_session/zWhiteExamDigits.html">zWhiteExamDigits</a></span><span class="signature">(<wbr><span class="parameter" id="zWhiteExamDigits-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Durée en chiffres seuls (<code>mm:ss</code>, ou <code>h:mm:ss</code> au-delà de l'heure).
+  
+
+</dd>
+
+          <dt id="zWhiteExamRecordedQualities" class="callable">
+  <span class="name"><a href="../zcrud_session/zWhiteExamRecordedQualities.html">zWhiteExamRecordedQualities</a></span><span class="signature">(<wbr><span class="parameter" id="zWhiteExamRecordedQualities-param-answersByIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>, <span class="type-parameter"><a href="../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>&gt;</span></span> <span class="parameter-name">answersByIndex</span>, {</span><span class="parameter" id="zWhiteExamRecordedQualities-param-incorrectQuality"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">incorrectQuality</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Notes d'une table de réponses, lues par <strong>index croissant</strong>.
+  
+
+</dd>
+
+          <dt id="zWhiteExamVerdictFor" class="callable">
+  <span class="name"><a href="../zcrud_session/zWhiteExamVerdictFor.html">zWhiteExamVerdictFor</a></span><span class="signature">(<wbr><span class="parameter" id="zWhiteExamVerdictFor-param-result"><span class="type-annotation">ZStudySessionResult?</span> <span class="parameter-name">result</span>, {</span><span class="parameter" id="zWhiteExamVerdictFor-param-successRatio"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">successRatio</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../zcrud_session/ZWhiteExamVerdict-class.html">ZWhiteExamVerdict</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Calcule le verdict d'un <code>result</code> d'examen blanc face au seuil
+<code>successRatio</code> déclaré par l'application.
+  
+
+</dd>
+
       </dl>
     </section>
 
@@ -814,6 +1032,34 @@ s'afficher — fonction pure (testable sans widget).
   </dt>
   <dd>
     Seam de scoring pur d'un examen blanc.
+    
+
+  </dd>
+
+          
+  <dt id="ZFlashcardChoiceContentBuilder" class="callable">
+    <span class="name"><a href="../zcrud_session/ZFlashcardChoiceContentBuilder.html">ZFlashcardChoiceContentBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-choice"><span class="type-annotation">ZChoice</span> <span class="parameter-name">choice</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Construit le contenu visuel d'un choix de réponse.
+    
+
+  </dd>
+
+          
+  <dt id="ZFlashcardWrittenAnswerFieldBuilder" class="callable">
+    <span class="name"><a href="../zcrud_session/ZFlashcardWrittenAnswerFieldBuilder.html">ZFlashcardWrittenAnswerFieldBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/TextEditingController-class.html">TextEditingController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-focusNode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/FocusNode-class.html">FocusNode</a></span> <span class="parameter-name">focusNode</span>, </span><span class="parameter" id="param-isSubmitted"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isSubmitted</span>, </span><span class="parameter" id="param-validator"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/FormFieldValidator.html">FormFieldValidator</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">validator</span></span>})</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Construit le champ de réponse rédigée.
     
 
   </dd>
@@ -863,6 +1109,20 @@ celles-ci vivent en frères, hors de la pile.
   </dd>
 
           
+  <dt id="ZSessionCardSlotBuilder" class="callable">
+    <span class="name"><a href="../zcrud_session/ZSessionCardSlotBuilder.html">ZSessionCardSlotBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-slot"><span class="type-annotation"><a href="../zcrud_session/ZSessionCardSlot-class.html">ZSessionCardSlot</a></span> <span class="parameter-name">slot</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Construit la carte d'affichage d'un <a href="../zcrud_session/ZSessionCardSlot-class.html">ZSessionCardSlot</a>.
+    
+
+  </dd>
+
+          
   <dt id="ZSessionQualityAtIndex" class="callable">
     <span class="name"><a href="../zcrud_session/ZSessionQualityAtIndex.html">ZSessionQualityAtIndex</a></span><span class="signature">
       <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>? Function<span class="signature">(<span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)</span></span>
@@ -906,6 +1166,20 @@ jamais <code>DateTime.now</code> lui-même, pour rester déterministe et testabl
   </dt>
   <dd>
     Slot de correction post-soumission.
+    
+
+  </dd>
+
+          
+  <dt id="ZWhiteExamListQuestionBuilder" class="callable">
+    <span class="name"><a href="../zcrud_session/ZWhiteExamListQuestionBuilder.html">ZWhiteExamListQuestionBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-question"><span class="type-annotation"><a href="../zcrud_session/ZWhiteExamListQuestion-class.html">ZWhiteExamListQuestion</a></span> <span class="parameter-name">question</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Slot de contenu d'une question de la liste.
     
 
   </dd>
@@ -968,7 +1242,7 @@ jamais <code>DateTime.now</code> lui-même, pour rester déterministe et testabl
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

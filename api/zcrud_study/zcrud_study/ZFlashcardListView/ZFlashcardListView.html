@@ -63,6 +63,7 @@
 <li><span class="parameter" id="param-subfolderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">subfolderId</span>, </span></li>
 <li><span class="parameter" id="param-onOrderChanged"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFolderContentsOrder</span>&gt;</span>?</span> <span class="parameter-name">onOrderChanged</span>, </span></li>
 <li><span class="parameter" id="param-onOpen"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span>?</span> <span class="parameter-name">onOpen</span>, </span></li>
+<li><span class="parameter" id="param-onVisibleChanged"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_study/ZFlashcardVisibleSnapshot-class.html">ZFlashcardVisibleSnapshot</a></span>&gt;</span>?</span> <span class="parameter-name">onVisibleChanged</span>, </span></li>
 <li><span class="parameter" id="param-onEdit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span>?</span> <span class="parameter-name">onEdit</span>, </span></li>
 <li><span class="parameter" id="param-onDelete"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span>?</span> <span class="parameter-name">onDelete</span>, </span></li>
 <li><span class="parameter" id="param-onDuplicate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span>?</span> <span class="parameter-name">onDuplicate</span>, </span></li>
@@ -79,6 +80,10 @@
 <li><span class="parameter" id="param-searchDebounce"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Duration-class.html">Duration</a></span> <span class="parameter-name">searchDebounce</span> = <span class="default-value">_kSearchDebounce</span>, </span></li>
 <li><span class="parameter" id="param-crossAxisMaxColumns"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">crossAxisMaxColumns</span>, </span></li>
 <li><span class="parameter" id="param-crossAxisItemHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">crossAxisItemHeight</span>, </span></li>
+<li><span class="parameter" id="param-scopeFilter"><span class="type-annotation">ZStudyScopeFilter?</span> <span class="parameter-name">scopeFilter</span>, </span></li>
+<li><span class="parameter" id="param-scopeArtifactOf"><span class="type-annotation"><a href="../../zcrud_study/ZStudyArtifactOf.html">ZStudyArtifactOf</a><span class="signature">&lt;<wbr><span class="type-parameter">ZFlashcard</span>&gt;</span>?</span> <span class="parameter-name">scopeArtifactOf</span>, </span></li>
+<li><span class="parameter" id="param-scopeSnapshot"><span class="type-annotation">ZStudyStructureSnapshot</span> <span class="parameter-name">scopeSnapshot</span> = <span class="default-value">ZStudyStructureSnapshot.empty</span>, </span></li>
+<li><span class="parameter" id="param-scopeAt"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/DateTime-class.html">DateTime</a>?</span> <span class="parameter-name">scopeAt</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -122,6 +127,7 @@ type</strong> et de la <strong>source</strong> (mêmes patron/repli que <code>ta
   this.subfolderId,
   this.onOrderChanged,
   this.onOpen,
+  this.onVisibleChanged,
   this.onEdit,
   this.onDelete,
   this.onDuplicate,
@@ -138,15 +144,19 @@ type</strong> et de la <strong>source</strong> (mêmes patron/repli que <code>ta
   this.searchDebounce = _kSearchDebounce,
   this.crossAxisMaxColumns,
   this.crossAxisItemHeight,
+  this.scopeFilter,
+  this.scopeArtifactOf,
+  this.scopeSnapshot = ZStudyStructureSnapshot.empty,
+  this.scopeAt,
   super.key,
 }) : assert(
-        itemStyle != ZFlashcardListItemStyle.card || contentBuilder == null,
-        &#39;ZFlashcardListView : itemStyle: card est INCOMPATIBLE avec &#39;
-        &#39;contentBuilder — la carte par défaut rend l\&#39;énoncé elle-même, le &#39;
-        &#39;slot serait silencieusement INERTE (AD-4). Passe itemStyle: tile &#39;
-        &#39;(ou omets itemStyle : un contentBuilder fourni replie déjà sur la &#39;
-        &#39;tuile — neutralité CR-IFFD-58).&#39;,
-      );</code></pre>
+       itemStyle != ZFlashcardListItemStyle.card || contentBuilder == null,
+       &#39;ZFlashcardListView : itemStyle: card est INCOMPATIBLE avec &#39;
+       &#39;contentBuilder — la carte par défaut rend l\&#39;énoncé elle-même, le &#39;
+       &#39;slot serait silencieusement INERTE (AD-4). Passe itemStyle: tile &#39;
+       &#39;(ou omets itemStyle : un contentBuilder fourni replie déjà sur la &#39;
+       &#39;tuile — neutralité CR-IFFD-58).&#39;,
+     );</code></pre>
 </section>
 
 
@@ -174,7 +184,7 @@ type</strong> et de la <strong>source</strong> (mêmes patron/repli que <code>ta
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

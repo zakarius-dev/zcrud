@@ -78,7 +78,7 @@ en édition ET en lecture.</p>
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -91,7 +91,7 @@ en édition ET en lecture.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZRichTextFormulaSpec.new" class="callable">
-          <span class="name"><a href="../zcrud_markdown/ZRichTextFormulaSpec/ZRichTextFormulaSpec.html">ZRichTextFormulaSpec</a></span><span class="signature">({<span class="parameter" id="param-textStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">textStyle</span>, </span><span class="parameter" id="param-blockScaleFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">blockScaleFactor</span>, </span><span class="parameter" id="param-inlineScaleFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">inlineScaleFactor</span></span>})</span>
+          <span class="name"><a href="../zcrud_markdown/ZRichTextFormulaSpec/ZRichTextFormulaSpec.html">ZRichTextFormulaSpec</a></span><span class="signature">({<span class="parameter" id="param-textStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">textStyle</span>, </span><span class="parameter" id="param-blockScaleFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">blockScaleFactor</span>, </span><span class="parameter" id="param-inlineScaleFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">inlineScaleFactor</span>, </span><span class="parameter" id="param-fallbackBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">fallbackBuilder</span>(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span>, </span><span class="parameter" id="param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">error</span></span>)?, </span><span class="parameter" id="param-sourceNormalizer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">sourceNormalizer</span>(<span class="parameter" id="param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span></span>)?</span>})</span>
         </dt>
         <dd>
           Construit une spec de rendu de formules — tout optionnel, <code>null</code> ⇒ inchangé.
@@ -113,6 +113,20 @@ en édition ET en lecture.</p>
 </dt>
 <dd>
   Facteur d'échelle des formules <strong>bloc/display</strong> (<code>latexBlock</code>/<code>formula</code>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="fallbackBuilder" class="property">
+  <span class="name"><a href="../zcrud_markdown/ZRichTextFormulaSpec/fallbackBuilder.html">fallbackBuilder</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span>, </span><span class="parameter" id="param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">error</span></span>)</span>?</span>
+  
+
+</dt>
+<dd>
+  Rendu de SECOURS d'une formule que le moteur de rendu n'a pas su
+analyser — la seule voie pour brancher un second moteur SANS le faire
+entrer dans le paquet.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -150,6 +164,18 @@ en édition ET en lecture.</p>
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="sourceNormalizer" class="property">
+  <span class="name"><a href="../zcrud_markdown/ZRichTextFormulaSpec/sourceNormalizer.html">sourceNormalizer</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="param-source"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">source</span></span>)</span>?</span>
+  
+
+</dt>
+<dd>
+  Réparation de la source LaTeX appliquée JUSTE AVANT le rendu.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -251,7 +277,7 @@ d'insertion quand fourni).
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

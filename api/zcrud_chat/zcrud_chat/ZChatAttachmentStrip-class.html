@@ -88,7 +88,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatAttachmentStrip.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatAttachmentStrip/ZChatAttachmentStrip.html">ZChatAttachmentStrip</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentController-class.html">ZChatAttachmentController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-thumbnailBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentThumbnailBuilder.html">ZChatAttachmentThumbnailBuilder</a>?</span> <span class="parameter-name">thumbnailBuilder</span>, </span><span class="parameter" id="param-height"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">height</span> = <span class="default-value">_kStripHeight</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatAttachmentStrip/ZChatAttachmentStrip.html">ZChatAttachmentStrip</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentController-class.html">ZChatAttachmentController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-thumbnailBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentThumbnailBuilder.html">ZChatAttachmentThumbnailBuilder</a>?</span> <span class="parameter-name">thumbnailBuilder</span>, </span><span class="parameter" id="param-onScanText"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentScanCallback.html">ZChatAttachmentScanCallback</a>?</span> <span class="parameter-name">onScanText</span>, </span><span class="parameter" id="param-height"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">height</span> = <span class="default-value">_kStripHeight</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit la bande.
@@ -160,6 +160,20 @@ appartient à l'hôte (invariant AD-2).
 <dd class="inherited">
   Controls how one widget replaces another widget in the tree.
   <div class="features"><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="onScanText" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatAttachmentStrip/onScanText.html">onScanText</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatAttachmentScanCallback.html">ZChatAttachmentScanCallback</a>?</span>
+  
+
+</dt>
+<dd>
+  Le geste de relecture de texte, ou <code>null</code> — aucune affordance de
+relecture n'entre alors dans l'arbre (invariant AD-4), jamais un bouton
+inerte.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -378,7 +392,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

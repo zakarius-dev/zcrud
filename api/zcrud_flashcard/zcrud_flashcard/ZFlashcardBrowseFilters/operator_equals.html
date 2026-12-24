@@ -107,7 +107,8 @@ bool operator ==(Object other) =&gt;
     other is ZFlashcardBrowseFilters &amp;&amp;
         query == other.query &amp;&amp;
         _setEquals(searchFields, other.searchFields) &amp;&amp;
-        _setEquals(sources, other.sources);</code></pre>
+        _setEquals(sources, other.sources) &amp;&amp;
+        _setEquals(sourceIds, other.sourceIds);</code></pre>
 </section>
 
 
@@ -135,7 +136,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

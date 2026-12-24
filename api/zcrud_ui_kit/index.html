@@ -50,13 +50,13 @@ de gestionnaire d'état (invariant <a href="../../docs/site/concepts/invariants.
 <h2 id="aperu-apercu">Aperçu {#apercu}</h2>
 <p><code>zcrud_ui_kit</code> factorise les patterns UI génériques qu'une application CRUD
 Flutter réécrit sinon dans chacun de ses écrans : l'état d'un contenu
-asynchrone en enum (<a href="zcrud_ui_kit/ZContentState.html">ZContentState</a>) plutôt qu'en combinaisons de <code>bool</code>,
-la tonalité d'une confirmation (<a href="zcrud_ui_kit/ZConfirmTone.html">ZConfirmTone</a>), la sévérité d'un toast
-(<a href="zcrud_ui_kit/ZToastSeverity.html">ZToastSeverity</a>) servie par un port pluggable (<a href="zcrud_ui_kit/ZToaster-class.html">ZToaster</a>), une garde
-anti-perte de saisie (<a href="zcrud_ui_kit/ZDiscardChangesGuard-class.html">ZDiscardChangesGuard</a>), un index alphabétique
-cliquable (<a href="zcrud_ui_kit/ZAlphabetIndexBar-class.html">ZAlphabetIndexBar</a>), des transitions de route RTL-aware, et un
-<strong>page-shell déclaratif</strong> (<a href="zcrud_ui_kit/ZPageScaffold-class.html">ZPageScaffold</a> / <a href="zcrud_ui_kit/ZPageShellBody-class.html">ZPageShellBody</a> /
-<a href="zcrud_ui_kit/ZSearchableAppBar-class.html">ZSearchableAppBar</a>) qui factorise l'app-bar recherchable, repliable et
+asynchrone en enum (<code>ZContentState</code>) plutôt qu'en combinaisons de <code>bool</code>,
+la tonalité d'une confirmation (<code>ZConfirmTone</code>), la sévérité d'un toast
+(<code>ZToastSeverity</code>) servie par un port pluggable (<code>ZToaster</code>), une garde
+anti-perte de saisie (<code>ZDiscardChangesGuard</code>), un index alphabétique
+cliquable (<code>ZAlphabetIndexBar</code>), des transitions de route RTL-aware, et un
+<strong>page-shell déclaratif</strong> (<code>ZPageScaffold</code> / <code>ZPageShellBody</code> /
+<code>ZSearchableAppBar</code>) qui factorise l'app-bar recherchable, repliable et
 à onglets.</p>
 <p>Ce paquet <strong>dépend de <code>zcrud_core</code></strong> et <strong>consomme</strong> ses seams
 (<code>ZcrudScope</code> / <code>ZcrudTheme</code> / <code>ZcrudLocalizations</code>) en lecture seule,
@@ -71,12 +71,12 @@ dégradé d'identité. <strong>N'utilisez pas ce paquet</strong> si vous cherche
 grille adaptative (<code>zcrud_responsive</code>) ou le rendu de liste
 (<code>zcrud_list</code>) : ce sont des rôles de satellites dédiés.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
-<pre class="language-dart"><code class="language-dart">import 'package:flutter/material.dart';
+<pre class="language-dart"><code class="language-dart">import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart';
 
 // Route un état de contenu vers le bon widget (exhaustif, replis sûrs).
@@ -118,31 +118,31 @@ Widget page() =&gt; const ZPageScaffold(
 </code></pre>
 <h2 id="concepts-cls-concepts-cles">Concepts clés {#concepts-cles}</h2>
 <ul>
-<li><strong>Enums plutôt que booléens</strong> — <a href="zcrud_ui_kit/ZContentState.html">ZContentState</a> (5 valeurs),
-<a href="zcrud_ui_kit/ZConfirmTone.html">ZConfirmTone</a>, <a href="zcrud_ui_kit/ZToastSeverity.html">ZToastSeverity</a> et <a href="zcrud_ui_kit/ZPageAppBarMode.html">ZPageAppBarMode</a> remplacent chacun
+<li><strong>Enums plutôt que booléens</strong> — <code>ZContentState</code> (5 valeurs),
+<code>ZConfirmTone</code>, <code>ZToastSeverity</code> et <code>ZPageAppBarMode</code> remplacent chacun
 des combinaisons de <code>bool</code> ambiguës par un espace d'états explicite et
 exhaustif : un <code>switch</code> sans <code>default</code> détecte à froid tout palier
 oublié.</li>
 <li><strong>Rebuild granulaire (invariant <a href="../../docs/site/concepts/invariants.md#ad-2">AD-2</a>)</strong> — l'état de recherche du page-shell
-et l'état <em>dirty</em> de <a href="zcrud_ui_kit/ZDiscardChangesGuard-class.html">ZDiscardChangesGuard</a> sont détenus localement ou
+et l'état <em>dirty</em> de <code>ZDiscardChangesGuard</code> sont détenus localement ou
 consommés en lecture seule via <code>ValueListenable</code> : la frappe dans la
 recherche ne rebâtit que la tranche app-bar, jamais le corps de la page.</li>
-<li><strong>Port de notification pluggable</strong> — <a href="zcrud_ui_kit/ZToaster-class.html">ZToaster</a> est un
+<li><strong>Port de notification pluggable</strong> — <code>ZToaster</code> est un
 <code>abstract interface class</code> (jamais <code>sealed</code>, invariant
-<a href="../../docs/site/concepts/invariants.md#ad-4">AD-4</a>) ; <a href="zcrud_ui_kit/ZScaffoldMessengerToaster-class.html">ZScaffoldMessengerToaster</a> en est l'implémentation
-par défaut pur-Flutter, substituable par <a href="zcrud_ui_kit/ZToasterScope-class.html">ZToasterScope</a> sans que ce
+<a href="../../docs/site/concepts/invariants.md#ad-4">AD-4</a>) ; <code>ZScaffoldMessengerToaster</code> en est l'implémentation
+par défaut pur-Flutter, substituable par <code>ZToasterScope</code> sans que ce
 paquet importe de dépendance tierce.</li>
 <li><strong>Une pastille de comptage dit <em>combien</em>, pas seulement « il y en a »</strong> —
-<a href="zcrud_ui_kit/ZCountBadge-class.html">ZCountBadge</a> traite les trois pièges que chaque recopie du motif retrouve :
+<code>ZCountBadge</code> traite les trois pièges que chaque recopie du motif retrouve :
 le nombre laissé <strong>muet</strong> (un lecteur d'écran lit « 3 », sans dire trois
 quoi — d'où <code>semanticsLabel</code>), la cible tactile <strong>rétrécie</strong> par la pastille
 collée sur une icône (48 dp imposés dès qu'elle est cliquable), et la couleur
 <strong>écrite en dur</strong> qui devient illisible en mode sombre (tout vient du
 <code>ColorScheme</code>). Elle ne compte jamais elle-même : elle affiche le nombre
 qu'on lui donne.</li>
-<li><strong>Page-shell : deux formes pour une même valeur</strong> — <a href="zcrud_ui_kit/ZPageScaffold-class.html">ZPageScaffold</a>
+<li><strong>Page-shell : deux formes pour une même valeur</strong> — <code>ZPageScaffold</code>
 construit son propre <code>Scaffold</code> (slots exposés en pass-through) ;
-<a href="zcrud_ui_kit/ZPageShellBody-class.html">ZPageShellBody</a> rend la même app-bar morphante repliable + onglets
+<code>ZPageShellBody</code> rend la même app-bar morphante repliable + onglets
 <strong>sans posséder de <code>Scaffold</code></strong>, à poser dans celui de l'hôte quand il
 l'enveloppe déjà (<code>PopScope</code>…) ou en aiguille plusieurs selon l'état.</li>
 </ul>
@@ -216,6 +216,18 @@ l'enveloppe déjà (<code>PopScope</code>…) ou en aiguille plusieurs selon l'�
 <td>Pastille de comptage : seule ou posée sur un contenu, nombre <strong>annoncé</strong>, cible ≥ 48 dp si cliquable, couleurs dérivées du <code>ColorScheme</code>, placement directionnel.</td>
 </tr>
 <tr>
+<td><strong>Section repliable</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ZCollapsibleSection</code></td>
+<td>Section repliable à en-tête : titre, compte, chevron, corps <strong>démonté</strong> quand replié. En-tête annoncé <code>button</code> + état déplié/replié, cible ≥ 48 dp, chevron figé sous Reduce Motion, <code>trailing</code> gardant son propre nœud sémantique. État détenu, ou piloté par un <code>ZToggleController</code> de l'hôte.</td>
+</tr>
+<tr>
+<td><code>ZCollapsibleSectionSpec</code> / <code>ZCollapsibleSectionReference</code></td>
+<td>Les dix métriques réglables par instance, et les scalaires audités sans aucune couleur — chaîne <code>paramètre &gt; jeton ZcrudTheme.collapsibleSection* &gt; référence</code>.</td>
+</tr>
+<tr>
 <td><strong>Index et transitions</strong></td>
 <td></td>
 </tr>
@@ -268,7 +280,7 @@ explicites, layout directionnel (<code>EdgeInsetsDirectional</code>,
 repose jamais sur la seule couleur.</li>
 <li><strong>Zéro dépendance tierce</strong> — ce paquet n'importe ni gestionnaire d'état
 (invariants <a href="../../docs/site/concepts/invariants.md#ad-2">AD-2</a>/<a href="../../docs/site/concepts/invariants.md#ad-15">AD-15</a>), ni routeur, ni bibliothèque UI tierce : chaque
-port (<a href="zcrud_ui_kit/ZToaster-class.html">ZToaster</a>) laisse un hôte substituer une implémentation riche
+port (<code>ZToaster</code>) laisse un hôte substituer une implémentation riche
 sans que ce paquet en dépende.</li>
 </ul>
 <h2 id="voir-aussi-voir-aussi">Voir aussi {#voir-aussi}</h2>
@@ -322,7 +334,7 @@ sans que ce paquet en dépende.</li>
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

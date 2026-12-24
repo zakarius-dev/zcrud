@@ -103,8 +103,11 @@ d'en-tête propre au mode.</li>
 <p>De plus, si le chrome arme un garde d'abandon
 (<a href="../zcrud_navigation/ZEditionChrome/guardsDiscard.html">ZEditionChrome.guardsDiscard</a>) <strong>et</strong> que le presenter effectif implémente
 <a href="../zcrud_navigation/ZImplicitDismissControl-class.html">ZImplicitDismissControl</a>, les voies de fermeture qui <strong>court-circuitent
-<code>PopScope</code></strong> sont neutralisées (en <code>sheet</code> : le <strong>glissement</strong>, qui
-perdrait sinon la saisie sans confirmation). Un presenter qui n'implémente
+<code>PopScope</code></strong> sont neutralisées. En <code>sheet</code>, c'est le <strong>glissement</strong>, qui
+perdrait sinon la saisie sans confirmation — sauf si le presenter annonce
+par <a href="../zcrud_navigation/ZGuardedSheetDrag-class.html">ZGuardedSheetDrag</a> que le sien est gardé, ce que fait celui par défaut,
+<strong>et</strong> que le chrome porte un <a href="../zcrud_navigation/ZEditionChrome/onConfirmDiscard.html">ZEditionChrome.onConfirmDiscard</a> : glisser
+demande alors confirmation. Un presenter qui n'implémente
 pas cette capacité optionnelle est utilisé <strong>tel quel</strong> (invariant AD-10 :
 repli, jamais d'exception) — il n'offrira simplement pas cette garantie.</p>
 <p>La <strong>sélection du mode par breakpoint</strong> n'est touchée en RIEN par
@@ -296,7 +299,15 @@ parfaitement valide et inchangé.</p>
       maxHeight: maxHeight,
       useSafeArea: useSafeArea,
       barrierDismissible: barrierDismissible,
-      allowImplicitDismiss: !chrome.guardsDiscard,
+      &#47;&#47; Sous un garde d&#39;abandon, le glissement reste actif si les trois sont
+      &#47;&#47; réunis : le presenter consulte `PopScope`, l&#39;hôte sait poser la
+      &#47;&#47; question (sans `onConfirmDiscard`, `ZDiscardGuard` laisse fermer), et
+      &#47;&#47; le renoncement n&#39;est pas interdit (`isDismissible: false`).
+      allowImplicitDismiss: !chrome.guardsDiscard ||
+          (isDismissible &amp;&amp;
+              chrome.onConfirmDiscard != null &amp;&amp;
+              effective is ZGuardedSheetDrag &amp;&amp;
+              (effective as ZGuardedSheetDrag).guardsSheetDrag),
       isDismissible: isDismissible,
       sheetFrame: effectiveSheetFrame,
     );
@@ -338,7 +349,7 @@ parfaitement valide et inchangé.</p>
 <footer>
   <span class="no-break">
     zcrud_navigation
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -327,6 +327,19 @@ projette <code>card.type.name</code> vers l'une d'elles ; le gabarit les mappe √
     <section class="summary offset-anchor" id="functions">
       <h2>Functions</h2>
       <dl class="callables">
+          <dt id="buildMarkdownPdfBytes" class="callable">
+  <span class="name"><a href="../zcrud_export_pdf/buildMarkdownPdfBytes.html">buildMarkdownPdfBytes</a></span><span class="signature">(<wbr><span class="parameter" id="buildMarkdownPdfBytes-param-markdown"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">markdown</span>, {</span><span class="parameter" id="buildMarkdownPdfBytes-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="buildMarkdownPdfBytes-param-options"><span class="type-annotation"><a href="../zcrud_export_pdf/ZPdfExportOptions-class.html">ZPdfExportOptions</a>?</span> <span class="parameter-name">options</span>, </span><span class="parameter" id="buildMarkdownPdfBytes-param-latex"><span class="type-annotation"><a href="../zcrud_export_pdf/ZLatexRasterizer-class.html">ZLatexRasterizer</a>?</span> <span class="parameter-name">latex</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Produit les bytes PDF de <code>markdown</code>.
+  
+
+</dd>
+
           <dt id="buildPdfBytes" class="callable">
   <span class="name"><a href="../zcrud_export_pdf/buildPdfBytes.html">buildPdfBytes</a></span><span class="signature">(<wbr><span class="parameter" id="buildPdfBytes-param-table"><span class="type-annotation"><a href="../zcrud_export_pdf/ZExportTable-class.html">ZExportTable</a></span> <span class="parameter-name">table</span>, {</span><span class="parameter" id="buildPdfBytes-param-options"><span class="type-annotation"><a href="../zcrud_export_pdf/ZPdfExportOptions-class.html">ZPdfExportOptions</a>?</span> <span class="parameter-name">options</span></span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span>
@@ -372,7 +385,7 @@ ses <strong>bytes</strong> (<code>Uint8List</code>, pr√©fixe <code>%PDF-</code>)
 <footer>
   <span class="no-break">
     zcrud_export_pdf
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

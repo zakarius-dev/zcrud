@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the watchAll method from the ZDeferredScopedLocalStore class, for the Dart programming language.">
+  <title>watchAll method - ZDeferredScopedLocalStore class - zcrud_firestore library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_firestore</a></li>
+    <li><a href="../../zcrud_firestore/">zcrud_firestore.dart</a></li>
+    <li><a href="../../zcrud_firestore/ZDeferredScopedLocalStore-class.html">ZDeferredScopedLocalStore<span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></a></li>
+    <li class="self-crumb">watchAll method</li>
+  </ol>
+  <div class="self-name">watchAll</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_firestore&#47;ZDeferredScopedLocalStore-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">watchAll</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+  <div>
+    <ol class="annotation-list">
+        <li>@<a href="https://api.flutter.dev/flutter/dart-core/override-constant.html">override</a></li>
+    </ol>
+  </div>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Stream-class.html">Stream</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span></span>
+<span class="name ">watchAll</span>(<wbr>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Flux de la box du scope courant : il la suit quand le scope change.</p>
+<p>Chaque abonnement reçoit d'abord l'<strong>état courant</strong> : le contenu de la
+box, ou une liste vide sans scope. Quand ce contenu est inconnu — box dont
+l'ouverture échoue, ou absence de scope avec <a href="../../zcrud_firestore/ZDeferredScopedLocalStore/unsignedReadsAreEmpty.html">unsignedReadsAreEmpty</a>
+<code>false</code> —, le flux rend l'<strong>erreur</strong> (<code>ZFailure</code>) que <a href="../../zcrud_firestore/ZDeferredScopedLocalStore/getAll.html">getAll</a> rendrait.
+S'y abonner demande donc un <code>onError</code>.</p>
+<p>L'erreur ne ferme pas le flux : le contenu suit au prochain changement de
+scope. Une ouverture qui a échoué n'est pas retentée par le flux lui-même ;
+sans changement de scope, se réabonner.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">@override
+Stream&lt;List&lt;T&gt;&gt; watchAll() {
+  return Stream&lt;List&lt;T&gt;&gt;.multi((MultiStreamController&lt;List&lt;T&gt;&gt; controller) {
+    StreamSubscription&lt;List&lt;T&gt;&gt;? innerSub;
+    var epoch = 0;
+    void listen() {
+      final int current = ++epoch;
+      unawaited(innerSub?.cancel());
+      innerSub = null;
+      unawaited(
+        _ready().then((ZLocalStore&lt;T&gt;? store) {
+          &#47;&#47; Un scope changé deux fois de suite rend deux fois la DERNIÈRE
+          &#47;&#47; box : n&#39;en écouter qu&#39;une, sans quoi son état courant serait émis
+          &#47;&#47; deux fois et le second passerait pour une mutation.
+          if (controller.isClosed || current != epoch) return;
+          if (store == null) {
+            &#47;&#47; Jamais le silence : un abonné tient la première émission pour
+            &#47;&#47; l&#39;état courant. Sans rien ici, ce serait la box ouverte plus
+            &#47;&#47; tard, prise à tort pour ce qu&#39;il a déjà lu.
+            final ZFailure? failure =
+                _openFailure ??
+                (unsignedReadsAreEmpty ? null : _unknownContent);
+            if (failure == null) {
+              controller.add(&lt;T&gt;[]);
+            } else {
+              controller.addError(failure);
+            }
+            return;
+          }
+          innerSub = store.watchAll().listen(
+            controller.add,
+            onError: controller.addError,
+          );
+        }),
+      );
+    }
+
+    listen();
+    scope.addListener(listen);
+    controller.onCancel = () async {
+      epoch++;
+      scope.removeListener(listen);
+      await innerSub?.cancel();
+    };
+  });
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_firestore</a></li>
+    <li><a href="../../zcrud_firestore/">zcrud_firestore</a></li>
+    <li><a href="../../zcrud_firestore/ZDeferredScopedLocalStore-class.html">ZDeferredScopedLocalStore<span class="signature">&lt;<wbr><span class="type-parameter">T extends ZEntity</span>&gt;</span></a></li>
+    <li class="self-crumb">watchAll method</li>
+</ol>
+
+    <h5>ZDeferredScopedLocalStore class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_firestore
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

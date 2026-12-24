@@ -96,16 +96,23 @@ scope absent retombe sur la référence.</p>
     &#47;&#47; pas lever le rendu.
     borderWidth: (shell.borderWidth ?? ZChatNotebookReference.tileBorderWidth)
         .clamp(0.0, double.infinity),
-    radius:
-        shell.radius ?? theme?.radiusM ?? ZChatNotebookReference.tileRadius,
+    radius: shell.radius ?? theme?.radiusM ?? ZChatNotebookReference.tileRadius,
     backgroundColor: shell.backgroundColor,
+    &#47;&#47; Une élévation négative ou non finie est écrêtée à 0 : un paramètre
+    &#47;&#47; absurde ne fait pas lever le rendu (AD-10).
+    elevation: (shell.elevation ?? 0).isFinite
+        ? (shell.elevation ?? 0).clamp(0.0, double.infinity)
+        : 0.0,
+    shadowColor: shell.shadowColor ?? ZChatNotebookReference.tileShadowColor,
     padding: shell.padding ?? ZChatNotebookReference.tilePadding,
     margin: shell.margin ?? ZChatNotebookReference.tileMargin,
     &#47;&#47; Une coiffe de zéro ligne serait une coiffe invisible mais annoncée :
     &#47;&#47; le plancher est 1.
-    topicMaxLines: (shell.topicMaxLines ??
-            ZChatNotebookReference.tileTopicMaxLines)
-        .clamp(1, 0x7fffffff),
+    topicMaxLines:
+        (shell.topicMaxLines ?? ZChatNotebookReference.tileTopicMaxLines).clamp(
+          1,
+          0x7fffffff,
+        ),
     topicWeight: ZChatNotebookReference.messageTitleWeight,
     topicTrailingIconSize: ZChatNotebookReference.tileTopicTrailingIconSize,
     showTimestamp:
@@ -155,7 +162,7 @@ scope absent retombe sur la référence.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

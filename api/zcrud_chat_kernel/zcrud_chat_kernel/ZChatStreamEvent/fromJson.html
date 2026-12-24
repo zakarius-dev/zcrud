@@ -153,6 +153,17 @@ d'erreur ferait passer une extension backend légitime pour une panne.</li>
       return snapshot == null
           ? null
           : ZChatQuotaEvent(snapshot: snapshot, sequenceId: seq);
+    case &#39;status&#39;:
+      return ZChatStatusEvent(
+        phase: zJsonString(map[&#39;phase&#39;]),
+        detail: zJsonString(map[&#39;detail&#39;]),
+        sequenceId: seq,
+      );
+    case &#39;reasoning&#39;:
+      return ZChatReasoningEvent(
+        content: zJsonString(map[&#39;content&#39;]),
+        sequenceId: seq,
+      );
     case &#39;done&#39;:
       return ZChatDoneEvent(
         messageId: zJsonString(map[&#39;message_id&#39;]),
@@ -206,7 +217,7 @@ d'erreur ferait passer une extension backend légitime pour une panne.</li>
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

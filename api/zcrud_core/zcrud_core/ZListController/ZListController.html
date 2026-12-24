@@ -66,20 +66,66 @@
 </ol>)?, </span></li>
 <li><span class="parameter" id="param-searchScope"><span class="type-annotation"><a href="../../zcrud_core/ZSearchScope.html">ZSearchScope</a></span> <span class="parameter-name">searchScope</span> = <span class="default-value">ZSearchScope.searchableFields</span>, </span></li>
 <li><span class="parameter" id="param-searchFolding"><span class="type-annotation"><a href="../../zcrud_core/ZSearchFolding.html">ZSearchFolding</a></span> <span class="parameter-name">searchFolding</span> = <span class="default-value">ZSearchFolding.diacritics</span>, </span></li>
+<li><span class="parameter" id="param-searchSubject"><span class="type-annotation"><a href="../../zcrud_core/ZSearchSubject.html">ZSearchSubject</a></span> <span class="parameter-name">searchSubject</span> = <span class="default-value">ZSearchSubject.rawValue</span>, </span></li>
+<li><span class="parameter" id="param-displayText"><span class="type-annotation"><a href="../../zcrud_core/ZListDisplayText.html">ZListDisplayText</a>?</span> <span class="parameter-name">displayText</span>, </span></li>
 <li><span class="parameter" id="param-initialSorts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_core/ZSort-class.html">ZSort</a></span>&gt;</span></span> <span class="parameter-name">initialSorts</span> = <span class="default-value">const &lt;ZSort&gt;[]</span>, </span></li>
 <li><span class="parameter" id="param-watchMutations"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">watchMutations</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-mutationScope"><span class="type-annotation"><a href="../../zcrud_core/ZListMutationScope.html">ZListMutationScope</a>?</span> <span class="parameter-name">mutationScope</span>, </span></li>
+<li><span class="parameter" id="param-autoStart"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autoStart</span> = <span class="default-value">true</span>, </span></li>
 </ol>})
     </section>
     
 <section class="desc markdown">
   <p>Construit le contrôleur et <strong>lance immédiatement</strong> la première requête
 (état initial <code>ZListLoading</code>).</p>
+<p><code>autoStart</code> <code>false</code> le fait naître <strong>au repos</strong> : ni lecture ni écoute
+n'ont lieu avant le premier <a href="../../zcrud_core/ZListController/setQuery.html">setQuery</a>, <a href="../../zcrud_core/ZListController/setSearch.html">setSearch</a>, <a href="../../zcrud_core/ZListController/setFilters.html">setFilters</a>,
+<a href="../../zcrud_core/ZListController/setSort.html">setSort</a> ou <a href="../../zcrud_core/ZListController/refresh.html">refresh</a>, et <a href="../../zcrud_core/ZListController/state.html">state</a> reste en chargement jusque-là. C'est la
+voie d'un appelant qui a déjà une demande à porter — recherche et filtres
+en cours compris — et veut qu'elle soit la première requête, en une seule
+lecture.</p>
 <p><code>repository</code> source des données (port neutre) ; <code>toRow</code> projette une entité
 <code>T</code> en <code>ZListRow</code> neutre ; <code>schema</code> porte les champs <code>searchable</code> (recherche)
 et sert le moteur in-memory ; <code>pageSize</code> fixe la taille de page (curseur ;
-<code>null</code> = non paginé) ; <code>mode</code> choisit la stratégie de pagination ; si
-<code>watchMutations</code> est <code>true</code>, s'abonne à <code>repository.watchAll()</code> pour
-relancer la requête courante à chaque mutation.</p>
+<code>null</code> = non paginé) ; <code>mode</code> choisit la stratégie de pagination.</p>
+<p><code>mutationScope</code> choisit <strong>ce que le listing écoute</strong> pour se relire quand
+une écriture a lieu ailleurs (voir <a href="../../zcrud_core/ZListMutationScope.html">ZListMutationScope</a>). Omis, il vaut
+<a href="../../zcrud_core/ZListMutationScope.html">ZListMutationScope.query</a> si <code>watchMutations</code> est <code>true</code>, et
+<a href="../../zcrud_core/ZListMutationScope.html">ZListMutationScope.none</a> sinon ; déclaré, il l'emporte sur
+<code>watchMutations</code>.</p>
+<p>En portée <a href="../../zcrud_core/ZListMutationScope.html">ZListMutationScope.query</a>, le contrôleur s'abonne à
+<code>repository.watch(r)</code>, où <code>r</code> est la requête de sa <strong>première page</strong> :
+<code>baseFilters</code> puis filtres demandés, <code>baseFilterGroups</code> et, quand le
+listing est servi par la source, son tri et <code>pageSize</code> — jamais le
+curseur d'une page suivante, jamais le terme de recherche. Un listing
+servi en mémoire (<a href="../../zcrud_core/ZListPaginationMode.html">ZListPaginationMode.inMemory</a>, <code>itemFilter</code>,
+<code>baseFilterGroups</code>) lit le jeu entier : il écoute donc ses filtres, sans
+tri ni limite. Une recherche active fait de même, sur toute voie : ses
+résultats ne se limitent pas à la première page du listing.</p>
+<p>L'écoute <strong>suit la requête</strong> : changer les filtres, changer le tri d'un
+listing servi par la source, ouvrir ou effacer une recherche la déplacent,
+sans intervalle où une mutation passerait inaperçue. Modifier le terme
+d'une recherche déjà ouverte, ou charger une page suivante, ne la
+déplacent pas.</p>
+<p>Dans les deux portées d'écoute, chaque signal relance la requête courante
+depuis la première page. La <strong>première émission de chaque abonnement</strong> est
+l'état courant promis par le port, pas une mutation : elle ne relance
+rien, ni à l'ouverture, ni quand l'écoute se déplace — sauf si elle arrive
+<strong>après</strong> la réponse à la même requête et montre d'autres lignes : une
+mutation est alors passée entre les deux, et une relecture suit. Ce
+contrôle n'existe ni en portée <a href="../../zcrud_core/ZListMutationScope.html">ZListMutationScope.collection</a>, ni pendant
+une recherche dont le terme part à la source : l'écoute y couvre plus que
+la lecture, et rien ne se compare. Les signaux reçus
+pendant qu'une lecture est en cours sont <strong>fusionnés</strong> : une seule relance
+suit cette lecture, quel que soit leur nombre. Ce que le flux émet n'est
+jamais lu comme donnée — un dépôt dont <code>watch</code> ignore la requête reste
+donc correct, il signale seulement plus large.</p>
+<p>Une erreur du flux, sa fin, ou un <code>watch</code> qui lève ne touchent pas à
+l'état affiché et n'empêchent aucune lecture. L'écoute est alors tenue
+pour <strong>perdue</strong> : elle est rouverte au prochain <a href="../../zcrud_core/ZListController/refresh.html">refresh</a> ou changement de
+requête (<a href="../../zcrud_core/ZListController/setSearch.html">setSearch</a>, <a href="../../zcrud_core/ZListController/setFilters.html">setFilters</a>, <a href="../../zcrud_core/ZListController/setSort.html">setSort</a>, <a href="../../zcrud_core/ZListController/setQuery.html">setQuery</a>), jamais
+d'elle-même. Un flux qui émet encore après une erreur est resté vivant :
+cette émission vaut un signal.</p>
 <p><code>baseFilters</code> est un <strong>socle de filtres PERSISTANT</strong> (défaut <code>const []</code>,
 <strong>additif et rétro-compatible</strong>) : ces filtres sont <strong>toujours ANDés
 EN TÊTE</strong> des filtres utilisateur dans CHAQUE requête émise (première page,
@@ -93,7 +139,17 @@ inchangé (mêmes <code>ZDataRequest</code>, mêmes tests).</p>
 dans chaque requête émise : domaine de colonnes interrogé et profondeur de
 normalisation. Leurs défauts
 (<a href="../../zcrud_core/ZSearchScope.html">ZSearchScope.searchableFields</a> / <a href="../../zcrud_core/ZSearchFolding.html">ZSearchFolding.diacritics</a>)
-reproduisent le comportement historique <strong>à l'identique</strong>.</p>
+n'interrogent que les champs <code>searchable</code>, blancs conservés.</p>
+<p><code>searchSubject</code> choisit le texte comparé au terme ; <code>displayText</code> fournit
+le texte affiché de chaque champ (<code>zListDisplayText</code>). Avec
+<a href="../../zcrud_core/ZSearchSubject.html">ZSearchSubject.displayedText</a> et un <code>displayText</code>, une recherche active
+est évaluée <strong>en mémoire</strong> par le socle, quelle que soit la capacité du
+dépôt : la source reçoit la requête <strong>sans terme</strong> et rend le jeu filtré
+non paginé, que le socle cherche ensuite sur le texte affiché. Un dépôt
+qui sert la recherche ne voit donc jamais le terme — il pré-filtrerait sur
+la valeur brute et retirerait les lignes que seul le texte affiché
+retient. Sans terme, la voie déclarée reste celle du listing. Sans
+<code>displayText</code>, la recherche compare la valeur brute, comme par défaut.</p>
 <p><code>initialSorts</code> fait <strong>naître le contrôleur trié</strong> : ces clés de tri sont
 portées par la <strong>toute première</strong> requête, celle que la construction émet.
 Sans ce paramètre, la seule voie était <code>setSort</code> — appelé après coup, il
@@ -130,17 +186,24 @@ déclaration être silencieusement ignorée par la pagination curseur.</p>
   this.itemFilter,
   this.searchScope = ZSearchScope.searchableFields,
   this.searchFolding = ZSearchFolding.diacritics,
+  this.searchSubject = ZSearchSubject.rawValue,
+  this.displayText,
   List&lt;ZSort&gt; initialSorts = const &lt;ZSort&gt;[],
   bool watchMutations = false,
-}) : _sorts = initialSorts {
-  if (watchMutations) {
-    _subscription = repository.watchAll().listen((_) {
-      &#47;&#47; Une mutation externe réinitialise la pagination et relance la requête.
-      _resetPagination();
-      unawaited(_runQuery());
-    });
-  }
-  unawaited(_runQuery());
+  ZListMutationScope? mutationScope,
+  bool autoStart = true,
+})  : _sorts = List&lt;ZSort&gt;.unmodifiable(initialSorts),
+      _mutationScope = mutationScope ??
+          (watchMutations
+              ? ZListMutationScope.query
+              : ZListMutationScope.none) {
+  if (!autoStart) return;
+  &#47;&#47; Écoute D&#39;ABORD, première lecture ENSUITE : la semence de l&#39;abonnement
+  &#47;&#47; n&#39;est pas un signal, donc une mutation survenue entre une lecture et une
+  &#47;&#47; écoute ouverte après elle ne serait jamais signalée. Reste l&#39;écoute qui
+  &#47;&#47; s&#39;établit PLUS LENTEMENT que la lecture : voir `_seedDiffers`.
+  _syncMutationSubscription();
+  unawaited(_launch());
 }</code></pre>
 </section>
 
@@ -169,7 +232,7 @@ déclaration être silencieusement ignorée par la pagination curseur.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

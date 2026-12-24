@@ -62,12 +62,15 @@
       </section>
       
 <section class="desc markdown">
-  <p>Couleur peinte <strong>derrière</strong> la tuile de la ligne.</p>
-<p>Elle est posée en fond : la tuile — celle du paquet comme celle de
-l'application (<code>ZCrudScreen.itemBuilder</code>) — est rendue par-dessus,
-inchangée. Préférer un ton de <strong>conteneur</strong> du schéma de couleurs
+  <p>Couleur peinte en <strong>fond</strong> de la ligne.</p>
+<p>Dans une vue à tuiles, elle est posée <strong>derrière</strong> la tuile — celle du
+paquet comme celle de l'application (<code>ZCrudScreen.itemBuilder</code>), rendue
+par-dessus, inchangée. Dans un rendu tabulaire, elle est le fond de la
+ligne : une cellule qui déclare sa propre couleur la recouvre, et la
+couleur de sélection la remplace tant que la ligne est sélectionnée.</p>
+<p>Préférer un ton de <strong>conteneur</strong> du schéma de couleurs
 (<code>colorScheme.errorContainer</code>, <code>secondaryContainer</code>…) : le texte de la
-tuile garde alors son contraste, ce qu'une couleur vive ne garantit pas.</p>
+ligne garde alors son contraste, ce qu'une couleur vive ne garantit pas.</p>
 </section>
 
       
@@ -102,7 +105,7 @@ tuile garde alors son contraste, ce qu'une couleur vive ne garantit pas.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

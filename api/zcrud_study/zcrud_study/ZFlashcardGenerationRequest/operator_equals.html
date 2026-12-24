@@ -111,6 +111,7 @@ bool operator ==(Object other) =&gt;
         provenance == other.provenance &amp;&amp;
         instructions == other.instructions &amp;&amp;
         modelId == other.modelId &amp;&amp;
+        routeId == other.routeId &amp;&amp;
         _typesDistEquals(typesDistribution, other.typesDistribution) &amp;&amp;
         _sourcesEquals(resolvedSources, other.resolvedSources) &amp;&amp;
         zJsonEquals(extra, other.extra);</code></pre>
@@ -141,7 +142,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

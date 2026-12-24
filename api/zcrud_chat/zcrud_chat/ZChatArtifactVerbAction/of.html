@@ -74,12 +74,15 @@ jamais.</p>
   <pre class="language-dart"><code class="language-dart">static ZChatArtifactVerbAction? of(ZChatAction action) {
   if (action is! ZChatCustomAction) return null;
   if (!action.verb.startsWith(kZChatArtifactVerbPrefix)) return null;
-  final String? messageId =
-      zJsonStringOrNull(action.payload[kZChatArtifactPayloadMessageId]);
-  final String? artifactKey =
-      zJsonStringOrNull(action.payload[kZChatArtifactPayloadArtifactKey]);
-  final String? verbKey =
-      zJsonStringOrNull(action.payload[kZChatArtifactPayloadVerbKey]);
+  final String? messageId = zJsonStringOrNull(
+    action.payload[kZChatArtifactPayloadMessageId],
+  );
+  final String? artifactKey = zJsonStringOrNull(
+    action.payload[kZChatArtifactPayloadArtifactKey],
+  );
+  final String? verbKey = zJsonStringOrNull(
+    action.payload[kZChatArtifactPayloadVerbKey],
+  );
   if (messageId == null || artifactKey == null || verbKey == null) {
     return null;
   }
@@ -87,8 +90,9 @@ jamais.</p>
     messageId: messageId,
     artifactKey: artifactKey,
     verbKey: verbKey,
-    confirmToken:
-        zJsonStringOrNull(action.payload[kZChatArtifactPayloadConfirmToken]),
+    confirmToken: zJsonStringOrNull(
+      action.payload[kZChatArtifactPayloadConfirmToken],
+    ),
   );
 }</code></pre>
 </section>
@@ -118,7 +122,7 @@ jamais.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -106,10 +106,12 @@ like <a href="https://api.flutter.dev/flutter/dart-collection/HashSet-class.html
   <pre class="language-dart"><code class="language-dart">@override
 int get hashCode =&gt; Object.hash(
   messageId,
+  scopeId,
   artifactKey,
   notes,
   subject,
   subjectRequired,
+  allowEmptyNotes,
   style,
   conversationId,
   languageTag,
@@ -147,7 +149,7 @@ int get hashCode =&gt; Object.hash(
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

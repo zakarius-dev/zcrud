@@ -86,8 +86,14 @@ stable, indépendant du filtrage). Le <code>header</code> = <code>field.label ??
 (clé non résolue). Le <a href="../zcrud_core/ZListColumn/format.html">ZListColumn.format</a> est dérivé PUR du <code>type</code>.</p>
 <p><code>policy.overrides</code> applique, colonne par colonne, ce que le schéma ne peut
 pas dire : largeurs <code>minWidth</code>/<code>maxWidth</code>, format monétaire à devise portée
-par la ligne, format recevant la ligne entière (cf. <a href="../zcrud_core/ZColumnOverride-class.html">ZColumnOverride</a>). Une
-entrée sans colonne correspondante est sans effet.</p>
+par la ligne, format recevant la ligne entière, capacité de tri et clé à
+trier (cf. <a href="../zcrud_core/ZColumnOverride-class.html">ZColumnOverride</a>). Une entrée sans colonne correspondante est
+sans effet.</p>
+<p><a href="../zcrud_core/ZListColumn/sortable.html">ZListColumn.sortable</a> est dérivé du champ : <code>true</code> quand sa valeur est un
+scalaire que le moteur en mémoire ordonne (texte, nombre, booléen, date,
+choix unique…), <code>false</code> sinon (voir <a href="../zcrud_core/ZListColumn/sortable.html">ZListColumn.sortable</a>) ;
+<a href="../zcrud_core/ZListColumn/sortField.html">ZListColumn.sortField</a> reste <code>null</code> (la colonne se trie sur sa propre
+cellule) sauf déclaration.</p>
 <p>La colonne de <strong>numéro d'ordre</strong> (<code>policy.ordinal</code>) n'apparaît PAS dans le
 résultat : elle n'est pas dérivée d'un champ et son contenu dépend de la
 position d'affichage. Elle est portée par <code>ZListRenderRequest.ordinal</code> et
@@ -108,6 +114,7 @@ rendue par le backend (cf. <a href="../zcrud_core/ZListOrdinal-class.html">ZList
     final field = schema[index];
     if (!_isVisible(field, policy)) continue;
     final override = policy?.overrides[field.name];
+    final effective = _formattingFor(field, formatting);
     columns.add(
       ZListColumn(
         name: field.name,
@@ -119,8 +126,10 @@ rendue par le backend (cf. <a href="../zcrud_core/ZListOrdinal-class.html">ZList
         maxWidth: override?.maxWidth,
         currency: override?.currency,
         formatWithRow: override?.formatWithRow,
-        format: _formatterFor(field, formatting),
-        formatting: formatting,
+        format: _formatterFor(field, effective),
+        formatting: effective,
+        sortable: override?.sortable ?? _isOrderable(field),
+        sortField: override?.sortField,
       ),
     );
   }
@@ -152,7 +161,7 @@ rendue par le backend (cf. <a href="../zcrud_core/ZListOrdinal-class.html">ZList
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

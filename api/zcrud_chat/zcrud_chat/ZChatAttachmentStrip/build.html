@@ -110,6 +110,7 @@ and</li>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
   final ZcrudTheme theme = ZcrudTheme.of(context);
+  final ZChatAttachmentScanCallback? scan = onScanText;
   return ValueListenableBuilder&lt;List&lt;ZPendingAttachment&gt;&gt;(
     valueListenable: controller.pending,
     builder:
@@ -148,6 +149,9 @@ Widget build(BuildContext context) {
                       attachment: attachment,
                       thumbnail: thumbnailBuilder?.call(context, attachment),
                       onRemove: () =&gt; controller.remove(index),
+                      onScanText: scan == null || !attachment.isImage
+                          ? null
+                          : () =&gt; scan(attachment),
                     ),
                   );
                 },
@@ -184,7 +188,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

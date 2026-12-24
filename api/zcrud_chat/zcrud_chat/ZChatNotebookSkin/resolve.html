@@ -66,6 +66,18 @@
   <p>Résout les trois niveaux contre le thème ambiant.</p>
 <p>Ne lève jamais (invariant AD-10) : un thème absent retombe sur
 <code>ZcrudTheme.fallback</code>, et une table de jetons vide sur la référence.</p>
+<h2 id="le-quatrime-maillon--le-profil-de-rfrence">Le quatrième maillon : le profil de référence</h2>
+<p>Les membres <strong>couleur</strong> — et eux seuls — passent au dernier maillon par
+<code>ZReferenceProfile</code>. Un profil <strong>absent</strong> rend la référence : le carnet de
+chat garde son apparence comme défaut, et rien ne change pour un hôte qui
+n'a rien déclaré. Seul un <code>ZReferenceProfile.neutral</code> <strong>déclaré</strong> efface
+la référence au profit du <strong>rôle Material 3 de l'hôte</strong> : accent d'outils
+et accents de capacité prennent le premier plan du slot
+<code>ZColorSlot.primary</code>, et <a href="../../zcrud_chat/ZChatNotebookStyle/busyPalette.html">ZChatNotebookStyle.busyPalette</a> devient vide —
+aucune séquence n'est due, l'appelant peint une teinte ambiante unique.</p>
+<p>Les membres non chromatiques (fractions, rayons, drapeaux, coquille) ne
+sont <strong>jamais</strong> concernés : un profil neutre efface des couleurs, pas une
+géométrie.</p>
 </section>
 
 
@@ -74,6 +86,17 @@
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">ZChatNotebookStyle resolve(BuildContext context) {
   final ZcrudTheme theme = ZcrudTheme.of(context);
+  final ZReferenceProfile? profile = theme.referenceProfile;
+  &#47;&#47; Le rôle M3 de l&#39;hôte, obtenu SANS `package:material_ui` (banni
+  &#47;&#47; dans ce paquet, garde de pureté) : la chaîne de `zcrud_core` rend la
+  &#47;&#47; paire du slot `primary` du `ColorScheme` ambiant — ou celle que le
+  &#47;&#47; `colorKeyResolver` de l&#39;hôte déclare pour cette clé, ce qui est
+  &#47;&#47; précisément le vocabulaire qu&#39;un hôte neutre veut voir gagner.
+  final ZColorPair neutralPair = zResolveColorKeyOrSlot(
+    context,
+    ZColorSlot.primary.name,
+    slotIndex: ZColorSlot.primary.index,
+  );
   return ZChatNotebookStyle(
     bubbleWidthFactor:
         bubbleWidthFactor ??
@@ -102,13 +125,30 @@
     toolAccentColor:
         toolAccentColor ??
         theme.chatToolAccentColor ??
-        ZChatNotebookReference.toolAccentColor,
+        _zChatReferenceUnlessNeutral&lt;Color&gt;(
+          profile,
+          ZChatNotebookReference.toolAccentColor,
+          neutralPair.onColor,
+        )!,
+    &#47;&#47; Avant-dernier maillon : le jeton `ZcrudTheme.busyPalette` du socle, lu
+    &#47;&#47; par `zBusyPaletteOf` — c&#39;est ce qui branche le chat sur le jeton commun
+    &#47;&#47; au lieu de sa copie. Le socle ne rend sa RÉFÉRENCE que sous le profil
+    &#47;&#47; `legacy`; en dessous, le carnet prend la sienne, qui EST la référence
+    &#47;&#47; commune (`ZChatNotebookReference.busyPalette`) — d&#39;où un rendu par
+    &#47;&#47; défaut inchangé, et un `neutral` déclaré qui éteint bien la séquence.
     busyPalette:
         busyPalette ??
         theme.chatBusyPalette ??
-        ZChatNotebookReference.busyPalette,
+        zBusyPaletteOf(context) ??
+        _zChatReferenceUnlessNeutral&lt;List&lt;Color&gt;&gt;(
+          profile,
+          ZChatNotebookReference.busyPalette,
+          const &lt;Color&gt;[],
+        )!,
     capabilityAccents: capabilityAccents,
     themeCapabilityAccents: theme.chatCapabilityAccents,
+    neutralAccent:
+        _zChatReferenceUnlessNeutral&lt;Color?&gt;(profile, null, neutralPair.onColor),
     tile: tile,
   );
 }</code></pre>
@@ -139,7 +179,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

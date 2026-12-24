@@ -64,9 +64,11 @@
 <section class="desc markdown">
   <p>Offset maximal de swipe (px logiques), ou <code>null</code> (défaut) pour le
 <strong>dériver</strong> du nombre maximal d'actions d'une ligne
-(<code>n × 56 + 12</code> — parité legacy <code>n × 36 + 12</code>, relevé au plancher
-tactile de 48 dp, AD-13). Sans effet si <a href="../../zcrud_list/ZSfDataGridRenderer/swipeToRevealActions.html">swipeToRevealActions</a> est
-<code>false</code>.</p>
+(<code>n × 56 + 12</code>, cible tactile de 48 dp comprise — AD-13). Sans effet si
+<a href="../../zcrud_list/ZSfDataGridRenderer/swipeToRevealActions.html">swipeToRevealActions</a> est <code>false</code>.</p>
+<p>L'offset dérivé suit le nombre d'actions, pas la largeur de l'écran : sept
+actions demandent 404 dp. Sur un téléphone, le borner ici ou s'en tenir au
+déclencheur de la colonne d'actions, que le glissement n'affiche pas.</p>
 </section>
 
       
@@ -101,7 +103,7 @@ tactile de 48 dp, AD-13). Sans effet si <a href="../../zcrud_list/ZSfDataGridRen
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

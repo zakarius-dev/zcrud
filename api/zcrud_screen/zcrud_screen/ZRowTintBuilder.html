@@ -63,7 +63,10 @@
 <p>Rend <code>null</code> quand la ligne n'a <strong>aucune</strong> teinte : elle est alors rendue
 strictement telle qu'elle le serait sans ce seam. Le <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a> permet
 de dériver la couleur du thème ambiant (invariant FR-26 : aucune couleur
-codée en dur, ni dans zcrud, ni dans l'application).</p>
+codée en dur, ni dans zcrud, ni dans l'application) ; il est situé sous
+l'ACL de l'écran, sur les tuiles comme sur la grille de données.</p>
+<p>Une exception levée ici est signalée par <code>FlutterError.reportError</code>, et la
+ligne est rendue sans teinte.</p>
 </section>
 
     
@@ -98,7 +101,7 @@ codée en dur, ni dans zcrud, ni dans l'application).</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -64,6 +64,9 @@
 <li><span class="parameter" id="param-rowContentBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">rowContentBuilder</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
 <li><span class="parameter" id="param-card"><span class="type-annotation">ZFlashcard</span> <span class="parameter-name">card</span></span></li>
 </ol>)?, </span></li>
+<li><span class="parameter" id="param-fieldBuilders"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_study/ZFlashcardEditorField.html">ZFlashcardEditorField</a></span>, <span class="type-parameter"><a href="../../zcrud_study/ZFlashcardFieldBuilder.html">ZFlashcardFieldBuilder</a></span>&gt;</span>?</span> <span class="parameter-name">fieldBuilders</span>, </span></li>
+<li><span class="parameter" id="param-cardFormBuilder"><span class="type-annotation"><a href="../../zcrud_study/ZFlashcardCardFormBuilder.html">ZFlashcardCardFormBuilder</a>?</span> <span class="parameter-name">cardFormBuilder</span>, </span></li>
+<li><span class="parameter" id="param-cardValidator"><span class="type-annotation"><a href="../../zcrud_study/ZFlashcardCardValidator.html">ZFlashcardCardValidator</a>?</span> <span class="parameter-name">cardValidator</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -81,7 +84,13 @@
 <li><code>selection</code> : contrôleur de sélection injecté (sinon créé et possédé —
 propriétaire unique de son cycle de vie) ;</li>
 <li><code>rowContentBuilder</code> : slot de rendu du RÉSUMÉ de ligne (défaut : la
-question thématisée) — hissé pour la garde SM-1 (compteur de builds).</li>
+question thématisée) — hissé pour la garde SM-1 (compteur de builds) ;</li>
+<li><code>fieldBuilders</code> : slots de rendu des champs texte du formulaire de carte
+(défaut : le champ de texte simple pour chacun) ;</li>
+<li><code>cardFormBuilder</code> : slot de rendu du formulaire de carte ENTIER (défaut :
+le formulaire du multi-éditeur) ;</li>
+<li><code>cardValidator</code> : règle de validité d'une carte, qui conditionne le
+commit (défaut : la règle du socle).</li>
 </ul>
 </section>
 
@@ -98,6 +107,9 @@ question thématisée) — hissé pour la garde SM-1 (compteur de builds).</li>
   this.newCardBuilder,
   this.selection,
   this.rowContentBuilder,
+  this.fieldBuilders,
+  this.cardFormBuilder,
+  this.cardValidator,
   super.key,
 });</code></pre>
 </section>
@@ -127,7 +139,7 @@ question thématisée) — hissé pour la garde SM-1 (compteur de builds).</li>
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

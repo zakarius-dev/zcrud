@@ -73,7 +73,30 @@
 <li><span class="parameter" id="param-showEffortSelector"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showEffortSelector</span> = <span class="default-value">true</span>, </span></li>
 <li><span class="parameter" id="param-dictation"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">dictation</span>, </span></li>
 <li><span class="parameter" id="param-onDictate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onDictate</span>, </span></li>
-<li><span class="parameter" id="param-dictationListening"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span>?</span> <span class="parameter-name">dictationListening</span>, </span></li>
+<li><span class="parameter" id="param-dictationListening"><span class="type-annotation"><a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span>?</span> <span class="parameter-name">dictationListening</span>, </span></li>
+<li><span class="parameter" id="param-attachments"><span class="type-annotation">ZChatAttachmentController?</span> <span class="parameter-name">attachments</span>, </span></li>
+<li><span class="parameter" id="param-onScanAttachment"><span class="type-annotation">ZChatAttachmentScanCallback?</span> <span class="parameter-name">onScanAttachment</span>, </span></li>
+<li><span class="parameter" id="param-onSelectSuggestion"><span class="type-annotation">void</span> <span class="parameter-name">onSelectSuggestion</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-suggestion"><span class="type-annotation">ZChatSuggestion</span> <span class="parameter-name">suggestion</span></span></li>
+</ol>)?, </span></li>
+<li><span class="parameter" id="param-plusBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">plusBuilder</span>, </span></li>
+<li><span class="parameter" id="param-thinkingBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">thinkingBuilder</span>, </span></li>
+<li><span class="parameter" id="param-webSearchBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">webSearchBuilder</span>, </span></li>
+<li><span class="parameter" id="param-toolsBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">toolsBuilder</span>, </span></li>
+<li><span class="parameter" id="param-effortBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">effortBuilder</span>, </span></li>
+<li><span class="parameter" id="param-modelBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">modelBuilder</span>, </span></li>
+<li><span class="parameter" id="param-stopBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">stopBuilder</span>, </span></li>
+<li><span class="parameter" id="param-sendBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">sendBuilder</span>, </span></li>
+<li><span class="parameter" id="param-hintBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">hintBuilder</span>, </span></li>
+<li><span class="parameter" id="param-attachmentsBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">attachmentsBuilder</span>, </span></li>
+<li><span class="parameter" id="param-attachmentThumbnailBuilder"><span class="type-annotation">ZChatAttachmentThumbnailBuilder?</span> <span class="parameter-name">attachmentThumbnailBuilder</span>, </span></li>
+<li><span class="parameter" id="param-dictationBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">dictationBuilder</span>, </span></li>
+<li><span class="parameter" id="param-draftNoticeBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">draftNoticeBuilder</span>, </span></li>
+<li><span class="parameter" id="param-editingBannerBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">editingBannerBuilder</span>, </span></li>
+<li><span class="parameter" id="param-progressBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">progressBuilder</span>, </span></li>
+<li><span class="parameter" id="param-suggestionsBuilder"><span class="type-annotation">ZChatComposerSlotBuilder?</span> <span class="parameter-name">suggestionsBuilder</span>, </span></li>
+<li><span class="parameter" id="param-suggestionGlyphBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">suggestionGlyphBuilder</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
+<li><span class="parameter" id="param-suggestion"><span class="type-annotation">ZChatSuggestion</span> <span class="parameter-name">suggestion</span></span></li>
+</ol>)?, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -111,6 +134,26 @@ que le type interdit par construction.</p>
   this.dictation,
   this.onDictate,
   this.dictationListening,
+  this.attachments,
+  this.onScanAttachment,
+  this.onSelectSuggestion,
+  this.plusBuilder,
+  this.thinkingBuilder,
+  this.webSearchBuilder,
+  this.toolsBuilder,
+  this.effortBuilder,
+  this.modelBuilder,
+  this.stopBuilder,
+  this.sendBuilder,
+  this.hintBuilder,
+  this.attachmentsBuilder,
+  this.attachmentThumbnailBuilder,
+  this.dictationBuilder,
+  this.draftNoticeBuilder,
+  this.editingBannerBuilder,
+  this.progressBuilder,
+  this.suggestionsBuilder,
+  this.suggestionGlyphBuilder,
   super.key,
 });</code></pre>
 </section>
@@ -140,7 +183,7 @@ que le type interdit par construction.</p>
 <footer>
   <span class="no-break">
     zcrud_chat_material
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

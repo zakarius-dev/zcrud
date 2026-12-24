@@ -88,7 +88,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZAnnotationToolbar.new" class="callable">
-          <span class="name"><a href="../zcrud_document/ZAnnotationToolbar/ZAnnotationToolbar.html">ZAnnotationToolbar</a></span><span class="signature">({<span class="parameter" id="param-controller"><span class="type-annotation"><a href="../zcrud_document/ZAnnotationToolController-class.html">ZAnnotationToolController</a>?</span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-palette"><span class="type-annotation">ZColorPalette</span> <span class="parameter-name">palette</span> = <span class="default-value">const ZColorPalette.defaultStudy()</span>, </span><span class="parameter" id="param-onKindSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentAnnotationKind.html">ZDocumentAnnotationKind</a></span>&gt;</span>?</span> <span class="parameter-name">onKindSelected</span>, </span><span class="parameter" id="param-onColorSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onColorSelected</span>, </span><span class="parameter" id="param-onDebugBuild"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZAnnotationToolController-class.html">ZAnnotationToolController</a></span>&gt;</span>?</span> <span class="parameter-name">onDebugBuild</span>, </span><span class="parameter" id="param-onDebugKindRowBuild"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onDebugKindRowBuild</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_document/ZAnnotationToolbar/ZAnnotationToolbar.html">ZAnnotationToolbar</a></span><span class="signature">({<span class="parameter" id="param-controller"><span class="type-annotation"><a href="../zcrud_document/ZAnnotationToolController-class.html">ZAnnotationToolController</a>?</span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-palette"><span class="type-annotation">ZColorPalette</span> <span class="parameter-name">palette</span> = <span class="default-value">const ZColorPalette.defaultStudy()</span>, </span><span class="parameter" id="param-kinds"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentAnnotationKind.html">ZDocumentAnnotationKind</a></span>&gt;</span></span> <span class="parameter-name">kinds</span> = <span class="default-value">ZDocumentAnnotationKind.values</span>, </span><span class="parameter" id="param-onKindSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentAnnotationKind.html">ZDocumentAnnotationKind</a></span>&gt;</span>?</span> <span class="parameter-name">onKindSelected</span>, </span><span class="parameter" id="param-onColorSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onColorSelected</span>, </span><span class="parameter" id="param-swatchColors"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span>?</span> <span class="parameter-name">swatchColors</span>, </span><span class="parameter" id="param-swatchSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">swatchSize</span>, </span><span class="parameter" id="param-onDebugBuild"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZAnnotationToolController-class.html">ZAnnotationToolController</a></span>&gt;</span>?</span> <span class="parameter-name">onDebugBuild</span>, </span><span class="parameter" id="param-onDebugKindRowBuild"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onDebugKindRowBuild</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit la toolbar.
@@ -135,6 +135,18 @@
 <dd class="inherited">
   Controls how one widget replaces another widget in the tree.
   <div class="features"><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="kinds" class="property">
+  <span class="name"><a href="../zcrud_document/ZAnnotationToolbar/kinds.html">kinds</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_document/ZDocumentAnnotationKind.html">ZDocumentAnnotationKind</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Natures d'annotation proposées, dans l'ordre de rendu.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -212,6 +224,32 @@ concrète).
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="swatchColors" class="property">
+  <span class="name"><a href="../zcrud_document/ZAnnotationToolbar/swatchColors.html">swatchColors</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Couleurs des pastilles, indexées par le rang de la <code>colorKey</code> dans
+<a href="../zcrud_document/ZAnnotationToolbar/palette.html">palette</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="swatchSize" class="property">
+  <span class="name"><a href="../zcrud_document/ZAnnotationToolbar/swatchSize.html">swatchSize</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Côté de la pastille peinte — <strong>pas</strong> celui de la cible tactile, qui
+reste d'au moins 48 dp (AD-13) quelle que soit cette valeur.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -406,7 +444,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_document
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

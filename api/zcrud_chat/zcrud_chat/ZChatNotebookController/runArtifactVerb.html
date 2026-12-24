@@ -96,8 +96,10 @@ du couple.</p>
     _failureOf(pair).value = failure;
     return Left&lt;ZFailure, ZChatActionOutcome&gt;(failure);
   }
-  final bool destructive =
-      _registry.requiresConfirmation(artifactKey, verbKey);
+  final bool destructive = _registry.requiresConfirmation(
+    artifactKey,
+    verbKey,
+  );
   final ZChatArtifactVerbAction described = ZChatArtifactVerbAction(
     messageId: messageId,
     artifactKey: artifactKey,
@@ -107,8 +109,11 @@ du couple.</p>
   final ZResult&lt;ZChatActionOutcome&gt; outcome = switch (verbKey) {
     kZChatArtifactVerbCreate ||
     kZChatArtifactVerbRegenerate ||
-    kZChatArtifactVerbDelete =&gt;
-      await _runNatively(pair, described, destructive: destructive),
+    kZChatArtifactVerbDelete =&gt; await _runNatively(
+      pair,
+      described,
+      destructive: destructive,
+    ),
     _ =&gt; await chat.runAction(described.toAction(destructive: destructive)),
   };
   outcome.fold(
@@ -144,7 +149,7 @@ du couple.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -94,10 +94,16 @@ ZRepetitionInfo apply(ZRepetitionInfo current, int quality, {DateTime? now}) {
   &#47;&#47; — une seconde source divergerait en silence.
   final q = config.clampQuality(quality);
 
-  &#47;&#47; Mise à jour du facteur de facilité (formule SM-2), appliquée quelle
-  &#47;&#47; que soit l&#39;issue, puis bornée aux deux bornes de la config.
-  final rawEase =
-      current.easeFactor + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+  &#47;&#47; Mise à jour du facteur de facilité, déléguée à la stratégie déclarée
+  &#47;&#47; par la config (défaut : la formule SM-2 canonique, à l&#39;identique), puis
+  &#47;&#47; bornée aux deux bornes de la config. Le clamp reste ICI et pas dans la
+  &#47;&#47; stratégie : appliqué des deux côtés, il masquerait une stratégie qui
+  &#47;&#47; déborde.
+  final rawEase = config.easeFactorAdjustment.apply(
+    current.easeFactor,
+    q,
+    config,
+  );
   final easeFactor =
       rawEase.clamp(config.minEaseFactor, config.maxEaseFactor).toDouble();
 
@@ -175,7 +181,7 @@ ZRepetitionInfo apply(ZRepetitionInfo current, int quality, {DateTime? now}) {
 <footer>
   <span class="no-break">
     zcrud_flashcard
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

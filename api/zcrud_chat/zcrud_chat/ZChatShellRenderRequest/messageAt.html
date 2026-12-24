@@ -73,8 +73,11 @@ faire tomber la conversation.</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">ZChatMessage? messageAt(int index) =&gt;
-    index &gt;= 0 &amp;&amp; index &lt; messages.length ? messages[index] : null;</code></pre>
+  <pre class="language-dart"><code class="language-dart">ZChatMessage? messageAt(int index) {
+  final List&lt;ZChatShellSlot&gt; laid = slots;
+  if (index &lt; 0 || index &gt;= laid.length) return null;
+  return laid[index].message;
+}</code></pre>
 </section>
 
 
@@ -102,7 +105,7 @@ faire tomber la conversation.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

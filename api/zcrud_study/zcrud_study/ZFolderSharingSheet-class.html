@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the ZFolderSharingSheet class from the zcrud_study library, for the Dart programming language.">
+  <title>ZFolderSharingSheet class - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study.dart</a></li>
+    <li class="self-crumb">ZFolderSharingSheet class</li>
+  </ol>
+  <div class="self-name">ZFolderSharingSheet</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_study&#47;zcrud_study-library-sidebar.html"
+    data-below-sidebar="zcrud_study&#47;ZFolderSharingSheet-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">ZFolderSharingSheet</span> class 
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>Feuille de partage d'un dossier, montée sur un <a href="../zcrud_study/ZStudySharingPort-class.html">ZStudySharingPort</a>.</p>
+</section>
+
+
+    <section>
+      <dl class="dl-horizontal">
+        
+  <dt>Inheritance</dt>
+  <dd>
+    <ul class="gt-separated dark clazz-relationships">
+      <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
+        <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
+        <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
+        <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
+      <li>ZFolderSharingSheet</li>
+    </ul>
+  </dd>
+
+        
+        
+
+
+        
+        
+
+
+      </dl>
+    </section>
+
+    
+  <section class="summary offset-anchor" id="constructors">
+    <h2>Constructors</h2>
+    <dl class="constructor-summary-list">
+        <dt id="ZFolderSharingSheet.new" class="callable">
+          <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/ZFolderSharingSheet.html">ZFolderSharingSheet</a></span><span class="signature">({<span class="parameter" id="param-port"><span>required</span> <span class="type-annotation"><a href="../zcrud_study/ZStudySharingPort-class.html">ZStudySharingPort</a></span> <span class="parameter-name">port</span>, </span><span class="parameter" id="param-folderId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">folderId</span>, </span><span class="parameter" id="param-labels"><span>required</span> <span class="type-annotation"><a href="../zcrud_study/ZFolderSharingLabels-class.html">ZFolderSharingLabels</a></span> <span class="parameter-name">labels</span>, </span><span class="parameter" id="param-roleLabel"><span>required</span> <span class="type-annotation"><a href="../zcrud_study/ZMembershipRoleLabel.html">ZMembershipRoleLabel</a></span> <span class="parameter-name">roleLabel</span>, </span><span class="parameter" id="param-adminPort"><span class="type-annotation"><a href="../zcrud_study/ZStudySharingAdminPort-class.html">ZStudySharingAdminPort</a>?</span> <span class="parameter-name">adminPort</span>, </span><span class="parameter" id="param-principalResolver"><span class="type-annotation"><a href="../zcrud_study/ZPrincipalResolver.html">ZPrincipalResolver</a>?</span> <span class="parameter-name">principalResolver</span>, </span><span class="parameter" id="param-onRevokeMembership"><span class="type-annotation"><a href="../zcrud_study/ZMembershipRevoker.html">ZMembershipRevoker</a>?</span> <span class="parameter-name">onRevokeMembership</span>, </span><span class="parameter" id="param-initialLink"><span class="type-annotation"><a href="../zcrud_study/ZShareLink-class.html">ZShareLink</a>?</span> <span class="parameter-name">initialLink</span>, </span><span class="parameter" id="param-initialPublicFolder"><span class="type-annotation"><a href="../zcrud_study/ZPublicStudyFolder-class.html">ZPublicStudyFolder</a>?</span> <span class="parameter-name">initialPublicFolder</span>, </span><span class="parameter" id="param-roles"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZMembershipRole.html">ZMembershipRole</a></span>&gt;</span></span> <span class="parameter-name">roles</span> = <span class="default-value">const &lt;ZMembershipRole&gt;[ZMembershipRole.contributor, ZMembershipRole.viewer]</span>, </span><span class="parameter" id="param-onCopyLink"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZShareLink-class.html">ZShareLink</a></span>&gt;</span>?</span> <span class="parameter-name">onCopyLink</span>, </span><span class="parameter" id="param-onSetJoinableWithLink"><span class="type-annotation"><a href="../zcrud_study/ZSharingFlagUpdater.html">ZSharingFlagUpdater</a>?</span> <span class="parameter-name">onSetJoinableWithLink</span>, </span><span class="parameter" id="param-onSetMembersCanInvite"><span class="type-annotation"><a href="../zcrud_study/ZSharingFlagUpdater.html">ZSharingFlagUpdater</a>?</span> <span class="parameter-name">onSetMembersCanInvite</span>, </span><span class="parameter" id="param-joinableWithLink"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">joinableWithLink</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-membersCanInvite"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">membersCanInvite</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-onFailure"><span class="type-annotation"><a href="../zcrud_study/ZSharingFailureReporter.html">ZSharingFailureReporter</a>?</span> <span class="parameter-name">onFailure</span>, </span><span class="parameter" id="param-availability"><span class="type-annotation"><a href="../zcrud_study/ZFeatureAvailability-class.html">ZFeatureAvailability</a>?</span> <span class="parameter-name">availability</span>, </span><span class="parameter" id="param-acl"><span class="type-annotation">ZAcl?</span> <span class="parameter-name">acl</span>, </span><span class="parameter" id="param-featureKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">featureKey</span> = <span class="default-value">zFeatureKeyFolderSharing</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+        </dt>
+        <dd>
+          Construit la feuille autour du <code>port</code> et du dossier <code>folderId</code>.
+            <div class="constructor-modifier features">const</div>
+        </dd>
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="acl" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/acl.html">acl</a></span>
+  <span class="signature">&#8594; ZAcl?</span>
+  
+
+</dt>
+<dd>
+  ACL explicite. <code>null</code> ⇒ lue sur le <code>ZcrudScope</code> (absence ⇒ refus).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="adminPort" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/adminPort.html">adminPort</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZStudySharingAdminPort-class.html">ZStudySharingAdminPort</a>?</span>
+  
+
+</dt>
+<dd>
+  Port compagnon d'administration. Consommé pour toute capacité dont le
+callback historique n'est pas fourni, et seulement si <code>isAvailable</code> vaut
+<code>true</code>. <code>null</code> ⇒ seules les capacités gréées par callback existent.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="availability" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/availability.html">availability</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZFeatureAvailability-class.html">ZFeatureAvailability</a>?</span>
+  
+
+</dt>
+<dd>
+  Disponibilité explicite. <code>null</code> ⇒ lue sur <code>ZFeatureAvailabilityScope</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="featureKey" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/featureKey.html">featureKey</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Clé de fonctionnalité interrogée.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="folderId" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/folderId.html">folderId</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  Dossier gouverné par cette feuille (clé neutre <code>String</code>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="hashCode" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="initialLink" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/initialLink.html">initialLink</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZShareLink-class.html">ZShareLink</a>?</span>
+  
+
+</dt>
+<dd>
+  Lien déjà connu de l'application, ou <code>null</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="initialPublicFolder" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/initialPublicFolder.html">initialPublicFolder</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZPublicStudyFolder-class.html">ZPublicStudyFolder</a>?</span>
+  
+
+</dt>
+<dd>
+  Fiche de galerie déjà connue, ou <code>null</code> (non publié).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="joinableWithLink" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/joinableWithLink.html">joinableWithLink</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Valeur initiale du drapeau « rejoignable par lien ».
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="key" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/key.html">key</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span>
+  
+
+</dt>
+<dd class="inherited">
+  Controls how one widget replaces another widget in the tree.
+  <div class="features"><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="labels" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/labels.html">labels</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZFolderSharingLabels-class.html">ZFolderSharingLabels</a></span>
+  
+
+</dt>
+<dd>
+  Libellés injectés.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="membersCanInvite" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/membersCanInvite.html">membersCanInvite</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Valeur initiale du drapeau « les membres peuvent inviter ».
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onCopyLink" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/onCopyLink.html">onCopyLink</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZShareLink-class.html">ZShareLink</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Remise du jeton de lien à l'application (presse-papiers, partage
+système…). <code>null</code> ⇒ action de copie ABSENTE : ce paquet ne dépend
+d'aucun service de plateforme.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onFailure" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/onFailure.html">onFailure</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZSharingFailureReporter.html">ZSharingFailureReporter</a>?</span>
+  
+
+</dt>
+<dd>
+  Canal d'échec de l'application, en plus de l'aire annoncée.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onRevokeMembership" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/onRevokeMembership.html">onRevokeMembership</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZMembershipRevoker.html">ZMembershipRevoker</a>?</span>
+  
+
+</dt>
+<dd>
+  Révocation d'une adhésion. <strong>Prioritaire</strong> sur
+<a href="../zcrud_study/ZStudySharingAdminPort/revokeMembership.html">ZStudySharingAdminPort.revokeMembership</a>. <code>null</code> ⇒ la voie du port
+compagnon prend le relais ; sans elle non plus, action ABSENTE.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onSetJoinableWithLink" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/onSetJoinableWithLink.html">onSetJoinableWithLink</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZSharingFlagUpdater.html">ZSharingFlagUpdater</a>?</span>
+  
+
+</dt>
+<dd>
+  Mutateur du drapeau « rejoignable par lien ». <strong>Prioritaire</strong> sur
+<a href="../zcrud_study/ZStudySharingAdminPort/setJoinableByLink.html">ZStudySharingAdminPort.setJoinableByLink</a>. <code>null</code> ⇒ la voie du port
+compagnon prend le relais ; sans elle non plus, interrupteur ABSENT.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onSetMembersCanInvite" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/onSetMembersCanInvite.html">onSetMembersCanInvite</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZSharingFlagUpdater.html">ZSharingFlagUpdater</a>?</span>
+  
+
+</dt>
+<dd>
+  Mutateur du drapeau « les membres peuvent inviter ». <strong>Prioritaire</strong> sur
+<a href="../zcrud_study/ZStudySharingAdminPort/setMembersCanInvite.html">ZStudySharingAdminPort.setMembersCanInvite</a>. <code>null</code> ⇒ la voie du port
+compagnon prend le relais ; sans elle non plus, interrupteur ABSENT.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="port" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/port.html">port</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZStudySharingPort-class.html">ZStudySharingPort</a></span>
+  
+
+</dt>
+<dd>
+  Port de partage injecté par l'application hôte.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="principalResolver" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/principalResolver.html">principalResolver</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZPrincipalResolver.html">ZPrincipalResolver</a>?</span>
+  
+
+</dt>
+<dd>
+  Résolveur de la saisie d'invitation. <code>null</code> ⇒ surface d'invitation
+ABSENTE de l'arbre (invariant AD-4 : capacité absente, jamais inerte).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="roleLabel" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/roleLabel.html">roleLabel</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_study/ZMembershipRoleLabel.html">ZMembershipRoleLabel</a></span>
+  
+
+</dt>
+<dd>
+  Fabrique INJECTÉE des libellés de rôle : le socle ne traduit aucun rôle.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="roles" class="property">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/roles.html">roles</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZMembershipRole.html">ZMembershipRole</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Rôles proposés à l'octroi (ordre préservé).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="createElement" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/StatefulElement-class.html">StatefulElement</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Creates a <a href="https://api.flutter.dev/flutter/widgets/StatefulElement-class.html">StatefulElement</a> to manage this widget's location in the tree.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="createState" class="callable">
+  <span class="name"><a href="../zcrud_study/ZFolderSharingSheet/createState.html">createState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_study/ZFolderSharingSheet-class.html">ZFolderSharingSheet</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Creates the mutable state for this widget at a given location in the tree.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
+        <dt id="debugDescribeChildren" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree/debugDescribeChildren.html">debugDescribeChildren</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode-class.html">DiagnosticsNode</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Returns a list of <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode-class.html">DiagnosticsNode</a> objects describing this node's
+children.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="debugFillProperties" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/debugFillProperties.html">debugFillProperties</a></span><span class="signature">(<wbr><span class="parameter" id="debugFillProperties-param-properties"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticPropertiesBuilder-class.html">DiagnosticPropertiesBuilder</a></span> <span class="parameter-name">properties</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Add additional properties associated with the node.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toDiagnosticsNode" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree/toDiagnosticsNode.html">toDiagnosticsNode</a></span><span class="signature">(<wbr>{<span class="parameter" id="toDiagnosticsNode-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">name</span>, </span><span class="parameter" id="toDiagnosticsNode-param-style"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticsTreeStyle.html">DiagnosticsTreeStyle</a>?</span> <span class="parameter-name">style</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode-class.html">DiagnosticsNode</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Returns a debug representation of the object that is used by debugging
+tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode/toStringDeep.html">DiagnosticsNode.toStringDeep</a>.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toString" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/Diagnosticable/toString.html">toString</a></span><span class="signature">(<wbr>{<span class="parameter" id="toString-param-minLevel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticLevel.html">DiagnosticLevel</a></span> <span class="parameter-name">minLevel</span> = <span class="default-value">DiagnosticLevel.info</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A string representation of this object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toStringDeep" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree/toStringDeep.html">toStringDeep</a></span><span class="signature">(<wbr>{<span class="parameter" id="toStringDeep-param-prefixLineOne"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">prefixLineOne</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="toStringDeep-param-prefixOtherLines"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">prefixOtherLines</span>, </span><span class="parameter" id="toStringDeep-param-minLevel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticLevel.html">DiagnosticLevel</a></span> <span class="parameter-name">minLevel</span> = <span class="default-value">DiagnosticLevel.debug</span>, </span><span class="parameter" id="toStringDeep-param-wrapWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">wrapWidth</span> = <span class="default-value">65</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Returns a string representation of this node and its descendants.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toStringShallow" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree/toStringShallow.html">toStringShallow</a></span><span class="signature">(<wbr>{<span class="parameter" id="toStringShallow-param-joiner"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">joiner</span> = <span class="default-value">&#39;, &#39;</span>, </span><span class="parameter" id="toStringShallow-param-minLevel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/DiagnosticLevel.html">DiagnosticLevel</a></span> <span class="parameter-name">minLevel</span> = <span class="default-value">DiagnosticLevel.debug</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Returns a one-line detailed description of the object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toStringShort" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/toStringShort.html">toStringShort</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A short, textual description of this widget.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  The equality operator.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+    
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_study</a></li>
+    <li><a href="../zcrud_study/">zcrud_study</a></li>
+    <li class="self-crumb">ZFolderSharingSheet class</li>
+</ol>
+
+    <h5>zcrud_study library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

@@ -58,6 +58,7 @@
 <li><span class="parameter" id="param-uploader"><span class="type-annotation"><a href="../../zcrud_chat/ZChatAttachmentUploader-class.html">ZChatAttachmentUploader</a>?</span> <span class="parameter-name">uploader</span>, </span></li>
 <li><span class="parameter" id="param-maxFiles"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxFiles</span> = <span class="default-value">kZChatDefaultMaxAttachments</span>, </span></li>
 <li><span class="parameter" id="param-maxFileSizeBytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">maxFileSizeBytes</span> = <span class="default-value">kZChatDefaultMaxAttachmentBytes</span>, </span></li>
+<li><span class="parameter" id="param-retainFailed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">retainFailed</span> = <span class="default-value">true</span>, </span></li>
 <li><span class="parameter" id="param-allowedMimeTypes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">allowedMimeTypes</span>, </span></li>
 </ol>})
     </section>
@@ -79,6 +80,7 @@ fonctionnel exigé d'une couture.</p>
   this.uploader,
   this.maxFiles = kZChatDefaultMaxAttachments,
   this.maxFileSizeBytes = kZChatDefaultMaxAttachmentBytes,
+  this.retainFailed = true,
   Set&lt;String&gt;? allowedMimeTypes,
 }) : allowedMimeTypes =
          allowedMimeTypes ?? kZChatDefaultAllowedAttachmentMimeTypes;</code></pre>
@@ -109,7 +111,7 @@ fonctionnel exigé d'une couture.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

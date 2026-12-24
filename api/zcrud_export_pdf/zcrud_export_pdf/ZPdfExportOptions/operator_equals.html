@@ -110,7 +110,9 @@ bool operator ==(Object other) =&gt;
         title == other.title &amp;&amp;
         repeatHeader == other.repeatHeader &amp;&amp;
         latexEnabled == other.latexEnabled &amp;&amp;
-        header == other.header;</code></pre>
+        header == other.header &amp;&amp;
+        rightToLeft == other.rightToLeft &amp;&amp;
+        _sameFont(other.fontBytes);</code></pre>
 </section>
 
 
@@ -138,7 +140,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_export_pdf
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

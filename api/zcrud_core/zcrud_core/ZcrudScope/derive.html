@@ -83,6 +83,8 @@
 <li><span class="parameter" id="derive-param-dateDisplayFormatter"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">dateDisplayFormatter</span> = <span class="default-value">_zScopeUndefined</span>, </span></li>
 <li><span class="parameter" id="derive-param-numberDisplayFormatter"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">numberDisplayFormatter</span> = <span class="default-value">_zScopeUndefined</span>, </span></li>
 <li><span class="parameter" id="derive-param-defaultTextConfig"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">defaultTextConfig</span> = <span class="default-value">_zScopeUndefined</span>, </span></li>
+<li><span class="parameter" id="derive-param-readOnlyFieldsAsCards"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">readOnlyFieldsAsCards</span> = <span class="default-value">_zScopeUndefined</span>, </span></li>
+<li><span class="parameter" id="derive-param-loadingIndicatorBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">loadingIndicatorBuilder</span> = <span class="default-value">_zScopeUndefined</span>, </span></li>
 </ol>})
 
       
@@ -142,6 +144,8 @@ typiquement une ACL propre à la ressource affichée :</p>
   Object? dateDisplayFormatter = _zScopeUndefined,
   Object? numberDisplayFormatter = _zScopeUndefined,
   Object? defaultTextConfig = _zScopeUndefined,
+  Object? readOnlyFieldsAsCards = _zScopeUndefined,
+  Object? loadingIndicatorBuilder = _zScopeUndefined,
 }) {
   final ZcrudScope base = maybeOf(context) ?? ZcrudScope(child: child);
   return base.copyWith(
@@ -171,6 +175,8 @@ typiquement une ACL propre à la ressource affichée :</p>
     dateDisplayFormatter: dateDisplayFormatter,
     numberDisplayFormatter: numberDisplayFormatter,
     defaultTextConfig: defaultTextConfig,
+    readOnlyFieldsAsCards: readOnlyFieldsAsCards,
+    loadingIndicatorBuilder: loadingIndicatorBuilder,
     child: child,
   );
 }</code></pre>
@@ -201,7 +207,7 @@ typiquement une ACL propre à la ressource affichée :</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

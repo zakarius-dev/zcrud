@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the bodyPlacement property from the ZFolderCard class, for the Dart programming language.">
+  <title>bodyPlacement property - ZFolderCard class - zcrud_study library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/">zcrud_study.dart</a></li>
+    <li><a href="../../zcrud_study/ZFolderCard-class.html">ZFolderCard</a></li>
+    <li class="self-crumb">bodyPlacement property</li>
+  </ol>
+  <div class="self-name">bodyPlacement</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_study&#47;ZFolderCard-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">bodyPlacement</span> property 
+</h1></div>
+
+    
+      <section class="multi-line-signature">
+        
+        <a href="../../zcrud_study/ZFolderCardBodyPlacement.html">ZFolderCardBodyPlacement</a>?
+        <span class="name ">bodyPlacement</span>
+        <div class="features"><span class="feature">final</span></div>
+
+      </section>
+      
+<section class="desc markdown">
+  <p>Où se place le bloc de tête (titre + sous-titre) quand la hauteur
+DISPONIBLE dépasse la hauteur naturelle du contenu — c'est-à-dire en
+cellule de grille, jamais en usage autonome.</p>
+<ul>
+<li><a href="../../zcrud_study/ZFolderCardBodyPlacement.html">ZFolderCardBodyPlacement.bottom</a> (<strong>défaut</strong>) — le bloc est ancré en
+BAS de la hauteur résiduelle : la pastille reste en haut, le vide
+s'ouvre ENTRE la pastille et le titre.</li>
+<li><a href="../../zcrud_study/ZFolderCardBodyPlacement.html">ZFolderCardBodyPlacement.top</a> — pastille, titre et sous-titre
+solidaires en HAUT, le vide s'ouvre entre ce bloc et le pied.</li>
+</ul>
+<p><code>null</code> ⇒ <a href="../../zcrud_study/ZFolderCardBodyPlacement.html">ZFolderCardBodyPlacement.bottom</a>, le rendu historique : une
+carte qui ne déclare rien rend <strong>exactement</strong> le pixel d'avant, en
+cellule bornée comme à hauteur libre.</p>
+<p>À hauteur NON bornée, les deux valeurs rendent le même pixel : sans
+hauteur résiduelle, il n'y a rien à répartir.</p>
+<p>Le patron anti-overflow est tenu dans les deux cas : le titre reste borné
+à la place réellement disponible et le sous-titre absorbe le reliquat.</p>
+</section>
+
+      
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">final ZFolderCardBodyPlacement? bodyPlacement;</code></pre>
+</section>
+
+
+    
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/">zcrud_study</a></li>
+    <li><a href="../../zcrud_study/ZFolderCard-class.html">ZFolderCard</a></li>
+    <li class="self-crumb">bodyPlacement property</li>
+</ol>
+
+  <h5>ZFolderCard class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

@@ -110,7 +110,8 @@ and</li>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
   &#47;&#47; Couleur d&#39;erreur dérivée du thème injecté (ZcrudScope) ou du ColorScheme.
-  final errorColor = ZcrudTheme.of(context).errorColor ??
+  final errorColor =
+      ZcrudTheme.of(context).errorColor ??
       Theme.of(context).colorScheme.error;
   return _ZStateScaffold(
     icon: icon ?? Icons.error_outline,
@@ -150,7 +151,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the scopeRefs property from the ZStudyArtifact mixin, for the Dart programming language.">
+  <title>scopeRefs property - ZStudyArtifact mixin - zcrud_study_kernel library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">zcrud_study_kernel</a></li>
+    <li><a href="../../zcrud_study_kernel/">zcrud_study_kernel.dart</a></li>
+    <li><a href="../../zcrud_study_kernel/ZStudyArtifact-mixin.html">ZStudyArtifact</a></li>
+    <li class="self-crumb">scopeRefs property</li>
+  </ol>
+  <div class="self-name">scopeRefs</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="zcrud_study_kernel&#47;ZStudyArtifact-mixin-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-property">scopeRefs</span> property 
+</h1></div>
+
+    
+
+    
+        
+  <section id="getter">
+    <section class="multi-line-signature">
+      
+      <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../zcrud_study_kernel/ZStudyRef-class.html">ZStudyRef</a></span>&gt;</span></span>
+      get
+      <span class="name ">scopeRefs</span>
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Cibles distinctes de tous les rattachements, portée principale comprise
+si elle est déclarée, dans un ordre stable (portée principale d'abord,
+puis l'ordre de <a href="../../zcrud_study_kernel/ZStudyArtifact/bindings.html">bindings</a>).</p>
+<p>Les rattachements de propagation <code>none</code> sont <strong>inclus</strong> : ils désignent
+bien une cible, ils n'en étendent simplement pas la portée.</p>
+</section>
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">List&lt;ZStudyRef&gt; get scopeRefs {
+  final out = &lt;ZStudyRef&gt;[];
+  final seen = &lt;String&gt;{};
+  void add(ZStudyRef ref) {
+    &#47;&#47; Clé de dédoublonnage locale à cet appel : le préfixe de longueur
+    &#47;&#47; rend l&#39;encodage injectif, donc sans collision possible entre un
+    &#47;&#47; type contenant le séparateur et un identifiant qui le contient.
+    final key = &#39;${ref.type.length}:${ref.type}:${ref.id}&#39;;
+    if (seen.add(key)) out.add(ref);
+  }
+
+  final primary = primaryScopeRef;
+  if (primary != null) add(primary);
+  for (final binding in bindings) {
+    add(binding.targetRef);
+  }
+  return List&lt;ZStudyRef&gt;.unmodifiable(out);
+}</code></pre>
+</section>
+
+  </section>
+
+
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">zcrud_study_kernel</a></li>
+    <li><a href="../../zcrud_study_kernel/">zcrud_study_kernel</a></li>
+    <li><a href="../../zcrud_study_kernel/ZStudyArtifact-mixin.html">ZStudyArtifact</a></li>
+    <li class="self-crumb">scopeRefs property</li>
+</ol>
+
+  <h5>ZStudyArtifact mixin</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_study_kernel
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

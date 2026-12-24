@@ -73,6 +73,7 @@
 <li><span class="parameter" id="registerZMarkdownFields-param-copyFormats"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_markdown/ZMarkdownCopyFormat-class.html">ZMarkdownCopyFormat</a></span>&gt;</span></span> <span class="parameter-name">copyFormats</span> = <span class="default-value">const &lt;ZMarkdownCopyFormat&gt;[]</span>, </span></li>
 <li><span class="parameter" id="registerZMarkdownFields-param-copiedFeedbackText"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">copiedFeedbackText</span>, </span></li>
 <li><span class="parameter" id="registerZMarkdownFields-param-copySemanticsLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">copySemanticsLabel</span>, </span></li>
+<li><span class="parameter" id="registerZMarkdownFields-param-extraEmbedRenderers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_markdown/ZEmbedRenderer-class.html">ZEmbedRenderer</a></span>&gt;</span></span> <span class="parameter-name">extraEmbedRenderers</span> = <span class="default-value">const &lt;ZEmbedRenderer&gt;[]</span>, </span></li>
 </ol>})
 
         
@@ -114,13 +115,18 @@ souple. <code>styleSet</code>/<code>chrome</code>/<code>textScaleFactor</code>/<
 REGISTRE partagés par tous les champs rich-text du sous-arbre (styles
 « signature » de l'hôte, habillage carte, échelle, formules).
 <code>toolbarConfig</code> :
-config granulaire de la barre d'outils (boutons + <code>themedBarBackground</code>)
-partagée par tous les champs rich-text — le registre est la SEULE voie de
-construction pour un hôte, donc tout paramètre par-champ de <a href="../zcrud_markdown/ZMarkdownField-class.html">ZMarkdownField</a>
-DOIT être posable ici (garde de parité
-<code>z_markdown_registration_parity_test.dart</code>). <code>showLabel</code> : <code>false</code> masque
-le libellé rendu par le champ (hôte posant le sien).
-Tous OPTIONNELS : omis ⇒ comportement INCHANGÉ.</p>
+config granulaire de la barre d'outils (boutons + habillage) partagée par
+tous les champs rich-text — le registre est la SEULE voie de construction
+pour un hôte, donc tout paramètre par-champ de <a href="../zcrud_markdown/ZMarkdownField-class.html">ZMarkdownField</a> DOIT être
+posable ici (garde de parité <code>z_markdown_registration_parity_test.dart</code>).
+<code>showLabel</code> : <code>false</code> masque le libellé rendu par le champ (hôte posant le
+sien). <code>extraEmbedRenderers</code> : rendus d'embed déclarés par l'appelant,
+partagés par tous les champs rich-text du sous-arbre (vide ⇒ inchangé).</p>
+<p>Tous OPTIONNELS. <strong>Omis ne veut pas dire « nu »</strong> : un champ
+<code>inlineMarkdown</code> rend par défaut sa carte (en-tête icône + libellé, bordure
+teintée, pilule d'action) et sa barre compacte habillée. <code>chrome</code> et
+<code>toolbarConfig</code> REMPLACENT ces défauts, ils ne s'y ajoutent pas ; les modes
+<code>markdown</code>/<code>richText</code> (<code>block</code>) gardent leur rendu.</p>
 </section>
 
 
@@ -146,6 +152,7 @@ Tous OPTIONNELS : omis ⇒ comportement INCHANGÉ.</p>
   List&lt;ZMarkdownCopyFormat&gt; copyFormats = const &lt;ZMarkdownCopyFormat&gt;[],
   String? copiedFeedbackText,
   String? copySemanticsLabel,
+  List&lt;ZEmbedRenderer&gt; extraEmbedRenderers = const &lt;ZEmbedRenderer&gt;[],
 }) {
   Widget build(ZFieldWidgetContext ctx, ZMarkdownFieldMode mode) =&gt;
       ZMarkdownField.fromContext(
@@ -170,6 +177,7 @@ Tous OPTIONNELS : omis ⇒ comportement INCHANGÉ.</p>
         copyFormats: copyFormats,
         copiedFeedbackText: copiedFeedbackText,
         copySemanticsLabel: copySemanticsLabel,
+        extraEmbedRenderers: extraEmbedRenderers,
       );
 
   registry.register(
@@ -211,7 +219,7 @@ Tous OPTIONNELS : omis ⇒ comportement INCHANGÉ.</p>
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -86,6 +86,25 @@ par l'estampille <code>ZSyncMeta</code> à chaque écriture.</p>
     ...extra,
     ...ZStudyFolderZcrud(this).toMap(),
   };
+  if (subjectId == null) {
+    map.remove(&#39;subject_id&#39;);
+  }
+  &#47;&#47; Canaux de rattachement : une clé n&#39;est émise que si le canal porte
+  &#47;&#47; quelque chose. Un dossier sans rattachement produit donc exactement la
+  &#47;&#47; map qu&#39;il produisait avant l&#39;existence de ces canaux — c&#39;est ce que
+  &#47;&#47; vérifie la garde d&#39;inertie, littéral figé à l&#39;appui.
+  if (ownerRef != null) {
+    map[&#39;owner_ref&#39;] = ownerRef!.toMap();
+  }
+  if (primaryScopeRef != null) {
+    map[&#39;primary_scope_ref&#39;] = primaryScopeRef!.toMap();
+  }
+  if (bindings.isNotEmpty) {
+    map[&#39;bindings&#39;] = zStudyEncodeList(
+      bindings,
+      (ZStudyBinding binding) =&gt; binding.toMap(),
+    );
+  }
   if (extension != null) {
     map[&#39;extension&#39;] = extension!.toJson();
   }
@@ -118,7 +137,7 @@ par l'estampille <code>ZSyncMeta</code> à chaque écriture.</p>
 <footer>
   <span class="no-break">
     zcrud_study_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

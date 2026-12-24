@@ -66,10 +66,10 @@
 publics de <code>zcrud_core</code> (<code>ZListRow</code> complet de la ligne + <code>ZListColumn</code>
 courante), SANS exposer de type Syncfusion à l'appelant ni ajouter de
 champ à <code>ZListColumn</code>/<code>ZListRow</code> (<code>zcrud_core</code> intact). Défaut <code>null</code> :
-aucune coloration, comportement inchangé. Ne doit jamais lever (invariant
-AD-10) ; une exception de l'appelant est <strong>propagée telle quelle</strong> (pas
-de <code>try/catch</code> silencieux ici — l'appelant reste responsable de son
-builder).</p>
+aucune coloration, comportement inchangé.</p>
+<p>Une exception levée ici ne fait tomber que sa cellule, rendue sans
+couleur : elle est signalée par <code>FlutterError.reportError</code>, une fois par
+colonne pour un même jeu de données.</p>
 </section>
 
       
@@ -104,7 +104,7 @@ builder).</p>
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -114,11 +114,7 @@ Widget build(BuildContext context) {
     &#47;&#47; un état, deux surfaces.
     valueListenable: controller.settings,
     builder:
-        (
-          BuildContext context,
-          ZChatGenerationSettings settings,
-          Widget? _,
-        ) {
+        (BuildContext context, ZChatGenerationSettings settings, Widget? _) {
           final bool active = settings.revealThinkingSteps ?? false;
           final String resolved = zChatLabel(
             context,
@@ -156,9 +152,7 @@ Widget build(BuildContext context) {
                   &#47;&#47; jamais la seule couleur, jamais la seule sémantique. La
                   &#47;&#47; teinte s&#39;y AJOUTE ; le style porte sa propre couleur, il
                   &#47;&#47; n&#39;hériterait pas de l&#39;enveloppe de premier plan.
-                  style: active
-                      ? _tinted(styles.chosen, tint)
-                      : styles.plain,
+                  style: active ? _tinted(styles.chosen, tint) : styles.plain,
                   textAlign: TextAlign.start,
                 ),
               if (badge != null) ...&lt;Widget&gt;[
@@ -199,7 +193,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

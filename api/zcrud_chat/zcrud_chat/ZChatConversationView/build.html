@@ -126,11 +126,23 @@ Widget build(BuildContext context) {
                       controller: controller,
                       messages: messages,
                       activeRequestIds: active,
+                      streamAnchors: &lt;String, int&gt;{
+                        for (final String id in active)
+                          if (controller.displayIndexOf(id) case final int at)
+                            id: at,
+                      },
                       collapsedMaxHeight: collapsedMaxHeight,
+                      summaryDetail: summaryDetail,
                       padding: padding ?? theme.formPadding,
                       reverse: reverse,
+                      scrollController: scrollController,
+                      emptyBuilder: emptyBuilder,
+                      footerBuilder: footerBuilder,
                       identityBuilder: identityBuilder,
+                      thinkingBuilder: thinkingBuilder,
+                      onCitationTap: onCitationTap,
                       actionsBuilder: actionsBuilder,
+                      itemFrameBuilder: itemFrameBuilder,
                       shell: shell,
                     ),
                   );
@@ -142,7 +154,20 @@ Widget build(BuildContext context) {
   &#47;&#47; construit au-dessus d&#39;elle : le composer est donc un frère des
   &#47;&#47; tranches `messages`&#47;`activeRequests`, jamais leur descendant (invariant
   &#47;&#47; AD-2 — un tour ne le reconstruit pas).
-  return _zChatComposeSurface(thread: thread, composer: composer);
+  final WidgetBuilder? overlay = threadOverlayBuilder;
+  return _zChatComposeSurface(
+    &#47;&#47; La surcouche est empilée sur le fil AVANT la composition avec la
+    &#47;&#47; saisie : elle ne peut donc pas la couvrir.
+    thread: overlay == null
+        ? thread
+        : Stack(
+            children: &lt;Widget&gt;[
+              thread,
+              Positioned.fill(child: Builder(builder: overlay)),
+            ],
+          ),
+    composer: composer,
+  );
 }</code></pre>
 </section>
 
@@ -171,7 +196,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

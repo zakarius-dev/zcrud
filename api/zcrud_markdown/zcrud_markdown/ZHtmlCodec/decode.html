@@ -89,7 +89,11 @@ List&lt;Map&lt;String, dynamic&gt;&gt; decode(Object? persisted) {
     &#47;&#47; `HtmlToDelta().convert` retourne une `Delta` (dart_quill_delta, le même
     &#47;&#47; type que `flutter_quill&#47;quill_delta.dart` re-exporte) → ops NEUTRES via
     &#47;&#47; le convertisseur partagé (aucun type de conversion ne fuit).
-    final delta = html_from.HtmlToDelta().convert(html);
+    &#47;&#47; Liste vide ⇒ `HtmlToDelta` reçoit `[]`, exactement ce que fait son
+    &#47;&#47; repli interne quand le paramètre est omis (`customBlocks ?? []`) :
+    &#47;&#47; le décodage est donc IDENTIQUE à l&#39;appel sans paramètre.
+    final delta =
+        html_from.HtmlToDelta(customBlocks: customBlocks).convert(html);
     return DeltaNeutralOps.deltaToNeutralOps(delta);
   } on Object catch (error, stack) {
     &#47;&#47; AD-10 : HTML malformé&#47;legacy → `[]`, jamais de throw.
@@ -127,7 +131,7 @@ List&lt;Map&lt;String, dynamic&gt;&gt; decode(Object? persisted) {
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

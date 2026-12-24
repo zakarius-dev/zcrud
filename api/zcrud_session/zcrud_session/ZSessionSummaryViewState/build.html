@@ -193,12 +193,13 @@ Widget build(BuildContext context) {
     scale,
     masteredThreshold,
   );
+  final verdict = widget.verdict;
 
   final content = Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.center,
     children: &lt;Widget&gt;[
-      if (widget.celebration != ZSummaryCelebration.none) ...&lt;Widget&gt;[
+      if (_effectiveCelebration != ZSummaryCelebration.none) ...&lt;Widget&gt;[
         _buildCelebrationHeader(context),
         SizedBox(height: theme.gapL),
       ],
@@ -212,6 +213,12 @@ Widget build(BuildContext context) {
         style: Theme.of(context).textTheme.headlineSmall,
       ),
       SizedBox(height: theme.gapM),
+      &#47;&#47; Aucun verdict : aucun nœud. L&#39;arbre est alors celui d&#39;avant, au
+      &#47;&#47; widget près.
+      if (verdict != null) ...&lt;Widget&gt;[
+        _buildVerdict(context, verdict),
+        SizedBox(height: theme.gapM),
+      ],
       &#47;&#47; Les anneaux sont alimentés par la fonction pure du DTO : jamais un
       &#47;&#47; ratio recalculé ici. `total == 0` donne un ratio de 0 (aucune
       &#47;&#47; division par zéro) ; `correct &gt; total` donne un ratio clampé.
@@ -293,7 +300,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

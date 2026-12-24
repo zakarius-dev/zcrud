@@ -76,6 +76,9 @@ n'ait pas à la ré-extraire.</p>
 <p><strong>Sans mémoire d'un appel à l'autre</strong> : le résultat ne dépend que de
 <code>raw</code> et de <code>row</code>. C'est ce qui garantit qu'une ligne sans devise retombe
 sur le repli déclaré et jamais sur la devise de la ligne précédente.</p>
+<p>Le montant d'une colonne monétaire passe par le port de nombres capturé
+dans <a href="../../zcrud_core/ZListColumn/formatting.html">formatting</a> (<a href="../../zcrud_core/ZListFormat/numberFormatter.html">ZListFormat.numberFormatter</a>), comme une colonne
+numérique ordinaire.</p>
 </section>
 
 
@@ -86,7 +89,14 @@ sur le repli déclaré et jamais sur la devise de la ligne précédente.</p>
   final withRow = formatWithRow;
   if (withRow != null) return withRow(raw, row);
   final money = currency;
-  if (money != null) return money.textFor(raw, row);
+  if (money != null) {
+    return money.textFor(
+      raw,
+      row,
+      numberFormatter: formatting.numberFormatter,
+      localeTag: formatting.localeTag,
+    );
+  }
   return format(raw);
 }</code></pre>
 </section>
@@ -116,7 +126,7 @@ sur le repli déclaré et jamais sur la devise de la ligne précédente.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

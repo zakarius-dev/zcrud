@@ -59,6 +59,21 @@
 n'en lit jamais le contenu ; le libellé vient d'une clé de registre
 (<a href="../zcrud_chat/ZChatModelOption/labelKey.html">labelKey</a>) ou d'un texte déjà localisé (<a href="../zcrud_chat/ZChatModelOption/label.html">label</a>) — exactement l'un des
 deux.</p>
+<h2 id="dire-autre-chose-quun-identifiant">Dire autre chose qu'un identifiant</h2>
+<p>Une option peut porter une <strong>description</strong> (<a href="../zcrud_chat/ZChatModelOption/description.html">description</a> ou
+<a href="../zcrud_chat/ZChatModelOption/descriptionKey.html">descriptionKey</a>, exactement l'une des deux) et un <strong>badge</strong> (<a href="../zcrud_chat/ZChatModelOption/badge.html">badge</a>) :
+de quoi distinguer deux modèles autrement que par leur nom. Les deux sont
+<strong>additifs</strong> — <code>null</code> de part et d'autre, le menu est rendu exactement
+comme avant qu'ils existent (invariant AD-4).</p>
+<h2 id="dire-ce-quelle-exige-et-la-verrouiller">Dire ce qu'elle exige, et la verrouiller</h2>
+<p>Une <strong>ligne secondaire</strong> (<a href="../zcrud_chat/ZChatModelOption/caption.html">caption</a> ou <a href="../zcrud_chat/ZChatModelOption/captionKey.html">captionKey</a>, exactement l'une des
+deux) se rend sous la description, dans un style distinct : la place d'une
+condition d'accès (« Inclus dans l'offre Pro »), qui ne doit ni se
+confondre avec la description ni être tronquée avec elle.</p>
+<p>Une option <a href="../zcrud_chat/ZChatModelOption/locked.html">locked</a> reste visible dans le menu, porte une marque de verrou
+et n'est <strong>jamais</strong> remontée par <code>onSelect</code> : son toucher appelle
+<code>ZChatComposerModelSelector.onLockedSelect</code>, où l'hôte explique ou propose
+l'accès. Sans ce rappel, l'option est inerte.</p>
 </section>
 
 
@@ -75,7 +90,7 @@ deux.</p>
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -88,14 +103,14 @@ deux.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatModelOption.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatModelOption/ZChatModelOption.html">ZChatModelOption</a></span><span class="signature">({<span class="parameter" id="param-id"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="param-label"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">label</span>, </span><span class="parameter" id="param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">icon</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatModelOption/ZChatModelOption.html">ZChatModelOption</a></span><span class="signature">({<span class="parameter" id="param-id"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="param-label"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">label</span>, </span><span class="parameter" id="param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">icon</span>, </span><span class="parameter" id="param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">description</span>, </span><span class="parameter" id="param-descriptionKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">descriptionKey</span>, </span><span class="parameter" id="param-badge"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">badge</span>, </span><span class="parameter" id="param-caption"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">caption</span>, </span><span class="parameter" id="param-captionKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">captionKey</span>, </span><span class="parameter" id="param-locked"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">locked</span> = <span class="default-value">false</span></span>})</span>
         </dt>
         <dd>
           Option à libellé <strong>déjà localisé par l'hôte</strong>.
             <div class="constructor-modifier features">const</div>
         </dd>
         <dt id="ZChatModelOption.byKey" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatModelOption/ZChatModelOption.byKey.html">ZChatModelOption.byKey</a></span><span class="signature">({<span class="parameter" id="byKey-param-id"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="byKey-param-labelKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">labelKey</span>, </span><span class="parameter" id="byKey-param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">icon</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatModelOption/ZChatModelOption.byKey.html">ZChatModelOption.byKey</a></span><span class="signature">({<span class="parameter" id="byKey-param-id"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">id</span>, </span><span class="parameter" id="byKey-param-labelKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">labelKey</span>, </span><span class="parameter" id="byKey-param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">icon</span>, </span><span class="parameter" id="byKey-param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">description</span>, </span><span class="parameter" id="byKey-param-descriptionKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">descriptionKey</span>, </span><span class="parameter" id="byKey-param-badge"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">badge</span>, </span><span class="parameter" id="byKey-param-caption"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">caption</span>, </span><span class="parameter" id="byKey-param-captionKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">captionKey</span>, </span><span class="parameter" id="byKey-param-locked"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">locked</span> = <span class="default-value">false</span></span>})</span>
         </dt>
         <dd>
           Option à libellé par <strong>clé</strong> (registre + repli de l'hôte).
@@ -109,6 +124,74 @@ deux.</p>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="badge" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatModelOption/badge.html">badge</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span>
+  
+
+</dt>
+<dd>
+  Badge d'hôte posé après le libellé dans le menu — décoratif pour le
+lecteur d'écran (l'état de sélection est déjà annoncé). <code>null</code> signifie
+absent (invariant AD-4).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="caption" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatModelOption/caption.html">caption</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Ligne secondaire <strong>déjà localisée par l'hôte</strong>, rendue sous la
+description dans un style distinct et annoncée après elle. Exclusive de
+<a href="../zcrud_chat/ZChatModelOption/captionKey.html">captionKey</a> ; <code>null</code> signifie absente.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="captionKey" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatModelOption/captionKey.html">captionKey</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Clé de la ligne secondaire (registre + repli de l'hôte). Exclusive de
+<a href="../zcrud_chat/ZChatModelOption/caption.html">caption</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="description" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatModelOption/description.html">description</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Description <strong>déjà localisée par l'hôte</strong>, rendue sous le libellé dans
+le menu et annoncée après lui. Exclusive de <a href="../zcrud_chat/ZChatModelOption/descriptionKey.html">descriptionKey</a> ; <code>null</code>
+signifie absente — le menu est alors rendu comme sans ce canal.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="descriptionKey" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatModelOption/descriptionKey.html">descriptionKey</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Clé de description (registre + repli de l'hôte). Exclusive de
+<a href="../zcrud_chat/ZChatModelOption/description.html">description</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatModelOption/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -166,6 +249,21 @@ AD-4).
 </dt>
 <dd>
   Clé de libellé. Exclusive de <a href="../zcrud_chat/ZChatModelOption/label.html">label</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="locked" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatModelOption/locked.html">locked</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  <code>true</code> : l'option est montrée mais ne peut pas être choisie. Elle porte
+la marque de verrou du menu, est annoncée verrouillée, et son toucher
+appelle <code>ZChatComposerModelSelector.onLockedSelect</code> au lieu de
+<code>onSelect</code>. Défaut <code>false</code>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -267,7 +365,7 @@ AD-4).
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

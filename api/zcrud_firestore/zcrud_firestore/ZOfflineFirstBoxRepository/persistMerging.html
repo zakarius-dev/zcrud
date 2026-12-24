@@ -85,13 +85,10 @@ n'est pas couvert — cas hors périmètre offline-first (le local fait autorit�
   <pre class="language-dart"><code class="language-dart">@override
 Future&lt;ZResult&lt;T&gt;&gt; persistMerging(T item, {String? collectionId}) async {
   final localRes = await _local.putMerged(item);
-  return localRes.fold(
-    (failure) =&gt; Left&lt;ZFailure, T&gt;(failure),
-    (saved) {
-      unawaited(_bestEffortPushFresh(saved, collectionId: collectionId));
-      return Right&lt;ZFailure, T&gt;(saved);
-    },
-  );
+  return localRes.fold((failure) =&gt; Left&lt;ZFailure, T&gt;(failure), (saved) {
+    unawaited(_bestEffortPushFresh(saved, collectionId: collectionId));
+    return Right&lt;ZFailure, T&gt;(saved);
+  });
 }</code></pre>
 </section>
 
@@ -120,7 +117,7 @@ Future&lt;ZResult&lt;T&gt;&gt; persistMerging(T item, {String? collectionId}) as
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

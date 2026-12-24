@@ -96,8 +96,10 @@ Future&lt;ZResult&lt;Unit&gt;&gt; purgeLocalPropagatingTombstone(String id) asyn
   if (soft.isLeft()) return soft;
   final propagated = await _propagateTombstoneAwaited(id);
   if (!propagated) {
-    _log(&#39;purgeLocalPropagatingTombstone : propagation non aboutie (id=$id) — &#39;
-        &#39;tombstone local CONSERVÉ (purge abandonnée, anti-résurrection)&#39;);
+    _log(
+      &#39;purgeLocalPropagatingTombstone : propagation non aboutie (id=$id) — &#39;
+      &#39;tombstone local CONSERVÉ (purge abandonnée, anti-résurrection)&#39;,
+    );
     return const Right&lt;ZFailure, Unit&gt;(unit);
   }
   return _local.purge(id);
@@ -129,7 +131,7 @@ Future&lt;ZResult&lt;Unit&gt;&gt; purgeLocalPropagatingTombstone(String id) asyn
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

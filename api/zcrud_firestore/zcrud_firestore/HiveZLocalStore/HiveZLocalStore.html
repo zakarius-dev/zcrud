@@ -88,17 +88,17 @@ injectée en test ; fournie par <a href="../../zcrud_firestore/HiveZLocalStore/o
   ZLocalStoreLog? logger,
   ZClock? clock,
   bool ownsBox = false,
-})  : _box = box,
-      _kind = kind,
-      _fromMap = fromMap,
-      _toMap = toMap,
-      _fromMapSafe = fromMapSafe,
-      _idFactory = idFactory ?? _defaultIdFactory,
-      _log = logger ?? _noopLog,
-      &#47;&#47; Source de temps de la clé LWW. Défaut = horloge système.
-      &#47;&#47; Un hôte peut injecter une horloge corrigée.
-      _clock = clock ?? ZSystemClock.utc,
-      _ownsBox = ownsBox;</code></pre>
+}) : _box = box,
+     _kind = kind,
+     _fromMap = fromMap,
+     _toMap = toMap,
+     _fromMapSafe = fromMapSafe,
+     _idFactory = idFactory ?? _defaultIdFactory,
+     _log = logger ?? _noopLog,
+     &#47;&#47; Source de temps de la clé LWW. Défaut = horloge système.
+     &#47;&#47; Un hôte peut injecter une horloge corrigée.
+     _clock = clock ?? ZSystemClock.utc,
+     _ownsBox = ownsBox;</code></pre>
 </section>
 
 
@@ -126,7 +126,7 @@ injectée en test ; fournie par <a href="../../zcrud_firestore/HiveZLocalStore/o
 <footer>
   <span class="no-break">
     zcrud_firestore
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

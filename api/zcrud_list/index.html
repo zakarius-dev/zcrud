@@ -73,8 +73,8 @@ tabulaire (évitez la dépendance Syncfusion), si vous cherchez l'écran CRUD
 assemblé (c'est <code>zcrud_screen</code>), ou si vous fournissez votre propre
 implémentation de <code>ZListRenderer</code>.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
@@ -106,17 +106,18 @@ ni recherche, ni navigation vers l'édition : il transforme un
 <a href="../zcrud_screen/README.md"><code>zcrud_screen</code></a>, la liste déclarative est
 <code>DynamicList</code> dans <code>zcrud_core</code>.</li>
 <li><strong>Parité écran/fichier</strong> — chaque cellule est rendue avec le même
-formateur pur que l'export (<code>col.format(row.cells[col.name])</code>), une seule
-source de vérité de mise en forme. C'est aussi ce texte formaté — jamais la
-valeur brute — qui part au presse-papiers lors d'une copie.</li>
+formateur pur que l'export (<code>col.formatRow(row.cells[col.name], row.cells)</code>),
+format monétaire et format composé compris : une seule source de vérité de
+mise en forme. C'est aussi ce texte formaté — jamais la valeur brute — qui
+part au presse-papiers lors d'une copie.</li>
 <li><strong>Sélection bidirectionnelle keyée par <code>id</code></strong> — la sélection Syncfusion est
 synchronisée depuis <code>ZListInteraction.selectedIds</code> et remontée via
 <code>onSelectionChanged</code>, toujours par l'identifiant stable de la ligne, jamais
 par sa position affichée.</li>
-<li><strong>Réglages additifs à défaut inchangé</strong> — hormis la largeur de colonnes
-(ci-dessous), chaque paramètre a un défaut qui reproduit exactement le rendu
-d'origine : l'arbre de widgets d'un hôte qui n'active rien est strictement
-identique.</li>
+<li><strong>Réglages additifs</strong> — chaque paramètre est facultatif, et son défaut laisse
+à la grille son rendu ordinaire. Les comportements qui, eux, s'appliquent
+<strong>sans rien demander</strong> sont listés au complet dans
+<a href="#cas-limites">Cas limites et invariants</a>.</li>
 </ul>
 <h3 id="largeur-de-colonnes-responsive-largeur-responsive">Largeur de colonnes responsive {#largeur-responsive}</h3>
 <p><code>columnWidthMode</code> est <strong>nullable</strong>. Laissé à <code>null</code> (défaut), le mode est
@@ -172,6 +173,13 @@ grille et ne rend que la tranche de la page courante. Il pagine <strong>côté
 client</strong> l'instantané déjà en mémoire. La virtualisation Syncfusion est
 conservée.</li>
 </ul>
+<p>La page courante et le défilement survivent à une mutation, à un
+rafraîchissement et à une page suivante. Une <strong>demande nouvelle</strong> — recherche,
+filtre, tri — ramène à la première page et en haut du défilement vertical, sans
+toucher au défilement horizontal. La grille la reconnaît à la clé que porte
+l'interaction, <code>ZListInteraction.queryKey</code> (<code>DynamicList.queryKey</code> ; <code>zcrud_screen</code>
+la fournit pour vous), ou à un tri reçu différent. Sans clé, une recherche ou un
+filtre ne la déplacent pas : passez <code>ZListController.displayedRequest</code>.</p>
 <p>Les deux peuvent coexister, mais un hôte qui pagine côté backend n'a
 normalement pas besoin du pager numéroté.</p>
 <h3 id="en-ttes-empils-et-dimensionnement-par-colonne-entetes-colonnes">En-têtes empilés et dimensionnement par colonne {#entetes-colonnes}</h3>
@@ -208,7 +216,7 @@ marge, alignement du texte, nombre maximal de lignes. Tous les champs sont
 nullables — un style partiel ne touche que ce qu'il déclare, et rendre <code>null</code>
 laisse la cellule au rendu par défaut. L'appelant dérive ses couleurs de son
 thème ; ce paquet n'en code aucune.</p>
-<pre class="language-dart"><code class="language-dart">import 'package:flutter/material.dart';
+<pre class="language-dart"><code class="language-dart">import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_list/zcrud_list.dart';
 
@@ -225,7 +233,107 @@ ZListRenderer emphasized(ColorScheme scheme) =&gt; ZSfDataGridRenderer(
 </code></pre>
 <p><code>cellColorBuilder</code> reste disponible et rétro-compatible : si les deux sont
 fournis, le fond de <code>cellStyleBuilder</code> est prioritaire et retombe sur celui de
-<code>cellColorBuilder</code> quand il n'en déclare pas.</p>
+<code>cellColorBuilder</code> quand il n'en déclare pas. Une exception de l'un ou de l'autre
+ne fait tomber que sa cellule.</p>
+<h3 id="tri-den-tte-dlgu-tri-entete">Tri d'en-tête délégué {#tri-entete}</h3>
+<p>La grille ne trie jamais elle-même : elle <strong>indique</strong> le tri qu'on lui donne et
+<strong>remonte</strong> le geste de l'usager. Le tri d'en-tête est offert dès que
+l'interaction porte un rappel de demande, <code>ZListInteraction.onSortChanged</code>
+(<code>DynamicList</code> le transmet ; <code>zcrud_screen</code> le câble pour vous) :</p>
+<pre class="language-dart"><code class="language-dart">renderer.build(
+  context,
+  request, // lignes DÉJÀ ordonnées selon `sorts`
+  interaction: ZListInteraction(
+    sorts: requestedSorts, // tri demandé, indiqué dans les en-têtes
+    onSortChanged: (sorts) =&gt; setState(() =&gt; requestedSorts = sorts),
+  ),
+);
+</code></pre>
+<ul>
+<li>Un clic sur l'en-tête d'une colonne triable remonte la liste <strong>complète</strong> des
+clés demandées (<code>ZSort</code>, dans l'ordre de priorité), chacune portant la
+<code>ZListColumn.sortKey</code> de sa colonne — son <code>sortField</code> quand la colonne
+affiche un libellé et qu'une autre cellule porte la valeur à ordonner.</li>
+<li>La demande part du tri <strong>reçu</strong> : premier clic croissant, deuxième
+décroissant, troisième retrait de la clé (liste vide si c'était la seule :
+l'appelant rend alors son ordre par défaut). Inverser le sens d'une clé ne
+change pas son rang. Les rangs s'affichent dès deux clés.</li>
+<li>Sur mobile, chaque clic <strong>ajoute</strong> une clé. Sur bureau <strong>et sur le web</strong>, un
+clic <strong>remplace</strong> les clés affichées ; Ctrl (Cmd sur macOS) en ajoute une.
+Sur le web d'un téléphone, sans clavier, le tri à plusieurs clés n'est donc
+pas accessible.</li>
+<li>Une clé de <code>sorts</code> qui ne désigne aucune colonne affichée n'est pas indiquée,
+et reste à son rang dans toute demande : l'usager ne la voit pas, son geste ne
+porte pas sur elle. Pour qu'il puisse la retirer, affichez sa colonne ou
+retirez-la vous-même dans <code>onSortChanged</code>.</li>
+<li>Des colonnes de même <code>sortKey</code> (une date et son heure, par exemple) partagent
+leur clé : elles s'allument ensemble, au même rang, et chacune la commande.</li>
+<li><code>sorts</code> décrit le tri <strong>demandé</strong>, pas l'ordre par défaut du listing : une
+liste qui s'ouvre sur son ordre par défaut ne montre <strong>aucune flèche</strong>, même
+si cet ordre est celui d'une colonne affichée.</li>
+<li>L'ordre peint est <strong>toujours</strong> celui de <code>request.rows</code>, et l'indicateur
+celui de <code>sorts</code> : un appelant qui ignore la demande laisse la grille
+inchangée. Un nouveau tri reçu ramène en haut, et à la première page s'il y a
+un pager.</li>
+<li>Une colonne <code>ZListColumn.sortable == false</code> (une valeur liste, par défaut),
+la colonne de numéro d'ordre et la colonne d'actions n'offrent jamais le
+geste. Si l'appelant trie une colonne non triable, elle montre sa flèche et
+annonce son sens.</li>
+<li>L'en-tête triable s'annonce comme un bouton d'en-tête, avec son état de tri
+en valeur (<code>list.sort.none</code>, <code>list.sort.ascending</code>, <code>list.sort.descending</code>)
+et l'indice <code>list.sort.hint</code>. Sa hauteur est portée à 48 dp au moins.</li>
+<li>Il s'atteint au clavier : Tab passe par les en-têtes et les actions de ligne
+avant la grille elle-même ; Entrée et Espace valent un clic, et un contour de
+la couleur primaire du thème montre le focus.</li>
+<li>Une grille qui se monte avec un tri demandé ne prend pas le focus : un champ
+de recherche au-dessus d'elle le garde pendant que la liste se recharge.</li>
+</ul>
+<p>Sans rappel, aucun en-tête n'est actionnable et <code>sorts</code> est ignoré : la grille
+garde son comportement propre (un tri local posé par programme sur la source
+reste possible).</p>
+<h3 id="colonne-dactions-et-dclencheur-colonne-actions">Colonne d'actions et déclencheur {#colonne-actions}</h3>
+<p>Les actions de ligne (<code>ZListInteraction.actionsFor</code>) occupent la <strong>dernière</strong>
+colonne, réglable sous le nom réservé <code>ZListActionsColumn.columnName</code>. Sa
+largeur est dérivée des actions affichées (48 dp par bouton, plus 16 dp) et
+elle est figée en fin de grille tant qu'elle tient dans la moitié de la
+largeur disponible (<code>freezeActionsColumn</code>).</p>
+<p>Une largeur déclarée dans <code>columnSizing</code> pour cette colonne <strong>prime</strong> sur la
+dérivation, et fausse le figeage si elle est trop grande : une largeur fixe
+posée autrefois pour que les boutons soient visibles (340 dp, par exemple) est
+à <strong>retirer</strong>.</p>
+<p>Quand l'interaction fournit un <strong>déclencheur</strong> (<code>actionsTrigger</code>, un bouton
+« plus d'actions » qui ouvre un menu, par exemple) :</p>
+<ul>
+<li><code>actionsCollapsed: true</code> : chaque ligne qui a des actions montre ce seul
+déclencheur, qui reçoit les actions de <strong>sa</strong> ligne ; la colonne prend
+64 dp ;</li>
+<li>sinon, des boutons qui demanderaient plus de la moitié de la largeur
+disponible sont repliés en déclencheur, et chaque cellule montre ses
+boutons tant qu'ils tiennent dans sa largeur réelle, le déclencheur dès
+qu'ils n'y tiennent plus (largeur imposée, redimensionnement, actions
+sans icône) : une cellule d'actions ne déborde jamais.</li>
+</ul>
+<p>Seule la présentation affichée répond, au toucher comme au clavier. Le
+<strong>glissement</strong> (<code>swipeToRevealActions</code>) ne suit pas ce repli : il révèle
+toujours les boutons de la ligne, sur 56 dp chacun — sept actions demandent
+404 dp, plus qu'un téléphone. Bornez-le par <code>swipeMaxOffset</code>, ou laissez-le
+désactivé quand les actions sont repliées.</p>
+<p>Les actions de toutes les lignes sont résolues une fois par jeu de données,
+pour dimensionner la colonne — et pas du tout quand elles sont repliées (hors
+glissement à offset dérivé, qui a besoin de leur nombre). Une
+simple reconstruction (une case cochée) ne relit que les lignes à l'écran ; des
+droits qui changent redimensionnent la colonne à l'image suivante.</p>
+<p>Sans déclencheur, les actions restent des boutons. Une action
+inerte annonce son motif (<code>ZResolvedRowAction.disabledReasonKey</code>) aux lecteurs
+d'écran.</p>
+<h3 id="teinte-de-ligne-teinte">Teinte de ligne {#teinte}</h3>
+<p><code>ZListInteraction.tintFor</code> rend la <code>ZRowTint</code> de chaque ligne. Sa couleur est
+la couleur de <strong>ligne</strong> native de la grille : une couleur de cellule déclarée
+la recouvre, et la couleur de sélection la remplace sur une ligne
+sélectionnée. Son <code>semanticLabel</code> est annoncé sur la première cellule <strong>à
+l'écran</strong>, quel que soit le défilement horizontal. La teinte suit l'état de
+l'application même quand les données ne changent pas : <code>tintFor</code> est relue pour
+les lignes à l'écran à chaque reconstruction de la grille.</p>
 <h2 id="api-principale-api-principale">API principale {#api-principale}</h2>
 <table>
 <thead>
@@ -271,7 +379,7 @@ fournis, le fond de <code>cellStyleBuilder</code> est prioritaire et retombe sur
 <tr>
 <td><code>headerRowHeight</code></td>
 <td><code>48</code></td>
-<td>Hauteur de la ligne d'en-tête.</td>
+<td>Hauteur de la ligne d'en-tête ; au moins 48 quand le tri d'en-tête est offert.</td>
 </tr>
 <tr>
 <td><code>columnWidthMode</code></td>
@@ -348,6 +456,11 @@ fournis, le fond de <code>cellStyleBuilder</code> est prioritaire et retombe sur
 <td><code>null</code> (opt-in)</td>
 <td>Style conditionnel complet par cellule.</td>
 </tr>
+<tr>
+<td><code>freezeActionsColumn</code></td>
+<td><code>true</code></td>
+<td>Fige la colonne d'actions en fin de grille, dans la limite de la moitié de la largeur disponible.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="la-colonne-de-numro-dordre-suit-lcran-colonne-ordre">La colonne de numéro d'ordre suit l'écran {#colonne-ordre}</h3>
@@ -383,50 +496,103 @@ applicative ou backend) : il connaît alors son index et déclare
 <code>pageOffset: pageIndex * pageSize</code>. Les deux se composent.</p>
 <h2 id="cas-limites-et-invariants-cas-limites">Cas limites et invariants {#cas-limites}</h2>
 <ul>
-<li><strong>Un seul changement de défaut</strong> dans ce paquet : <code>columnWidthMode</code>. Un hôte
-qui ne le passait pas obtenait <code>fill</code> en toute circonstance et obtient
-désormais <code>fill</code> en deçà du seuil, <code>auto</code> au-delà. L'échappatoire exacte est
-<code>columnWidthMode: ColumnWidthMode.fill</code>. Tous les autres réglages sont
-strictement additifs.</li>
-<li><code>ColumnWidthMode</code> — le seul type Syncfusion présent dans la signature
+<li>
+<p><strong>Ce qui s'applique sans être demandé</strong> :</p>
+<ul>
+<li>la largeur des colonnes suit leur nombre — <code>columnWidthMode</code> : <code>fill</code> en
+deçà du seuil, <code>auto</code> au-delà (échappatoire :
+<code>columnWidthMode: ColumnWidthMode.fill</code>) ;</li>
+<li>la largeur de la colonne d'actions est <strong>dérivée</strong> de ses actions
+(échappatoire : une largeur dans <code>columnSizing</code>) ;</li>
+<li>la colonne d'actions est <strong>figée</strong> en fin de grille (échappatoire :
+<code>freezeActionsColumn: false</code>) ;</li>
+<li>une cellule est peinte, triée localement et copiée selon
+<code>ZListColumn.formatRow</code> : un format monétaire ou « avec la ligne » déjà
+déclaré sur une colonne s'affiche ;</li>
+<li>Tab passe par les actions de ligne avant la grille.</li>
+</ul>
+<p>Le tri d'en-tête, le déclencheur et la teinte ne s'allument que si
+l'interaction les porte — ce que <a href="../zcrud_screen/README.md"><code>zcrud_screen</code></a>
+fait pour vous.</p>
+</li>
+<li>
+<p><strong>Un format qui dépend d'un état extérieur à la ligne</strong> (devise ou unité
+choisie à l'écran) garde son ancien texte tant que la requête ne change pas :
+le texte des cellules est calculé à la réception de la requête. Portez cet
+état dans les cellules de la ligne.</p>
+</li>
+<li>
+<p><strong>Un rappel de l'appelant qui lève</strong> sur une ligne (<code>formatWithRow</code>,
+<code>actionsFor</code>, <code>tintFor</code>) ne fait tomber ni la grille ni les autres lignes : la
+cellule prend son format simple, la ligne n'a aucune action ou aucune teinte,
+et l'erreur est signalée par <code>FlutterError.reportError</code>, une fois par rappel
+(et par colonne) pour un même jeu de données.</p>
+</li>
+<li>
+<p><code>ColumnWidthMode</code> — le seul type Syncfusion présent dans la signature
 publique (<code>columnWidthMode</code>, <code>ZSfColumnSizing.widthMode</code>,
 <code>responsiveColumnWidthMode</code>) — est <strong>ré-exporté par le barrel</strong> : tout ce
 qui s'écrit sur le renderer s'écrit avec le seul import
 <code>package:zcrud_list/zcrud_list.dart</code>, sans déclarer de dépendance
 Syncfusion. Rien d'autre n'est ré-exporté : le paquet reste la seule arête
 Syncfusion du graphe
-(<a href="../../docs/site/concepts/invariants.md#ad-8">AD-8</a>).</li>
-<li>L'offset de swipe <strong>dérivé</strong> suit la page courante quand un pager numéroté
+(<a href="../../docs/site/concepts/invariants.md#ad-8">AD-8</a>).</p>
+</li>
+<li>
+<p>L'offset de swipe <strong>dérivé</strong> suit la page courante quand un pager numéroté
 est monté : deux pages dont les lignes portent un nombre d'actions
 différent obtiennent chacune l'offset correspondant à ce qu'elles révèlent.
-Un <code>swipeMaxOffset</code> explicite reste, lui, appliqué tel quel.</li>
-<li>Cible tactile minimale de 48 dp sur les cellules, les boutons d'action et
+Un <code>swipeMaxOffset</code> explicite reste, lui, appliqué tel quel.</p>
+</li>
+<li>
+<p>Cible tactile minimale de 48 dp sur les cellules, les boutons d'action et
 les actions révélées au swipe (invariant
 <a href="../../docs/site/concepts/invariants.md#ad-13">AD-13</a>) ; la hauteur
-adaptative respecte ce plancher avant tout plafond.</li>
-<li>Le swipe <strong>n'ouvre aucun second canal d'actions</strong> : ce sont exactement les
+adaptative respecte ce plancher avant tout plafond.</p>
+</li>
+<li>
+<p>Le swipe <strong>n'ouvre aucun second canal d'actions</strong> : ce sont exactement les
 actions déjà résolues par l'ACL en amont, mêmes libellés, même état activé,
 mêmes callbacks. Sans résolveur d'actions, le swipe reste désactivé même
-demandé.</li>
-<li>La copie au long-press ne concerne ni la ligne d'en-tête ni les colonnes
-techniques (numéro d'ordre, actions) ; un échec du presse-papiers est
-absorbé sans toast de succès mensonger.</li>
-<li>Le message de copie utilise une clé qui n'est <strong>pas</strong> enregistrée dans
+demandé.</p>
+</li>
+<li>
+<p>La copie au long-press vise la cellule <strong>affichée</strong> sous le doigt : après un
+tri local, avec des en-têtes empilés ou sur une autre page que la première,
+c'est le texte de cette cellule qui part au presse-papiers, jamais celui
+d'une ligne de même rang dans l'ordre d'origine.</p>
+</li>
+<li>
+<p>La copie au long-press ne concerne ni les lignes d'en-tête (empilées
+comprises) ni les colonnes techniques (numéro d'ordre, actions) ; un échec
+du presse-papiers est absorbé sans toast de succès mensonger.</p>
+</li>
+<li>
+<p>Le message de copie utilise une clé qui n'est <strong>pas</strong> enregistrée dans
 <code>zcrud_core</code> : sans surcharge de libellés par l'hôte, le toast affiche le
 libellé générique « Copier ». Fournissez votre propre traduction pour un
-message dédié.</li>
-<li><code>cellColorBuilder</code> et <code>cellStyleBuilder</code> ne doivent jamais lever ; une
-exception de l'appelant est propagée telle quelle, sans absorption
-silencieuse.</li>
-<li>Le redimensionnement interactif persiste les largeurs sans reconstruire la
+message dédié.</p>
+</li>
+<li>
+<p>Une exception de <code>cellColorBuilder</code> ou de <code>cellStyleBuilder</code> laisse sa cellule
+à son rendu par défaut, et part à <code>FlutterError.reportError</code> — une fois par
+colonne pour un même jeu de données.</p>
+</li>
+<li>
+<p>Le redimensionnement interactif persiste les largeurs sans reconstruire la
 liste : la source mémoïsée et le contrôleur sont préservés, donc le scroll
-et la sélection aussi.</li>
-<li>Une closure de résolution d'actions recréée à chaque <code>build</code> (par exemple à
+et la sélection aussi.</p>
+</li>
+<li>
+<p>Une closure de résolution d'actions recréée à chaque <code>build</code> (par exemple à
 chaque changement de sélection) est rafraîchie sans reconstruire les lignes
-de la grille : cocher une case ne reconstruit jamais toute la source.</li>
-<li>Aucune clé ni licence Syncfusion n'est enregistrée par ce paquet :
+de la grille : cocher une case ne reconstruit jamais toute la source.</p>
+</li>
+<li>
+<p>Aucune clé ni licence Syncfusion n'est enregistrée par ce paquet :
 <code>SyncfusionLicense.registerLicense</code> reste une configuration de
-l'application hôte.</li>
+l'application hôte.</p>
+</li>
 </ul>
 <h2 id="voir-aussi-voir-aussi">Voir aussi {#voir-aussi}</h2>
 <ul>
@@ -480,7 +646,7 @@ définitions canoniques AD-1 à AD-16.</li>
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

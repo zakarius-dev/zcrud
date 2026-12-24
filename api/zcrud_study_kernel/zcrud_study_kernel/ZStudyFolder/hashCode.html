@@ -105,22 +105,26 @@ like <a href="https://api.flutter.dev/flutter/dart-collection/HashSet-class.html
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 int get hashCode =&gt; Object.hashAll(&lt;Object?&gt;[
-      id,
-      title,
-      colorKey,
-      parentId,
-      ownerId,
-      archivedAt,
-      createdAt,
-      updatedAt,
-      isPublic,
-      Object.hashAll(sharedWith),
-      canBeJoinedWithLink,
-      coWorkersCanInviteOthers,
-      shareId,
-      extension,
-      zJsonHash(extra),
-    ]);</code></pre>
+  id,
+  title,
+  colorKey,
+  parentId,
+  subjectId,
+  ownerId,
+  archivedAt,
+  createdAt,
+  updatedAt,
+  isPublic,
+  Object.hashAll(sharedWith),
+  canBeJoinedWithLink,
+  coWorkersCanInviteOthers,
+  shareId,
+  ownerRef,
+  primaryScopeRef,
+  Object.hashAll(bindings),
+  extension,
+  zJsonHash(extra),
+]);</code></pre>
 </section>
 
   </section>
@@ -150,7 +154,7 @@ int get hashCode =&gt; Object.hashAll(&lt;Object?&gt;[
 <footer>
   <span class="no-break">
     zcrud_study_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

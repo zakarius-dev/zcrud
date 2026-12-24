@@ -75,7 +75,7 @@ s'ajouteront ici en champs supplémentaires, sans changer la signature de
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -88,7 +88,7 @@ s'ajouteront ici en champs supplémentaires, sans changer la signature de
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatComposerSlot.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatComposerSlot/ZChatComposerSlot.html">ZChatComposerSlot</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatController-class.html">ZChatController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-submit"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">submit</span>, </span><span class="parameter" id="param-settings"><span class="type-annotation"><a href="../zcrud_chat/ZChatSettingsController-class.html">ZChatSettingsController</a>?</span> <span class="parameter-name">settings</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatComposerSlot/ZChatComposerSlot.html">ZChatComposerSlot</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatController-class.html">ZChatController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-submit"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">submit</span>, </span><span class="parameter" id="param-settings"><span class="type-annotation"><a href="../zcrud_chat/ZChatSettingsController-class.html">ZChatSettingsController</a>?</span> <span class="parameter-name">settings</span>, </span><span class="parameter" id="param-attachments"><span class="type-annotation"><a href="../zcrud_chat/ZChatAttachmentController-class.html">ZChatAttachmentController</a>?</span> <span class="parameter-name">attachments</span>, </span><span class="parameter" id="param-tools"><span class="type-annotation"><a href="../zcrud_chat/ZChatToolController-class.html">ZChatToolController</a>?</span> <span class="parameter-name">tools</span>, </span><span class="parameter" id="param-capture"><span class="type-annotation"><a href="../zcrud_chat/ZChatCaptureController-class.html">ZChatCaptureController</a>?</span> <span class="parameter-name">capture</span>, </span><span class="parameter" id="param-compact"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">compact</span> = <span class="default-value">false</span></span>})</span>
         </dt>
         <dd>
           Construit le contexte d'un créneau.
@@ -102,6 +102,44 @@ s'ajouteront ici en champs supplémentaires, sans changer la signature de
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="attachments" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatComposerSlot/attachments.html">attachments</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatAttachmentController-class.html">ZChatAttachmentController</a>?</span>
+  
+
+</dt>
+<dd>
+  Les pièces jointes en attente, ou <code>null</code> si l'hôte n'en a branché
+aucune.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="capture" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatComposerSlot/capture.html">capture</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatCaptureController-class.html">ZChatCaptureController</a>?</span>
+  
+
+</dt>
+<dd>
+  La dictée et la reconnaissance de texte, ou <code>null</code> si l'hôte n'en a
+branché aucune.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="compact" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatComposerSlot/compact.html">compact</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  <code>true</code> demande à un créneau sa forme resserrée (typiquement mobile).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="controller" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatComposerSlot/controller.html">controller</a></span>
   <span class="signature">&#8594; <a href="../zcrud_chat/ZChatController-class.html">ZChatController</a></span>
@@ -162,6 +200,18 @@ branché.
 </dt>
 <dd>
   Soumet la saisie courante — l'unique chemin d'envoi du composer.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="tools" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatComposerSlot/tools.html">tools</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatToolController-class.html">ZChatToolController</a>?</span>
+  
+
+</dt>
+<dd>
+  Le catalogue d'outils, ou <code>null</code> si l'hôte n'en a branché aucun.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -251,7 +301,7 @@ branché.
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

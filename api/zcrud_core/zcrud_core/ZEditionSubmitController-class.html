@@ -74,7 +74,7 @@ n'importe RIEN de Riverpod dans le cœur.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZEditionSubmitController.new" class="callable">
-          <span class="name"><a href="../zcrud_core/ZEditionSubmitController/ZEditionSubmitController.html">ZEditionSubmitController</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFormController-class.html">ZFormController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-fields"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">fields</span>, </span><span class="parameter" id="param-onSubmit"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZOnSubmit.html">ZOnSubmit</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">onSubmit</span></span>})</span>
+          <span class="name"><a href="../zcrud_core/ZEditionSubmitController/ZEditionSubmitController.html">ZEditionSubmitController</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZFormController-class.html">ZFormController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-fields"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">fields</span>, </span><span class="parameter" id="param-onSubmit"><span>required</span> <span class="type-annotation"><a href="../zcrud_core/ZOnSubmit.html">ZOnSubmit</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">onSubmit</span>, </span><span class="parameter" id="param-conditionContext"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">conditionContext</span> = <span class="default-value">const &lt;String, Object?&gt;{}</span></span>})</span>
         </dt>
         <dd>
           Construit le contrôleur de soumission.
@@ -87,6 +87,20 @@ n'importe RIEN de Riverpod dans le cœur.</p>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="conditionContext" class="property">
+  <span class="name"><a href="../zcrud_core/ZEditionSubmitController/conditionContext.html">conditionContext</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Contexte applicatif lu par les conditions <code>ZValueSource.context</code> : passer
+le même que <code>DynamicEdition.conditionContext</code>. Sans lui, un champ affiché
+par une telle condition n'est pas validé.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="controller" class="property">
   <span class="name"><a href="../zcrud_core/ZEditionSubmitController/controller.html">controller</a></span>
   <span class="signature">&#8594; <a href="../zcrud_core/ZFormController-class.html">ZFormController</a></span>
@@ -149,7 +163,7 @@ n'importe RIEN de Riverpod dans le cœur.</p>
 
         <dt id="state" class="property">
   <span class="name"><a href="../zcrud_core/ZEditionSubmitController/state.html">state</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSubmissionState-class.html">ZSubmissionState</a></span>&gt;</span></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/listen/1.0.1/listen/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZSubmissionState-class.html">ZSubmissionState</a></span>&gt;</span></span>
   
 
 </dt>
@@ -272,7 +286,7 @@ délègue à <a href="../zcrud_core/ZEditionSubmitController/onSubmit.html">onSu
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -62,7 +62,12 @@
       </section>
       
 <section class="desc markdown">
-  <p>S'abonne aux mutations du repository pour relancer la requête (défaut <code>false</code>).</p>
+  <p>Fait écouter à la sous-liste les mutations de <strong>sa relation</strong> — les
+enfants de ce parent, et eux seuls quand la source sait filtrer son flux
+— pour se relire quand une écriture a lieu ailleurs (défaut <code>false</code> :
+aucune écoute).</p>
+<p>Équivaut à <code>mutationScope: ZListMutationScope.query</code> ; <a href="../../zcrud_core/ZSubListScreen/mutationScope.html">mutationScope</a>,
+quand il est déclaré, l'emporte.</p>
 </section>
 
       
@@ -97,7 +102,7 @@
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -73,8 +73,21 @@ et retourne la table <code>nom du champ → message d'erreur</code> (vide ⇒ va
 de validation de sa valeur (<code>zValidationText</code>, qui fait valoir <code>required</code>
 sur une collection vide). Un champ dont la condition d'affichage est fausse
 est <strong>ignoré</strong> : il ne peut pas bloquer une soumission.</p>
+<p>Sans <code>persistedValueOf</code>, une condition <code>ZValueSource.persisted</code> lit les
+valeurs enregistrées de <code>controller</code>, comme à l'écran. <code>contextValueOf</code> est
+nécessaire à une condition <code>ZValueSource.context</code> : lui donner le contexte
+passé à <code>DynamicEdition</code>.</p>
+<p>Un champ dont la saisie <strong>ne peut pas être écrite</strong>
+(<code>ZFormController.pendingInputErrors</code> : nombre illisible, coordonnée
+incomplète) est en erreur, même sans validateur : sa valeur est vide alors
+que l'utilisateur voit son texte. Son message passe avant celui du
+validateur. Il compte quelle que soit la condition du champ, et aussi pour un
+nom que <code>fields</code> ne déclare pas : seul un champ à l'écran le signale.</p>
 <p>Aucune révélation d'erreur ici : la fonction est pure. C'est à l'appelant
 d'appeler <code>ZFormController.revealErrors</code> s'il veut afficher les messages.</p>
+<p>Les autres saisies en attente ne sont pas jugées : avant un enregistrement,
+appeler <code>ZFormController.commitPendingInputs()</code> pour verser dans les valeurs
+ce que des champs affichent sans l'avoir encore écrit.</p>
 </section>
 
 
@@ -88,21 +101,26 @@ d'appeler <code>ZFormController.revealErrors</code> s'il veut afficher les messa
   ZValueOf? contextValueOf,
 }) {
   final errors = &lt;String, String&gt;{};
+  final unwritable = controller.pendingInputErrors.value;
   for (final field in fields) {
+    final inputError = unwritable[field.name];
+    if (inputError != null) {
+      errors[field.name] = inputError;
+      continue;
+    }
     if (!zIsFieldActive(
       field,
       controller.valueOf,
-      persistedValueOf: persistedValueOf,
+      persistedValueOf: persistedValueOf ?? controller.baselineValueOf,
       contextValueOf: contextValueOf,
     )) {
       continue;
     }
-    final validator = ZCrossFieldValidator.compileField(field, controller);
-    if (validator == null) continue;
-    final error = validator(zValidationText(controller.valueOf(field.name)));
+    final error = ZCrossFieldValidator.compileField(field, controller)
+        ?.call(zValidationText(controller.valueOf(field.name)));
     if (error != null) errors[field.name] = error;
   }
-  return errors;
+  return errors..addAll(unwritable);
 }</code></pre>
 </section>
 
@@ -130,7 +148,7 @@ d'appeler <code>ZFormController.revealErrors</code> s'il veut afficher les messa
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

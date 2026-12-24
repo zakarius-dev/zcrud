@@ -72,6 +72,7 @@
 <li><span class="parameter" id="param-selection"><span class="type-annotation"><a href="../../zcrud_core/ZListSelectionController-class.html">ZListSelectionController</a>?</span> <span class="parameter-name">selection</span>, </span></li>
 <li><span class="parameter" id="param-showSearch"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showSearch</span> = <span class="default-value">true</span>, </span></li>
 <li><span class="parameter" id="param-watchMutations"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">watchMutations</span> = <span class="default-value">false</span>, </span></li>
+<li><span class="parameter" id="param-mutationScope"><span class="type-annotation"><a href="../../zcrud_core/ZListMutationScope.html">ZListMutationScope</a>?</span> <span class="parameter-name">mutationScope</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -90,8 +91,9 @@ sans Syncfusion).
 <code>rowActions</code>/<code>entityFor</code>/<code>actionAclMode</code>/<code>collectionId</code> pilotent les actions
 de ligne filtrées <code>ZAcl</code> ; <code>selection</code> active la sélection multiple.
 <code>showSearch</code> (défaut <code>true</code>) affiche une barre de recherche câblée à
-<code>controller.setSearch</code>. <code>watchMutations</code> relance la requête à chaque mutation
-du repository.</p>
+<code>controller.setSearch</code>. <code>watchMutations</code> et <code>mutationScope</code> choisissent ce
+que la sous-liste <strong>écoute</strong> pour se relire quand une écriture a lieu
+ailleurs ; par défaut, elle n'écoute rien.</p>
 </section>
 
 
@@ -115,6 +117,7 @@ du repository.</p>
   this.selection,
   this.showSearch = true,
   this.watchMutations = false,
+  this.mutationScope,
   super.key,
 });</code></pre>
 </section>
@@ -144,7 +147,7 @@ du repository.</p>
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

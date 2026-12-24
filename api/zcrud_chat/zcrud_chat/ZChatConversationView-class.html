@@ -90,7 +90,7 @@ c'est le défaut fonctionnel qu'exige tout port de rendu de ce paquet.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZChatConversationView.new" class="callable">
-          <span class="name"><a href="../zcrud_chat/ZChatConversationView/ZChatConversationView.html">ZChatConversationView</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatController-class.html">ZChatController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-identityBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">identityBuilder</span>, </span><span class="parameter" id="param-actionsBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">actionsBuilder</span>, </span><span class="parameter" id="param-shell"><span class="type-annotation"><a href="../zcrud_chat/ZChatTileShell-class.html">ZChatTileShell</a>?</span> <span class="parameter-name">shell</span>, </span><span class="parameter" id="param-composer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">composer</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_chat/ZChatConversationView/ZChatConversationView.html">ZChatConversationView</a></span><span class="signature">({<span class="parameter" id="param-controller"><span>required</span> <span class="type-annotation"><a href="../zcrud_chat/ZChatController-class.html">ZChatController</a></span> <span class="parameter-name">controller</span>, </span><span class="parameter" id="param-collapsedMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">collapsedMaxHeight</span>, </span><span class="parameter" id="param-summaryDetail"><span class="type-annotation"><a href="../zcrud_chat/ZChatSummaryDetail-class.html">ZChatSummaryDetail</a>?</span> <span class="parameter-name">summaryDetail</span>, </span><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsDirectional-class.html">EdgeInsetsDirectional</a>?</span> <span class="parameter-name">padding</span>, </span><span class="parameter" id="param-reverse"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">reverse</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-scrollController"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/ScrollController-class.html">ScrollController</a>?</span> <span class="parameter-name">scrollController</span>, </span><span class="parameter" id="param-emptyBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">emptyBuilder</span>, </span><span class="parameter" id="param-footerBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">footerBuilder</span>, </span><span class="parameter" id="param-threadOverlayBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span> <span class="parameter-name">threadOverlayBuilder</span>, </span><span class="parameter" id="param-identityBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">identityBuilder</span>, </span><span class="parameter" id="param-thinkingBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">thinkingBuilder</span>, </span><span class="parameter" id="param-onCitationTap"><span class="type-annotation"><a href="../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a>?</span> <span class="parameter-name">onCitationTap</span>, </span><span class="parameter" id="param-actionsBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span> <span class="parameter-name">actionsBuilder</span>, </span><span class="parameter" id="param-itemFrameBuilder"><span class="type-annotation"><a href="../zcrud_chat/ZChatItemFrameBuilder.html">ZChatItemFrameBuilder</a>?</span> <span class="parameter-name">itemFrameBuilder</span>, </span><span class="parameter" id="param-shell"><span class="type-annotation"><a href="../zcrud_chat/ZChatTileShell-class.html">ZChatTileShell</a>?</span> <span class="parameter-name">shell</span>, </span><span class="parameter" id="param-composer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">composer</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit la vue de conversation.
@@ -157,6 +157,31 @@ disposé ici : son cycle de vie appartient à l'hôte (invariant AD-2).
 
 </dd>
 
+        <dt id="emptyBuilder" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatConversationView/emptyBuilder.html">emptyBuilder</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span>
+  
+
+</dt>
+<dd>
+  Rendu lorsque le fil et les tours en cours sont vides. <code>null</code> : liste vide.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="footerBuilder" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatConversationView/footerBuilder.html">footerBuilder</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span>
+  
+
+</dt>
+<dd>
+  Contenu d'hôte posé <strong>dans le fil, après le dernier message</strong> : il
+défile avec la conversation et suit son ancrage (<a href="../zcrud_chat/ZChatConversationView/reverse.html">reverse</a> compris).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/widgets/Widget/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
@@ -177,8 +202,22 @@ disposé ici : son cycle de vie appartient à l'hôte (invariant AD-2).
 </dt>
 <dd>
   Créneau d'identité par message — relayé tel quel à la fabrique de tuile
-unique (<code>_ZChatList._item</code>). <code>null</code> (défaut) donne un rendu strictement
+unique (<code>_ZChatList._tile</code>). <code>null</code> (défaut) donne un rendu strictement
 inchangé. Cf. <a href="../zcrud_chat/ZChatMessageTile/identityBuilder.html">ZChatMessageTile.identityBuilder</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="itemFrameBuilder" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatConversationView/itemFrameBuilder.html">itemFrameBuilder</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatItemFrameBuilder.html">ZChatItemFrameBuilder</a>?</span>
+  
+
+</dt>
+<dd>
+  Enveloppe chaque tuile de la liste par défaut. Le message est <code>null</code>
+pour un tour en vol. Une coquille tierce construit sa propre liste :
+ce créneau ne la traverse pas.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -192,6 +231,18 @@ inchangé. Cf. <a href="../zcrud_chat/ZChatMessageTile/identityBuilder.html">ZCh
 <dd class="inherited">
   Controls how one widget replaces another widget in the tree.
   <div class="features"><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="onCitationTap" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatConversationView/onCitationTap.html">onCitationTap</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatCitationTap.html">ZChatCitationTap</a>?</span>
+  
+
+</dt>
+<dd>
+  Renvoi <code>[n]</code> activé. <code>null</code> : les crochets restent du texte.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
@@ -231,6 +282,18 @@ inchangé. Cf. <a href="../zcrud_chat/ZChatMessageTile/identityBuilder.html">ZCh
 
 </dd>
 
+        <dt id="scrollController" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatConversationView/scrollController.html">scrollController</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/ScrollController-class.html">ScrollController</a>?</span>
+  
+
+</dt>
+<dd>
+  Contrôleur de défilement du fil. L'hôte le possède.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="shell" class="property">
   <span class="name"><a href="../zcrud_chat/ZChatConversationView/shell.html">shell</a></span>
   <span class="signature">&#8594; <a href="../zcrud_chat/ZChatTileShell-class.html">ZChatTileShell</a>?</span>
@@ -239,6 +302,46 @@ inchangé. Cf. <a href="../zcrud_chat/ZChatMessageTile/identityBuilder.html">ZCh
 </dt>
 <dd>
   La <strong>coquille</strong> relayée à la fabrique de tuile unique.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="summaryDetail" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatConversationView/summaryDetail.html">summaryDetail</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatSummaryDetail-class.html">ZChatSummaryDetail</a>?</span>
+  
+
+</dt>
+<dd>
+  Présentation « résumé puis détail » des tuiles. <code>null</code> — le défaut —
+rend tous les blocs de chaque message dans leur ordre (cf.
+<a href="../zcrud_chat/ZChatMessageTile/summaryDetail.html">ZChatMessageTile.summaryDetail</a>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="thinkingBuilder" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatConversationView/thinkingBuilder.html">thinkingBuilder</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_chat/ZChatMessageSlotBuilder.html">ZChatMessageSlotBuilder</a>?</span>
+  
+
+</dt>
+<dd>
+  Créneau de réflexion, entre l'identité et le premier bloc. <code>null</code> :
+absent. Relayé à la tuile établie et à la bulle en cours.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="threadOverlayBuilder" class="property">
+  <span class="name"><a href="../zcrud_chat/ZChatConversationView/threadOverlayBuilder.html">threadOverlayBuilder</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a>?</span>
+  
+
+</dt>
+<dd>
+  Surcouche d'hôte posée <strong>sur le fil seul</strong> : elle couvre la liste des
+messages, jamais la zone de saisie (<a href="../zcrud_chat/ZChatConversationView/composer.html">composer</a>).
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -434,7 +537,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

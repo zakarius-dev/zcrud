@@ -81,6 +81,7 @@
 <li><span class="parameter" id="flashcards-param-cardBorderSide"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/BorderSide-class.html">BorderSide</a>?</span> <span class="parameter-name">cardBorderSide</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-cardBorderRadius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Radius-class.html">Radius</a>?</span> <span class="parameter-name">cardBorderRadius</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-cardBackgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">cardBackgroundColor</span>, </span></li>
+<li><span class="parameter" id="flashcards-param-cardShadowColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">cardShadowColor</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-cardHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">cardHeight</span> = <span class="default-value">ZFlashcardCardReference.cardHeight</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-questionBuilder"><span class="type-annotation">ZFlashcardContentBuilder?</span> <span class="parameter-name">questionBuilder</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-questionMaxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">questionMaxHeight</span> = <span class="default-value">ZFlashcardCardReference.questionMaxHeight</span>, </span></li>
@@ -88,6 +89,7 @@
 <li><span class="parameter" id="flashcards-param-cardContentAlignment"><span class="type-annotation">ZStudyCardContentAlignment?</span> <span class="parameter-name">cardContentAlignment</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-showAnswerPreview"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">showAnswerPreview</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-answerLabels"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">answerLabels</span>, </span></li>
+<li><span class="parameter" id="flashcards-param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">icon</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-addAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">addAction</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-addActionIcon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">addActionIcon</span>, </span></li>
 <li><span class="parameter" id="flashcards-param-addActionSemanticLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">addActionSemanticLabel</span>, </span></li>
@@ -219,6 +221,7 @@ responsive complète — l'hôte ne construit que la navigation.</p>
   BorderSide? cardBorderSide,
   Radius? cardBorderRadius,
   Color? cardBackgroundColor,
+  Color? cardShadowColor,
   &#47;&#47; Hauteur FIXE de référence — `null` EXPLICITE ⇒ hauteur intrinsèque,
   &#47;&#47; même contrat que `ZDefaultFlashcardCard.height`.
   double? cardHeight = ZFlashcardCardReference.cardHeight,
@@ -237,6 +240,7 @@ responsive complète — l'hôte ne construit que la navigation.</p>
   &#47;&#47; valeur gouverne les deux axes.
   bool? showAnswerPreview,
   Map&lt;String, String&gt;? answerLabels,
+  this.icon,
   this.addAction,
   this.addActionIcon,
   this.addActionSemanticLabel,
@@ -390,6 +394,7 @@ responsive complète — l'hôte ne construit que la navigation.</p>
           borderSide: cardBorderSide,
           borderRadius: cardBorderRadius,
           backgroundColor: cardBackgroundColor,
+          shadowColor: cardShadowColor,
           height: cardHeight,
           questionBuilder: questionBuilder,
           questionMaxHeight: questionMaxHeight,
@@ -443,7 +448,7 @@ responsive complète — l'hôte ne construit que la navigation.</p>
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

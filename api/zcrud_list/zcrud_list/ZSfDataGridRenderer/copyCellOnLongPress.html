@@ -65,12 +65,16 @@
   <p>Long-press d'une cellule ⇒ copie de sa valeur <strong>FORMATÉE</strong> dans le
 presse-papiers + toast de confirmation. Défaut <code>false</code> : AUCUN
 <code>onCellLongPress</code> n'est posé sur le <code>SfDataGrid</code>.</p>
-<p>La valeur copiée est <strong>toujours</strong> <code>col.format(row.cells[col.name])</code> — le
-texte exact affiché à l'écran — jamais la valeur brute (le legacy DODLP
-copiait le brut : un <code>select</code> partait au presse-papiers sous sa clé
-technique au lieu de son libellé). Les colonnes techniques (<code>#</code>,
-actions) et la ligne d'en-tête ne copient rien. Ne lève jamais
-(invariant AD-10) : un échec du presse-papiers est absorbé sans toast.</p>
+<p>La valeur copiée est <strong>toujours</strong> le texte exact affiché à l'écran —
+<code>col.formatRow(row.cells[col.name], row.cells)</code>, format monétaire et
+format « avec la ligne » compris — jamais la valeur brute : un <code>select</code>
+part au presse-papiers sous son libellé, pas sous sa clé technique. Les
+colonnes techniques (<code>#</code>, actions) et les lignes d'en-tête (empilées comprises) ne copient rien.
+Ne lève jamais (invariant AD-10) : un échec du presse-papiers est absorbé
+sans toast.</p>
+<p>La cellule copiée est celle <strong>affichée</strong> sous le doigt : un tri local,
+des <a href="../../zcrud_list/ZSfDataGridRenderer/stackedHeaders.html">stackedHeaders</a> ou une page autre que la première (<a href="../../zcrud_list/ZSfDataGridRenderer/rowsPerPage.html">rowsPerPage</a>)
+ne décalent jamais la copie vers une autre ligne.</p>
 </section>
 
       
@@ -105,7 +109,7 @@ actions) et la ligne d'en-tête ne copient rien. Ne lève jamais
 <footer>
   <span class="no-break">
     zcrud_list
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

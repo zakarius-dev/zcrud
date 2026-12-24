@@ -71,20 +71,18 @@ du registre (<code>ZChatArtifactRegistry.requiresConfirmation</code>).</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">ZChatCustomAction toAction({required bool destructive}) =&gt;
-    ZChatCustomAction(
-      verb: verb,
-      isDestructive: destructive,
-      cascades: false,
-      preservesDraft: true,
-      payload: &lt;String, dynamic&gt;{
-        kZChatArtifactPayloadMessageId: messageId,
-        kZChatArtifactPayloadArtifactKey: artifactKey,
-        kZChatArtifactPayloadVerbKey: verbKey,
-        if (confirmToken != null)
-          kZChatArtifactPayloadConfirmToken: confirmToken,
-      },
-    );</code></pre>
+  <pre class="language-dart"><code class="language-dart">ZChatCustomAction toAction({required bool destructive}) =&gt; ZChatCustomAction(
+  verb: verb,
+  isDestructive: destructive,
+  cascades: false,
+  preservesDraft: true,
+  payload: &lt;String, dynamic&gt;{
+    kZChatArtifactPayloadMessageId: messageId,
+    kZChatArtifactPayloadArtifactKey: artifactKey,
+    kZChatArtifactPayloadVerbKey: verbKey,
+    if (confirmToken != null) kZChatArtifactPayloadConfirmToken: confirmToken,
+  },
+);</code></pre>
 </section>
 
 
@@ -112,7 +110,7 @@ du registre (<code>ZChatArtifactRegistry.requiresConfirmation</code>).</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

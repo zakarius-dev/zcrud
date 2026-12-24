@@ -60,6 +60,7 @@
 <li><span class="parameter" id="zStudySessionChromeOf-param-inputFlex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">inputFlex</span>, </span></li>
 <li><span class="parameter" id="zStudySessionChromeOf-param-contentPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">contentPadding</span>, </span></li>
 <li><span class="parameter" id="zStudySessionChromeOf-param-dividerThickness"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">dividerThickness</span>, </span></li>
+<li><span class="parameter" id="zStudySessionChromeOf-param-dividerColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">dividerColor</span>, </span></li>
 <li><span class="parameter" id="zStudySessionChromeOf-param-sectionGap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">sectionGap</span>, </span></li>
 <li><span class="parameter" id="zStudySessionChromeOf-param-minTarget"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minTarget</span>, </span></li>
 <li><span class="parameter" id="zStudySessionChromeOf-param-counterStyle"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">counterStyle</span>, </span></li>
@@ -92,6 +93,7 @@ fois : chaque propriété a besoin de son propre jeton dédié.</p>
   int? inputFlex,
   EdgeInsetsGeometry? contentPadding,
   double? dividerThickness,
+  Color? dividerColor,
   double? sectionGap,
   double? minTarget,
   TextStyle? counterStyle,
@@ -119,11 +121,12 @@ fois : chaque propriété a besoin de son propre jeton dédié.</p>
     minTarget: minTarget ??
         theme.studySessionMinTarget ??
         ZStudySessionReference.minTarget,
-    dividerColor: scheme.outlineVariant,
+    dividerColor: dividerColor ??
+        theme.studySessionDividerColor ??
+        scheme.outlineVariant,
     counterStyle:
         counterStyle ?? theme.studySessionCounterStyle ?? text.labelLarge,
     secondaryTextColor: scheme.onSurfaceVariant,
-    accentColor: scheme.primary,
   );
 }</code></pre>
 </section>
@@ -152,7 +155,7 @@ fois : chaque propriété a besoin de son propre jeton dédié.</p>
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

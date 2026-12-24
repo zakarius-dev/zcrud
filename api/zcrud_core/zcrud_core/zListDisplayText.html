@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the zListDisplayText function from the zcrud_core library, for the Dart programming language.">
+  <title>zListDisplayText function - zcrud_core library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">zcrud_core</a></li>
+    <li><a href="../zcrud_core/">zcrud_core.dart</a></li>
+    <li class="self-crumb">zListDisplayText function</li>
+  </ol>
+  <div class="self-name">zListDisplayText</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="zcrud_core&#47;zcrud_core-library-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-function">zListDisplayText</span> function 
+ 
+</h1></div>
+
+    <section class="multi-line-signature">
+        
+<span class="returntype"><a href="../zcrud_core/ZListDisplayText.html">ZListDisplayText</a></span>
+<span class="name ">zListDisplayText</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="zListDisplayText-param-fields"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../zcrud_core/ZFieldSpec-class.html">ZFieldSpec</a></span>&gt;</span></span> <span class="parameter-name">fields</span>, {</span></li>
+<li><span class="parameter" id="zListDisplayText-param-policy"><span class="type-annotation"><a href="../zcrud_core/ZColumnPolicy-class.html">ZColumnPolicy</a>?</span> <span class="parameter-name">policy</span>, </span></li>
+<li><span class="parameter" id="zListDisplayText-param-formatting"><span class="type-annotation"><a href="../zcrud_core/ZListFormat-class.html">ZListFormat</a></span> <span class="parameter-name">formatting</span> = <span class="default-value">const ZListFormat()</span>, </span></li>
+</ol>})
+
+        
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Le texte de cellule de chaque champ de <code>fields</code>, <strong>tel que la liste
+l'affiche</strong> — colonnes non rendues comprises.</p>
+<p>Chaque champ est mis en forme comme le ferait sa colonne dérivée par
+<code>deriveColumns</code> sous la même <code>policy</code> et les mêmes seams <code>formatting</code>, y
+compris le format monétaire et le format recevant la ligne
+(<code>ZListColumn.formatRow</code>). Les règles de <strong>visibilité</strong> de la <code>policy</code>
+(<code>forceExclude</code>, types non tabulaires, <code>isId</code>) sont ignorées : un champ
+absent de l'écran garde le texte qu'il aurait s'il y figurait. C'est ce qui
+permet à une recherche sur le texte affiché d'interroger tout le schéma.</p>
+<p><code>formatting</code> se capture sous un arbre par <code>zListFormatOf(context)</code> — la même
+voie que la liste, donc les mêmes textes. Omis, les textes sont ceux d'un
+rendu sans arbre (voir <code>ZListFormat</code>).</p>
+<p>Les colonnes sont dérivées <strong>une fois</strong>, à l'appel : la fonction rendue ne
+fait ensuite qu'une recherche par nom et un formatage par cellule. À
+refabriquer quand le schéma, la politique ou les seams changent.</p>
+<p>Un champ inconnu de <code>fields</code> reçoit à la volée le formateur de son type.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">ZListDisplayText zListDisplayText(
+  List&lt;ZFieldSpec&gt; fields, {
+  ZColumnPolicy? policy,
+  ZListFormat formatting = const ZListFormat(),
+}) {
+  final overrides = policy?.overrides ?? const &lt;String, ZColumnOverride&gt;{};
+  &#47;&#47; Toutes les colonnes, sans filtre de visibilité : la dérivation est
+  &#47;&#47; EMPRUNTÉE à `deriveColumns` (inclusion forcée de chaque nom, sans
+  &#47;&#47; exclusion) plutôt que recopiée — le texte cherché ne peut donc pas
+  &#47;&#47; diverger du texte peint.
+  List&lt;ZListColumn&gt; derive(List&lt;ZFieldSpec&gt; specs) =&gt; deriveColumns(
+        specs,
+        policy: ZColumnPolicy(
+          forceInclude: &lt;String&gt;{for (final f in specs) f.name},
+          overrides: overrides,
+        ),
+        formatting: formatting,
+      );
+  final columns = &lt;String, ZListColumn&gt;{};
+  for (final column in derive(fields)) {
+    columns.putIfAbsent(column.name, () =&gt; column);
+  }
+  return (ZFieldSpec field, ZListRow row) {
+    final column = columns[field.name] ??
+        (columns[field.name] = derive(&lt;ZFieldSpec&gt;[field]).single);
+    return column.formatRow(row.cells[field.name], row.cells);
+  };
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">zcrud_core</a></li>
+    <li><a href="../zcrud_core/">zcrud_core</a></li>
+    <li class="self-crumb">zListDisplayText function</li>
+</ol>
+
+    <h5>zcrud_core library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    zcrud_core
+      4.0.0
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

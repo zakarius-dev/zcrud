@@ -70,20 +70,22 @@
 respecter « Réduire les animations » (invariant AD-13) et ne jamais y
 faire reposer l'information « occupé » — le canal d'annonce reste la
 région live.</p>
+<p>La valeur <strong>canonique</strong> de cette séquence vit dans le socle
+(<code>ZBusyPaletteReference.colors</code>) : le signal « quelque chose se génère »
+n'appartient à aucun module, et une feuille de génération d'étude le rend
+à l'identique. Ce membre en est un <strong>alias</strong>, gardé pour que la table de
+référence du notebook reste lisible d'un seul tenant.</p>
 </section>
 
       
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">static const List&lt;Color&gt; busyPalette = &lt;Color&gt;[
-  Color(0xFF2196F3), &#47;&#47; Colors.blue
-  Color(0xFFF44336), &#47;&#47; Colors.red
-  Color(0xFFFFEB3B), &#47;&#47; Colors.yellow
-  Color(0xFFFF9800), &#47;&#47; Colors.orange
-  Color(0xFF795548), &#47;&#47; Colors.brown
-  Color(0xFF009688), &#47;&#47; Colors.teal
-  Color(0xFF4CAF50), &#47;&#47; Colors.green
-];</code></pre>
+  <pre class="language-dart"><code class="language-dart">&#47;&#47;
+&#47;&#47; Alias, et non une recopie : deux listes identiques à l&#39;octet peuvent
+&#47;&#47; diverger en silence dès la première retouche de l&#39;une des deux. Une garde
+&#47;&#47; de ce paquet exige l&#39;identité (`identical`) des deux constantes — pas
+&#47;&#47; seulement leur égalité.
+static const List&lt;Color&gt; busyPalette = ZBusyPaletteReference.colors;</code></pre>
 </section>
 
 
@@ -112,7 +114,7 @@ région live.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

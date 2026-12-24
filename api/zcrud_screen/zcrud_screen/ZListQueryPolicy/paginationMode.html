@@ -77,8 +77,9 @@ tient en mémoire :</p>
 ),
 </code></pre>
 <p><strong>Ce que cela coûte</strong> : une lecture non paginée de la source à chaque
-requête. Raisonnable pour un référentiel de quelques milliers de lignes,
-à proscrire sur une collection sans borne.</p>
+requête — sauf un changement de tri, rendu sur le jeu déjà lu. Raisonnable
+pour un référentiel de quelques milliers de lignes, à proscrire sur une
+collection sans borne.</p>
 <p><strong>Ce que devient le tri</strong> : il n'est <strong>pas</strong> transmis à la source. Le jeu
 est lu avant d'être ordonné, et c'est le moteur du socle qui rend l'ordre
 demandé — en <strong>classant</strong> les valeurs absentes (dernières en croissant,
@@ -130,7 +131,7 @@ source qui ne les sert pas.</p>
 <footer>
   <span class="no-break">
     zcrud_screen
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -61,6 +61,8 @@
 <li><span class="parameter" id="param-spacing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">spacing</span>, </span></li>
 <li><span class="parameter" id="param-menuBuilder"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactMenuBuilder.html">ZChatArtifactMenuBuilder</a>?</span> <span class="parameter-name">menuBuilder</span>, </span></li>
 <li><span class="parameter" id="param-menuCrossAxisCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">menuCrossAxisCount</span> = <span class="default-value">kZChatArtifactMenuCrossAxisCount</span>, </span></li>
+<li><span class="parameter" id="param-menuAnchor"><span class="type-annotation"><a href="../../zcrud_chat/ZChatArtifactMenuAnchor.html">ZChatArtifactMenuAnchor</a></span> <span class="parameter-name">menuAnchor</span> = <span class="default-value">ZChatArtifactMenuAnchor.adaptive</span>, </span></li>
+<li><span class="parameter" id="param-trailing"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">trailing</span>, </span></li>
 <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 </ol>})
     </section>
@@ -81,6 +83,8 @@
   this.spacing,
   this.menuBuilder,
   this.menuCrossAxisCount = kZChatArtifactMenuCrossAxisCount,
+  this.menuAnchor = ZChatArtifactMenuAnchor.adaptive,
+  this.trailing,
   super.key,
 })
   &#47;&#47; Un nombre de colonnes nul ou négatif est une erreur d&#39;appelant : elle
@@ -115,7 +119,7 @@
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

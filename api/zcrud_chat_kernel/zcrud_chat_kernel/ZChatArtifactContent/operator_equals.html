@@ -106,6 +106,7 @@ bool operator ==(Object other) =&gt;
     identical(this, other) ||
     other is ZChatArtifactContent &amp;&amp;
         data == other.data &amp;&amp;
+        zJsonEquals(structured, other.structured) &amp;&amp;
         zJsonEquals(extra, other.extra);</code></pre>
 </section>
 
@@ -134,7 +135,7 @@ bool operator ==(Object other) =&gt;
 <footer>
   <span class="no-break">
     zcrud_chat_kernel
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

@@ -85,6 +85,12 @@
 <li><span class="parameter" id="copyWith-param-roundedIcons"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">roundedIcons</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-multiRow"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">multiRow</span> = <span class="default-value">_zMultiRowUnset</span>, </span></li>
 <li><span class="parameter" id="copyWith-param-themedBarBackground"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">themedBarBackground</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-showSectionDividers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">showSectionDividers</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-iconSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">iconSize</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-iconButtonFactor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">iconButtonFactor</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-iconColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">iconColor</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-selectedIconColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">selectedIconColor</span>, </span></li>
+<li><span class="parameter" id="copyWith-param-barHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">barHeight</span>, </span></li>
 </ol>})
 
       
@@ -135,6 +141,12 @@ du <code>copyWith</code> généré de zcrud_generator) — un <code>??</code> na
   bool? roundedIcons,
   Object? multiRow = _zMultiRowUnset,
   bool? themedBarBackground,
+  bool? showSectionDividers,
+  double? iconSize,
+  double? iconButtonFactor,
+  Color? iconColor,
+  Color? selectedIconColor,
+  double? barHeight,
 }) {
   return ZRichTextToolbarConfig(
     showUndoRedo: showUndoRedo ?? this.showUndoRedo,
@@ -169,6 +181,12 @@ du <code>copyWith</code> généré de zcrud_generator) — un <code>??</code> na
         ? this.multiRow
         : multiRow as bool?,
     themedBarBackground: themedBarBackground ?? this.themedBarBackground,
+    showSectionDividers: showSectionDividers ?? this.showSectionDividers,
+    iconSize: iconSize ?? this.iconSize,
+    iconButtonFactor: iconButtonFactor ?? this.iconButtonFactor,
+    iconColor: iconColor ?? this.iconColor,
+    selectedIconColor: selectedIconColor ?? this.selectedIconColor,
+    barHeight: barHeight ?? this.barHeight,
   );
 }</code></pre>
 </section>
@@ -198,7 +216,7 @@ du <code>copyWith</code> généré de zcrud_generator) — un <code>??</code> na
 <footer>
   <span class="no-break">
     zcrud_markdown
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

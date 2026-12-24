@@ -76,6 +76,9 @@ donnée » ; y injecter un onglet PLEIN inverserait le sens du paramètre et
 piégerait le prochain lecteur. <a href="../../zcrud_study/ZStudyFolderDetail/progressEmptyState.html">progressEmptyState</a> conserve donc son sens
 exact — il n'est rendu que lorsque <a href="../../zcrud_study/ZStudyFolderDetail/progressData.html">progressData</a> est <code>null</code> <strong>et</strong> qu'aucun
 <a href="../../zcrud_study/ZStudyFolderDetail/progressionBuilder.html">progressionBuilder</a> n'est fourni.</p>
+<p>Comme <a href="../../zcrud_study/ZStudyFolderDetail/notebookBuilder.html">notebookBuilder</a>, il ne reçoit PAS la sélection de fratrie :
+<a href="../../zcrud_study/ZStudyFolderDetail/progressionTabBuilder.html">progressionTabBuilder</a> est la forme à utiliser pour une progression
+filtrée par sous-dossier, et elle <strong>prime</strong> sur celle-ci.</p>
 </section>
 
       
@@ -110,7 +113,7 @@ exact — il n'est rendu que lorsque <a href="../../zcrud_study/ZStudyFolderDeta
 <footer>
   <span class="no-break">
     zcrud_study
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

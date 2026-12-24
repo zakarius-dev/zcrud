@@ -72,9 +72,15 @@ où le repli serait indéterminé.</p>
 // ligne {amount: 1500, currency: 'EUR'} → « 1500 EUR »
 // ligne {amount: 1500}                  → « 1500 XOF »  (repli déclaré)
 </code></pre>
-<p><strong>Locale-neutre</strong> : aucun séparateur de milliers, aucun symbole localisé.
-Comme le reste de la dérivation, ce format est pur et sans <code>BuildContext</code> —
-une application qui veut un rendu localisé passe par <a href="../zcrud_core/ZListColumn/formatWithRow.html">ZListColumn.formatWithRow</a>.</p>
+<h2 id="montant-localis">Montant localisé</h2>
+<p>Le format lui-même n'écrit aucun séparateur de milliers ni aucun symbole
+localisé. Le <strong>montant</strong> passe par le port d'affichage des nombres
+(<code>ZNumberDisplayFormatter</code>) quand celui-ci est fourni à <a href="../zcrud_core/ZCurrencyFormat/textFor.html">textFor</a> — c'est
+le cas dans une liste, qui le reçoit de <code>ZcrudScope.numberDisplayFormatter</code>
+par <a href="../zcrud_core/ZListFormat/numberFormatter.html">ZListFormat.numberFormatter</a> : <code>1500000</code> devient alors « 1 500 000 XOF »
+sous un port français. Sans port, le montant est rendu brut, comme dans
+l'exemple ci-dessus. Pour un rendu entièrement libre, <a href="../zcrud_core/ZListColumn/formatWithRow.html">ZListColumn.formatWithRow</a>
+reste l'échappatoire.</p>
 </section>
 
 
@@ -91,7 +97,7 @@ une application qui veut un rendu localisé passe par <a href="../zcrud_core/ZLi
   <dt>Annotations</dt>
   <dd>
     <ul class="annotation-list clazz-relationships">
-        <li>@<a href="https://api.flutter.dev/flutter/meta/immutable-constant.html">immutable</a></li>
+        <li>@<a href="https://pub.dev/documentation/meta/1.19.0/meta/immutable-constant.html">immutable</a></li>
     </ul>
   </dd>
 
@@ -242,7 +248,7 @@ exploitable, sinon <a href="../zcrud_core/ZCurrencyFormat/fallbackCode.html">fal
 </dd>
 
         <dt id="textFor" class="callable">
-  <span class="name"><a href="../zcrud_core/ZCurrencyFormat/textFor.html">textFor</a></span><span class="signature">(<wbr><span class="parameter" id="textFor-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="textFor-param-row"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">row</span></span>)
+  <span class="name"><a href="../zcrud_core/ZCurrencyFormat/textFor.html">textFor</a></span><span class="signature">(<wbr><span class="parameter" id="textFor-param-raw"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">raw</span>, </span><span class="parameter" id="textFor-param-row"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>&gt;</span></span> <span class="parameter-name">row</span>, {</span><span class="parameter" id="textFor-param-numberFormatter"><span class="type-annotation"><a href="../zcrud_core/ZNumberDisplayFormatter-class.html">ZNumberDisplayFormatter</a>?</span> <span class="parameter-name">numberFormatter</span>, </span><span class="parameter" id="textFor-param-localeTag"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">localeTag</span></span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
   </span>
   
@@ -317,7 +323,7 @@ exploitable, sinon <a href="../zcrud_core/ZCurrencyFormat/fallbackCode.html">fal
 <footer>
   <span class="no-break">
     zcrud_core
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

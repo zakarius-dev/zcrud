@@ -59,6 +59,12 @@
 <li><span class="parameter" id="param-answered"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">answered</span>, </span></li>
 <li><span class="parameter" id="param-remaining"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">remaining</span>, </span></li>
 <li><span class="parameter" id="param-result"><span>required</span> <span class="type-annotation">ZStudySessionResult?</span> <span class="parameter-name">result</span>, </span></li>
+<li><span class="parameter" id="param-verdict"><span class="type-annotation"><a href="../../zcrud_session/ZWhiteExamVerdict-class.html">ZWhiteExamVerdict</a>?</span> <span class="parameter-name">verdict</span>, </span></li>
+<li><span class="parameter" id="param-answers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>, <span class="type-parameter"><a href="../../zcrud_session/ZExamAnswer-class.html">ZExamAnswer</a></span>&gt;</span></span> <span class="parameter-name">answers</span> = <span class="default-value">const &lt;int, ZExamAnswer&gt;{}</span>, </span></li>
+<li><span class="parameter" id="param-marked"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">marked</span> = <span class="default-value">const &lt;int&gt;{}</span>, </span></li>
+<li><span class="parameter" id="param-total"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">total</span> = <span class="default-value">0</span>, </span></li>
+<li><span class="parameter" id="param-answeredCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">answeredCount</span> = <span class="default-value">0</span>, </span></li>
+<li><span class="parameter" id="param-unansweredCount"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">unansweredCount</span> = <span class="default-value">0</span>, </span></li>
 </ol>})
     </section>
     
@@ -76,6 +82,12 @@
   required this.answered,
   required this.remaining,
   required this.result,
+  this.verdict,
+  this.answers = const &lt;int, ZExamAnswer&gt;{},
+  this.marked = const &lt;int&gt;{},
+  this.total = 0,
+  this.answeredCount = 0,
+  this.unansweredCount = 0,
 });</code></pre>
 </section>
 
@@ -104,7 +116,7 @@
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

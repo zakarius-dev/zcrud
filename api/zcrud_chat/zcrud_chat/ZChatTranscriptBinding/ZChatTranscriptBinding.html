@@ -82,13 +82,13 @@ pièce.</p>
   &#47;&#47; sont interdits en Dart, et rendre ces champs publics élargirait la
   &#47;&#47; surface de la pièce. Même arbitrage que `ZChatController`.
   &#47;&#47; ignore: prefer_initializing_formals
-})  : _transcript = transcript,
-      &#47;&#47; ignore: prefer_initializing_formals
-      _chat = chat,
-      &#47;&#47; ignore: prefer_initializing_formals
-      _conversationId = conversationId,
-      &#47;&#47; ignore: prefer_initializing_formals
-      _onChanged = onChanged {
+}) : _transcript = transcript,
+     &#47;&#47; ignore: prefer_initializing_formals
+     _chat = chat,
+     &#47;&#47; ignore: prefer_initializing_formals
+     _conversationId = conversationId,
+     &#47;&#47; ignore: prefer_initializing_formals
+     _onChanged = onChanged {
   _chat.messages.addListener(_onThreadChanged);
   Stream&lt;List&lt;ZChatMessage&gt;&gt; source;
   try {
@@ -129,7 +129,7 @@ pièce.</p>
 <footer>
   <span class="no-break">
     zcrud_chat
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

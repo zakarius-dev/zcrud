@@ -72,12 +72,15 @@ l'implémentation.</p>
 paquet</strong> si votre application n'acquiert aucun média : le contrat
 <code>ZFilePicker</code> a un défaut zéro-dépendance dans <code>zcrud_core</code>.</p>
 <h2 id="installation-installation">Installation {#installation}</h2>
-<p>Ce paquet est distribué en dépendance git privée depuis le monorepo zcrud —
-voir <a href="../../docs/private-git-consumption.md">Consommation privée des packages zcrud</a>
+<p>Ce paquet est distribué en dépendance git depuis le monorepo zcrud —
+voir <a href="../../docs/private-git-consumption.md">Consommer zcrud en dépendances git</a>
 pour l'épinglage par tag et la déclaration <code>dependency_overrides</code> requise par
 les arêtes inter-<code>zcrud_*</code>.</p>
+<p>Déclarez aussi la copie corrigée de <code>video_thumbnail</code>
+(<a href="../../docs/private-git-consumption.md#copies-tierces">overrides des copies tierces</a>) : sans elle, <code>pub get</code> échoue.</p>
 <h2 id="dmarrage-rapide-demarrage-rapide">Démarrage rapide {#demarrage-rapide}</h2>
-<pre class="language-dart"><code class="language-dart">import 'package:zcrud_core/zcrud_core.dart';
+<pre class="language-dart"><code class="language-dart">import 'package:flutter/widgets.dart';
+import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_media/zcrud_media.dart';
 
 Widget buildApp(Widget child) {
@@ -148,6 +151,13 @@ traversant (invariant AD-10).</li>
 <li>Aucune implémentation de numérisation de document n'est fournie par
 défaut : <code>ZDocumentScanSeam</code> reste <code>null</code> sauf injection explicite par
 l'hôte, auquel cas <code>pick(source: scan)</code> rend une liste vide.</li>
+<li><strong>Fichiers choisis sur le web</strong> : <code>AppFile.localPath</code> porte une adresse
+<code>blob:</code> au lieu d'un chemin. Elle se lit comme une URL
+(<code>XFile(localPath).readAsBytes()</code>), jamais par <code>dart:io</code>, et ne vaut que
+pour la page en cours : envoyez le fichier avant de persister la valeur.</li>
+<li><strong>Mémoire sur le web</strong> : <code>file_picker</code> charge par défaut chaque fichier de
+moins de 2 Go pendant la sélection. Ces octets ne sont pas conservés dans
+<code>AppFile</code>, mais une sélection volumineuse occupe la mémoire du navigateur.</li>
 <li><strong>Limite connue sur la vidéo</strong> : la drop-zone du mode vidéo acquiert via
 la galerie d'images (aucun chemin <code>pickVideo</code> dans le contrat cœur). Le
 champ vidéo gère pleinement la vignette d'un <code>AppFile</code> vidéo préexistant ;
@@ -202,7 +212,7 @@ définitions canoniques AD-1 à AD-16.</li>
 <footer>
   <span class="no-break">
     zcrud_media
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

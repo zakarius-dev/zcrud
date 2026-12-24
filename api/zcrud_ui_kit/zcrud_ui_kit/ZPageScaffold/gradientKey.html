@@ -63,9 +63,10 @@
       
 <section class="desc markdown">
   <p>Identité opaque de l'entité ouverte, alimentant le dégradé d'app-bar
-via la couture <code>zResolveGradient</code>. Voir
-<a href="../../zcrud_ui_kit/ZSearchableAppBar/gradientKey.html">ZSearchableAppBar.gradientKey</a> : sans <code>ZcrudScope.gradientResolver</code>
-injecté par l'hôte, <strong>aucun</strong> dégradé — rendu inchangé.</p>
+via la couture <code>zResolveGradient</code>, <strong>prioritaire sur tout le reste</strong>.
+Voir <a href="../../zcrud_ui_kit/ZSearchableAppBar/gradientKey.html">ZSearchableAppBar.gradientKey</a> : déclarée, elle peint la spec du
+seam à saturation pleine ; vide (<code>''</code>), elle éteint tout chrome
+d'identité sur ce site.</p>
 </section>
 
       
@@ -100,7 +101,7 @@ injecté par l'hôte, <strong>aucun</strong> dégradé — rendu inchangé.</p>
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

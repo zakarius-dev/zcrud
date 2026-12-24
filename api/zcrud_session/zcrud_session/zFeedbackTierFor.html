@@ -61,6 +61,7 @@
 <li><span class="parameter" id="zFeedbackTierFor-param-config"><span>required</span> <span class="type-annotation">ZSrsConfig</span> <span class="parameter-name">config</span>, </span></li>
 <li><span class="parameter" id="zFeedbackTierFor-param-masteredThreshold"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">masteredThreshold</span>, </span></li>
 <li><span class="parameter" id="zFeedbackTierFor-param-thresholds"><span class="type-annotation"><a href="../zcrud_session/ZFeedbackThresholds-class.html">ZFeedbackThresholds</a></span> <span class="parameter-name">thresholds</span> = <span class="default-value">const ZFeedbackThresholds()</span>, </span></li>
+<li><span class="parameter" id="zFeedbackTierFor-param-skipped"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">skipped</span> = <span class="default-value">false</span>, </span></li>
 </ol>})
 
         
@@ -101,6 +102,16 @@ l'échelle. Une entrée aberrante refuse donc le palier exceptionnel
 (repli sur <a href="../zcrud_session/ZFeedbackTier.html">ZFeedbackTier.encouragement</a> — la carte est maîtrisée, le
 message reste juste et positif), jamais une exception, jamais une perte
 de fonction.</p>
+<h2 id="le-seau--passe--ne-se-dduit-pas-dune-note">Le seau « passée » ne se déduit pas d'une note</h2>
+<p><code>skipped</code> (défaut <code>false</code>) déclare que la carte a été <strong>passée</strong> —
+l'apprenant a dit ne pas savoir, sans réponse à corriger. Ce fait vient de
+<code>ZFlashcardSubmission.skipped</code> ; aucune note, si basse soit-elle, ne le
+produit toute seule. Quand il est vrai, il l'emporte : le seau est
+<a href="../zcrud_session/ZFeedbackTier.html">ZFeedbackTier.skipped</a>, quelles que soient <code>quality</code>, <code>timeTaken</code> et
+<code>hintsUsed</code>. Une carte passée n'a pas été répondue, donc ni la vitesse ni
+les indices n'ont de sens à son sujet.</p>
+<p>Laisser <code>skipped</code> à son défaut rend exactement le seau qu'une version
+antérieure de cette fonction rendait, pour toute entrée.</p>
 </section>
 
 
@@ -114,7 +125,13 @@ de fonction.</p>
   required ZSrsConfig config,
   required int masteredThreshold,
   ZFeedbackThresholds thresholds = const ZFeedbackThresholds(),
+  bool skipped = false,
 }) {
+  &#47;&#47; Fait déclaré, jamais dérivé : il précède toute lecture de la note, sans
+  &#47;&#47; quoi une carte passée recevrait le message de l&#39;apprenant qui s&#39;est
+  &#47;&#47; trompé.
+  if (skipped) return ZFeedbackTier.skipped;
+
   &#47;&#47; Voie unique de clamp : jamais de bornes réécrites ici, jamais
   &#47;&#47; d&#39;exception sur une note aberrante.
   final q = config.clampQuality(quality);
@@ -160,7 +177,7 @@ de fonction.</p>
 <footer>
   <span class="no-break">
     zcrud_session
-      3.17.0
+      4.0.0
   </span>
   
 </footer>

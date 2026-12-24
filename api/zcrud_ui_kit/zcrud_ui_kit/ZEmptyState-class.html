@@ -54,12 +54,7 @@
 
     
 <section class="desc markdown">
-  <p>État <strong>vide</strong> générique : contenu chargé mais aucune donnée à afficher.</p>
-<p>Rend une icône <strong>optionnelle</strong> + un titre <strong>optionnel</strong> + un <a href="../zcrud_ui_kit/ZEmptyState/message.html">message</a>
-<strong>toujours présent</strong> (l'icône n'est jamais le seul canal d'information,
-invariant AD-13) + un CTA <strong>optionnel</strong> (<a href="../zcrud_ui_kit/ZEmptyState/actionLabel.html">actionLabel</a> + <a href="../zcrud_ui_kit/ZEmptyState/onAction.html">onAction</a>). Les
-textes sont fournis par l'appelant (aucune chaîne métier codée en dur) ;
-les couleurs proviennent du <code>Theme.of(context)</code> courant.</p>
+  <p>État vide : message requis, icône et action optionnelles.</p>
 </section>
 
 
@@ -93,11 +88,18 @@ les couleurs proviennent du <code>Theme.of(context)</code> courant.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ZEmptyState.new" class="callable">
-          <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/ZEmptyState.html">ZEmptyState</a></span><span class="signature">({<span class="parameter" id="param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">icon</span>, </span><span class="parameter" id="param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="param-actionLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">actionLabel</span>, </span><span class="parameter" id="param-onAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onAction</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+          <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/ZEmptyState.html">ZEmptyState</a></span><span class="signature">({<span class="parameter" id="param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span><span class="parameter" id="param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">icon</span>, </span><span class="parameter" id="param-illustration"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">illustration</span>, </span><span class="parameter" id="param-iconSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">iconSize</span>, </span><span class="parameter" id="param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="param-actionLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">actionLabel</span>, </span><span class="parameter" id="param-onAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onAction</span>, </span><span class="parameter" id="param-compact"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">compact</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-tone"><span class="type-annotation"><a href="../zcrud_ui_kit/ZEmptyStateTone.html">ZEmptyStateTone</a></span> <span class="parameter-name">tone</span> = <span class="default-value">ZEmptyStateTone.neutral</span>, </span><span class="parameter" id="param-card"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">card</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-alignStart"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">alignStart</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-secondaryAction"><span class="type-annotation"><a href="../zcrud_ui_kit/ZEmptyStateAction-class.html">ZEmptyStateAction</a>?</span> <span class="parameter-name">secondaryAction</span>, </span><span class="parameter" id="param-announce"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">announce</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-footer"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">footer</span>, </span><span class="parameter" id="param-appendix"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">appendix</span>, </span><span class="parameter" id="param-scrollable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">scrollable</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           Construit un état vide. <code>message</code> est requis (canal texte garanti).
             <div class="constructor-modifier features">const</div>
+        </dd>
+        <dt id="ZEmptyState.fromSpec" class="callable">
+          <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/ZEmptyState.fromSpec.html">ZEmptyState.fromSpec</a></span><span class="signature">(<span class="parameter" id="fromSpec-param-spec"><span class="type-annotation"><a href="../zcrud_ui_kit/ZEmptyStateSpec-class.html">ZEmptyStateSpec</a></span> <span class="parameter-name">spec</span>, </span><span class="parameter" id="fromSpec-param-labels"><span class="type-annotation">ZcrudLabels</span> <span class="parameter-name">labels</span>, {</span><span class="parameter" id="fromSpec-param-onAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onAction</span>, </span><span class="parameter" id="fromSpec-param-iconSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">iconSize</span>, </span><span class="parameter" id="fromSpec-param-compact"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">compact</span> = <span class="default-value">false</span>, </span><span class="parameter" id="fromSpec-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
+        </dt>
+        <dd>
+          Construit un état vide à partir d'une <code>spec</code> et d'un registre <code>labels</code>.
+            <div class="constructor-modifier features">factory</div>
         </dd>
     </dl>
   </section>
@@ -115,6 +117,82 @@ les couleurs proviennent du <code>Theme.of(context)</code> courant.</p>
 </dt>
 <dd>
   Libellé du CTA optionnel (requis pour afficher le bouton avec <a href="../zcrud_ui_kit/ZEmptyState/onAction.html">onAction</a>).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="alignStart" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/alignStart.html">alignStart</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Aligne le contenu au début de la ligne.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="announce" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/announce.html">announce</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Annonce le message dans une région live.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="appendix" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/appendix.html">appendix</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span>
+  
+
+</dt>
+<dd>
+  Contenu après le pied.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="card" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/card.html">card</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Rend une carte. <code>false</code> : l'ossature centrée historique.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="compact" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/compact.html">compact</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Variante <strong>dense</strong> : le retrait extérieur passe de 24 à 12 dp et le
+rythme vertical est divisé par deux. La taille du glyphe n'est <strong>pas</strong>
+touchée — la chaîne paramètre &gt; jeton &gt; défaut en reste seule maîtresse,
+pour qu'une densité ne réécrive pas silencieusement une décision de
+thème.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="footer" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/footer.html">footer</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span>
+  
+
+</dt>
+<dd>
+  Contenu sous les actions.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -138,7 +216,34 @@ les couleurs proviennent du <code>Theme.of(context)</code> courant.</p>
 
 </dt>
 <dd>
-  Icône illustrative optionnelle (jamais le seul canal).
+  Icône illustrative optionnelle (jamais le seul canal). Ignorée quand
+<a href="../zcrud_ui_kit/ZEmptyState/illustration.html">illustration</a> est fournie.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="iconSize" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/iconSize.html">iconSize</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span>
+  
+
+</dt>
+<dd>
+  Taille du glyphe, en dp. Prioritaire sur le jeton <code>emptyStateIconSize</code>
+et sur le défaut de 48 dp. Sans effet quand <a href="../zcrud_ui_kit/ZEmptyState/illustration.html">illustration</a> est fournie —
+une illustration se dimensionne elle-même.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="illustration" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/illustration.html">illustration</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span>
+  
+
+</dt>
+<dd>
+  Illustration <strong>remplaçant</strong> le glyphe <a href="../zcrud_ui_kit/ZEmptyState/icon.html">icon</a> quand elle est fournie.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -191,6 +296,30 @@ les couleurs proviennent du <code>Theme.of(context)</code> courant.</p>
 
 </dd>
 
+        <dt id="scrollable" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/scrollable.html">scrollable</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Fait défiler le contenu quand la hauteur manque.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="secondaryAction" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/secondaryAction.html">secondaryAction</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_ui_kit/ZEmptyStateAction-class.html">ZEmptyStateAction</a>?</span>
+  
+
+</dt>
+<dd>
+  Action texte, à côté de l'action principale.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="title" class="property">
   <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/title.html">title</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
@@ -199,6 +328,18 @@ les couleurs proviennent du <code>Theme.of(context)</code> courant.</p>
 </dt>
 <dd>
   Titre optionnel affiché au-dessus du <a href="../zcrud_ui_kit/ZEmptyState/message.html">message</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="tone" class="property">
+  <span class="name"><a href="../zcrud_ui_kit/ZEmptyState/tone.html">tone</a></span>
+  <span class="signature">&#8594; <a href="../zcrud_ui_kit/ZEmptyStateTone.html">ZEmptyStateTone</a></span>
+  
+
+</dt>
+<dd>
+  Ton de la variante en carte.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -394,7 +535,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     zcrud_ui_kit
-      3.17.0
+      4.0.0
   </span>
   
 </footer>
