@@ -155,8 +155,7 @@ ZCrudScreen<Consignee>(
 `ZSfDataGridRenderer`. Les layouts `builder`, `grid` et `custom` n'exigent
 **aucun** backend : ils sont rendus dans le cœur.
 
-Exemple **complet** (celui du CR d'origine) — chaque dérivation surchargée par
-un paramètre :
+Exemple **complet** — chaque dérivation surchargée par un paramètre :
 
 ```dart
 import 'package:material_ui/material_ui.dart';

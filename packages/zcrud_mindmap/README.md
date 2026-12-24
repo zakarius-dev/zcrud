@@ -36,10 +36,10 @@ Ce paquet fournit :
 **Utilisez ce paquet** pour construire une carte mentale éditable dans une
 application Flutter — vue graphe ou liste, édition outline, contenu riche
 opt-in. **N'utilisez pas ce paquet** pour un simple arbre de données sans
-rendu (le modèle `ZMindmap`/`ZMindmapTreeOps` suffit alors, sans tirer
-`graphite` ni les widgets de présentation) ni pour du rendu Markdown/LaTeX
-autonome, hors du contexte d'un nœud de carte (utilisez `zcrud_markdown`
-directement).
+rendu (`ZMindmap` et `ZMindmapTreeOps` s'emploient sans les widgets, mais le
+paquet amène toujours `graphite` et `zcrud_markdown`, donc Quill) ni pour du
+rendu Markdown/LaTeX autonome, hors du contexte d'un nœud de carte (utilisez
+`zcrud_markdown` directement).
 
 ## Installation {#installation}
 
@@ -69,7 +69,7 @@ List<ZMindmapNode> buildInitialForest() {
 }
 
 /// Le rendu par défaut : graphe auto-agencé + vue liste accessible
-/// équivalente, sans aucune dépendance à `zcrud_markdown`.
+/// équivalente, en texte brut.
 Widget buildMindmap(List<ZMindmapNode> forest) {
   return ZMindmapView(roots: forest);
 }
@@ -91,7 +91,7 @@ Widget buildMindmap(List<ZMindmapNode> forest) {
   `ZMindmapMarkdownContent`/`ZMindmapMarkdownEditField` sont de fins
   adaptateurs vers `zcrud_markdown`, montés seulement par injection
   explicite (`nodeContentBuilder`, `editFieldBuilder`) ; sans eux, le
-  contenu d'un nœud reste du texte brut, et ce paquet ne tire jamais Quill.
+  contenu d'un nœud reste du texte brut.
 - **Réactivité granulaire (invariant [AD-2](../../docs/site/concepts/invariants.md#ad-2))** —
   `ZMindmapOutlineController` et `ZMindmapViewController` sont des
   `ChangeNotifier`/agrégats de `ValueNotifier` purs Flutter ; une frappe de

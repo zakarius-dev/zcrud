@@ -70,7 +70,7 @@ Widget wrap(Widget child) => ZcrudRiverpodScope(child: child);
 | `ZRiverpodApi` | Marqueur de version de l'API publique du paquet. |
 | `zStudyRepositoryProvider<T>` | Fabrique le seam d'un `ZStudyRepository<T>` — *throw* tant qu'il n'est pas surchargé. |
 | `zStudyWatchAllProvider<T>` | `StreamProvider.autoDispose` exposant le flux nu `watchAll()` du repository résolu. |
-| `zStudySessionSelectorProvider` | Family Riverpod de sélection de session, clée par [ZSessionConfigKey]. |
+| `zStudySessionSelectorProvider` | Family Riverpod de sélection de session, clée par `ZSessionConfigKey`. |
 | `ZSessionConfigKey` | Clé de family à égalité profonde par valeur, enveloppant une `ZStudySessionConfig`. |
 | `ZScopeError` | Ré-exporté depuis `zcrud_core` — le type d'erreur levé par tout seam non surchargé. |
 

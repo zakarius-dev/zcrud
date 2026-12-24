@@ -7,7 +7,7 @@ fuit dans le cœur ni dans la signature publique).
 
 ## Aperçu {#apercu}
 
-`zcrud_export` fournit [ZExporter], la façade neutre de l'export : elle
+`zcrud_export` fournit `ZExporter`, la façade neutre de l'export : elle
 consomme le contrat de liste du cœur (colonnes dérivées + lignes brutes) et
 rend des **bytes** (`Uint8List`), jamais un type Syncfusion. Le backend
 `syncfusion_flutter_xlsio` est **confiné** à l'implémentation ; un

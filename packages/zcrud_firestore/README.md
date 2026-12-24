@@ -19,7 +19,7 @@ Ce paquet fournit :
 - les **deux stores offline-first** — [HiveZLocalStore] (local, source de
   vérité) et [FirestoreZRemoteStore] (distant, fire-and-forget) — et les
   **dépôts composites** qui les fusionnent avec un merge Last-Write-Wins
-  ([ZOfflineFirstRepository]/[ZOfflineFirstBoxRepository]) ;
+  (`ZOfflineFirstRepository`/`ZOfflineFirstBoxRepository`) ;
 - un **résolveur de chemins** bi-topologie et des **fabriques** prêtes à
   l'emploi pour les topologies imbriquée et utilisateur-scopée ;
 - un **exécuteur de cascade** borné à 450 écritures/lot pour le soft-delete
@@ -65,8 +65,8 @@ final repo = FirebaseZRepositoryImpl<Note>(
   ne quittent jamais ce paquet. Un consommateur qui n'importe pas
   `zcrud_firestore` ne tire ni `cloud_firestore` ni `hive`.
 - **Offline-first, local source de vérité (invariant [AD-9](../../docs/site/concepts/invariants.md#ad-9))** —
-  [ZOfflineFirstRepository]/[ZOfflineFirstBoxRepository] composent un
-  [ZLocalStore] autoritaire et un [ZRemoteStore] best-effort : une écriture
+  `ZOfflineFirstRepository`/`ZOfflineFirstBoxRepository` composent un
+  `ZLocalStore` autoritaire et un `ZRemoteStore` best-effort : une écriture
   hors-ligne réussit toujours localement (`Right`), le push distant est
   fire-and-forget, et le merge suit Last-Write-Wins sur `updatedAt`.
 - **Décodage défensif (invariant [AD-10](../../docs/site/concepts/invariants.md#ad-10))** —
@@ -103,7 +103,7 @@ final repo = FirebaseZRepositoryImpl<Note>(
 Le drapeau de soft-delete `is_deleted` peut être lu selon deux sémantiques,
 opt-in au constructeur de [FirebaseZRepositoryImpl] via `deletionSemantics` :
 
-- **[ZDeletionSemantics.strict]** (défaut, comportement historique
+- **`ZDeletionSemantics.strict`** (défaut, comportement historique
   inchangé) — le filtre serveur `where('is_deleted', isEqualTo: false)`
   exige la présence du champ. Un document sans `is_deleted` est exclu de
   **tous** les chemins de lecture. Cette sémantique suppose une collection
@@ -111,7 +111,7 @@ opt-in au constructeur de [FirebaseZRepositoryImpl] via `deletionSemantics` :
   zcrud-native ») : brancher l'adaptateur sur une collection préexistante
   impose un backfill (`id` de corps + `is_deleted:false` sur chaque
   document).
-- **[ZDeletionSemantics.absentMeansAlive]** (opt-in, zéro migration de
+- **`ZDeletionSemantics.absentMeansAlive`** (opt-in, zéro migration de
   données) — un document sans `is_deleted` est considéré **non supprimé**
   (le sens métier legacy : absent = vivant). Le coût est un filtrage
   **client** plutôt que serveur (Firestore ne sait pas exprimer

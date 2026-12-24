@@ -44,6 +44,7 @@ Déclarez aussi la copie corrigée de `video_thumbnail`
 ## Démarrage rapide {#demarrage-rapide}
 
 ```dart
+import 'package:flutter/widgets.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_media/zcrud_media.dart';
 

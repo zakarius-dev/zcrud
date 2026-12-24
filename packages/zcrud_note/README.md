@@ -29,10 +29,10 @@ Ce paquet fournit :
 **Utilisez ce paquet** pour une note au corps rich-text dans une application
 zcrud — carnet, mémo, pièce jointe textuelle à un dossier d'étude. **N'utilisez
 pas ce paquet** si votre contenu n'a pas besoin de rich-text (un `String`
-simple suffit alors dans votre propre modèle), ou si vous cherchez un domaine
-totalement pur-Dart sans aucune dépendance Flutter : la présentation de ce
-paquet en tire une (le domaine seul, lui, reste pur-Dart et testable sous
-`dart test`).
+simple suffit alors dans votre propre modèle), ou hors d'une application
+Flutter, par exemple sur un serveur : le code du domaine n'importe pas
+Flutter, mais le paquet n'a qu'un point d'entrée, qui exporte aussi les
+widgets et amène l'éditeur Quill de `zcrud_markdown`.
 
 ## Installation {#installation}
 

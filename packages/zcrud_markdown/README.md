@@ -72,7 +72,7 @@ Widget buildBody(ZFormController controller) => ZMarkdownField(
 
 /// Lecture seule du même contenu, hors formulaire.
 Widget buildPreview(List<Map<String, dynamic>> ops) =>
-    ZMarkdownReader(ops: ops);
+    ZMarkdownReader(value: ops);
 ```
 
 ## Concepts clés {#concepts-cles}

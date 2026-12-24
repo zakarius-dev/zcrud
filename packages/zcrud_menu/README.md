@@ -32,7 +32,7 @@ les arêtes inter-`zcrud_*`.
 ## Démarrage rapide {#demarrage-rapide}
 
 ```dart
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_menu/zcrud_menu.dart';
 
 Widget buildMenu(VoidCallback ouvrir, VoidCallback supprimer, bool peutSupprimer) {

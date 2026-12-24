@@ -11,11 +11,11 @@ lib tierce ne fuit dans le `ZFormController`, invariant [AD-1](../../docs/site/c
 (sélecteur pays inline), `address`/`addressSearchField` (sous-formulaire
 structuré, avec recherche géo optionnelle) — plus deux champs composables
 que l'app enregistre elle-même sous le `kind` de son choix : devise
-([ZCurrencyField]) et état/province ([ZStateField]). Chaque champ émet une
+(`ZCurrencyField`) et état/province (`ZStateField`). Chaque champ émet une
 valeur de tranche **neutre** : une `String` internationale pour le
 téléphone, un code ISO alpha-2 pour le pays, un code ISO 4217 (ou un
-[ZMoney]) pour la devise, un code ISO 3166-2 pour l'état/province, un
-[ZPostalAddress] structuré pour l'adresse. Les catalogues pays/devise/
+`ZMoney`) pour la devise, un code ISO 3166-2 pour l'état/province, un
+`ZPostalAddress` structuré pour l'adresse. Les catalogues pays/devise/
 subdivisions sont servis depuis des **assets JSON bundlés**, chargés
 paresseusement et mis en cache.
 
@@ -27,7 +27,7 @@ ni dans une valeur de tranche (invariant [AD-1](../../docs/site/concepts/invaria
 
 **Utilisez ce paquet** pour ajouter des champs téléphone/pays/devise/
 état/adresse à un formulaire `zcrud_core`, ou pour manipuler leurs valeurs
-neutres ([ZPhoneNumber], [ZPostalAddress]…) hors formulaire. **N'utilisez
+neutres (`ZPhoneNumber`, `ZPostalAddress`…) hors formulaire. **N'utilisez
 pas ce paquet** si vous avez seulement besoin du formatage de date localisé
 (`ZIntlDateDisplayFormatter`) : c'est un point d'entrée séparé
 (`package:zcrud_intl/date_formatter.dart`), qui évite de payer le poids
@@ -87,11 +87,11 @@ void roundTrip() {
 
 - **Valeur de tranche toujours neutre** — chaque champ n'émet que des types
   pur-Dart (`String`, `int`, ou un modèle de ce paquet comme
-  [ZPostalAddress]). Le pont vers une lib tierce ([ZPhoneCodec],
+  `ZPostalAddress`). Le pont vers une lib tierce (`ZPhoneCodec`,
   `z_intl_phone_input_bridge.dart`) reste **interne**, jamais exporté par
   le barrel — vérifié par une garde de confinement.
-- **Catalogues paresseux et partagés** — [ZCountryCatalog],
-  [ZCurrencyCatalog] et [ZSubdivisionCatalog] chargent leur asset JSON à
+- **Catalogues paresseux et partagés** — `ZCountryCatalog`,
+  `ZCurrencyCatalog` et `ZSubdivisionCatalog` chargent leur asset JSON à
   la première demande, le mettent en cache (lecture seule, donc
   partageable), et ne lèvent jamais : asset absent ou JSON malformé
   retombent sur un catalogue vide.
@@ -99,7 +99,7 @@ void roundTrip() {
   accepte une entrée hostile (`Map` non conforme, type inattendu, champ
   absent) et rend `null` plutôt que de lever ; un champ non désérialisable
   ne fait jamais échouer le parent.
-- **Config additive par champ (invariant [AD-4](../../docs/site/concepts/invariants.md#ad-4))** — [ZIntlFieldConfig], posée sur
+- **Config additive par champ (invariant [AD-4](../../docs/site/concepts/invariants.md#ad-4))** — `ZIntlFieldConfig`, posée sur
   `ZFieldSpec.config`, porte les défauts par champ (pays initial, pays
   préférés/autorisés, validateur téléphonique national opt-in…) sans
   jamais modifier `zcrud_core` : `config == null` reproduit exactement le
@@ -142,8 +142,8 @@ void roundTrip() {
   n'est transmis plutôt qu'un choix arbitraire.
 - **Rupture de contrat assumée sur `phoneNumber`** — la valeur de tranche
   du champ téléphone est une **`String`** en forme internationale
-  (`^\+[0-9]+$`), pas un [ZPhoneNumber]. La lecture reste défensive : une
-  valeur d'un ancien schéma [ZPhoneNumber] (ou sa map sérialisée) est
+  (`^\+[0-9]+$`), pas un `ZPhoneNumber`. La lecture reste défensive : une
+  valeur d'un ancien schéma `ZPhoneNumber` (ou sa map sérialisée) est
   encore ingérée à l'amorçage, puis ré-émise en `String`.
 - **Zéro secret, zéro réseau (invariant [AD-12](../../docs/site/concepts/invariants.md#ad-12))** — aucune clé API, aucun endpoint en dur.
   La recherche géographique de `ZAddressFieldWidget` est optionnelle : sans

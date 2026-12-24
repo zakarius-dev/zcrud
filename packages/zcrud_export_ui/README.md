@@ -11,11 +11,11 @@ et ses seules arêtes sortantes sont `zcrud_export` et `zcrud_core` (invariant
 [AD-1](../../docs/site/concepts/invariants.md#ad-1)). Il fournit deux
 maillons plateforme que `zcrud_export` — package pur — ne peut pas porter :
 
-- **la rastérisation LaTeX concrète** ([ZFlutterMathLatexRasterizer]),
+- **la rastérisation LaTeX concrète** (`ZFlutterMathLatexRasterizer`),
   implémentation du port pur `ZLatexRasterizer` déclaré dans `zcrud_export`,
   via `flutter_math_fork` (rendu hors écran → PNG) ;
 - **l'aperçu, l'impression et le partage** de bytes PDF déjà rendus
-  ([ZPdfPreview], [ZPdfShareService]), via `printing`.
+  (`ZPdfPreview`, `ZPdfShareService`), via `printing`.
 
 L'API publique reste **100 % `Uint8List`** : aucun type de `printing`, `pdf`
 ou `flutter_math_fork` (`PdfPageFormat`, `Math`…) ne franchit la frontière du

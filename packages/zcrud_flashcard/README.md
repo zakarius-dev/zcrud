@@ -46,11 +46,15 @@ void main() {
     question: 'Capitale de la France ?',
     answer: 'Paris',
   );
+  print(card.type); // ZFlashcardType.openQuestion
 
   // L'état SRS est un objet séparé — jamais un champ de la carte.
   final scheduler = const ZSm2Scheduler();
   final now = DateTime(2026, 8, 11);
-  final fresh = scheduler.initial('carte-1');
+  final fresh = scheduler.initial(
+    flashcardId: 'carte-1',
+    folderId: 'dossier-1',
+  );
 
   // Voie d'écriture unique : reviewCard() délègue à scheduler.apply.
   final advanced = scheduler.apply(fresh, 5, now: now);

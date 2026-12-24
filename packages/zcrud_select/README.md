@@ -58,7 +58,7 @@ Widget buildApp(Widget child) {
   `S2*` ne fuit au barrel ni dans la signature `present()`.
 - **Chaîne de résolution à trois maillons** — `paramètre ([ZSelectTileSpec])
   > jeton (`ZcrudTheme.select*`) > référence auditée
-  ([ZSelectTileReference])` ; un maillon `null` ne se prononce pas et laisse
+  (`ZSelectTileReference`)` ; un maillon `null` ne se prononce pas et laisse
   décider le suivant, il ne le remplace jamais par une valeur neutre.
 - **Value-in-slice (invariant [AD-2](../../docs/site/concepts/invariants.md#ad-2))** —
   le présentateur ne touche jamais le `ZFormController` ; il lit

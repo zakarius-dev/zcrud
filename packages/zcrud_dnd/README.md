@@ -77,7 +77,7 @@ Widget buildApp(Widget child) {
   texte dont la lecture échoue dégradent le champ concerné en `null`,
   l'élément reste remonté (au pire en `ZDropKind.unknown`). Seule la lecture
   **explicite** des octets (`ZDroppedItem.readBytes`) peut faire échouer sa
-  future avec une [ZDropReadFailure].
+  future avec une `ZDropReadFailure`.
 - **Lecture paresseuse des octets** — construire la liste des éléments
   déposés ne matérialise aucun octet ; `readBytes` n'est invoquée que si, et
   quand, l'hôte le décide explicitement.

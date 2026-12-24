@@ -7,12 +7,12 @@ valeur par breakpoint Bootstrap réutilisant le cœur.
 ## Aperçu {#apercu}
 
 `zcrud_responsive` fournit les briques dont le reste de la couche
-responsive a besoin : une **classe de fenêtre** ([ZWindowSizeClass], 3
+responsive a besoin : une **classe de fenêtre** (`ZWindowSizeClass`, 3
 paliers Material 3) pour un choix de présentation, une **valeur par
-breakpoint** ([ZBreakpointValue]) bâtie sur l'enum `ZBreakpoint` déjà
+breakpoint** (`ZBreakpointValue`) bâtie sur l'enum `ZBreakpoint` déjà
 fourni par `zcrud_core`, et deux widgets qui consomment ces primitives :
-[ZResponsiveLayout] (aiguilleur de disposition) et [ZAdaptiveGrid] /
-[ZReorderableAdaptiveGrid] (grille adaptative, éventuellement
+`ZResponsiveLayout` (aiguilleur de disposition) et `ZAdaptiveGrid` /
+`ZReorderableAdaptiveGrid` (grille adaptative, éventuellement
 réordonnable par glisser-déposer).
 
 Ce paquet **dépend de `zcrud_core`** et **réutilise** ses primitives
@@ -71,17 +71,17 @@ Widget cardsGrid(List<Widget> cards) => ZAdaptiveGrid(
 ## Concepts clés {#concepts-cles}
 
 - **Deux échelles orthogonales, aucune ne remplace l'autre** —
-  [ZWindowSizeClass] (M3, 600/840, 3 paliers) **classe la fenêtre** pour un
-  choix de présentation ; [ZBreakpointValue] (Bootstrap,
+  `ZWindowSizeClass` (M3, 600/840, 3 paliers) **classe la fenêtre** pour un
+  choix de présentation ; `ZBreakpointValue` (Bootstrap,
   576/768/992/1200, 5 paliers, réutilisé de `zcrud_core`) porte une
   **valeur d'authoring par palier fin**. Les fusionner forcerait soit une
   perte de granularité, soit une politique à cinq branches.
-- **Mesure locale, jamais globale** — [ZResponsiveLayout] et
-  [ZAdaptiveGrid] mesurent la largeur **du conteneur** (`LayoutBuilder`),
+- **Mesure locale, jamais globale** — `ZResponsiveLayout` et
+  `ZAdaptiveGrid` mesurent la largeur **du conteneur** (`LayoutBuilder`),
   jamais `MediaQuery.sizeOf`/`Get.width` : la bonne disposition est
   obtenue en split-view, master-detail ou colonne d'une `Row`, où la
   largeur du widget diffère de la largeur écran.
-- **Rebuild ciblé (invariant [AD-2](../../docs/site/concepts/invariants.md#ad-2))** — [ZReorderableAdaptiveGrid] tient son
+- **Rebuild ciblé (invariant [AD-2](../../docs/site/concepts/invariants.md#ad-2))** — `ZReorderableAdaptiveGrid` tient son
   ordre optimiste dans un `ValueNotifier` **local** ; réordonner ne
   reconstruit ni le parent ni la page. Aucun gestionnaire d'état.
 - **Grille réordonnable sans paquet tiers (invariant [AD-1](../../docs/site/concepts/invariants.md#ad-1))** — le glisser-déposer

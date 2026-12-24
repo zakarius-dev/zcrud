@@ -8,13 +8,13 @@ de gestionnaire d'état (invariant [AD-2](../../docs/site/concepts/invariants.md
 
 `zcrud_ui_kit` factorise les patterns UI génériques qu'une application CRUD
 Flutter réécrit sinon dans chacun de ses écrans : l'état d'un contenu
-asynchrone en enum ([ZContentState]) plutôt qu'en combinaisons de `bool`,
-la tonalité d'une confirmation ([ZConfirmTone]), la sévérité d'un toast
-([ZToastSeverity]) servie par un port pluggable ([ZToaster]), une garde
-anti-perte de saisie ([ZDiscardChangesGuard]), un index alphabétique
-cliquable ([ZAlphabetIndexBar]), des transitions de route RTL-aware, et un
-**page-shell déclaratif** ([ZPageScaffold] / [ZPageShellBody] /
-[ZSearchableAppBar]) qui factorise l'app-bar recherchable, repliable et
+asynchrone en enum (`ZContentState`) plutôt qu'en combinaisons de `bool`,
+la tonalité d'une confirmation (`ZConfirmTone`), la sévérité d'un toast
+(`ZToastSeverity`) servie par un port pluggable (`ZToaster`), une garde
+anti-perte de saisie (`ZDiscardChangesGuard`), un index alphabétique
+cliquable (`ZAlphabetIndexBar`), des transitions de route RTL-aware, et un
+**page-shell déclaratif** (`ZPageScaffold` / `ZPageShellBody` /
+`ZSearchableAppBar`) qui factorise l'app-bar recherchable, repliable et
 à onglets.
 
 Ce paquet **dépend de `zcrud_core`** et **consomme** ses seams
@@ -84,31 +84,31 @@ Widget page() => const ZPageScaffold(
 
 ## Concepts clés {#concepts-cles}
 
-- **Enums plutôt que booléens** — [ZContentState] (5 valeurs),
-  [ZConfirmTone], [ZToastSeverity] et [ZPageAppBarMode] remplacent chacun
+- **Enums plutôt que booléens** — `ZContentState` (5 valeurs),
+  `ZConfirmTone`, `ZToastSeverity` et `ZPageAppBarMode` remplacent chacun
   des combinaisons de `bool` ambiguës par un espace d'états explicite et
   exhaustif : un `switch` sans `default` détecte à froid tout palier
   oublié.
 - **Rebuild granulaire (invariant [AD-2](../../docs/site/concepts/invariants.md#ad-2))** — l'état de recherche du page-shell
-  et l'état *dirty* de [ZDiscardChangesGuard] sont détenus localement ou
+  et l'état *dirty* de `ZDiscardChangesGuard` sont détenus localement ou
   consommés en lecture seule via `ValueListenable` : la frappe dans la
   recherche ne rebâtit que la tranche app-bar, jamais le corps de la page.
-- **Port de notification pluggable** — [ZToaster] est un
+- **Port de notification pluggable** — `ZToaster` est un
   `abstract interface class` (jamais `sealed`, invariant
-  [AD-4](../../docs/site/concepts/invariants.md#ad-4)) ; [ZScaffoldMessengerToaster] en est l'implémentation
-  par défaut pur-Flutter, substituable par [ZToasterScope] sans que ce
+  [AD-4](../../docs/site/concepts/invariants.md#ad-4)) ; `ZScaffoldMessengerToaster` en est l'implémentation
+  par défaut pur-Flutter, substituable par `ZToasterScope` sans que ce
   paquet importe de dépendance tierce.
 - **Une pastille de comptage dit *combien*, pas seulement « il y en a »** —
-  [ZCountBadge] traite les trois pièges que chaque recopie du motif retrouve :
+  `ZCountBadge` traite les trois pièges que chaque recopie du motif retrouve :
   le nombre laissé **muet** (un lecteur d'écran lit « 3 », sans dire trois
   quoi — d'où `semanticsLabel`), la cible tactile **rétrécie** par la pastille
   collée sur une icône (48 dp imposés dès qu'elle est cliquable), et la couleur
   **écrite en dur** qui devient illisible en mode sombre (tout vient du
   `ColorScheme`). Elle ne compte jamais elle-même : elle affiche le nombre
   qu'on lui donne.
-- **Page-shell : deux formes pour une même valeur** — [ZPageScaffold]
+- **Page-shell : deux formes pour une même valeur** — `ZPageScaffold`
   construit son propre `Scaffold` (slots exposés en pass-through) ;
-  [ZPageShellBody] rend la même app-bar morphante repliable + onglets
+  `ZPageShellBody` rend la même app-bar morphante repliable + onglets
   **sans posséder de `Scaffold`**, à poser dans celui de l'hôte quand il
   l'enveloppe déjà (`PopScope`…) ou en aiguille plusieurs selon l'état.
 
@@ -162,7 +162,7 @@ Widget page() => const ZPageScaffold(
   repose jamais sur la seule couleur.
 - **Zéro dépendance tierce** — ce paquet n'importe ni gestionnaire d'état
   (invariants [AD-2](../../docs/site/concepts/invariants.md#ad-2)/[AD-15](../../docs/site/concepts/invariants.md#ad-15)), ni routeur, ni bibliothèque UI tierce : chaque
-  port ([ZToaster]) laisse un hôte substituer une implémentation riche
+  port (`ZToaster`) laisse un hôte substituer une implémentation riche
   sans que ce paquet en dépende.
 
 ## Voir aussi {#voir-aussi}

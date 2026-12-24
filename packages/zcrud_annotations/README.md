@@ -82,7 +82,7 @@ class Note {
 - **`fromMap` est obligatoire, sans exception** — toute classe `@ZcrudModel`
   doit déclarer une factory ou méthode statique `fromMap`. Son absence est un
   **échec de build**, jamais un repli silencieux : voir la dartdoc de
-  [ZcrudModel] pour le détail des trois filets de vérification.
+  `ZcrudModel` pour le détail des trois filets de vérification.
 - **Une classe `ZExtensible` ne peut pas déléguer nuement** — si le modèle
   porte un slot `extra` (invariant [AD-4](../../docs/site/concepts/invariants.md#ad-4)),
   son `fromMap` doit peupler `extra` et son `toMap()` d'instance doit le

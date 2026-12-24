@@ -60,7 +60,7 @@ void main() {
 
   // État de lecture personnel : jamais colocalisé avec le document.
   final state = ZDocumentReadingState.fromMap(const <String, dynamic>{
-    'doc_id': document.id,
+    'doc_id': 'document-1',
     'current_page': 12,
   });
   assert(state.currentPage == 12);

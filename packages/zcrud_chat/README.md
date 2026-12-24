@@ -53,21 +53,21 @@ les arêtes inter-`zcrud_*`.
 import 'package:flutter/widgets.dart';
 import 'package:zcrud_chat/zcrud_chat.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
-import 'package:zcrud_core/domain.dart';
 
 /// Un contrôleur minimal : l'hôte fournit le transport, l'exécuteur de
-/// verbes, la confirmation et la fabrique d'identité de requête.
+/// verbes, la confirmation et le style de génération. `ZChatDraftRequestBuilder`
+/// recopie le texte et les pièces jointes dans la requête.
 ZChatController buildController({
   required ZChatStreamPort streamPort,
   required ZChatActionExecutor actionExecutor,
+  required ZChatGenerationStyle style,
 }) {
   return ZChatController(
     streamPort: streamPort,
     actionExecutor: actionExecutor,
     confirm: (ZChatActionPlan plan) async => true,
-    newRequestId: () => DateTime.now().microsecondsSinceEpoch.toString(),
-    buildRequest: (ZChatDraft draft) =>
-        ZChatGenerationRequest(prompt: draft.text),
+    newRequestId: ZChatSequentialRequestIds('conversation-1').call,
+    buildRequest: ZChatDraftRequestBuilder(style: style).call,
   );
 }
 
