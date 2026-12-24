@@ -99,7 +99,7 @@ dependencies:
 # existantes n'ont RIEN à changer.
 dev_dependencies:
   zcrud_generator: ^3.63.0
-  build_runner: ^2.16.1
+  build_runner: ^2.17.2
   flutter_test:
     sdk: flutter
   # Conservé aux côtés de `flutter_test` : les suites de DOMAINE pur-Dart
@@ -107,7 +107,7 @@ dev_dependencies:
   # `package:test/test.dart` directement ⇒ le garder évite le lint
   # `depend_on_referenced_packages` sans réécrire ces tests. `flutter_test` le tire
   # de toute façon en transitif.
-  test: ^1.31.1
+  test: ^1.32.0
   # 🔴 ES-6.1 — DEV-ONLY : les tests de PRÉSENTATION pilotent la frappe via le
   # `QuillController` RÉEL rendu par `ZMarkdownField` (membre PUBLIC de
   # `flutter_quill`) — MÊME stratégie que les tests de `zcrud_markdown`. C'est une

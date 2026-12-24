@@ -27,18 +27,18 @@ membre casserait la résolution pur-Dart et le graphe AD-1. Ce package vit donc
 
 | Dépendance | Contrainte pinnée | Version résolue | Source | Justification |
 | --- | --- | --- | --- | --- |
-| `flutter_quill` | `^11.5.0` | `11.5.1` | **Table Stack** (`architecture.md#Stack` : `flutter_quill ^11.5.x`) | Rich-text E6 (éditeur Delta / `ZCodec`). Contrainte alignée sur la Stack lex_douane. |
-| `awesome_select` | `^6.0.0` | `6.0.0` | **Non listé dans la table Stack** — sourcé ici | Dernière version stable publiée. Champs de sélection (E3). Co-résout avec `flutter_quill ^11.5.x` sous Flutter cible. **Divergence signalée** : à confirmer contre le workspace lex_douane réel lorsqu'il est disponible (voie opportuniste `LEX_WORKSPACE`). |
-| `analyzer` | `^8.0.0` | `8.x` | **Toolchain RÉELLE du codegen** (`packages/zcrud_generator/pubspec.yaml` : `analyzer ^8`) | *Remédiation code-review E2-5 (M1).* Le générateur E2-5 s'exécute sous `analyzer ^8` (la résolution partagée du workspace — `test`/`flutter_test` → `analyzer >=8` — impose `^8`, cf. Dev Notes E2-5). L'ancienne borne `^7` prouvait un triplet **divergent** de la toolchain réelle (fausse confiance FR-25) ; on aligne le manifeste sur `^8` pour que `gate:compat` prouve la chaîne **réellement utilisée**. |
-| `source_gen` | `^4.0.0` (dev) | `4.x` | **Chaîne de codegen** (E2-5) | *Remédiation M1.* Aligné sur `packages/zcrud_generator` (`source_gen ^4`). Ancre la co-résolution `analyzer ^8 ↔ source_gen ^4`. |
-| `build` | `^3.0.0` (dev) | `3.x` | **Chaîne de codegen** (E2-5) | *Remédiation M1.* Aligné sur `packages/zcrud_generator` (`build ^3`). Ferme le triplet `analyzer/build/source_gen` de la toolchain réelle. |
-| `build_runner` | `^2.5.0` (dev) | `2.x` | **Chaîne de codegen** (E2-5) | *Remédiation M1.* Aligné sur `packages/zcrud_generator` (`build_runner ^2.5.0`). Prouve la co-résolution `analyzer ↔ codegen` par le gate, non simplement affirmée. |
-| `json_serializable` | `^6.11.0` (dev) | `6.11.x` | **Chaîne de codegen** (E2-5) | *Remédiation M1.* Conservé pour ancrer `source_gen`/`build`. La co-résolution effective (`analyzer ^8` + `build ^3` + `source_gen ^4` + `build_runner ^2.5` + `json_serializable ^6.11`) est désormais vérifiée à chaque `gate:compat`, reflétant la toolchain **réelle** du générateur. |
+| `flutter_quill` | `^11.6.0` | `11.6.0` | Workspace (`zcrud_markdown`) | Rich-text (éditeur Delta / `ZCodec`). |
+| `awesome_select` | git `v6.1.0` | `6.1.0` | Workspace (`zcrud_select`) | Fork `zakarius-dev/awesome_select` : la 6.0.0 de pub.dev est figée en Dart 2, aucun consommateur Dart 3 ne peut l'installer. |
+| `analyzer` | `^14.8.0` | `14.8.0` | Workspace (racine) | Haut de la fenêtre de `zcrud_generator` (`>=13.3.0 <15.0.0`). |
+| `source_gen` | `^4.3.1` (dev) | `4.3.1` | Chaîne de génération | Haut de la fenêtre de `zcrud_generator` (`^4.2.4`). |
+| `build` | `^5.0.0` (dev) | `5.0.0` | Chaîne de génération | Haut de la fenêtre de `zcrud_generator` (`>=4.0.11 <6.0.0`). |
+| `build_runner` | `^2.17.2` (dev) | `2.17.2` | Chaîne de génération | Même contrainte que `zcrud_generator`. |
+| `json_serializable` | `^6.15.2` (dev) | `6.15.2` | Chaîne de génération | Générateur tiers le plus répandu chez les hôtes : prouve qu'il co-résout avec le nôtre. |
 
 **Cibles SDK/Flutter** (alignées lex_douane, autorité = architecture/PRD) :
 - **Dart** : `^3.12.2` (`environment.sdk`).
-- **Flutter** : `>=3.24.0` (borne minimale ; le runner CI fournit `3.44.4` via
-  `subosito/flutter-action@v2`, qui livre Dart `3.12.2`).
+- **Flutter** : `>=3.24.0` (borne minimale déclarée ; le dépôt se développe sous
+  Flutter 3.50, Dart 3.14).
 
 > Note de divergence SDK (documentée, non bloquante) : l'artefact `lex_douane_core`
 > présent localement est un **CLI pur-Dart** (`sdk: ^3.10.4`, sans Flutter ni les 3

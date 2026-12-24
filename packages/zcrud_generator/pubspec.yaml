@@ -32,16 +32,16 @@ environment:
 dependencies:
   zcrud_core: ^3.63.0
   zcrud_annotations: ^3.63.0
-  # Deux bouts éprouvés : 13.3 est ce que ce workspace résout (`flutter_test` de
-  # Flutter 3.47 épingle `test_api` 0.7.12, donc `test` 1.31.1, qui refuse
-  # analyzer 14) ; 14.8, avec build 5.0 et source_gen 4.3, est ce qu'obtient un
-  # hôte sans cette attache. Flutter 3.50 lève l'épingle : passer alors tout le
-  # monde à `^14`, `^5` et `^4.3`.
+  # Ce workspace résout le HAUT de la fenêtre (analyzer 14.8, build 5.0,
+  # source_gen 4.3) ; le bas (13.3 / 4.0.11 / 4.2.4) est éprouvé par la même
+  # suite. Il reste ouvert pour l'hôte que retient un autre générateur :
+  # `reflectable_builder` 1.2.3 (dernière version) exige analyzer `^13` et
+  # build `^4`, et `flutter_test` de Flutter 3.47 refuse `test` avec analyzer 14.
   analyzer: ">=13.3.0 <15.0.0"
   build: ">=4.0.11 <6.0.0"
   source_gen: ^4.2.4
 
 dev_dependencies:
-  build_runner: ^2.16.1
-  build_test: ^3.5.20
-  test: ^1.31.1
+  build_runner: ^2.17.2
+  build_test: ^3.5.24
+  test: ^1.32.0

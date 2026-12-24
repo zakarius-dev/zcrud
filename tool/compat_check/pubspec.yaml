@@ -28,9 +28,9 @@
 #                                (zakarius-dev/awesome_select v6.1.0, MIT © Akbar
 #                                Pulatov, correctifs Dart 3 / Flutter M3), c.-à-d.
 #                                exactement ce que `zcrud_select` déclare.
-#   - analyzer: ^14.8.0       → HAUT de la fenêtre de zcrud_generator (<15). Le
-#                                workspace prouve le bas (13.3) : `flutter_test`,
-#                                absent d'ici, l'y retient.
+#   - analyzer: ^14.8.0       → HAUT de la fenêtre de zcrud_generator (<15),
+#                                celui que résout aussi le workspace depuis
+#                                Flutter 3.50.
 # Cibles SDK/Flutter alignées lex_douane : Dart ^3.12.2 (autorité = architecture/PRD).
 name: zcrud_compat_check
 publish_to: none

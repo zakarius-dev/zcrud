@@ -48,6 +48,6 @@ dependencies:
 # `zcrud_mindmap`). Aucune dépendance runtime lourde ajoutée.
 dev_dependencies:
   zcrud_generator: ^3.63.0
-  build_runner: ^2.16.1
+  build_runner: ^2.17.2
   flutter_test:
     sdk: flutter
