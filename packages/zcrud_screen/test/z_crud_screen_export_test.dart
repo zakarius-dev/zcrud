@@ -132,6 +132,14 @@ class ThrowingExporter implements ZListExporter {
       throw StateError('moteur indisponible');
 }
 
+/// Port de nombres reconnaissable : son passage se lit dans le texte.
+class _PortNombres extends ZNumberDisplayFormatter {
+  const _PortNombres();
+
+  @override
+  String? format(num value, {String? localeTag}) => 'n<$value>';
+}
+
 Widget _screen(
   FakeItemRepo repo, {
   ZExportPolicy? export,
@@ -553,6 +561,48 @@ void main() {
         reason: 'lire la valeur brute perdrait le format déclaré, en silence',
       );
       expect(utf8.decode(delivered!.bytes), contains('3 (Charlie)'));
+    });
+
+    testWidgets('booléen libellé et PORT de nombres : le fichier dit ce que '
+        'l\'écran peint', (tester) async {
+      final spy = SpyExporter();
+      ZExportedBytes? delivered;
+      await pumpScreen(
+        tester,
+        ZcrudScope(
+          acl: const ZAllowAllAcl(),
+          labels: ZcrudLabels(const <String, String>{
+            'yes': 'Oui',
+            'no': 'Non',
+          }),
+          numberDisplayFormatter: const _PortNombres(),
+          child: ZCrudScreen<Item>(
+            title: 'Items',
+            source: const ZCrudSource<Item>.items(<Item>[
+              Item(id: 'a', name: 'Alpha', qty: 1500),
+              Item(id: 'b', name: 'Bravo', qty: 2),
+            ]),
+            listFields: const <ZFieldSpec>[
+              ZFieldSpec(name: 'name', type: EditionFieldType.text),
+              ZFieldSpec(name: 'gros', type: EditionFieldType.boolean),
+              ZFieldSpec(name: 'qty', type: EditionFieldType.integer),
+            ],
+            cellsOf: (item) => <String, Object?>{
+              'name': item.name,
+              'gros': item.qty > 1000,
+              'qty': item.qty,
+            },
+            export: ZExportPolicy(
+              exporters: <ZListExporter>[spy],
+              onExported: (_, file) => delivered = file,
+            ),
+          ),
+        ),
+        acl: null,
+      );
+      expect(find.textContaining('n<1500>'), findsOneWidget);
+      await _export(tester, 'Export (Spy)');
+      expect(utf8.decode(delivered!.bytes), 'Alpha|Oui|n<1500>\nBravo|Non|n<2>\n');
     });
 
     testWidgets('les EN-TÊTES remis à l\'exporteur sont résolus',

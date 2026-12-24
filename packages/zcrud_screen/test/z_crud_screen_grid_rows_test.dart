@@ -13,6 +13,9 @@
 //     fourni comme repli ;
 //   * un layout à tuile PROPRE garde ses boutons en `menu` ; la tuile de
 //     l'écran garde sa voie (menu dans la tuile, rien de plus à la liste) ;
+//   * en grille, un geste refusé par les droits est absent du menu, et la
+//     corbeille offre ses propres gestes ;
+//   * `rowColor` y lit l'ACL de l'écran, et une levée n'y coûte que la teinte ;
 //   * la teinte décidée sur l'entité atteint la grille : `tintFor` d'une ligne
 //     rend la teinte de l'entité correspondante, libellé compris.
 //
@@ -90,6 +93,7 @@ Future<_CellRenderer> _pumpGrid(
   int inlineActionLimit = 2,
   ZListLayout layout = const ZListDataGridLayout(),
   ZRowTintBuilder<Item>? rowColor,
+  ZAcl? screenAcl,
 }) async {
   final renderer = _CellRenderer();
   await pumpScreen(
@@ -106,6 +110,7 @@ Future<_CellRenderer> _pumpGrid(
         inlineActionLimit: inlineActionLimit,
         rowActions: <ZRowAction<Item>>[_ping(touched)],
         rowColor: rowColor,
+        acl: screenAcl,
       ),
     ),
     acl: null,
@@ -262,7 +267,133 @@ void main() {
     );
   });
 
+  group('Droits et corbeille en grille de données', () {
+    /// Ouvre le menu de la ligne [id].
+    Future<void> openMenu(WidgetTester tester, String id) async {
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(ValueKey<String>('cell-$id')),
+          matching: find.byType(ZRowActionsTrigger),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('un geste refusé par les droits est ABSENT du menu', (
+      tester,
+    ) async {
+      final repo = FakeItemRepo(_seed);
+      addTearDown(repo.dispose);
+      await _pumpGrid(
+        tester,
+        repo: repo,
+        touched: <String>[],
+        presentation: ZRowActionsPresentation.menu,
+        screenAcl: const DenyAcl(<ZCrudAction>{ZCrudAction.delete}),
+      );
+      await openMenu(tester, 'i2');
+      expect(find.byIcon(Icons.delete_outline), findsNothing);
+      expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
+      expect(find.text('ping'), findsOneWidget);
+    });
+
+    testWidgets('corbeille : la grille reçoit restauration et purge, et la '
+        'restauration atteint sa ligne', (tester) async {
+      final repo = FakePurgeableItemRepo(_seed);
+      addTearDown(repo.dispose);
+      await repo.softDelete('i1');
+      await repo.softDelete('i2');
+      final renderer = await _pumpGrid(
+        tester,
+        repo: repo,
+        touched: <String>[],
+        presentation: ZRowActionsPresentation.menu,
+      );
+      await openTrashView(tester);
+      expect(
+        <String>[
+          for (final a in renderer.interaction!.actionsFor!(renderer.row('i2')))
+            a.id,
+        ],
+        <String>['restore', 'purge'],
+        reason: 'les gestes de la corbeille, et eux seuls',
+      );
+      expect(renderer.interaction!.actionsCollapsed, isTrue);
+      await openMenu(tester, 'i2');
+      await tester.tap(find.byIcon(Icons.restore_from_trash));
+      await tester.pumpAndSettle();
+      expect(repo.restored, <String>['i2']);
+    });
+
+    testWidgets('`ZRowActionsTrigger` sans action ne rend rien', (
+      tester,
+    ) async {
+      await pumpScreen(
+        tester,
+        const Scaffold(
+          body: ZRowActionsTrigger(actions: <ZResolvedRowAction>[]),
+        ),
+      );
+      expect(find.byType(ZActionMenu), findsNothing);
+      expect(find.byIcon(Icons.more_vert), findsNothing);
+      expect(tester.getSize(find.byType(ZRowActionsTrigger)), Size.zero);
+    });
+  });
+
   group('Teinte de ligne en grille de données', () {
+    testWidgets('le contexte reçu lit l\'ACL de l\'ÉCRAN, comme les tuiles', (
+      tester,
+    ) async {
+      final repo = FakeItemRepo(_seed);
+      addTearDown(repo.dispose);
+      const ecran = DenyAcl(<ZCrudAction>{ZCrudAction.delete});
+      for (final layout in <ZListLayout>[
+        const ZListDataGridLayout(),
+        const ZListBuilderLayout(),
+      ]) {
+        final lues = <ZAcl?>[];
+        final renderer = await _pumpGrid(
+          tester,
+          repo: repo,
+          touched: <String>[],
+          presentation: ZRowActionsPresentation.inline,
+          layout: layout,
+          screenAcl: ecran,
+          rowColor: (context, item) {
+            lues.add(ZcrudScope.maybeOf(context)?.acl);
+            return null;
+          },
+        );
+        if (layout is ZListDataGridLayout) {
+          renderer.interaction!.tintFor!(renderer.row('i2'));
+          expect(lues, isNotEmpty);
+        }
+        expect(lues, everyElement(same(ecran)), reason: '$layout');
+      }
+    });
+
+    testWidgets('un `rowColor` qui LÈVE : pas de teinte, l\'erreur est '
+        'signalée, les autres lignes gardent la leur', (tester) async {
+      final repo = FakeItemRepo(_seed);
+      addTearDown(repo.dispose);
+      const teinte = ZRowTint(Color(0xFF123456));
+      final renderer = await _pumpGrid(
+        tester,
+        repo: repo,
+        touched: <String>[],
+        presentation: ZRowActionsPresentation.inline,
+        rowColor: (context, item) =>
+            item.qty == 1 ? throw StateError('teinte') : teinte,
+      );
+      final tintFor = renderer.interaction!.tintFor!;
+      expect(tintFor(renderer.row('i2')), teinte);
+      expect(tester.takeException(), isNull);
+      ZRowTint? rendue = teinte;
+      expect(() => rendue = tintFor(renderer.row('i1')), returnsNormally);
+      expect(rendue, isNull);
+      expect(tester.takeException(), isStateError);
+    });
+
     testWidgets(
       'tintFor d\'une ligne rend la teinte de son entité, libellé compris',
       (tester) async {

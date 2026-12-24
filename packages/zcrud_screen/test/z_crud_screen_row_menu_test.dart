@@ -12,6 +12,8 @@
 //     mode d'ACL déclaré, jamais invocable ;
 //   * l'action reste atteignable SANS geste contextuel (invariant AD-13) ;
 //   * le renderer employé est celui du `ZMenuScope` ambiant.
+import 'dart:collection' show ListBase;
+
 import 'package:flutter/gestures.dart' show kSecondaryButton;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,7 +47,73 @@ class SpyRenderer extends ZMenuRenderer {
   }
 }
 
+/// Liste d'actions qui compte ses PARCOURS : une conversion en entrées de menu
+/// en vaut un.
+class _CountedActions extends ListBase<ZResolvedRowAction> {
+  _CountedActions(this._inner);
+
+  final List<ZResolvedRowAction> _inner;
+  int walks = 0;
+
+  @override
+  int get length => _inner.length;
+
+  @override
+  set length(int value) => throw UnsupportedError('lecture seule');
+
+  @override
+  ZResolvedRowAction operator [](int index) => _inner[index];
+
+  @override
+  void operator []=(int index, ZResolvedRowAction value) =>
+      throw UnsupportedError('lecture seule');
+
+  @override
+  Iterator<ZResolvedRowAction> get iterator {
+    walks++;
+    return _inner.iterator;
+  }
+}
+
 void main() {
+  testWidgets('déclencheur et geste contextuel partagent les MÊMES entrées, '
+      'converties une seule fois', (tester) async {
+    var touched = 0;
+    final actions = _CountedActions(<ZResolvedRowAction>[
+      ZResolvedRowAction(
+        id: 'ping',
+        labelKey: 'ping',
+        enabled: true,
+        onInvoke: () => touched++,
+      ),
+    ]);
+    await pumpScreen(
+      tester,
+      Scaffold(
+        body: ZRowActionsMenu(
+          actions: actions,
+          secondaryTap: true,
+          longPress: true,
+          child: const SizedBox(height: 80, child: Text('ligne')),
+        ),
+      ),
+    );
+    expect(actions.walks, 1);
+    // Les deux chemins ouvrent bien ce menu.
+    await tester.tap(find.byType(ZRowActionsTrigger));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ping'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(
+      tester.getCenter(find.text('ligne')),
+      buttons: kSecondaryButton,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ping'));
+    await tester.pumpAndSettle();
+    expect(touched, 2);
+  });
+
   /// Action de ligne CUSTOM (aucune permission requise) qui enregistre
   /// l'entité atteinte — c'est elle qui prouve que l'invocation ne se trompe
   /// pas de ligne.

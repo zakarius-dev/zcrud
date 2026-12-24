@@ -14,6 +14,8 @@
 //       et le terme part à la source, comme avant ;
 //   (seams) un changement des seams d'affichage PENDANT une recherche relit
 //       le listing : les lignes retenues suivent le texte peint ;
+//   (réévaluation) un libellé de choix renommé relit aussi ; onglet et
+//       corbeille compris ; une reconstruction ordinaire ne relit RIEN ;
 //   (tuile) la tuile par défaut peint `formatRow` : une colonne monétaire
 //       déclarée s'y voit.
 //
@@ -157,14 +159,50 @@ class _ServingLotRepo implements ZRepository<_Lot> {
 ZCrudScreen<_Lot> _screen(
   ZCrudSource<_Lot> source, {
   ZListQueryPolicy query = const ZListQueryPolicy(),
+  List<ZFieldSpec> listFields = _specs,
+  ZColumnPolicy columnPolicy = _columns,
+  List<ZListTab>? tabs,
 }) =>
     ZCrudScreen<_Lot>(
       title: 'Lots',
       source: source,
-      listFields: _specs,
+      listFields: listFields,
       cellsOf: _cells,
-      columnPolicy: _columns,
+      columnPolicy: columnPolicy,
       query: query,
+      tabs: tabs,
+    );
+
+/// Le schéma, RECONSTRUIT à chaque appel comme le ferait un `build` : mêmes
+/// textes, instances neuves, et une valeur par défaut sans égalité de valeur —
+/// deux champs entiers n'y sont donc jamais égaux. [port] renomme un choix.
+List<ZFieldSpec> _specsNeuves({String port = 'Lomé Port'}) => <ZFieldSpec>[
+      ZFieldSpec(
+        name: 'nom',
+        type: EditionFieldType.text,
+        searchable: true,
+        defaultValue: <String>['neuf'],
+      ),
+      const ZFieldSpec(name: 'actif', type: EditionFieldType.boolean),
+      ZFieldSpec(
+        name: 'zone',
+        type: EditionFieldType.select,
+        choices: <ZFieldChoice>[
+          ZFieldChoice(value: 'z9', label: port),
+          const ZFieldChoice(value: 'k2', label: 'Kara Centre'),
+        ],
+      ),
+      const ZFieldSpec(name: 'montant', type: EditionFieldType.number),
+    ];
+
+/// La politique de colonnes, égale à [_columns] mais jamais identique.
+ZColumnPolicy _columnsNeuves() => ZColumnPolicy(
+      forceExclude: <String>{'zone'},
+      overrides: <String, ZColumnOverride>{
+        'montant': const ZColumnOverride(
+          currency: ZCurrencyFormat(fallbackCode: 'XOF'),
+        ),
+      },
     );
 
 /// Monte [screen] sous un scope permissif, avec des libellés éventuels. Même
@@ -357,7 +395,128 @@ void main() {
     });
   });
 
+  group('réévaluation de la recherche affichée', () {
+    final vrai = ZcrudLabels(const <String, String>{'yes': 'Vrai', 'no': 'Non'});
+
+    testWidgets('un libellé de CHOIX renommé relit le listing', (tester) async {
+      final repo = _ServingLotRepo(_seed);
+      addTearDown(repo.dispose);
+      Widget screen(String port) => _screen(
+            ZCrudSource<_Lot>.repository(repo),
+            query: const ZListQueryPolicy.legacySearch(),
+            listFields: _specsNeuves(port: port),
+          );
+      await _pump(tester, screen('Lomé Port'));
+      await searchInAppBar(tester, 'lome');
+      expect(_rendered(tester), <String>['Alpha']);
+      await _pump(tester, screen('Terminal Sud'));
+      expect(_rendered(tester), isEmpty);
+      await searchInAppBar(tester, 'terminal');
+      expect(_rendered(tester), <String>['Alpha']);
+    });
+
+    testWidgets('une reconstruction ORDINAIRE ne relit rien : politique et '
+        'schéma égaux mais non identiques', (tester) async {
+      final repo = _ServingLotRepo(_seed);
+      addTearDown(repo.dispose);
+      Widget screen() => _screen(
+            ZCrudSource<_Lot>.repository(repo),
+            query: const ZListQueryPolicy.legacySearch(),
+            listFields: _specsNeuves(),
+            columnPolicy: _columnsNeuves(),
+          );
+      await _pump(tester, screen());
+      await searchInAppBar(tester, 'lome');
+      final reads = repo.requests.length;
+      for (var i = 0; i < 3; i++) {
+        await _pump(tester, screen());
+      }
+      expect(repo.requests, hasLength(reads));
+      expect(_rendered(tester), <String>['Alpha']);
+    });
+
+    testWidgets('recherche sur la valeur BRUTE : un libellé renommé ne relit '
+        'rien', (tester) async {
+      final repo = _ServingLotRepo(_seed);
+      addTearDown(repo.dispose);
+      final screen = _screen(ZCrudSource<_Lot>.repository(repo));
+      await _pump(tester, screen, labels: _fr);
+      await searchInAppBar(tester, 'alpha');
+      final reads = repo.requests.length;
+      await _pump(tester, screen, labels: vrai);
+      expect(repo.requests, hasLength(reads));
+      expect(_rendered(tester), <String>['Alpha']);
+    });
+
+    testWidgets('l\'onglet qui porte la recherche est relu, et lui seul', (
+      tester,
+    ) async {
+      final repo = _ServingLotRepo(_seed);
+      addTearDown(repo.dispose);
+      const port = ZFilter('zone', ZFilterOp.eq, 'z9');
+      const centre = ZFilter('zone', ZFilterOp.eq, 'k2');
+      final screen = _screen(
+        ZCrudSource<_Lot>.repository(repo),
+        query: const ZListQueryPolicy.legacySearch(),
+        tabs: const <ZListTab>[
+          ZListTab(labelKey: 'Port', baseFilters: <ZFilter>[port]),
+          ZListTab(labelKey: 'Centre', baseFilters: <ZFilter>[centre]),
+        ],
+      );
+      await _pump(tester, screen, labels: _fr);
+      for (final tab in <String>['Centre', 'Port']) {
+        await tester.tap(find.widgetWithText(Tab, tab));
+        await tester.pumpAndSettle();
+      }
+      await searchInAppBar(tester, 'oui');
+      expect(_rendered(tester), <String>['Alpha']);
+      int reads(ZFilter f) =>
+          repo.requests.where((r) => r.filters.contains(f)).length;
+      final centreReads = reads(centre);
+      await _pump(tester, screen, labels: vrai);
+      expect(_rendered(tester), isEmpty);
+      expect(reads(centre), centreReads);
+    });
+
+    testWidgets('la corbeille qui porte la recherche est relue', (
+      tester,
+    ) async {
+      final repo = _ServingLotRepo(_seed);
+      addTearDown(repo.dispose);
+      final screen = _screen(
+        ZCrudSource<_Lot>.repository(repo),
+        query: const ZListQueryPolicy.legacySearch(),
+      );
+      await _pump(tester, screen, labels: _fr);
+      await openTrashView(tester);
+      await searchInAppBar(tester, 'oui');
+      expect(_rendered(tester), <String>['Alpha']);
+      await _pump(tester, screen, labels: vrai);
+      expect(repo.last.deletedScope, ZDeletedScope.deletedOnly);
+      expect(_rendered(tester), isEmpty);
+    });
+  });
+
   group('tuile par défaut — formatRow', () {
+    testWidgets('le TITRE passe lui aussi par le format recevant la ligne', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        _screen(
+          const ZCrudSource<_Lot>.items(_seed),
+          columnPolicy: ZColumnPolicy(
+            overrides: <String, ZColumnOverride>{
+              'nom': ZColumnOverride(
+                formatWithRow: (raw, row) => '$raw/${row['zone']}',
+              ),
+            },
+          ),
+        ),
+      );
+      expect(_rendered(tester), <String>['Alpha/z9', 'Bravo/k2']);
+    });
+
     testWidgets('une colonne monétaire déclarée se voit dans la tuile',
         (tester) async {
       await _pump(tester, _screen(const ZCrudSource<_Lot>.items(_seed)));

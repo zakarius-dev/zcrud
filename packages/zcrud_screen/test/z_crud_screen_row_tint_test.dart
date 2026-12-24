@@ -13,7 +13,8 @@
 // (e) PIÈGE D'ÉGALITÉ : un builder de couleur est une FONCTION ; il ne doit
 //     entrer ni dans la requête de rendu ni dans son `==`. Deux écrans qui ne
 //     diffèrent que par leur `rowColor` produisent la MÊME requête ;
-// (f) ACCESSIBILITÉ (AD-13) : le libellé qui double la couleur est annoncé.
+// (f) ACCESSIBILITÉ (AD-13) : le libellé qui double la couleur est annoncé ;
+// (g) un seam qui lève est signalé, et la ligne reste rendue sans teinte.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -232,6 +233,28 @@ void main() {
     expect(rouge.hashCode, vert.hashCode);
     expect(rouge, aucune);
     expect(rouge.hashCode, aucune.hashCode);
+  });
+
+  testWidgets(
+      'garde (g) — un seam qui LÈVE ne coûte que la teinte de SA ligne, et '
+      'l\'erreur est signalée', (tester) async {
+    final repo = FakeItemRepo(_deuxLignes);
+    addTearDown(repo.dispose);
+    await pumpScreen(
+      tester,
+      ZCrudScreen<Item>(
+        title: 'Items',
+        source: ZCrudSource<Item>.repository(repo),
+        registry: buildItemRegistry(),
+        rowColor: (context, item) => item.name == 'Alpha'
+            ? throw StateError('teinte')
+            : const ZRowTint(_vert),
+      ),
+    );
+    expect(tester.takeException(), isStateError);
+    expect(find.text('Alpha'), findsOneWidget);
+    expect(_tintOf(tester, 'i1'), isNull);
+    expect(_tintOf(tester, 'i2'), _vert);
   });
 
   testWidgets(

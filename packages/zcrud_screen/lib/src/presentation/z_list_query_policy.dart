@@ -395,8 +395,9 @@ class ZListQueryPolicy {
   /// ```
   ///
   /// **Ce que cela coûte** : une lecture non paginée de la source à chaque
-  /// requête. Raisonnable pour un référentiel de quelques milliers de lignes,
-  /// à proscrire sur une collection sans borne.
+  /// requête — sauf un changement de tri, rendu sur le jeu déjà lu. Raisonnable
+  /// pour un référentiel de quelques milliers de lignes, à proscrire sur une
+  /// collection sans borne.
   ///
   /// **Ce que devient le tri** : il n'est **pas** transmis à la source. Le jeu
   /// est lu avant d'être ordonné, et c'est le moteur du socle qui rend l'ordre
@@ -431,6 +432,13 @@ class ZListQueryPolicy {
   /// autres. Le bornage vaut ce que la source en fait : un dépôt dont le flux
   /// filtré ignore la requête (un store local, par exemple) signale toute
   /// écriture à chaque listing, sans rien fausser de ce qui est affiché.
+  ///
+  /// **Avec un [pageSize]**, un listing paginé par la source n'écoute que sa
+  /// **première page** : un élément d'une page suivante modifié ailleurs garde
+  /// son ancienne apparence jusqu'à la relecture suivante. Pendant une
+  /// recherche, l'écoute couvre tout le jeu filtré, sans borne de page. Quand
+  /// les pages suivantes doivent suivre, déclarer
+  /// [ZListMutationScope.collection].
   ///
   /// [ZListMutationScope.collection] écoute la collection entière, quel que
   /// soit le périmètre du listing :

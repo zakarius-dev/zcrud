@@ -84,6 +84,8 @@ const List<Item> _seed = <Item>[
   Item(id: 'a', name: 'alpha', qty: 3),
 ];
 
+bool _garde(Item item) => item.qty < 3;
+
 List<String> _tileNames(WidgetTester tester) => <String>[
   for (final tile in tester.widgetList<ListTile>(find.byType(ListTile)))
     (tile.title! as Text).data!,
@@ -155,6 +157,7 @@ void main() {
     ZHeaderSortMode headerSort = ZHeaderSortMode.auto,
     ZListQueryPolicy query = const ZListQueryPolicy(),
     List<ZCrudScreenActions?>? probe,
+    List<ZListTab>? tabs,
   }) async {
     final renderer = _CapturingRenderer();
     await pumpScreen(
@@ -169,6 +172,7 @@ void main() {
           layout: const ZListDataGridLayout(),
           headerSort: headerSort,
           query: query,
+          tabs: tabs,
           header: probe == null ? null : _ActionsProbe(probe),
         ),
       ),
@@ -223,6 +227,69 @@ void main() {
         expect(renderer.interaction?.onSortChanged, isNotNull);
       },
     );
+
+    testWidgets('auto : tout périmètre qui fait ordonner par le socle offre le '
+        'tri — post-filtre, disjonction, prédicat d\'onglet', (tester) async {
+      const groupe = ZFilterGroup.any(<ZFilter>[
+        ZFilter('qty', ZFilterOp.eq, 1),
+        ZFilter('qty', ZFilterOp.eq, 2),
+      ]);
+      final perimetres = <String, (ZListQueryPolicy, ZListTab)>{
+        'itemFilter': (
+          ZListQueryPolicy(itemFilter: ZItemFilter.of(_garde)),
+          const ZListTab(labelKey: 'Tous'),
+        ),
+        'baseFilterGroups': (
+          const ZListQueryPolicy(baseFilterGroups: <ZFilterGroup>[groupe]),
+          const ZListTab(labelKey: 'Tous'),
+        ),
+        'itemFilter d\'onglet': (
+          const ZListQueryPolicy(),
+          ZListTab(labelKey: 'Tous', itemFilter: ZItemFilter.of(_garde)),
+        ),
+        'baseFilterGroups d\'onglet': (
+          const ZListQueryPolicy(),
+          const ZListTab(
+            labelKey: 'Tous',
+            baseFilterGroups: <ZFilterGroup>[groupe],
+          ),
+        ),
+        'aucun': (const ZListQueryPolicy(), const ZListTab(labelKey: 'Tous')),
+      };
+      for (final MapEntry(key: nom, value: (query, tab))
+          in perimetres.entries) {
+        final repo = _RecordingRepo(_seed);
+        addTearDown(repo.dispose);
+        final renderer = await pumpGrid(
+          tester,
+          source: ZCrudSource<Item>.repository(repo),
+          query: query,
+          tabs: <ZListTab>[tab],
+        );
+        expect(
+          renderer.interaction?.onSortChanged,
+          nom == 'aucun' ? isNull : isNotNull,
+          reason: nom,
+        );
+        if (nom != 'aucun') {
+          final reads = repo.requests.length;
+          renderer.interaction!.onSortChanged!(<ZSort>[const ZSort('name')]);
+          await tester.pumpAndSettle();
+          expect(renderer.names, isNotEmpty, reason: nom);
+          expect(
+            renderer.names,
+            orderedEquals(List<String>.of(renderer.names)..sort()),
+            reason: nom,
+          );
+          expect(
+            repo.requests,
+            hasLength(reads),
+            reason: '$nom : le tri est rendu sur le jeu déjà lu',
+          );
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
 
     testWidgets('always, dépôt servi par la source : rappel transmis', (
       tester,

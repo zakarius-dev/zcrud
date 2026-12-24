@@ -9,6 +9,10 @@ library;
 /// de `ZCrudScreenActions.sortBy` : le tri demandé remplace le tri par défaut
 /// de `ZListQueryPolicy.sort`, et retirer toute demande rend la main à ce
 /// défaut.
+///
+/// Un tri demandé par un en-tête ne suit que vers les listings de l'écran où
+/// l'en-tête l'offre ; ailleurs, le tri par défaut s'applique. Un tri demandé
+/// par `sortBy` suit partout.
 enum ZHeaderSortMode {
   /// **Défaut** : le tri est offert là où le socle ordonne lui-même le listing
   /// en mémoire — la voie `items`, ou un listing de dépôt lu en entier puis

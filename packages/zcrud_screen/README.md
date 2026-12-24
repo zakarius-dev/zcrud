@@ -473,7 +473,9 @@ unique — une seule saisie, au-dessus de toute la barre d'onglets — et elle
 filtre **l'onglet actif, et lui seul** : les autres gardent leur liste
 entière. Changer d'onglet fait **suivre** la recherche : l'onglet quitté
 retrouve sa liste, l'onglet rejoint reçoit le terme resté visible dans la
-barre.
+barre. Le tri et les filtres demandés (`sortBy`, `filterBy`) suivent de même, et
+l'ensemble coûte à l'onglet rejoint **une** lecture — aucune s'il porte déjà la
+demande.
 
 Avec un onglet à builder, la loupe disparaît : l'écran n'a aucun moyen de
 porter une recherche dans une vue qu'il ne construit pas. C'est à l'onglet de
@@ -660,6 +662,9 @@ actions.sortBy(<ZSort>[const ZSort('qty', ZSortDirection.desc)]); // remplace le
 actions.filterBy(<ZFilter>[const ZFilter('statut', ZFilterOp.eq, 'ouvert')]); // s'ajoute
 ```
 
+Ces deux demandes **suivent** l'usager : l'onglet rejoint, la corbeille ouverte
+et le retour aux vivants les reçoivent.
+
 **Ce que la politique compose, et qu'elle n'écrase jamais :**
 
 - **Corbeille** — la vue corbeille reste une vue corbeille : sa portée de
@@ -669,21 +674,10 @@ actions.filterBy(<ZFilter>[const ZFilter('statut', ZFilterOp.eq, 'ouvert')]); //
   ni les filtres permanents ni le tri ne sont perdus pendant la frappe.
 - **Onglets** — un onglet **assemblé** (sans `builder`) reçoit la politique de
   l'écran **déjà composée avec sa catégorie** : il n'a rien à déclarer. Un
-  onglet à `builder` possède sa vue, donc sa requête ; la politique composée
-  lui est alors **offerte** :
-
-  ```dart
-  // Dans la page d'un onglet : les permanents de l'écran, puis la catégorie.
-  ZListController<Dossier>(
-    repository: repo,
-    toRow: toRow,
-    schema: specs,
-    baseFilters: ZListQueryPolicy.of(context).filtersWith(categoryFilters),
-  );
-  ```
-
-  `filtersWith` ne sait qu'**ajouter** : aucun appel ne peut faire disparaître
-  un filtre permanent, ni le filtre de catégorie qu'on lui confie.
+  onglet à `builder` possède sa vue, donc sa requête ; la politique composée —
+  catégorie déclarée dans l'onglet comprise — lui est alors **offerte** par
+  `ZListQueryPolicy.of(context)`, à relayer à son contrôleur (exemple complet
+  dans [Un onglet à builder relaie la politique](#onglet-a-builder)).
 
 **Deux limites à connaître.** `pageSize` gouverne la pagination **curseur** de
 la voie dépôt ; sur la voie `items` (liste déjà en mémoire, rendue d'un bloc,
@@ -697,10 +691,22 @@ triée, sans lecture supplémentaire de la source.
 Sur la grille de données (`ZListDataGridLayout`), un geste sur l'en-tête d'une
 colonne trie le listing. Il emprunte **exactement** le chemin de `sortBy` : le
 tri demandé remplace le tri par défaut, retirer toute demande rend la main au
-défaut, et le tri suit l'onglet et la vue (vivants, corbeille) devenus actifs.
-La grille n'ordonne rien elle-même : elle affiche le tri que l'écran lui
+défaut. La grille n'ordonne rien elle-même : elle affiche le tri que l'écran lui
 transmet, si bien que l'ordre peint, l'export et `entitiesInView` restent
-d'accord.
+d'accord. La flèche paraît dès le geste ; sur un listing servi par la source,
+les lignes se réordonnent quand elle répond.
+
+**Un tri par défaut n'a pas de flèche.** L'en-tête indique ce que l'usager a
+demandé, pas l'ordre déclaré par `query`. Conséquence : sur une colonne qui
+ordonne déjà la liste par défaut, le premier geste fait paraître la flèche sans
+déplacer de ligne.
+
+**Où le tri suit.** Un tri demandé par un en-tête suit l'onglet et la vue
+(vivants, corbeille) rejoints **là où l'en-tête y offre aussi le tri** ; ailleurs,
+le tri par défaut s'applique. Un onglet servi par la source ne reçoit donc pas un
+tri demandé sur un onglet ordonné en mémoire : il y deviendrait une requête à
+indexer, qu'aucun geste n'y annulerait. Un tri demandé par `sortBy` suit partout
+— l'application en répond.
 
 Où il est offert se règle par `headerSort` :
 
@@ -727,7 +733,7 @@ columnPolicy: ZColumnPolicy(overrides: <String, ZColumnOverride>{
 
 ### Recherche : ce qu'elle interroge, ce qu'elle ignore
 
-La barre de recherche de l'écran filtre la liste au fil de la frappe. Deux
+La barre de recherche de l'écran filtre la liste au fil de la frappe. Trois
 réglages décident de ce qu'elle trouve, et ils se déclarent dans la **même**
 politique que le tri et les filtres :
 
@@ -739,42 +745,56 @@ ZCrudScreen<Dossier>(
   query: const ZListQueryPolicy(
     searchScope: ZSearchScope.allColumns,                 // ce qu'elle interroge
     searchFolding: ZSearchFolding.diacriticsAndSpaces,    // ce qu'elle ignore
+    searchSubject: ZSearchSubject.displayedText,          // le texte qu'elle compare
   ),
 );
 
-// Les deux d'un coup — la parité avec les moteurs de liste historiques :
+// Les trois d'un coup — la parité avec les moteurs de liste historiques :
 query: const ZListQueryPolicy.legacySearch(),
 ```
 
 **Le domaine par défaut.** Sans rien déclarer, la recherche interroge les seuls
-champs marqués `searchable: true` dans le schéma, et compare en ignorant la
-casse et les accents — les espaces, eux, comptent. C'est un domaine **choisi** :
+champs marqués `searchable: true` dans le schéma, et compare la valeur
+**stockée** en ignorant la casse et les accents — les espaces, eux, comptent.
+C'est un domaine **choisi** :
 le schéma décide de ce qui est cherchable, la recherche ne coûte que ce qu'il a
 désigné, et une colonne technique ne devient pas trouvable par accident.
 
 **Retrouver la parité d'un moteur de liste historique.** Les moteurs déclaratifs
-antérieurs cherchaient dans **toutes** les colonnes déclarées et ignoraient les
-espaces des deux côtés de la comparaison. Une migration qui garde le défaut
-rétrécit donc la recherche **sans aucun signal** : la liste s'affiche, elle est
-simplement vide. Les deux réglages ci-dessous rendent exactement ce
-comportement.
+antérieurs cherchaient dans **toutes** les colonnes déclarées, comparaient le
+**texte affiché** et ignoraient les espaces des deux côtés de la comparaison.
+Une migration qui garde le défaut rétrécit donc la recherche **sans aucun
+signal** : la liste s'affiche, elle est simplement vide. Les trois réglages
+ci-dessous rendent ce comportement, et `ZListQueryPolicy.legacySearch()` les
+réunit.
 
 | Réglage | Défaut | Valeur de parité | Ce qui change |
 |---|---|---|---|
 | `searchScope` | `searchableFields` | `allColumns` | une valeur d'une colonne **non** `searchable` (numéro de conteneur, référence, quantité) redevient trouvable |
 | `searchFolding` | `diacritics` | `diacriticsAndSpaces` | « SOCIETE X SARL U » se laisse trouver par « sarlu », « SARL U » ou « sa rlu » |
+| `searchSubject` | `rawValue` | `displayedText` | « oui » trouve une case cochée, « Lomé » le choix dont la clé est `p7`, « 1500000 » un montant affiché « 1 500 000 » (avec `diacriticsAndSpaces`) |
 
 `diacriticsAndSpaces` ignore **tous** les blancs — espace, espace insécable,
 tabulation, saut de ligne — où qu'ils se trouvent. La ponctuation, elle, reste
 significative dans les deux modes (`RC-2019-742` ne se cherche pas
 `RC2019742`).
 
-**Ce que coûte l'élargissement.** `allColumns` compare le terme à **chaque**
-colonne de chaque ligne déjà retenue par les filtres, au lieu des seules
-colonnes `searchable` : un facteur au plus égal au nombre de colonnes, sur un
-jeu déjà réduit. Aucune lecture supplémentaire de la source, aucune requête de
-plus, aucune reconstruction de plus du corps de l'écran — c'est ce que la
-recherche **compare** qui change, pas ce que l'écran **reconstruit**.
+**Le texte affiché** est celui que la liste peint : colonnes de l'écran
+(`columnPolicy`, formats monétaires compris), libellés, ports de dates et de
+nombres du `ZcrudScope`. Une colonne masquée est cherchée sur le texte qu'elle
+afficherait. Quand ce texte change pendant une recherche — langue, libellé d'un
+choix —, le listing se relit pour rester d'accord avec ce qu'il affiche.
+
+**Ce que coûtent ces réglages.** Ils ne se paient pas de la même façon :
+
+- `searchScope` et `searchFolding` ne changent que la **comparaison** :
+  `allColumns` compare le terme à chaque colonne de chaque ligne retenue par les
+  filtres, au lieu des seules colonnes `searchable`. Aucune lecture de plus ;
+- `searchSubject: displayedText` — donc `legacySearch()` — change la **lecture**
+  sur la voie dépôt. Aucune source ne connaît le texte affiché : le terme ne lui
+  est pas envoyé, et tant qu'il est saisi le listing lit le jeu filtré **entier**,
+  sans pagination, puis cherche en mémoire. C'est aussi vrai d'un dépôt qui sait
+  chercher. Sur la voie `items`, rien de plus n'est lu.
 
 **Ce que l'élargissement ne fait jamais.** Il ne fait pas déborder la recherche
 hors de ce que la requête a déjà réduit :
@@ -784,27 +804,48 @@ hors de ce que la requête a déjà réduit :
 - la **vue corbeille** reste la corbeille — le domaine élargi s'y applique, sa
   portée de suppression est intacte ;
 - un **onglet** garde son filtre de catégorie ; la sémantique de recherche lui
-  est **offerte** comme les filtres permanents :
+  est **offerte** comme les filtres permanents.
 
-  ```dart
-  // Dans la page d'un onglet : hériter du domaine déclaré par l'écran.
-  final policy = ZListQueryPolicy.of(context);
-  ZListController<Dossier>(
-    repository: repo,
-    toRow: toRow,
-    schema: specs,
-    baseFilters: policy.filtersWith(categoryFilters),
-    searchScope: policy.searchScope,
-    searchFolding: policy.searchFolding,
-  );
-  ```
+##### Un onglet à builder relaie la politique {#onglet-a-builder}
+
+Un onglet assemblé reçoit tout sans rien écrire. Une page que l'application
+construit elle-même relaie la politique composée à son contrôleur ; un réglage
+non relayé reste à son défaut, sans signal :
+
+```dart
+// Dans la page d'un onglet à builder (contrôleur créé une fois, dans un State).
+final policy = ZListQueryPolicy.of(context); // écran ET onglet, déjà composés
+final postFiltre = policy.itemFilter;
+ZListController<Dossier>(
+  repository: repo,
+  toRow: toRow,
+  schema: specs,
+  pageSize: policy.pageSize,
+  mode: policy.paginationMode,
+  initialSorts: policy.sort,
+  baseFilters: policy.baseFilters,
+  baseFilterGroups: policy.baseFilterGroups,
+  itemFilter: postFiltre == null ? null : (d) => postFiltre.keeps(d),
+  searchScope: policy.searchScope,
+  searchFolding: policy.searchFolding,
+  searchSubject: policy.searchSubject,
+  // Sans lui, `displayedText` retombe sur la valeur stockée.
+  displayText: zListDisplayText(specs, formatting: zListFormatOf(context)),
+  mutationScope: policy.mutationScope,
+);
+```
+
+Une catégorie que l'onglet ne **déclare pas** (ni `baseFilters`, ni
+`ZListTab.category`) s'ajoute par `policy.filtersWith(categoryFilters)`, qui ne
+sait qu'**ajouter** : aucun appel ne peut faire disparaître un filtre permanent.
 
 **Une limite à connaître.** Ces réglages gouvernent la recherche exécutée par le
 moteur de liste de `zcrud_core` — la voie `items`, la voie dépôt en mémoire, et
 tout dépôt qui applique `ZDataRequest` par ce moteur. Un adaptateur qui exécute
-la recherche côté serveur reçoit les deux réglages dans la requête, mais reste
-libre de ne pas les servir : l'adaptateur Firestore, par exemple, ne sert pas
-`search` du tout.
+la recherche côté serveur reçoit `searchScope` et `searchFolding` dans la
+requête, mais reste libre de ne pas les servir : l'adaptateur Firestore, par
+exemple, ne sert pas `search` du tout. `searchSubject` n'est jamais transmis :
+c'est le listing qui l'applique.
 
 #### Ce qui filtre, sur quelle voie, à quel coût
 
@@ -816,9 +857,10 @@ suppose donc plus que la source sait chercher — il le lui **demande**.
 |---|---|---|
 | `ZCrudSource.items` | le moteur du socle | rien : la liste est déjà en mémoire |
 | Dépôt qui **sert** `search` (SQL, index plein-texte, champ normalisé) | la source | une requête paginée par frappe |
+| Tout dépôt, sous `searchSubject: displayedText` | le moteur du socle, **le temps de la recherche** | une lecture non paginée du jeu, tant qu'un terme est saisi |
 | Dépôt qui **délègue** `search` (`ZDelegatesSearch` : Firestore, dépôts offline-first) | le moteur du socle, **le temps de la recherche** | une lecture non paginée du jeu, tant qu'un terme est saisi |
 
-La troisième ligne est automatique et ne se déclare pas : le dépôt porte le
+La dernière ligne est automatique et ne se déclare pas : le dépôt porte le
 mixin `ZDelegatesSearch` de `zcrud_core`, l'écran le lit. **Tant qu'aucun terme
 n'est saisi, rien ne change** — la pagination curseur reste le chemin nominal,
 et aucune lecture supplémentaire n'a lieu. Dès qu'un terme est saisi, le
@@ -853,7 +895,8 @@ query: const ZListQueryPolicy(
 ```
 
 Le jeu est alors lu en entier à **chaque** requête, puis filtré, trié et paginé
-par le socle — à ne déclarer que sur un listing borné.
+par le socle — à ne déclarer que sur un listing borné. Seul un changement de tri
+ne relit rien : le jeu déjà lu est réordonné sur place.
 
 **Ce que devient le tri sur la voie mémoire.** Il n'est **pas** transmis à la
 source : la requête part sans tri, et c'est le moteur du socle qui rend l'ordre
@@ -871,7 +914,7 @@ périmètre requêtable, rien ne change : tri et pagination restent **serveur**.
 
 #### Quand le périmètre n'est pas une requête
 
-Les trois lignes ci-dessus supposent que le périmètre de l'écran s'écrit en
+Les lignes ci-dessus supposent que le périmètre de l'écran s'écrit en
 clauses. Sur un parc métier, c'est souvent faux : le dernier mot sur ce qui est
 montré appartient au métier, et il s'exprime **en Dart**. Deux déclarations
 prennent alors le relais, et elles se paient de la même façon.
@@ -974,6 +1017,31 @@ comparées par valeur, et changer de politique reconstruit les contrôleurs du
 listing. Une fonction nommée reste égale à elle-même d'une image à l'autre ;
 une lambda écrite dans `build` est une fonction neuve à chaque fois, et le
 listing se rechargerait sans fin.
+
+### Ce qui fait se relire la liste {#portee-ecoute}
+
+Une écriture faite ailleurs — un autre poste, une action de l'application, une
+synchronisation — doit atteindre une liste ouverte. `mutationScope` fixe ce que
+chaque listing de l'écran **écoute** pour le savoir, donc ce que cela coûte sur
+une source facturée à la lecture :
+
+```dart
+query: const ZListQueryPolicy(
+  mutationScope: ZListMutationScope.none, // rien n'est écouté
+),
+```
+
+| `mutationScope` | Ce qui est écouté | Ce qu'il faut savoir |
+|---|---|---|
+| `query` (défaut) | la requête du listing : ses filtres, la catégorie de l'onglet, les vivants ou les supprimés | avec un `pageSize`, la **première page** seulement : un élément d'une page suivante modifié ailleurs garde son ancienne apparence jusqu'à la relecture suivante. Un périmètre en prédicat (`itemFilter`) ne borne rien |
+| `collection` | la collection entière, pour chaque listing ouvert | le plus coûteux ; la corbeille y écoute les **vivants** |
+| `none` | rien | les écritures faites **par l'écran** relisent toujours ses listings ; les autres paraissent à la requête suivante |
+
+**Relire ne vide pas l'écran.** L'indicateur de chargement n'occupe la liste qu'à
+la première lecture, ou après une erreur. Ensuite — tri, filtre, frappe de
+recherche, écriture —, les lignes affichées restent en place jusqu'à la réponse,
+défilement compris ; l'export et `entitiesInView` portent, pendant ce temps, sur
+ces lignes-là.
 
 ### Présentation de l'édition
 
@@ -1245,7 +1313,9 @@ erreur de saisie se corrige.
 
 Les états **vide / chargement / aucun résultat / erreur** du listing restent
 rendus par `DynamicList` (zcrud_core), qui les porte déjà avec `Semantics`,
-l10n et couleurs de thème : l'écran n'en **double** aucun.
+l10n et couleurs de thème : l'écran n'en **double** aucun. L'état de chargement
+ne remplace jamais des lignes déjà affichées (voir
+[Ce qui fait se relire la liste](#portee-ecoute)).
 
 #### La navigation de l'application, portée par l'écran {#navigation}
 
@@ -1373,23 +1443,34 @@ l'application (`itemBuilder`), dans la liste verticale comme dans la grille de
 cartes. Sur la **grille de données** (`ZListDataGridLayout`), elle est remise au
 renderer ligne par ligne, qui la peint en fond de ligne et annonce son
 libellé ; une couleur de cellule déclarée au renderer la recouvre, et la
-couleur de sélection la remplace tant que la ligne est sélectionnée. Elle ne
-s'applique pas à un layout qui porte déjà **sa propre** tuile
-(`ZListGridLayout(itemBuilder: …)`) — cette tuile appartient à l'application,
-qui la colore elle-même. Sans `rowColor`, le rendu est strictement inchangé :
-pas un widget de plus dans l'arbre.
+couleur de sélection la remplace tant que la ligne est sélectionnée. Elle n'est
+peinte ni sur un layout qui porte déjà **sa propre** tuile
+(`ZListGridLayout(itemBuilder: …)`), ni dans une vue personnalisée
+(`ZListCustomLayout`) : ce rendu appartient à l'application, qui le colore
+elle-même. Sans `rowColor`, le rendu est strictement inchangé : pas un widget de
+plus dans l'arbre.
+
+Le contexte reçu lit le thème **et** l'ACL de l'écran, sur les tuiles comme sur
+la grille. Un `rowColor` qui lève est signalé (`FlutterError.reportError`) et sa
+ligne est rendue sans teinte.
 
 #### Gestes de ligne sur la grille de données
 
-L'écran ne possède pas la ligne d'une grille de données : il lui remet donc
-**toujours** les gestes de ligne, quelle que soit `rowActionsPresentation`,
+L'écran ne possède pas la ligne d'une grille de données : il remet donc
+**toujours** à la grille les gestes de ligne, quelle que soit `rowActionsPresentation`,
 avec le **même** déclencheur de menu que les tuiles (`ZRowActionsTrigger`, rendu
 par le `ZMenuScope` ambiant). En `menu`, `contextMenu` et `auto` au-delà de
 `inlineActionLimit`, chaque ligne présente ce seul déclencheur ; en `inline`, des
 boutons, et le déclencheur quand ils ne tiennent pas dans leur cellule. Le clic
 droit et l'appui long ne sont pas posés sur une ligne de grille : `contextMenu`
-y vaut `menu`. Un layout qui porte sa propre tuile garde ses actions en
-boutons.
+y vaut `menu`.
+
+| Rendu déclaré | Gestes de ligne | Teinte (`rowColor`) |
+|---|---|---|
+| tuile de l'écran (défaut, `itemBuilder`) | boutons ou menu, selon `rowActionsPresentation` | peinte derrière la tuile |
+| grille de données (`ZListDataGridLayout`) | boutons ou déclencheur de menu, dans la cellule d'actions | fond de ligne |
+| layout à tuile propre (`ZListGridLayout(itemBuilder: …)`) | boutons, toujours | non peinte |
+| vue personnalisée (`ZListCustomLayout`) | **aucun** : la vue pose les siens (`ZListCustomLayout.forEntity` lui donne l'entité, `ZCrudScreenScope` les gestes de l'écran) | non peinte |
 
 ⚠️ **Doublez la couleur — une information portée par la seule couleur est
 perdue.** Elle l'est pour un usager daltonien, sur un écran en plein soleil, à
@@ -2154,14 +2235,14 @@ lit donc la même autorisation que la liste qu'il remplace.
 | `ZScreenMode` | Mode de l'écran : `full` (défaut) / `details` (fiche de détail, retour vers l'édition selon l'ACL) / `locked` (consultation verrouillée). Remplace `readOnly`, déprécié. |
 | `ZCrudEditionScope` | Transport du drapeau de lecture jusqu'au formulaire — `ZCrudEditionScope.readOnlyOf(context)` dans un `editionBuilder`. |
 | `ZCrudScreenScope` | Contexte posé autour du corps de l'écran — `ZCrudScreenScope.maybeOf(context)` donne ses gestes à n'importe quelle carte descendante (`null` hors écran). |
-| `ZCrudScreenActions` | Les gestes de l'écran : `canOpenEdition`/`openEdition`/`editionOpener`, `canOpenUpdate`/`openUpdate`/`updateOpener`, `canOpenCreation`/`openCreation`/`creationOpener`, plus `sortBy` (remplace le tri par défaut) et `filterBy` (s'ajoute aux filtres permanents). Aucun ne lève ; un geste refusé est `false`, `null` ou une ouverture inerte. |
+| `ZCrudScreenActions` | Les gestes de l'écran : `canOpenEdition`/`openEdition`/`editionOpener`, `canOpenUpdate`/`openUpdate`/`updateOpener`, `canOpenCreation`/`openCreation`/`creationOpener`, plus `sortBy` (remplace le tri par défaut) et `filterBy` (s'ajoute aux filtres permanents), qui suivent l'onglet et la vue rejoints. Aucun ne lève ; un geste refusé est `false`, `null` ou une ouverture inerte. |
 | `entitiesInView` / `entitiesInViewListenable` / `entitiesSelectedOrInView` | La **lecture du listing** (`ZCrudScreenActions`) : ce que l'écran liste, dans l'ordre peint, portée et pages chargées comprises — synchrone, notifiée, ou restreinte par la sélection comme l'export intégré. Écran vidé ⇒ lecture vide. Voir [Lire ce qui est listé](#lecture-du-listing). |
 | `zCrudEditionOpener(context, entity)` | Raccourci du cas courant : le rappel d'ouverture, ou `null` si le geste n'est pas possible. |
 | `ZCrudOpener` | `Future<void> Function()` — une ouverture déjà liée à son élément. |
 | `ZTrashMode` | Activation de la corbeille : `auto` (dès que la source la supporte) / `none`. |
 | `ZTrashPolicy` | Gestes offerts par la corbeille : `full` (défaut), `withoutPurge`, `readOnly`, ou combinaison libre ; plus `showCount` (pastille), `visibleWhenEmpty` (accès masqué à vide) et `viewAccess` (condition d'accès à la vue, sans ouvrir les gestes). |
 | `trashCount` (`ValueListenable<int>?`) | Nombre d'éléments en corbeille fourni par l'application : pastille sur le bouton d'accès, et condition de visibilité. Dérivé gratuitement sur la voie `items`. |
-| `ZListQueryPolicy` (`query`) | Tri par défaut (`sort`), filtres permanents (`baseFilters`), taille de page (`pageSize`) et sémantique de recherche (`searchScope`, `searchFolding` ; raccourci `ZListQueryPolicy.legacySearch()`) et voie de pagination (`paginationMode`) du listing. `filtersWith` ajoute, `sortFor` remplace ; `ZListQueryPolicy.of(context)` la rend aux vues que l'application pose sous l'écran (page d'onglet). Rien de déclaré ⇒ requêtes strictement inchangées. |
+| `ZListQueryPolicy` (`query`) | Tri par défaut (`sort`), filtres permanents (`baseFilters`), disjonctions et post-filtre (`baseFilterGroups`, `itemFilter`), taille de page (`pageSize`), sémantique de recherche (`searchScope`, `searchFolding`, `searchSubject` ; raccourci `ZListQueryPolicy.legacySearch()`), voie de pagination (`paginationMode`) et portée d'écoute (`mutationScope`) du listing. `filtersWith` ajoute, `sortFor` remplace ; `ZListQueryPolicy.of(context)` la rend aux vues que l'application pose sous l'écran (page d'onglet). Rien de déclaré ⇒ requêtes strictement inchangées. |
 | `emptyStateBuilder` (`WidgetBuilder?`) | Rendu de l'écran quand la **source est vide**, à la place de l'état vide interne de la liste. Jamais appelé pendant le chargement, sur « aucun résultat » ou en erreur ; l'état **accès refusé** prime. `null` (défaut) ⇒ rendu strictement inchangé. Voir [L'écran vide, écrit par l'application](#etat-vide). |
 | `ZAppBarActionsBuilder` / `ZAppBarActionsContext` (`actionsBuilder`) | Actions d'app-bar **dépendantes de l'état**, toujours rendues en **données** (`ZAppBarAction`, donc `semanticLabel` conservé). Le contexte porte `acl` (résolue, onglet actif composé), `tabIndex`, `itemCount`, `isEmpty`, `isTrashView`. **Exclusif avec `actions`** (assertion). Voir [Une action de barre qui dépend de l'état](#actions-conditionnelles). |
 | `ZListTabsStore` (`tabsStore`) / `tabsScopeKey` | Persistance de l'**onglet actif** et du **défilement par onglet** entre deux ouvertures — `loadTabIndex`/`saveTabIndex`/`loadScrollOffset`/`saveScrollOffset`, synchrones, qui ne lèvent jamais. Écriture **par emplacement** (jamais par portée entière). Clé de portée **dérivée** (entité + identité d'écran + jeu d'onglets), `tabsScopeKey` en voie d'échappement. `null` (défaut) ⇒ aucune lecture, aucune écriture. `ZInMemoryListTabsStore` sert les tests. Voir [L'onglet et son défilement qui survivent à la fermeture](#persistance-onglets). |
@@ -2173,7 +2254,7 @@ lit donc la même autorisation que la liste qu'il remplace.
 | `ZCrudTrashWrite<T>` | Écriture de corbeille déléguée (voie items) : `(BuildContext, T)`. Le contexte est celui de la ligne — confirmation maison, notification ou navigation sans capturer un contexte externe. |
 | `ZCrudEditionBuilder<T>` | Fabrique du formulaire applicatif — voie d'échappement de l'édition dérivée. |
 | `ZCrudItemBuilder<T>` | Rendu d'une tuile (reçoit l'entité `T`) — voie d'échappement de la tuile générique, **transmise au `layout` déclaré** (grille de cartes comprise). |
-| `headerSort` (`ZHeaderSortMode`) | Où le **tri au geste sur l'en-tête** de la grille est offert : `auto` (défaut : là où le socle ordonne lui-même le listing), `always`, `never`. Le geste suit le chemin de `sortBy`. Voir [Tri au geste sur l'en-tête de la grille](#tri-en-tete). |
+| `headerSort` (`ZHeaderSortMode`) | Où le **tri au geste sur l'en-tête** de la grille est offert : `auto` (défaut : là où le socle ordonne lui-même le listing), `always`, `never`. Le geste suit le chemin de `sortBy`, mais ne suit que vers les listings où l'en-tête l'offre. Voir [Tri au geste sur l'en-tête de la grille](#tri-en-tete). |
 | `ZRowActionsTrigger` | Le déclencheur « plus d'actions » d'une ligne, partagé par les tuiles en menu (`ZRowActionsMenu`) et la cellule d'actions de la grille de données. |
 | `rowAcl` (`ZRowAclResolver<T>`) | Gouvernance **par ligne** : les droits propres à chaque entité, en intersection avec l'ACL. Gouverne la vue vivante, la corbeille, les boutons et le menu. |
 | `selection` (`ZSelectionPolicy?`) | Sélection multiple : `mode`, `showSelectAll`, `onReport`. `null` (défaut) ⇒ aucune sélection, écran inchangé. |

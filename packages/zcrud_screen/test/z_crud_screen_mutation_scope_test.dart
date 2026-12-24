@@ -295,6 +295,92 @@ void main() {
     expect(repo.watchRequests, isEmpty);
   });
 
+  test('mutationScope entre dans ==, hashCode, declaresNothing et copyWith', () {
+    const defaut = ZListQueryPolicy();
+    for (final scope in <ZListMutationScope>[
+      ZListMutationScope.collection,
+      ZListMutationScope.none,
+    ]) {
+      final policy = ZListQueryPolicy(mutationScope: scope);
+      expect(policy, isNot(equals(defaut)), reason: '$scope');
+      expect(policy.hashCode, isNot(defaut.hashCode), reason: '$scope');
+      expect(policy.declaresNothing, isFalse, reason: '$scope');
+      expect(defaut.copyWith(mutationScope: scope), policy);
+      expect(
+        policy.copyWith(pageSize: 20).mutationScope,
+        scope,
+        reason: 'copyWith garde la portée qu\'on ne touche pas',
+      );
+    }
+  });
+
+  testWidgets('onglets et corbeille : la portée déclarée vaut pour CHAQUE '
+      'listing — collection partout, ou rien nulle part', (tester) async {
+    for (final (scope, listenings) in <(ZListMutationScope, List<int>)>[
+      // Écoutes de la collection après : Un, Deux, puis la corbeille des deux
+      // pages déjà montées.
+      (ZListMutationScope.collection, <int>[1, 2, 4]),
+      (ZListMutationScope.none, <int>[0, 0, 0]),
+    ]) {
+      final repo = _SpyItemRepo(deleted: const <String>{'d1'});
+      await tester.pumpWidget(const SizedBox.shrink());
+      await pumpScreen(
+        tester,
+        _screen(
+          repo,
+          query: ZListQueryPolicy(mutationScope: scope),
+          tabs: const <ZListTab>[
+            ZListTab(labelKey: 'Un', baseFilters: <ZFilter>[_un]),
+            ZListTab(labelKey: 'Deux', baseFilters: <ZFilter>[_deux]),
+          ],
+        ),
+      );
+      expect(repo.watchAllCalls, listenings[0], reason: '$scope');
+      await tester.tap(find.widgetWithText(Tab, 'Deux'));
+      await tester.pumpAndSettle();
+      expect(repo.watchAllCalls, listenings[1], reason: '$scope');
+      await tester.tap(find.widgetWithText(Tab, 'Un'));
+      await tester.pumpAndSettle();
+      await openTrashView(tester);
+      expect(find.text('Delta'), findsOneWidget);
+      expect(repo.watchAllCalls, listenings[2], reason: '$scope');
+      expect(repo.watchRequests, isEmpty, reason: '$scope');
+
+      // Une écriture faite ailleurs, dans la catégorie de l'autre onglet.
+      final reads = repo.getAllRequests.length;
+      repo.remoteWrite(const Item(id: 'b1', name: 'Beta modifiée', qty: 2));
+      await tester.pumpAndSettle();
+      expect(
+        repo.getAllRequests.length - reads,
+        scope == ZListMutationScope.collection ? 4 : 0,
+        reason: '$scope : tous les listings se relisent, ou aucun',
+      );
+    }
+  });
+
+  testWidgets('mutationScope: none — restaurer en corbeille, puis revenir aux '
+      'vivants : l\'élément restauré y est', (tester) async {
+    final repo = _SpyItemRepo(deleted: const <String>{'d1'});
+    await pumpScreen(
+      tester,
+      _screen(
+        repo,
+        query: const ZListQueryPolicy(mutationScope: ZListMutationScope.none),
+      ),
+    );
+    expect(find.text('Delta'), findsNothing);
+    await openTrashView(tester);
+    expect(find.text('Delta'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.restore_from_trash));
+    await tester.pumpAndSettle();
+    expect(find.text('Delta'), findsNothing, reason: 'il a quitté la corbeille');
+    await tester.tap(find.byKey(const ValueKey<String>('zCrudTrashBack')));
+    await tester.pumpAndSettle();
+    expect(find.text('Delta'), findsOneWidget);
+    expect(repo.watchAllCalls, 0);
+    expect(repo.watchRequests, isEmpty);
+  });
+
   testWidgets(
       'mutationScope: none ne souscrit rien, et une écriture faite par l\'écran '
       'relit toujours la liste', (tester) async {

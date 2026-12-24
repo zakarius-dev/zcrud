@@ -459,11 +459,14 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   /// blancs.
   ///
   /// Pour retrouver le domaine de recherche des moteurs de liste historiques
-  /// (toutes les colonnes déclarées, blancs ignorés) :
+  /// (toutes les colonnes déclarées, texte affiché, blancs ignorés) :
   ///
   /// ```dart
   /// query: const ZListQueryPolicy.legacySearch(),
   /// ```
+  ///
+  /// Sur la voie dépôt, comparer le texte affiché fait lire le jeu filtré
+  /// entier tant qu'un terme est saisi (`ZListQueryPolicy.searchSubject`).
   ///
   /// Composition avec le reste de l'écran :
   ///
@@ -492,7 +495,13 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   ///
   /// * le tri demandé **remplace** le tri par défaut de [query] ;
   /// * retirer toute demande (liste vide) rend le tri par défaut ;
-  /// * le tri suit l'onglet et la vue (vivants, corbeille) devenus actifs ;
+  /// * le tri suit l'onglet et la vue (vivants, corbeille) devenus actifs, là
+  ///   où l'en-tête y offre aussi le tri. Ailleurs le tri par défaut s'y
+  ///   applique : un onglet servi par la source ne reçoit pas un tri demandé
+  ///   sur un onglet ordonné en mémoire, qu'aucun geste n'y annulerait. Un tri
+  ///   demandé par [ZCrudScreenActions.sortBy] suit, lui, partout ;
+  /// * un tri **par défaut** n'est pas une demande : il ordonne la liste sans
+  ///   que l'en-tête l'indique ;
   /// * l'ordre peint, l'export et [ZCrudScreenActions.entitiesInView] suivent
   ///   le même ordre : la grille n'ordonne rien elle-même.
   ///
@@ -709,7 +718,9 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   /// l'application, qui la colore elle-même.
   ///
   /// Le seam est appelé à chaque construction de ligne : il doit rester bon
-  /// marché et ne jamais lever.
+  /// marché. Le contexte reçu est situé sous l'ACL de l'écran, sur les tuiles
+  /// comme sur la grille. Une exception levée est signalée par
+  /// `FlutterError.reportError`, et la ligne est rendue **sans teinte**.
   ///
   /// 🔴 **Doublez la couleur.** Une information portée par la seule couleur est
   /// perdue pour un usager daltonien, en plein soleil, à l'impression et pour
@@ -747,8 +758,9 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   )
   final bool readOnly;
 
-  /// Affiche la barre de recherche (défaut `true`). Sans effet en mode
-  /// [tabs] (chaque onglet possède sa propre vue).
+  /// Affiche la barre de recherche (défaut `true`). En mode [tabs], elle
+  /// filtre l'onglet actif et n'est offerte que si **tous** les onglets sont
+  /// assemblés (voir [tabs]).
   final bool searchEnabled;
 
   /// Persistance de la sauvegarde, prioritaire sur `source.onSave` puis
@@ -986,7 +998,7 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   /// dérivé, ou celui d'[itemBuilder] — la présentation s'applique telle que
   /// décrite par [ZRowActionsPresentation]. Ailleurs, l'écran ne s'insère
   /// jamais dans une tuile qu'il n'a pas construite, et les actions sont
-  /// **toujours** remises à la liste, quelle que soit la présentation :
+  /// remises à la liste, quelle que soit la présentation :
   ///
   /// * **grille de données** (`ZListDataGridLayout`) : le renderer reçoit les
   ///   actions et le **même** déclencheur de menu que la voie tuiles
@@ -1001,7 +1013,11 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   ///   [ZRowActionsPresentation.menu] ;
   /// * **layout portant sa propre tuile** (`ZListGridLayout(itemBuilder: …)`,
   ///   `ZListBuilderLayout(itemBuilder: …)`) : les actions y restent des
-  ///   boutons, rendus par la liste.
+  ///   boutons, rendus par la liste ;
+  /// * **vue personnalisée** (`ZListCustomLayout`) : elle occupe tout le
+  ///   listing et ne reçoit **aucune** action. Elle pose ses propres gestes —
+  ///   par `ZListCustomLayout.forEntity`, qui lui donne l'entité de chaque
+  ///   ligne, et [ZCrudScreenScope], qui lui donne ceux de l'écran.
   final ZRowActionsPresentation rowActionsPresentation;
 
   /// Seuil de la présentation adaptative ([ZRowActionsPresentation.auto], défaut
@@ -1141,7 +1157,8 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   String _search = '';
 
   /// Texte **affiché** de chaque champ de la liste, lu par une recherche
-  /// `ZSearchSubject.displayedText` (voie dépôt comme voie `items`).
+  /// `ZSearchSubject.displayedText` (voie dépôt comme voie `items`) — `null`
+  /// tant qu'aucune recherche de ce sujet n'est déclarée.
   ///
   /// Construit à partir de ce qui fait le rendu — schéma de la liste,
   /// `columnPolicy`, seams capturés par `zListFormatOf` — et réaligné à chaque
@@ -1164,10 +1181,16 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// ACL row-level et des handlers d'action).
   final Map<String, T> _entities = <String, T>{};
 
-  /// Tri **demandé** (par l'application, via [sortBy]) — vide tant que
-  /// personne n'en a demandé, auquel cas le tri par défaut de
-  /// [ZCrudScreen.query] s'applique.
+  /// Tri **demandé** (par l'application, via [sortBy], ou par un geste
+  /// d'en-tête) — vide tant que personne n'en a demandé, auquel cas le tri par
+  /// défaut de [ZCrudScreen.query] s'applique.
   List<ZSort> _userSort = const <ZSort>[];
+
+  /// Le tri demandé vient-il d'un **geste d'en-tête** ?
+  ///
+  /// Un tel tri ne suit que vers les listings où l'en-tête offre le tri : voir
+  /// [_sortRequestOn], seule lectrice de ce drapeau.
+  bool _sortFromHeader = false;
 
   /// Filtres **demandés** (par l'application, via [filterBy]) — ils s'ajoutent
   /// aux filtres permanents de [ZCrudScreen.query], jamais à leur place.
@@ -1195,8 +1218,8 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// contient.
   List<ZListRow> _visibleRows = const <ZListRow>[];
 
-  ZListController<T>? _liveController;
-  ZListController<T>? _trashController;
+  _ZScreenListController<T>? _liveController;
+  _ZScreenListController<T>? _trashController;
 
   /// Contrôleurs des **onglets assemblés**, un par onglet et par portée
   /// (vivants / corbeille), créés au premier rendu de la page concernée.
@@ -1208,8 +1231,12 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// source, et à perdre la position et la pagination de l'onglet quitté.
   ///
   /// Clé : `'<portée>:<clé de page de l'onglet>'` (voir [_tabControllerKey]).
-  final Map<String, ZListController<T>> _tabControllers =
-      <String, ZListController<T>>{};
+  final Map<String, _ZScreenListController<T>> _tabControllers =
+      <String, _ZScreenListController<T>>{};
+
+  /// Clés de page des onglets assemblés **déjà montés** : une page absente d'ici
+  /// est en train d'être rejointe pour la première fois.
+  final Set<String> _mountedTabPages = <String>{};
 
   /// Lignes rendues par chaque onglet assemblé, relevées au même endroit et au
   /// même moment que [_visibleRows] — la matière d'un export fait depuis un
@@ -1221,14 +1248,6 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// pas celui que l'usager regarde.
   final Map<String, List<ZListRow>> _tabVisibleRows =
       <String, List<ZListRow>>{};
-
-  /// Clé du contrôleur d'onglet portant actuellement le terme de recherche,
-  /// ou `null` si aucun ne le porte.
-  ///
-  /// La barre de recherche est **unique et partagée**, mais elle ne filtre que
-  /// l'onglet **actif** : quitter un onglet lui rend donc sa liste entière.
-  /// C'est cette clé qui dit lequel il faut relâcher.
-  String? _searchedTabKey;
 
   // Le contrôleur des vivants est créé PARESSEUSEMENT, au premier rendu qui en
   // a besoin (voir `_ensureLiveController`) — jamais dans `initState`. Sa
@@ -1265,15 +1284,12 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     _activeTabIndex.addListener(_onActiveTabChanged);
   }
 
-  /// Changement d'onglet actif : la sélection est vidée, la recherche partagée
-  /// et le tri demandé **suivent** l'onglet devenu actif, et l'onglet est
-  /// **mémorisé**.
+  /// Changement d'onglet actif : la sélection est vidée, la recherche partagée,
+  /// le tri et les filtres demandés **suivent** l'onglet devenu actif, et
+  /// l'onglet est **mémorisé**.
   void _onActiveTabChanged() {
     _clearSelection();
-    _followSearchToActiveTab();
-    // Le tri demandé suit l'onglet rejoint, comme la recherche : un onglet
-    // déjà construit l'aurait sinon gardé dans son état d'avant la demande.
-    _followSortToActive();
+    _followToActiveListing();
     // Les pages d'onglets sont keep-alive : rejoindre un onglet déjà construit
     // ne le reconstruit pas, donc ne repasse pas par le relevé des lignes. Sans
     // cette publication, la lecture notifiée resterait sur l'onglet quitté.
@@ -1415,18 +1431,23 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       // source avec l'ancien socle.
       _disposeTabControllers();
       _entities.clear();
+    } else if (oldWidget.headerSort != widget.headerSort) {
+      // L'offre de tri a changé : un tri d'en-tête peut ne plus avoir sa place
+      // sur le listing affiché, ou l'y retrouver. Après la trame, un tri rendu
+      // en mémoire notifiant dans l'appel.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _followToActiveListing();
+      });
     }
   }
 
-  /// Libère les contrôleurs d'onglets et oublie ce qu'ils portaient (recherche
-  /// en cours, lignes relevées).
+  /// Libère les contrôleurs d'onglets et oublie les lignes qu'ils portaient.
   void _disposeTabControllers() {
     for (final controller in _tabControllers.values) {
       controller.dispose();
     }
     _tabControllers.clear();
     _tabVisibleRows.clear();
-    _searchedTabKey = null;
   }
 
   @override
@@ -1998,45 +2019,80 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   ZCrudOpener? creationOpener() => canOpenCreation ? openCreation : null;
 
   @override
-  void sortBy(List<ZSort> sort) {
+  void sortBy(List<ZSort> sort) => _requestSort(sort, fromHeader: false);
+
+  /// Demande de tri venue d'un **en-tête** de la grille : même chemin que
+  /// [sortBy], mais elle ne suit que là où l'en-tête l'offre.
+  void _sortFromHeaderGesture(List<ZSort> sort) =>
+      _requestSort(sort, fromHeader: true);
+
+  void _requestSort(List<ZSort> sort, {required bool fromHeader}) {
     _userSort = List<ZSort>.unmodifiable(sort);
+    _sortFromHeader = fromHeader;
     final controller = _activeController;
     if (controller != null) {
-      // Le contrôleur reçoit le tri EFFECTIF : le tri demandé, sinon le tri
-      // par défaut de la politique. `setSort` remplace entièrement les clés du
-      // contrôleur et ne garde pas son tri de naissance : lui passer la seule
-      // demande vide laissait le listing SANS tri, au lieu de rendre la main au
-      // défaut comme la voie `items` (qui compose déjà par `sortFor`).
-      controller.setSort(_effectiveSort);
-      // L'état de tri transmis à l'en-tête (`_userSort`) est lu au rendu du
-      // listing : `setSort` relance la requête, donc ce rendu a lieu.
+      // L'état de tri de l'en-tête est une tranche du contrôleur
+      // (`requestedSorts`) : la flèche paraît donc dès la demande, sans
+      // attendre la réponse de la source ni reconstruire l'écran.
+      controller.requestSort(
+        requested: _sortRequestOn(ordersInMemory: controller.ordersInMemory),
+        effective: _effectiveSortOn(ordersInMemory: controller.ordersInMemory),
+      );
       return;
     }
     if (mounted) setState(() {});
   }
 
-  /// Tri **effectif** d'un listing de l'écran : le tri demandé, sinon le tri
-  /// par défaut de la politique (même règle que la voie `items`).
-  List<ZSort> get _effectiveSort => widget.query.sortFor(_userSort);
+  /// Le tri demandé **qui vaut pour un listing**, selon que le socle l'ordonne
+  /// lui-même ([ordersInMemory]) ou non.
+  ///
+  /// Un tri demandé par [sortBy] vaut partout : l'application en répond. Un tri
+  /// demandé par un en-tête ne vaut que là où l'en-tête offre le tri. Ailleurs
+  /// il partirait à la source — index à créer, éléments sans le champ écartés —
+  /// sur un listing qui n'a aucun geste pour l'annuler.
+  List<ZSort> _sortRequestOn({required bool ordersInMemory}) =>
+      _sortFromHeader && !_headerSortOffered(ordersInMemory: ordersInMemory)
+      ? const <ZSort>[]
+      : _userSort;
 
-  /// Fait **suivre** le tri au listing devenu actif (onglet rejoint, bascule
-  /// vers ou depuis la corbeille), comme la recherche le fait.
+  /// Tri **effectif** d'un listing : la demande qui y vaut, sinon le tri par
+  /// défaut de la politique. `ZListController.setSort` remplace entièrement les
+  /// clés du contrôleur et ne garde pas son tri de naissance : lui passer une
+  /// demande vide laisserait le listing SANS tri.
+  List<ZSort> _effectiveSortOn({required bool ordersInMemory}) =>
+      widget.query.sortFor(_sortRequestOn(ordersInMemory: ordersInMemory));
+
+  /// Fait **suivre** la demande en cours — recherche, filtres et tri — au
+  /// listing devenu actif (onglet rejoint, bascule vers ou depuis la
+  /// corbeille), et rend sa liste entière à l'onglet quitté.
   ///
   /// Seul un contrôleur **déjà construit** est touché : celui qui naît plus
-  /// tard reçoit le tri en cours à sa naissance ([_restoreRequestedQuery]).
-  /// Rien n'est émis quand le contrôleur porte déjà le tri effectif — le cas
-  /// courant, où aucun tri n'a été demandé.
-  void _followSortToActive() {
-    if (widget.source.repository == null) return;
-    final tab = _activeAssembledTab;
-    final ZListController<T>? controller = tab != null
-        ? _tabControllers[_tabControllerKey(tab, trash: _trashView)]
-        : (_trashView ? _trashController : _liveController);
-    if (controller == null) return;
-    final effective = _effectiveSort;
-    if (listEquals(controller.sorts, effective)) return;
-    controller.setSort(effective);
+  /// tard reçoit la demande à sa naissance ([_createController]). Rien n'est
+  /// émis quand le listing la porte déjà — le cas courant.
+  void _followToActiveListing() {
+    _releaseSearchedTabs();
+    if (widget.source.repository == null) {
+      // Voie `items` : un simple rendu suffit, la partition est recalculée par
+      // [_buildItemsBody], qui n'applique le terme qu'à l'onglet actif.
+      if (widget.tabs != null && _search.isNotEmpty && mounted) {
+        setState(() {});
+      }
+      return;
+    }
+    final controller = _activeController;
+    if (controller != null) _align(controller, search: _search);
   }
+
+  /// Porte sur [controller] la demande en cours, en **une** lecture au plus.
+  void _align(
+    _ZScreenListController<T> controller, {
+    required String search,
+  }) => controller.follow(
+    search: search,
+    filters: _userFilters,
+    requestedSorts: _sortRequestOn(ordersInMemory: controller.ordersInMemory),
+    effectiveSorts: _effectiveSortOn(ordersInMemory: controller.ordersInMemory),
+  );
 
   @override
   void filterBy(List<ZFilter> filters) {
@@ -3037,8 +3093,8 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     return ZListRow(id: id, cells: _cellsOf(item));
   }
 
-  /// Construit un contrôleur de listing pour [repo], **gouverné par la
-  /// politique de requête déclarée** :
+  /// Construit un contrôleur de listing — des vivants, ou des supprimés
+  /// ([trash]) —, **gouverné par la politique de requête déclarée** :
   ///
   /// * `pageSize` devient la taille de page curseur du contrôleur ;
   /// * `baseFilters` devient son socle **persistant** de filtres — le cœur
@@ -3067,14 +3123,33 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// [policy] permet à un **onglet assemblé** de faire naître son contrôleur
   /// sur la politique composée de l'écran et de sa catégorie — sans quoi
   /// c'est celle de l'écran ([ZCrudScreen.query]) qui s'applique.
-  ZListController<T> _createController(
-    ZRepository<T> repo, {
+  ///
+  /// Le contrôleur **naît avec la demande en cours** : tri et filtres demandés,
+  /// et le terme de recherche si le listing est [searched] (la barre partagée
+  /// ne filtre que celui qu'on regarde). Le tout en une seule lecture.
+  _ZScreenListController<T> _createController({
+    required bool trash,
+    required bool searched,
     ZListQueryPolicy? policy,
   }) {
-    policy ??= widget.query;
+    final repository = _listingRepository<T>(
+      widget.source.repository!,
+      deletedOnly: trash,
+    );
+    return repository.groupReads(() {
+      final controller = _newController(repository, policy ?? widget.query);
+      _align(controller, search: searched ? _search : '');
+      return controller;
+    });
+  }
+
+  _ZScreenListController<T> _newController(
+    _ZListingRepository<T> repository,
+    ZListQueryPolicy policy,
+  ) {
     final itemFilter = policy.itemFilter;
-    return ZListController<T>(
-      repository: repo,
+    return _ZScreenListController<T>(
+      repository: repository,
       toRow: _project,
       schema: _listFields,
       pageSize: policy.pageSize,
@@ -3118,86 +3193,105 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// `columnPolicy` et seams d'affichage de [context] (`zListFormatOf`, la
   /// voie par laquelle la liste obtient les siens).
   ///
-  /// Quand les seams ou la politique de colonnes changent **pendant** une
-  /// recherche sur le texte affiché (changement de locale, port injecté), le
-  /// contrôleur qui porte la recherche est relu : sans cela, la liste
-  /// peindrait les nouveaux textes en gardant les lignes retenues sur les
-  /// anciens. La voie `items` n'en a pas besoin : elle recherche à chaque
-  /// rendu.
+  /// Quand ce qui fait le texte change **pendant** une recherche sur le texte
+  /// affiché (locale, port injecté, politique de colonnes, libellé d'un choix),
+  /// le listing qui porte la recherche est relu : sans cela, la liste peindrait
+  /// les nouveaux textes en gardant les lignes retenues sur les anciens. La
+  /// voie `items` n'en a pas besoin : elle recherche à chaque rendu.
+  ///
+  /// Sans effet quand la recherche compare la valeur brute : aucun texte n'est
+  /// alors à mettre en forme.
   void _syncDisplayText(BuildContext context) {
+    if (widget.query.searchSubject != ZSearchSubject.displayedText) return;
     final fields = _listFields;
     final policy = widget.columnPolicy;
     final formatting = zListFormatOf(context);
-    final previous = _displayFormatting;
+    final previousFields = _displayFields;
+    final previousFormatting = _displayFormatting;
     if (_displayText != null &&
-        identical(fields, _displayFields) &&
+        identical(fields, previousFields) &&
         identical(policy, _displayPolicy) &&
-        formatting == previous) {
+        formatting == previousFormatting) {
       return;
     }
-    // Relecture seulement sur un changement de VALEUR (une politique recréée
-    // à l'identique à chaque `build`, ou un schéma relu du registre, ne
-    // relancent rien — ils reconstruisent seulement le résolveur, à coût
-    // négligeable : une dérivation de colonnes).
-    final seamsChanged = previous != null &&
-        (formatting != previous || policy != _displayPolicy);
+    // Relecture seulement sur un changement de VALEUR (une politique ou un
+    // schéma recréés à l'identique à chaque `build` ne relancent rien — ils
+    // reconstruisent seulement le résolveur, à coût négligeable : une
+    // dérivation de colonnes).
+    final textChanged =
+        previousFields != null &&
+        previousFormatting != null &&
+        (formatting != previousFormatting ||
+            policy != _displayPolicy ||
+            !_sameDisplayedFields(fields, previousFields));
     _displayFields = fields;
     _displayPolicy = policy;
     _displayFormatting = formatting;
     _displayText =
         zListDisplayText(fields, policy: policy, formatting: formatting);
-    if (seamsChanged) {
-      // Après la trame : relancer une requête émet un état de chargement,
-      // qu'il ne faut pas notifier pendant la construction de l'écran.
+    if (textChanged) {
+      // Après la trame : relancer une requête notifie (activité, puis état),
+      // ce qui est interdit pendant la construction de l'écran.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _refreshDisplayedSearch();
       });
     }
   }
 
-  /// Relit le contrôleur qui porte une recherche sur le texte affiché, s'il y
-  /// en a un. Aucun contrôleur n'est créé ici.
-  void _refreshDisplayedSearch() {
-    if (_search.trim().isEmpty) return;
-    final key = _searchedTabKey;
-    final controller = key != null
-        ? _tabControllers[key]
-        : (_trashView ? _trashController : _liveController);
-    if (controller == null ||
-        controller.searchSubject != ZSearchSubject.displayedText) {
-      return;
+  /// Deux schémas produisent-ils les **mêmes textes de cellule** ?
+  ///
+  /// Ne compare que ce dont la mise en forme dépend, et non les champs
+  /// entiers : un schéma recréé à chaque `build` peut porter une valeur par
+  /// défaut ou une configuration d'édition sans égalité de valeur, et relirait
+  /// alors la source à chaque reconstruction.
+  static bool _sameDisplayedFields(List<ZFieldSpec> a, List<ZFieldSpec> b) {
+    if (identical(a, b)) return true;
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      final x = a[i];
+      final y = b[i];
+      if (x.name != y.name ||
+          x.type != y.type ||
+          x.multiple != y.multiple ||
+          _displayConfigOf(x) != _displayConfigOf(y) ||
+          !listEquals(x.choices, y.choices)) {
+        return false;
+      }
     }
-    unawaited(controller.refresh());
+    return true;
   }
 
-  /// Réapplique à un contrôleur **fraîchement créé** le tri et les filtres déjà
-  /// demandés par l'application — le cas de la corbeille ouverte après un tri.
-  /// Sans demande en cours (le cas courant), rien n'est émis.
-  void _restoreRequestedQuery(ZListController<T> controller) {
-    if (_userSort.isNotEmpty) controller.setSort(_userSort);
-    if (_userFilters.isNotEmpty) controller.setFilters(_userFilters);
+  /// La configuration de [field] quand elle décide de son texte de cellule :
+  /// mode d'une date, libellés d'un booléen.
+  static ZFieldConfig? _displayConfigOf(ZFieldSpec field) =>
+      switch (field.config) {
+        final ZDateConfig config => config,
+        final ZBooleanConfig config => config,
+        _ => null,
+      };
+
+  /// Relit les listings qui portent une recherche sur le texte affiché, celui
+  /// de la vue quittée compris (il la garde, et ne serait pas relu à son
+  /// retour). Aucun contrôleur n'est créé ici.
+  void _refreshDisplayedSearch() {
+    for (final controller in <_ZScreenListController<T>>[
+      ?_liveController,
+      ?_trashController,
+      ..._tabControllers.values,
+    ]) {
+      if (controller.search.trim().isEmpty) continue;
+      unawaited(controller.refresh());
+    }
   }
 
   /// Contrôleur des **vivants**, créé au premier besoin (jamais avant qu'un
-  /// rendu autorisé ne le réclame). `null` sur la voie `items`.
-  ZListController<T> _ensureLiveController() {
-    final existing = _liveController;
-    if (existing != null) return existing;
-    final controller = _createController(widget.source.repository!);
-    _liveController = controller;
-    _restoreRequestedQuery(controller);
-    return controller;
-  }
+  /// rendu autorisé ne le réclame).
+  _ZScreenListController<T> _ensureLiveController() =>
+      _liveController ??= _createController(trash: false, searched: true);
 
-  ZListController<T> _ensureTrashController() {
-    final existing = _trashController;
-    if (existing != null) return existing;
-    final repo = widget.source.repository!;
-    final controller = _createController(_deletedScopeView<T>(repo));
-    _trashController = controller;
-    _restoreRequestedQuery(controller);
-    return controller;
-  }
+  /// Contrôleur de la **corbeille**, créé à sa première ouverture.
+  _ZScreenListController<T> _ensureTrashController() =>
+      _trashController ??= _createController(trash: true, searched: true);
 
   /// Contrôleur d'un **onglet assemblé** dans la portée courante, créé au
   /// premier rendu de sa page — jamais avant : un onglet jamais ouvert
@@ -3208,25 +3302,27 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// ANDé en tête de chaque requête et hors d'atteinte de `setFilters` comme
   /// de `setSearch`. Chercher dans un onglet ne peut pas en faire sortir.
   ///
-  /// Si l'onglet est **actif** et qu'une recherche est en cours, le terme lui
-  /// est appliqué dès sa naissance : la barre partagée dit alors la vérité sur
-  /// ce qui est listé, y compris pour un onglet ouvert pendant une recherche.
-  ZListController<T> _ensureTabController(ZListTab tab, {required bool trash}) {
+  /// Si l'onglet est regardé — **actif**, ou en train d'être **rejoint** — et
+  /// qu'une recherche est en cours, le terme lui est appliqué dès sa naissance :
+  /// la barre partagée dit alors la vérité sur ce qui est listé, y compris pour
+  /// un onglet ouvert pendant une recherche.
+  ///
+  /// La page d'un onglet jamais ouvert est montée pendant la transition qui y
+  /// mène, donc AVANT qu'il ne devienne l'onglet actif : attendre la fin de la
+  /// transition ferait lire deux fois, sans le terme puis avec. Si le geste est
+  /// abandonné, l'onglet garde le terme hors écran — le rejoindre, ou modifier
+  /// la recherche, le réaligne.
+  _ZScreenListController<T> _ensureTabController(
+    ZListTab tab, {
+    required bool trash,
+  }) {
+    final joining = _mountedTabPages.add(tab.resolvedPageKey);
     final key = _tabControllerKey(tab, trash: trash);
-    final existing = _tabControllers[key];
-    if (existing != null) return existing;
-    final repo = widget.source.repository!;
-    final controller = _createController(
-      trash ? _deletedScopeView<T>(repo) : repo,
+    return _tabControllers[key] ??= _createController(
+      trash: trash,
+      searched: joining || key == _activeSearchKey,
       policy: _tabPolicy(tab),
     );
-    _tabControllers[key] = controller;
-    _restoreRequestedQuery(controller);
-    if (_search.isNotEmpty && identical(tab, _activeAssembledTab)) {
-      controller.setSearch(_search);
-      _searchedTabKey = key;
-    }
-    return controller;
   }
 
   /// Politique de requête d'un onglet : celle de l'écran, **élargie du socle de
@@ -3315,6 +3411,29 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       : (context, entity, columns) =>
             _paintTint(context, entity, builder(context, entity, columns));
 
+  /// Teinte déclarée pour [entity], ou `null` : aucune.
+  ///
+  /// Voie **unique** des tuiles et de la grille. Un `rowColor` qui lève est
+  /// signalé et ne teinte rien : une couleur manquante ne vaut pas une liste
+  /// perdue (AD-10).
+  ZRowTint? _tintOf(BuildContext context, T entity) {
+    final resolve = widget.rowColor;
+    if (resolve == null) return null;
+    try {
+      return resolve(context, entity);
+    } on Object catch (error, stackTrace) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'zcrud_screen',
+          context: ErrorDescription('while resolving ZCrudScreen.rowColor'),
+        ),
+      );
+      return null;
+    }
+  }
+
   /// Peint la teinte déclarée **derrière** [tile], et l'annonce.
   ///
   /// La couleur vient entièrement de l'application (invariant FR-26 : aucune
@@ -3327,9 +3446,7 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// couleur : bordure, rayon et élévation appartiennent à la tuile, qui
   /// continue d'être rendue par-dessus telle qu'elle l'était.
   Widget _paintTint(BuildContext context, T entity, Widget tile) {
-    final resolve = widget.rowColor;
-    if (resolve == null) return tile;
-    final tint = resolve(context, entity);
+    final tint = _tintOf(context, entity);
     if (tint == null) return tile;
     final Widget painted = DecoratedBox(
       key: ValueKey<String>('zRowTint_${ZListRow.keyOf(entity)}'),
@@ -3428,10 +3545,15 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
   /// [ordersInMemory] : le socle ordonne-t-il lui-même ce listing (voie
   /// `items`, ou contrôleur `ZListController.ordersInMemory`) ? C'est le
   /// critère de [ZHeaderSortMode.auto].
+  ///
+  /// [sorts] : le tri **demandé** qui vaut pour ce listing, que l'en-tête
+  /// indique — vide tant que personne n'en demande, même sous un tri par
+  /// défaut.
   Widget _buildList(
     BuildContext context,
     ZListViewState state, {
     required bool ordersInMemory,
+    required List<ZSort> sorts,
     String? tabKey,
   }) {
     // Portée de « tout sélectionner » : les lignes RÉELLEMENT listées, relevées
@@ -3473,7 +3595,9 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     // de données (pas de tuile), vue personnalisée, layout portant sa propre
     // tuile. Dans ce dernier cas, l'écran ne peut pas poser son menu dans la
     // tuile : les gestes descendent dans la liste, quelle que soit la
-    // présentation, sans quoi ils disparaîtraient.
+    // présentation. La grille et les layouts à tuile les rendent ; une vue
+    // personnalisée (`ZListCustomLayout`) ne les reçoit pas, elle pose les
+    // siens.
     final ownsTile = widget.layout == null || !identical(layout, widget.layout);
     final assembled = _assembledRowActions();
     final rowActions = ownsTile
@@ -3482,8 +3606,7 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
         // doublerait chaque action.
         ? (_inlineActionsShown ? assembled : null)
         : assembled;
-    final rowColor = widget.rowColor;
-    final list = DynamicList<T>(
+    DynamicList<T> listUnder(BuildContext inner) => DynamicList<T>(
       fields: _listFields,
       state: state,
       // Sélection : le contrôleur possédé par l'écran descend dans la liste,
@@ -3507,28 +3630,36 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
           ? (context, actions) => ZRowActionsTrigger(actions: actions)
           : null,
       rowActionsCollapsed: !ownsTile && !_inlineActionsShown,
-      // Tri d'en-tête : l'état transmis est le tri DEMANDÉ (vide tant que
-      // personne n'en demande), et la demande emprunte le chemin de `sortBy`.
-      sorts: _userSort,
+      sorts: sorts,
       onSortChanged: _headerSortOffered(ordersInMemory: ordersInMemory)
-          ? sortBy
+          ? _sortFromHeaderGesture
           : null,
       // Teinte décidée sur l'entité typée, adaptée en teinte de ligne neutre
       // pour un rendu qui ne voit pas `T`. Les vues à tuiles du cœur ne la
       // peignent pas : sur la tuile de l'écran, c'est `_paintTint` qui l'a
       // déjà posée.
-      rowTint: rowColor == null
+      rowTint: widget.rowColor == null
           ? null
           : (row) {
               final entity = _entities[row.id];
-              return entity == null ? null : rowColor(context, entity);
+              return entity == null ? null : _tintOf(inner, entity);
             },
       entityFor: (row) => _entities[row.id],
       rowAcl: widget.rowAcl,
       actionAclMode: widget.actionAclMode,
       collectionId: widget.collectionId,
     );
-    return _scoped(context, list, tabKey: tabKey);
+    return _scoped(
+      context,
+      // `rowColor` lit le thème ET les droits : en grille, où aucune tuile ne
+      // lui donne de contexte, il reçoit celui d'un `Builder` posé SOUS l'ACL
+      // de l'écran, comme les tuiles. Sans teinte déclarée, aucun widget de
+      // plus dans l'arbre.
+      widget.rowColor == null
+          ? listUnder(context)
+          : Builder(builder: listUnder),
+      tabKey: tabKey,
+    );
   }
 
   /// Le tri d'en-tête est-il offert sur un listing que le socle ordonne
@@ -3567,13 +3698,20 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     final tabKey = tab == null
         ? null
         : _tabControllerKey(tab, trash: _trashView);
-    return ValueListenableBuilder<ZListViewState>(
-      valueListenable: controller.state,
-      builder: (context, state, _) => _buildList(
-        context,
-        state,
-        ordersInMemory: controller.ordersInMemory,
-        tabKey: tabKey,
+    // Deux tranches, un seul rendu par trame : l'état des lignes, et le tri
+    // demandé que l'en-tête indique. La seconde rend la flèche dès la demande,
+    // quand la première ne change qu'avec la réponse de la source.
+    return ValueListenableBuilder<List<ZSort>>(
+      valueListenable: controller.requestedSorts,
+      builder: (context, sorts, _) => ValueListenableBuilder<ZListViewState>(
+        valueListenable: controller.state,
+        builder: (context, state, _) => _buildList(
+          context,
+          state,
+          ordersInMemory: controller.ordersInMemory,
+          sorts: sorts,
+          tabKey: tabKey,
+        ),
       ),
     );
   }
@@ -3613,7 +3751,7 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       ZDataRequest(
         filters: policy.filtersWith(_userFilters),
         filterGroups: policy.baseFilterGroups,
-        sorts: policy.sortFor(_userSort),
+        sorts: _effectiveSortOn(ordersInMemory: true),
         search: (!searched || _search.isEmpty) ? null : _search,
         searchScope: policy.searchScope,
         searchFolding: policy.searchFolding,
@@ -3637,6 +3775,7 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       state,
       // Voie `items` : le socle ordonne toujours lui-même (`zApplyListRequest`).
       ordersInMemory: true,
+      sorts: _sortRequestOn(ordersInMemory: true),
       tabKey: tab == null ? null : _tabControllerKey(tab, trash: _trashView),
     );
   }
@@ -3774,19 +3913,17 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
 
   // ── Recherche (détenue par l'app-bar du shell) ────────────────────────────
 
-  /// Contrôleur de listing **actif** (voie repository), ou `null` sur la voie
-  /// `items` (filtrage in-memory).
-  ZListController<T>? get _activeController {
+  /// Contrôleur de listing **actif**, ou `null` : voie `items` (filtrage en
+  /// mémoire), ou listing pas encore rendu.
+  ///
+  /// Lecture SEULE : en fabriquer un ici interrogerait la source pour une vue
+  /// que personne ne regarde — ou que l'ACL refuse. Celui qui naît plus tard
+  /// porte la demande en cours dès sa naissance (voir [_createController]).
+  _ZScreenListController<T>? get _activeController {
     if (widget.source.repository == null) return null;
-    final tab = _activeAssembledTab;
-    if (tab != null) {
-      // Lecture SEULE de la table : un onglet dont la page n'a pas encore été
-      // montée n'a pas de contrôleur, et en fabriquer un ici interrogerait la
-      // source pour une vue que personne ne regarde. Sa naissance appliquera
-      // la recherche en cours (voir `_ensureTabController`).
-      return _tabControllers[_tabControllerKey(tab, trash: _trashView)];
-    }
-    return _trashView ? _ensureTrashController() : _ensureLiveController();
+    final key = _activeSearchKey;
+    if (key != null) return _tabControllers[key];
+    return _trashView ? _trashController : _liveController;
   }
 
   /// La recherche est-elle offerte ?
@@ -3821,9 +3958,8 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     _search = query;
     final controller = _activeController;
     if (controller != null) {
-      _releaseSearchedTab(except: _activeSearchKey);
+      _releaseSearchedTabs();
       controller.setSearch(query);
-      _searchedTabKey = _activeSearchKey;
       return;
     }
     if (mounted) setState(() {});
@@ -3837,59 +3973,29 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
     return _tabControllerKey(tab, trash: _trashView);
   }
 
-  /// Rend sa liste entière à l'onglet qui portait la recherche, sauf s'il est
-  /// celui d'[except]. No-op quand aucun onglet ne la porte.
-  void _releaseSearchedTab({String? except}) {
-    final key = _searchedTabKey;
-    if (key == null || key == except) return;
-    _tabControllers[key]?.setSearch('');
-    _searchedTabKey = null;
-  }
-
-  /// Fait **suivre** la recherche partagée à l'onglet devenu actif : l'onglet
-  /// quitté retrouve sa liste entière, le nouvel onglet reçoit le terme
-  /// toujours visible dans la barre.
+  /// Rend leur liste entière aux onglets qui portent encore la recherche, sauf
+  /// l'onglet actif.
   ///
-  /// Rien n'est émis sans onglets, ni quand la barre est vide. Sur la voie
-  /// `items`, un simple rendu suffit : la partition est recalculée par
-  /// [_buildItemsBody], qui n'applique le terme qu'à l'onglet actif.
-  void _followSearchToActiveTab() {
-    if (widget.tabs == null) return;
-    final target = _activeSearchKey;
-    if (target == _searchedTabKey) return;
-    _releaseSearchedTab(except: target);
-    if (_search.isEmpty) return;
-    if (widget.source.repository == null) {
-      if (mounted) setState(() {});
-      return;
+  /// La barre de recherche est **unique et partagée**, mais elle ne filtre que
+  /// l'onglet regardé : quitter un onglet lui rend donc sa liste.
+  void _releaseSearchedTabs() {
+    final active = _activeSearchKey;
+    for (final MapEntry(:key, value: controller) in _tabControllers.entries) {
+      if (key != active && controller.search.isNotEmpty) {
+        controller.setSearch('');
+      }
     }
-    final controller = target == null ? null : _tabControllers[target];
-    // Onglet jamais ouvert : son contrôleur naîtra avec le terme appliqué.
-    if (controller == null) return;
-    controller.setSearch(_search);
-    _searchedTabKey = target;
   }
 
-  /// Bascule vivants ⇄ corbeille : réaligne le filtre du contrôleur devenu
-  /// actif sur la query **visible** dans l'app-bar (le shell conserve sa
-  /// saisie d'une vue à l'autre).
+  /// Bascule vivants ⇄ corbeille : la demande en cours suit la vue devenue
+  /// active — le terme **visible** dans l'app-bar (le shell conserve sa saisie
+  /// d'une vue à l'autre), le tri et les filtres demandés.
   void _setTrashView(bool value) {
     // La sélection ne franchit pas la bascule : les éléments cochés d'une vue
     // n'existent pas dans l'autre, et un lot exécuté sur eux serait invisible.
     _clearSelection();
-    // La recherche ne franchit pas la bascule sur le contrôleur QUITTÉ : la
-    // portée change, et l'onglet laissé derrière doit retrouver sa liste
-    // entière. Le terme, lui, reste visible dans la barre et est réappliqué
-    // ci-dessous à la vue devenue active.
-    _releaseSearchedTab();
     setState(() => _trashView = value);
-    // Le tri demandé suit la vue devenue active (même règle qu'à l'onglet).
-    _followSortToActive();
-    if (_search.isEmpty) return;
-    final controller = _activeController;
-    if (controller == null) return;
-    controller.setSearch(_search);
-    _searchedTabKey = _activeSearchKey;
+    _followToActiveListing();
   }
 
   // ── Actions d'app-bar assemblées ──────────────────────────────────────────
@@ -4405,47 +4511,187 @@ class _ZTabScrollMemoryState extends State<_ZTabScrollMemory> {
       );
 }
 
-/// Décorateur **corbeille** d'un `ZRepository` : force
-/// `ZDeletedScope.deletedOnly` sur toutes les lectures porteuses d'un
-/// `ZDataRequest` — c'est lui qui fait du `ZListController` (qui ne connaît
-/// pas les portées de suppression) un listing de corbeille, avec recherche et
-/// pagination inchangées.
+/// Contrôleur de listing **de l'écran** : un `ZListController` qui sait ce
+/// qu'on lui a demandé, et qui reçoit une demande composée en **une** lecture.
 ///
-/// Les flux suivent la règle des lectures : [watch] porte la portée
-/// `deletedOnly`, et c'est lui qui fait écouter à la corbeille **les
-/// supprimés** quand son contrôleur borne son écoute à sa requête
-/// (`ZListMutationScope.query`). [watchAll] n'a pas de requête où poser une
-/// portée : il délègue tel quel et reste le flux des vivants — ce qu'écoute
-/// la corbeille en portée `ZListMutationScope.collection`. Les écritures
-/// délèguent. [dispose] est un no-op : le décorateur ne possède pas le dépôt
-/// décoré.
+/// Le contrôleur du cœur n'a pas de mutateur groupé — chaque mutateur relance
+/// sa requête — et ne rend public que son tri. Ce type ajoute les deux, sans
+/// rien changer à ce qui est lu ni affiché.
+class _ZScreenListController<T extends ZEntity> extends ZListController<T> {
+  _ZScreenListController({
+    required _ZListingRepository<T> super.repository,
+    required super.toRow,
+    required super.schema,
+    super.pageSize,
+    super.mode,
+    super.baseFilters,
+    super.baseFilterGroups,
+    super.itemFilter,
+    super.initialSorts,
+    super.searchScope,
+    super.searchFolding,
+    super.searchSubject,
+    super.displayText,
+    super.mutationScope,
+  }) : _reads = repository;
+
+  final _ZListingRepository<T> _reads;
+
+  /// Terme de recherche porté par ce listing (vide : aucun).
+  String get search => _search;
+  String _search = '';
+
+  /// Filtres **demandés** portés par ce listing (hors socle permanent).
+  List<ZFilter> _requestedFilters = const <ZFilter>[];
+
+  final ValueNotifier<List<ZSort>> _requestedSorts =
+      ValueNotifier<List<ZSort>>(const <ZSort>[]);
+
+  /// Tri **demandé** qui vaut pour ce listing — ce que l'en-tête indique.
+  ///
+  /// Distinct de [sorts], le tri effectif : sous un tri par défaut que personne
+  /// n'a demandé, [sorts] le porte et celui-ci est vide.
+  ValueListenable<List<ZSort>> get requestedSorts => _requestedSorts;
+
+  @override
+  void setSearch(String? term) {
+    _search = term ?? '';
+    super.setSearch(term);
+  }
+
+  @override
+  void setFilters(List<ZFilter> filters) {
+    _requestedFilters = filters;
+    super.setFilters(filters);
+  }
+
+  /// Demande de tri : [requested] est ce que l'en-tête indique, [effective] ce
+  /// que la requête porte (le tri par défaut quand rien n'est demandé).
+  void requestSort({
+    required List<ZSort> requested,
+    required List<ZSort> effective,
+  }) {
+    _indicate(requested);
+    setSort(effective);
+  }
+
+  void _indicate(List<ZSort> requested) {
+    // Comparée par contenu : rejoindre un onglet qui montre déjà le bon tri ne
+    // le reconstruit pas.
+    if (listEquals(_requestedSorts.value, requested)) return;
+    _requestedSorts.value = requested;
+  }
+
+  /// Porte sur ce listing une demande **composée**. Rien n'est lu si elle y est
+  /// déjà ; sinon **une** lecture suffit, quel que soit le nombre d'éléments
+  /// qui changent.
+  void follow({
+    required String search,
+    required List<ZFilter> filters,
+    required List<ZSort> requestedSorts,
+    required List<ZSort> effectiveSorts,
+  }) {
+    _indicate(requestedSorts);
+    _reads.groupReads(() {
+      // La recherche d'abord : tant qu'un terme est actif, l'écoute du listing
+      // ne porte pas son tri, et le tri qui suit ne la déplace donc pas.
+      if (search != _search) setSearch(search);
+      if (!listEquals(filters, _requestedFilters)) setFilters(filters);
+      if (!listEquals(effectiveSorts, sorts)) setSort(effectiveSorts);
+    });
+  }
+
+  @override
+  void dispose() {
+    _requestedSorts.dispose();
+    super.dispose();
+  }
+}
+
+/// Dépôt **d'un listing** de l'écran : le dépôt déclaré, dans la portée de la
+/// vue (vivants ou corbeille), dont les lectures savent être **groupées**.
+///
+/// **Portée.** En corbeille ([deletedOnly]), `ZDeletedScope.deletedOnly` est
+/// forcé sur toutes les lectures porteuses d'un `ZDataRequest` — c'est ce qui
+/// fait du `ZListController` (qui ne connaît pas les portées de suppression) un
+/// listing de corbeille, avec recherche et pagination inchangées. Les flux
+/// suivent la règle des lectures : [watch] porte la portée, et fait donc
+/// écouter à la corbeille **les supprimés** quand son contrôleur borne son
+/// écoute à sa requête (`ZListMutationScope.query`). [watchAll] n'a pas de
+/// requête où poser une portée : il délègue tel quel et reste le flux des
+/// vivants — ce qu'écoute la corbeille en portée
+/// `ZListMutationScope.collection`.
+///
+/// **Groupement.** Pendant [groupReads], une lecture est **retenue** ; une
+/// seconde remplace la première, dont le contrôleur écarterait de toute façon
+/// la réponse (une requête plus récente a été lancée). Seule la dernière
+/// atteint la source, à la sortie du groupe et dans le même appel.
+///
+/// Les écritures délèguent. [dispose] est un no-op : le décorateur ne possède
+/// pas le dépôt décoré.
 ///
 /// **Capacité de recherche préservée** : un décorateur ne sait pas chercher
 /// mieux que le dépôt qu'il décore. Quand celui-ci déclare déléguer la
-/// recherche (`ZDelegatesSearch`), la vue corbeille doit le déclarer aussi —
-/// sans quoi la corbeille rendrait la barre inerte que le listing vivant, lui,
-/// vient de rendre exacte. C'est le rôle de [_deletedScopeView], qui choisit
-/// la variante portant la capacité.
-class _ZDeletedScopeRepository<T extends ZEntity> implements ZRepository<T> {
-  _ZDeletedScopeRepository(this._inner);
+/// recherche (`ZDelegatesSearch`), le décorateur doit le déclarer aussi — sans
+/// quoi la barre de recherche deviendrait inerte. C'est le rôle de
+/// [_listingRepository], qui choisit la variante portant la capacité.
+class _ZListingRepository<T extends ZEntity> implements ZRepository<T> {
+  _ZListingRepository(this._inner, {required this.deletedOnly});
 
   final ZRepository<T> _inner;
+
+  /// Vue corbeille : toute lecture porte `ZDeletedScope.deletedOnly`.
+  final bool deletedOnly;
+
+  bool _grouping = false;
+
+  /// Lecture retenue pendant un groupe, et le `Future` rendu à son appelant.
+  ({ZDataRequest? request, Completer<ZResult<List<T>>> reply})? _held;
+
+  /// Exécute [body] en ne laissant partir que sa **dernière** lecture.
+  R groupReads<R>(R Function() body) {
+    if (_grouping) return body();
+    _grouping = true;
+    try {
+      return body();
+    } finally {
+      _grouping = false;
+      final held = _held;
+      _held = null;
+      // `Future.sync` : un dépôt hors contrat qui lève au lieu de rendre un
+      // échec doit lever DANS le `Future`, où le contrôleur l'attend.
+      held?.reply.complete(Future.sync(() => _read(held.request)));
+    }
+  }
 
   ZDataRequest _scoped(ZDataRequest? request) =>
       (request ?? const ZDataRequest()).copyWith(
         deletedScope: ZDeletedScope.deletedOnly,
       );
 
+  Future<ZResult<List<T>>> _read(ZDataRequest? request) =>
+      _inner.getAll(request: deletedOnly ? _scoped(request) : request);
+
   @override
-  Future<ZResult<List<T>>> getAll({ZDataRequest? request}) =>
-      _inner.getAll(request: _scoped(request));
+  Future<ZResult<List<T>>> getAll({ZDataRequest? request}) {
+    if (!_grouping) return _read(request);
+    // La lecture remplacée se termine en échec : son `Future` ne doit pas
+    // rester en suspens, et cette réponse-là n'est jamais lue.
+    _held?.reply.complete(
+      Left<ZFailure, List<T>>(const ZDomainFailure('superseded read')),
+    );
+    final reply = Completer<ZResult<List<T>>>();
+    _held = (request: request, reply: reply);
+    return reply.future;
+  }
 
   @override
   Future<ZResult<int>> count({ZDataRequest? request}) =>
-      _inner.count(request: _scoped(request));
+      _inner.count(request: deletedOnly ? _scoped(request) : request);
 
   @override
-  Stream<List<T>> watch(ZDataRequest request) => _inner.watch(_scoped(request));
+  Stream<List<T>> watch(ZDataRequest request) =>
+      _inner.watch(deletedOnly ? _scoped(request) : request);
 
   @override
   Stream<List<T>> watchAll() => _inner.watchAll();
@@ -4473,23 +4719,23 @@ class _ZDeletedScopeRepository<T extends ZEntity> implements ZRepository<T> {
   }
 }
 
-/// Vue corbeille d'un dépôt qui **délègue la recherche** : le même décorateur,
-/// plus la capacité `ZDelegatesSearch` du dépôt décoré.
-class _ZDeletedScopeDelegatingSearchRepository<T extends ZEntity>
-    extends _ZDeletedScopeRepository<T>
+/// Dépôt de listing dont le dépôt décoré **délègue la recherche** : le même
+/// décorateur, plus la capacité `ZDelegatesSearch`.
+class _ZDelegatingListingRepository<T extends ZEntity>
+    extends _ZListingRepository<T>
     with ZDelegatesSearch<T> {
-  _ZDeletedScopeDelegatingSearchRepository(super.inner);
+  _ZDelegatingListingRepository(super.inner, {required super.deletedOnly});
 }
 
-/// Vue **corbeille** de [inner], portant la même capacité de recherche que lui.
-///
-/// Un décorateur est transparent pour la portée de suppression, il doit l'être
-/// aussi pour ce que le dépôt sait faire : décorer un dépôt qui ne sert pas la
-/// recherche ne lui apprend pas à chercher.
-ZRepository<T> _deletedScopeView<T extends ZEntity>(ZRepository<T> inner) =>
-    zRepositoryServesSearch(inner)
-    ? _ZDeletedScopeRepository<T>(inner)
-    : _ZDeletedScopeDelegatingSearchRepository<T>(inner);
+/// Dépôt de listing de [inner], portant la **même** capacité de recherche que
+/// lui : décorer un dépôt qui ne sert pas la recherche ne lui apprend pas à
+/// chercher.
+_ZListingRepository<T> _listingRepository<T extends ZEntity>(
+  ZRepository<T> inner, {
+  required bool deletedOnly,
+}) => zRepositoryServesSearch(inner)
+    ? _ZListingRepository<T>(inner, deletedOnly: deletedOnly)
+    : _ZDelegatingListingRepository<T>(inner, deletedOnly: deletedOnly);
 
 /// Construit le contenu d'une surface d'édition pour l'état courant : le
 /// drapeau de lecture, et le rappel de bascule vers l'édition (`null` s'il

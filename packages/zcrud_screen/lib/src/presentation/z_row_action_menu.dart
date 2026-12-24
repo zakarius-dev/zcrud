@@ -113,6 +113,15 @@ class ZRowActionsTrigger extends StatelessWidget {
     required this.actions,
     this.icon = Icons.more_vert,
     super.key,
+  }) : _entries = null;
+
+  // Déclencheur d'une tuile qui a DÉJÀ converti ses actions pour son geste
+  // contextuel : les deux chemins ouvrent alors les mêmes entrées, construites
+  // une fois.
+  const ZRowActionsTrigger._converted(
+    this.actions,
+    this._entries, {
+    required this.icon,
   });
 
   /// Actions résolues de la ligne.
@@ -120,6 +129,8 @@ class ZRowActionsTrigger extends StatelessWidget {
 
   /// Glyphe du déclencheur.
   final IconData icon;
+
+  final List<ZMenuEntry>? _entries;
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +141,7 @@ class ZRowActionsTrigger extends StatelessWidget {
         icon: icon,
         semanticLabel: label(context, 'moreActions'),
       ),
-      entries: zMenuEntriesOfRowActions(context, actions),
+      entries: _entries ?? zMenuEntriesOfRowActions(context, actions),
     );
   }
 }
@@ -193,24 +204,25 @@ class ZRowActionsMenu extends StatelessWidget {
     // Aucune action offerte : la tuile est rendue telle quelle — ni
     // déclencheur inerte, ni geste qui n'ouvrirait rien (invariant AD-10).
     if (actions.isEmpty) return child;
+    // Converties une seule fois : déclencheur et geste contextuel ouvrent le
+    // même menu.
     final entries = zMenuEntriesOfRowActions(context, actions);
-    final trigger = ZMenuTrigger(
-      icon: triggerIcon,
-      semanticLabel: label(context, 'moreActions'),
-    );
     Widget content = child;
     if (showTrigger) {
       content = Row(
         children: <Widget>[
           Expanded(child: child),
-          ZRowActionsTrigger(actions: actions, icon: triggerIcon),
+          ZRowActionsTrigger._converted(actions, entries, icon: triggerIcon),
         ],
       );
     }
     if (!secondaryTap && !longPress) return content;
     return ZContextMenuRegion(
       entries: entries,
-      trigger: trigger,
+      trigger: ZMenuTrigger(
+        icon: triggerIcon,
+        semanticLabel: label(context, 'moreActions'),
+      ),
       secondaryTap: secondaryTap,
       longPress: longPress,
       child: content,

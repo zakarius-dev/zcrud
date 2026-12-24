@@ -179,6 +179,8 @@ abstract interface class ZCrudScreenActions {
   /// l'écran (`ZListQueryPolicy.sort`) — deux points de vue empilés ne veulent
   /// rien dire. Une liste vide **rend la main** au tri par défaut.
   ///
+  /// La demande **suit** l'onglet et la vue (vivants, corbeille) devenus actifs.
+  ///
   /// Destiné aux vues que l'application pose sous l'écran (en-tête de tri,
   /// menu de colonnes) : elles obtiennent le tri sans construire de contrôleur
   /// de liste, donc sans quitter la déclaration.
@@ -191,6 +193,8 @@ abstract interface class ZCrudScreenActions {
   /// présents dans toutes les requêtes — un appelant ne peut pas lever une
   /// règle du listing en filtrant. Une liste vide retire les seuls filtres
   /// demandés.
+  ///
+  /// La demande **suit** l'onglet et la vue (vivants, corbeille) devenus actifs.
   void filterBy(List<ZFilter> filters);
 
   /// Les entités **actuellement listées**, dans l'ordre où elles sont peintes.

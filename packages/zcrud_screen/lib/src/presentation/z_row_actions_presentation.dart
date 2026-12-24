@@ -15,7 +15,8 @@
 /// La présentation décrit les tuiles dont l'écran est **propriétaire**. Sur la
 /// grille de données, elle choisit entre boutons et déclencheur unique dans la
 /// cellule d'actions de chaque ligne, et le geste contextuel n'y est pas posé ;
-/// un layout qui porte sa propre tuile garde ses actions en boutons (voir
+/// un layout qui porte sa propre tuile garde ses actions en boutons ; une vue
+/// personnalisée (`ZListCustomLayout`) ne reçoit aucune action (voir
 /// `ZCrudScreen.rowActionsPresentation`).
 library;
 
