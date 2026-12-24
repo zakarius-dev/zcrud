@@ -59,17 +59,22 @@ class ZTimerDebounceScheduler implements ZDebounceScheduler {
 /// être rechargée dans l'éditeur — jamais en focus.
 class ZHtmlCommitDebouncer {
   /// Construit le débouncer. [onCommit] pousse la valeur HTML débouncée dans la
-  /// tranche (`ctx.onChanged`). [debounce] est la fenêtre ; [scheduler] est
-  /// injecté par les tests (défaut : [ZTimerDebounceScheduler]).
+  /// tranche (`ctx.onChanged`). [onSettled] est appelé quand plus rien n'est en
+  /// attente : juste APRÈS [onCommit], ou sans lui si le contenu est revenu à la
+  /// valeur déjà poussée. [debounce] est la fenêtre ; [scheduler] est injecté par
+  /// les tests (défaut : [ZTimerDebounceScheduler]).
   ZHtmlCommitDebouncer({
     required void Function(String html) onCommit,
+    void Function()? onSettled,
     Duration debounce = kZHtmlCommitDebounce,
     ZDebounceScheduler scheduler = const ZTimerDebounceScheduler(),
   })  : _onCommit = onCommit,
+        _onSettled = onSettled,
         _debounce = debounce,
         _scheduler = scheduler;
 
   final void Function(String html) _onCommit;
+  final void Function()? _onSettled;
   final Duration _debounce;
   final ZDebounceScheduler _scheduler;
 
@@ -89,6 +94,12 @@ class ZHtmlCommitDebouncer {
 
   /// `true` si le champ a le focus (l'édition est en cours).
   bool get isEditing => _hasFocus;
+
+  /// `true` tant qu'une modification n'a pas été poussée.
+  bool get hasPending => _pending != null;
+
+  /// Dernier contenu synchronisé : poussé, ou reçu de l'extérieur.
+  String? get lastSynced => _lastSynced;
 
   /// Reçoit un changement de contenu (une frappe). **Ne pousse JAMAIS de commit
   /// synchrone** : (re)programme un commit différé, annulant le précédent.
@@ -122,10 +133,20 @@ class ZHtmlCommitDebouncer {
     final String? value = _pending?.call();
     _pending = null;
     if (value == null) return;
-    if (value == _lastSynced) return; // pas de commit redondant.
-    _lastSynced = value;
-    _commitCount++;
-    _onCommit(value);
+    if (value != _lastSynced) {
+      // Jamais de commit redondant.
+      _lastSynced = value;
+      _commitCount++;
+      _onCommit(value);
+    }
+    _onSettled?.call();
+  }
+
+  /// Oublie la modification en attente **sans** la pousser.
+  void discard() {
+    _scheduler.cancel(_handle);
+    _handle = null;
+    _pending = null;
   }
 
   /// Décide si une valeur EXTERNE ([value], venue de `ctx.value`) doit être
@@ -150,9 +171,5 @@ class ZHtmlCommitDebouncer {
   /// frappes (<fenêtre, débounce non écoulé) ne sont JAMAIS jetées même sans
   /// blur préalable (champ conditionnel masqué, dialog/route fermé) — puis
   /// nettoie. [flush] est idempotent (no-op si rien en attente / déjà annulé).
-  void dispose() {
-    flush();
-    _handle = null;
-    _pending = null;
-  }
+  void dispose() => flush();
 }

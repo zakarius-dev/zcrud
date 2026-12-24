@@ -27,8 +27,11 @@ enum ZHtmlFieldMode {
 ///
 /// Les contrôleurs vivent autant que l'état du champ : poser une clé stable est
 /// à la charge de l'appelant. La saisie est remontée après un court délai, à la
-/// perte du focus et à la destruction ; une valeur externe n'est chargée que
-/// hors focus.
+/// perte du focus et à la destruction ; jusque-là, elle est signalée au
+/// formulaire ([ZFieldWidgetContext.setPendingInput]) : le fermer demande
+/// confirmation, l'enregistrer l'envoie. Une valeur externe n'est chargée que
+/// hors focus ; arrivée pendant la saisie, elle l'est à la sortie du champ si
+/// l'usager n'a rien tapé depuis.
 class ZHtmlEditorField extends StatefulWidget {
   /// Construit le champ d'édition pour [ctx]. [mode] fixe la hauteur.
   const ZHtmlEditorField({
@@ -51,6 +54,14 @@ class _ZHtmlEditorFieldState extends State<ZHtmlEditorField> {
   late final ZHtmlEditorSession _session;
   late final ZHtmlCommitDebouncer _debouncer;
 
+  late final ZPendingInput _pendingInput =
+      ZPendingInput(commit: _debouncer.flush, discard: _discard);
+
+  /// Le texte affiché ne vaut plus : abandonné, ou remplacé de l'extérieur,
+  /// pendant que le champ avait le foyer. Relu à la sortie du champ, sauf si
+  /// l'usager reprend sa saisie d'ici là.
+  bool _reloadOnBlur = false;
+
   String get _incoming {
     final Object? v = widget.ctx.value;
     return v is String ? v : '';
@@ -60,25 +71,62 @@ class _ZHtmlEditorFieldState extends State<ZHtmlEditorField> {
   void initState() {
     super.initState();
     _debouncer = ZHtmlCommitDebouncer(
-      onCommit: (String html) => widget.ctx.onChanged(html),
+      onCommit: _write,
+      onSettled: () => _signal(null),
     )..markSynced(_incoming);
-    _session = ZHtmlEditorSession(
-      html: _incoming,
-      onChanged: () => _debouncer.onContentEdited(() => _session.html),
-    );
+    _session = ZHtmlEditorSession(html: _incoming, onChanged: _onEdited);
     _session.focus.addListener(_onFocus);
   }
 
-  void _onFocus() =>
-      _debouncer.onFocusChanged(hasFocus: _session.focus.hasFocus);
+  // Le champ se vide aussi depuis `dispose` : écrire alors ferait basculer un
+  // signal écouté par un widget resté monté, arbre verrouillé.
+  void _write(String html) {
+    final ValueChanged<Object?> onChanged = widget.ctx.onChanged;
+    zRunOutsideBuild(() => onChanged(html));
+  }
+
+  void _signal(ZPendingInput? input) => widget.ctx.setPendingInput?.call(input);
+
+  void _onEdited() {
+    _reloadOnBlur = false;
+    _debouncer.onContentEdited(() => _session.html);
+    _signal(_pendingInput);
+  }
+
+  void _onFocus() {
+    final bool hasFocus = _session.focus.hasFocus;
+    _debouncer.onFocusChanged(hasFocus: hasFocus);
+    if (!hasFocus && _reloadOnBlur) _load(_incoming);
+  }
+
+  void _load(String html) {
+    _reloadOnBlur = false;
+    _debouncer
+      ..discard()
+      ..markSynced(html);
+    _session.load(html);
+    _signal(null);
+  }
+
+  /// Abandonne la saisie en attente. Un champ qui a le foyer garde son texte et
+  /// reprend la valeur du formulaire quand il le perd.
+  void _discard() {
+    if (!_session.focus.hasFocus) return _load(_debouncer.lastSynced ?? '');
+    _reloadOnBlur = true;
+    _debouncer.discard();
+    _signal(null);
+  }
 
   @override
   void didUpdateWidget(covariant ZHtmlEditorField oldWidget) {
     super.didUpdateWidget(oldWidget);
     final String incoming = _incoming;
-    if (_debouncer.shouldAcceptExternal(incoming)) {
-      _session.load(incoming);
-      _debouncer.markSynced(incoming);
+    if (_debouncer.shouldAcceptExternal(incoming)) return _load(incoming);
+    if (_debouncer.isEditing &&
+        !_debouncer.hasPending &&
+        incoming != _debouncer.lastSynced &&
+        widget.ctx.value != oldWidget.ctx.value) {
+      _reloadOnBlur = true;
     }
   }
 

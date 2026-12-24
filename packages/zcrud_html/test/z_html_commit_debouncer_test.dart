@@ -122,6 +122,47 @@ void main() {
           reason: '🔴 dispose DOIT flusher le pending (non-perte de données)');
     });
 
+    test('onSettled suit le commit, et passe aussi quand il n’y a rien à pousser',
+        () {
+      final scheduler = _FakeScheduler();
+      final events = <String>[];
+      final debouncer = ZHtmlCommitDebouncer(
+        onCommit: events.add,
+        onSettled: () => events.add('réglé'),
+        scheduler: scheduler,
+      )..markSynced('<p>a</p>');
+
+      debouncer.onContentChanged('<p>b</p>');
+      expect(events, isEmpty);
+      scheduler.fire();
+      expect(events, <String>['<p>b</p>', 'réglé'],
+          reason: 'écrire d’abord, retirer le signal ensuite');
+
+      debouncer.onContentChanged('<p>b</p>'); // revenu à la valeur poussée
+      scheduler.fire();
+      expect(events, <String>['<p>b</p>', 'réglé', 'réglé']);
+
+      debouncer.flush(); // rien en attente
+      expect(events, hasLength(3));
+    });
+
+    test('discard oublie la modification sans la pousser', () {
+      final scheduler = _FakeScheduler();
+      final commits = <String>[];
+      final debouncer = ZHtmlCommitDebouncer(
+        onCommit: commits.add,
+        scheduler: scheduler,
+      );
+
+      debouncer.onContentChanged('<p>abandonné</p>');
+      expect(debouncer.hasPending, isTrue);
+      debouncer.discard();
+      expect(debouncer.hasPending, isFalse);
+      expect(scheduler.hasPending, isFalse);
+      debouncer.dispose();
+      expect(commits, isEmpty);
+    });
+
     test('dispose est idempotent après flush (aucun double commit)', () {
       final scheduler = _FakeScheduler();
       final commits = <String>[];
