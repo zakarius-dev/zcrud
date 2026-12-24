@@ -85,8 +85,9 @@ class ZPhoneInputChange {
 /// **Pourquoi une graine et pas des paramètres**: quand la valeur d'amorçage
 /// change, le paquet relance `initialiseWidget()`, qui **réécrit le contrôleur
 /// de texte**. Une valeur recalculée à chaque `build` pourrait donc écraser la
-/// saisie en cours (perte de curseur, invariant AD-2). La graine est créée **une
-/// seule fois** (`initState`) et repassée à l'identique.
+/// saisie en cours (perte de curseur, invariant AD-2). La graine est donc
+/// repassée **à l'identique** ; en donner une autre remonte le champ du paquet, à
+/// réserver à un changement de pays venu de l'extérieur, hors saisie.
 @immutable
 class ZPhoneInputSeed {
   const ZPhoneInputSeed._(this._value);
@@ -182,7 +183,8 @@ abstract final class ZIntlPhoneInputBridge {
   /// Construit le champ de rendu (sélecteur pays drapeau/indicatif recherchable
   /// + saisie formatée « as-you-type »), en ne recevant QUE des types neutres.
   ///
-  /// [seed] doit être créée **une seule fois** par montage (cf. [ZPhoneInputSeed]).
+  /// [seed] garde la même instance tant que le pays n'est pas imposé de
+  /// l'extérieur (cf. [ZPhoneInputSeed]).
   /// [decoration] est **obligatoire** : elle porte le libellé, l'erreur et
   /// le style, tous injectés par l'appelant — aucun littéral du paquet.
   static Widget build({
@@ -201,6 +203,7 @@ abstract final class ZIntlPhoneInputBridge {
     double? selectorLeadingPadding,
   }) =>
       ipni.InternationalPhoneNumberInput(
+        key: ObjectKey(seed),
         fieldKey: fieldKey,
         initialValue: seed._value,
         textFieldController: controller,

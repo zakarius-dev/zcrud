@@ -261,8 +261,9 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
     _reloadOnBlur = false;
     // Signaler AVANT d'écrire sans montant, retirer APRÈS l'avoir écrit : le
     // formulaire ne paraît jamais enregistré entre les deux.
-    final bool pending =
-        _shown.$2 == null && _amountController.text.trim().isNotEmpty;
+    final bool pending = widget.showAmount &&
+        _shown.$2 == null &&
+        _amountController.text.trim().isNotEmpty;
     if (pending) _setPending(true);
     widget.ctx.onChanged(value);
     if (!pending) _setPending(false);

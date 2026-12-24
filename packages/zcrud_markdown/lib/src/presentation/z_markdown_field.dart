@@ -909,14 +909,16 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
     final f = _focus;
     if (q == null || f == null) return;
     // Pendant la frappe, notre propre écho revient à chaque caractère.
-    if (f.hasFocus && (_pending || identical(value, _knownValue))) return;
+    if (f.hasFocus && identical(value, _knownValue)) return;
     _knownValue = value;
     final incomingOps = _codec.decode(value);
     final incoming = DeltaNeutralOps.decodeDefensiveDocument(incomingOps);
     final incomingJson = jsonEncode(DeltaNeutralOps.encodeNeutral(incoming));
     if (incomingJson == _lastValueJson) return;
     if (f.hasFocus) {
-      _reloadOnBlur = true;
+      _lastValueJson = incomingJson;
+      if (_deferWrites) _synced = ZDocumentSnapshot(incoming);
+      if (!_pending) _reloadOnBlur = true;
     } else {
       _applyExternal(incoming, incomingJson);
     }

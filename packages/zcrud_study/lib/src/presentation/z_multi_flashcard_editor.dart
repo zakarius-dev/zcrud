@@ -34,7 +34,7 @@ library;
 
 // `ValueListenable` n'est pas ré-exporté par `material.dart` : les tranches
 // exposées au slot de formulaire le nomment explicitement.
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:material_ui/material_ui.dart';
 // `Unit` est RÉ-EXPORTÉ par `zcrud_core` (via `domain.dart` → dartz) : aucune
 // dépendance directe à `dartz` (arête pubspec unique = `zcrud_ui_kit`).
@@ -612,6 +612,17 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
   /// Clé de travail de la carte affichée dans le volet détail (`null` = aucune).
   late final ValueNotifier<String?> _focusedKey;
 
+  /// Place du formulaire de la carte affichée. Changer de disposition (rotation)
+  /// le déplace sans vider ce qui y est tapé ; changer de carte le recrée.
+  GlobalKey _formPlace = GlobalKey();
+
+  /// Une valeur commune vient d'être appliquée : le formulaire affiché relit sa
+  /// carte.
+  final ValueNotifier<int> _commonApplied = ValueNotifier<int>(0);
+
+  late final Listenable _detailPane =
+      Listenable.merge(<Listenable>[_focusedKey, _commonApplied]);
+
   /// Jeton de rafraîchissement de l'aperçu (bump à la fin d'édition d'un champ) —
   /// l'aperçu ne se reconstruit PAS à chaque frappe (SM-1).
   late final ValueNotifier<int> _previewTick;
@@ -658,7 +669,10 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
     _pending.hasPendingInput.addListener(_syncUnsaved);
     // Avant que le volet ne change de carte : le champ est encore monté.
     _focusedKey.addListener(_pending.commitPendingInputs);
+    _focusedKey.addListener(_renewFormPlace);
   }
+
+  void _renewFormPlace() => _formPlace = GlobalKey();
 
   void _syncUnsaved() =>
       _unsaved.value = _draft.isDirty.value || _pending.hasPendingInput.value;
@@ -683,6 +697,7 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
     _unsaved.dispose();
     if (_ownsSelection) _selection.dispose();
     _focusedKey.dispose();
+    _commonApplied.dispose();
     _previewTick.dispose();
     _statusMessage.dispose();
     _commonFieldIndex.dispose();
@@ -774,6 +789,7 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
           _draft.writeRootInMemory(key, (card) => field.apply(card, candidate)),
     );
     if (!mounted) return;
+    _commonApplied.value++;
     _statusMessage.value = widget.labels.applyReportBuilder(report);
   }
 
@@ -1066,9 +1082,10 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
   Widget _buildDetailPane(BuildContext context, {required bool showBack}) {
     final theme = ZcrudTheme.of(context);
     final labels = widget.labels;
-    return ValueListenableBuilder<String?>(
-      valueListenable: _focusedKey,
-      builder: (context, key, _) {
+    return ListenableBuilder(
+      listenable: _detailPane,
+      builder: (context, _) {
+        final key = _focusedKey.value;
         final card = key == null ? null : _draft.cardOf(key);
         if (key == null || card == null) {
           return Align(
@@ -1092,9 +1109,9 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
                   ),
                 ),
               _ZCardForm(
-                // Clé de travail ⇒ changer de carte RECRÉE l'état (controllers
-                // re-seedés) ; taper DANS une carte garde les controllers stables.
-                key: ValueKey<String>('z-card-form-$key'),
+                // Changer de carte RECRÉE l'état (controllers re-seedés) ; taper
+                // DANS une carte, ou tourner l'écran, le garde.
+                key: _formPlace,
                 initialCard: card,
                 // Base vivante relue à chaque `_rebuild` (jamais le
                 // snapshot figé `initialCard`). Un champ commun appliqué hors
@@ -1194,8 +1211,7 @@ class _ZCardForm extends StatefulWidget {
 
   /// Lit la carte vivante (base à jour) au moment de reconstruire l'édit. Sert de
   /// base au `copyWith` de `_rebuild` : préserve tout champ muté hors formulaire
-  /// (champ commun appliqué à la sélection). Ne re-seed jamais les
-  /// controllers (stabilité invariant AD-2 : le focus et la sélection ne sautent pas).
+  /// (champ commun appliqué à la sélection).
   final ZFlashcard Function() baseCardOf;
 
   final ZMultiFlashcardEditorLabels labels;
@@ -1273,6 +1289,34 @@ class _ZCardFormState extends State<_ZCardForm> {
     // qui bascule son éditeur riche). Réaligner l'écoute : sinon un champ
     // redevenu par défaut resterait écouté ⇒ double notification.
     _syncListeners();
+    _followLiveCard();
+  }
+
+  /// Reprend ce qui a changé **hors** du formulaire (valeur commune appliquée à
+  /// la sélection) : sans cela, l'écran montrerait l'ancienne valeur, et la
+  /// première saisie la réécrirait. Chaque frappe étant publiée aussitôt, rien
+  /// d'autre ne diffère : le curseur ne bouge pas (invariant AD-2).
+  void _followLiveCard() {
+    final card = widget.baseCardOf();
+    _followText(ZFlashcardEditorField.question, card.question);
+    _followText(ZFlashcardEditorField.answer, card.answer);
+    _followText(ZFlashcardEditorField.explanation, card.explanation);
+    _followText(ZFlashcardEditorField.hint, card.hint);
+    _type.value = card.type;
+    _choices.value = card.choices;
+    _isTrue.value = card.isTrue;
+    if (!listEquals(_tagIds.value, card.tagIds)) {
+      _tagIds.value = List<String>.of(card.tagIds);
+    }
+  }
+
+  void _followText(ZFlashcardEditorField field, String? value) {
+    final controller = _controllerOf(field);
+    final text = value ?? '';
+    if (controller.text == text) return;
+    // Un champ écouté ne republie pas ce qu'il vient de recevoir.
+    if (_listened.contains(field)) _lastText[field] = text;
+    controller.text = text;
   }
 
   @override
@@ -1396,6 +1440,8 @@ class _ZCardFormState extends State<_ZCardForm> {
   }
 
   void _setTagIds(List<String> value) {
+    // L'éditeur se ferme : une étiquette tapée arrive après coup.
+    if (!mounted) return;
     _touched.add(_ZCardSlice.tagIds);
     _tagIds.value = value;
     _notify();

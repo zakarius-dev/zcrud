@@ -366,7 +366,9 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
   /// pas partie : il reste.
   void _show(Object? value) {
     _shown = value;
-    _reloadOnBlur = false;
+    // Un sommet abandonné le reste jusqu'à la sortie du champ.
+    final bool abandoned = _reloadOnBlur && _hasFieldFocus && _collectsVertices;
+    _reloadOnBlur = abandoned;
     if (!_collectsVertices) {
       final ZGeoPoint? point =
           value is ZGeoCircle ? value.center : value as ZGeoPoint?;
@@ -375,7 +377,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
       _setText(
           _radiusController, value is ZGeoCircle ? value.radiusMeters : null);
     }
-    _setPending(_hasUnwrittenText);
+    if (!abandoned) _setPending(_hasUnwrittenText);
   }
 
   static void _setText(TextEditingController controller, double? value) {
@@ -2047,9 +2049,9 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
 
   /// Validation par géométrie : point → 1 point ; cercle → centre + rayon
   /// (un `ZGeoCircle` valide) ; polygone → ≥3 sommets ; polyligne → ≥2
-  /// sommets. Valide → pop(résultat) ; invalide → SnackBar localisée (y
-  /// compris le message « aucune donnée » quand le brouillon est vide hors
-  /// mode point).
+  /// sommets. Valide → pop(résultat), sauf si un sommet est tapé et pas ajouté ;
+  /// invalide → SnackBar localisée (y compris le message « aucune donnée »
+  /// quand le brouillon est vide hors mode point).
   void _save() {
     final ZGeoGeometry g = _geometry;
     final Object? v = _draft;
@@ -2084,20 +2086,27 @@ class _ZGeoFullscreenPageState extends State<_ZGeoFullscreenPage> {
         invalidKey = 'geo.fullscreen.invalid.polyline';
         invalidFallback = 'La ligne doit avoir au moins 2 points.';
     }
-    if (valid) {
+    if (valid && !_incomplete) {
       Navigator.of(context)
           .pop(_ZGeoFullscreenResult(value: v, geometry: g));
       return;
     }
     // Contenu partiel (ou mode point) → message d'erreur de la géométrie ;
     // brouillon vide hors point → « aucune donnée ».
-    final String msg = (_hasPartialContent(v) || g == ZGeoGeometry.point)
-        ? label(context, invalidKey, fallback: invalidFallback)
-        : label(
+    final String msg = valid
+        ? label(
             context,
-            'geo.fullscreen.empty',
-            fallback: 'Aucune donnée géographique à enregistrer.',
-          );
+            'geo.fullscreen.pendingVertex',
+            fallback:
+                "Ajoutez le point saisi, ou effacez-le, avant d'enregistrer.",
+          )
+        : (_hasPartialContent(v) || g == ZGeoGeometry.point)
+            ? label(context, invalidKey, fallback: invalidFallback)
+            : label(
+                context,
+                'geo.fullscreen.empty',
+                fallback: 'Aucune donnée géographique à enregistrer.',
+              );
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(msg), duration: const Duration(seconds: 2)),
     );

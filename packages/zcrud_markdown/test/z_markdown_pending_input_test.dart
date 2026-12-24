@@ -426,6 +426,47 @@ void main() {
         expect(form.isDirty.value, isTrue);
       });
 
+      for (final bool enregistrer in <bool>[true, false]) {
+        testWidgets('retaper après un reset() le texte déjà écrit l’écrit à '
+            'nouveau (${enregistrer ? 'enregistrer' : 'sortie du champ'})',
+            (WidgetTester tester) async {
+          final ZFormController form = await _ouvrir(tester, voie, _Question(),
+              valeurs: const <String, Object?>{'notes': _origine});
+          await _saisir(tester, 'Version 2');
+          form.commitPendingInputs();
+          await tester.pump();
+          expect(_texte(form.valueOf('notes')), 'Version 2\n');
+          form.reset();
+          await _reposer(tester);
+          await _remplacer(tester, 'Version 2 b');
+          await _remplacer(tester, 'Version 2');
+          expect(form.hasUnsavedChanges.value, isTrue,
+              reason: 'le texte affiché n’est pas celui du formulaire');
+          if (enregistrer) {
+            expect(_texte((await _enregistrer(form))!['notes']), 'Version 2\n');
+          } else {
+            _quitter();
+          }
+          await _reposer(tester);
+          expect(_affiche(tester), 'Version 2\n');
+          expect(_texte(form.valueOf('notes')), 'Version 2\n');
+        });
+      }
+
+      testWidgets('effacer sa saisie après l’arrivée d’une valeur : le champ '
+          'vide qu’on voit est celui qui s’écrit', (WidgetTester tester) async {
+        final ZFormController form = await _ouvrir(tester, voie, _Question());
+        await _saisir(tester, 'Bonjour');
+        form.reseed(const <String, Object?>{'notes': _origine});
+        await _reposer(tester);
+        await _remplacer(tester, '');
+        expect(form.hasUnsavedChanges.value, isTrue);
+        _quitter();
+        await _reposer(tester);
+        expect(_affiche(tester), '\n');
+        expect(_texte(form.valueOf('notes')) ?? '\n', '\n');
+      });
+
       testWidgets('champ démonté pendant la saisie : aucune erreur, et la '
           'saisie est écrite', (WidgetTester tester) async {
         final ValueNotifier<bool> montrer = ValueNotifier<bool>(true);

@@ -3,10 +3,14 @@
 /// restant à écrire, et un `reset()` finit toujours par rendre l'affichage
 /// d'origine.
 ///
-/// Les champs riches (Markdown, HTML) ont la même garde dans leur paquet.
+/// Les éditeurs qui s'ouvrent en plein écran (`sMarkdown`, `sRichText`) n'ont
+/// pas de texte à saisir sur la page : leur garde est dans leur paquet.
 @TestOn('vm')
 library;
 
+// Le texte des champs riches vit dans l'éditeur que tirent leurs paquets.
+// ignore: depend_on_referenced_packages
+import 'package:flutter_quill/flutter_quill.dart' show QuillEditor;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -55,10 +59,27 @@ const List<(ZFieldSpec, Object?)> _autres = <(ZFieldSpec, Object?)>[
   ),
 ];
 
-final Finder _textes = find.byType(EditableText);
+/// Champs simples et éditeurs riches (Markdown, HTML) ouverts à la saisie.
+final Finder _textes = find.byWidgetPredicate((Widget w) =>
+    w is EditableText || (w is QuillEditor && !w.controller.readOnly));
 
 String _affiche(WidgetTester tester, int i) =>
-    tester.widget<EditableText>(_textes.at(i)).controller.text;
+    switch (tester.widget(_textes.at(i))) {
+      final QuillEditor riche => riche.controller.document.toPlainText(),
+      final Widget simple => (simple as EditableText).controller.text,
+    };
+
+Future<void> _saisir(WidgetTester tester, int i, String texte) async {
+  final Widget champ = tester.widget(_textes.at(i));
+  if (champ is! QuillEditor) return tester.enterText(_textes.at(i), texte);
+  champ.focusNode.requestFocus();
+  await tester.pump(const Duration(milliseconds: 500));
+  expect(tester.testTextInput.hasAnyClients, isTrue);
+  tester.testTextInput.updateEditingValue(TextEditingValue(
+    text: '$texte\n',
+    selection: TextSelection.collapsed(offset: texte.length),
+  ));
+}
 
 Future<ZFormController> _monter(
     WidgetTester tester, ZFieldSpec champ, Object? valeur) async {
@@ -101,7 +122,7 @@ void main() {
         for (final String saisie in <String>['abc', '7', '1,5', '-']) {
           final ZFormController form = await _monter(tester, champ, valeur);
           final String avant = _affiche(tester, i);
-          await tester.enterText(_textes.at(i), saisie);
+          await _saisir(tester, i, saisie);
           await tester.pump();
           final String vu = _affiche(tester, i);
           if (vu != avant) {
@@ -129,7 +150,7 @@ void main() {
         'sText', 'sMultiline', 'sPassword', 'sNumber', 'sInteger', 'sFloat', //
         'sTags', 'sPhone', 'sAddress', 'sLocation', 'sGeoArea', 'sPin',
         'sAutocomplete', 'devise', 'region', 'cercle', 'polygone', 'table',
-        'item',
+        'item', 'sHtmlEdit', 'sInlineMarkdown',
       ]),
     );
   });

@@ -30,6 +30,12 @@ ZFieldSpec _lieu({
       ),
     );
 
+final ZGeoShape _triangle = ZGeoShape(vertices: const <ZGeoPoint>[
+  ZGeoPoint(lat: 1, lng: 1),
+  ZGeoPoint(lat: 2, lng: 1),
+  ZGeoPoint(lat: 2, lng: 2),
+]);
+
 class _Question {
   int demandes = 0;
   bool reponse = false;
@@ -455,6 +461,32 @@ void main() {
     expect(form.pendingInputNames, <String>['lieu']);
   });
 
+  for (final bool foyer in <bool>[true, false]) {
+    testWidgets('reset() d’une aire modifiée abandonne aussi le sommet candidat '
+        '(${foyer ? 'avec' : 'hors'} foyer)', (WidgetTester tester) async {
+      final ZFormController form = await _ouvrir(tester, _Question(),
+          champs: <ZFieldSpec>[_lieu(geometrie: ZGeoGeometry.polygon)],
+          valeurs: <String, Object?>{'lieu': _triangle});
+      await tester.enterText(_champ('latitude'), '6.13');
+      await tester.enterText(_champ('longitude'), '1.22');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('z-geo-add-vertex')));
+      await tester.pump();
+      expect((form.valueOf('lieu')! as ZGeoShape).vertices, hasLength(4));
+      await tester.enterText(_champ('latitude'), '7.5');
+      if (!foyer) _quitter();
+      await tester.pump();
+      form.reset();
+      await _reposer(tester);
+      expect(form.hasUnsavedChanges.value, isFalse);
+      _quitter();
+      await _reposer(tester);
+      expect(_texte(tester, 'latitude'), '');
+      expect(form.valueOf('lieu'), _triangle);
+      expect(form.hasUnsavedChanges.value, isFalse);
+    });
+  }
+
   testWidgets('champ démonté : son signal part avec lui, sans erreur',
       (WidgetTester tester) async {
     final ZFormController form = await _ouvrir(
@@ -520,5 +552,37 @@ void main() {
     expect(_texte(tester, 'longitude'), '1.22');
     expect(form.pendingInputNames, isEmpty);
     expect(bascules, isEmpty);
+  });
+
+  testWidgets('plein écran : « Enregistrer » retient un sommet tapé et pas '
+      'ajouté', (WidgetTester tester) async {
+    final ZFormController form = await _ouvrir(tester, _Question(),
+        champs: const <ZFieldSpec>[
+          ZFieldSpec(
+            name: 'lieu',
+            type: EditionFieldType.location,
+            label: 'Lieu',
+            config: ZGeoFieldConfig(geometry: ZGeoGeometry.polygon),
+          ),
+        ],
+        carte: FakeMapAdapter(),
+        valeurs: <String, Object?>{'lieu': _triangle});
+    await tester.tap(find.byKey(const Key('z-geo-fullscreen')));
+    await tester.pumpAndSettle();
+    final Finder enregistrer = find.byKey(const Key('z-geo-fullscreen-save'));
+    await tester.enterText(find.widgetWithText(TextField, 'latitude'), '6.13');
+    await tester.enterText(find.widgetWithText(TextField, 'longitude'), '1.22');
+    await tester.pump();
+    await tester.tap(enregistrer);
+    await tester.pumpAndSettle();
+    expect(enregistrer, findsOneWidget, reason: 'le sommet serait perdu');
+    expect(find.text("Ajoutez le point saisi, ou effacez-le, avant "
+        "d'enregistrer."), findsOneWidget);
+    await tester.tap(find.byKey(const Key('z-geo-add-vertex')));
+    await tester.pump();
+    await tester.tap(enregistrer);
+    await tester.pumpAndSettle();
+    expect(enregistrer, findsNothing);
+    expect((form.valueOf('lieu')! as ZGeoShape).vertices, hasLength(4));
   });
 }

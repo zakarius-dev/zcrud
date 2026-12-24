@@ -340,4 +340,43 @@ void main() {
     expect(form.valueOf('note'), '<p>Chargé</p>');
     expect(form.hasUnsavedChanges.value, isFalse);
   });
+
+  for (final bool enregistrer in <bool>[true, false]) {
+    testWidgets('retaper après un reset() le texte déjà écrit l’écrit à nouveau '
+        '(${enregistrer ? 'enregistrer' : 'sortie du champ'})',
+        (WidgetTester tester) async {
+      final ZFormController form = await _ouvrir(tester, _Question(),
+          valeurs: const <String, Object?>{'note': '<p>Origine</p>'});
+      await _saisir(tester, 'Version 2');
+      await _reposer(tester);
+      expect(form.valueOf('note'), '<p>Version 2</p>');
+      form.reset();
+      await _reposer(tester);
+      expect(form.valueOf('note'), '<p>Origine</p>');
+      await _remplacer(tester, 'Version 2 b');
+      await _remplacer(tester, 'Version 2');
+      if (enregistrer) {
+        form.commitPendingInputs();
+      } else {
+        FocusManager.instance.primaryFocus!.unfocus();
+      }
+      await _reposer(tester);
+      expect(_affiche(tester), 'Version 2\n');
+      expect(form.valueOf('note'), '<p>Version 2</p>');
+    });
+  }
+
+  testWidgets('effacer sa saisie après l’arrivée d’une valeur : le champ vide '
+      'qu’on voit est celui qui s’écrit', (WidgetTester tester) async {
+    final ZFormController form = await _ouvrir(tester, _Question());
+    await _saisir(tester, 'B');
+    form.reseed(const <String, Object?>{'note': '<p>Chargé</p>'});
+    await tester.pump(const Duration(milliseconds: 16));
+    await _remplacer(tester, '');
+    await _reposer(tester);
+    FocusManager.instance.primaryFocus!.unfocus();
+    await _reposer(tester);
+    expect(_affiche(tester), '\n');
+    expect(form.valueOf('note'), isNot('<p>Chargé</p>'));
+  });
 }

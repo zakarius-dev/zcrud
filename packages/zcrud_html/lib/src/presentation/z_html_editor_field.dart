@@ -123,10 +123,10 @@ class _ZHtmlEditorFieldState extends State<ZHtmlEditorField> {
     final String incoming = _incoming;
     if (_debouncer.shouldAcceptExternal(incoming)) return _load(incoming);
     if (_debouncer.isEditing &&
-        !_debouncer.hasPending &&
         incoming != _debouncer.lastSynced &&
         widget.ctx.value != oldWidget.ctx.value) {
-      _reloadOnBlur = true;
+      if (!_debouncer.hasPending) _reloadOnBlur = true;
+      _debouncer.markSynced(incoming);
     }
   }
 

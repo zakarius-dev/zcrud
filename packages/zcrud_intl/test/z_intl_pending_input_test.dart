@@ -301,6 +301,87 @@ void main() {
     expect(find.text('Euro'), findsNothing);
   });
 
+  testWidgets('montant masqué : choisir une devise n’y laisse aucune saisie en '
+      'attente', (WidgetTester tester) async {
+    final ZFormController form = await _ouvrir(tester, _Question(),
+        montant: false, valeur: const ZMoney(currencyCode: 'XOF', amount: 30));
+    await _choisir(tester, 'Euro');
+    expect(form.valueOf('prix'), 'EUR');
+    expect(form.pendingInputNames, isEmpty);
+  });
+
+  group('téléphone : l’indicatif suit la valeur', () {
+    final Finder numero = find.byType(EditableText).first;
+    String affiche(WidgetTester tester) =>
+        tester.widget<EditableText>(numero).controller.text;
+
+    Future<void> choisirFrance(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('intl_dropdown_key')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+          find.byKey(const Key('intl_search_input_key')), 'France');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('intl_country_FR_key')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('+33'), findsOneWidget);
+    }
+
+    for (final bool foyer in <bool>[false, true]) {
+      testWidgets('un numéro étranger chargé '
+          '${foyer ? 'pendant la saisie' : 'hors foyer'}',
+          (WidgetTester tester) async {
+        final ZFormController form =
+            await _ouvrir(tester, _Question(), champ: _telephone);
+        expect(find.textContaining('+228'), findsOneWidget);
+        if (foyer) await tester.enterText(numero, '90');
+        form.reseed(const <String, Object?>{'telephone': '+33612345678'});
+        await tester.pumpAndSettle();
+        _quitter();
+        await _reposer(tester);
+        expect(find.textContaining('+33'), findsOneWidget);
+        expect(find.textContaining('+228'), findsNothing);
+        expect(affiche(tester), '612345678');
+        await tester.enterText(numero, '612345679');
+        await tester.pumpAndSettle();
+        expect(form.valueOf('telephone'), '+33612345679');
+      });
+    }
+
+    for (final String? origine in <String?>['+22890112233', null]) {
+      testWidgets('reset() après un changement de pays (origine $origine)',
+          (WidgetTester tester) async {
+        final ZFormController form = await _ouvrir(tester, _Question(),
+            champ: _telephone, valeur: origine);
+        await choisirFrance(tester);
+        await tester.enterText(numero, '612345678');
+        await tester.pumpAndSettle();
+        expect(form.valueOf('telephone'), '+33612345678');
+        _quitter();
+        await tester.pump();
+        form.reset();
+        await tester.pumpAndSettle();
+        expect(find.textContaining('+228'), findsOneWidget);
+        expect(find.textContaining('+33'), findsNothing);
+        expect(affiche(tester), origine == null ? '' : '90112233');
+        expect(form.hasUnsavedChanges.value, isFalse);
+        await tester.enterText(numero, '90112234');
+        await tester.pumpAndSettle();
+        expect(form.valueOf('telephone'), '+22890112234');
+      });
+    }
+  });
+
+  testWidgets('un numéro stocké avec des espaces n’est pas modifié par la seule '
+      'ouverture', (WidgetTester tester) async {
+    final ZFormController form = await _ouvrir(tester, _Question(),
+        champ: _telephone, valeur: '+228 90 11 22 33');
+    await _reposer(tester);
+    expect(form.hasUnsavedChanges.value, isFalse);
+    await tester.enterText(find.byType(EditableText).first, '90112234');
+    await tester.pumpAndSettle();
+    expect(form.valueOf('telephone'), '+22890112234');
+  });
+
   testWidgets('téléphone : chaque frappe est écrite, même un numéro partiel',
       (WidgetTester tester) async {
     final _Question question = _Question();

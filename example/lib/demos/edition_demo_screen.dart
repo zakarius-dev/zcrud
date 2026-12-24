@@ -216,7 +216,8 @@ class _Sm1Legend extends StatelessWidget {
   }
 }
 
-/// Bannière *dirty* n'écoutant QUE `controller.isDirty` (tranche dédiée, SM-1).
+/// Bannière n'écoutant QUE `controller.hasUnsavedChanges` (tranche dédiée,
+/// SM-1).
 class _DirtyBanner extends StatelessWidget {
   const _DirtyBanner({required this.controller});
 
@@ -225,7 +226,7 @@ class _DirtyBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<bool>(
-      valueListenable: controller.isDirty,
+      valueListenable: controller.hasUnsavedChanges,
       builder: (context, dirty, _) {
         if (!dirty) return const SizedBox.shrink();
         final theme = Theme.of(context);

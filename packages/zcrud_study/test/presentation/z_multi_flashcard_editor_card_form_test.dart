@@ -25,7 +25,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/domain.dart'
     show EditionFieldType, Unit, ZFieldSpec, ZResult;
-import 'package:zcrud_core/zcrud_core.dart' show ZTagsFieldWidget;
+import 'package:zcrud_core/zcrud_core.dart'
+    show ZFieldWidgetContext, ZTagsFieldWidget;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart';
 import 'package:zcrud_study/zcrud_study.dart';
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart' show ZDiscardChangesGuard;
@@ -702,17 +703,28 @@ void main() {
       expect(find.text('ACCUEIL'), findsOneWidget);
     });
 
-    testWidgets('changer de disposition vide le champ, sans signal fantôme',
+    testWidgets('tourner l’écran la garde, dans les deux sens', (tester) async {
+      final spy = await ouvrir(tester);
+      for (final double largeur in <double>[500, 1600]) {
+        tester.view.physicalSize = Size(largeur, 2400);
+        await tester.pumpAndSettle();
+        expect(tester.widget<EditableText>(etiquette).controller.text, 'mer',
+            reason: 'largeur $largeur');
+      }
+      await _commit(tester);
+      expect(spy.payloads.single.first.tagIds, <String>['mer']);
+    });
+
+    testWidgets('fermer l’éditeur en l’abandonnant n’écrit rien et ne lève rien',
         (tester) async {
-      await ouvrir(tester);
-      tester.view.physicalSize = const Size(500, 2400);
-      await tester.pump();
-      await tester.pump();
-      expect(tester.widget<EditableText>(etiquette).controller.text, '');
+      final spy = await ouvrir(tester);
       await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
       expect(find.text('ACCUEIL'), findsOneWidget);
       expect(tester.takeException(), isNull);
+      expect(spy.writes, 0);
     });
 
     testWidgets('« Enregistrer » l’ajoute', (tester) async {
@@ -731,5 +743,139 @@ void main() {
       expect(spy.payloads.single.map((c) => c.tagIds),
           <List<String>>[<String>['mer'], <String>[]]);
     });
+  });
+
+  group('valeur commune appliquée à la carte ouverte', () {
+    final Finder etiquette = find.descendant(
+        of: find.byType(ZTagsFieldWidget), matching: find.byType(EditableText));
+
+    /// Ouvre la première de deux cartes, laisse [avant] y saisir, puis applique
+    /// `commun` aux deux par le champ commun [apply].
+    Future<_CommitSpy> appliquer(
+      WidgetTester tester,
+      ZFlashcard Function(ZFlashcard card, String valeur) apply, {
+      Future<void> Function()? avant,
+      Map<ZFlashcardEditorField, ZFlashcardFieldBuilder>? champs,
+    }) async {
+      _bigScreen(tester);
+      final spy = _CommitSpy();
+      await tester.pumpWidget(_harness(ZMultiFlashcardEditor(
+        fieldBuilders: champs,
+        initialCards: const <ZFlashcard>[
+          ZFlashcard(id: 'a', question: 'Q0', answer: 'R0'),
+          ZFlashcard(id: 'b', question: 'Q1', answer: 'R1'),
+        ],
+        commonFields: <ZMultiFlashcardCommonField>[
+          ZMultiFlashcardCommonField(
+            label: 'Commun',
+            spec: const ZFieldSpec(name: 'commun', type: EditionFieldType.text),
+            apply: (ZFlashcard card, Object? valeur) => apply(card, '$valeur'),
+          ),
+        ],
+        onCommit: spy.call,
+        labels: _labels(),
+      )));
+      await _focusCard(tester, 'Q0');
+      await avant?.call();
+      for (int i = 0; i < 2; i++) {
+        await tester.tap(find.byType(Checkbox).at(i));
+        await tester.pump();
+      }
+      await tester.enterText(
+          find.byKey(const ValueKey<String>('z-multi-editor-common-value')),
+          'commun');
+      await tester.tap(
+          find.byKey(const ValueKey<String>('z-multi-editor-apply-common')));
+      await tester.pumpAndSettle();
+      return spy;
+    }
+
+    ZFlashcard ajouterBalise(ZFlashcard card, String valeur) =>
+        card.copyWith(tagIds: <String>[...card.tagIds, valeur]);
+
+    testWidgets('une étiquette tapée s’y ajoute, elle ne la remplace pas',
+        (tester) async {
+      final spy = await appliquer(tester, ajouterBalise, avant: () async {
+        await tester.enterText(etiquette, 'mer');
+        await tester.pump();
+      });
+      expect(find.widgetWithText(ZTagsFieldWidget, 'commun'), findsOneWidget,
+          reason: 'le formulaire ouvert montre la valeur commune');
+      expect(tester.widget<EditableText>(etiquette).controller.text, 'mer');
+      await _commit(tester);
+      expect(spy.payloads.single.map((c) => c.tagIds), <List<String>>[
+        <String>['commun', 'mer'],
+        <String>['commun'],
+      ]);
+    });
+
+    testWidgets('la saisie suivante ne la réécrit pas : type et indice',
+        (tester) async {
+      final spy = await appliquer(
+        tester,
+        (ZFlashcard card, String valeur) =>
+            card.copyWith(type: ZFlashcardType.exercise, hint: valeur),
+      );
+      await tester.enterText(
+          find.byKey(const ValueKey<String>('z-card-question')), 'Q0 bis');
+      await tester.pump();
+      await _commit(tester);
+      final ZFlashcard carte = spy.payloads.single.first;
+      expect((carte.question, carte.type, carte.hint),
+          ('Q0 bis', ZFlashcardType.exercise, 'commun'));
+    });
+
+    testWidgets('un champ de texte fourni par l’application la montre aussi',
+        (tester) async {
+      final spy = await appliquer(
+        tester,
+        (ZFlashcard card, String valeur) => card.copyWith(hint: valeur),
+        champs: <ZFlashcardEditorField, ZFlashcardFieldBuilder>{
+          ZFlashcardEditorField.hint: (_, ZFlashcardFieldSlot slot) => TextField(
+              key: const ValueKey<String>('indice'),
+              controller: slot.controller),
+        },
+      );
+      expect(tester.takeException(), isNull);
+      final Finder indice = find.byKey(const ValueKey<String>('indice'));
+      expect(tester.widget<TextField>(indice).controller!.text, 'commun');
+      await tester.enterText(indice, 'commun, puis le mien');
+      await _commit(tester);
+      expect(spy.payloads.single.map((c) => c.hint),
+          <String>['commun, puis le mien', 'commun']);
+    });
+
+    for (final (String nom, ZFlashcard Function(ZFlashcard) poser)
+        in <(String, ZFlashcard Function(ZFlashcard))>[
+      (
+        'vrai/faux',
+        (ZFlashcard card) =>
+            card.copyWith(type: ZFlashcardType.trueOrFalse, isTrue: true),
+      ),
+      (
+        'choix',
+        (ZFlashcard card) => card.copyWith(
+              type: ZFlashcardType.multipleChoice,
+              choices: const <ZChoice>[
+                ZChoice(content: 'A', isCorrect: true),
+                ZChoice(content: 'B'),
+              ],
+            ),
+      ),
+    ]) {
+      testWidgets('le formulaire ouvert montre la réponse posée : $nom',
+          (tester) async {
+        await appliquer(tester, (ZFlashcard card, _) => poser(card));
+        final ZFlashcard attendue = poser(const ZFlashcard(question: ''));
+        final List<ZFieldWidgetContext> contextes = <ZFieldWidgetContext>[
+          for (final Widget w in tester.allWidgets)
+            if (w is ZTrueFalseFieldWidget)
+              w.ctx
+            else if (w is ZChoicesFieldWidget)
+              w.ctx,
+        ];
+        expect(contextes.single.value, attendue.isTrue ?? attendue.choices);
+      });
+    }
   });
 }

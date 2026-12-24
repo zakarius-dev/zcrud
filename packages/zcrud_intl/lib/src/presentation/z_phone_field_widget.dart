@@ -43,8 +43,9 @@
 ///
 /// **Invariant AD-2** : `TextEditingController`/`FocusNode` créés **1×**
 /// (`initState`), disposés, jamais recréés ; la **graine** d'amorçage du
-/// paquet est elle aussi créée 1× (sans quoi le paquet réinitialiserait le
-/// texte à chaque frappe — cf. `ZPhoneInputSeed`). Sync guardée hors focus.
+/// paquet n'est jamais recréée pendant la frappe (le paquet réinitialiserait
+/// le texte — cf. `ZPhoneInputSeed`). Sync guardée hors focus : une valeur
+/// externe apporte aussi son pays.
 ///
 /// ## Pays d'amorçage — chaîne de priorité
 ///
@@ -178,9 +179,9 @@ class _ZPhoneFieldWidgetState extends State<ZPhoneFieldWidget> {
   /// Focus du numéro — oracle de la sync guardée.
   late final FocusNode _numberFocus;
 
-  /// Graine d'amorçage du paquet — créée 1×, JAMAIS reconstruite (AD-2: la
-  /// reconstruire relancerait `initialiseWidget()` du paquet à chaque frappe).
-  late final ZPhoneInputSeed _seed;
+  /// Graine d'amorçage du paquet. JAMAIS reconstruite pendant la frappe (AD-2),
+  /// seulement quand une valeur externe change de pays.
+  late ZPhoneInputSeed _seed;
 
   /// `true` dès que l'amorçage (pays + graine + pré-remplissage) a eu lieu.
   /// Garantit qu'il n'a lieu **qu'une fois**, malgré les rappels répétés de
@@ -306,12 +307,17 @@ class _ZPhoneFieldWidgetState extends State<ZPhoneFieldWidget> {
     _reloadOnBlur = false;
     final stored = _storedOf(widget.ctx.value);
     _lastEmitted = stored;
+    final iso = _resolveInitialIso(stored);
+    if (iso != _iso) {
+      _iso = iso;
+      _seed = ZPhoneInputSeed.of(isoCode: iso);
+    }
     final national = ZPhoneCodec.nationalDigitsOf(stored, iso: _iso);
     if (_numberController.text != national) _numberController.text = national;
   }
 
   void _onFocusChanged() {
-    if (_reloadOnBlur && !_hasNumberFocus) _reload();
+    if (_reloadOnBlur && !_hasNumberFocus) setState(_reload);
   }
 
   @override
@@ -352,6 +358,11 @@ class _ZPhoneFieldWidgetState extends State<ZPhoneFieldWidget> {
       iso: change.isoCode ?? _iso,
     );
     if (next == _lastEmitted) return;
+    // Le même numéro, stocké avec des espaces : le paquet le réécrit de lui-même
+    // à l'ouverture, ce n'est pas une saisie.
+    if (next == ZPhoneCodec.toInternationalString(_lastEmitted, iso: _iso)) {
+      return;
+    }
     _lastEmitted = next;
     widget.ctx.onChanged(next);
   }
