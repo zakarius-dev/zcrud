@@ -78,6 +78,8 @@ class ZPdfListExporter implements ZListExporter {
       header: declared.header,
       repeatHeader: declared.repeatHeader,
       latexEnabled: declared.latexEnabled,
+      fontBytes: declared.fontBytes,
+      rightToLeft: declared.rightToLeft,
     );
   }
 

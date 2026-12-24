@@ -20,7 +20,9 @@ import 'dart:ui' show Rect;
 
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
+import '../domain/z_font_coverage.dart';
 import 'z_export_table.dart';
+import 'z_pdf_drawable_text.dart';
 import 'z_pdf_export_options.dart';
 
 /// Construit un document PDF tabulaire à partir de la [table] neutre et renvoie
@@ -37,12 +39,22 @@ import 'z_pdf_export_options.dart';
 /// **dernière** colonne soit rendue même avec de nombreuses colonnes ; le
 /// contenu (`col.format`) reste identique à celui de l'écran.
 ///
+/// **Police et caractères** : `options.fontBytes` fournit la police TrueType
+/// de tout le document (titre, en-tête riche, en-têtes de colonnes, cellules) ;
+/// absente ou illisible, c'est Helvetica, limitée au latin-1. Un caractère que
+/// la police ne sait pas dessiner ne fait jamais échouer l'export : l'espace
+/// fine insécable (U+202F, séparateur de milliers du français) devient une
+/// espace insécable (U+00A0), la typographie courante prend son équivalent
+/// (`’` devient `'`, `€` devient `EUR`), et tout autre caractère absent devient
+/// `?`.
+///
 /// Défensif (invariant AD-10) : [table] sans colonne → document valide
 /// d'**une page** (aucune grille dégénérée) ; [table] sans ligne → grille
 /// avec en-têtes seuls ; cellule `''` → cellule vide. Ne lève pas pour une
 /// table vide.
 Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
   final opts = options ?? const ZPdfExportOptions();
+  final fonts = _DocumentFonts(opts.fontBytes);
   final document = PdfDocument();
   try {
     if (opts.orientation == ZPdfOrientation.landscape) {
@@ -78,12 +90,9 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
         y += header.logoHeight + 4;
       }
       if (header.organizationLines.isNotEmpty) {
-        final orgFont = PdfStandardFont(
-          PdfFontFamily.helvetica,
-          10,
-          style: PdfFontStyle.bold,
-        );
-        final orgText = header.organizationLines.join('\n');
+        final orgFont = fonts.of(10, style: PdfFontStyle.bold);
+        final orgText =
+            fonts.drawable(orgFont, header.organizationLines.join('\n'));
         final orgSize = orgFont.measureString(orgText);
         page.graphics.drawString(
           orgText,
@@ -94,9 +103,9 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
         y += orgSize.height + 6;
       }
       if (title != null && title.isNotEmpty) {
-        final titleFont = PdfStandardFont(PdfFontFamily.helvetica, 16);
+        final titleFont = fonts.of(16);
         page.graphics.drawString(
-          title,
+          fonts.drawable(titleFont, title),
           titleFont,
           bounds: Rect.fromLTWH(0, y, size.width, 22),
           format: PdfStringFormat(alignment: PdfTextAlignment.center),
@@ -105,14 +114,11 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
       }
       final subtitle = header.subtitle;
       if (subtitle != null && subtitle.isNotEmpty) {
-        final subtitleFont = PdfStandardFont(
-          PdfFontFamily.helvetica,
-          10,
-          style: PdfFontStyle.italic,
-        );
-        final subtitleSize = subtitleFont.measureString(subtitle);
+        final subtitleFont = fonts.of(10, style: PdfFontStyle.italic);
+        final subtitleText = fonts.drawable(subtitleFont, subtitle);
+        final subtitleSize = subtitleFont.measureString(subtitleText);
         page.graphics.drawString(
-          subtitle,
+          subtitleText,
           subtitleFont,
           bounds: Rect.fromLTWH(0, y, size.width, subtitleSize.height),
           format: PdfStringFormat(alignment: PdfTextAlignment.center),
@@ -123,9 +129,9 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
     } else if (title != null && title.isNotEmpty) {
       // Rendu historique, INCHANGÉ bit pour bit : titre seul, aligné par
       // défaut, décalage fixe de 28.
-      final titleFont = PdfStandardFont(PdfFontFamily.helvetica, 16);
+      final titleFont = fonts.of(16);
       page.graphics.drawString(
-        title,
+        fonts.drawable(titleFont, title),
         titleFont,
         bounds: Rect.fromLTWH(0, 0, size.width, 22),
       );
@@ -134,6 +140,7 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
 
     // Sans colonne : une page (+ titre éventuel) suffit (PDF valide).
     if (table.headers.isNotEmpty) {
+      final gridFont = fonts.of(8);
       final grid = PdfGrid();
       grid.columns.add(count: table.headers.length);
       // En-tête répété sur chaque page auto-paginée.
@@ -142,14 +149,15 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
       // Ligne d'en-tête.
       final header = grid.headers.add(1)[0];
       for (var c = 0; c < table.headers.length; c++) {
-        header.cells[c].value = table.headers[c];
+        header.cells[c].value =
+            fonts.drawable(gridFont, table.headers[c]);
       }
 
       // Lignes de données.
       for (final rowValues in table.rows) {
         final row = grid.rows.add();
         for (var c = 0; c < rowValues.length; c++) {
-          row.cells[c].value = rowValues[c];
+          row.cells[c].value = fonts.drawable(gridFont, rowValues[c]);
         }
       }
 
@@ -160,7 +168,7 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
       // à sa largeur naturelle) — AUCUNE colonne n'est rognée ni écrasée, la
       // dernière colonne (en-tête ET valeur) est toujours rendue. Le paysage
       // (option) élargit la page et réduit le nombre de bandes.
-      grid.style.font = PdfStandardFont(PdfFontFamily.helvetica, 8);
+      grid.style.font = gridFont;
       grid.style.allowHorizontalOverflow = true;
 
       grid.draw(
@@ -172,5 +180,55 @@ Uint8List buildPdfBytes(ZExportTable table, {ZPdfExportOptions? options}) {
     return Uint8List.fromList(document.saveSync());
   } finally {
     document.dispose();
+  }
+}
+
+/// Polices du document : la TrueType fournie par l'hôte, sinon Helvetica.
+///
+/// Les deux familles échouent différemment sur un caractère absent, d'où deux
+/// règles de mise en conformité ([drawable]) : une police standard **lève**,
+/// une TrueType dessine une case vide sans rien signaler — sa couverture se
+/// lit alors dans sa table `cmap`.
+class _DocumentFonts {
+  _DocumentFonts(Uint8List? bytes)
+      : _bytes = bytes == null || bytes.isEmpty ? null : bytes;
+
+  final Uint8List? _bytes;
+  late final ZFontCoverage? _coverage =
+      _bytes == null ? null : ZFontCoverage.parse(_bytes);
+
+  /// Police de taille [size]. Des octets illisibles retombent sur Helvetica :
+  /// le document reste produit.
+  PdfFont of(double size, {PdfFontStyle style = PdfFontStyle.regular}) {
+    final bytes = _bytes;
+    if (bytes != null) {
+      try {
+        return PdfTrueTypeFont(bytes, size, style: style);
+      } on Object {
+        // Repli ci-dessous.
+      }
+    }
+    return PdfStandardFont(PdfFontFamily.helvetica, size, style: style);
+  }
+
+  /// [text] tel que [font] sait le dessiner.
+  String drawable(PdfFont font, String text) {
+    if (font is PdfStandardFont) return zDrawableWithStandardFont(font, text);
+    final coverage = _coverage;
+    // Couverture illisible : la police de l'hôte garde le bénéfice du doute.
+    if (coverage == null || coverage.coversAll(text)) return text;
+    final sb = StringBuffer();
+    for (final rune in text.runes) {
+      if (ZFontCoverage.isLayoutCodePoint(rune) || coverage.covers(rune)) {
+        sb.writeCharCode(rune);
+      } else if (rune == 0x202F || rune == 0x2007 || rune == 0xA0) {
+        // Blanc insécable absent de la police : l'insécable ordinaire s'il y
+        // est, sinon une espace.
+        sb.writeCharCode(coverage.covers(0xA0) ? 0xA0 : 0x20);
+      } else {
+        sb.write('?');
+      }
+    }
+    return sb.toString();
   }
 }

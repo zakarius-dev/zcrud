@@ -41,6 +41,7 @@ import '../domain/z_pdf_font_provider.dart';
 import 'z_answer_visibility.dart';
 import 'z_exported_file.dart';
 import 'z_flashcard_pdf_input.dart';
+import 'z_pdf_drawable_text.dart';
 import 'z_pdf_export_options.dart';
 
 /// Gabarit PDF flashcards **PUR** (bytes in → bytes out).
@@ -782,29 +783,10 @@ class _Flow {
     return font.measureString(text).width;
   }
 
-  /// Remplace les caractères non portés par [font] (WinAnsi) par `?` afin que
-  /// `measureString`/`drawString` ne lèvent JAMAIS (AD-10). Chemin rapide : si la
-  /// chaîne entière se mesure, elle est renvoyée telle quelle (aucun coût).
-  static String _sanitize(PdfFont font, String text) {
-    if (text.isEmpty) return text;
-    try {
-      font.measureString(text);
-      return text; // Tous les glyphes sont supportés.
-    } catch (_) {
-      // Chemin lent (rare) : filtre glyphe par glyphe.
-      final sb = StringBuffer();
-      for (final rune in text.runes) {
-        final ch = String.fromCharCode(rune);
-        try {
-          font.measureString(ch);
-          sb.write(ch);
-        } catch (_) {
-          sb.write('?');
-        }
-      }
-      return sb.toString();
-    }
-  }
+  /// Texte que [font] sait dessiner sans lever (AD-10) — règle partagée par
+  /// les gabarits du paquet.
+  static String _sanitize(PdfFont font, String text) =>
+      zDrawableWithStandardFont(font, text);
 
   static final PdfColor _badgeBg = PdfColor(232, 236, 245);
   static final PdfColor _badgeBorder = PdfColor(170, 178, 196);
