@@ -53,4 +53,4 @@ dev_dependencies:
   # `flutter test` (bâti au-dessus de `package:test`).
   flutter_test:
     sdk: flutter
-  test: ^1.31.1
+  test: ^1.32.0

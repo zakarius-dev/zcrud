@@ -13,7 +13,11 @@ name: zcrud_workspace
 publish_to: none
 
 environment:
-  sdk: ^3.12.2
+  # Plancher de DÉVELOPPEMENT, propre à la racine (jamais consommée par un hôte) :
+  # `test ^1.32.0` exige `test_api` 0.7.14, que seul le `flutter_test` de
+  # Flutter 3.50 épingle. Les paquets livrés gardent `^3.13.0`.
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 # Bloc workspace natif de pub (Dart >= 3.5) : chaque membre déclare
 # `resolution: workspace` dans son propre pubspec.yaml.
@@ -227,7 +231,7 @@ dev_dependencies:
   # `interface class`) : une entité `ZExtensible` non sondée traversait le gate.
   # Dépendance de SCRIPT (root, dev-only) — AD-1 intact : aucun package `zcrud_*`
   # ne gagne `analyzer` (il reste confiné à `zcrud_generator`, seul autorisé).
-  analyzer: ^13.3.0
+  analyzer: ^14.8.0
 
 # Configuration melos (melos >= 6 / pub workspaces la lit depuis le root
 # pubspec.yaml). ⚠️ CE BLOC EST LA SOURCE DE VÉRITÉ DES SCRIPTS melos : le
