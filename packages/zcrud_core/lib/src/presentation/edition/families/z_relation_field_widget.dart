@@ -291,6 +291,8 @@ class _ZRelationFieldWidgetState extends State<ZRelationFieldWidget> {
       // typiquement longs — le champ est donc au moins aussi exposé que le
       // `select`.
       isExpanded: true,
+      // Dense, le bouton borne la valeur à 24 dp : un sous-titre déborderait.
+      isDense: !choices.any((c) => c.subtitle?.isNotEmpty ?? false),
       initialValue: current,
       // Label enrichi (astérisque requis) + helper + leading.
       decoration: InputDecoration(

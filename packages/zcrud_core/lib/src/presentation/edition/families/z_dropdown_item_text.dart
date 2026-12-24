@@ -3,6 +3,8 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../theme/z_foreground_override.dart';
+
 /// Rend [child] avec la couleur du menu **actif** quand le champ est en lecture
 /// seule ([readOnly]) ; le rend tel quel sinon.
 ///
@@ -13,9 +15,7 @@ Widget zDropdownItemText(
   required bool readOnly,
   required Widget child,
 }) {
-  if (!readOnly) return child;
-  return DefaultTextStyle.merge(
-    style: TextStyle(color: Theme.of(context).textTheme.titleMedium?.color),
-    child: child,
-  );
+  final Color? color = Theme.of(context).textTheme.titleMedium?.color;
+  if (!readOnly || color == null) return child;
+  return ZForegroundOverride(color: color, child: child);
 }

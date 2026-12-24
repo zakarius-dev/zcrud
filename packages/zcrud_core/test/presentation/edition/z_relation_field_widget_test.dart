@@ -435,4 +435,78 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('Menu déroulant : option à sous-titre', () {
+    for (final bool readOnly in <bool>[false, true]) {
+      testWidgets(
+          'la valeur et son sous-titre tiennent dans le champ '
+          '(${readOnly ? 'lecture seule' : 'modifiable'})', (tester) async {
+        final controller = ZFormController(
+          initialValues: <String, Object?>{'rel': 'a'},
+        );
+        addTearDown(controller.dispose);
+        await tester.pumpWidget(MaterialApp(
+          home: Scaffold(
+            body: ZcrudScope(
+              readOnlyFieldsAsCards: false,
+              child: ZFieldWidget(
+                controller: controller,
+                field: ZFieldSpec(
+                  name: 'rel',
+                  type: EditionFieldType.relation,
+                  readOnly: readOnly,
+                  choices: const <ZFieldChoice>[
+                    ZFieldChoice(value: 'a', label: 'Alpha', subtitle: 'Détail'),
+                    ZFieldChoice(value: 'b', label: 'Beta'),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ));
+        await tester.pumpAndSettle();
+
+        // Un débordement lève pendant la mise en page.
+        expect(tester.takeException(), isNull);
+        final Rect champ =
+            tester.getRect(find.byType(DropdownButtonFormField<Object?>));
+        final Rect sousTitre = tester.getRect(find.text('Détail'));
+        expect(sousTitre.top, greaterThanOrEqualTo(champ.top));
+        expect(sousTitre.bottom, lessThanOrEqualTo(champ.bottom));
+      });
+    }
+
+    testWidgets('sans sous-titre, le champ garde sa hauteur', (tester) async {
+      Future<double> hauteur(ZFieldChoice option) async {
+        await tester.pumpWidget(const SizedBox());
+        final controller = ZFormController(
+          initialValues: <String, Object?>{'rel': 'a'},
+        );
+        addTearDown(controller.dispose);
+        await tester.pumpWidget(_mount(
+          controller: controller,
+          fields: <ZFieldSpec>[
+            ZFieldSpec(
+              name: 'rel',
+              type: EditionFieldType.relation,
+              choices: <ZFieldChoice>[option],
+            ),
+          ],
+        ));
+        await tester.pumpAndSettle();
+        return tester
+            .getSize(find.byType(DropdownButtonFormField<Object?>))
+            .height;
+      }
+
+      final double simple =
+          await hauteur(const ZFieldChoice(value: 'a', label: 'Alpha'));
+      final double vide = await hauteur(
+          const ZFieldChoice(value: 'a', label: 'Alpha', subtitle: ''));
+      final double avecSousTitre = await hauteur(
+          const ZFieldChoice(value: 'a', label: 'Alpha', subtitle: 'Détail'));
+      expect(vide, simple);
+      expect(avecSousTitre, greaterThan(simple));
+    });
+  });
 }

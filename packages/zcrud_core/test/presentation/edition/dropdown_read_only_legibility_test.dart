@@ -117,6 +117,24 @@ void main() {
         });
       }
 
+      for (final EditionFieldType type in <EditionFieldType>[
+        EditionFieldType.relation,
+        EditionFieldType.select,
+      ]) {
+        testWidgets('${type.name} en lecture seule : le sous-titre d’une option '
+            'garde sa couleur', (WidgetTester tester) async {
+          const List<ZFieldChoice> choix = <ZFieldChoice>[
+            ZFieldChoice(value: 'a', label: 'Alpha', subtitle: 'Détail'),
+            ZFieldChoice(value: 'b', label: 'Beta'),
+          ];
+          await _monter(tester, theme.value, type: type, choix: choix);
+          final Color sousTitre = _couleur(tester, 'Détail');
+          await _monter(tester, theme.value,
+              type: type, choix: choix, readOnly: true);
+          expect(_couleur(tester, 'Détail'), sousTitre);
+        });
+      }
+
       testWidgets('relation sans aucun choix : l’aide se lit encore',
           (WidgetTester tester) async {
         await _monter(tester, theme.value);
