@@ -35,7 +35,7 @@ topics:
   - ui
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 dependencies:
   zcrud_core: ^3.63.0

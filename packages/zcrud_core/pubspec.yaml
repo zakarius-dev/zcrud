@@ -22,7 +22,7 @@ topics:
   - state-management
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
   # `flutter` (contrainte de version) volontairement OMIS : la contrainte Dart
   # `sdk` ci-dessus suffit à borner la toolchain ; le SDK Flutter est tiré via
   # `dependencies.flutter: {sdk: flutter}`. L'ajouter ici n'apporterait aucune
@@ -45,7 +45,7 @@ dependencies:
   # N'EST PAS un gestionnaire d'état ni une dép lourde (Firebase/Syncfusion/Quill/
   # Maps) ; n'est PAS `zcrud_*` → n'ajoute AUCUNE arête (`CORE OUT=0` préservé,
   # `graph_proof.py` ne compte que les arêtes `zcrud_*`).
-  form_builder_validators: ^11.0.0
+  form_builder_validators: ^11.3.0
 
 dev_dependencies:
   # `flutter_test` : les tests `presentation/` (widgets) tournent sous `flutter
@@ -53,4 +53,4 @@ dev_dependencies:
   # `flutter test` (bâti au-dessus de `package:test`).
   flutter_test:
     sdk: flutter
-  test: ^1.25.0
+  test: ^1.31.1

@@ -34,7 +34,7 @@ topics:
   - a11y
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : UNIQUEMENT zcrud_core
 # (arête SORTANTE, entrante au cœur). `flutter` (SDK) n'est PAS un `zcrud_*` →

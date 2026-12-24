@@ -37,7 +37,7 @@ topics:
   - forms
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Runtime : SDK Flutter + le cœur + le SDK du manager. `get`/`get_it` NE sont PAS
 # des `zcrud_*` → aucune arête comptée par graph_proof.py (CORE OUT=0 préservé).
@@ -66,8 +66,8 @@ dependencies:
   zcrud_geo: ^3.63.0
   flutter:
     sdk: flutter
-  get: ^4.7.2
-  get_it: ^9.0.0
+  get: ^4.7.3
+  get_it: ^9.3.0
   # E2-6 (FR-11/AD-3) : `reflectable` — adaptateur `ReflectableCodec` DODLP, au
   # chemin allowlisté du gate. Ajouté à `zcrud_get` UNIQUEMENT (jamais au cœur).
   # N'est PAS un `zcrud_*` → aucune arête comptée par graph_proof (CORE OUT=0

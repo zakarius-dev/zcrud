@@ -79,7 +79,7 @@ const String _ownerPackage = 'zcrud_export_ui';
 const List<_Confined> _confined = <_Confined>[
   (
     pkg: 'printing',
-    constraint: '^5.15.0',
+    constraint: '^6.0.0',
     allowedDeclarers: <String>['zcrud_export_ui'],
     owningFiles: <String>[
       'lib/src/data/z_pdf_share_service.dart',

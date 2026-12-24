@@ -32,7 +32,7 @@ topics:
   - form
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : UNIQUEMENT zcrud_core.
 # ⛔ AUCUN autre `zcrud_*` (surtout PAS `zcrud_markdown`). Les deux tierces
@@ -45,9 +45,10 @@ dependencies:
   # Rendu HTML natif en lecture (AD-10 défensif — corrompu ⇒ rendu vide).
   flutter_html: ^3.0.0
   # `flutter_html` 3.0.0 accepte `html ^0.15.5` mais appelle une fonction que
-  # `html` 0.15.7 a retirée : il ne compile plus contre elle. La borne tient la
-  # résolution sous 0.15.7 tant que `flutter_html` n'a pas suivi.
-  html: '>=0.15.5 <0.15.7'
+  # `html` 0.15.7 a retirée : il ne compile plus contre elle, ni contre 0.15.8.
+  # La borne tient la résolution sous 0.15.7 tant que `flutter_html` n'a pas
+  # suivi.
+  html: '>=0.15.6 <0.15.7'
   flutter:
     sdk: flutter
 

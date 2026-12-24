@@ -82,13 +82,11 @@ class ZPhoneInputChange {
 
 /// Valeur d'amorçage **opaque et STABLE** du champ de rendu.
 ///
-/// **Pourquoi une graine et pas des paramètres**: le paquet compare
-/// `oldWidget.initialValue?.hash != widget.initialValue?.hash`, où `hash` est un
-/// **entier aléatoire tiré à la construction**. Reconstruire un `PhoneNumber` à
-/// chaque `build` rendrait donc cette comparaison **toujours vraie** et
-/// relancerait `initialiseWidget()` — qui **réécrit le contrôleur de texte** — à
-/// chaque frappe (perte de curseur, objectif produit n°1 / AD-2). La graine est
-/// donc créée **une seule fois** (`initState`) et repassée à l'identique.
+/// **Pourquoi une graine et pas des paramètres**: quand la valeur d'amorçage
+/// change, le paquet relance `initialiseWidget()`, qui **réécrit le contrôleur
+/// de texte**. Une valeur recalculée à chaque `build` pourrait donc écraser la
+/// saisie en cours (perte de curseur, invariant AD-2). La graine est créée **une
+/// seule fois** (`initState`) et repassée à l'identique.
 @immutable
 class ZPhoneInputSeed {
   const ZPhoneInputSeed._(this._value);

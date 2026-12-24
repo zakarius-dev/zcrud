@@ -33,7 +33,7 @@ topics:
   - form
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : UNIQUEMENT zcrud_core.
 # `awesome_select` (fork MIT vendorisé) est un TIERS PRIVÉ (non-`zcrud_*`) :

@@ -17,7 +17,7 @@ topics:
   - serialization
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique — E1-2).
 # Siblings du workspace résolus par contrainte de version (pas de path:).
@@ -30,4 +30,4 @@ dependencies:
 # PURE `package:zcrud_core/edition.dart` (aucune fuite du SDK Flutter tiré par
 # la couche presentation du cœur) ⇒ ces tests tournent sous `dart test`.
 dev_dependencies:
-  test: ^1.25.0
+  test: ^1.31.1

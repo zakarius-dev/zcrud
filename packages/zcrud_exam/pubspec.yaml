@@ -31,7 +31,7 @@ topics:
   - crud
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1/AD-17, graphe ACYCLIQUE, CORE OUT=0).
 #
@@ -62,5 +62,5 @@ dependencies:
 # tournent sous `dart test`.
 dev_dependencies:
   zcrud_generator: ^3.63.0
-  build_runner: ^2.5.0
-  test: ^1.25.0
+  build_runner: ^2.16.1
+  test: ^1.31.1
