@@ -385,7 +385,7 @@ Minimums des plateformes : Android `minSdk` 24 (Firebase, Google Maps), iOS 15 e
 - **Saisie affichée, pas encore écrite.** Certains champs montrent un texte que le formulaire n'a pas encore : étiquette tapée sans « Ajouter », coordonnée à moitié remplie, nombre inachevé, HTML tapé depuis moins de 400 ms, Markdown à écriture différée.
   - **Fermer** : votre confirmation d'abandon se déclenche aussi pour elles. Elles partaient sans question.
   - **Enregistrer, changer d'étape, replier une section** : elles sont écrites d'abord. Une étiquette tapée sans « Ajouter » est donc **ajoutée**.
-  - **Ce qui ne peut pas s'écrire** (nombre illisible comme « 1.2.3 », latitude sans longitude, cercle sans rayon) **arrête l'enregistrement et « Suivant »**, avec un message sous le champ : « Nombre invalide », « Coordonnée incomplète ou invalide. ». Il partait vide, sans rien dire, et « Suivant » l'effaçait. Corriger ou effacer le texte libère le formulaire. Une section ne se replie pas dessus. « Précédent » reste libre et l'abandonne.
+  - **Ce qui ne peut pas s'écrire** (nombre illisible comme « 1.2.3 », latitude sans longitude, cercle sans rayon) **arrête l'enregistrement et « Suivant »**, avec un message sous le champ : « Nombre invalide », « Coordonnée incomplète ou invalide. ». Il partait vide, sans rien dire, et « Suivant » l'effaçait. Corriger ou effacer le texte libère le formulaire. Ce refus montre aussi les autres erreurs du formulaire ou de l'étape, même dans un champ jamais touché. Une section ne se replie pas dessus. « Précédent » reste libre et l'abandonne.
 - **Un champ garde ce qui y est tapé** (texte, curseur, focus) quand une section ou une étape paraît ou disparaît avant lui, quand la colonne devient une grille, quand le pas-à-pas change de présentation. Il était recréé, et la saisie pas encore écrite se perdait.
 - **Assistant à étapes conditionnelles** : une étape qui paraît ou disparaît **avant** l'étape courante laisse l'utilisateur où il est. Il se retrouvait sur l'étape voisine.
 - **Condition sur la valeur enregistrée** (`ZValueSource.persisted`) : elle est jugée partout comme à l'écran. L'enregistrement et les étapes la lisaient vide. Un champ qu'elle affiche est donc validé à l'enregistrement et sa valeur part ; un champ qu'elle masque ne bloque plus. Aucun des quatre dépôts n'emploie cette source aujourd'hui.
@@ -661,11 +661,11 @@ Avant d'injecter le formateur de nombres : une colonne `number`, `integer` ou `f
 
 ## Vérification
 
-Rejouée le 2026-12-24 après la montée de version, sous Flutter 3.50.4 :
+Rejouée le 2026-12-24 sur le code publié, sous Flutter 3.50.4 :
 
 - `melos run generate` : RC=0, aucun fichier généré modifié.
 - `melos run analyze` : RC=0 sur tout le dépôt, sans erreur ni avertissement.
-- `flutter test --no-pub` depuis le dossier de chaque paquet : 41 verts, 16 001 tests, aucun sauté. `example` : 197.
+- `flutter test --no-pub` depuis le dossier de chaque paquet : 41 verts, 16 063 tests, aucun sauté. `example` : 197.
 - `zcrud_generator`, par `dart test` : 214 verts. Les guides précédents le donnaient rouge : c'était l'effet de `flutter test`.
 - `melos run verify` : RC=0. `scripts/ci/prove_gates.dart`, qui vérifie que chaque gate refuse une violation : 69 sur 69.
 
