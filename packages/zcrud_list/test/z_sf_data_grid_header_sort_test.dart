@@ -481,6 +481,10 @@ void main() {
           isHeader: true,
           isButton: true,
           hasTapAction: true,
+          // Atteignable au clavier : un seul nœud porte le rôle, le tap et le
+          // focus.
+          isFocusable: true,
+          hasFocusAction: true,
         ),
       );
       expect(
@@ -492,6 +496,10 @@ void main() {
           isHeader: true,
           isButton: true,
           hasTapAction: true,
+          // Atteignable au clavier : un seul nœud porte le rôle, le tap et le
+          // focus.
+          isFocusable: true,
+          hasFocusAction: true,
         ),
       );
       // Colonne non triable : un en-tête, pas un bouton, sans état de tri.

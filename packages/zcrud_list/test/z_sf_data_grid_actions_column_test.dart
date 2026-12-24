@@ -958,8 +958,8 @@ void main() {
   // ──────────────────────────────── 9. TRI ─────────────────────────────────
   group('tri', () {
     // Une colonne Syncfusion est triable par défaut : sans réglage explicite,
-    // la colonne de gestes le deviendrait dès que la grille offrira le tri au
-    // clic d'en-tête.
+    // la colonne de gestes offrirait le geste de tri dès que l'interaction
+    // porte `onSortChanged`.
     testWidgets('la colonne de gestes n\'est pas triable ; les colonnes de '
         'données le restent', (tester) async {
       final log = <String>[];

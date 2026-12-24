@@ -84,10 +84,10 @@ const ZListRenderer richRenderer = ZSfDataGridRenderer(
   synchronisée depuis `ZListInteraction.selectedIds` et remontée via
   `onSelectionChanged`, toujours par l'identifiant stable de la ligne, jamais
   par sa position affichée.
-- **Réglages additifs à défaut inchangé** — hormis la largeur de colonnes
-  (ci-dessous), chaque paramètre a un défaut qui reproduit exactement le rendu
-  d'origine : l'arbre de widgets d'un hôte qui n'active rien est strictement
-  identique.
+- **Réglages additifs** — chaque paramètre est facultatif, et son défaut laisse
+  à la grille son rendu ordinaire. Les comportements qui, eux, s'appliquent
+  **sans rien demander** sont listés au complet dans
+  [Cas limites et invariants](#cas-limites).
 
 ### Largeur de colonnes responsive {#largeur-responsive}
 
@@ -226,20 +226,38 @@ renderer.build(
   clés demandées (`ZSort`, dans l'ordre de priorité), chacune portant la
   `ZListColumn.sortKey` de sa colonne — son `sortField` quand la colonne
   affiche un libellé et qu'une autre cellule porte la valeur à ordonner.
-- Le geste est celui de Syncfusion : premier clic croissant, deuxième
-  décroissant, troisième retour à aucun tri (liste vide : l'appelant rend
-  alors son ordre par défaut). Sur mobile chaque clic ajoute une clé ; sur
-  bureau un clic remplace le tri et Ctrl (Cmd sur macOS) ajoute une clé. Les
-  rangs s'affichent dès deux clés.
+- La demande part du tri **reçu** : premier clic croissant, deuxième
+  décroissant, troisième retrait de la clé (liste vide si c'était la seule :
+  l'appelant rend alors son ordre par défaut). Inverser le sens d'une clé ne
+  change pas son rang. Les rangs s'affichent dès deux clés.
+- Sur mobile, chaque clic **ajoute** une clé. Sur bureau **et sur le web**, un
+  clic **remplace** les clés affichées ; Ctrl (Cmd sur macOS) en ajoute une.
+  Sur le web d'un téléphone, sans clavier, le tri à plusieurs clés n'est donc
+  pas accessible.
+- Une clé de `sorts` qui ne désigne aucune colonne affichée n'est pas indiquée,
+  et reste à son rang dans toute demande : l'usager ne la voit pas, son geste ne
+  porte pas sur elle. Pour qu'il puisse la retirer, affichez sa colonne ou
+  retirez-la vous-même dans `onSortChanged`.
+- Des colonnes de même `sortKey` (une date et son heure, par exemple) partagent
+  leur clé : elles s'allument ensemble, au même rang, et chacune la commande.
+- `sorts` décrit le tri **demandé**, pas l'ordre par défaut du listing : une
+  liste qui s'ouvre sur son ordre par défaut ne montre **aucune flèche**, même
+  si cet ordre est celui d'une colonne affichée.
 - L'ordre peint est **toujours** celui de `request.rows`, et l'indicateur
   celui de `sorts` : un appelant qui ignore la demande laisse la grille
   inchangée. Avec un pager, un nouveau tri reçu ramène à la première page.
 - Une colonne `ZListColumn.sortable == false` (une valeur liste, par défaut),
   la colonne de numéro d'ordre et la colonne d'actions n'offrent jamais le
-  geste.
+  geste. Si l'appelant trie une colonne non triable, elle montre sa flèche et
+  annonce son sens.
 - L'en-tête triable s'annonce comme un bouton d'en-tête, avec son état de tri
   en valeur (`list.sort.none`, `list.sort.ascending`, `list.sort.descending`)
   et l'indice `list.sort.hint`. Sa hauteur est portée à 48 dp au moins.
+- Il s'atteint au clavier : Tab passe par les en-têtes et les actions de ligne
+  avant la grille elle-même ; Entrée et Espace valent un clic, et un contour de
+  la couleur primaire du thème montre le focus.
+- Une grille qui se monte avec un tri demandé ne prend pas le focus : un champ
+  de recherche au-dessus d'elle le garde pendant que la liste se recharge.
 
 Sans rappel, aucun en-tête n'est actionnable et `sorts` est ignoré : la grille
 garde son comportement propre (un tri local posé par programme sur la source
@@ -253,6 +271,11 @@ largeur est dérivée des actions affichées (48 dp par bouton, plus 16 dp) et
 elle est figée en fin de grille tant qu'elle tient dans la moitié de la
 largeur disponible (`freezeActionsColumn`).
 
+Une largeur déclarée dans `columnSizing` pour cette colonne **prime** sur la
+dérivation, et fausse le figeage si elle est trop grande : une largeur fixe
+posée autrefois pour que les boutons soient visibles (340 dp, par exemple) est
+à **retirer**.
+
 Quand l'interaction fournit un **déclencheur** (`actionsTrigger`, un bouton
 « plus d'actions » qui ouvre un menu, par exemple) :
 
@@ -265,7 +288,19 @@ Quand l'interaction fournit un **déclencheur** (`actionsTrigger`, un bouton
   qu'ils n'y tiennent plus (largeur imposée, redimensionnement, actions
   sans icône) : une cellule d'actions ne déborde jamais.
 
-Sans déclencheur, les actions restent des boutons, comme avant. Une action
+Seule la présentation affichée répond, au toucher comme au clavier. Le
+**glissement** (`swipeToRevealActions`) ne suit pas ce repli : il révèle
+toujours les boutons de la ligne, sur 56 dp chacun — sept actions demandent
+404 dp, plus qu'un téléphone. Bornez-le par `swipeMaxOffset`, ou laissez-le
+désactivé quand les actions sont repliées.
+
+Les actions de toutes les lignes sont résolues une fois par jeu de données,
+pour dimensionner la colonne — et pas du tout quand elles sont repliées (hors
+glissement à offset dérivé, qui a besoin de leur nombre). Une
+simple reconstruction (une case cochée) ne relit que les lignes à l'écran ; des
+droits qui changent redimensionnent la colonne à l'image suivante.
+
+Sans déclencheur, les actions restent des boutons. Une action
 inerte annonce son motif (`ZResolvedRowAction.disabledReasonKey`) aux lecteurs
 d'écran.
 
@@ -274,9 +309,10 @@ d'écran.
 `ZListInteraction.tintFor` rend la `ZRowTint` de chaque ligne. Sa couleur est
 la couleur de **ligne** native de la grille : une couleur de cellule déclarée
 la recouvre, et la couleur de sélection la remplace sur une ligne
-sélectionnée. Son `semanticLabel` est annoncé sur la première cellule de la
-ligne. La teinte suit l'état de l'application même quand les données ne
-changent pas : les lignes dont la teinte résolue a changé sont repeintes.
+sélectionnée. Son `semanticLabel` est annoncé sur la première cellule **à
+l'écran**, quel que soit le défilement horizontal. La teinte suit l'état de
+l'application même quand les données ne changent pas : `tintFor` est relue pour
+les lignes à l'écran à chaque reconstruction de la grille.
 
 ## API principale {#api-principale}
 
@@ -353,12 +389,31 @@ applicative ou backend) : il connaît alors son index et déclare
 
 ## Cas limites et invariants {#cas-limites}
 
-- **Deux défauts** du renderer changent le rendu d'un hôte qui ne les passe
-  pas : `columnWidthMode` (`fill` en deçà du seuil, `auto` au-delà ;
-  échappatoire `columnWidthMode: ColumnWidthMode.fill`) et
-  `freezeActionsColumn` (colonne d'actions figée ; échappatoire
-  `freezeActionsColumn: false`). Le tri d'en-tête, le déclencheur et la teinte
-  ne s'allument que si l'interaction les porte.
+- **Ce qui s'applique sans être demandé** :
+  - la largeur des colonnes suit leur nombre — `columnWidthMode` : `fill` en
+    deçà du seuil, `auto` au-delà (échappatoire :
+    `columnWidthMode: ColumnWidthMode.fill`) ;
+  - la largeur de la colonne d'actions est **dérivée** de ses actions
+    (échappatoire : une largeur dans `columnSizing`) ;
+  - la colonne d'actions est **figée** en fin de grille (échappatoire :
+    `freezeActionsColumn: false`) ;
+  - une cellule est peinte, triée localement et copiée selon
+    `ZListColumn.formatRow` : un format monétaire ou « avec la ligne » déjà
+    déclaré sur une colonne s'affiche ;
+  - Tab passe par les actions de ligne avant la grille.
+
+  Le tri d'en-tête, le déclencheur et la teinte ne s'allument que si
+  l'interaction les porte — ce que [`zcrud_screen`](../zcrud_screen/README.md)
+  fait pour vous.
+- **Un format qui dépend d'un état extérieur à la ligne** (devise ou unité
+  choisie à l'écran) garde son ancien texte tant que la requête ne change pas :
+  le texte des cellules est calculé à la réception de la requête. Portez cet
+  état dans les cellules de la ligne.
+- **Un rappel de l'appelant qui lève** sur une ligne (`formatWithRow`,
+  `actionsFor`, `tintFor`) ne fait tomber ni la grille ni les autres lignes : la
+  cellule prend son format simple, la ligne n'a aucune action ou aucune teinte,
+  et l'erreur est signalée par `FlutterError.reportError`, une fois par rappel
+  (et par colonne) pour un même jeu de données.
 - `ColumnWidthMode` — le seul type Syncfusion présent dans la signature
   publique (`columnWidthMode`, `ZSfColumnSizing.widthMode`,
   `responsiveColumnWidthMode`) — est **ré-exporté par le barrel** : tout ce
