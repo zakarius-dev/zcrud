@@ -51,9 +51,9 @@ dependencies:
   flutter:
     sdk: flutter
   image_picker: ^1.2.4
-  # 12 et suivantes : `win32` 6, que `super_drag_and_drop` 0.9.1 (zcrud_dnd)
-  # refuse par `device_info_plus`. Seule sa prérelease 0.10 lève le blocage.
-  file_picker: ^11.0.3
+  # Le web rend une adresse `blob:` à la place d'un chemin (cf.
+  # `ZPluginFilePickSeam`).
+  file_picker: ^13.6.3
   image_cropper: ^14.1.0
   video_thumbnail: ^0.5.6
   open_file: ^4.0.0
