@@ -217,6 +217,10 @@ class ZEditionChrome {
 
   /// Callback d'enregistrement. `null` **et** [submitController] `null` ⇒
   /// aucune action d'enregistrement dans l'arbre.
+  ///
+  /// Quand [formController] est fourni, ses saisies en attente (affichées et pas
+  /// encore écrites) sont écrites juste avant l'appel : les valeurs lues ici
+  /// sont celles de l'écran.
   final VoidCallback? onSubmit;
 
   /// Callback d'abandon. `null` ⇒ repli `Navigator.maybePop` (voie qui honore
@@ -227,7 +231,8 @@ class ZEditionChrome {
   /// `ZEditionSubmitController<MonEntité>` s'y range sans conversion.
   final ZEditionSubmitController<Object?>? submitController;
 
-  /// Contrôleur de formulaire dont l'état *dirty* arme `ZDiscardGuard`.
+  /// Contrôleur de formulaire dont les modifications et les saisies en attente
+  /// (`ZFormController.hasUnsavedChanges`) arment `ZDiscardGuard`.
   /// `null` ⇒ **aucun** garde d'abandon (et un glissement jamais coupé).
   final ZFormController? formController;
 

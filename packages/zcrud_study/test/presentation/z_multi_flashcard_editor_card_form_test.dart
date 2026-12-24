@@ -653,4 +653,83 @@ void main() {
       expect(find.text(ZDiscardChangesGuard.defaultMessage), findsOneWidget);
     });
   });
+
+  group('étiquette tapée et pas encore ajoutée', () {
+    final Finder etiquette = find.descendant(
+        of: find.byType(ZTagsFieldWidget), matching: find.byType(EditableText));
+
+    Future<_CommitSpy> ouvrir(WidgetTester tester) async {
+      _bigScreen(tester);
+      final spy = _CommitSpy();
+      await tester.pumpWidget(const MaterialApp(home: Text('ACCUEIL')));
+      final navigator = Navigator.of(tester.element(find.text('ACCUEIL')));
+      navigator.push(MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          body: ZMultiFlashcardEditor(
+            initialCards: const <ZFlashcard>[
+              ZFlashcard(id: 'a', question: 'Q0', answer: 'R0'),
+              ZFlashcard(id: 'b', question: 'Q1', answer: 'R1'),
+            ],
+            onCommit: spy.call,
+            labels: _labels(),
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      await _focusCard(tester, 'Q0');
+      await tester.enterText(etiquette, 'mer');
+      await tester.pump();
+      return spy;
+    }
+
+    testWidgets('sortir demande confirmation, refuser garde le texte',
+        (tester) async {
+      await ouvrir(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text(ZDiscardChangesGuard.defaultTitle), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<EditableText>(etiquette).controller.text, 'mer');
+    });
+
+    testWidgets('l’effacer rend la sortie libre', (tester) async {
+      await ouvrir(tester);
+      await tester.enterText(etiquette, '');
+      await tester.pump();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('ACCUEIL'), findsOneWidget);
+    });
+
+    testWidgets('changer de disposition vide le champ, sans signal fantôme',
+        (tester) async {
+      await ouvrir(tester);
+      tester.view.physicalSize = const Size(500, 2400);
+      await tester.pump();
+      await tester.pump();
+      expect(tester.widget<EditableText>(etiquette).controller.text, '');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('ACCUEIL'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('« Enregistrer » l’ajoute', (tester) async {
+      final spy = await ouvrir(tester);
+      await _commit(tester);
+      expect(spy.payloads.single.first.tagIds, <String>['mer']);
+    });
+
+    testWidgets('changer de carte l’ajoute à celle qu’on quitte',
+        (tester) async {
+      final spy = await ouvrir(tester);
+      await _focusCard(tester, 'Q1');
+      await tester.pump();
+      expect(tester.widget<EditableText>(etiquette).controller.text, '');
+      await _commit(tester);
+      expect(spy.payloads.single.map((c) => c.tagIds),
+          <List<String>>[<String>['mer'], <String>[]]);
+    });
+  });
 }

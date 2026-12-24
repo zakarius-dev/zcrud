@@ -46,12 +46,15 @@ import 'package:zcrud_core/zcrud_core.dart'
         ZBatchReport,
         ZFieldSpec,
         ZFieldWidgetContext,
+        ZFormController,
         ZListSelectionController,
         ZListSelectionMode,
+        ZPendingInput,
         ZResult,
         ZTagsFieldWidget,
         ZcrudTheme,
-        Unit;
+        Unit,
+        zRunOutsideBuild;
 import 'package:zcrud_flashcard/zcrud_flashcard.dart'
     show
         ZChoice,
@@ -622,6 +625,13 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
   /// Controller stable de la valeur commune (créé une fois — invariant AD-2).
   late final TextEditingController _commonValueController;
 
+  /// Porte la saisie de carte affichée et pas encore publiée. Aucun champ n'y
+  /// écrit de valeur : le brouillon reste [_draft].
+  final ZFormController _pending = ZFormController();
+
+  /// Cartes modifiées, ou saisie pas encore publiée.
+  final ValueNotifier<bool> _unsaved = ValueNotifier<bool>(false);
+
   /// Garde de commit en vol : un second tap pendant qu'un commit est
   /// en cours est ignoré ⇒ exactement une salve par intention utilisateur.
   bool _isCommitting = false;
@@ -644,7 +654,17 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
     _commonFieldIndex = ValueNotifier<int>(0);
     _commonValueController = TextEditingController();
     _draft.orderKeys.addListener(_reconcileFocus);
+    _draft.isDirty.addListener(_syncUnsaved);
+    _pending.hasPendingInput.addListener(_syncUnsaved);
+    // Avant que le volet ne change de carte : le champ est encore monté.
+    _focusedKey.addListener(_pending.commitPendingInputs);
   }
+
+  void _syncUnsaved() =>
+      _unsaved.value = _draft.isDirty.value || _pending.hasPendingInput.value;
+
+  void _setPendingInput(ZPendingInput? input) => zRunOutsideBuild(
+      () => _pending.setPendingInput('card', this, input));
 
   /// Si la carte focalisée a disparu (suppression), retombe sur « aucune »
   /// (invariant AD-10).
@@ -659,6 +679,8 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
   void dispose() {
     _draft.orderKeys.removeListener(_reconcileFocus);
     _draft.dispose();
+    _pending.dispose();
+    _unsaved.dispose();
     if (_ownsSelection) _selection.dispose();
     _focusedKey.dispose();
     _previewTick.dispose();
@@ -706,6 +728,7 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
     // Garde de ré-entrance — un double-tap ne déclenche qu'une salve.
     if (_isCommitting) return;
     _isCommitting = true;
+    _pending.commitPendingInputs();
     try {
       // Une carte invalide ne franchit jamais la frontière de persistance : le
       // lot entier est retenu, la carte fautive est focalisée et la cause est
@@ -788,7 +811,7 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
   Widget build(BuildContext context) {
     // Sortie gardée par `ZDiscardChangesGuard` existant (jamais réécrit).
     return ZDiscardChangesGuard(
-      isDirty: _draft.isDirty,
+      isDirty: _unsaved,
       onDiscard: _draft.discardToSnapshot,
       // Libellés du dialogue d'abandon : relayés tels quels. Un libellé absent
       // reste `null` et laisse s'appliquer le repli neutre de la garde — aucun
@@ -1087,6 +1110,7 @@ class _ZMultiFlashcardEditorState extends State<ZMultiFlashcardEditor> {
                 validateCard: _cardError,
                 onChanged: (updated) => _draft.updateCard(key, updated),
                 onEditingComplete: () => _previewTick.value++,
+                setPendingInput: _setPendingInput,
               ),
               SizedBox(height: theme.gapM),
               _buildPreview(theme, labels, key),
@@ -1158,6 +1182,7 @@ class _ZCardForm extends StatefulWidget {
     required this.onChanged,
     required this.onEditingComplete,
     required this.validateCard,
+    required this.setPendingInput,
     this.fieldBuilders,
     this.cardFormBuilder,
     super.key,
@@ -1186,6 +1211,7 @@ class _ZCardForm extends StatefulWidget {
 
   final ValueChanged<ZFlashcard> onChanged;
   final VoidCallback onEditingComplete;
+  final ValueChanged<ZPendingInput?> setPendingInput;
 
   @override
   State<_ZCardForm> createState() => _ZCardFormState();
@@ -1251,6 +1277,7 @@ class _ZCardFormState extends State<_ZCardForm> {
 
   @override
   void dispose() {
+    widget.setPendingInput(null);
     for (final field in _listened) {
       _controllerOf(field).removeListener(_onSlotTextChanged);
     }
@@ -1472,6 +1499,7 @@ class _ZCardFormState extends State<_ZCardForm> {
             field: ZFlashcardEditionFields.tags(label: labels.tagsLabel),
             value: tags,
             onChanged: _setTagIds,
+            setPendingInput: widget.setPendingInput,
           ),
         ),
       ],

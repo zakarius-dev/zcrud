@@ -77,7 +77,8 @@ class ZFormOnlyController {
   final List<ZFieldSpec> fields;
 
   /// Contrôleur d'état des champs. Exposé pour les usages fins (écouter une
-  /// tranche, recharger des valeurs via `reseed`, observer `isDirty`).
+  /// tranche, recharger des valeurs via `reseed`, écrire les saisies en attente
+  /// via `commitPendingInputs` avant une lecture directe).
   final ZFormController form;
 
   /// Clés externes lues par les conditions d'affichage de source `contexte`.
@@ -87,13 +88,22 @@ class ZFormOnlyController {
   bool _disposed = false;
 
   /// `true` tant qu'au moins un champ s'écarte de son état initial.
+  ///
+  /// Pour décider d'une fermeture, lire [hasUnsavedChanges] : il voit aussi ce
+  /// qui est tapé et pas encore écrit dans les valeurs.
   ValueListenable<bool> get isDirty => form.isDirty;
+
+  /// `true` tant que fermer perdrait quelque chose : un champ modifié, ou une
+  /// saisie affichée et pas encore écrite (texte riche en cours de frappe,
+  /// étiquette pas encore ajoutée, coordonnée incomplète…).
+  ValueListenable<bool> get hasUnsavedChanges => form.hasUnsavedChanges;
 
   /// Valide tous les champs **visibles** et retourne la table
   /// `nom du champ → message` (vide ⇒ formulaire valide).
   ///
-  /// Lecture **pure** : aucun message n'est affiché. Pour faire apparaître les
-  /// erreurs à l'écran, utilisez [revealErrors] ou [submit].
+  /// Lecture **pure** : aucun message n'est affiché, aucune saisie en attente
+  /// n'est écrite (`form.commitPendingInputs()` le fait). Pour faire apparaître
+  /// les erreurs à l'écran, utilisez [revealErrors] ou [submit].
   Map<String, String> validate() => zValidateFormFields(
         fields: fields,
         controller: form,
@@ -118,6 +128,8 @@ class ZFormOnlyController {
   ///
   /// Ces valeurs ne sont **pas** validées : `values` répond « qu'y a-t-il dans
   /// le formulaire », [submit] répond « qu'est-ce qui peut être enregistré ».
+  /// Lecture pure : pour y trouver les saisies en attente, appeler d'abord
+  /// `form.commitPendingInputs()`.
   Map<String, dynamic> get values => zNormalizeFormValues(
         fields: fields,
         controller: form,
@@ -125,7 +137,8 @@ class ZFormOnlyController {
         contextValueOf: (key) => conditionContext[key],
       );
 
-  /// Soumet le formulaire **depuis l'extérieur** : valide, et
+  /// Soumet le formulaire **depuis l'extérieur** : écrit les saisies en attente
+  /// (ce qui est affiché est ce qui part), valide, et
   ///
   /// * si un champ visible est en erreur ⇒ affiche les messages et retourne
   ///   `null` — **aucune donnée n'est rendue**, jamais une demi-soumission ;
@@ -133,6 +146,7 @@ class ZFormOnlyController {
   ///
   /// N'enregistre rien et ne ferme rien : la suite appartient à l'hôte.
   Map<String, dynamic>? submit() {
+    form.commitPendingInputs();
     if (validate().isNotEmpty) {
       revealErrors();
       return null;

@@ -4890,6 +4890,7 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
     if (_busy.value) return;
     _busy.value = true;
     _error.value = null;
+    _controller.commitPendingInputs();
     // Voie de normalisation UNIQUE du socle (`zNormalizeFormValues`) : la même
     // que celle du formulaire seul. Les champs en lecture seule et ceux qu'une
     // condition masque n'en sortent pas — leur valeur d'origine, elle, reste

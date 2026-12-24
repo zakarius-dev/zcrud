@@ -334,12 +334,19 @@ class ZEditionScaffold extends StatelessWidget {
     if (!chrome.hasSubmitAction) return out;
     final String text = chrome.submitLabel ?? label(context, 'save');
     final submitController = chrome.submitController;
+    final VoidCallback? onSubmit = chrome.onSubmit;
+    final VoidCallback? submit = onSubmit == null
+        ? null
+        : () {
+            chrome.formController?.commitPendingInputs();
+            onSubmit();
+          };
     if (submitController == null) {
       out.add(
         _ZChromeAction(
           label: text,
           metrics: m,
-          onTap: chrome.onSubmit,
+          onTap: submit,
           emphasis: _ZActionEmphasis.primary,
         ),
       );
@@ -359,7 +366,7 @@ class ZEditionScaffold extends StatelessWidget {
             emphasis: _ZActionEmphasis.primary,
             onTap: busy
                 ? null
-                : (chrome.onSubmit ?? () => submitController.submit()),
+                : (submit ?? () => submitController.submit()),
           );
         },
       ),
