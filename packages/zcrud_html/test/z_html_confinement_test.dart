@@ -16,6 +16,7 @@ const String _self = 'zcrud_html';
 /// Dépendances déclarables (bloc `dependencies:`).
 const Set<String> _allowedDeps = <String>{
   'flutter',
+  'material_ui',
   'zcrud_core',
   'html',
   'flutter_quill',
@@ -27,6 +28,10 @@ const Set<String> _allowedImportPkgs = <String>{..._allowedDeps, _self};
 
 /// Intrus témoin : la contre-preuve doit continuer de mordre.
 const String _probeIntruder = 'html_editor_enhanced';
+
+/// L'ancien Material du SDK : son thème n'est plus celui de l'application.
+final RegExp _ancienMaterial =
+    RegExp(r'''(import|export)\s+['"]package:flutter/(material|cupertino)\.''');
 
 Directory _repoRoot() {
   for (final p in <String>['.', '../..']) {
@@ -210,6 +215,9 @@ dependencies:
               '— un refactor hors du glob rendrait cette garde inopérante');
       for (final f in files) {
         final pkgs = _importedPackages(f.readAsStringSync());
+        if (_ancienMaterial.hasMatch(_stripDart(f.readAsStringSync()))) {
+          leaks.add('${f.path} -> ancien Material du SDK');
+        }
         for (final p in pkgs.difference(_allowedImportPkgs)) {
           leaks.add('${f.path} -> package:$p');
         }

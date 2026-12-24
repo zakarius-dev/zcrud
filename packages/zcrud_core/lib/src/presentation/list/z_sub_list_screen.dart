@@ -23,7 +23,7 @@
 /// propre) filtrées par une relation neutre — il ne l'importe ni ne le
 /// duplique.
 ///
-/// **Neutre (AD-2/AD-15)** : imports limités à `package:flutter/material.dart`
+/// **Neutre (AD-2/AD-15)** : imports limités à `package:material_ui`
 /// + types `zcrud_core`. AUCUN `package:syncfusion`, AUCUN `cloud_firestore`/
 /// `firebase`/`hive`, AUCUN gestionnaire d'état. Le contrôleur est possédé dans le
 /// `State` (create/dispose propre, AD-2).

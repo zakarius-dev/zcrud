@@ -91,8 +91,8 @@ import 'package:flutter/foundation.dart';
 // L'importer sans `show` ouvrirait tout `flutter/widgets` — donc
 // `StatefulWidget`, `setState`, `Padding`, `Alignment`… — dans un paquet qui
 // ne doit rendre aucun pixel.
-// `flutter/material.dart` et `flutter/cupertino.dart` restent bannis : c'est
-// par eux qu'entrent les couleurs et les styles de texte codés en dur.
+// `material_ui` et `cupertino_ui` restent bannis, comme les anciens
+// `flutter/material.dart` et `flutter/cupertino.dart` : c'est par eux qu'entrent les couleurs et les styles de texte codés en dur.
 import 'package:flutter/widgets.dart' show TextEditingController;
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_core/domain.dart';

@@ -161,7 +161,7 @@ void main() {
       final before = tester.allElements.length;
       expect(
         before,
-        220,
+        228,
         reason: '🔴 contre-témoin absolu : ce témoin fige l’arbre historique.',
       );
       await tester.pumpWidget(
@@ -177,7 +177,7 @@ void main() {
       );
       expect(
         tester.allElements.length,
-        220,
+        228,
         reason:
             '🔴 une config sans clé ne doit ajouter aucun nœud à tous les hôtes.',
       );

@@ -8,7 +8,8 @@
 ///   preuve d'opt-in : un consommateur de `zcrud_chat` qui ne le monte pas ne
 ///   tire RIEN de sa fermeture ;
 /// * **MAT-G2** — ses arêtes SORTANTES sont exactement
-///   {zcrud_core, zcrud_chat_kernel, zcrud_chat} — aucune dépendance tierce ;
+///   {zcrud_core, zcrud_chat_kernel, zcrud_chat} — aucune autre dépendance que
+///   `flutter` et `material_ui` ;
 /// * **MAT-G3** — il est déclaré au `workspace:` racine ET à la recette de
 ///   consommation git (le gate `consumption-recipe` a mordu au dernier paquet
 ///   oublié : la garde locale rougit AVANT le gate).
@@ -91,7 +92,7 @@ void main() {
       'zcrud_chat_kernel',
       'zcrud_chat',
     });
-    // Aucune dépendance hors flutter/zcrud_* dans `dependencies:`.
+    // Aucune dépendance hors flutter/material_ui/zcrud_* dans `dependencies:`.
     final List<String> lines =
         File('${root.path}/packages/$kSelf/pubspec.yaml').readAsLinesSync();
     var inDeps = false;
@@ -107,11 +108,15 @@ void main() {
       final RegExpMatch? m = RegExp(r'^\s{2}([a-z_0-9]+)\s*:').firstMatch(line);
       if (m == null) continue;
       final String name = m.group(1)!;
-      if (name != 'flutter' && !name.startsWith('zcrud_')) foreign.add(name);
+      if (name != 'flutter' &&
+          name != 'material_ui' &&
+          !name.startsWith('zcrud_')) {
+        foreign.add(name);
+      }
     }
     expect(foreign, isEmpty,
         reason: '🔴 dépendance tierce inattendue : $foreign — Material vient '
-            'du SDK, rien d\'autre n\'est autorisé ici');
+            'de `material_ui`, rien d\'autre n\'est autorisé ici');
   });
 
   test('🔴 MAT-G3 — déclaré au workspace racine ET à la recette', () {

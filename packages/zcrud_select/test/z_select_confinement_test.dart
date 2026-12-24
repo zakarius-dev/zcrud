@@ -41,15 +41,20 @@ const String _vendor = 'awesome_select';
 /// Allowlist des dépendances déclarables (bloc `dependencies:` du pubspec).
 /// `flutter` = SDK ; `zcrud_core` = unique arête `zcrud_*` (AD-1) ; `awesome_select`
 /// = fork privé (ET-1). TOUT autre paquet est une fuite.
-const Set<String> _allowedDeps = <String>{'flutter', 'zcrud_core', _vendor};
+const Set<String> _allowedDeps = <String>{'flutter', 'material_ui', 'zcrud_core', _vendor};
 
 /// Allowlist des préfixes d'import autorisés dans `lib/**` (+ le paquet lui-même).
 const Set<String> _allowedImportPkgs = <String>{
   'flutter',
+  'material_ui',
   'zcrud_core',
   _vendor,
   _self,
 };
+
+/// L'ancien Material du SDK : son thème n'est plus celui de l'application.
+final RegExp _ancienMaterial =
+    RegExp(r'''(import|export)\s+['"]package:flutter/(material|cupertino)\.''');
 
 Directory _repoRoot() {
   for (final p in <String>['.', '../..']) {
@@ -221,6 +226,9 @@ dependencies:
               '— un refactor hors du glob rendrait cette garde inopérante');
       for (final f in files) {
         final pkgs = _importedPackages(f.readAsStringSync());
+        if (_ancienMaterial.hasMatch(_stripDart(f.readAsStringSync()))) {
+          leaks.add('${f.path} -> ancien Material du SDK');
+        }
         for (final p in pkgs.difference(_allowedImportPkgs)) {
           leaks.add('${f.path} -> package:$p');
         }

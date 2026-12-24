@@ -9,7 +9,7 @@
 ///
 /// 🔴 ES-4.5 — la surface de PRÉSENTATION `lib/src/presentation/` (widgets
 /// `ZSrsQualityButtons`/`ZSessionQualityBreakdown`/`ZStudyProgressRings`)
-/// importe LÉGITIMEMENT `flutter/material` (AD-2 : widgets PURS de présentation).
+/// importe LÉGITIMEMENT `material_ui` (AD-2 : widgets PURS de présentation).
 /// Elle est donc EXCLUE de ce scan « runtime widget-free » ; sa propre garde de
 /// pureté (aucun moteur importé, aucun gestionnaire d'état, aucune écriture SRS)
 /// vit dans `presentation/z_widgets_purity_test.dart` (AC9).
@@ -34,6 +34,8 @@ const List<String> _bannedImports = <String>[
   'package:flutter/material.dart',
   'package:flutter/widgets.dart',
   'package:flutter/cupertino.dart',
+  'package:material_ui/',
+  'package:cupertino_ui/',
 ];
 
 void main() {

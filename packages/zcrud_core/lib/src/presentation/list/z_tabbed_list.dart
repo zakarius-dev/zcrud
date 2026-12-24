@@ -16,13 +16,13 @@
 /// `ZListSelectionController` (créée dans son `builder`) — sélectionner dans un
 /// onglet n'affecte jamais les autres.
 ///
-/// Le chrome des onglets est **pur-Flutter Material** (`TabBar`/
-/// `TabBarView`, déjà dans `flutter/material.dart`) ; les listes ne rendent
+/// Le chrome des onglets est celui de **Material** (`TabBar`/`TabBarView`, de
+/// `package:material_ui`) ; les listes ne rendent
 /// Syncfusion QUE si l'app a injecté `ZSfDataGridRenderer` via `ZcrudScope`
 /// (sinon layout `builder`/`custom` neutre). Ce fichier n'importe JAMAIS
 /// `zcrud_list`/Syncfusion.
 ///
-/// **Neutre (AD-2/AD-15)** : imports limités à `package:flutter/material.dart` +
+/// **Neutre (AD-2/AD-15)** : imports limités à `package:material_ui` +
 /// types `zcrud_core`. AUCUN gestionnaire d'état.
 library;
 

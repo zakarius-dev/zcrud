@@ -14,6 +14,8 @@ import 'package:test/test.dart';
 /// Motifs d'import INTERDITS dans la couche domaine (regex sur la ligne d'import).
 const _forbidden = <String>[
   'package:flutter/',
+  'package:material_ui/',
+  'package:cupertino_ui/',
   'dart:ui',
   'package:cloud_firestore/',
   'package:firebase',

@@ -62,6 +62,8 @@ const List<String> _banned = <String>[
   'package:flutter_bloc/',
   'package:flutter/material.dart',
   'package:flutter/cupertino.dart',
+  'package:material_ui/',
+  'package:cupertino_ui/',
 ];
 
 /// La **seule** forme autorisée d'import `flutter/widgets` DANS LE CONTRÔLEUR.

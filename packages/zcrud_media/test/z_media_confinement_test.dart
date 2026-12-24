@@ -11,8 +11,8 @@
 /// contre-preuves **R12 mutantes**.
 ///
 /// ## Deux volets FALSIFIABLES :
-///  1. **Allowlist pubspec** : clés de `dependencies:` ⊆ [_allowedDeps] (8 EXACT :
-///     `{flutter, zcrud_core}` ∪ les 6 deps média fp-4-2 ; `camera` retiré MED-3).
+///  1. **Allowlist pubspec** : clés de `dependencies:` ⊆ [_allowedDeps] (9 EXACT :
+///     `{flutter, material_ui, zcrud_core}` ∪ les 6 deps média fp-4-2 ; `camera` retiré MED-3).
 ///  2. **Allowlist import** : aucun `import 'package:<X>/'` dans `lib/**` hors
 ///     [_allowedImportPkgs] (= [_allowedDeps] ∪ `{zcrud_media}`).
 @TestOn('vm')
@@ -36,9 +36,9 @@ const Set<String> _mediaDeps = <String>{
   'dotted_border',
 };
 
-/// Allowlist des dépendances `pubspec` : `{flutter, zcrud_core}` ∪ [_mediaDeps]
-/// (8 entrées EXACTES). Le bloc `dependencies:` en est un **sous-ensemble exact**.
-const Set<String> _allowedDeps = <String>{'flutter', 'zcrud_core', ..._mediaDeps};
+/// Allowlist des dépendances `pubspec` : `{flutter, material_ui, zcrud_core}` ∪ [_mediaDeps]
+/// (9 entrées EXACTES). Le bloc `dependencies:` en est un **sous-ensemble exact**.
+const Set<String> _allowedDeps = <String>{'flutter', 'material_ui', 'zcrud_core', ..._mediaDeps};
 
 /// Allowlist des imports `lib/**` : deps ∪ `{zcrud_media}` (dart-core est
 /// hors-scope du parseur `package:`).
@@ -48,6 +48,10 @@ const Set<String> _allowedImportPkgs = <String>{..._allowedDeps, _self};
 /// est explicitement EXCLU de l'allowlist média (ET-1) — sa présence DOIT faire
 /// rougir la règle.
 const String _probeIntruder = 'cunning_document_scanner';
+
+/// L'ancien Material du SDK : son thème n'est plus celui de l'application.
+final RegExp _ancienMaterial =
+    RegExp(r'''(import|export)\s+['"]package:flutter/(material|cupertino)\.''');
 
 Directory _repoRoot() {
   for (final p in <String>['.', '../..']) {
@@ -168,6 +172,9 @@ dependencies:
               '— un refactor hors du glob rendrait cette garde inopérante');
       for (final f in files) {
         final pkgs = _importedPackages(f.readAsStringSync());
+        if (_ancienMaterial.hasMatch(_stripDart(f.readAsStringSync()))) {
+          leaks.add('${f.path} -> ancien Material du SDK');
+        }
         for (final p in pkgs.difference(_allowedImportPkgs)) {
           leaks.add('${f.path} -> package:$p');
         }

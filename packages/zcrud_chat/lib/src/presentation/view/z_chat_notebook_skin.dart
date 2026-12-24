@@ -152,7 +152,7 @@ class ZChatNotebookSkin {
   ZChatNotebookStyle resolve(BuildContext context) {
     final ZcrudTheme theme = ZcrudTheme.of(context);
     final ZReferenceProfile? profile = theme.referenceProfile;
-    // Le rôle M3 de l'hôte, obtenu SANS `package:flutter/material.dart` (banni
+    // Le rôle M3 de l'hôte, obtenu SANS `package:material_ui` (banni
     // dans ce paquet, garde de pureté) : la chaîne de `zcrud_core` rend la
     // paire du slot `primary` du `ColorScheme` ambiant — ou celle que le
     // `colorKeyResolver` de l'hôte déclare pour cette clé, ce qui est

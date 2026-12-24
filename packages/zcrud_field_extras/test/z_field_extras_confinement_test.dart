@@ -11,8 +11,8 @@
 /// **R12 mutantes**.
 ///
 /// ## Deux volets FALSIFIABLES :
-///  1. **Allowlist pubspec** : clés de `dependencies:` ⊆ [_allowedDeps] (3 EXACT :
-///     `{flutter, zcrud_core}` ∪ [_extrasDeps] — la SEULE dép lourde fp-5-2 est
+///  1. **Allowlist pubspec** : clés de `dependencies:` ⊆ [_allowedDeps] (4 EXACT :
+///     `{flutter, material_ui, zcrud_core}` ∪ [_extrasDeps] — la SEULE dép lourde fp-5-2 est
 ///     `pinput` ; autocomplete/editableTable sont SDK-only).
 ///  2. **Allowlist import** : aucun `import 'package:<X>/'` dans `lib/**` hors
 ///     [_allowedImportPkgs] (= [_allowedDeps] ∪ `{zcrud_field_extras}`).
@@ -32,10 +32,11 @@ const String _self = 'zcrud_field_extras';
 /// sont explicitement EXCLUS (rejetés par l'étude ; morts dans DODLP).
 const Set<String> _extrasDeps = <String>{'pinput'};
 
-/// Allowlist des dépendances `pubspec` : `{flutter, zcrud_core}` ∪ [_extrasDeps].
+/// Allowlist des dépendances `pubspec` : `{flutter, material_ui, zcrud_core}` ∪ [_extrasDeps].
 /// Le bloc `dependencies:` en est un **sous-ensemble exact**.
 const Set<String> _allowedDeps = <String>{
   'flutter',
+  'material_ui',
   'zcrud_core',
   ..._extrasDeps,
 };
@@ -48,6 +49,10 @@ const Set<String> _allowedImportPkgs = <String>{..._allowedDeps, _self};
 /// par l'étude (« tags riches » non dispatcher-atteignable en satellite pur,
 /// SIGNAL cœur) — sa présence DOIT faire rougir la règle (AC-D1/AC-E1).
 const String _probeIntruder = 'flutter_tags';
+
+/// L'ancien Material du SDK : son thème n'est plus celui de l'application.
+final RegExp _ancienMaterial =
+    RegExp(r'''(import|export)\s+['"]package:flutter/(material|cupertino)\.''');
 
 Directory _repoRoot() {
   for (final p in <String>['.', '../..']) {
@@ -168,6 +173,9 @@ dependencies:
               '— un refactor hors du glob rendrait cette garde inopérante');
       for (final f in files) {
         final pkgs = _importedPackages(f.readAsStringSync());
+        if (_ancienMaterial.hasMatch(_stripDart(f.readAsStringSync()))) {
+          leaks.add('${f.path} -> ancien Material du SDK');
+        }
         for (final p in pkgs.difference(_allowedImportPkgs)) {
           leaks.add('${f.path} -> package:$p');
         }

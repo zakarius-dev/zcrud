@@ -233,7 +233,11 @@ void main() {
       final Set<String> deps = _localDirectDeps(packagesDir, _kSelf)!;
       final List<String> thirdParty = deps
           .where(
-            (String d) => !d.startsWith('zcrud_') && d != 'flutter_test',
+            (String d) =>
+                !d.startsWith('zcrud_') &&
+                d != 'flutter_test' &&
+                // Le Material de l'application, pour monter les tests.
+                d != 'material_ui',
           )
           .toList();
       expect(

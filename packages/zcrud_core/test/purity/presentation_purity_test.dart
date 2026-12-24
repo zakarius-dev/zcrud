@@ -2,13 +2,15 @@
 // `lib/src/presentation/` du cœur, + garde TRANSVERSE tout `lib/`.
 //
 // - `presentation/` AUTORISE `package:flutter/foundation.dart`,
-//   `package:flutter/widgets.dart` ET (INFLEXION E2-8, FR-26) `package:flutter/
-//   material.dart` (requis par `ThemeExtension`/`Theme.of`) ET (INFLEXION E3-2,
+//   `package:flutter/widgets.dart` ET (INFLEXION E2-8, FR-26)
+//   `package:material_ui/material_ui.dart` (requis par `ThemeExtension`/`Theme.of`)
+//   ET (INFLEXION E3-2,
 //   AD-2 Stack « moteur édition ») `package:form_builder_validators/` (validateurs
 //   PURS `String? Function(String?)` pour la compilation des `ZValidatorSpec` —
 //   PAS un gestionnaire d'état) (+ imports internes `package:zcrud_core/...` ou
 //   relatifs, + `package:dartz`). INTERDITS même ici : `dart:ui` (import direct),
-//   `package:flutter/cupertino.dart`, `package:flutter/services.dart`, tout
+//   l'ancien `package:flutter/material.dart`, Cupertino sous ses deux formes,
+//   `package:flutter/services.dart`, tout
 //   gestionnaire d'état (riverpod/get/provider), `flutter_form_builder` (état de
 //   formulaire global — AD-2), toute dépendance lourde (Firebase/Firestore/Hive/
 //   Syncfusion/Quill/Maps).
@@ -22,11 +24,13 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-/// URIs `package:flutter/*` AUTORISÉES sous `presentation/` (material : E2-8).
+/// URIs du SDK et de Material AUTORISÉES sous `presentation/` (material : E2-8).
+/// L'ancien `package:flutter/material.dart` n'en est plus : son `Theme` ignore
+/// celui d'une application passée à `material_ui`.
 const _allowedFlutter = <String>[
   'package:flutter/foundation.dart',
   'package:flutter/widgets.dart',
-  'package:flutter/material.dart',
+  'package:material_ui/material_ui.dart',
 ];
 
 /// URI de `services.dart` — traité SPÉCIFIQUEMENT (L-2, E3-3b-1) : autorisé
@@ -69,11 +73,13 @@ const _allowedSemanticsSymbols = <String>[
 ];
 
 /// Motifs d'import INTERDITS même sous `presentation/` (regex sur la ligne).
-/// `material.dart` en est RETIRÉ (E2-8, FR-26) ; cupertino reste. `services.dart`
+/// `material_ui` n'y figure pas (E2-8, FR-26) ; l'ancien Material et Cupertino oui. `services.dart`
 /// est géré à part (L-2, allowlist par symbole via [_servicesImportAllowed]).
 const _forbiddenPresentation = <String>[
   'dart:ui',
+  'package:flutter/material.dart',
   'package:flutter/cupertino.dart',
+  'package:cupertino_ui/',
   'package:flutter_riverpod/',
   'package:riverpod',
   'package:get/',
@@ -322,7 +328,7 @@ void main() {
     );
     // (d) un import NON-services n'est pas concerné (null).
     expect(
-      _servicesImportAllowed("import 'package:flutter/material.dart';"),
+      _servicesImportAllowed("import 'package:material_ui/material_ui.dart';"),
       isNull,
     );
   });
@@ -369,7 +375,7 @@ void main() {
     );
     // Un import NON-semantics n'est pas concerné (null).
     expect(
-      _semanticsImportAllowed("import 'package:flutter/material.dart';"),
+      _semanticsImportAllowed("import 'package:material_ui/material_ui.dart';"),
       isNull,
     );
   });

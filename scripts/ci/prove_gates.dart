@@ -1003,9 +1003,28 @@ void _prouverMaterial(Directory tmp) {
     'import-material': "import 'package:flutter/material.dart' show Colors;\n",
     'export-cupertino': 'export "package:flutter/cupertino.dart";\n',
   };
+  const pubspec = 'name: p\ndependencies:\n  material_ui: any\n';
+  // Un paquet conforme, puis un écart aux règles de pureté.
+  final purete = <String, (String, String, bool)>{
+    'conforme': (pubspec, 'lib/src/presentation', true),
+    'domaine-pur': (pubspec, 'lib/src/domain', false),
+    'non-déclaré': ('name: p\ndependencies:\n  flutter: any\n', 'lib/src', false),
+  };
+  purete.forEach((nom, cas) {
+    final (manifeste, dossier, vert) = cas;
+    final p = Directory('${tmp.path}/mat-$nom/packages/p');
+    File('${p.path}/$dossier/a.dart')
+      ..createSync(recursive: true)
+      ..writeAsStringSync("import 'package:material_ui/material_ui.dart';\n");
+    File('${p.path}/pubspec.yaml').writeAsStringSync(manifeste);
+    final r = _dart([gate, '--root', '${tmp.path}/mat-$nom']);
+    _check('material/$nom', (r.exitCode == 0) == vert,
+        'exit=${r.exitCode} (attendu ${vert ? 0 : 1})');
+  });
   interdits.forEach((nom, ligne) {
     final lib = Directory('${tmp.path}/mat-$nom/packages/p/lib')
       ..createSync(recursive: true);
+    File('${lib.parent.path}/pubspec.yaml').writeAsStringSync(pubspec);
     File('${lib.path}/ok.dart')
         .writeAsStringSync("import 'package:material_ui/material_ui.dart';\n");
     File('${lib.path}/ko.dart').writeAsStringSync('// en-tête\n$ligne');

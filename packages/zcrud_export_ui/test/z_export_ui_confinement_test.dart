@@ -104,7 +104,7 @@ const List<_Confined> _confined = <_Confined>[
   ),
   (
     pkg: 'flutter_math_fork',
-    constraint: '^0.7.4',
+    constraint: '">=0.7.4+zcrud.1 <0.7.5"',
     // 2ᵉ site ASSUMÉ : zcrud_markdown (1er home) + zcrud_export_ui (impl port).
     allowedDeclarers: <String>['zcrud_export_ui', 'zcrud_markdown'],
     owningFiles: <String>[

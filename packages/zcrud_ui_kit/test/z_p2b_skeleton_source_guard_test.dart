@@ -67,7 +67,7 @@ void main() {
       }
     });
 
-    test('aucun import hors flutter / zcrud_core', () {
+    test('aucun import hors flutter / material_ui / zcrud_core', () {
       final Iterable<RegExpMatch> imports = RegExp(
         r"^import '([^']+)';",
         multiLine: true,
@@ -76,7 +76,9 @@ void main() {
       for (final RegExpMatch m in imports) {
         final String uri = m.group(1)!;
         expect(
-          uri.startsWith('package:flutter/') ||
+          (uri.startsWith('package:flutter/') &&
+                  !RegExp(r'/(material|cupertino)\.dart$').hasMatch(uri)) ||
+              uri.startsWith('package:material_ui/') ||
               uri.startsWith('package:zcrud_core/') ||
               uri.startsWith('dart:'),
           isTrue,

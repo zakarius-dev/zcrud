@@ -1209,6 +1209,7 @@ void main() {
                 'rend aucun pixel',
           );
           expect(l.contains('package:flutter/material.dart'), isFalse);
+          expect(l.contains('package:material_ui/'), isFalse);
         }
       }
     });

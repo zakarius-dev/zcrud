@@ -124,7 +124,7 @@ void main() {
       'préfixe de clé': "  static const String k = 'flashcard.type.';",
       'mot-clé court': "  static const String k = 'fail';",
       'clé composée': "  String k(String s) => '\$prefix\${step.name}';",
-      'directive import': "import 'package:flutter/material.dart';",
+      'directive import': "import 'package:material_ui/material_ui.dart';",
       'directive export': "export 'src/z_theme_catalog.dart';",
       'libellé commenté': "  // le libellé 'Trop facile' reste à l'hôte",
     };

@@ -8,8 +8,9 @@
 /// injectable** — ils sont exemptés de la garde couleur (ce ne sont pas des
 /// couleurs).
 ///
-/// Ce fichier introduit `package:flutter/material.dart` sous
-/// `presentation/` (requis par `ThemeExtension`/`Theme.of`/`ThemeData`).
+/// Ce fichier s'appuie sur `package:material_ui` (`ThemeExtension`, `Theme.of`,
+/// `ThemeData`) : posé dans le `ThemeData` de l'ancien
+/// `package:flutter/material.dart`, il n'y serait pas accepté.
 /// `cupertino`/`services`/`dart:ui`-direct restent interdits.
 library;
 

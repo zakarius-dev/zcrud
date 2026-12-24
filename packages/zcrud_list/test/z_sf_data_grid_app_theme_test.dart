@@ -1,10 +1,9 @@
 // Le texte de la grille suit le thème de l'application.
 //
-// Syncfusion a déplacé sa lecture du thème de `package:flutter/material.dart`
-// vers `package:material_ui`, dont le `Theme` ne voit pas celui d'une
-// application Flutter : sous un thème sombre, le texte retombe alors sur la
-// couleur du thème clair, illisible sur la surface de l'hôte. Ce test tient la
-// borne haute posée dans le `pubspec.yaml` de ce paquet.
+// Syncfusion lit son thème dans `package:material_ui`, comme ce paquet. Si les
+// deux venaient à lire des bibliothèques différentes, le texte retomberait sous
+// un thème sombre sur la couleur du thème clair, illisible sur la surface de
+// l'hôte.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';

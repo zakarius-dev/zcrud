@@ -14,15 +14,23 @@ import 'package:zcrud_menu/zcrud_menu.dart';
 import 'menu_test_support.dart';
 
 /// Dépendances AUTORISÉES — toute autre entrée fait rougir.
-const Set<String> _depsAutorisees = <String>{'flutter', 'zcrud_core'};
+const Set<String> _depsAutorisees = <String>{
+  'flutter',
+  'material_ui',
+  'zcrud_core',
+};
 const Set<String> _devDepsAutorisees = <String>{'flutter_test'};
 
 /// Préfixes de `package:` autorisés dans `lib/`.
 const Set<String> _importsAutorises = <String>{
   'package:flutter/',
+  'package:material_ui/',
   'package:zcrud_core/',
   'package:zcrud_menu/',
 };
+
+/// L'ancien Material du SDK : son thème n'est plus celui de l'application.
+final RegExp _ancienMaterial = RegExp(r'^package:flutter/(material|cupertino)\.');
 
 /// Gestionnaires d'état PROSCRITS dans tout le socle (AD-2/AD-15).
 const List<String> _managers = <String>[
@@ -70,7 +78,7 @@ void main() {
       );
     });
 
-    test('`dependencies` ⊆ {flutter, zcrud_core}', () {
+    test('`dependencies` ⊆ {flutter, material_ui, zcrud_core}', () {
       final deps = _blocDeps(lignes, 'dependencies').toSet();
       expect(deps, isNotEmpty, reason: 'bloc dependencies non détecté');
       expect(deps.difference(_depsAutorisees), isEmpty);
@@ -82,13 +90,14 @@ void main() {
       expect(deps.difference(_devDepsAutorisees), isEmpty);
     });
 
-    test('aucun `import package:` hors flutter/zcrud_core/zcrud_menu', () {
+    test('aucun `import package:` hors flutter/material_ui/zcrud_core/zcrud_menu', () {
       final fautes = <String>[];
       for (final entry in libCode('zcrud_menu').entries) {
         for (final m in RegExp("import '(package:[^']+)'")
             .allMatches(entry.value)) {
           final uri = m.group(1)!;
-          if (!_importsAutorises.any(uri.startsWith)) {
+          if (!_importsAutorises.any(uri.startsWith) ||
+              _ancienMaterial.hasMatch(uri)) {
             fautes.add('${entry.key} : $uri');
           }
         }
