@@ -14,7 +14,7 @@ All notable changes to `zcrud_geo` are documented in this file.
 - Coordonnées et rayon acceptent la virgule décimale (« 6,13 »), sauf dans les langues où elle groupe les milliers.
 - Une coordonnée incomplète (latitude sans longitude, cercle sans rayon, sommet tapé et pas ajouté) retient la fermeture et arrête l'enregistrement, avec un message sous le champ (`geo.incomplete`, `geo.pendingVertex`). Elle partait vide, sans rien dire. Elle n'est jamais écrite d'office.
 - Reconstruire le champ, par un changement de thème ou un message d'erreur, n'efface plus ce qui y est tapé.
-- Une valeur chargée pendant la saisie est relue à la sortie du champ.
+- Une valeur chargée pendant la saisie est relue à la sortie du champ ; `reset()` remplace aussitôt une coordonnée incomplète.
 - Plein écran : enregistrer avec un point tapé et pas encore ajouté le dit, au lieu de l'oublier. Libellé `geo.pendingVertex`.
 
 ## 0.1.0

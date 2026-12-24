@@ -73,7 +73,9 @@ const condition = ZCondition.equals('status', 'published');
 Une condition lit par défaut la valeur **courante** du champ. Son paramètre `source` change
 l'origine : `ZValueSource.persisted` lit la valeur d'origine du champ, et
 `ZValueSource.context` une clé que l'écran fournit par
-`DynamicEdition(conditionContext: …)` — absente, elle vaut `null`.
+`DynamicEdition(conditionContext: …)` — absente, elle vaut `null`. Donnez la même table à
+`ZEditionSubmitController(conditionContext: …)` : sans elle, un champ que ce contexte
+affiche n'est pas validé à l'enregistrement.
 
 L'**évaluation** contre l'état du formulaire vit dans `DynamicEdition`, abonnée
 uniquement aux champs référencés par la condition — jamais un canal global. C'est parce

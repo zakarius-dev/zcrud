@@ -593,9 +593,9 @@ class ZFormController extends ChangeNotifier {
   /// **hors focus**. Une saisie en cours (champ focalisé) n'est pas écrasée : le
   /// re-amorçage est différé à la perte de focus par le widget.
   ///
-  /// Les saisies affichées et pas encore écrites sont **abandonnées** : chaque
-  /// champ concerné remet son affichage sur la valeur restaurée
-  /// (`ZPendingInput.discard`), puis leurs signaux sont oubliés.
+  /// Les saisies affichées et pas encore écrites sont **abandonnées**, même
+  /// pendant la frappe : chaque champ concerné remet son affichage sur la valeur
+  /// restaurée (`ZPendingInput.discard`), puis leurs signaux sont oubliés.
   void reset() {
     for (final entry in _slices.entries) {
       // Options, bornes et lecture seule dérivées suivent leurs sources.

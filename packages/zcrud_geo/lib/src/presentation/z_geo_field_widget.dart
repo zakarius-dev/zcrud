@@ -196,9 +196,9 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
   /// Les champs texte montrent ce que la valeur ne contient pas.
   bool _pending = false;
 
-  /// Le texte affiché ne vaut plus : abandonné, ou remplacé de l'extérieur,
-  /// pendant que le champ avait le foyer. Relu à la sortie du champ, sauf si
-  /// l'usager reprend sa saisie d'ici là.
+  /// La coordonnée affichée ne vaut plus : remplacée de l'extérieur pendant que le
+  /// champ avait le foyer. Relue à la sortie du champ, sauf si l'usager reprend sa
+  /// saisie d'ici là.
   bool _reloadOnBlur = false;
 
   /// Machine « cercle 2 taps » : `true` entre le 1er tap (centre posé) et le
@@ -375,8 +375,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
       _setText(
           _radiusController, value is ZGeoCircle ? value.radiusMeters : null);
     }
-    // Un sommet abandonné le reste jusqu'à la sortie du champ.
-    if (!_reloadOnBlur) _setPending(_hasUnwrittenText);
+    _setPending(_hasUnwrittenText);
   }
 
   static void _setText(TextEditingController controller, double? value) {
@@ -404,7 +403,7 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
     if (value == _pending) return;
     _pending = value;
     widget.ctx.setPendingInput?.call(
-      value ? ZPendingInput.invalid(_pendingError, discard: _discard) : null,
+      value ? ZPendingInput.invalid(_pendingError, discard: _reload) : null,
     );
   }
 
@@ -420,21 +419,12 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
           fallback: 'Coordonnée incomplète ou invalide.',
         );
 
-  /// Abandonne le texte non écrit. Un champ qui a le foyer garde son texte et
-  /// reprend la valeur du formulaire quand il le perd.
-  void _discard() {
-    if (_hasFieldFocus) {
-      _reloadOnBlur = true;
-      _setPending(false);
-    } else {
-      _reload();
-    }
-  }
-
+  /// Abandonne le texte non écrit, même pendant la frappe : le champ remontre la
+  /// valeur du formulaire.
   void _reload() {
     _reloadOnBlur = false;
     _clearTexts();
-    _show(_decode(widget.ctx.value));
+    _show(_decode(widget.ctx.liveValue));
   }
 
   void _onFocusChanged() {
@@ -909,10 +899,9 @@ class _ZGeoFieldWidgetState extends State<ZGeoFieldWidget> {
         ZGeoGeometry.circle => (_) => _emitCircleFromFields(),
         // Polygone/polyligne : les champs texte sont des sommets CANDIDATS
         // (ajoutés via bouton), signalés mais jamais émis à la frappe (AD-2).
-        ZGeoGeometry.polygon || ZGeoGeometry.polyline => (_) {
-            _reloadOnBlur = false;
-            _setPending(_hasUnwrittenText);
-          },
+        ZGeoGeometry.polygon ||
+        ZGeoGeometry.polyline =>
+          (_) => _setPending(_hasUnwrittenText),
       };
 
   // --- Rendu ------------------------------------------------------------------

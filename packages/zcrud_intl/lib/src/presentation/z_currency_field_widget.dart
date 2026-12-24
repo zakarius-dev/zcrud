@@ -143,9 +143,9 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
   /// Le texte affiché n'est pas un montant : il n'est pas dans la valeur.
   bool _pending = false;
 
-  /// Le montant affiché ne vaut plus : abandonné, ou remplacé de l'extérieur,
-  /// pendant que le champ avait le foyer. Relu à la sortie du champ, sauf si
-  /// l'usager reprend sa saisie d'ici là.
+  /// Le montant affiché ne vaut plus : remplacé de l'extérieur pendant que le
+  /// champ avait le foyer. Relu à la sortie du champ, sauf si l'usager reprend sa
+  /// saisie d'ici là.
   bool _reloadOnBlur = false;
 
   @override
@@ -203,16 +203,9 @@ class _ZCurrencyFieldState extends State<ZCurrencyField> {
     );
   }
 
-  /// Abandonne le texte non écrit. Un champ qui a le foyer garde son texte et
-  /// reprend la valeur du formulaire quand il le perd.
-  void _discard() {
-    if (_amountFocus.hasFocus) {
-      _reloadOnBlur = true;
-      _setPending(false);
-    } else {
-      _show(_decode(widget.ctx.value));
-    }
-  }
+  /// Abandonne le texte non écrit, même pendant la frappe : le champ remontre la
+  /// valeur du formulaire.
+  void _discard() => _show(_decode(widget.ctx.liveValue));
 
   void _onFocusChanged() {
     if (_reloadOnBlur && !_amountFocus.hasFocus) {

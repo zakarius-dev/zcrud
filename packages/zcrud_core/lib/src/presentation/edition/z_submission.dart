@@ -186,10 +186,12 @@ class ZEditionSubmitController<T> {
   /// les étapes) — la validation agrégée itère les champs dont la condition est
   /// satisfaite (conditionnels honorés), pas seulement `visibleFields` (qui, pour
   /// un stepper, ne reflète que l'étape courante). [onSubmit] est le seam app.
+  /// [conditionContext] : le même que celui du `DynamicEdition` soumis.
   ZEditionSubmitController({
     required this.controller,
     required this.fields,
     required this.onSubmit,
+    this.conditionContext = const <String, Object?>{},
   });
 
   /// Contrôleur détenant l'état de formulaire (tranches/valeurs).
@@ -200,6 +202,11 @@ class ZEditionSubmitController<T> {
 
   /// Seam applicatif de soumission (jamais détenu par le `ZFormController`).
   final ZOnSubmit<T> onSubmit;
+
+  /// Contexte applicatif lu par les conditions `ZValueSource.context` : passer
+  /// le même que `DynamicEdition.conditionContext`. Sans lui, un champ affiché
+  /// par une telle condition n'est pas validé.
+  final Map<String, Object?> conditionContext;
 
   final ValueNotifier<ZSubmissionState> _state =
       ValueNotifier<ZSubmissionState>(const ZSubmissionState.idle());
@@ -278,6 +285,7 @@ class ZEditionSubmitController<T> {
   Map<String, String> _aggregateValidate() => zValidateFormFields(
         fields: fields,
         controller: controller,
+        contextValueOf: (key) => conditionContext[key],
       );
 
 }

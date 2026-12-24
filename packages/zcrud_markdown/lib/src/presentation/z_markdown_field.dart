@@ -398,9 +398,9 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
   /// rien, inutile de la décoder.
   Object? _knownValue;
 
-  /// Le texte affiché ne vaut plus : abandonné, ou remplacé de l'extérieur,
-  /// pendant que le champ avait le foyer. Relu à la sortie du champ, sauf si
-  /// l'usager reprend sa saisie d'ici là.
+  /// Le texte affiché ne vaut plus : remplacé de l'extérieur pendant que le champ
+  /// avait le foyer. Relu à la sortie du champ, sauf si l'usager reprend sa saisie
+  /// d'ici là.
   bool _reloadOnBlur = false;
 
   /// Abonnement au flux de **mutations de document** — ANNULÉ au [dispose].
@@ -470,7 +470,7 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
   /// Lit la valeur COURANTE de la tranche (voie `controller` OU `ctx`).
   Object? _readValue() => widget.controller != null
       ? widget.controller!.valueOf(_name)
-      : widget.ctx!.value;
+      : widget.ctx!.liveValue;
 
   /// Écrit une nouvelle valeur (sens unique — voie `controller` OU `ctx`).
   /// [normalized] : la même valeur, écrite autrement ; ce n'est pas une saisie.
@@ -773,16 +773,9 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
     _markSynced(q.document, neutralJson);
   }
 
-  /// Abandonne la saisie en attente. Un champ qui a le foyer garde son texte et
-  /// reprend la valeur du formulaire quand il le perd.
-  void _discardDeferred() {
-    if (_focus?.hasFocus ?? false) {
-      _reloadOnBlur = true;
-      _setPending(false);
-    } else {
-      _forceApplyNeutral(_readValue());
-    }
-  }
+  /// Abandonne la saisie en attente, même pendant la frappe : le champ remontre
+  /// la valeur du formulaire.
+  void _discardDeferred() => _forceApplyNeutral(_readValue());
 
   /// Perte de focus : relit une valeur qui a remplacé le texte affiché, sinon
   /// écrit la saisie différée (parité legacy). Sans ce commit, la sync hors

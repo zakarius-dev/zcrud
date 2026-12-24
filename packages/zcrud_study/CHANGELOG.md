@@ -14,6 +14,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 
 - Éditeur de plusieurs cartes : une étiquette tapée et pas encore ajoutée retient la fermeture, et part avec l'enregistrement ou le changement de carte.
 - Éditeur de plusieurs cartes : tourner l'écran garde ce qui est tapé, et une valeur commune s'affiche dans la carte ouverte, qui la remplaçait par l'ancienne à la frappe suivante.
+- `ZExamEditor` : un seuil de rappel tapé et pas encore ajouté part avec l'examen ; il se perdait. Le champ n'accepte que des chiffres.
 
 ## 3.55.0 — 2026-09-19
 

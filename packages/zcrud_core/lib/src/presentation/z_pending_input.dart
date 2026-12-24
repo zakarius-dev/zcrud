@@ -60,8 +60,10 @@ class ZPendingInput {
   /// Remet l'affichage sur la valeur écrite, sans rien écrire.
   ///
   /// Appelé par `ZFormController.reset()`, une fois les tranches restaurées, et
-  /// quand le champ d'une saisie impossible à écrire se verrouille. Un champ qui
-  /// a le focus garde son texte et se resynchronise quand il le perd.
+  /// quand le champ d'une saisie impossible à écrire se verrouille. À faire même
+  /// si le champ a le focus : un texte gardé ne serait pas celui qui part. Relire
+  /// la valeur par `ZFieldWidgetContext.liveValue` : le champ n'est pas encore
+  /// reconstruit.
   final VoidCallback? discard;
 
   /// Message, **déjà traduit**, de ce qui ne peut pas être écrit ; `null` si

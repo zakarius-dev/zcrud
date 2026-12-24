@@ -386,6 +386,9 @@ Minimums des plateformes : Android `minSdk` 24 (Firebase, Google Maps), iOS 15 e
   - **Fermer** : votre confirmation d'abandon se déclenche aussi pour elles. Elles partaient sans question.
   - **Enregistrer, changer d'étape, replier une section** : elles sont écrites d'abord. Une étiquette tapée sans « Ajouter » est donc **ajoutée**.
   - **Ce qui ne peut pas s'écrire** (nombre illisible comme « 1.2.3 », latitude sans longitude, cercle sans rayon) **arrête l'enregistrement et « Suivant »**, avec un message sous le champ : « Nombre invalide », « Coordonnée incomplète ou invalide. ». Il partait vide, sans rien dire, et « Suivant » l'effaçait. Corriger ou effacer le texte libère le formulaire. Une section ne se replie pas dessus. « Précédent » reste libre et l'abandonne.
+- **Un champ garde ce qui y est tapé** (texte, curseur, focus) quand une section ou une étape paraît ou disparaît avant lui, quand la colonne devient une grille, quand le pas-à-pas change de présentation. Il était recréé, et la saisie pas encore écrite se perdait.
+- **Assistant à étapes conditionnelles** : une étape qui paraît ou disparaît **avant** l'étape courante laisse l'utilisateur où il est. Il se retrouvait sur l'étape voisine.
+- **Condition sur la valeur enregistrée** (`ZValueSource.persisted`) : elle est jugée partout comme à l'écran. L'enregistrement et les étapes la lisaient vide. Un champ qu'elle affiche est donc validé à l'enregistrement et sa valeur part ; un champ qu'elle masque ne bloque plus. Aucun des quatre dépôts n'emploie cette source aujourd'hui.
 - **Virgule décimale** : « 12,5 » est lu `12.5` dans les champs nombre, montant et coordonnées ; le champ affiche le point. Un champ nombre donnait `125`, les autres partaient vides. Sous une application en anglais, la virgule groupe toujours les milliers.
 - **Pendant un enregistrement** : ce que l'utilisateur change entre l'envoi et la réponse reste à enregistrer, et retient la fermeture. Le formulaire se croyait enregistré en entier.
 - **Valeur chargée pendant la saisie** (géo, téléphone, adresse, région, devise, HTML, Markdown différé) : elle s'affiche à la sortie du champ. Elle restait cachée, ou recouvrait la saisie.
@@ -433,7 +436,7 @@ L'API ne change pas : `registerZHtmlFields`, `ZHtmlView`, et une valeur `String`
 
 ### Vos propres champs et vos propres gardes
 
-- **Un champ à vous** qui n'écrit pas à chaque frappe le dit par `ctx.setPendingInput` ; sans cela, son texte se perd comme avant. `commit` écrit la valeur affichée, `discard` relit celle du formulaire, et `null` retire le signal :
+- **Un champ à vous** qui n'écrit pas à chaque frappe le dit par `ctx.setPendingInput` ; sans cela, son texte se perd comme avant. `commit` écrit la valeur affichée, `discard` remontre celle du formulaire (`ctx.liveValue`) même si le champ a le focus, et `null` retire le signal :
 
   ```dart
   ctx.setPendingInput?.call(ZPendingInput(
@@ -458,6 +461,8 @@ L'API ne change pas : `registerZHtmlFields`, `ZHtmlView`, et une valeur `String`
   // Ce qui a été tapé pendant l'envoi reste à enregistrer.
   controller.markPristine(saved: envoi);
   ```
+
+- **Une condition sur un contexte** (`ZValueSource.context`) : donnez la même table à `DynamicEdition(conditionContext: …)` et à `ZEditionSubmitController(conditionContext: …)`, nouveau. Sans elle, le champ que ce contexte affiche n'est pas validé à l'enregistrement. `ZStepperEdition` n'a pas ce paramètre : un tel champ n'y paraît jamais.
 
 - **La réponse du serveur** (un identifiant créé, un texte normalisé) s'écrit par `controller.reseed(…)`, dans `onSubmit`. Écrite par `setValue`, elle passe pour une saisie : le formulaire reste « modifié ». Un `reseed` déclare **tout** le formulaire non modifié, même s'il ne porte que sur un champ.
 
@@ -592,7 +597,7 @@ Une liste absorbe l'erreur du flux et se réabonne à la relecture suivante. **V
   - Tri : `ZListColumn.sortable`, `sortField`, `sortKey` ; `ZColumnOverride.sortable`, `sortField` ; `ZListInteraction.sorts`, `onSortChanged` ; mêmes paramètres sur `DynamicList`.
   - Contrôleur : `ZListMutationScope`, `mutationScope` (aussi sur `ZSubListScreen`), `refreshing`, `displayedRequest`, `setQuery`, `sorts`, `ordersInMemory`, `autoStart`.
   - Recherche : `ZSearchSubject`, `zListDisplayText`. Nombres : `ZListFormat.numberFormatter`, `trueLabel`, `falseLabel` ; `ZFixedNumberDisplayFormatter`.
-  - Saisie : `ZPendingInput`, `ZFieldWidgetContext.setPendingInput` ; sur `ZFormController`, `setPendingInput`, `hasUnsavedChanges`, `hasPendingInput`, `isInputPending`, `pendingInputNames`, `commitPendingInputs`, qui rend `false` s'il reste une saisie impossible à écrire, et `pendingInputErrors`, leurs messages. `ZPendingInput.invalid` pour en déclarer une. `snapshot()` et `markPristine(saved:)` pour un enregistrement qui dure. `normalizeValue`, sur le contrôleur et sur `ZFieldWidgetContext`, pour réécrire la même valeur dans un autre format. `zRunOutsideBuild` pour écrire depuis `dispose`, `zDecimalCommaFormatters` pour un champ nombre à vous.
+  - Saisie : `ZPendingInput`, `setPendingInput` et `liveValue` sur `ZFieldWidgetContext` ; sur `ZFormController`, `setPendingInput`, `hasUnsavedChanges`, `hasPendingInput`, `isInputPending`, `pendingInputNames`, `commitPendingInputs`, qui rend `false` s'il reste une saisie impossible à écrire, et `pendingInputErrors`, leurs messages. `ZPendingInput.invalid` pour en déclarer une. `snapshot()` et `markPristine(saved:)` pour un enregistrement qui dure. `normalizeValue`, sur le contrôleur et sur `ZFieldWidgetContext`, pour réécrire la même valeur dans un autre format. `zRunOutsideBuild` pour écrire depuis `dispose`, `zDecimalCommaFormatters` pour un champ nombre à vous.
   - Grille : `ZListActionsColumn.columnName`, `actionsTrigger`, `actionsCollapsed`, `tintFor`, `queryKey` sur `ZListInteraction`. `ZRowTint` vient du cœur ; `zcrud_screen` le réexporte.
 - **`zcrud_screen`** : `ZFormOnlyController.hasUnsavedChanges`, `ZCrudScreen.headerSort` et `ZHeaderSortMode`, `ZRowActionsTrigger`, `ZListQueryPolicy.mutationScope` et `searchSubject`.
 - **`zcrud_list`** : `ZSfDataGridRenderer.freezeActionsColumn`.

@@ -541,11 +541,12 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
     );
   }
 
-  /// Abandonne un nombre illisible : le champ remontre la valeur écrite.
+  /// Abandonne un nombre illisible : le champ remontre la valeur écrite, même
+  /// pendant la frappe. Gardé, ce texte ne serait pas celui qui part.
   void _discardText() {
     _pendingInput = null;
     _setPendingInput(null);
-    _syncText(widget.controller.valueOf(widget.field.name));
+    _syncText(widget.controller.valueOf(widget.field.name), typing: true);
   }
 
   /// Validateur du champ de nombre. L'illisible y passe avant les règles
@@ -1286,12 +1287,14 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
 
   /// SYNC GUARDÉE : refléter une valeur EXTERNE dans le champ clavier
   /// UNIQUEMENT hors focus. Pendant l'édition (`hasFocus`), priorité
-  /// ABSOLUE à la saisie/au curseur — aucun write-back (sinon caret sauté).
+  /// ABSOLUE à la saisie/au curseur — aucun write-back (sinon caret sauté),
+  /// sauf abandon demandé ([typing]).
   ///
   /// La tranche d'un nombre illisible est vide : son texte reste, sauf si une
   /// valeur arrive d'ailleurs, qui le remplace.
-  void _syncText(Object? value) {
-    if (_focus!.hasFocus || (value == null && _pendingInput != null)) return;
+  void _syncText(Object? value, {bool typing = false}) {
+    if (_focus!.hasFocus && !typing) return;
+    if (value == null && _pendingInput != null) return;
     final s = _stringOf(value);
     if (_text!.text != s) {
       _text!.value = TextEditingValue(

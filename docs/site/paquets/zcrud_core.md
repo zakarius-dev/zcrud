@@ -131,11 +131,14 @@ Future<void> enregistrer(
 ```
 
 **Ce qui ne peut pas s'écrire arrête l'enregistrement.** Un nombre illisible (« 1.2.3 ») ou
-une coordonnée incomplète garde son texte à l'écran et montre un message sous le champ, à la
-sortie du champ ou à la première tentative d'enregistrement. Dans un formulaire à étapes,
-« Suivant » et « Terminer » s'arrêtent de la même façon, et une section ne se replie pas.
+une coordonnée incomplète garde son texte à l'écran, avec un message sous le champ : dès la
+sortie du champ pour un nombre, à la première tentative d'enregistrement pour les autres. Dans
+un formulaire à étapes, « Suivant » et « Terminer » s'arrêtent de la même façon, et une section
+ne se replie pas. Ce refus montre aussi les autres erreurs du formulaire ou de l'étape, même
+dans un champ jamais touché.
 Corriger ou effacer le texte libère le formulaire. « Précédent » reste libre et abandonne
-cette saisie, comme une condition qui masque son champ.
+cette saisie, comme une condition qui masque son champ. Un champ qui change seulement de
+place (une section paraît au-dessus de lui, la colonne devient une grille) garde son texte.
 
 `ZEditionSubmitController` et son bouton `ZSubmitButton` suivent cette séquence, avec la
 validation en plus : un formulaire invalide révèle ses erreurs sans appeler `onSubmit`. Si
@@ -171,10 +174,13 @@ void ecrire(ZFieldWidgetContext ctx, Object? valeur) {
 }
 ```
 
+`discard` remontre la valeur du formulaire, lue par `ctx.liveValue`, même si le champ a le
+focus : gardé, le texte ne serait pas celui qui part.
+
 Une saisie que votre champ ne sait pas écrire se déclare par
 `ZPendingInput.invalid('Heure incomplète')` : elle retient la fermeture et l'enregistrement,
-et le formulaire affiche ce message sous le champ. Un champ retiré de l'écran perd son signal d'office ; s'il doit écrire depuis
-`dispose`, il passe par `zRunOutsideBuild`.
+et le formulaire affiche ce message sous le champ. Un champ retiré de l'écran perd son signal
+d'office ; s'il doit écrire depuis `dispose`, il passe par `zRunOutsideBuild`.
 
 ## La liste {#liste}
 

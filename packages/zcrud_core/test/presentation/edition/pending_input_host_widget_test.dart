@@ -31,7 +31,7 @@ class _DiffereState extends State<_Differe> {
                   widget.ctx.setPendingInput?.call(null);
                 },
                 discard: () {
-                  _texte.text = _ecrit;
+                  _texte.text = '${widget.ctx.liveValue ?? ''}';
                   widget.ctx.setPendingInput?.call(null);
                 },
               ),
@@ -152,10 +152,21 @@ void main() {
           valeurs: const <String, Object?>{'note': 'écrit'},
           registre: _registre());
       await tester.enterText(_saisie, 'tapé');
+      form.commitPendingInputs();
+      await tester.pump();
+      await tester.enterText(_saisie, 'tapé encore');
       form.reset();
+      expect(_lu(tester, _saisie), 'écrit',
+          reason: 'la valeur restaurée, avant même que le champ se reconstruise');
       await tester.pump();
       expect(_lu(tester, _saisie), 'écrit');
       expect(form.hasUnsavedChanges.value, isFalse);
+    });
+
+    test('hors d’un formulaire, la valeur du moment est celle reçue', () {
+      final ZFieldWidgetContext ctx =
+          ZFieldWidgetContext(field: _note, value: 'reçue', onChanged: (_) {});
+      expect(ctx.liveValue, 'reçue');
     });
 
     testWidgets('un ornement ne peut ni écrire ni signaler',

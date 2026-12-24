@@ -39,6 +39,8 @@
 /// `ZcrudScope`/`ZcrudTheme` — aucune `Color`/label métier codé en dur.
 library;
 
+import 'package:flutter/services.dart'
+    show FilteringTextInputFormatter, TextInputFormatter;
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart' show ZcrudTheme;
 import 'package:zcrud_exam/zcrud_exam.dart';
@@ -127,8 +129,9 @@ class ZExamEditor extends StatefulWidget {
     super.key,
   });
 
-  /// Émis à la validation avec le `ZExam` COMPOSÉ (saisie PRÉSERVÉE, AC1). En
-  /// création (`initialExam == null`), l'`id` émis est `null` (AD-14).
+  /// Émis à la validation avec le `ZExam` COMPOSÉ (saisie PRÉSERVÉE, AC1), y
+  /// compris un seuil de rappel tapé et pas encore ajouté. En création
+  /// (`initialExam == null`), l'`id` émis est `null` (AD-14).
   final void Function(ZExam exam) onSubmit;
 
   /// Examen initial (édition). `null` ⇒ création (champs vides, `id == null`).
@@ -401,6 +404,8 @@ class _ZExamEditorState extends State<ZExamEditor> {
   /// `id == null` en création — AD-14). `reminderDaysBefore` copié DÉFENSIVEMENT
   /// dans l'ordre EXACT (aucune normalisation, AC3). `reminderTime` reste TYPÉ (AC2).
   void _submit() {
+    // Le seuil encore dans son champ part aussi : l'utilisateur l'y voit.
+    _addThreshold();
     final base = widget.initialExam ?? const ZExam();
     var exam = base.copyWith(
       folderId: widget.folderId ?? base.folderId,
@@ -569,6 +574,11 @@ class _ZExamEditorState extends State<ZExamEditor> {
                     controller: _thresholdController,
                     textAlign: TextAlign.start,
                     keyboardType: TextInputType.number,
+                    // Le bouton d'ajout ignore ce qui n'est pas un nombre entier
+                    // de jours : autant ne pas pouvoir le taper.
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.digitsOnly,
+                    ],
                     decoration: InputDecoration(
                       labelText: widget.thresholdLabel,
                       hintText: widget.thresholdHint,

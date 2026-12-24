@@ -57,15 +57,14 @@ class _ZHtmlEditorFieldState extends State<ZHtmlEditorField> {
   late final ZPendingInput _pendingInput =
       ZPendingInput(commit: _debouncer.flush, discard: _discard);
 
-  /// Le texte affiché ne vaut plus : abandonné, ou remplacé de l'extérieur,
-  /// pendant que le champ avait le foyer. Relu à la sortie du champ, sauf si
-  /// l'usager reprend sa saisie d'ici là.
+  /// Le texte affiché ne vaut plus : remplacé de l'extérieur pendant que le champ
+  /// avait le foyer. Relu à la sortie du champ, sauf si l'usager reprend sa saisie
+  /// d'ici là.
   bool _reloadOnBlur = false;
 
-  String get _incoming {
-    final Object? v = widget.ctx.value;
-    return v is String ? v : '';
-  }
+  String get _incoming => _htmlOf(widget.ctx.value);
+
+  static String _htmlOf(Object? value) => value is String ? value : '';
 
   @override
   void initState() {
@@ -108,14 +107,9 @@ class _ZHtmlEditorFieldState extends State<ZHtmlEditorField> {
     _signal(null);
   }
 
-  /// Abandonne la saisie en attente. Un champ qui a le foyer garde son texte et
-  /// reprend la valeur du formulaire quand il le perd.
-  void _discard() {
-    if (!_session.focus.hasFocus) return _load(_debouncer.lastSynced ?? '');
-    _reloadOnBlur = true;
-    _debouncer.discard();
-    _signal(null);
-  }
+  /// Abandonne la saisie en attente, même pendant la frappe : le champ remontre
+  /// la valeur du formulaire.
+  void _discard() => _load(_htmlOf(widget.ctx.liveValue));
 
   @override
   void didUpdateWidget(covariant ZHtmlEditorField oldWidget) {

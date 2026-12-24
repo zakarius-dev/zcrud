@@ -17,6 +17,7 @@ ZFieldSpec _lieu({
   ZGeoGeometry geometrie = ZGeoGeometry.point,
   List<ZValidatorSpec> validateurs = const <ZValidatorSpec>[],
   ZCondition? condition,
+  ZDerivation? derivation,
 }) =>
     ZFieldSpec(
       name: 'lieu',
@@ -24,6 +25,7 @@ ZFieldSpec _lieu({
       label: 'Lieu',
       validators: validateurs,
       condition: condition,
+      derivedFrom: derivation,
       config: ZGeoFieldConfig(
         geometry: geometrie,
         toolbarConfig: ZGeoEditorToolbarConfig.none,
@@ -417,17 +419,14 @@ void main() {
     ZGeoGeometry.point,
     ZGeoGeometry.polygon,
   ]) {
-    testWidgets('reset() pendant la saisie (${geometrie.name}) : le texte reste, '
-        'puis part à la sortie du champ', (WidgetTester tester) async {
+    testWidgets('reset() pendant la saisie (${geometrie.name}) retire aussitôt '
+        'le texte', (WidgetTester tester) async {
       final ZFormController form = await _ouvrir(tester, _Question(),
           champs: <ZFieldSpec>[_lieu(geometrie: geometrie)]);
       await tester.enterText(_champ('latitude'), '6.13');
       await tester.pump();
       form.reset();
-      await tester.pump();
-      expect(form.hasUnsavedChanges.value, isFalse);
-      expect(_texte(tester, 'latitude'), '6.13');
-      _quitter();
+      expect(_texte(tester, 'latitude'), '');
       await _reposer(tester);
       expect(_texte(tester, 'latitude'), '');
       expect(form.hasUnsavedChanges.value, isFalse);
@@ -459,6 +458,45 @@ void main() {
       expect(form.hasUnsavedChanges.value, isFalse);
     });
   }
+
+  testWidgets('reset() pendant la saisie rend aussitôt le point d’origine',
+      (WidgetTester tester) async {
+    final ZFormController form = await _ouvrir(tester, _Question(),
+        valeurs: const <String, Object?>{
+          'lieu': ZGeoPoint(lat: 6.13, lng: 1.22),
+        });
+    await tester.enterText(_champ('longitude'), '1.2.2');
+    await tester.pump();
+    expect(form.valueOf('lieu'), isNull);
+    form.reset();
+    expect(_texte(tester, 'longitude'), '1.22');
+    await _reposer(tester);
+    expect(_texte(tester, 'latitude'), '6.13');
+    expect(_texte(tester, 'longitude'), '1.22');
+    expect(form.valueOf('lieu'), const ZGeoPoint(lat: 6.13, lng: 1.22));
+    expect(form.hasUnsavedChanges.value, isFalse);
+  });
+
+  testWidgets('verrouillé pendant la saisie, le champ ne garde pas un texte que '
+      'plus personne ne peut corriger', (WidgetTester tester) async {
+    final ZFormController form = await _ouvrir(tester, _Question(),
+        champs: <ZFieldSpec>[
+          _lieu(
+            derivation: ZDerivation(
+              sources: const <String>['mode'],
+              overwrite: ZDerivationOverwrite.always,
+              readOnly: (Map<String, Object?> v) => v['mode'] == 'verrou',
+            ),
+          ),
+        ],
+        valeurs: const <String, Object?>{'lieu': null, 'mode': ''});
+    await tester.enterText(_champ('latitude'), '6.13');
+    await tester.pump();
+    form.setValue('mode', 'verrou');
+    await _reposer(tester);
+    expect(_texte(tester, 'latitude'), '');
+    expect(form.commitPendingInputs(), isTrue);
+  });
 
   testWidgets('ajouter le sommet candidat par le bouton retire son signal',
       (WidgetTester tester) async {

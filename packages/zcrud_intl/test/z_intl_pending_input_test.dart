@@ -225,18 +225,44 @@ void main() {
       expect(bascules, isEmpty);
     });
 
-    testWidgets('reset() pendant la saisie : le texte reste, puis part à la '
-        'sortie du champ', (WidgetTester tester) async {
-      final ZFormController form = await _ouvrir(tester, _Question());
+    testWidgets('reset() pendant la saisie rend aussitôt le montant d’origine',
+        (WidgetTester tester) async {
+      final ZFormController form = await _ouvrir(tester, _Question(),
+          valeur: const ZMoney(currencyCode: 'XOF', amount: 30));
       await tester.enterText(_montant, '12,5');
-      form.reset();
       await tester.pump();
+      form.reset();
+      expect(_affiche(tester), '30');
+      await _reposer(tester);
+      expect(_affiche(tester), '30');
+      expect(form.valueOf('prix'),
+          const ZMoney(currencyCode: 'XOF', amount: 30));
       expect(form.hasUnsavedChanges.value, isFalse);
-      expect(_affiche(tester), '12,5');
-      _quitter();
+    });
+
+    testWidgets('verrouillé pendant la saisie, le champ ne garde pas un montant '
+        'que plus personne ne peut corriger', (WidgetTester tester) async {
+      final ZFormController form = await _ouvrir(
+        tester,
+        _Question(),
+        champ: ZFieldSpec(
+          name: 'prix',
+          type: EditionFieldType.custom,
+          label: 'Prix',
+          derivedFrom: ZDerivation(
+            sources: const <String>['mode'],
+            overwrite: ZDerivationOverwrite.always,
+            readOnly: (Map<String, Object?> v) => v['mode'] == 'verrou',
+          ),
+        ),
+        valeur: const ZMoney(currencyCode: 'XOF', amount: 30),
+      );
+      await tester.enterText(_montant, '12,5');
+      await tester.pump();
+      form.setValue('mode', 'verrou');
       await _reposer(tester);
       expect(_affiche(tester), '');
-      expect(form.hasUnsavedChanges.value, isFalse);
+      expect(form.commitPendingInputs(), isTrue);
     });
 
     testWidgets('reprendre sa saisie après un reset() la garde',

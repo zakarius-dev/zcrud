@@ -70,11 +70,17 @@ bool zIsFieldActive(
 /// sur une collection vide). Un champ dont la condition d'affichage est fausse
 /// est **ignoré** : il ne peut pas bloquer une soumission.
 ///
+/// Sans [persistedValueOf], une condition `ZValueSource.persisted` lit les
+/// valeurs enregistrées de [controller], comme à l'écran. [contextValueOf] est
+/// nécessaire à une condition `ZValueSource.context` : lui donner le contexte
+/// passé à `DynamicEdition`.
+///
 /// Un champ dont la saisie **ne peut pas être écrite**
 /// (`ZFormController.pendingInputErrors` : nombre illisible, coordonnée
 /// incomplète) est en erreur, même sans validateur : sa valeur est vide alors
 /// que l'utilisateur voit son texte. Son message passe avant celui du
-/// validateur, et compte aussi pour un nom que [fields] ne déclare pas.
+/// validateur. Il compte quelle que soit la condition du champ, et aussi pour un
+/// nom que [fields] ne déclare pas : seul un champ à l'écran le signale.
 ///
 /// Aucune révélation d'erreur ici : la fonction est pure. C'est à l'appelant
 /// d'appeler `ZFormController.revealErrors` s'il veut afficher les messages.
@@ -89,20 +95,23 @@ Map<String, String> zValidateFormFields({
   ZValueOf? contextValueOf,
 }) {
   final errors = <String, String>{};
-  final unwritable = Map<String, String>.of(controller.pendingInputErrors.value);
+  final unwritable = controller.pendingInputErrors.value;
   for (final field in fields) {
-    final inputError = unwritable.remove(field.name);
+    final inputError = unwritable[field.name];
+    if (inputError != null) {
+      errors[field.name] = inputError;
+      continue;
+    }
     if (!zIsFieldActive(
       field,
       controller.valueOf,
-      persistedValueOf: persistedValueOf,
+      persistedValueOf: persistedValueOf ?? controller.baselineValueOf,
       contextValueOf: contextValueOf,
     )) {
       continue;
     }
-    final error = inputError ??
-        ZCrossFieldValidator.compileField(field, controller)
-            ?.call(zValidationText(controller.valueOf(field.name)));
+    final error = ZCrossFieldValidator.compileField(field, controller)
+        ?.call(zValidationText(controller.valueOf(field.name)));
     if (error != null) errors[field.name] = error;
   }
   return errors..addAll(unwritable);
@@ -243,8 +252,9 @@ String zRemovedFilesKey(String fieldName) => '${fieldName}_removed';
 /// de [fields] qui ont le droit d'être écrits.
 ///
 /// Sont **écartés** :
-/// * les champs dont la condition d'affichage est fausse — ce que l'utilisateur
-///   ne voit pas, il ne l'a pas décidé ;
+/// * les champs dont la condition d'affichage est fausse, jugée comme dans
+///   [zValidateFormFields] — ce que l'utilisateur ne voit pas, il ne l'a pas
+///   décidé ;
 /// * les champs en **lecture seule** (`ZFieldSpec.readOnly`), qu'aucune saisie
 ///   ne peut avoir modifiés.
 ///
@@ -279,7 +289,7 @@ Map<String, dynamic> zNormalizeFormValues({
     if (!zIsFieldActive(
       field,
       controller.valueOf,
-      persistedValueOf: persistedValueOf,
+      persistedValueOf: persistedValueOf ?? controller.baselineValueOf,
       contextValueOf: contextValueOf,
     )) {
       continue;

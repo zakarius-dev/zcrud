@@ -25,7 +25,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - Lecture : un tableau a une grille ; une vidéo, un `iframe` ou un SVG est une mention ; les marges et bordures CSS ne sont pas rendues.
 - Un champ vidé rend `''`.
 - Un contenu collé perd ses scripts et ses gestionnaires d'événements. Un script déjà présent dans la valeur est conservé, jamais exécuté : une application qui publie ce HTML l'assainit elle-même.
-- Le champ s'écrit 400 ms après la dernière frappe. Enregistrer avant ce délai envoie quand même le texte affiché, et fermer demande confirmation.
+- Le champ s'écrit 400 ms après la dernière frappe. Enregistrer avant ce délai envoie quand même le texte affiché, et fermer demande confirmation. `reset()` remplace aussitôt un texte pas encore écrit.
 
 ## 3.62.0 — 2026-12-22
 

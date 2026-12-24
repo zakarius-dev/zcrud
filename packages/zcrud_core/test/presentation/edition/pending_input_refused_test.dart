@@ -264,7 +264,7 @@ void main() {
       expect(form.hasPendingInput.value, isFalse);
     });
 
-    testWidgets('reset() rend la valeur, tout de suite ou à la sortie du champ',
+    testWidgets('reset() rend la valeur tout de suite, même pendant la frappe',
         (WidgetTester tester) async {
       final ZFormController form = await _page(
           tester, const <ZFieldSpec>[_montant],
@@ -279,44 +279,43 @@ void main() {
       await tester.enterText(_saisie('Montant'), '1.2.3');
       form.reset();
       await tester.pumpAndSettle();
-      expect(_lu(tester, _saisie('Montant')), '1.2.3');
-      expect(form.hasUnsavedChanges.value, isFalse);
-      await _quitter(tester);
-      await tester.pumpAndSettle();
-      expect(_lu(tester, _saisie('Montant')), isEmpty);
+      expect(_lu(tester, _saisie('Montant')), isEmpty,
+          reason: 'gardé, il ne serait pas ce qui part');
       expect(find.text(_illisible), findsNothing);
       expect(form.hasUnsavedChanges.value, isFalse);
     });
 
-    testWidgets('verrouillé entre-temps, il ne retient plus l’enregistrement',
-        (WidgetTester tester) async {
-      final List<Map<String, Object?>> envois = <Map<String, Object?>>[];
-      final ZFormController form = await _page(
-        tester,
-        <ZFieldSpec>[
-          ZFieldSpec(
-            name: 'montant',
-            type: EditionFieldType.number,
-            label: 'Montant',
-            derivedFrom: ZDerivation(
-              sources: const <String>['mode'],
-              overwrite: ZDerivationOverwrite.always,
-              readOnly: (Map<String, Object?> v) => v['mode'] == 'verrou',
+    for (final bool enFrappe in <bool>[false, true]) {
+      testWidgets('verrouillé ${enFrappe ? 'pendant la frappe' : 'entre-temps'}, '
+          'il ne retient plus l’enregistrement', (WidgetTester tester) async {
+        final List<Map<String, Object?>> envois = <Map<String, Object?>>[];
+        final ZFormController form = await _page(
+          tester,
+          <ZFieldSpec>[
+            ZFieldSpec(
+              name: 'montant',
+              type: EditionFieldType.number,
+              label: 'Montant',
+              derivedFrom: ZDerivation(
+                sources: const <String>['mode'],
+                overwrite: ZDerivationOverwrite.always,
+                readOnly: (Map<String, Object?> v) => v['mode'] == 'verrou',
+              ),
             ),
-          ),
-        ],
-        valeurs: const <String, Object?>{'mode': ''},
-        envois: envois,
-      );
-      await tester.enterText(_saisie('Montant'), '1.2.3');
-      await _quitter(tester);
-      form.setValue('mode', 'verrou');
-      await tester.pumpAndSettle();
-      expect(_lu(tester, _saisie('Montant')), isEmpty,
-          reason: 'plus personne ne pourrait le corriger');
-      await _appuyer(tester, 'ENREGISTRER');
-      expect(envois, hasLength(1));
-    });
+          ],
+          valeurs: const <String, Object?>{'mode': ''},
+          envois: envois,
+        );
+        await tester.enterText(_saisie('Montant'), '1.2.3');
+        if (!enFrappe) await _quitter(tester);
+        form.setValue('mode', 'verrou');
+        await tester.pumpAndSettle();
+        expect(_lu(tester, _saisie('Montant')), isEmpty,
+            reason: 'plus personne ne pourrait le corriger');
+        await _appuyer(tester, 'ENREGISTRER');
+        expect(envois, hasLength(1));
+      });
+    }
   });
 
   testWidgets('un widget d’hôte incomplet retient l’enregistrement : le message '

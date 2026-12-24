@@ -236,26 +236,34 @@ void main() {
     expect(bascules, <bool>[true]);
   });
 
-  testWidgets(
-      'reset() pendant la saisie : le texte reste, puis cède sa place à la '
-      'sortie du champ sans jamais s’écrire', (WidgetTester tester) async {
-    final ZFormController form = await _ouvrir(
-      tester,
-      _Question(),
-      valeurs: const <String, Object?>{'note': '<p>Origine</p>'},
-    );
-    await _saisir(tester, 'Abandonné');
-    form.reset();
-    expect(form.hasUnsavedChanges.value, isFalse);
-    await _reposer(tester);
-    expect(_affiche(tester), 'Abandonné\n');
-    expect(form.valueOf('note'), '<p>Origine</p>');
-    FocusManager.instance.primaryFocus!.unfocus();
-    await _reposer(tester);
-    expect(_affiche(tester), 'Origine\n');
-    expect(form.valueOf('note'), '<p>Origine</p>');
-    expect(form.hasUnsavedChanges.value, isFalse);
-  });
+  for (final bool ecrit in <bool>[false, true]) {
+    testWidgets(
+        'reset() pendant la saisie rend aussitôt le texte d’origine, sans '
+        'jamais écrire celui qu’il abandonne'
+        '${ecrit ? ', même après une première écriture' : ''}',
+        (WidgetTester tester) async {
+      final ZFormController form = await _ouvrir(
+        tester,
+        _Question(),
+        valeurs: const <String, Object?>{'note': '<p>Origine</p>'},
+      );
+      if (ecrit) {
+        await _saisir(tester, 'Écrit');
+        await _reposer(tester);
+        expect(form.valueOf('note'), '<p>Écrit</p>');
+        await _remplacer(tester, 'Abandonné');
+      } else {
+        await _saisir(tester, 'Abandonné');
+      }
+      form.reset();
+      await tester.pump();
+      expect(_affiche(tester), 'Origine\n');
+      await _reposer(tester);
+      expect(_affiche(tester), 'Origine\n');
+      expect(form.valueOf('note'), '<p>Origine</p>');
+      expect(form.hasUnsavedChanges.value, isFalse);
+    });
+  }
 
   for (final String origine in <String>['<p>Origine</p>', ' ']) {
     testWidgets('reset() hors foyer retire aussitôt ce qui n’est pas écrit '

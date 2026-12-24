@@ -194,6 +194,30 @@ void main() {
       expect(exam.reminderDaysBefore, <int>[3, 3, 10]);
     });
 
+    testWidgets('un seuil tapé et pas encore ajouté part avec l\'examen',
+        (tester) async {
+      ZExam? emitted;
+      await tester.pumpWidget(_host(ZExamEditor(
+        onSubmit: (e) => emitted = e,
+        addThresholdSemanticLabel: 'ADD-THRESHOLD',
+      )));
+      await tester.pump();
+      final champ = find.byType(TextField).at(1);
+      await tester.enterText(champ, '7');
+      await tester.tap(find.byTooltip('ADD-THRESHOLD'));
+      await tester.pump();
+      // Le champ n'accepte que des chiffres : rien d'illisible à y laisser.
+      await tester.enterText(champ, '-3j');
+      expect(tester.widget<TextField>(champ).controller!.text, '3');
+      await tester.tap(find.byType(ElevatedButton));
+      await tester.pump();
+      expect(emitted!.reminderDaysBefore, <int>[7, 3]);
+      expect(tester.widget<TextField>(champ).controller!.text, isEmpty);
+      // Un champ vide n'ajoute rien.
+      await tester.tap(find.byType(ElevatedButton));
+      expect(emitted!.reminderDaysBefore, <int>[7, 3]);
+    });
+
     testWidgets('retrait d\'un seuil : les autres conservent leur ordre',
         (tester) async {
       ZExam? emitted;

@@ -339,22 +339,32 @@ void main() {
             reason: 'écrit d’abord, signal retiré ensuite');
       });
 
-      testWidgets('reset() pendant la saisie : le texte reste, puis cède sa '
-          'place à la sortie du champ sans jamais s’écrire',
-          (WidgetTester tester) async {
-        final ZFormController form = await _ouvrir(tester, voie, _Question(),
-            valeurs: const <String, Object?>{'notes': _origine});
-        await _saisir(tester, 'Abandonné');
-        form.reset();
-        await _reposer(tester);
-        expect(form.hasUnsavedChanges.value, isFalse);
-        expect(_affiche(tester), 'Abandonné\n');
-        _quitter();
-        await _reposer(tester);
-        expect(_affiche(tester), 'Origine\n');
-        expect(_texte(form.valueOf('notes')), 'Origine\n');
-        expect(form.hasUnsavedChanges.value, isFalse);
-      });
+      for (final bool ecrit in <bool>[false, true]) {
+        testWidgets(
+            'reset() pendant la saisie rend aussitôt le texte d’origine, sans '
+            'jamais écrire celui qu’il abandonne'
+            '${ecrit ? ', même après une première écriture' : ''}',
+            (WidgetTester tester) async {
+          final ZFormController form = await _ouvrir(tester, voie, _Question(),
+              valeurs: const <String, Object?>{'notes': _origine});
+          if (ecrit) {
+            await _saisir(tester, 'Écrit');
+            form.commitPendingInputs();
+            await tester.pump();
+            await _remplacer(tester, 'Abandonné');
+          } else {
+            await _saisir(tester, 'Abandonné');
+          }
+          expect(form.pendingInputNames, <String>['notes']);
+          form.reset();
+          await tester.pump();
+          expect(_affiche(tester), 'Origine\n');
+          await _reposer(tester);
+          expect(_affiche(tester), 'Origine\n');
+          expect(_texte(form.valueOf('notes')), 'Origine\n');
+          expect(form.hasUnsavedChanges.value, isFalse);
+        });
+      }
 
       testWidgets('un texte abandonné par reset() ne s’écrit pas non plus au '
           'démontage', (WidgetTester tester) async {

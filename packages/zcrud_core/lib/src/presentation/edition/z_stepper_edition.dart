@@ -408,6 +408,9 @@ class ZStepperEdition extends StatefulWidget {
   final VoidCallback? onComplete;
 
   /// Notifié après un changement d'étape effectif (index cible).
+  ///
+  /// Pas appelé quand une étape conditionnelle paraît ou disparaît avant l'étape
+  /// courante : l'utilisateur reste où il est, seul l'index de son étape change.
   final ValueChanged<int>? onStepChanged;
 
   /// Hook d'instrumentation : appelé à chaque (re)build **structurel** du chrome
@@ -483,7 +486,7 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
   final List<Listenable> _guardListenables = <Listenable>[];
 
   /// Dernières contributions de fenêtre remontées par les sous-steppers
-  /// imbriqués montés, **indexées par index d'étape**.
+  /// imbriqués montés, **par rang déclaré** ([_declaredIndex]).
   ///
   /// Une `Map` et non un champ unique : en mode `showAllSteps`, PLUSIEURS
   /// sous-steppers sont montés **simultanément** (une étape dépliée peut en
@@ -518,6 +521,17 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
 
   List<ZEditionStep> get _steps => _effective;
 
+  /// Rang **déclaré** (dans `widget.steps`) de chaque étape effective : son
+  /// identité, quand une étape conditionnelle qui la précède apparaît ou
+  /// disparaît et décale son index.
+  List<int> _declaredIndex = const <int>[];
+
+  /// Place stable du contenu de chaque étape, par rang déclaré : ses champs
+  /// gardent leur saisie et leur focus quand son index change, ou quand la
+  /// présentation change autour d'elle (indicateur déplacé par une rotation,
+  /// passage à l'accordéon).
+  final Map<int, GlobalKey> _stepPlaces = <int, GlobalKey>{};
+
   /// Tic structurel bumpé quand l'ENSEMBLE des étapes effectives change — le
   /// chrome le observe au même titre que l'index courant (canal STRUCTUREL,
   /// jamais une tranche de valeur).
@@ -525,16 +539,27 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
 
   /// Recalcule les étapes effectives. Rend `true` si l'ensemble a CHANGÉ.
   bool _recomputeEffective() {
+    _declaredIndex = <int>[
+      for (var i = 0; i < widget.steps.length; i++)
+        if (_isMet(widget.steps[i].condition)) i,
+    ];
     final List<ZEditionStep> next = <ZEditionStep>[
-      for (final ZEditionStep s in widget.steps)
-        if (s.condition == null ||
-            evaluateZCondition(s.condition!, widget.controller.valueOf))
-          s,
+      for (final int i in _declaredIndex) widget.steps[i],
     ];
     final bool changed = !listEquals(next, _effective);
     _effective = next;
     return changed;
   }
+
+  /// `true` si [condition] est absente ou satisfaite, avec les mêmes sources que
+  /// `DynamicEdition` : valeurs courantes et valeurs enregistrées.
+  bool _isMet(ZCondition? condition) =>
+      condition == null ||
+      evaluateZCondition(
+        condition,
+        widget.controller.valueOf,
+        persistedValueOf: widget.controller.baselineValueOf,
+      );
 
   int get _lastStep => _steps.length - 1;
 
@@ -714,17 +739,13 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
           if (_specByName[name] != null) _specByName[name]!,
       ];
 
-  bool _condVisible(ZFieldSpec f) =>
-      f.condition == null ||
-      evaluateZCondition(f.condition!, widget.controller.valueOf);
-
   /// Champs **directs visibles** (conditionnels honorés) d'une étape, en ordre
   /// canonique du catalogue (cohérent avec [DynamicEdition]).
   List<String> _visibleDirectOf(ZEditionStep step) {
     final names = step.fields.toSet();
     return <String>[
       for (final f in widget.fields)
-        if (names.contains(f.name) && _condVisible(f)) f.name,
+        if (names.contains(f.name) && _isMet(f.condition)) f.name,
     ];
   }
 
@@ -760,7 +781,8 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
       }
       final nested = _steps[i].nestedSteps;
       if (nested == null) continue;
-      for (final n in _childContributions[i] ?? _initialUnion(nested, 0)) {
+      for (final n in _childContributions[_declaredIndex[i]] ??
+          _initialUnion(nested, 0)) {
         if (seen.add(n)) out.add(n);
       }
     }
@@ -786,7 +808,8 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
     final base = _windowFor(i);
     final nested = _steps[i].nestedSteps;
     if (nested == null) return base;
-    final childPart = _childContributions[i] ?? _initialUnion(nested, 0);
+    final childPart =
+        _childContributions[_declaredIndex[i]] ?? _initialUnion(nested, 0);
     // UNION, pas concaténation. Un même nom peut apparaître à deux niveaux
     // (étape parente ET sous-étape) : le publier deux fois ferait monter le
     // champ deux fois dans `DynamicEdition` — deux widgets sur la même tranche.
@@ -881,8 +904,8 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
   }
 
   /// Reçoit la contribution d'un sous-stepper imbriqué et ré-agrège vers le haut.
-  void _onChildWindow(int stepIndex, List<String> w) {
-    _childContributions[stepIndex] = w;
+  void _onChildWindow(int declaredIndex, List<String> w) {
+    _childContributions[declaredIndex] = w;
     _publishWindow();
   }
 
@@ -921,16 +944,30 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
         if (step.condition != null) step.condition,
     ];
     if (conditions.isEmpty) return;
-    for (final g in zGuardFieldsOf(conditions)) {
-      final l = widget.controller.fieldListenable(g);
+    for (final l in <Listenable>[
+      for (final g in zGuardFieldsOf(conditions))
+        widget.controller.fieldListenable(g),
+      // `reseed` change les valeurs enregistrées sans toucher de tranche de garde.
+      if (zHasPersistedGuard(conditions)) widget.controller.reseedRevision,
+    ]) {
       l.addListener(_onGuardChanged);
       _guardListenables.add(l);
     }
   }
 
   void _onGuardChanged() {
+    final int current = _boundedStep(_currentStep.value);
+    final int? declared =
+        current < _declaredIndex.length ? _declaredIndex[current] : null;
     final bool changed = _recomputeEffective();
     if (changed) {
+      // L'utilisateur reste sur SON étape : une étape qui apparaît ou disparaît
+      // avant elle décale son index, pas l'écran.
+      final int kept = declared == null ? -1 : _declaredIndex.indexOf(declared);
+      if (kept >= 0 && kept != current) {
+        _currentStep.value = kept;
+        _persistStep(kept);
+      }
       _onEffectiveStepsChanged();
       return;
     }
@@ -1444,7 +1481,10 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
     }
     return _contentMemo.putIfAbsent(
       index,
-      () => _stepContent(index, reveal, bounded: bounded),
+      () => KeyedSubtree(
+        key: _stepPlaces.putIfAbsent(_declaredIndex[index], GlobalKey.new),
+        child: _stepContent(index, reveal, bounded: bounded),
+      ),
     );
   }
 
@@ -1464,6 +1504,7 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
   Widget _stepContent(int index, bool reveal, {bool? bounded}) {
     final bool isBounded = bounded ?? !widget.unbounded;
     final step = _steps[index];
+    final int declared = _declaredIndex[index];
     final mode = reveal
         ? AutovalidateMode.always
         : AutovalidateMode.onUserInteraction;
@@ -1473,7 +1514,7 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
     final hasNested = step.nestedSteps != null && !_tooDeep;
 
     final edition = DynamicEdition(
-      key: ValueKey<String>('zstep:$index'),
+      key: ValueKey<String>('zstep:$declared'),
       controller: widget.controller,
       fields: _stepSpecs(index),
       sections: step.sections,
@@ -1510,7 +1551,7 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
     // « RenderFlex children have non-zero flex but incoming height constraints
     // are unbounded » — le pendant exact du Bug 1 sur l'autre axe).
     final Widget nestedStepper = ZStepperEdition(
-            key: ValueKey<String>('znest:$index'),
+            key: ValueKey<String>('znest:$declared'),
             controller: widget.controller,
             fields: widget.fields,
             steps: step.nestedSteps!,
@@ -1527,7 +1568,7 @@ class _ZStepperEditionState extends State<ZStepperEdition> {
             nested: true,
             depth: widget.depth + 1,
             unbounded: !isBounded,
-            onNestedWindowChanged: (w) => _onChildWindow(index, w),
+            onNestedWindowChanged: (w) => _onChildWindow(declared, w),
             revealTrigger: _childRevealTick,
             // Le sous-stepper hérite du store et prend pour préfixe la portée
             // de l'étape qui le porte : ses propres sous-étapes dérivent la

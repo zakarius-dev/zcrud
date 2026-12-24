@@ -18,6 +18,6 @@
 ### Corrigé
 
 - Devise : le montant accepte la virgule décimale (« 12,5 »), sauf dans les langues où elle groupe les milliers. Il partait vide.
-- Devise : un montant illisible retient la fermeture et arrête l'enregistrement, avec « Nombre invalide » sous le champ. Il partait vide, sans rien dire. Une reconstruction ne l'efface plus.
+- Devise : un montant illisible retient la fermeture et arrête l'enregistrement, avec « Nombre invalide » sous le champ. Il partait vide, sans rien dire. Une reconstruction ne l'efface plus ; `reset()` le remplace aussitôt.
 - Téléphone, adresse et région : une valeur chargée pendant la saisie est relue à la sortie du champ. `reset()` rend aussi le pays d'origine de l'adresse et la devise d'origine.
 - Téléphone : l'indicatif suit la valeur chargée ou réinitialisée, et un numéro stocké avec des espaces ne rend plus le formulaire modifié à l'ouverture.

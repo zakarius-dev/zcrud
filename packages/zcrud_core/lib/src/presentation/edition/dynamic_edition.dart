@@ -1020,6 +1020,7 @@ class _DynamicEditionState extends State<DynamicEdition> {
 
   Widget _buildFlat(List<String> visible) {
     final rows = <_EditionRow>[];
+    final placed = <String>{};
     String? currentSection;
     for (final name in visible) {
       final spec = _specByName[name];
@@ -1034,7 +1035,7 @@ class _DynamicEditionState extends State<DynamicEdition> {
         rows.add(_EditionRow.header(section));
       }
       currentSection = section;
-      rows.add(_EditionRow.field(_effective(spec)));
+      rows.add(_EditionRow.field(_effective(spec), _placeOf(name, placed)));
     }
 
     // Index inverse `Key → position` : permet au `ListView.builder` (sliver
@@ -1087,6 +1088,7 @@ class _DynamicEditionState extends State<DynamicEdition> {
   Widget _buildGrouped(List<String> visible) {
     final visibleSet = visible.toSet();
     final blocks = <Widget>[];
+    final placed = <String>{};
 
     // Index inverse `Key → position` des BLOCS : comme le chemin plat, il permet
     // au `ListView.builder` (sliver paresseux) de RETROUVER l'`Element` d'un bloc
@@ -1138,7 +1140,7 @@ class _DynamicEditionState extends State<DynamicEdition> {
       final key = lastEmittedSection == null
           ? 'block:__loose__'
           : 'block:__loose__:after:$lastEmittedSection';
-      addBlock(ValueKey<String>(key), _membersLayout(loose));
+      addBlock(ValueKey<String>(key), _membersLayout(loose, placed));
       loose = <ZFieldSpec>[];
     }
 
@@ -1182,7 +1184,7 @@ class _DynamicEditionState extends State<DynamicEdition> {
             ?header,
             // Repli = masquage VISUEL sans destruction de slice (les membres ne
             // sont simplement pas montés ; le controller conserve leurs tranches).
-            if (expanded) _sectionMembers(section, members),
+            if (expanded) _sectionMembers(section, members, placed),
           ],
         ),
       );
@@ -1232,7 +1234,7 @@ class _DynamicEditionState extends State<DynamicEdition> {
   /// Dispose une liste de champs : en **grille 12 colonnes** si [widget.layout]
   /// est fourni, sinon en colonne pleine largeur. Chaque cellule est keyée
   /// `ValueKey(name)` (place stable NON contournable).
-  Widget _membersLayout(List<ZFieldSpec> members) {
+  Widget _membersLayout(List<ZFieldSpec> members, Set<String> placed) {
     if (widget.layout.isEmpty) {
       // Écart UNIFORME entre deux membres consécutifs (plus de table
       // type-dépendante — cf. `zFieldGapAfter`), jamais après le dernier ;
@@ -1246,6 +1248,7 @@ class _DynamicEditionState extends State<DynamicEdition> {
           _buildField(
             context,
             members[i],
+            _placeOf(members[i].name, placed),
             gapAfter: i < members.length - 1 ? base : 0,
           ),
       ];
@@ -1274,7 +1277,8 @@ class _DynamicEditionState extends State<DynamicEdition> {
         for (final spec in members) ValueKey<String>(spec.name),
       ],
       children: <Widget>[
-        for (final spec in members) _fieldChild(context, spec),
+        for (final spec in members)
+          _fieldChild(context, spec, _placeOf(spec.name, placed)),
       ],
     );
   }
@@ -1284,8 +1288,12 @@ class _DynamicEditionState extends State<DynamicEdition> {
   /// — `BorderDirectional(start:)`, il bascule de côté en RTL, invariant
   /// AD-13). Aucun filet déclaré ⇒ le `_membersLayout` nu, à l'identique :
   /// aucun widget n'est ajouté à l'arbre d'un hôte passif.
-  Widget _sectionMembers(ZEditionSection section, List<ZFieldSpec> members) {
-    final body = _membersLayout(members);
+  Widget _sectionMembers(
+    ZEditionSection section,
+    List<ZFieldSpec> members,
+    Set<String> placed,
+  ) {
+    final body = _membersLayout(members, placed);
     final rail = section.style?.startRailColor;
     if (rail == null) return body;
     return DecoratedBox(
@@ -1300,6 +1308,18 @@ class _DynamicEditionState extends State<DynamicEdition> {
       child: body,
     );
   }
+
+  /// Place stable de chaque champ : son état (texte pas encore écrit, focus,
+  /// curseur) le suit quand il change de parent — une section apparaît ou
+  /// disparaît au-dessus de lui, la colonne devient une grille. Les `ValueKey`
+  /// des listes ne suivent qu'un changement de rang sous le même parent.
+  final Map<String, GlobalKey> _fieldPlaces = <String, GlobalKey>{};
+
+  /// Place stable de [name], ou `null` si [placed] l'a déjà donnée : un champ que
+  /// deux sections revendiquent est monté deux fois, et n'a qu'une place.
+  Key? _placeOf(String name, Set<String> placed) => placed.add(name)
+      ? _fieldPlaces.putIfAbsent(name, GlobalKey.new)
+      : null;
 
   void _toggleSection(String title) {
     // Replier démonte les champs de la section : ce qu'ils affichent sans
@@ -1322,21 +1342,25 @@ class _DynamicEditionState extends State<DynamicEdition> {
   }
 
   /// Sous-arbre RENDU d'un champ (dispatcher par type ou `fieldBuilder` custom),
-  /// **sans** la place stable — celle-ci est posée par l'appelant (`KeyedSubtree`
-  /// en colonne/plat, ou la clé de cellule `keys` en grille).
-  Widget _fieldChild(BuildContext context, ZFieldSpec spec) {
+  /// à sa place stable [place]. La clé locale (`KeyedSubtree` en colonne/plat,
+  /// `keys` en grille) reste posée par l'appelant.
+  Widget _fieldChild(BuildContext context, ZFieldSpec spec, Key? place) {
     final builder = widget.fieldBuilder;
     return builder != null
         // Un builder fourni n'a RIEN à recopier : le mode de présentation est
         // posé dans le contexte (`ZReadModeScope`) et lu par le champ qu'il
         // monte. C'est ce qui empêche la consultation de se perdre au premier
         // builder de remplacement.
-        ? builder(context, widget.controller, spec)
+        ? KeyedSubtree(
+            key: place,
+            child: builder(context, widget.controller, spec),
+          )
         // Le dispatcher par défaut reçoit le mode en clair — même valeur que
         // celle du contexte, mais explicite là où elle est décidée.
         // `_effective` conserve `readOnly:true` (repli sûr des familles non
-        // fiche-ables).
+        // fiche-ables). Sa place est posée sur lui : aucun nœud de plus.
         : ZFieldWidget(
+            key: place,
             controller: widget.controller,
             field: spec,
             readMode: widget.readOnly,
@@ -1345,7 +1369,8 @@ class _DynamicEditionState extends State<DynamicEdition> {
 
   Widget _buildField(
     BuildContext context,
-    ZFieldSpec spec, {
+    ZFieldSpec spec,
+    Key? place, {
     double gapAfter = 0,
   }) {
     // L'écart inter-champ est porté par un `Padding` ENVELOPPANT (inset
@@ -1375,7 +1400,7 @@ class _DynamicEditionState extends State<DynamicEdition> {
       padding: EdgeInsetsDirectional.only(bottom: gapAfter),
       child: KeyedSubtree(
         key: ValueKey<String>(spec.name),
-        child: _fieldChild(context, spec),
+        child: _fieldChild(context, spec, place),
       ),
     );
   }
@@ -1384,11 +1409,16 @@ class _DynamicEditionState extends State<DynamicEdition> {
 /// Ligne du `ListView` PLAT : soit un **en-tête** de section, soit un **champ**.
 @immutable
 class _EditionRow {
-  const _EditionRow.header(this.title) : spec = null;
-  const _EditionRow.field(this.spec) : title = null;
+  const _EditionRow.header(this.title)
+      : spec = null,
+        place = null;
+  const _EditionRow.field(this.spec, this.place) : title = null;
 
   final String? title;
   final ZFieldSpec? spec;
+
+  /// Place stable du champ ([_DynamicEditionState._placeOf]).
+  final Key? place;
 
   /// Clé du widget d'ITEM (celle posée à la RACINE par `_buildField` :
   /// `ValueKey('field:<name>')`) — `null` pour un en-tête (non keyé). Alimente
@@ -1411,7 +1441,7 @@ class _EditionRow {
   }) {
     final header = title;
     if (header != null) return _SectionHeader(title: header);
-    return parent._buildField(context, spec!, gapAfter: gapAfter);
+    return parent._buildField(context, spec!, place, gapAfter: gapAfter);
   }
 }
 

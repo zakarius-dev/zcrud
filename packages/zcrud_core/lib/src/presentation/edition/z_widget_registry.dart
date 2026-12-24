@@ -169,6 +169,15 @@ class ZFieldWidgetContext {
   /// Valeur COURANTE de la tranche `field.name` (lue par le builder hôte).
   final Object? value;
 
+  /// Valeur de la tranche **à l'instant de l'appel**, là où [value] date de la
+  /// dernière construction. C'est elle qu'il faut relire dans
+  /// `ZPendingInput.discard`, que `ZFormController.reset()` appelle avant de
+  /// reconstruire le champ. Rend [value] hors d'un formulaire.
+  Object? get liveValue {
+    final ZValueOf? read = valueOf;
+    return read == null ? value : read(field.name);
+  }
+
   /// Écrit une nouvelle valeur dans la tranche (branché sur `setValue`).
   ///
   /// **Inerte pour un ornement** `ZFieldAdornment.widget` : un ornement est un

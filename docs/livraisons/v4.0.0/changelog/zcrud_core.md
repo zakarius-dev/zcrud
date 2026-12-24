@@ -24,11 +24,12 @@
 - `ZRowTint` est défini ici ; `zcrud_screen` le réexporte.
 - `ZPendingInput` et `ZFormController.setPendingInput` : un champ signale une saisie affichée et pas encore écrite. `hasUnsavedChanges`, `hasPendingInput`, `isInputPending` et `pendingInputNames` la montrent, `commitPendingInputs` l'écrit. `isDirty` ne change pas.
 - `ZPendingInput.invalid` : une saisie qui ne peut pas être écrite (incomplète, illisible) porte son message et retient l'enregistrement. `commitPendingInputs` rend alors `false`, et `ZFormController.pendingInputErrors` donne le message de chaque champ.
-- `ZFieldWidgetContext.setPendingInput` : le même signal pour un widget de l'application.
+- `ZFieldWidgetContext.setPendingInput` : le même signal pour un widget de l'application. `liveValue` y donne la valeur du champ à l'instant de l'appel, à remontrer dans `ZPendingInput.discard`.
 - `zDecimalCommaFormatters` : la virgule décimale dans un champ de l'application.
 - `zRunOutsideBuild` : écrire dans un formulaire depuis `dispose` sans casser l'arbre.
 - `ZFormController.snapshot()` et `markPristine(saved:)` : ce qui a réellement été envoyé devient la référence, et ce qui a changé depuis reste à enregistrer. La réponse du serveur s'écrit par `reseed`, dans `onSubmit`.
 - `ZFormController.normalizeValue` et `ZFieldWidgetContext.normalizeValue` : réécrire la même valeur dans un autre format sans rendre le formulaire modifié.
+- `ZEditionSubmitController.conditionContext` : le contexte des conditions `ZValueSource.context`, à donner aussi à `DynamicEdition`. Sans lui, un champ que ce contexte affiche n'est pas validé.
 
 ### Modifié
 
@@ -40,6 +41,8 @@
 - `ZDiscardGuard` écoute `hasUnsavedChanges` : une saisie affichée et pas encore écrite retient aussi la fermeture.
 - Enregistrer, changer d'étape et replier une section écrivent d'abord les saisies affichées. Une étiquette tapée sans appuyer sur « Ajouter » est donc ajoutée.
 - Un nombre illisible (« 1.2.3 ») arrête l'enregistrement et « Suivant », et sa section ne se replie plus : le champ garde son texte et montre « Nombre invalide » (clé `invalidNumber`). Il partait vide, sans rien dire. « Précédent » reste libre et l'abandonne.
+- `zValidateFormFields`, `zNormalizeFormValues`, `ZEditionSubmitController` et `ZStepperEdition` jugent une condition `ZValueSource.persisted` sur les valeurs enregistrées, comme `DynamicEdition`. Les validateurs d'un champ que cette condition affiche jouent donc à l'enregistrement, et sa valeur en fait partie ; ceux d'un champ qu'elle masque ne bloquent plus.
+- `reset()` remplace aussitôt une saisie pas encore écrite, même dans le champ qui a le focus. Un champ qui passe en lecture seule remplace de même un texte illisible.
 
 ### Corrigé
 
@@ -52,6 +55,8 @@
 - Des options, des bornes ou une lecture seule dérivées d'un autre champ ne rendent plus le formulaire modifié à l'ouverture, et survivent à `reset()`.
 - Un nombre illisible n'est plus effacé quand le focus part vers un dialogue.
 - Glisser une ligne de sous-liste ne vide plus ce qui y est tapé.
+- Un champ garde son texte, son curseur et son focus quand une section ou une étape paraît ou disparaît avant lui, quand la colonne devient une grille et quand le pas-à-pas change de présentation. Il était recréé, et ce qui n'était pas écrit se perdait.
+- `ZStepperEdition` : une étape conditionnelle qui paraît ou disparaît avant l'étape courante ne fait plus changer l'utilisateur d'étape.
 - Champ nombre : la virgule vaut le point décimal, sauf dans les langues où elle groupe les milliers. « 12,5 » donnait `125`.
 - Un menu déroulant en lecture seule (`relation`, `select`) garde la couleur du champ modifiable.
 - Un menu `relation` dont une option porte un sous-titre s'agrandit pour le montrer ; il débordait.

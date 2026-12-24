@@ -19,7 +19,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 
 - Les dialogues lien, couleur et recherche ne lèvent plus quand l'application ne déclare pas `FlutterQuillLocalizations.delegate` : ils prennent la langue ambiante, sinon l'anglais.
 - Écriture différée : le texte tapé retient la fermeture dès la première frappe, part avec l'enregistrement, et s'écrit quand le champ est démonté. Une insertion par la barre d'outils, sans focus, est couverte aussi.
-- Une valeur chargée pendant la saisie est relue à la sortie du champ, au lieu d'être recouverte.
+- Une valeur chargée pendant la saisie est relue à la sortie du champ, au lieu d'être recouverte ; `reset()` remplace aussitôt un texte pas encore écrit.
 - Ouvrir un texte stocké en Markdown, ou un Delta en chaîne JSON, ne rend plus le formulaire modifié.
 - Un Delta sans saut de ligne final est lu en entier, par le champ comme par le lecteur. Il s'ouvrait vide, et sa valeur était écrasée.
 - Une valeur illisible reste dans le formulaire tant que rien n'est tapé.

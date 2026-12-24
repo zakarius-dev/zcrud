@@ -220,7 +220,8 @@ void main() {
       expect(form.pendingInputErrors.value, <String, String>{'a': 'incomplet'});
     });
 
-    test('zValidateFormFields les compte, sauf pour un champ masqué', () {
+    test('zValidateFormFields les compte toutes : seul un champ à l’écran '
+        'signale', () {
       const List<ZFieldSpec> champs = <ZFieldSpec>[
         ZFieldSpec(
           name: 'a',
@@ -240,8 +241,13 @@ void main() {
         ..setPendingInput('hors schéma', 1, _illisible);
       expect(
         zValidateFormFields(fields: champs, controller: form),
-        <String, String>{'a': 'illisible', 'hors schéma': 'illisible'},
-        reason: 'le message de la saisie passe avant « requis »',
+        <String, String>{
+          'a': 'illisible',
+          'b': 'illisible',
+          'hors schéma': 'illisible',
+        },
+        reason: 'le message passe avant « requis » ; une condition peut paraître '
+            'fausse à qui n’a pas son contexte',
       );
     });
   });
