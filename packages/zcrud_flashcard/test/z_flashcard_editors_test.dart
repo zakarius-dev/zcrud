@@ -203,6 +203,19 @@ void main() {
           reason: 'aucun message QCM parasite sur une carte non-QCM');
     });
 
+    test('la saisie encore en attente est écrite avant d’être jugée', () {
+      final c = _controller(<String, Object?>{
+        'question': '',
+        'type': ZFlashcardType.openQuestion,
+      });
+      addTearDown(c.dispose);
+      // Ce que signale un champ Markdown à écriture différée.
+      c.setPendingInput('question', Object(),
+          ZPendingInput(commit: () => c.setValue('question', 'Capitale ?')));
+      expect(ZFlashcardEditionValidator.validateAndReveal(c), isTrue);
+      expect(c.valueOf('question'), 'Capitale ?');
+    });
+
     testWidgets('avant toute soumission : aucun message (reveal == 0)', (t) async {
       final c = _controller(<String, Object?>{
         'choices': <ZChoice>[const ZChoice(content: 'A')],

@@ -4,8 +4,9 @@ library;
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/widgets.dart';
 
-/// Exécute [action] **tout de suite**, sauf pendant qu'une trame se construit :
-/// elle s'exécute alors juste après cette trame.
+/// Exécute [action] **tout de suite**, sauf pendant qu'une trame se construit ou
+/// que l'application se monte (`runApp`) : elle s'exécute alors juste après la
+/// trame.
 ///
 /// À employer dès qu'un champ écrit dans un `ZFormController`, ou lui signale
 /// une saisie en attente, depuis `State.dispose`, `State.didUpdateWidget` ou un
@@ -29,7 +30,9 @@ import 'package:flutter/widgets.dart';
 /// détruit entre-temps est sans effet.
 void zRunOutsideBuild(VoidCallback action) {
   final WidgetsBinding binding = WidgetsBinding.instance;
-  if (binding.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+  // Le premier montage a lieu hors trame : `rootElement` n'est posé qu'ensuite.
+  if (binding.schedulerPhase == SchedulerPhase.persistentCallbacks ||
+      binding.rootElement == null) {
     binding.addPostFrameCallback((_) => action());
     return;
   }

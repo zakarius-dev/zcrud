@@ -9,7 +9,35 @@ library;
 
 import 'package:flutter/foundation.dart';
 
+import '../domain/edition/z_derivation.dart';
 import 'z_pending_input.dart';
+
+/// Ce qu'un `ZFormController` contient à un instant : de quoi l'envoyer, puis
+/// dire au formulaire ce qui a **réellement** été enregistré.
+///
+/// ```dart
+/// form.commitPendingInputs();
+/// final ZFormSnapshot envoi = form.snapshot();
+/// await service.enregistrer(envoi.values, envoi.removedFiles);
+/// form.markPristine(saved: envoi); // la frappe faite entre-temps reste à enregistrer
+/// ```
+///
+/// Se prend par `ZFormController.snapshot`. `ZEditionSubmitController` le fait
+/// déjà.
+@immutable
+class ZFormSnapshot {
+  const ZFormSnapshot._(this.values, this.removedFiles, this._revision);
+
+  /// Valeurs écrites (`nom → valeur`), comme `ZFormController.values`. Immuable.
+  final Map<String, Object?> values;
+
+  /// Retraits de fichiers en attente, comme `ZFormController.removedFiles`.
+  /// Immuable.
+  final Map<String, List<Object>> removedFiles;
+
+  /// `ZFormController.reseedRevision` au moment de la lecture.
+  final int _revision;
+}
 
 /// Contrôleur d'un formulaire d'édition, réactif **par tranche de champ**.
 ///
@@ -185,6 +213,9 @@ class ZFormController extends ChangeNotifier {
   /// persisté à l'ouverture du formulaire, distinct de l'état édité en cours).
   Object? baselineValueOf(String name) => _baseline[name];
 
+  /// Révision ([reseedRevision]) du dernier [reseed] de chaque champ.
+  final Map<String, int> _reseededAt = <String, int>{};
+
   /// Champs **touchés par l'utilisateur** : tout [setValue] dont `derived` vaut
   /// `false`. *Touché* ≠ *dirty* : revenir manuellement à la valeur
   /// d'origine efface le *dirty* mais PAS le *touché* (le champ a bien été
@@ -270,6 +301,8 @@ class ZFormController extends ChangeNotifier {
   /// **toggle** [_isDirty] que si le booléen agrégé **change**. N'émet
   /// aucun `notifyListeners()` global ni notification de tranche tierce.
   void _updateDirty(String name, Object? value) {
+    // Options, bornes ou lecture seule dérivées : personne ne les a saisies.
+    if (ZDerivationChannels.isDerivedChannel(name)) return;
     final differs = value != _baseline[name];
     final was = _dirtyFields.contains(name);
     if (differs && !was) {
@@ -292,7 +325,9 @@ class ZFormController extends ChangeNotifier {
     _updateUnsavedChanges();
   }
 
-  /// Snapshot **immuable** des valeurs de toutes les tranches (`name → valeur`).
+  /// Snapshot **immuable** des valeurs de toutes les tranches (`name → valeur`),
+  /// hors tranches compagnes du moteur de dérivation
+  /// (`ZDerivationChannels.isDerivedChannel`).
   ///
   /// Données **pures** (jamais un `Widget`/`callback`/`BuildContext` — AD-3) :
   /// c'est cet objet qui est transmis au seam `onSubmit` (voir
@@ -302,9 +337,18 @@ class ZFormController extends ChangeNotifier {
   /// pas. Une voie d'enregistrement appelle d'abord [commitPendingInputs].
   Map<String, Object?> get values => Map<String, Object?>.unmodifiable(
         <String, Object?>{
-          for (final e in _slices.entries) e.key: e.value.value,
+          for (final e in _slices.entries)
+            if (!ZDerivationChannels.isDerivedChannel(e.key))
+              e.key: e.value.value,
         },
       );
+
+  /// Lit d'un coup ce qu'il faut envoyer, et retient l'instant de la lecture.
+  ///
+  /// À prendre juste avant un enregistrement qui dure, puis à rendre à
+  /// [markPristine] quand il a réussi.
+  ZFormSnapshot snapshot() =>
+      ZFormSnapshot._(values, removedFiles, _reseedRevision.value);
 
   /// `ValueListenable<bool>` *dirty* **dédié** : `true` dès qu'au moins un
   /// champ s'écarte de la baseline ; revient à `false` quand tous y reviennent
@@ -439,35 +483,38 @@ class ZFormController extends ChangeNotifier {
   /// de fichiers ([removedFilesOf]) sont oubliés : rien n'a pu changer depuis la
   /// lecture des valeurs.
   ///
-  /// Quand l'enregistrement a pris du temps, passer ce qui a **réellement** été
-  /// envoyé : [savedValues], soit [values] lu avant l'envoi, et [savedRemovals],
-  /// soit [removedFiles] lu au même moment. Ce que l'utilisateur a changé depuis
-  /// reste à enregistrer : [isDirty] reste `true`, le champ reste touché
-  /// ([isTouched]) et le fichier retiré reste en attente.
+  /// Quand l'enregistrement a pris du temps, passer dans [saved] ce qui a
+  /// **réellement** été envoyé, lu par [snapshot] avant l'envoi. Ce qui a changé
+  /// depuis reste à enregistrer : [isDirty] reste `true`, le champ reste touché
+  /// ([isTouched]) et le fichier retiré reste en attente. Seul un [reseed] fait
+  /// entre-temps est tenu pour enregistré : c'est la voie par laquelle écrire la
+  /// réponse du serveur (un identifiant créé, un texte normalisé).
   ///
   /// Une saisie encore en attente ([hasPendingInput]) n'entre pas dans la
   /// baseline : elle reste signalée, et [hasUnsavedChanges] reste `true`.
-  void markPristine({
-    Map<String, Object?>? savedValues,
-    Map<String, List<Object>>? savedRemovals,
-  }) {
+  void markPristine({ZFormSnapshot? saved}) {
     // Pas de `clear` : une tranche née depuis la lecture garde sa baseline (un
-    // défaut amorcé pendant l'envoi n'est pas une modification).
-    _baseline.addAll(savedValues ?? values);
+    // défaut amorcé pendant l'envoi n'est pas une modification). Un champ
+    // rechargé depuis la lecture tient déjà la sienne du serveur.
+    (saved?.values ?? values).forEach((String name, Object? value) {
+      if (saved != null && (_reseededAt[name] ?? 0) > saved._revision) return;
+      _baseline[name] = value;
+    });
     _dirtyFields
       ..clear()
       ..addAll(<String>[
         for (final MapEntry(key: name, value: slice) in _slices.entries)
-          if (!identical(slice.value, _baseline[name]) &&
+          if (!ZDerivationChannels.isDerivedChannel(name) &&
+              !identical(slice.value, _baseline[name]) &&
               slice.value != _baseline[name])
             name,
       ]);
     _touched.retainWhere(_dirtyFields.contains);
-    if (savedRemovals == null) {
+    if (saved == null) {
       _removedFiles.clear();
     } else {
-      savedRemovals.forEach(
-        (name, saved) => _removedFiles[name]?.removeWhere(saved.contains),
+      saved.removedFiles.forEach(
+        (name, sent) => _removedFiles[name]?.removeWhere(sent.contains),
       );
     }
     _isDirty.value = _dirtyFields.isNotEmpty;
@@ -486,6 +533,8 @@ class ZFormController extends ChangeNotifier {
   /// (`ZPendingInput.discard`), puis leurs signaux sont oubliés.
   void reset() {
     for (final entry in _slices.entries) {
+      // Options, bornes et lecture seule dérivées suivent leurs sources.
+      if (ZDerivationChannels.isDerivedChannel(entry.key)) continue;
       entry.value.value = _baseline[entry.key];
     }
     _dirtyFields.clear();
@@ -512,10 +561,15 @@ class ZFormController extends ChangeNotifier {
   /// Une saisie affichée et pas encore écrite **reste signalée** : elle n'est
   /// pas dans les valeurs rechargées, et l'utilisateur la voit toujours. C'est
   /// son champ qui la retire quand il remplace son texte.
+  ///
+  /// C'est aussi la voie par laquelle un `onSubmit` écrit la réponse du
+  /// serveur : une valeur rechargée est tenue pour enregistrée
+  /// ([markPristine]).
   void reseed(Map<String, Object?> values) {
     values.forEach((name, value) {
       _slice(name).value = value;
       _baseline[name] = value;
+      _reseededAt[name] = _reseedRevision.value + 1;
     });
     _dirtyFields.clear();
     _touched.clear();

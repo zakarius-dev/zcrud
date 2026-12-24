@@ -81,10 +81,11 @@
 /// * [ZDiscardChangesGuard] : `StatelessWidget` enveloppant un
 ///   `PopScope` qui **intercepte toute sortie** tant que le formulaire est
 ///   *dirty*. L'état *dirty* est **consommé en lecture seule** via un
-///   `ValueListenable<bool>` (canoniquement `ZFormController.isDirty` de
-///   `zcrud_core`) — **aucun** gestionnaire d'état, **aucune** mutation du
-///   contrôleur. La confirmation réutilise [showZConfirmDialog]
-///   (`ZConfirmTone.destructive`), jamais un `AlertDialog` réinventé.
+///   `ValueListenable<bool>` (canoniquement
+///   `ZFormController.hasUnsavedChanges` de `zcrud_core`) — **aucun**
+///   gestionnaire d'état, **aucune** mutation du contrôleur. La confirmation
+///   réutilise [showZConfirmDialog] (`ZConfirmTone.destructive`), jamais un
+///   `AlertDialog` réinventé.
 ///   Rebuild **ciblé** : seul le `PopScope` est reconstruit au flip
 ///   *dirty*, le sous-arbre protégé (`child`) ne l'est jamais.
 ///

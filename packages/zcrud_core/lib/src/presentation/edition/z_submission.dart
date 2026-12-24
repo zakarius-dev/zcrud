@@ -156,6 +156,12 @@ class ZSubmissionOutcome<T> {
 /// Seam applicatif de soumission (invariant AD-11) : reçoit un **snapshot de
 /// données** (`Map<String, Object?>`) et retourne `Future<Either<ZFailure, T>>`.
 /// Détenu HORS du `ZFormController` (jamais sérialisé — invariant AD-3).
+///
+/// Pour écrire dans le formulaire la réponse du serveur (un identifiant créé, un
+/// texte normalisé), employer `ZFormController.reseed` : une valeur posée par
+/// `setValue` pendant l'envoi compte pour une modification pas encore
+/// enregistrée, et le formulaire resterait modifié.
+///
 /// L'implémentation réelle (repository create/update) vit dans l'app hôte ;
 /// ce contrôleur se teste avec un `onSubmit` factice.
 typedef ZOnSubmit<T> = Future<ZResult<T>> Function(Map<String, Object?> values);
@@ -238,11 +244,10 @@ class ZEditionSubmitController<T> {
     }
 
     _state.value = const ZSubmissionState.inProgress();
-    final values = controller.values; // snapshot PUR (jamais Widget/callback).
-    final removals = controller.removedFiles;
+    final ZFormSnapshot sent = controller.snapshot(); // données PURES.
     ZResult<T> either;
     try {
-      either = await onSubmit(values);
+      either = await onSubmit(sent.values);
     } catch (e) {
       // Invariant AD-11 : jamais de remontée non typée — on enveloppe en ZFailure.
       final failure = ZServerFailure('Échec de soumission : $e');
@@ -256,11 +261,8 @@ class ZEditionSubmitController<T> {
         return ZSubmissionOutcome<T>.failure(f);
       },
       (value) {
-        // Ce qui a été changé PENDANT l'envoi n'a pas été enregistré.
-        controller.markPristine(
-          savedValues: values,
-          savedRemovals: removals,
-        );
+        // Ce qui a changé PENDANT l'envoi n'a pas été enregistré.
+        controller.markPristine(saved: sent);
         _state.value = const ZSubmissionState.success();
         return ZSubmissionOutcome<T>.success(value);
       },

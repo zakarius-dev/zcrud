@@ -4075,7 +4075,7 @@ class _ZSubListFallbackReorderListState
       onWillAcceptWithDetails: (details) => details.data != index,
       onAcceptWithDetails: (details) => _reorder(details.data, index),
       builder: (targetContext, candidates, rejected) {
-        Widget row = Semantics(
+        final Widget row = Semantics(
           container: true,
           customSemanticsActions: <CustomSemanticsAction, VoidCallback>{
             if (index > 0)
@@ -4096,13 +4096,17 @@ class _ZSubListFallbackReorderListState
         );
         // Affordances purement GÉOMÉTRIQUES (aucune couleur — FR-26) : la
         // ligne d'origine s'estompe pendant son glissement, la cible de
-        // dépôt candidate se contracte légèrement.
-        if (_dragIndex == index) {
-          row = Opacity(opacity: 0.3, child: row);
-        } else if (candidates.isNotEmpty) {
-          row = Transform.scale(scale: 0.98, child: row);
-        }
-        return row;
+        // dépôt candidate se contracte légèrement. Les deux enveloppes sont
+        // TOUJOURS là : les poser au vol remonterait la ligne, et ce qui y est
+        // tapé serait perdu.
+        final bool dragged = _dragIndex == index;
+        return Opacity(
+          opacity: dragged ? 0.3 : 1,
+          child: Transform.scale(
+            scale: !dragged && candidates.isNotEmpty ? 0.98 : 1,
+            child: row,
+          ),
+        );
       },
     );
   }

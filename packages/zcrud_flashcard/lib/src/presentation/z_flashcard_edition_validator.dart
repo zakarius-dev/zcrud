@@ -93,7 +93,8 @@ abstract final class ZFlashcardEditionValidator {
     return errors;
   }
 
-  /// Valide les valeurs courantes de [controller] et, si invalide,
+  /// Écrit les saisies en attente de [controller]
+  /// (`ZFormController.commitPendingInputs`), valide ses valeurs et, si invalide,
   /// déclenche [ZFormController.revealErrors] (révélation de toutes les
   /// familles sans `Form` global) puis retourne `false` (soumission à
   /// bloquer). Valide → `true` (aucune révélation superflue).
@@ -109,6 +110,7 @@ abstract final class ZFlashcardEditionValidator {
     String choicesKey = 'choices',
     ZFlashcardEditionMessages messages = defaultMessages,
   }) {
+    controller.commitPendingInputs();
     final errors = validate(
       controller.values,
       questionKey: questionKey,

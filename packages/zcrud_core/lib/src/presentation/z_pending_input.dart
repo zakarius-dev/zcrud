@@ -36,7 +36,9 @@ class ZPendingInput {
   ///
   /// `null` quand elle ne peut pas l'être : incomplète (une latitude sans sa
   /// longitude) ou invalide (« 1.2.3 » dans un champ de nombre). Elle reste
-  /// alors en attente jusqu'à ce que l'utilisateur la termine ou l'efface.
+  /// alors en attente tant que l'utilisateur ne la termine pas, ne l'efface pas,
+  /// et que son champ est à l'écran : elle part avec lui (étape suivante, champ
+  /// masqué).
   ///
   /// Écrire la tranche d'abord, retirer le signal ensuite : entre les deux, le
   /// formulaire ne paraît jamais enregistré.

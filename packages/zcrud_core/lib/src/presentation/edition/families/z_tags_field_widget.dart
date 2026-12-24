@@ -13,7 +13,8 @@
 ///
 /// Une étiquette **tapée et pas encore validée** est une saisie en attente
 /// ([ZPendingInput]) : fermer le formulaire demande confirmation, et
-/// l'enregistrer l'ajoute comme l'aurait fait le bouton.
+/// l'enregistrer l'ajoute comme l'aurait fait le bouton. Dans un formulaire, elle
+/// est ajoutée aussi quand le champ quitte l'écran (masqué par une condition).
 ///
 /// a11y/RTL (invariant AD-13) : chaque puce supprimable expose une action
 /// sémantique via un `IconButton` (cible ≥ 48 dp garantie) ; la saisie et le
@@ -28,6 +29,7 @@ import '../../../domain/edition/z_field_spec.dart';
 import '../../l10n/z_localizations.dart';
 import '../../theme/z_theme.dart';
 import '../../z_pending_input.dart';
+import '../../z_run_outside_build.dart';
 
 /// Champ d'édition à **étiquettes** (`List<String>` en tranche, add/remove).
 class ZTagsFieldWidget extends StatefulWidget {
@@ -37,6 +39,7 @@ class ZTagsFieldWidget extends StatefulWidget {
     required this.field,
     required this.value,
     required this.onChanged,
+    this.currentValue,
     this.setPendingInput,
     super.key,
   });
@@ -49,6 +52,11 @@ class ZTagsFieldWidget extends StatefulWidget {
 
   /// Notifié avec la nouvelle `List<String>` d'étiquettes.
   final ValueChanged<List<String>> onChanged;
+
+  /// Lit la valeur de la tranche **au moment de l'ajout**, plus récente que
+  /// [value] quand elle a été écrite depuis la dernière construction. `null` :
+  /// [value] fait foi.
+  final Object? Function()? currentValue;
 
   /// Signale l'étiquette tapée et pas encore ajoutée. `null` hors formulaire.
   final ValueChanged<ZPendingInput?>? setPendingInput;
@@ -74,19 +82,24 @@ class _ZTagsFieldWidgetState extends State<ZTagsFieldWidget> {
 
   @override
   void dispose() {
+    // Hors formulaire (aucun signal demandé), `onChanged` appartient à un hôte
+    // qui est peut-être démonté lui aussi.
+    final String typed = _add.text.trim();
+    if (typed.isNotEmpty && widget.setPendingInput != null) {
+      zRunOutsideBuild(() => _write(typed));
+    }
     _add.dispose();
     _addFocus.dispose();
     super.dispose();
   }
 
-  /// Lecture **défensive** de la liste courante (`null`/type inattendu → `[]`).
-  List<String> get _tags {
-    final v = widget.value;
-    if (v is List) {
-      return <String>[for (final e in v) if (e != null) '$e'];
-    }
-    return const <String>[];
-  }
+  /// Étiquettes affichées.
+  List<String> get _tags => _listOf(widget.value);
+
+  /// Lecture **défensive** d'une liste (`null`/type inattendu → `[]`).
+  static List<String> _listOf(Object? v) => v is List
+      ? <String>[for (final e in v) if (e != null) '$e']
+      : const <String>[];
 
   void _onAddChanged(String text) => widget.setPendingInput
       ?.call(text.trim().isEmpty ? null : _pendingTag);
@@ -97,15 +110,20 @@ class _ZTagsFieldWidgetState extends State<ZTagsFieldWidget> {
     _addFocus.requestFocus();
   }
 
-  /// Ajoute l'étiquette tapée (un doublon est écarté) et vide la saisie, sans
-  /// prendre le focus : c'est aussi la voie de l'enregistrement.
+  /// Ajoute l'étiquette tapée et vide la saisie, sans prendre le focus : c'est
+  /// aussi la voie de l'enregistrement.
   void _commitTag() {
-    final raw = _add.text.trim();
-    final tags = _tags;
-    if (raw.isNotEmpty && !tags.contains(raw)) {
-      widget.onChanged(<String>[...tags, raw]);
-    }
+    _write(_add.text.trim());
     _discardTag();
+  }
+
+  /// Ajoute [raw] à la tranche ; un doublon est écarté, et un champ verrouillé
+  /// entre-temps ne s'écrit plus.
+  void _write(String raw) {
+    if (raw.isEmpty || widget.field.readOnly) return;
+    final tags = _listOf(
+        widget.currentValue == null ? widget.value : widget.currentValue!());
+    if (!tags.contains(raw)) widget.onChanged(<String>[...tags, raw]);
   }
 
   void _discardTag() {

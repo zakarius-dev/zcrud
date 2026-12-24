@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_screen/zcrud_screen.dart';
+import 'package:zcrud_ui_kit/zcrud_ui_kit.dart' show ZDiscardChangesGuard;
 
 import 'support/fixtures.dart';
 
@@ -141,5 +142,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(depot.saved, hasLength(1));
     expect(decodees.last['mots'], <String>['mer']);
+  });
+
+  testWidgets('ZDiscardChangesGuard sur hasUnsavedChanges : une étiquette tapée '
+      'ne part pas sans question', (WidgetTester tester) async {
+    final ZFormController form = ZFormController();
+    addTearDown(form.dispose);
+    await tester
+        .pumpWidget(const MaterialApp(home: Scaffold(body: Text('ACCUEIL'))));
+    Navigator.of(tester.element(find.text('ACCUEIL')))
+        .push(MaterialPageRoute<void>(
+      builder: (_) => Scaffold(
+        body: ZDiscardChangesGuard(
+          isDirty: form.hasUnsavedChanges,
+          child: DynamicEdition(
+              controller: form, fields: const <ZFieldSpec>[_mots]),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.enterText(_saisie, 'mer');
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text(ZDiscardChangesGuard.defaultTitle), findsOneWidget);
   });
 }

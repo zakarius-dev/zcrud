@@ -1,17 +1,17 @@
-/// Garde anti-perte de saisie (`PopScope`) liée au *dirty* d'un
-/// `ZFormController` (invariants AD-2, AD-13).
+/// Garde anti-perte de saisie (`PopScope`) liée à ce qu'un `ZFormController` a
+/// encore à enregistrer (invariants AD-2, AD-13).
 ///
-/// [ZDiscardChangesGuard] intercepte toute sortie tant qu'un formulaire est
-/// *dirty*, sans jamais réinventer le dialogue de confirmation ni s'appuyer
-/// sur un gestionnaire d'état :
+/// [ZDiscardChangesGuard] intercepte toute sortie tant qu'un formulaire a
+/// quelque chose à perdre, sans jamais réinventer le dialogue de confirmation ni
+/// s'appuyer sur un gestionnaire d'état :
 /// * **`StatelessWidget` pur** — aucun gestionnaire d'état importé (ni
 ///   `flutter_riverpod`, ni `get`, ni `provider`), le type
 ///   `ValueListenable` provenant de `package:flutter/foundation.dart` (via
 ///   `material.dart`) ;
 /// * l'état *dirty* est **consommé en lecture seule** via un
-///   `ValueListenable<bool>` — canoniquement `ZFormController.isDirty`
-///   (`zcrud_core`) — le garde n'a **aucune** poignée de mutation du
-///   contrôleur ;
+///   `ValueListenable<bool>` — canoniquement
+///   `ZFormController.hasUnsavedChanges` (`zcrud_core`) — le garde n'a
+///   **aucune** poignée de mutation du contrôleur ;
 /// * la confirmation réutilise `showZConfirmDialog` (`ZConfirmTone`),
 ///   jamais un `AlertDialog` réinventé ;
 /// * rebuild **ciblé** : seul le `PopScope` est reconstruit au flip
@@ -28,12 +28,24 @@ import 'z_confirm_dialog.dart';
 /// Intercepte toute tentative de sortie tant que [isDirty] est `true` et propose
 /// une confirmation (via [showZConfirmDialog]) avant de perdre la saisie.
 ///
-/// Source *dirty* **canonique** : `ZFormController.isDirty` de `zcrud_core`
-/// (`ValueListenable<bool>` — canal dédié qui ne notifie ni les tranches de
-/// champ ni le `notifyListeners()` global, garantissant un rebuild
-/// granulaire). L'appelant passe `controller.isDirty` : le contact avec le
-/// cœur est **strictement en lecture** (aucune mutation, aucun import
+/// Source *dirty* **canonique** : `ZFormController.hasUnsavedChanges` de
+/// `zcrud_core` (`ValueListenable<bool>` — canal dédié qui ne notifie ni les
+/// tranches de champ ni le `notifyListeners()` global, garantissant un rebuild
+/// granulaire). L'appelant passe `controller.hasUnsavedChanges` : le contact
+/// avec le cœur est **strictement en lecture** (aucune mutation, aucun import
 /// `zcrud_core` requis ici).
+///
+/// Ne pas passer `controller.isDirty` : il ne voit que les valeurs **écrites**.
+/// Une étiquette tapée et pas encore ajoutée, ou une coordonnée incomplète,
+/// partirait sans question.
+///
+/// ```dart
+/// ZDiscardChangesGuard(
+///   isDirty: controller.hasUnsavedChanges,
+///   onDiscard: controller.reset,
+///   child: DynamicEdition(controller: controller, fields: champs),
+/// )
+/// ```
 ///
 /// [isDirty] est le **seul `bool`** de cette API — un prédicat strictement
 /// binaire est l'exception assumée à la règle « enum plutôt que bool ». Le
@@ -70,7 +82,7 @@ class ZDiscardChangesGuard extends StatelessWidget {
       'You have unsaved changes. Discard them?';
 
   /// État *dirty* consommé en **lecture seule** — canoniquement
-  /// `ZFormController.isDirty` (`zcrud_core`).
+  /// `ZFormController.hasUnsavedChanges` (`zcrud_core`).
   final ValueListenable<bool> isDirty;
 
   /// Sous-arbre protégé. **Non reconstruit** au flip *dirty*: il est

@@ -510,6 +510,12 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
   /// (ce handler n'agit qu'une fois `hasFocus == false`).
   void _onFocusChange() {
     if (_focus == null || _text == null || _focus!.hasFocus) return;
+    // Focus parti hors de la page (une question posée, une autre fenêtre) : il
+    // reviendra ici. Un nombre illisible n'est effacé qu'en passant à la suite.
+    if (_pendingInput != null &&
+        !(_focus!.enclosingScope?.hasFocus ?? true)) {
+      return;
+    }
     final s = _stringOf(widget.controller.valueOf(widget.field.name));
     if (_text!.text != s) {
       _text!.value = TextEditingValue(
@@ -1041,6 +1047,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
           field: field,
           value: value,
           onChanged: (tags) => widget.controller.setValue(field.name, tags),
+          currentValue: () => widget.controller.valueOf(field.name),
           setPendingInput: _setPendingInput,
         );
       case EditionFamily.rowChips:
