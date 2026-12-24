@@ -23,17 +23,26 @@ topics:
   - syncfusion
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : zcrud_core UNIQUEMENT.
 # Siblings du workspace résolus par contrainte de version (pas de path:).
 dependencies:
   flutter:
     sdk: flutter
-  # Stack de l'architecture (^35.1.x) — SEULE arête Syncfusion du graphe (AD-8).
+  # SEULE arête Syncfusion du graphe (AD-8).
   # Le `syncfusion_flutter_core` partagé impose de bouger tout le stack ensemble
   # (pdf/xlsio/datagrid/chat).
-  syncfusion_flutter_datagrid: ^35.1.37
+  # Bornée sous 35.1.46 : à partir de cette version (et encore en 36.1.30),
+  # Syncfusion lit son thème dans `package:material_ui`, un second Material qui
+  # ignore le `ThemeData` d'une application Flutter ordinaire. Sous un thème
+  # sombre, le texte de la grille sort sombre sur sombre (contraste mesuré :
+  # 1,08). 35.1.43 est la dernière version saine.
+  syncfusion_flutter_datagrid: ">=35.1.43 <35.1.46"
+  # Jamais importé : borné ici parce que datagrid 35.1.43 accepte
+  # `syncfusion_flutter_core ^35.1.43`, donc la 35.2.17, qui est déjà passée à
+  # `material_ui` et ramène à elle seule le défaut décrit ci-dessus.
+  syncfusion_flutter_core: ">=35.1.43 <35.1.46"
   zcrud_core: ^3.63.0
   # Toaster INJECTÉ (`zToast`/`ZToasterScope`) du retour visuel de copie
   # (long-press d'une cellule). `zcrud_ui_kit` ne dépend QUE de `zcrud_core`

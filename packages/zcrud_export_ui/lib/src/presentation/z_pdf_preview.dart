@@ -15,12 +15,17 @@
 /// document PDF ») et délègue les actions à la barre de `PdfPreview` (cibles
 /// natives). Aucun libellé ni couleur codé en dur au-delà du label a11y
 /// (fourni via [semanticsLabel]).
+///
+/// **Thème** : la barre d'actions prend les couleurs du [Theme] de
+/// l'application (`primaryColor`, `primaryIconTheme`) ; l'attente s'affiche avec
+/// [ZLoadingIndicator], donc avec l'indicateur que l'application a déclaré.
 library;
 
 import 'dart:typed_data';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:printing/printing.dart';
+import 'package:zcrud_core/zcrud_core.dart' show ZLoadingIndicator;
 
 /// Prévisualise un PDF (bytes) avec les actions imprimer/partager de `printing`.
 class ZPdfPreview extends StatelessWidget {
@@ -47,6 +52,11 @@ class ZPdfPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // `printing` 6 se dessine avec `package:material_ui`, un second Material dont
+    // le `Theme` ignore celui de l'application : sans ces trois paramètres, la
+    // barre et l'indicateur prennent son thème clair par défaut. On lui passe les
+    // valeurs que `printing` 5 lisait lui-même dans le thème Flutter.
+    final ThemeData theme = Theme.of(context);
     return Semantics(
       label: semanticsLabel,
       container: true,
@@ -57,6 +67,11 @@ class ZPdfPreview extends StatelessWidget {
         canChangeOrientation: false,
         allowPrinting: canPrint,
         allowSharing: canShare,
+        loadingWidget: const Center(child: ZLoadingIndicator()),
+        actionBarTheme: PdfActionBarTheme(
+          backgroundColor: theme.primaryColor,
+          iconColor: theme.primaryIconTheme.color,
+        ),
       ),
     );
   }

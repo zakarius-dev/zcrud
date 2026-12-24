@@ -27,7 +27,7 @@ topics:
   - crud
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1/AD-17, graphe acyclique).
 # Siblings du workspace résolus par contrainte de version (pas de path:).
@@ -48,4 +48,4 @@ dependencies:
 # comme `zcrud_study_kernel` — même convention, même runner (`melos run
 # test:dart` le route automatiquement).
 dev_dependencies:
-  test: ^1.25.0
+  test: ^1.31.1

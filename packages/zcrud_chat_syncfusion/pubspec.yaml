@@ -47,7 +47,7 @@ topics:
   - streaming
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe ACYCLIQUE, CORE OUT=0) :
 #   zcrud_chat_syncfusion -> zcrud_chat -> zcrud_chat_kernel -> zcrud_core
@@ -55,10 +55,19 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # Stack Syncfusion de l'architecture (^35.1.x — bump coordonné avec
+  # Stack Syncfusion de l'architecture (bump coordonné avec
   # `zcrud_list`/`zcrud_export`, qui partagent `syncfusion_flutter_core`).
   # SEULE arête `syncfusion_flutter_chat` du graphe (AD-57).
-  syncfusion_flutter_chat: ^35.1.37
+  # Bornée sous 35.1.46 : à partir de cette version (et encore en 36.1.30),
+  # Syncfusion lit son thème dans `package:material_ui`, un second Material qui
+  # ignore le `ThemeData` d'une application Flutter ordinaire. Sous un thème
+  # sombre, le texte sort sombre sur sombre (mesuré sur la grille : contraste
+  # 1,08). 35.1.43 est la dernière version saine.
+  syncfusion_flutter_chat: ">=35.1.43 <35.1.46"
+  # Jamais importé : borné ici parce que chat 35.1.43 accepte
+  # `syncfusion_flutter_core ^35.1.43`, donc la 35.2.17, qui est déjà passée à
+  # `material_ui` et ramène à elle seule le défaut décrit ci-dessus.
+  syncfusion_flutter_core: ">=35.1.43 <35.1.46"
   zcrud_chat: ^3.63.0
   zcrud_chat_kernel: ^3.63.0
   zcrud_core: ^3.63.0

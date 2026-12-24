@@ -25,7 +25,7 @@ topics:
   - widgets
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : UNIQUEMENT zcrud_core.
 # ⛔ AUCUN autre `zcrud_*`. Deps lourdes CONFINÉES à l'impl (fp-5-2) :
@@ -40,7 +40,8 @@ dependencies:
   flutter:
     sdk: flutter
   # 7.0.0 exige un ancêtre `package:material_ui` Material, type distinct du
-  # Material de Flutter : un Scaffold ordinaire lève en debug. Dernière 6.x.
+  # Material de Flutter : un Scaffold ordinaire lève en debug. C'est son
+  # seul changement : 6.0.2 est la dernière version utilisable ici.
   pinput: ">=6.0.2 <7.0.0"
 
 dev_dependencies:

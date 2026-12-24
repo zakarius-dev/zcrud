@@ -24,7 +24,7 @@ topics:
   - forms
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : zcrud_core UNIQUEMENT.
 # Siblings du workspace résolus par contrainte de version (pas de path:).
@@ -33,7 +33,7 @@ dependencies:
     sdk: flutter
   # SDK carte OSM (sans clé API → alignement AD-12) — arête carte du graphe
   # (AD-1). Confiné à `src/presentation/adapters/` + entrée `lib/adapters/osm.dart`.
-  flutter_map: ^8.3.1
+  flutter_map: ^8.4.0
   latlong2: ^0.10.1
   # 2e adaptateur carte (E11b-1) : Google Maps. La clé API vit dans la CONFIG
   # PLATEFORME de l'app hôte (manifest Android `com.google.android.geo.API_KEY` /
@@ -41,7 +41,7 @@ dependencies:
   # `src/presentation/adapters/z_google_map_adapter.dart` + entrée
   # `lib/adapters/google.dart` ; jamais exporté par le barrel principal, jamais
   # tiré dans `zcrud_core` (CORE OUT=0).
-  google_maps_flutter: ^2.9.0
+  google_maps_flutter: ^2.20.1
   zcrud_core: ^3.63.0
 
 dev_dependencies:

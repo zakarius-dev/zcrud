@@ -27,7 +27,7 @@ topics:
   - material3
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : UNIQUEMENT
 # zcrud_core, zcrud_menu, zcrud_navigation et zcrud_ui_kit (arêtes SORTANTES ;

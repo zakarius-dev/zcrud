@@ -24,7 +24,7 @@ topics:
   - crud
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
   # 🔴 ES-8.2 — BASCULE EN PACKAGE FLUTTER (D2/D5). Précédent EXACT : zcrud_note
   # (ES-6.1). La PRÉSENTATION (`lib/src/presentation/`, `ZAnnotationToolbar`/
   # `ZAnnotationPanel`) compose des widgets Flutter + `ZcrudScope` (surface
@@ -73,7 +73,7 @@ dependencies:
 # `zcrud_core` ⇒ ses tests tournent sous `dart test`.
 dev_dependencies:
   zcrud_generator: ^3.63.0
-  build_runner: ^2.5.0
+  build_runner: ^2.16.1
   # 🔴 ES-8.2 (D5) : bascule Flutter — `flutter_test` route ce package vers
   # `flutter test` (R14 ; ⛔ NE PLUS lancer `dart test`). `test` est CONSERVÉ :
   # les suites de DOMAINE pur-Dart existantes importent `package:test/test.dart`
@@ -87,4 +87,4 @@ dev_dependencies:
   # à escalader `architecture.md § Deferred` (orchestrateur/code-review).
   flutter_test:
     sdk: flutter
-  test: ^1.25.0
+  test: ^1.31.1

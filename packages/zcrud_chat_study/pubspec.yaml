@@ -37,7 +37,7 @@ topics:
   - spaced-repetition
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* SORTANTES seules (AD-1, graphe ACYCLIQUE,
 # CORE OUT=0 ; jamais l'inverse — PROUVÉ sur disque par

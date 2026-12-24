@@ -28,24 +28,26 @@ topics:
   - datagrid
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : zcrud_core UNIQUEMENT.
 # Siblings du workspace résolus par contrainte de version (pas de path:).
 dependencies:
   flutter:
     sdk: flutter
-  # Stack de l'architecture (^35.1.x) — SEULES arêtes Syncfusion d'export du
+  # Stack de l'architecture — SEULES arêtes Syncfusion d'export du
   # graphe (AD-8). Confinées à `lib/src/data/z_{excel,pdf}_exporter.dart`.
   # Tout le stack Syncfusion partage `syncfusion_flutter_core`.
-  syncfusion_flutter_xlsio: ^35.1.37
-  syncfusion_flutter_pdf: ^35.1.37
+  # Même borne que `zcrud_list` : toute la pile partage `syncfusion_flutter_core`,
+  # qui lit le thème d'un autre Material à partir de 35.1.46.
+  syncfusion_flutter_xlsio: ">=35.1.43 <35.1.46"
+  syncfusion_flutter_pdf: ">=35.1.43 <35.1.46"
   # E11b-3 : téléchargement navigateur (ZFileSaver web) via `package:web` +
   # `dart:js_interop` (AD-12 : `dart:html` déprécié BANNI). Usage web-CONDITIONNEL
   # (`z_file_saver_web.dart`, chargé seulement si `dart.library.js_interop`) : ne
   # remonte JAMAIS dans une signature neutre ni dans `zcrud_core`. Léger, sans
   # transitive lourde. N'affecte pas le graphe AD-1 (n'est pas un package zcrud_*).
-  web: ^1.1.0
+  web: ^1.1.2
   zcrud_core: ^3.63.0
   # CR-LEX-40 : le PDF vit dans le paquet leger, re-exporte integralement.
   zcrud_export_pdf: ^3.63.0
@@ -55,7 +57,7 @@ dev_dependencies:
   # vérifier le CONTENU réel des cellules (xlsio est write-only). Transitif de
   # `syncfusion_flutter_xlsio` ; épinglé ici pour un import de test explicite.
   # N'apparaît PAS en dépendance runtime → aucune fuite dans l'API publique.
-  archive: ^4.0.0
+  archive: ^4.8.0
   flutter_test:
     sdk: flutter
 

@@ -53,7 +53,7 @@ topics:
   - latex
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe acyclique) : zcrud_export + zcrud_core.
 # Siblings du workspace résolus par contrainte de version (pas de path:).
@@ -62,10 +62,10 @@ dependencies:
     sdk: flutter
   # 3ᵉ dépendance tierce de l'epic — preview/print/share de BYTES PDF. Confinée à
   # z_pdf_share_service.dart + z_pdf_preview.dart. API publique en Uint8List.
-  # ^5.15.0 : porte le correctif CVE-2024-4367 (ESM import de pdf.js 5.7.284 sur le
-  # rendu WEB de PdfPreview). Débloqué par le bump coordonné du stack Syncfusion
-  # 32→34 (xlsio 34 accepte `xml ≥7.0.1`, requis par pdf 3.13 tiré par printing 5.15).
-  printing: ^5.15.0
+  # Jamais sous 5.15.0 (CVE-2024-4367, pdf.js du rendu web de PdfPreview).
+  # `printing` 6 se dessine avec `package:material_ui` : `ZPdfPreview` lui passe
+  # les couleurs du thème Flutter, qu'il ne lit plus lui-même.
+  printing: ^6.0.0
   # 2ᵉ site de flutter_math_fork (1er = zcrud_markdown). Impl concrète du port
   # pur ZLatexRasterizer. Confinée à z_flutter_math_latex_rasterizer.dart.
   flutter_math_fork: ^0.7.4

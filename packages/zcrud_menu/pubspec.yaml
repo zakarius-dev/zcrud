@@ -52,7 +52,7 @@ topics:
   - ui
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # ⛔ AUCUNE dépendance TIERCE (AD-57) : le repli par défaut n'utilise que le SDK
 #    Flutter. Un package de menus de l'écosystème se branche via `ZMenuRenderer`,

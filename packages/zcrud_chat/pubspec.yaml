@@ -28,7 +28,7 @@ topics:
   - crud
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1/AD-17, graphe ACYCLIQUE, CORE OUT=0).
 # Siblings du workspace résolus par contrainte de version (pas de path:).

@@ -46,7 +46,7 @@ topics:
   - theming
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
 
 # Arêtes inter-packages zcrud_* (AD-1, graphe ACYCLIQUE, CORE OUT=0) :
 #   zcrud_chat_material -> zcrud_chat -> zcrud_chat_kernel -> zcrud_core
