@@ -42,3 +42,20 @@ garde le sien. Coller sur une ligne vide ou en fin de document n'ajoute plus de 
 
 Un lien contenant du gras est écrit en deux liens voisins de même adresse dès que sa ligne est
 retouchée. C'était déjà le cas en 4.0.0.
+
+## Vérification
+
+Rejouée le 2026-12-25 sous Flutter 3.50.4 :
+
+- `melos run generate` : RC=0, aucun fichier généré modifié.
+- `melos run analyze` : RC=0 sur tout le dépôt, sans erreur ni avertissement.
+- `flutter test --no-pub` depuis le dossier de chaque paquet : 41 verts, 16 086 essais, aucun
+  sauté. `example` : 197.
+- `zcrud_generator`, par `dart test`, rejoué seul : 214 verts.
+- `melos run verify` : RC=0. `scripts/ci/prove_gates.dart` : 69 sur 69.
+- Les corrections sont gardées par 23 essais ajoutés : 21 échouent sur la v4.0.0, les 2 autres
+  gardent des comportements qui marchaient déjà.
+- Une application neuve qui prend les 42 paquets en dépendances git résout et s'analyse sans
+  problème.
+
+Les applications hôtes n'ont pas été rejouées : aucune API ne change.
