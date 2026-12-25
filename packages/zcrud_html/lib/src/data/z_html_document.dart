@@ -128,7 +128,7 @@ class ZHtmlDocument {
         final int end = index + unit.keys.length;
         if (end > keys.length ||
             !_sameKeys(keys.sublist(index, end), unit.keys) ||
-            _continuesList(lines, index, end)) {
+            _continues(lines, index, end)) {
           continue;
         }
         match = unit;
@@ -145,11 +145,18 @@ class ZHtmlDocument {
     return encoder.finish();
   }
 
-  /// Une ligne de liste ajoutée au contact d'une liste d'origine la prolonge :
-  /// la réémettre telle quelle la couperait en deux.
-  static bool _continuesList(List<_Line> lines, int start, int end) {
+  /// Une ligne ajoutée au contact d'une liste ou d'un conteneur d'origine le
+  /// prolonge : le réémettre tel quel le couperait en deux.
+  static bool _continues(List<_Line> lines, int start, int end) {
     bool joins(int inside, int outside) {
       if (outside < 0 || outside >= lines.length) return false;
+      final List<_Wrap> around = lines[inside].block.wraps;
+      final List<_Wrap> beside = lines[outside].block.wraps;
+      if (around.isNotEmpty &&
+          beside.isNotEmpty &&
+          around.first.id == beside.first.id) {
+        return true;
+      }
       if (!lines[inside].isList || !lines[outside].isList) return false;
       final List<_Wrap> a = lines[inside].block.lists;
       final List<_Wrap> b = lines[outside].block.lists;
@@ -376,6 +383,45 @@ _Line _fragmentLine(String html, List<_Wrap> wraps) {
     <String, dynamic>{kZHtmlBlockKey: ?block},
   );
 }
+
+/// Attributs d'une ligne [own] insérée dans les conteneurs de la ligne [host].
+///
+/// [fragment] : la ligne ne porte qu'un fragment de bloc.
+Map<String, dynamic> zHtmlNested(
+  Map<String, dynamic> own,
+  Map<String, dynamic> host, {
+  bool fragment = false,
+}) {
+  final List<_Wrap> around = _Block.parse(host[kZHtmlBlockKey]).wraps;
+  if (around.isEmpty) return own;
+  final _Block block = _Block.parse(own[kZHtmlBlockKey]);
+  // Copiée de ce même conteneur : elle le porte déjà.
+  if (block.wraps.isNotEmpty && block.wraps.first.id == around.first.id) {
+    return own;
+  }
+  return <String, dynamic>{
+    ...own,
+    if (!fragment &&
+        own['header'] == null &&
+        own['list'] == null &&
+        own['code-block'] == null &&
+        around.any((_Wrap w) => w.tag == 'blockquote'))
+      'blockquote': true,
+    kZHtmlBlockKey: _Block(
+      tag: block.tag,
+      attributes: block.attributes,
+      wraps: <_Wrap>[...around, ...block.wraps],
+      lists: block.lists,
+      paragraph: block.paragraph,
+      id: block.id,
+    ).data,
+  };
+}
+
+/// `true` si l'insertion [data] est un fragment qui occupe sa propre ligne.
+bool zIsBlockFragment(Object? data) =>
+    data is Map &&
+    (ZHtmlFragment.tryParse(data[kZHtmlFragmentKey])?.block ?? false);
 
 // ───────────────────────────── HTML → contenu ─────────────────────────────
 
@@ -921,22 +967,47 @@ class _Encoder {
       return;
     }
     if (a['code-block'] == true) {
-      final String text = line.segments
-          .map((_Segment s) => s.insert is String ? s.insert as String : '')
-          .join();
-      if (_code == null) {
-        _out.write(zOpenTag('pre', line.block.attributes));
-        // L'analyseur avale le premier saut de ligne d'un `<pre>`.
-        if (text.isEmpty) _out.write('\n');
-      } else {
-        _out.write('\n');
-      }
-      _out.write(zEscapeText(text));
-      _code = line;
-      _afterBare = false;
+      _codeLine(line);
       return;
     }
     _paragraph(line);
+  }
+
+  /// Écrit une ligne de code. Un `<pre>` ne peut pas contenir un fragment de
+  /// bloc : il se ferme avant lui et se rouvre après, s'il reste du texte.
+  void _codeLine(_Line line) {
+    _afterBare = false;
+    String pending = '';
+    bool wrote = false;
+    void flush({required bool last}) {
+      if (pending.isEmpty && (wrote || !last)) return;
+      if (_code == null) {
+        _out.write(zOpenTag('pre', line.block.attributes));
+        // L'analyseur avale le premier saut de ligne d'un `<pre>`.
+        if (pending.isEmpty) _out.write('\n');
+      } else {
+        _out.write('\n');
+      }
+      _out.write(pending);
+      _code = line;
+      pending = '';
+      wrote = true;
+    }
+
+    for (final _Segment s in line.segments) {
+      final ZHtmlFragment? fragment = _fragmentOf(s);
+      if (fragment != null && fragment.block) {
+        flush(last: false);
+        _closeCode();
+        _out.write(fragment.html);
+        wrote = true;
+      } else {
+        pending += fragment != null
+            ? _inline(<_Segment>[s])
+            : (s.insert is String ? zEscapeText(s.insert as String) : '');
+      }
+    }
+    flush(last: true);
   }
 
   List<_Wrap> _wrapsOf(int index) {

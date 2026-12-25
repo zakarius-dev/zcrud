@@ -17,6 +17,12 @@ Sans elle, le paquet lit le thème et les localisations de l'ancien Material, qu
   `FlutterQuillLocalizations.delegate` chez l'hôte, `context.loc` rend les
   traductions livrées (langue ambiante, sinon anglais) au lieu de lever. Les
   dialogues lien, couleur et recherche en dépendaient.
+- `lib/src/editor/widgets/link.dart` : le dialogue de lien présente tout le
+  texte du lien et n'en remplace que la partie retouchée. Il effaçait le texte
+  mis en forme et les images liées.
+- `lib/src/rules/insert.dart` : une adresse collée sur une sélection reste
+  entière ; une espace ou une ponctuation tapée après un lien n'en change plus
+  l'adresse.
 - `flutter_colorpicker` est borné à notre copie.
 - Dossiers retirés : `doc`, `example`, `scripts`, `test`, `flutter_quill_extensions`, `flutter_quill_test`, fichiers `.arb`. `pubspec.yaml` : version, `publish_to: none`, sans `generate` ni captures, sans `dev_dependencies`.
 

@@ -5,6 +5,7 @@ import '../common/extensions/uri_ext.dart';
 import '../document/attribute.dart';
 import '../document/document.dart';
 import '../document/nodes/embeddable.dart';
+import '../document/nodes/leaf.dart';
 import '../document/style.dart';
 import 'rule.dart';
 
@@ -431,9 +432,10 @@ class AutoFormatMultipleLinksRule extends InsertRule {
         .trimLeft();
 
     // Get word after insertion.
+    final replaced = len ?? 0;
     final rightWordPart = entireText
-        // Keep all text after insertion.
-        .substring(index)
+        // Keep all text after insertion, without the text it replaces.
+        .substring(index + replaced)
         // Keep first paragraph.
         .split('\n')
         .first
@@ -452,45 +454,114 @@ class AutoFormatMultipleLinksRule extends InsertRule {
     if (matches.isEmpty) return null;
 
     // Build base delta.
-    // The base delta is a simple insertion delta.
+    // Like every insert rule, insert AFTER the text being replaced:
+    // [Document.replace] deletes [len] characters at [index] afterwards.
     final baseDelta = Delta()
-      ..retain(index)
+      ..retain(index + replaced)
       ..insert(data);
 
     // Get unchanged text length.
     final unmodifiedLength = index - leftWordPart.length;
+    final insertStart = leftWordPart.length;
+    final insertEnd = insertStart + data.length;
+
+    // Existing characters whose link is not the address they display. Such a
+    // link was chosen by someone: only typing more of the address changes it,
+    // not a space or the punctuation that follows it.
+    final typesAddress = RegExp(
+      r"""[^\s,.;:!?()\[\]{}<>«»"'’]""",
+    ).hasMatch(data);
+    final chosen = _chosenLinks(document);
+    bool isChosen(int i) =>
+        (i < insertStart || i >= insertEnd) &&
+        chosen.contains(
+          i < insertStart
+              ? unmodifiedLength + i
+              : index + replaced + i - insertEnd,
+        );
 
     // Create formatter delta.
     // The formatter delta will only include links formatting when needed.
     final formatterDelta = Delta()..retain(unmodifiedLength);
 
-    var previousLinkEndRelativeIndex = 0;
-    for (final match in matches) {
-      // Get the size of the leading segment of text that is not part of the
-      // link.
-      final separationLength = match.start - previousLinkEndRelativeIndex;
-
-      // Get the identified link.
-      final link = affectedWords.substring(match.start, match.end);
-
-      // Keep the leading segment of text and add link with its proper
-      // attribute.
-      formatterDelta
-        ..retain(separationLength, Attribute.link.toJson())
-        ..retain(link.length, LinkAttribute(link).toJson());
-
-      // Update reference index.
-      previousLinkEndRelativeIndex = match.end;
+    void format(int start, int end, Map<String, dynamic>? attributes) {
+      // The replaced text still sits between the left part and the insertion.
+      if (start < insertStart && end > insertStart) {
+        format(start, insertStart, attributes);
+        format(insertStart, end, attributes);
+        return;
+      }
+      if (start == insertStart && end > start && replaced > 0) {
+        formatterDelta.retain(replaced);
+      }
+      formatterDelta.retain(end - start, attributes);
     }
 
-    // Get remaining text length.
-    final remainingLength = affectedWords.length - previousLinkEndRelativeIndex;
+    void unlink(int start, int end) {
+      for (var i = start; i < end; i++) {
+        format(i, i + 1, isChosen(i) ? null : Attribute.link.toJson());
+      }
+    }
+
+    var previousLinkEnd = 0;
+    for (final match in matches) {
+      // Remove links from the leading segment that is not part of the link.
+      unlink(previousLinkEnd, match.start);
+
+      final typedInside =
+          typesAddress && match.start < insertEnd && match.end > insertStart;
+      var keep = false;
+      for (var i = match.start; !typedInside && !keep && i < match.end; i++) {
+        keep = isChosen(i);
+      }
+      format(
+        match.start,
+        match.end,
+        keep
+            ? null
+            : LinkAttribute(
+                affectedWords.substring(match.start, match.end),
+              ).toJson(),
+      );
+      previousLinkEnd = match.end;
+    }
 
     // Remove links from remaining non-link text.
-    formatterDelta.retain(remainingLength, Attribute.link.toJson());
+    unlink(previousLinkEnd, affectedWords.length);
 
     // Build and return resulting change delta.
     return baseDelta.compose(formatterDelta);
+  }
+
+  /// Offsets of the characters whose link differs from the text it covers.
+  static Set<int> _chosenLinks(Document document) {
+    final offsets = <int>{};
+    var offset = 0;
+    var start = 0;
+    String? link;
+    final text = StringBuffer();
+    void close() {
+      if (link != null && link != text.toString()) {
+        offsets.addAll([for (var i = start; i < offset; i++) i]);
+      }
+      text.clear();
+      start = offset;
+    }
+
+    for (final op in document.toDelta().toList()) {
+      final current = op.attributes?[Attribute.link.key] as String?;
+      if (current != link) {
+        close();
+        link = current;
+      }
+      final opData = op.data;
+      text.write(
+        opData is String ? opData : Embed.kObjectReplacementCharacter,
+      );
+      offset += op.length!;
+    }
+    close();
+    return offsets;
   }
 }
 
@@ -532,8 +603,10 @@ class AutoFormatLinksRule extends InsertRule {
 
       attributes.addAll(LinkAttribute(link.toString()).toJson());
       return Delta()
-        ..retain(index + (len ?? 0) - cand.length)
+        ..retain(index - cand.length)
         ..retain(cand.length, attributes)
+        // The text being replaced sits between the address and the space.
+        ..retain(len ?? 0)
         ..insert(data, prev.attributes);
     } on FormatException {
       return null;

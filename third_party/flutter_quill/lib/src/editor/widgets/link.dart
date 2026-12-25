@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../controller/quill_controller.dart';
 import '../../document/attribute.dart';
+import '../../document/nodes/leaf.dart';
 import '../../document/nodes/node.dart';
 import '../../l10n/extensions/localizations_ext.dart';
 
@@ -108,44 +111,92 @@ class QuillTextLink {
 
   factory QuillTextLink.prepare(QuillController controller) {
     final link = _getLinkAttributeValue(controller);
-    final index = controller.selection.start;
-
-    String? text;
-    if (link != null) {
-      // text should be the link's corresponding text, not selection
-      final leaf = controller.document.querySegmentLeafNode(index).leaf;
-      if (leaf != null) {
-        text = leaf.toPlainText();
-      }
-    }
-
-    final len = controller.selection.end - index;
-    text ??= len == 0 ? '' : controller.document.getPlainText(index, len);
-
-    return QuillTextLink(text, link);
+    return QuillTextLink(_plainText(controller, _target(controller)), link);
   }
 
   final String text;
   final String? link;
 
+  /// Applies [link], and [text] when it was edited.
+  ///
+  /// Only the characters that differ are replaced, so the formats and embeds
+  /// of the untouched part of the label are kept.
   void submit(QuillController controller) {
-    var index = controller.selection.start;
-    var length = controller.selection.end - index;
-    final linkValue = _getLinkAttributeValue(controller);
+    final isLinked = _getLinkAttributeValue(controller) != null;
+    final target = _target(controller);
+    final raw = _plainText(controller, target);
+    // The dialogs trim the text they return.
+    final trimmed = raw.trim();
+    final before = trimmed.isEmpty ? raw : trimmed;
+    final after = text.trim() == before ? before : text;
+    final start = target.start + raw.indexOf(before);
 
-    if (linkValue != null) {
-      // text should be the link's corresponding text, not selection
-      final leaf = controller.document.querySegmentLeafNode(index).leaf;
-      if (leaf != null) {
-        final range = getLinkRange(leaf);
-        index = range.start;
-        length = range.end - range.start;
+    var prefix = 0;
+    final shortest = math.min(before.length, after.length);
+    while (prefix < shortest &&
+        before.codeUnitAt(prefix) == after.codeUnitAt(prefix)) {
+      prefix++;
+    }
+    var suffix = 0;
+    while (suffix < shortest - prefix &&
+        before.codeUnitAt(before.length - 1 - suffix) ==
+            after.codeUnitAt(after.length - 1 - suffix)) {
+      suffix++;
+    }
+    // Never cut a surrogate pair in half.
+    if (prefix > 0 && _isSurrogate(before, prefix - 1, high: true)) prefix--;
+    if (suffix > 0 && _isSurrogate(before, before.length - suffix)) suffix--;
+    // Text added at the edge of a link replaces its neighbour too: that is
+    // what makes it inherit the formats of the label.
+    if (isLinked &&
+        prefix + suffix == before.length &&
+        after.length > before.length) {
+      if (prefix > 0 && _isPlain(before, prefix - 1)) {
+        prefix--;
+      } else if (prefix == 0 && _isPlain(before, 0)) {
+        suffix--;
       }
     }
-    controller
-      ..replaceText(index, length, text, null)
-      ..formatText(index, text.length, LinkAttribute(link));
+
+    final removed = before.length - prefix - suffix;
+    final inserted = after.substring(prefix, after.length - suffix);
+    if (removed > 0 || inserted.isNotEmpty) {
+      controller.replaceText(start + prefix, removed, inserted, null);
+    }
+    // An existing link changes over its whole range, outer spaces included.
+    controller.formatText(
+      isLinked ? target.start : start,
+      isLinked ? raw.length + after.length - before.length : after.length,
+      LinkAttribute(link),
+    );
   }
+
+  static bool _isSurrogate(String text, int index, {bool high = false}) =>
+      (text.codeUnitAt(index) & 0xFC00) == (high ? 0xD800 : 0xDC00);
+
+  static bool _isPlain(String text, int index) {
+    final unit = text.codeUnitAt(index);
+    return unit != Embed.kObjectReplacementInt && (unit & 0xF800) != 0xD800;
+  }
+
+  /// The whole link under the selection, or the selection itself.
+  static TextRange _target(QuillController controller) {
+    final selection = controller.selection;
+    if (_getLinkAttributeValue(controller) != null) {
+      final leaf = controller.document
+          .querySegmentLeafNode(selection.start)
+          .leaf;
+      if (leaf != null && leaf.style.containsKey(Attribute.link.key)) {
+        return getLinkRange(leaf);
+      }
+    }
+    return TextRange(start: selection.start, end: selection.end);
+  }
+
+  static String _plainText(QuillController controller, TextRange range) =>
+      range.isCollapsed
+      ? ''
+      : controller.document.getPlainText(range.start, range.end - range.start);
 
   static String? _getLinkAttributeValue(QuillController controller) {
     return controller.getSelectionStyle().attributes[Attribute.link.key]?.value;

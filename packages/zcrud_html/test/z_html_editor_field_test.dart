@@ -515,6 +515,234 @@ void main() {
     });
   });
 
+  group('liens', () {
+    const String site = 'https://example.com/?a=1';
+
+    void link(WidgetTester tester, int at, {String? text, String? address}) {
+      final QuillController quill = _quill(tester);
+      quill.updateSelection(
+          TextSelection.collapsed(offset: at), ChangeSource.local);
+      final QuillTextLink shown = QuillTextLink.prepare(quill);
+      QuillTextLink(text ?? shown.text, address ?? shown.link).submit(quill);
+    }
+
+    testWidgets('le dialogue présente tout le texte du lien',
+        (WidgetTester tester) async {
+      await _pump(tester, '<p><a href="$site">le <b>site</b></a></p>');
+      _quill(tester).updateSelection(
+          const TextSelection.collapsed(offset: 1), ChangeSource.local);
+      expect(QuillTextLink.prepare(_quill(tester)).text, 'le site');
+      // Laisse la barre d'outils finir son minuteur de premier montage.
+      await tester.pump(_window);
+    });
+
+    testWidgets('changer l’adresse garde le texte et son gras',
+        (WidgetTester tester) async {
+      final _FormState form = await _pump(
+          tester, '<p><a href="$site">le <b>site</b></a></p>');
+      link(tester, 1, address: 'https://e.tg');
+      await tester.pump(_window);
+      final String written = form.commits.single! as String;
+      expect(_quill(tester).document.toPlainText(), 'le site\n');
+      expect(written, contains('<b>site</b>'));
+      expect(written, isNot(contains(site)));
+      expect('https://e.tg'.allMatches(written), hasLength(2));
+    });
+
+    testWidgets('changer l’adresse d’une image liée garde l’image',
+        (WidgetTester tester) async {
+      const String image = '<img src="data:image/png;base64,AAAA" alt="s">';
+      final _FormState form =
+          await _pump(tester, '<p>a<a href="$site">b$image</a></p>');
+      link(tester, 2, address: 'https://e.tg');
+      await tester.pump(_window);
+      expect(form.commits.single, contains(image));
+      expect(form.commits.single, isNot(contains('\uFFFC')));
+      expect(form.commits.single, isNot(contains(site)));
+    });
+
+    testWidgets('allonger le texte garde le gras du reste',
+        (WidgetTester tester) async {
+      final _FormState form = await _pump(
+          tester, '<p><a href="$site">le <b>site</b></a></p>');
+      link(tester, 1, text: 'voir le site');
+      await tester.pump(_window);
+      expect(_quill(tester).document.toPlainText(), 'voir le site\n');
+      expect(form.commits.single, contains('<b>site</b>'));
+    });
+
+    testWidgets('coller une adresse sur une sélection la garde entière',
+        (WidgetTester tester) async {
+      final _FormState form = await _pump(tester, '<p>abc</p>');
+      _quill(tester).replaceText(0, 3, 'https://e.tg/x',
+          const TextSelection.collapsed(offset: 14));
+      await tester.pump(_window);
+      expect(form.commits.single,
+          '<p><a href="https://e.tg/x">https://e.tg/x</a></p>');
+    });
+
+    for (final String after in <String>[',', ' ', '.']) {
+      testWidgets('taper « $after » après un lien ne change pas son adresse',
+          (WidgetTester tester) async {
+        const String shown = 'https://example.com';
+        final _FormState form = await _pump(
+            tester, '<p><a href="$shown/?ref=42">$shown</a></p>');
+        _type(tester, shown.length, after);
+        await tester.pump(_window);
+        expect(form.commits.single,
+            startsWith('<p><a href="$shown/?ref=42">$shown</a>'));
+      });
+    }
+
+    testWidgets('une adresse tapée lettre à lettre devient un lien entier',
+        (WidgetTester tester) async {
+      final _FormState form = await _pump(tester, null);
+      const String address = 'https://e.tg/x';
+      for (int i = 0; i < address.length; i++) {
+        _type(tester, i, address[i]);
+      }
+      await tester.pump(_window);
+      expect(form.commits.single, '<p><a href="$address">$address</a></p>');
+    });
+
+    testWidgets('corriger la fin d’une adresse tapée corrige son lien',
+        (WidgetTester tester) async {
+      final _FormState form = await _pump(tester, null);
+      _type(tester, 0, 'https://e.tg/x');
+      _quill(tester).replaceText(
+          13, 1, '', const TextSelection.collapsed(offset: 13));
+      _type(tester, 13, 'y');
+      await tester.pump(_window);
+      expect(form.commits.last,
+          '<p><a href="https://e.tg/y">https://e.tg/y</a></p>');
+    });
+
+    testWidgets('remplacer un mot par une espace après une adresse',
+        (WidgetTester tester) async {
+      final _FormState form = await _pump(tester, '<p>https://e.tg/xabc</p>');
+      _quill(tester).replaceText(
+          14, 3, ' ', const TextSelection.collapsed(offset: 15));
+      await tester.pump(_window);
+      expect(form.commits.single,
+          contains('<a href="https://e.tg/x">https://e.tg/x</a>'));
+    });
+  });
+
+  group('insertion dans une ligne mise en forme', () {
+    Future<_FormState> insertRule(
+        WidgetTester tester, String html, int at) async {
+      final _FormState form = await _pump(tester, html);
+      _quill(tester).updateSelection(
+          TextSelection.collapsed(offset: at), ChangeSource.local);
+      await _tapTool(tester, 'z.html.insertRule');
+      await tester.pump(_window);
+      return form;
+    }
+
+    <String, (String, int, String)>{
+      'en fin de titre': (
+        '<h1>Titre</h1>',
+        5,
+        '<h1>Titre</h1><hr><p><br></p>',
+      ),
+      'au milieu d’un titre': (
+        '<h1>Titre</h1>',
+        2,
+        '<h1>Ti</h1><hr><h1>tre</h1>',
+      ),
+      'après une puce': (
+        '<ul><li>a</li></ul>',
+        1,
+        '<ul><li>a</li></ul><hr><p><br></p>',
+      ),
+      'dans un conteneur': (
+        '<div class="page"><p>a</p></div>',
+        1,
+        '<div class="page"><p>a</p><hr><p><br></p></div>',
+      ),
+      'dans une citation de plusieurs paragraphes': (
+        '<blockquote><p>a</p><p>b</p></blockquote>',
+        3,
+        '<blockquote><p>a</p><p>b</p><hr><p><br></p></blockquote>',
+      ),
+    }.forEach((String name, (String, int, String) c) {
+      testWidgets('un filet $name garde le format de la ligne',
+          (WidgetTester tester) async {
+        final _FormState form = await insertRule(tester, c.$1, c.$2);
+        expect(form.commits.single, c.$3);
+      });
+    });
+
+    Future<_FormState> paste(
+        WidgetTester tester, String? html, int at, String pasted) async {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (MethodCall call) async => call.method == 'Clipboard.getData'
+            ? <String, dynamic>{'text': 'x'}
+            : null,
+      );
+      addTearDown(ClipboardServiceProvider.setInstanceToDefault);
+      ClipboardServiceProvider.setInstance(_FakeClipboard(pasted));
+      final _FormState form = await _pump(tester, html);
+      _quill(tester).updateSelection(
+          TextSelection.collapsed(offset: at), ChangeSource.local);
+      await _quill(tester).clipboardPaste();
+      await tester.pump(_window);
+      return form;
+    }
+
+    testWidgets('coller deux paragraphes en fin de titre garde le titre',
+        (WidgetTester tester) async {
+      final _FormState form =
+          await paste(tester, '<h1>Titre</h1>', 5, '<p>x</p><p>y</p>');
+      expect(form.commits.single, '<h1>Titrex</h1><p>y</p>');
+    });
+
+    testWidgets('coller un titre au milieu d’un paragraphe le laisse paragraphe',
+        (WidgetTester tester) async {
+      final _FormState form =
+          await paste(tester, '<p>abcd</p>', 2, '<h2>H</h2><p>z</p>');
+      expect(form.commits.single, '<p>abH</p><p>z</p><p>cd</p>');
+    });
+
+    testWidgets('coller une liste sur une puce vide n’ajoute pas de puce vide',
+        (WidgetTester tester) async {
+      final _FormState form = await paste(tester, '<ul><li><br></li></ul>', 0,
+          '<ul><li>a</li><li>b</li></ul>');
+      expect(form.commits.single, '<ul><li>a</li><li>b</li></ul>');
+    });
+  });
+
+  group('bloc de code', () {
+    testWidgets('mettre tout le contenu en code garde son tableau',
+        (WidgetTester tester) async {
+      final _FormState form =
+          await _pump(tester, '<p>avant</p>$_table<p>après</p>');
+      final QuillController quill = _quill(tester);
+      quill
+        ..updateSelection(
+            TextSelection(
+                baseOffset: 0, extentOffset: quill.document.length - 1),
+            ChangeSource.local)
+        ..formatSelection(Attribute.codeBlock);
+      await tester.pump(_window);
+      expect(form.commits.single,
+          '<pre>avant</pre>$_table<pre>après</pre>');
+    });
+
+    testWidgets('une image insérée dans du code est enregistrée',
+        (WidgetTester tester) async {
+      const String image = '<img src="data:image/png;base64,AAAA" alt="s">';
+      final _FormState form = await _pump(tester, '<pre>ab</pre>');
+      _quill(tester).document.insert(
+          1,
+          Embeddable(kZHtmlFragmentKey,
+              const ZHtmlFragment(image, block: false).data));
+      await tester.pump(_window);
+      expect(form.commits.single, '<pre>a${image}b</pre>');
+    });
+  });
+
   group('accessibilité et langue', () {
     testWidgets('champ nommé, boutons nommés, cibles de 48',
         (WidgetTester tester) async {

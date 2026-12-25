@@ -110,30 +110,14 @@ class ZHtmlEditorSession {
   }
 
   /// Insère un bloc HTML à l'endroit du curseur, sur sa propre ligne.
-  void insertBlock(String html) {
-    final TextSelection selection = quill.selection;
-    final int end = quill.document.length - 1;
-    final int start = selection.isValid ? selection.start.clamp(0, end) : end;
-    final int length =
-        selection.isValid ? selection.end.clamp(start, end) - start : 0;
-    final String before =
-        start == 0 ? '\n' : quill.document.getPlainText(start - 1, 1);
-    final Delta change = Delta()
-      ..retain(start)
-      ..delete(length);
-    if (before != '\n') change.insert('\n');
-    change
-      ..insert(<String, dynamic>{
-        kZHtmlFragmentKey: ZHtmlFragment(html, block: true).data,
-      })
-      ..insert('\n');
-    quill
-      ..compose(change, selection, ChangeSource.local)
-      ..updateSelection(
-        TextSelection.collapsed(offset: start + (before != '\n' ? 3 : 2)),
-        ChangeSource.local,
-      );
-  }
+  void insertBlock(String html) => _insertOps(<Map<String, dynamic>>[
+        <String, dynamic>{
+          'insert': <String, dynamic>{
+            kZHtmlFragmentKey: ZHtmlFragment(html, block: true).data,
+          },
+        },
+        <String, dynamic>{'insert': '\n'},
+      ]);
 
   /// Insère un élément HTML dans le texte, à l'endroit du curseur.
   void insertInline(String html) {
@@ -241,20 +225,69 @@ class ZHtmlEditorSession {
     return true;
   }
 
+  /// Insère [ops] à la place de la sélection.
+  ///
+  /// La ligne coupée garde son format, et les lignes neuves entrent dans ses
+  /// conteneurs.
   void _insertOps(ZHtmlOps ops) {
     final TextSelection selection = quill.selection;
-    final int end = quill.document.length - 1;
-    final int start = selection.isValid ? selection.start.clamp(0, end) : end;
-    final int length =
-        selection.isValid ? selection.end.clamp(start, end) - start : 0;
+    final int last = quill.document.length - 1;
+    final int start = selection.isValid ? selection.start.clamp(0, last) : last;
+    final int end = selection.isValid ? selection.end.clamp(start, last) : last;
+    final List<(Object, Map<String, dynamic>)> pieces = _pieces(ops);
+    final (:Map<String, dynamic> host, :Map<String, dynamic> tail,
+        :bool lineStart, :bool lineEnd) = _around(start, end);
     final Delta change = Delta()
       ..retain(start)
-      ..delete(length);
+      ..delete(end - start);
     int inserted = 0;
-    for (final Map<String, dynamic> op in ops) {
-      final Object insert = op['insert'] as Object;
-      change.insert(insert, op['attributes'] as Map<String, dynamic>?);
+    void add(Object insert, Map<String, dynamic> attributes) {
+      change.insert(insert, attributes.isEmpty ? null : attributes);
       inserted += insert is String ? insert.length : 1;
+    }
+
+    // Vrai tant que le texte à gauche du curseur n'a pas sa fin de ligne.
+    bool open = !lineStart;
+    if (open &&
+        zIsBlockFragment(pieces.first.$1) &&
+        pieces.any((piece) => piece.$1 == '\n')) {
+      add('\n', host);
+      open = false;
+    }
+    // Attributs à donner à la fin de ligne déjà en place, au bout d'une ligne.
+    Map<String, dynamic>? closing;
+    for (int i = 0; i < pieces.length; i++) {
+      final (Object insert, Map<String, dynamic> attributes) = pieces[i];
+      if (insert != '\n') {
+        add(insert, attributes);
+        continue;
+      }
+      final bool fragment = i > 0 && zIsBlockFragment(pieces[i - 1].$1);
+      final Map<String, dynamic> line =
+          open ? host : zHtmlNested(attributes, host, fragment: fragment);
+      open = false;
+      if (i == pieces.length - 1 && lineEnd) {
+        if (!fragment) {
+          closing = line;
+          continue;
+        }
+        // Après un bloc, une ligne ordinaire où continuer à écrire.
+        if (!lineStart) {
+          closing = zHtmlNested(<String, dynamic>{
+            'direction': ?host['direction'],
+          }, host);
+        }
+      }
+      add('\n', line);
+    }
+    if (closing != null) {
+      final Map<String, dynamic> format = <String, dynamic>{
+        for (final String key in tail.keys)
+          if (!closing.containsKey(key)) key: null,
+        for (final MapEntry<String, dynamic> e in closing.entries)
+          if (tail[e.key] != e.value) e.key: e.value,
+      };
+      if (format.isNotEmpty) change.retain(1, format);
     }
     quill
       ..compose(change, selection, ChangeSource.local)
@@ -262,6 +295,60 @@ class ZHtmlEditorSession {
         TextSelection.collapsed(offset: start + inserted),
         ChangeSource.local,
       );
+  }
+
+  /// [ops] où chaque fin de ligne est isolée.
+  static List<(Object, Map<String, dynamic>)> _pieces(ZHtmlOps ops) =>
+      <(Object, Map<String, dynamic>)>[
+        for (final Map<String, dynamic> op in ops)
+          if (op['insert'] case final String text)
+            for (final RegExpMatch m in RegExp(r'\n|[^\n]+').allMatches(text))
+              (m.group(0)!, _attributesOf(op['attributes']))
+          else
+            (op['insert'] as Object, _attributesOf(op['attributes'])),
+      ];
+
+  static Map<String, dynamic> _attributesOf(Object? attributes) =>
+      <String, dynamic>{
+        if (attributes case final Map<String, dynamic> map) ...map,
+      };
+
+  /// Attributs de la ligne qui porte [start] (`host`) et de celle qui porte
+  /// [end] (`tail`), et position des deux bornes dans ces lignes.
+  ({
+    Map<String, dynamic> host,
+    Map<String, dynamic> tail,
+    bool lineStart,
+    bool lineEnd,
+  }) _around(int start, int end) {
+    Map<String, dynamic>? host;
+    bool lineStart = start == 0;
+    int offset = 0;
+    for (final Operation op in quill.document.toDelta().toList()) {
+      final Object? data = op.data;
+      if (data is String) {
+        for (int i = data.indexOf('\n'); i >= 0; i = data.indexOf('\n', i + 1)) {
+          final int at = offset + i;
+          if (at == start - 1) lineStart = true;
+          if (at >= start) host ??= _attributesOf(op.attributes);
+          if (at >= end) {
+            return (
+              host: host!,
+              tail: _attributesOf(op.attributes),
+              lineStart: lineStart,
+              lineEnd: at == end,
+            );
+          }
+        }
+      }
+      offset += op.length ?? 0;
+    }
+    return (
+      host: host ?? <String, dynamic>{},
+      tail: <String, dynamic>{},
+      lineStart: lineStart,
+      lineEnd: false,
+    );
   }
 
   /// Libère les contrôleurs.
