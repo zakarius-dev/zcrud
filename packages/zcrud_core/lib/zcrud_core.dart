@@ -141,7 +141,11 @@ export 'src/presentation/edition/z_stepper_config.dart';
 export 'src/presentation/edition/z_stepper_edition.dart';
 // Validation ADDITIVE des sous-champs des sous-listes et items dynamiques
 // (`zValidateSubFields`), que la validation agrégée de premier niveau ignore.
-export 'src/presentation/edition/z_sub_field_validation.dart';
+export 'src/presentation/edition/z_sub_field_validation.dart'
+    hide zValidateNewSubRow;
+// Ce qu'un refus d'enregistrement exige et comment il le dit : partagé par la
+// boîte d'ajout d'une ligne et par les formulaires assemblés.
+export 'src/presentation/edition/z_refusal.dart';
 // Canal déclaratif des **seams de présentation** des sous-listes et des items
 // dynamiques (invariant AD-4) : `ZSubListSeamRegistry` (instanciable,
 // chaînable, jamais un singleton statique) + `ZSubListSeams` et ses signatures.

@@ -7,7 +7,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 
 ### Modifié
 
-- Le formulaire dérivé de `ZCrudScreen` n'enregistre plus tant qu'une valeur que l'usager peut corriger est invalide, sous-champs des lignes de sous-liste et de `dynamicItem` compris : les champs fautifs affichent leur erreur, le premier est amené à l'écran, un message près des boutons nomme ce qui retient l'envoi, et `beforeSubmit` n'est pas appelé. Une fiche ancienne dont un champ ou un sous-champ exigé est vide demande donc de le remplir. Un champ que seul `beforeSubmit` remplit se déclare `readOnly` ou `hidden`.
+- Le formulaire dérivé de `ZCrudScreen` n'enregistre plus tant qu'une valeur que l'usager peut corriger est invalide, sous-champs des lignes de sous-liste et de `dynamicItem` compris : les champs fautifs affichent leur erreur, le premier est amené à l'écran, un message près des boutons nomme ce qui retient l'envoi (hauteur bornée, clavier refermé), et `beforeSubmit` n'est pas appelé. Une ligne compacte qui ne pourra plus être ni modifiée ni supprimée est vérifiée dès la boîte d'ajout (`zcrud_core`). Une fiche ancienne dont un champ ou un sous-champ exigé est vide demande donc de le remplir. Un champ que seul `beforeSubmit` remplit se déclare `readOnly` ou `hidden`.
 - Ce formulaire demande confirmation avant d'abandonner une saisie non enregistrée : « Annuler », retour, voile, Échap, glissement d'une feuille. Chez un présentateur dont le glissement ne consulte pas le garde (`ZGetFormPresenter`), ce glissement est coupé sur un formulaire qui peut être édité.
 
 ### Corrigé

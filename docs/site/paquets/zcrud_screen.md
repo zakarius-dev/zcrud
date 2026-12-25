@@ -140,8 +140,15 @@ Sont vérifiés :
 Une ligne se désigne par son champ, son rang parmi les lignes conservées, le
 sous-champ et son erreur (« Lignes, ligne 2 : Libellé (obligatoire) ») : en
 dehors de ce message, la ligne n'affiche pas son erreur d'elle-même. La boîte
-d'édition d'une ligne accepte une valeur invalide ; c'est l'enregistrement de la
-fiche qui la refuse.
+d'une ligne accepte une valeur invalide ; c'est l'enregistrement de la fiche qui
+la refuse.
+
+Une exception : en mode compact, quand une ligne ajoutée ne pourra plus être ni
+modifiée ni supprimée (droits ou actions masquées), la boîte d'ajout la vérifie
+avec les mêmes règles avant de l'accepter, et montre le refus. Un gabarit sans
+formulaire (`opensForm: false`) dont les valeurs sont alors invalides ouvre la
+boîte pour les compléter, sauf si `onCrud` est déclaré : c'est lui qui remplit la
+ligne. Un sous-champ que seul `onCrud` remplit se déclare `readOnly` ou `hidden`.
 
 Ne retiennent pas l'enregistrement, faute de pouvoir être corrigés :
 
@@ -153,8 +160,8 @@ Ne retiennent pas l'enregistrement, faute de pouvoir être corrigés :
   téléphone, markdown…), ou un type non rendu (`stepper`) ;
 - un champ fichier sans `ZcrudScope.filePicker` ;
 - une sous-liste compacte vide à laquelle aucune ligne ne peut être ajoutée ;
-- en mode compact, une ligne inchangée qu'aucun droit ne permet de modifier ni de
-  supprimer.
+- en mode compact, une ligne inchangée qui ne peut pas être modifiée (droit refusé
+  ou action de modification non affichée) — pouvoir la supprimer n'y change rien.
 
 Les droits sur les lignes viennent du `ZcrudScope` (ou des seams du champ), pas
 de l'`acl` de l'écran. Et ce que l'usager a lui-même changé depuis l'ouverture

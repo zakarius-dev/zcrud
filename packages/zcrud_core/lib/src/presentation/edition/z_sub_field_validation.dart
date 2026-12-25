@@ -8,6 +8,7 @@ library;
 
 import 'package:flutter/foundation.dart' show immutable;
 
+import '../../domain/edition/z_condition_evaluator.dart' show ZValueOf;
 import '../../domain/edition/z_field_spec.dart';
 import '../../domain/edition/z_sub_list_config.dart';
 import '../../domain/ports/z_acl.dart';
@@ -81,10 +82,12 @@ class ZSubFieldError {
 /// - une collection `readOnly` ou dont la condition d'affichage est fausse ;
 /// - les sous-champs en lecture seule, `hidden` ou d'un type non rendu ;
 /// - les sous-champs que [canCorrect] refuse ;
-/// - en mode `compact`, une ligne inchangée depuis l'ouverture que les droits ne
-///   permettent ni de modifier ni de supprimer. [acl] est l'autorisation
-///   ambiante (celle du `ZcrudScope`), remplacée par celle des [seams] du champ
-///   s'ils en déclarent une ; sans aucune, rien n'est permis.
+/// - en mode `compact`, une ligne inchangée depuis l'ouverture qui ne peut pas
+///   être modifiée : droit refusé, ou action de modification non affichée
+///   (`ZSubListConfig.showEditAction`). Le droit de la supprimer ne change rien.
+///   [acl] est l'autorisation ambiante (celle du `ZcrudScope`), remplacée par
+///   celle des [seams] du champ s'ils en déclarent une ; sans aucune, rien n'est
+///   permis.
 ///
 /// [canCorrect] reçoit un sous-champ et un contrôleur portant sa ligne : valeurs
 /// courantes par `valueOf`, valeurs d'ouverture par `baselineValueOf`, et
@@ -95,6 +98,11 @@ class ZSubFieldError {
 ///
 /// Fonction pure : rien n'est affiché ni écrit dans [controller]. Avant un
 /// enregistrement, appeler `ZFormController.commitPendingInputs()`.
+///
+/// La boîte d'ajout d'une sous-liste applique ces règles, avec `zCanFillField`
+/// pour [canCorrect], à une ligne qui ne pourra ensuite être ni modifiée ni
+/// supprimée. Un sous-champ que seul `onCrud` remplit se déclare alors
+/// `readOnly` ou `hidden`.
 List<ZSubFieldError> zValidateSubFields({
   required List<ZFieldSpec> fields,
   required ZFormController controller,
@@ -104,6 +112,39 @@ List<ZSubFieldError> zValidateSubFields({
 }) {
   final validation = _SubFieldValidation(seams, acl, canCorrect);
   validation.collections(fields, controller, const <ZSubFieldStep>[]);
+  return validation.errors;
+}
+
+/// Erreurs d'une ligne **neuve** de la sous-liste [field] : celles que
+/// [zValidateSubFields] rendra pour elle une fois qu'elle aura rejoint [rows].
+///
+/// [shown] est le sous-schéma à l'écran ; il vaut quand aucun résolveur ne peut
+/// être relu. [parent] lit la fiche qui porte la sous-liste.
+List<ZSubFieldError> zValidateNewSubRow({
+  required ZFieldSpec field,
+  required List<ZFieldSpec> shown,
+  required Map<String, dynamic> row,
+  required List<Map<String, dynamic>> rows,
+  ZValueOf? parent,
+  ZSubListSeamRegistry? seams,
+  ZAcl? acl,
+  bool Function(ZFieldSpec field, ZFormController row)? canCorrect,
+}) {
+  final validation = _SubFieldValidation(seams, acl, canCorrect);
+  // Le sous-schéma est relu AVEC la ligne parmi les autres : c'est l'état sur
+  // lequel l'enregistrement la jugera.
+  final schema = parent == null
+      ? shown
+      : _SubFieldValidation._schema(
+          seams?.resolve(field),
+          (name) => name == field.name
+              ? <Map<String, dynamic>>[...rows, row]
+              : parent(name),
+          shown,
+        );
+  validation._row(schema, row, null, <ZSubFieldStep>[
+    ZSubFieldStep(field, row: rows.length),
+  ]);
   return validation.errors;
 }
 
@@ -146,7 +187,7 @@ class _SubFieldValidation {
       final rows = _rows(form.valueOf(field.name), isList);
       final opening = _rows(form.baselineValueOf(field.name), isList);
       final schema = isList
-          ? _schema(bundle, form, config.itemFields)
+          ? _schema(bundle, form.valueOf, config.itemFields)
           : config.itemFields;
       final locked = isList && !_rowsEditable(config, bundle);
       final matched = <int>{};
@@ -213,16 +254,15 @@ class _SubFieldValidation {
     }
   }
 
-  /// Les droits d'une ligne compacte : sans modification ni suppression, une
-  /// ligne ne se corrige pas. Les autres modes ne les consultent pas.
+  /// Les droits d'une ligne compacte : sans modification, une ligne ne se
+  /// corrige pas. Les autres modes ne les consultent pas.
+  // La suppression ne compte pas : retirer une ligne n'est pas la corriger, et
+  // une sous-liste obligatoire sans droit d'ajout resterait sans issue.
   bool _rowsEditable(ZSubListConfig config, ZSubListSeams? bundle) {
     if (config.displayMode != ZSubListDisplayMode.compact) return true;
     final rights = bundle?.acl ?? acl ?? const ZDenyAllAcl();
-    final collection = config.aclCollectionId;
-    return (config.showEditAction &&
-            rights.can(ZCrudAction.update, collectionId: collection)) ||
-        (config.showDeleteAction &&
-            rights.can(ZCrudAction.delete, collectionId: collection));
+    return config.showEditAction &&
+        rights.can(ZCrudAction.update, collectionId: config.aclCollectionId);
   }
 
   static bool _editable(ZFieldSpec spec) {
@@ -251,13 +291,13 @@ class _SubFieldValidation {
   /// Sous-schéma d'une sous-liste, comme la résout son widget.
   static List<ZFieldSpec> _schema(
     ZSubListSeams? bundle,
-    ZFormController parent,
+    ZValueOf parent,
     List<ZFieldSpec> declared,
   ) {
     final resolver = bundle?.subSchemaResolver;
     if (resolver == null) return declared;
     try {
-      return resolver(parent.valueOf);
+      return resolver(parent);
     } catch (_) {
       return declared;
     }

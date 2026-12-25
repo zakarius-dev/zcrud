@@ -83,6 +83,17 @@ List<String> _judge(
 ZSubListSeamRegistry _seams(ZSubListSeams seams, [String field = 'lignes']) =>
     ZSubListSeamRegistry()..register(field, seams);
 
+/// N'accorde que les droits [granted].
+class _Only implements ZAcl {
+  const _Only(this.granted);
+
+  final Set<ZCrudAction> granted;
+
+  @override
+  bool can(ZCrudAction action, {ZEntity? target, String? collectionId}) =>
+      granted.contains(action);
+}
+
 void main() {
   group('zIsSameValue', () {
     test('deux vides se valent, une clé absente vaut une clé à null', () {
@@ -377,6 +388,51 @@ void main() {
         });
         controller.setValue('lignes', <Object?>[row('')]);
         expect(_judge(fields, controller), isEmpty);
+      });
+
+      test('supprimer n\'est pas corriger : seul modifier compte', () {
+        final controller = _form(<String, Object?>{
+          'lignes': <Object?>[row('')],
+        });
+        expect(
+          _judge(
+            fields,
+            controller,
+            acl: const _Only(<ZCrudAction>{
+              ZCrudAction.create,
+              ZCrudAction.delete,
+            }),
+          ),
+          isEmpty,
+        );
+        expect(
+          _judge(
+            fields,
+            controller,
+            acl: const _Only(<ZCrudAction>{ZCrudAction.update}),
+          ),
+          <String>['lignes[0].a: requis'],
+        );
+      });
+
+      test('modifier non affiché : intacte laissée, même supprimable', () {
+        final controller = _form(<String, Object?>{
+          'lignes': <Object?>[row('')],
+        });
+        expect(
+          _judge(
+            <ZFieldSpec>[
+              _list(
+                <ZFieldSpec>[_text('a')],
+                mode: ZSubListDisplayMode.compact,
+                showEditAction: false,
+              ),
+            ],
+            controller,
+            acl: const ZAllowAllAcl(),
+          ),
+          isEmpty,
+        );
       });
 
       test('ni modifier ni supprimer affichés : droits sans effet', () {

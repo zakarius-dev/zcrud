@@ -486,6 +486,42 @@ void main() {
       expect(await saveWith(const ZAllowAllAcl()), isEmpty);
     });
 
+    testWidgets('compacte : pouvoir supprimer n\'est pas pouvoir corriger', (
+      tester,
+    ) async {
+      // Sous-liste obligatoire, une ligne ancienne invalide : ni modifiable ni
+      // remplaçable. La supprimer viderait la sous-liste, obligatoire.
+      final writes = _Writes();
+      await _pump(
+        tester,
+        _screen(
+          writes,
+          fields: <ZFieldSpec>[
+            _name,
+            _lines(mode: ZSubListDisplayMode.compact, required: true),
+          ],
+          registry: _registryWith(<String, Object?>{
+            'lignes': <Map<String, dynamic>>[
+              <String, dynamic>{'libelle': ''},
+            ],
+          }),
+        ),
+        scope: (child) => ZcrudScope(
+          acl: const DenyAcl(<ZCrudAction>{
+            ZCrudAction.update,
+            ZCrudAction.create,
+          }),
+          child: child,
+        ),
+      );
+      await _openEdit(tester);
+      expect(find.byIcon(Icons.delete_outline), findsWidgets);
+      await tester.enterText(_field('name'), 'Beta');
+      await _tap(tester, _save);
+
+      expect(writes.names, <String>['Beta'], reason: '${_message(tester)}');
+    });
+
     testWidgets('sous-schéma résolu : les sous-champs rendus sont exigés', (
       tester,
     ) async {
@@ -524,6 +560,183 @@ void main() {
       await tester.pumpAndSettle();
       await _tap(tester, _save);
       expect(writes.names, <String>['Gamma']);
+    });
+
+    testWidgets('dynamicItem : le sous-champ que la saisie exige est à l\'écran', (
+      tester,
+    ) async {
+      const genre = ZFieldSpec(
+        name: 'genre',
+        label: 'Genre',
+        type: EditionFieldType.text,
+      );
+      const a = ZFieldSpec(
+        name: 'a',
+        label: 'Champ A',
+        type: EditionFieldType.text,
+        validators: <ZValidatorSpec>[
+          ZValidatorSpec.required(errorText: 'a requis'),
+        ],
+      );
+      const b = ZFieldSpec(
+        name: 'b',
+        label: 'Champ B',
+        type: EditionFieldType.text,
+        validators: <ZValidatorSpec>[
+          ZValidatorSpec.required(errorText: 'b requis'),
+        ],
+      );
+      final writes = _Writes();
+      final seams = ZSubListSeamRegistry()
+        ..register(
+          'bloc',
+          ZSubListSeams(
+            itemFieldsResolver: (state) => <ZFieldSpec>[
+              genre,
+              state['genre'] == 'b' ? b : a,
+            ],
+          ),
+        );
+      await _pump(
+        tester,
+        _screen(
+          writes,
+          fields: <ZFieldSpec>[
+            _name,
+            ZFieldSpec(
+              name: 'bloc',
+              label: 'Bloc',
+              type: EditionFieldType.dynamicItem,
+              config: ZSubListConfig(itemFields: <ZFieldSpec>[genre, a, b]),
+            ),
+          ],
+        ),
+        scope: (child) => ZcrudScope(
+          acl: const ZAllowAllAcl(),
+          subListSeamRegistry: seams,
+          child: child,
+        ),
+      );
+      await _openCreate(tester);
+      await tester.enterText(_field('name'), 'Beta');
+      await _tap(tester, find.text('Add item'));
+      await tester.enterText(_input('Genre'), 'b');
+      await tester.pumpAndSettle();
+      await _tap(tester, _save);
+
+      expect(writes.names, isEmpty);
+      expect(_message(tester), '$_refused\nBloc: Champ B (b requis)');
+      // Ce que le refus nomme est à l'écran.
+      await tester.enterText(_input('Champ B'), 'oui');
+      await _tap(tester, _save);
+      expect(writes.names, <String>['Beta']);
+    });
+
+    testWidgets('sous-schéma lisant les lignes : le refus montre ce qu\'il nomme', (
+      tester,
+    ) async {
+      final writes = _Writes();
+      final seams = ZSubListSeamRegistry()
+        ..register(
+          'lignes',
+          ZSubListSeams(
+            subSchemaResolver: (parent) {
+              final rows = parent('lignes');
+              return <ZFieldSpec>[
+                _libelle,
+                if (rows is List &&
+                    rows.any((r) => r is Map && r['libelle'] == 'lot'))
+                  _required('numero', EditionFieldType.text),
+              ];
+            },
+          ),
+        );
+      await _pump(
+        tester,
+        _screen(writes, fields: <ZFieldSpec>[_name, _lines()]),
+        scope: (child) => ZcrudScope(
+          acl: const ZAllowAllAcl(),
+          subListSeamRegistry: seams,
+          child: child,
+        ),
+      );
+      await _openCreate(tester);
+      await tester.enterText(_field('name'), 'Beta');
+      await _tap(tester, find.text('Add item'));
+      await tester.enterText(_input('Libellé'), 'lot');
+      await _tap(tester, _save);
+
+      expect(writes.names, isEmpty);
+      expect(_message(tester), '$_refused\nLignes, row 1: numero (numero requis)');
+      await tester.enterText(_input('numero'), '12');
+      await _tap(tester, _save);
+      expect(writes.names, <String>['Beta']);
+    });
+
+    testWidgets('sous-liste imbriquée : le refus à la racine l\'atteint', (
+      tester,
+    ) async {
+      final writes = _Writes();
+      final seams = ZSubListSeamRegistry()
+        ..register(
+          'details',
+          ZSubListSeams(
+            subSchemaResolver: (parent) {
+              final rows = parent('details');
+              return <ZFieldSpec>[
+                _libelle,
+                if (rows is List &&
+                    rows.any((r) => r is Map && r['libelle'] == 'lot'))
+                  _required('numero', EditionFieldType.text),
+              ];
+            },
+          ),
+        );
+      const details = ZFieldSpec(
+        name: 'details',
+        label: 'Détails',
+        type: EditionFieldType.subItems,
+        config: ZSubListConfig(
+          itemFields: <ZFieldSpec>[_libelle],
+          displayMode: ZSubListDisplayMode.inline,
+        ),
+      );
+      await _pump(
+        tester,
+        _screen(
+          writes,
+          fields: <ZFieldSpec>[
+            _name,
+            _lines(items: const <ZFieldSpec>[details]),
+          ],
+          registry: _registryWith(<String, Object?>{
+            'lignes': <Map<String, dynamic>>[
+              <String, dynamic>{
+                'details': <Map<String, dynamic>>[
+                  <String, dynamic>{'libelle': 'une'},
+                ],
+              },
+            ],
+          }),
+        ),
+        scope: (child) => ZcrudScope(
+          acl: const ZAllowAllAcl(),
+          subListSeamRegistry: seams,
+          child: child,
+        ),
+      );
+      await _openEdit(tester);
+      await tester.enterText(_input('Libellé'), 'lot');
+      await _tap(tester, _save);
+
+      expect(writes.names, isEmpty);
+      expect(
+        _message(tester),
+        '$_refused\nLignes, row 1, Détails, row 1: numero (numero requis)',
+      );
+      await tester.enterText(_input('numero'), '12');
+      await _tap(tester, _save);
+      expect(writes.names, <String>['Alpha']);
     });
 
     testWidgets('lecture seule dérivée : les collections restent exigées', (
@@ -754,6 +967,82 @@ void main() {
       expect(find.text('dernier requis').hitTestable(), findsOneWidget);
     });
 
+    for (final mode in <ZEditionPresentation>[
+      ZEditionPresentation.dialog,
+      ZEditionPresentation.sheet,
+      ZEditionPresentation.page,
+    ]) {
+      testWidgets('${mode.name}, petit écran et clavier : le refus laisse voir '
+          'les champs', (tester) async {
+        final writes = _Writes();
+        await _pump(
+          tester,
+          _screen(
+            writes,
+            fields: <ZFieldSpec>[
+              _name,
+              for (var i = 0; i < 20; i++)
+                ZFieldSpec(name: 'f$i', type: EditionFieldType.text),
+              for (var i = 1; i <= 6; i++)
+                _required(
+                  'un libellé assez long pour passer à la ligne $i',
+                  EditionFieldType.text,
+                ),
+            ],
+            policy: _always(mode),
+          ),
+          size: const Size(360, 640),
+        );
+        await _openCreate(tester);
+        await tester.enterText(_field('name'), 'Beta');
+        tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+        await tester.pumpAndSettle();
+        expect(tester.testTextInput.isVisible, isTrue, reason: 'témoin');
+
+        await _tap(tester, _save);
+
+        expect(tester.takeException(), isNull, reason: 'aucun débordement');
+        expect(writes.names, isEmpty);
+        expect(tester.testTextInput.isVisible, isFalse, reason: 'focus retiré');
+        final fields = tester.getRect(find.byType(DynamicEdition));
+        expect(fields.height, greaterThan(0));
+        const first = 'un libellé assez long pour passer à la ligne 1';
+        expect(
+          fields.contains(
+            tester.getTopLeft(find.byKey(const ValueKey<String>(first))),
+          ),
+          isTrue,
+          reason: 'le premier champ fautif est amené dans la liste',
+        );
+        final message = find.byKey(const ValueKey('zCrudFormError'));
+        final box = find.ancestor(
+          of: message,
+          matching: find.byType(SingleChildScrollView),
+        );
+        expect(tester.getSize(box.first).height, lessThanOrEqualTo(96));
+        final announced = tester.getSemantics(message);
+        expect(announced.flagsCollection.isLiveRegion, isTrue);
+        expect(
+          announced.label,
+          allOf(contains(_refused), contains('passer à la ligne 5')),
+          reason: 'le refus est annoncé en entier',
+        );
+        // Le focus retiré, l'appareil ferme son clavier : l'erreur se lit.
+        tester.view.viewInsets = FakeViewPadding.zero;
+        await tester.pumpAndSettle();
+        final shown = tester.getRect(find.byType(DynamicEdition));
+        final faulty = tester.getRect(
+          find.byKey(const ValueKey<String>(first)),
+        );
+        expect(
+          shown.top <= faulty.top && faulty.bottom <= shown.bottom,
+          isTrue,
+          reason: 'le champ fautif se lit en entier : $faulty dans $shown',
+        );
+        expect(find.text('$first requis'), findsOneWidget);
+      });
+    }
+
     testWidgets('champ fautif laissé derrière soi : la liste y revient', (
       tester,
     ) async {
@@ -795,11 +1084,13 @@ void main() {
             ],
           ),
         );
+      // Sous-liste obligatoire : son champ juge la tranche que la republication
+      // écrit, et ne supporte pas d'être réveillé pendant sa construction.
       await _pump(
         tester,
         _screen(
           _Writes(),
-          fields: <ZFieldSpec>[_name, _lines()],
+          fields: <ZFieldSpec>[_name, _lines(required: true)],
           registry: _registryWith(<String, Object?>{
             'lignes': <Map<String, dynamic>>[
               <String, dynamic>{'libelle': 'une'},

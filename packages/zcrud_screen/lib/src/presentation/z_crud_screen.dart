@@ -311,8 +311,9 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   ///   `ZWidgetRegistry` sans builder, fichier sans `ZcrudScope.filePicker`,
   ///   sous-liste compacte vide sans droit d'ajout), tant que l'usager ne l'a pas
   ///   changé depuis l'ouverture ;
-  /// - en mode `compact`, une ligne inchangée que les droits du `ZcrudScope` (ou
-  ///   des seams du champ) ne permettent ni de modifier ni de supprimer.
+  /// - en mode `compact`, une ligne inchangée qui ne peut pas être modifiée :
+  ///   droit refusé par le `ZcrudScope` (ou par les seams du champ), ou action
+  ///   de modification non affichée. Pouvoir la supprimer n'y change rien.
   ///
   /// Fermer le formulaire avec une saisie non enregistrée demande confirmation.
   /// Chez un présentateur qui sait couper le glissement de sa feuille sans le
@@ -5036,63 +5037,22 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
   bool _canBeCorrected(ZFieldSpec field, ZFormController form) {
     if (field.readOnly) return false;
     final family = familyOf(field.type);
-    // Ce que l'usager a lui-même changé depuis l'ouverture (une ligne retirée,
-    // un fichier détaché) reste à sa charge, même là où rien ne permet de le
-    // remplir de nouveau.
-    bool changedByUser() =>
-        form.isTouched(field.name) &&
-        !zIsSameValue(
-          form.valueOf(field.name),
-          form.baselineValueOf(field.name),
-        );
     // Les collections ne reçoivent pas la lecture seule DÉRIVÉE : leurs lignes
     // restent modifiables, elles restent donc exigées.
     final collection =
         family == EditionFamily.subList || family == EditionFamily.dynamicItem;
+    // Ce que l'usager a lui-même changé depuis l'ouverture reste à sa charge.
     if (!collection &&
         field.derivedFrom?.readOnly != null &&
         form.valueOf(ZDerivationChannels.readOnlyKey(field.name)) == true &&
-        !changedByUser()) {
+        !(form.isTouched(field.name) &&
+            !zIsSameValue(
+              form.valueOf(field.name),
+              form.baselineValueOf(field.name),
+            ))) {
       return false;
     }
-    // Mêmes ports que ceux que lisent les champs montés : sans eux, le champ
-    // n'est qu'un repli inerte (ou, pour un fichier, des boutons grisés).
-    final scope = ZcrudScope.maybeOf(context);
-    bool served() {
-      final registry = scope?.widgetRegistry;
-      final kind = field.widgetKind;
-      return (kind != null && registry?.tryBuilderFor(kind) != null) ||
-          registry?.tryBuilderFor(field.type.name) != null;
-    }
-
-    // Une sous-liste vide à laquelle aucune ligne ne peut être ajoutée. Seul le
-    // rendu compact soumet l'ajout aux droits, avec la résolution reprise ici.
-    bool canFill() {
-      final value = form.valueOf(field.name);
-      if (value is Iterable && value.isNotEmpty) return true;
-      final config = field.config;
-      if (config is ZSubListConfig &&
-          config.displayMode != ZSubListDisplayMode.compact) {
-        return true;
-      }
-      final ZAcl acl =
-          scope?.subListSeamRegistry?.resolve(field)?.acl ??
-          scope?.acl ??
-          const ZDenyAllAcl();
-      return acl.can(
-        ZCrudAction.create,
-        collectionId: config is ZSubListConfig ? config.aclCollectionId : null,
-      );
-    }
-
-    return switch (family) {
-      EditionFamily.hidden || EditionFamily.unsupported => false,
-      EditionFamily.registryOrFallback ||
-      EditionFamily.freeWidget => served() || changedByUser(),
-      EditionFamily.file => scope?.filePicker != null || changedByUser(),
-      EditionFamily.subList => canFill() || changedByUser(),
-      _ => true,
-    };
+    return zCanFillField(field, form, scope: ZcrudScope.maybeOf(context));
   }
 
   /// Ce qui retient l'enregistrement : le champ de premier niveau et sa
@@ -5125,7 +5085,7 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
         if (names.remove(field.name)) (field.name, _nameOf(field)),
         for (final error in rows)
           if (error.path.first.field.name == field.name)
-            (field.name, _describe(error)),
+            (field.name, zDescribeSubFieldError(context, error)),
       ],
       // Une saisie illisible peut être signalée sous un nom hors du schéma.
       for (final name in names) (name, name),
@@ -5135,36 +5095,6 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
   String _nameOf(ZFieldSpec field) {
     final text = field.label ?? field.name;
     return label(context, text, fallback: text);
-  }
-
-  /// « Lignes, ligne 2 : Libellé (obligatoire) ».
-  String _describe(ZSubFieldError error) {
-    final steps = error.path;
-    final path = <String>[
-      for (final step in steps.take(steps.length - 1))
-        switch (step.row) {
-          null => _nameOf(step.field),
-          final int row =>
-            label(context, 'errorInRow')
-                .replaceFirst('{list}', _nameOf(step.field))
-                .replaceFirst('{row}', '${row + 1}'),
-        },
-    ].join(', ');
-    return label(context, 'errorInField')
-        .replaceFirst('{path}', path)
-        .replaceFirst('{field}', _nameOf(steps.last.field))
-        .replaceFirst('{error}', error.message);
-  }
-
-  /// Le message de refus. Au-delà de quelques entrées, le reste est compté : le
-  /// message ne doit pas repousser les boutons hors de l'écran.
-  String _refusal(List<(String, String)> blockers) {
-    const shown = 5;
-    return <String>[
-      label(context, 'fixBeforeSaving'),
-      for (final (_, text) in blockers.take(shown)) text,
-      if (blockers.length > shown) '… (+${blockers.length - shown})',
-    ].join('\n');
   }
 
   /// Amène à l'écran le champ [name]. La liste ne construit que ce qui est près
@@ -5245,7 +5175,12 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
     final blockers = _blockers();
     if (!written || blockers.isNotEmpty) {
       _controller.revealErrors();
-      _error.value = _refusal(blockers);
+      // Le clavier fermé rend sa hauteur à la liste : le refus et le champ
+      // nommé se lisent ensemble.
+      FocusManager.instance.primaryFocus?.unfocus();
+      _error.value = zRefusalMessage(context, <String>[
+        for (final (_, text) in blockers) text,
+      ]);
       if (blockers.isNotEmpty) await _scrollTo(blockers.first.$1);
       return;
     }
@@ -5362,19 +5297,29 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
             valueListenable: _error,
             builder: (context, message, _) => message == null
                 ? const SizedBox.shrink()
-                : Semantics(
-                    liveRegion: true,
-                    container: true,
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        top: 8,
-                        bottom: 8,
-                      ),
-                      child: Text(
-                        message,
-                        key: const ValueKey('zCrudFormError'),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.error,
+                : Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      top: 8,
+                      bottom: 8,
+                    ),
+                    // Hauteur bornée : un long refus défile au lieu de chasser
+                    // les champs et les boutons d'un petit écran.
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 96),
+                      child: SingleChildScrollView(
+                        primary: false,
+                        // La région vivante porte le texte lui-même : le
+                        // défilement ne le sépare pas de l'annonce.
+                        child: Semantics(
+                          liveRegion: true,
+                          container: true,
+                          child: Text(
+                            message,
+                            key: const ValueKey('zCrudFormError'),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.error,
+                            ),
+                          ),
                         ),
                       ),
                     ),

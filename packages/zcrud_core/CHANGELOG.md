@@ -11,10 +11,16 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - `zValidateSubFields` : validation des sous-champs des sous-listes et des items dynamiques, que `zValidateFormFields` ne juge pas. Elle rend des `ZSubFieldError` désignant champ, ligne et sous-champ. `zIsSameValue` compare deux valeurs de champ en profondeur. `zValidateFormFields` est inchangée.
 - Libellés `fixBeforeSaving`, `errorInRow` et `errorInField` (français, anglais) : ce qui retient un enregistrement.
 - `ZSubListFieldWidget.onNormalized` : la liste republiée sans saisie, à brancher sur `ZFormController.normalizeValue`.
+- `zCanFillField` : ce que l'usager peut remplir, donc ce qu'un enregistrement peut exiger. `zDescribeSubFieldError` et `zRefusalMessage` écrivent le refus.
+
+### Modifié
+
+- En mode compact, la boîte d'ajout d'une ligne qui ne pourra plus être ni modifiée ni supprimée la vérifie avec les règles de `zValidateSubFields` et ne l'accepte que valide. Un gabarit `opensForm: false` aux valeurs alors invalides ouvre la boîte pour les compléter, sauf si `onCrud` est déclaré. Un sous-champ que seul `onCrud` remplit se déclare `readOnly` ou `hidden`.
 
 ### Corrigé
 
 - Une sous-liste à sous-schéma dérivé (`subSchemaResolver`) n'écrit plus sa valeur pendant la construction de l'arbre (`markNeedsBuild called during build`), et cette republication ne marque plus le formulaire comme modifié.
+- Un `dynamicItem` dont les sous-champs dépendent de la saisie (`itemFieldsResolver`) les met à jour à chaque frappe, sans perdre le focus ni les autres saisies. Une sous-liste à sous-schéma dérivé relit son schéma quand les erreurs sont révélées : ce qu'un refus nomme est à l'écran.
 
 ## 4.0.0 — 2026-12-24
 
