@@ -315,6 +315,8 @@ champ de saisie, Entrée garde son rôle (voir
 [Le composer par défaut](#composer)). Les zones « toucher à côté » qui ferment
 un menu ne sont pas focalisables : Échap fait le même travail.
 
+Le contenu d'un `ZChatObscuredPreview` n'est pas atteint au clavier.
+
 Dans un message replié, le parcours s'arrête à la coupe : un renvoi ou un bouton
 caché sous « Afficher plus », même à moitié, s'atteint une fois le message
 déplié.
