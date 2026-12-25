@@ -451,6 +451,9 @@ class _ZSourceButton extends StatelessWidget {
       child: Semantics(
         button: true,
         label: label,
+        // Le libellé seul : le texte peint le répéterait.
+        excludeSemantics: true,
+        onTap: activate,
         child: GestureDetector(
           onTap: activate,
           behavior: HitTestBehavior.opaque,

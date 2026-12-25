@@ -50,6 +50,11 @@ import 'support/z_chat_render_harness.dart';
 /// vérifié : en retirant ces widgets-là (et la sémantique de focus qu'ils
 /// posent), l'arbre est, ligne pour ligne, celui d'avant.
 ///
+/// Régénéré quand chaque cible a pris son nœud sémantique propre : en retirant
+/// le `Semantics cont=true` posé juste sous chacune des 27 `ZChatFocusTarget`
+/// (et l'indentation qu'il ajoute), l'arbre est, ligne pour ligne, celui
+/// d'avant.
+///
 /// ⚠️ Chemin RELATIF au dossier du package : c'est la convention du dépôt
 /// (`flutter test` DOIT être lancé depuis `packages/zcrud_chat`, jamais depuis
 /// la racine — cf. CLAUDE.md, mesuré le 2026-08-01).

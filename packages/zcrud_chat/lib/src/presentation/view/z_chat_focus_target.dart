@@ -1,5 +1,5 @@
-/// La cible clavier des commandes du chat et le parcours clavier de leurs
-/// menus.
+/// La cible clavier des commandes du chat, le parcours clavier de leurs menus
+/// et ce qu'il laisse de côté dans un contenu replié.
 library;
 
 import 'dart:async';
@@ -13,7 +13,8 @@ import 'package:zcrud_core/zcrud_core.dart';
 /// La commande est atteinte par Tab, activée par Entrée ou Espace (web
 /// compris), cerclée quand le clavier s'y pose, et porte le curseur de clic à
 /// la souris. Avec [onActivate] et [onSecondaryActivate] nuls, la commande est
-/// désactivée : ni focalisable ni activable.
+/// désactivée : ni focalisable ni activable. Coupée par un contenu replié
+/// ([zChatIsClippedAway]), elle ne s'actionne pas non plus au clavier.
 ///
 /// La cible n'ajoute ni geste ni annonce : [child] porte le `GestureDetector`
 /// et le `Semantics` de la commande.
@@ -24,7 +25,7 @@ class ZChatFocusTarget extends StatefulWidget {
     required this.child,
     this.onSecondaryActivate,
     this.focusNode,
-    this.container = false,
+    this.container = true,
     this.paintFocusRing = true,
     this.onFocusHighlight,
     this.onHoverHighlight,
@@ -41,8 +42,11 @@ class ZChatFocusTarget extends StatefulWidget {
   /// Nœud de focus de la commande. Nul : la cible crée le sien.
   final FocusNode? focusNode;
 
-  /// `true` : la commande forme son propre nœud sémantique, qui porte aussi le
-  /// focus.
+  /// `true` (le défaut) : la commande forme son propre nœud sémantique, qui
+  /// porte à la fois son nom et le focus. `false` : ses annotations se
+  /// joignent au nœud qui l'entoure.
+  // Fusionné dans le nœud parent, le focus se posait sous le nom du parent
+  // (« photo.png … Retirer », toute la réponse pour « Afficher plus »).
   final bool container;
 
   /// `false` : l'appelant peint lui-même le focus (voir [onFocusHighlight]).
@@ -75,14 +79,22 @@ class _ZChatFocusTargetState extends State<ZChatFocusTarget> {
 
   /// Entrée et Espace ; sur le web, Entrée passe par `ButtonActivateIntent`.
   late final Map<Type, Action<Intent>> _actions = <Type, Action<Intent>>{
-    ActivateIntent: _ZChatCommand<ActivateIntent>(() => widget.onActivate),
+    ActivateIntent: _ZChatCommand<ActivateIntent>(
+      () => _shown(widget.onActivate),
+    ),
     ButtonActivateIntent: _ZChatCommand<ButtonActivateIntent>(
-      () => widget.onActivate,
+      () => _shown(widget.onActivate),
     ),
     _ZChatSecondaryIntent: _ZChatCommand<_ZChatSecondaryIntent>(
-      () => widget.onSecondaryActivate,
+      () => _shown(widget.onSecondaryActivate),
     ),
   };
+
+  // Le parcours clavier ne passe pas sous la coupe, mais un focus peut s'y
+  // trouver (repli commandé par l'hôte, focus demandé par un lecteur d'écran) :
+  // Entrée n'ouvre alors rien d'invisible.
+  VoidCallback? _shown(VoidCallback? action) =>
+      zChatIsClippedAway(context.findRenderObject()) ? null : action;
 
   static const Map<ShortcutActivator, Intent> _secondaryKeys =
       <ShortcutActivator, Intent>{
@@ -154,6 +166,102 @@ class _ZChatFocusTargetState extends State<ZChatFocusTarget> {
         ? Semantics(container: true, child: target)
         : target;
   }
+}
+
+/// Une boîte qui ne montre que le haut de son contenu.
+abstract interface class ZChatClipBox {
+  /// La hauteur montrée quand une partie du contenu est coupée, `null` quand
+  /// tout se voit.
+  double? get clippedHeight;
+}
+
+/// Tolérance de la mesure d'une coupe, en pixels logiques.
+const double _kClipEpsilon = 0.5;
+
+/// Une partie de [box] est-elle sous la coupe d'une [ZChatClipBox] qui la
+/// contient ?
+bool zChatIsClippedAway(RenderObject? box) {
+  if (box is! RenderBox || !box.attached || !box.hasSize) return false;
+  for (RenderObject? up = box.parent; up != null; up = up.parent) {
+    final Object region = up;
+    if (region is! ZChatClipBox) continue;
+    final double? cut = region.clippedHeight;
+    if (cut == null) continue;
+    final Rect bounds = MatrixUtils.transformRect(
+      box.getTransformTo(up),
+      Offset.zero & box.size,
+    );
+    if (bounds.bottom > cut + _kClipEpsilon) return true;
+  }
+  return false;
+}
+
+/// Retire du parcours clavier ce que [child] contient quand il est coupé par un
+/// contenu replié ([zChatIsClippedAway]) : ni Tab ni les flèches ne s'y posent.
+///
+/// L'arbre sémantique, le pointeur et le focus demandé par programme ne
+/// changent pas.
+class ZChatClipFocusGate extends StatefulWidget {
+  /// Enveloppe [child].
+  const ZChatClipFocusGate({required this.child, super.key});
+
+  /// Le sous-arbre gardé.
+  final Widget child;
+
+  @override
+  State<ZChatClipFocusGate> createState() => _ZChatClipFocusGateState();
+}
+
+class _ZChatClipFocusGateState extends State<ZChatClipFocusGate> {
+  // La coupe est lue à l'instant du parcours : elle suit le dépli, la largeur
+  // et le défilement sans rien reconstruire.
+  late final _ZChatClipNode _node = _ZChatClipNode(_clipped);
+
+  // Un élément désactivé ne rend pas son objet de rendu.
+  bool _active = true;
+
+  bool _clipped() => _active && zChatIsClippedAway(context.findRenderObject());
+
+  @override
+  void activate() {
+    super.activate();
+    _active = true;
+  }
+
+  @override
+  void deactivate() {
+    _active = false;
+    super.deactivate();
+  }
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Focus(
+    focusNode: _node,
+    canRequestFocus: false,
+    skipTraversal: true,
+    // Explicite : omis, `Focus` recopie dans le nœud la valeur LUE par le
+    // getter à chaque reconstruction, et une barrière reconstruite pendant le
+    // repli le resterait après le dépli.
+    descendantsAreTraversable: true,
+    includeSemantics: false,
+    child: widget.child,
+  );
+}
+
+class _ZChatClipNode extends FocusNode {
+  _ZChatClipNode(this._clipped);
+
+  final bool Function() _clipped;
+
+  @override
+  bool get descendantsAreTraversable =>
+      super.descendantsAreTraversable && !_clipped();
 }
 
 /// Le geste secondaire au clavier.

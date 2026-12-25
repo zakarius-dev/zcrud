@@ -13,6 +13,9 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 
 - Clavier : toutes les commandes du chat s'atteignent par Tab, s'activent par Entrée ou Espace (web compris) et portent, au clavier seulement, un anneau à la couleur de focus du thème — envoi, artefacts, palette de transformation, sources, étapes de travail, capture, diffusion, sélecteur de modèle, rangée du composeur (dont « Ajouter » et le réglage de longueur), candidats de saisie, citations, feuille de réglages, export, pièces jointes, « Afficher plus », tuiles et liste de conversations. Une commande désactivée n'est pas focalisable. L'appui long d'une conversation s'obtient par Maj+Entrée, la touche de menu ou Maj+F10.
 - Menus au clavier : ouvert au clavier, un menu porte le focus sur sa première entrée ; Échap le ferme et rend le focus au déclencheur. Sur la feuille de réglages, Échap appelle `onClose`.
+- Message replié : Tab et les flèches ne s'arrêtent que sur ce qui se voit entièrement. Les renvois, les boutons d'un rendu fourni par l'application et le bouton de détail cachés sous « Afficher plus » s'atteignent une fois le message déplié ; Entrée n'active rien qui soit sous la coupe.
+- Lecteurs d'écran : chaque renvoi `[n]` d'une réponse est un bouton à part, sous le résumé du message, qui reste dit une seule fois.
+- Le focus se pose sur le nœud qui porte le nom de la commande (« Retirer », « Afficher plus », étapes de travail, capture, diffusion, retrait d'une source, en-tête de groupe…), et non sur celui de son entourage ; les noms n'y sont plus répétés. Sur le Web avec la sémantique activée, la tabulation ne boucle plus après le retrait d'une pièce jointe.
 - Au toucher et à la souris, le rendu et les gestes ne changent pas ; la souris montre le curseur de clic.
 
 ### Adaptation
@@ -22,6 +25,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - Un menu ouvert à la souris prend le focus sans rien cercler : Échap le ferme. Au toucher, les menus d'artefacts, de longueur de réponse et `actionsMenuBuilder` ne déplacent pas le focus.
 - Une feuille de réglages avec `onClose` consomme désormais Échap.
 - La sémantique des commandes du chat annonce le focus : un test qui compare un de ces nœuds par `matchesSemantics` ajoute `isFocusable: true` et `hasFocusAction: true`.
+- Chaque commande du chat forme son propre nœud sémantique : un test qui lit le nœud qui l'entoure (arbre sémantique, libellé d'une pièce jointe ou d'une réponse) est à mettre à jour. Le nœud d'une réponse qui cite ses sources a désormais des enfants, les renvois.
 - Une application qui montait son propre `ZNotebookSourcesPanel` dans `headerBuilder` pour obtenir la confirmation peut passer à `sourcesPort` et `confirmRemoveSource` ; garder les deux afficherait deux panneaux.
 
 ## 4.0.0 — 2026-12-24

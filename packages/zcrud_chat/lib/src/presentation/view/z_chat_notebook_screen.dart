@@ -942,6 +942,8 @@ class _ZNotebookExportButton extends StatelessWidget {
       child: Semantics(
         button: true,
         label: label,
+        excludeSemantics: true,
+        onTap: export,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: export,

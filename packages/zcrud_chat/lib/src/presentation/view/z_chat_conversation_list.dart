@@ -592,6 +592,8 @@ class _ZGroupHeader extends StatelessWidget {
               expanded: expansion.isExpanded(groupKey),
               onTap: () => expansion.toggle(groupKey),
               child: GestureDetector(
+                // La sémantique du geste séparerait le nom du nœud focalisé.
+                excludeFromSemantics: true,
                 behavior: HitTestBehavior.opaque,
                 onTap: () => expansion.toggle(groupKey),
                 child: ConstrainedBox(
@@ -750,6 +752,7 @@ class _ZBarButton extends StatelessWidget {
         button: true,
         onTap: onTap,
         child: GestureDetector(
+          excludeFromSemantics: true,
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: ConstrainedBox(
@@ -809,6 +812,7 @@ class _ZLoadMoreRowState extends State<_ZLoadMoreRow> {
         button: true,
         onTap: load,
         child: GestureDetector(
+          excludeFromSemantics: true,
           behavior: HitTestBehavior.opaque,
           onTap: load,
           child: ConstrainedBox(

@@ -295,6 +295,8 @@ class _ZRemoveButton extends StatelessWidget {
         button: true,
         onTap: onRemove,
         child: GestureDetector(
+          // La sémantique du geste séparerait le nom du nœud focalisé.
+          excludeFromSemantics: true,
           behavior: HitTestBehavior.opaque,
           onTap: onRemove,
           child: ConstrainedBox(

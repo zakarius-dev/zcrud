@@ -1,15 +1,20 @@
 // Toutes les commandes du chat au clavier : atteintes par Tab, activées par
 // Entrée, par Espace et par l'Entrée du web (`ButtonActivateIntent`) ; une
-// commande désactivée n'est jamais atteinte. Les menus et panneaux qu'elles
-// ouvrent se ferment par Échap, qui rend le focus là où il était.
+// commande désactivée n'est jamais atteinte, ni ce qu'un message replié coupe.
+// Les menus et panneaux qu'elles ouvrent se ferment par Échap, qui rend le
+// focus là où il était ; fermés, la touche reste à l'hôte. Le nœud focalisé
+// porte le nom de la commande.
 //
 // La barre d'artefacts a son propre essai
 // (`z_chat_artifact_bar_keyboard_test.dart`).
-import 'dart:ui' show PointerDeviceKind;
+import 'dart:ui' show PointerDeviceKind, SemanticsAction, Tristate;
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zcrud_chat/src/presentation/view/z_chat_focus_target.dart'
+    show ZChatEscapeScope;
 import 'package:zcrud_chat/zcrud_chat.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -114,6 +119,39 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpAndSettle();
 }
 
+// ── Le lecteur d'écran ───────────────────────────────────────────────────────
+
+/// Les nœuds sémantiques qui portent le focus.
+List<SemanticsData> _focused(WidgetTester tester) => <SemanticsData>[
+  for (final SemanticsNode node in collectSemantics(
+    tester,
+    (SemanticsNode n) =>
+        n.getSemanticsData().flagsCollection.isFocused == Tristate.isTrue,
+  ))
+    node.getSemanticsData(),
+];
+
+/// Tabule jusqu'à [target] : un seul nœud porte alors le focus ; il est rendu.
+/// [child] est monté à côté d'un voisin dans un nœud commun, où un nom mal
+/// placé se verrait.
+Future<SemanticsData> _focusedOn(
+  WidgetTester tester,
+  Widget child,
+  Finder target,
+) async {
+  await _pump(
+    tester,
+    Semantics(
+      container: true,
+      child: Column(children: <Widget>[const Text('voisin'), child]),
+    ),
+  );
+  expect(await _tabTo(tester, target), isTrue, reason: 'atteinte au Tab');
+  final List<SemanticsData> on = _focused(tester);
+  expect(on, hasLength(1), reason: 'un nœud focalisé');
+  return on.single;
+}
+
 // ── Les doublures ────────────────────────────────────────────────────────────
 
 class _Sources implements ZNotebookSourcesPort {
@@ -173,6 +211,67 @@ ZChatConversation _conv() => ZChatConversation(
 );
 
 final DateTime _now = DateTime.utc(2026, 8, 20);
+
+/// Rend le bloc « action » par un bouton à lui.
+class _ButtonRenderer extends ZChatRenderer {
+  const _ButtonRenderer();
+
+  @override
+  Widget? buildBlock(BuildContext context, ZChatBlockRenderRequest request) {
+    final ZContentBlock block = request.block;
+    if (block is! ZTextBlock || block.text != 'action') return null;
+    return TextButton(onPressed: () {}, child: const Text('Action d\'hôte'));
+  }
+}
+
+/// Une tuile repliée dont l'hôte tient le dépli.
+class _ControlledTile extends StatefulWidget {
+  const _ControlledTile({
+    required this.block,
+    required this.onCite,
+    required this.onController,
+  });
+
+  final ZContentBlock block;
+  final void Function(int index) onCite;
+  final ValueChanged<ZToggleController> onController;
+
+  @override
+  State<_ControlledTile> createState() => _ControlledTileState();
+}
+
+class _ControlledTileState extends State<_ControlledTile>
+    with ZDisplayStateOwnerMixin<_ControlledTile> {
+  late final ZToggleController _expand;
+
+  @override
+  void initState() {
+    super.initState();
+    _expand = ZToggleController(owner: this);
+    widget.onController(_expand);
+  }
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    child: ZChatMessageTile(
+      message: assistant(<ZContentBlock>[widget.block]),
+      collapsedMaxHeight: 100,
+      expandController: _expand,
+      onCitationTap: widget.onCite,
+    ),
+  );
+}
+
+/// Un renvoi en tête, deux autres loin sous la coupe.
+final ZTextBlock _cited = ZTextBlock(
+  text: <String>[
+    'Début [1].',
+    for (int i = 0; i < 20; i++) 'ligne $i',
+    'Milieu [2].',
+    for (int i = 20; i < 40; i++) 'ligne $i',
+    'Fin [3].',
+  ].join('\n'),
+);
 
 const ValueKey<String> _glyphKey = ValueKey<String>('glyph');
 
@@ -1095,5 +1194,617 @@ void main() {
 
     expect(await _tabTo(tester, target), isTrue);
     expect(ringed(), isTrue, reason: 'au clavier, l\'anneau se voit');
+  });
+
+  group('message replié : le clavier s\'arrête à la coupe', () {
+    testWidgets('le renvoi visible reste atteint, ceux sous la coupe non ; '
+        'dépliés, tous le sont', (WidgetTester tester) async {
+      final List<int> cited = <int>[];
+      await _pump(
+        tester,
+        SingleChildScrollView(
+          child: ZChatMessageTile(
+            message: assistant(<ZContentBlock>[_cited]),
+            collapsedMaxHeight: 100,
+            onCitationTap: cited.add,
+          ),
+        ),
+      );
+      await _expectButton(tester, find.text('[1]'), () => cited.length);
+      await _expectNeverReached(tester, find.text('[2]'));
+      await _expectNeverReached(tester, find.text('[3]'));
+      for (final LogicalKeyboardKey arrow in <LogicalKeyboardKey>[
+        LogicalKeyboardKey.arrowDown,
+        LogicalKeyboardKey.arrowRight,
+        LogicalKeyboardKey.arrowUp,
+        LogicalKeyboardKey.arrowLeft,
+      ]) {
+        for (int i = 0; i < 4; i++) {
+          await _key(tester, arrow);
+          expect(_on(tester, find.text('[2]')), isFalse, reason: '$arrow');
+          expect(_on(tester, find.text('[3]')), isFalse, reason: '$arrow');
+        }
+      }
+
+      expect(
+        await _tabTo(tester, find.text(_fb(kZChatLabelShowMore))),
+        isTrue,
+      );
+      await _key(tester, LogicalKeyboardKey.enter);
+      for (final String label in <String>['[2]', '[3]']) {
+        expect(await _tabTo(tester, find.text(label)), isTrue, reason: label);
+        await _key(tester, LogicalKeyboardKey.enter);
+      }
+      expect(cited, <int>[1, 1, 1, 2, 3]);
+    });
+
+    testWidgets('reconstruit pendant qu\'il est replié : le dépli rend bien '
+        'les renvois au parcours', (WidgetTester tester) async {
+      final List<int> cited = <int>[];
+      Widget tile() => SingleChildScrollView(
+        child: ZChatMessageTile(
+          message: assistant(<ZContentBlock>[_cited]),
+          collapsedMaxHeight: 100,
+          onCitationTap: cited.add,
+        ),
+      );
+      await _pump(tester, tile());
+      // Le parcours a mesuré la coupe, puis la tuile est reconstruite (nouveau
+      // message dans la liste, thème, langue…).
+      await _expectNeverReached(tester, find.text('[2]'));
+      await _pump(tester, tile());
+      expect(
+        await _tabTo(tester, find.text(_fb(kZChatLabelShowMore))),
+        isTrue,
+      );
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(await _tabTo(tester, find.text('[2]')), isTrue);
+    });
+
+    testWidgets('repli commandé par l\'hôte, focus resté sous la coupe : ni '
+        'Entrée ni Espace n\'ouvrent', (WidgetTester tester) async {
+      final List<int> cited = <int>[];
+      late ZToggleController expand;
+      await _pump(
+        tester,
+        _ControlledTile(
+          block: _cited,
+          onCite: cited.add,
+          onController: (ZToggleController c) => expand = c,
+        ),
+      );
+      expand.set();
+      await tester.pumpAndSettle();
+      expect(await _tabTo(tester, find.text('[2]')), isTrue);
+      expand.clear();
+      await tester.pumpAndSettle();
+      expect(_on(tester, find.text('[2]')), isTrue, reason: 'focus resté');
+
+      await _key(tester, LogicalKeyboardKey.enter);
+      await _key(tester, LogicalKeyboardKey.space);
+      await _webEnter(tester);
+      expect(cited, isEmpty);
+    });
+
+    testWidgets('bouton d\'un rendu d\'hôte sous la coupe : hors du parcours', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(
+          SingleChildScrollView(
+            child: ZChatMessageTile(
+              message: assistant(<ZContentBlock>[
+                longText(20),
+                const ZTextBlock(text: 'action'),
+              ]),
+              collapsedMaxHeight: 100,
+            ),
+          ),
+          renderer: const _ButtonRenderer(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final Finder action = find.text('Action d\'hôte');
+      await _expectNeverReached(tester, action);
+      expect(
+        await _tabTo(tester, find.text(_fb(kZChatLabelShowMore))),
+        isTrue,
+      );
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(await _tabTo(tester, action), isTrue);
+    });
+
+    testWidgets('bouton de détail sous la coupe : hors du parcours', (
+      WidgetTester tester,
+    ) async {
+      await _pump(
+        tester,
+        SingleChildScrollView(
+          child: ZChatMessageTile(
+            message: assistant(<ZContentBlock>[
+              const ZTextBlock(text: 'détail'),
+              longText(20),
+            ]),
+            summaryDetail: ZChatSummaryDetail(
+              summaryBlockOf: (ZChatMessage m) => 1,
+            ),
+            collapsedMaxHeight: 100,
+          ),
+        ),
+      );
+      final Finder detail = find.text(_fb(kZChatLabelShowDetail));
+      await _expectNeverReached(tester, detail);
+      expect(
+        await _tabTo(tester, find.text(_fb(kZChatLabelShowMore))),
+        isTrue,
+      );
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(await _tabTo(tester, detail), isTrue);
+    });
+  });
+
+  group('lecteur d\'écran : le nœud focalisé porte le nom de la commande', () {
+    testWidgets('renvois : chaque arrêt est un bouton nommé, le texte reste '
+        'dit une seule fois', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      await _pump(
+        tester,
+        SingleChildScrollView(
+          child: ZChatMessageTile(
+            message: assistant(<ZContentBlock>[
+              const ZTextBlock(text: 'Voir [1] puis [2].'),
+              const ZTextBlock(text: 'Sans renvoi.'),
+              const ZKeyDefinitionBlock(term: 'Terme', definition: 'Défini.'),
+              const ZTextBlock(text: 'Enfin [3].'),
+            ]),
+            onCitationTap: (_) {},
+          ),
+        ),
+      );
+      for (final String label in <String>['[1]', '[2]', '[3]']) {
+        await _key(tester, LogicalKeyboardKey.tab);
+        final List<SemanticsData> on = _focused(tester);
+        expect(on.map((SemanticsData d) => d.label), <String>[label]);
+        expect(on.single.flagsCollection.isButton, isTrue, reason: label);
+        expect(on.single.hasAction(SemanticsAction.tap), isTrue);
+      }
+      for (final String text in <String>[
+        'puis',
+        'Sans renvoi',
+        'Terme',
+        'Défini',
+        'Enfin',
+      ]) {
+        expect(
+          collectSemantics(tester, (SemanticsNode n) => n.label.contains(text)),
+          hasLength(1),
+          reason: '« $text » : une fois, dans le résumé',
+        );
+      }
+      semantics.dispose();
+    });
+
+    testWidgets('renvois : un rendu d\'hôte voisin reste dit par le résumé '
+        'seul', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      await tester.pumpWidget(
+        harness(
+          SingleChildScrollView(
+            child: ZChatMessageTile(
+              message: assistant(<ZContentBlock>[
+                const ZTextBlock(text: 'Voir [1].'),
+                const ZTextBlock(text: 'action'),
+              ]),
+              onCitationTap: (_) {},
+            ),
+          ),
+          renderer: const _ButtonRenderer(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        collectSemantics(
+          tester,
+          (SemanticsNode n) => n.label.contains('Action d\'hôte'),
+        ),
+        isEmpty,
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('un renvoi qui arrive ne remonte pas le rendu d\'hôte', (
+      WidgetTester tester,
+    ) async {
+      Widget tile(String text) => harness(
+        SingleChildScrollView(
+          child: ZChatMessageTile(
+            message: assistant(<ZContentBlock>[
+              ZTextBlock(text: text),
+              const ZTextBlock(text: 'action'),
+            ]),
+            onCitationTap: (_) {},
+          ),
+        ),
+        renderer: const _ButtonRenderer(),
+      );
+      await tester.pumpWidget(tile('Sans renvoi.'));
+      final Element before = tester.element(find.byType(TextButton));
+      await tester.pumpWidget(tile('Avec [1].'));
+      expect(
+        identical(tester.element(find.byType(TextButton)), before),
+        isTrue,
+      );
+    });
+
+    testWidgets('« Retirer » d\'une pièce jointe', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final ZChatAttachmentController attachments =
+          ZChatAttachmentController();
+      addTearDown(attachments.dispose);
+      attachments.add(
+        ZPendingAttachment(
+          bytes: Uint8List(10),
+          fileName: 'photo.png',
+          mimeType: 'image/png',
+        ),
+      );
+      final String remove = _fb(kZChatLabelRemoveAttachment);
+      final SemanticsData on = await _focusedOn(
+        tester,
+        ZChatAttachmentStrip(controller: attachments, onScanText: (_) {}),
+        find.text(remove),
+      );
+      expect(on.label, remove);
+      semantics.dispose();
+    });
+
+    testWidgets('« Afficher plus »', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final SemanticsData on = await _focusedOn(
+        tester,
+        ZChatMessageTile(
+          message: assistant(<ZContentBlock>[longText(20)]),
+          collapsedMaxHeight: 100,
+        ),
+        find.text(_fb(kZChatLabelShowMore)),
+      );
+      expect(on.label, _fb(kZChatLabelShowMore));
+      semantics.dispose();
+    });
+
+    testWidgets('en-tête d\'étapes de travail', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final SemanticsData on = await _focusedOn(
+        tester,
+        ZChatWorkStepList(
+          steps: const <ZChatWorkStep>[
+            ZChatWorkStep(label: 'Recherche', state: ZChatWorkStepState.done),
+          ],
+          collapsible: true,
+        ),
+        find.text(_fb(kZChatLabelWorkSteps)),
+      );
+      expect(on.label, _fb(kZChatLabelWorkSteps));
+      semantics.dispose();
+    });
+
+    testWidgets('action de capture', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final SemanticsData on = await _focusedOn(
+        tester,
+        ZChatCaptureAction(label: 'Copier', onTap: () {}),
+        find.text('Copier'),
+      );
+      expect(on.label, 'Copier');
+      semantics.dispose();
+    });
+
+    testWidgets('diffusion à une seule action', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final ZChatDiffusionService service = ZChatDiffusionService(
+        exportService: const ZChatExportService(),
+      );
+      addTearDown(service.dispose);
+      final SemanticsData on = await _focusedOn(
+        tester,
+        ZChatDiffusionBar(service: service, onSpeak: () {}),
+        find.text(_fb(kZChatLabelSpeak)),
+      );
+      expect(on.label, _fb(kZChatLabelSpeak));
+      semantics.dispose();
+    });
+
+    testWidgets('« Retirer » une source', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final String remove = _fb(kZChatLabelRemoveSource);
+      final SemanticsData on = await _focusedOn(
+        tester,
+        SizedBox(height: 400, child: ZNotebookSourcesPanel(port: _Sources())),
+        find.text(remove),
+      );
+      expect(on.label, remove);
+      semantics.dispose();
+    });
+
+    testWidgets('en-tête de groupe qui a une action', (
+      WidgetTester tester,
+    ) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final ZChatGroupExpansion expansion = ZChatGroupExpansion();
+      addTearDown(expansion.dispose);
+      final SemanticsData on = await _focusedOn(
+        tester,
+        SizedBox(
+          height: 400,
+          child: ZChatConversationList(
+            items: <ZChatConversation>[_conv()],
+            groupKeyOf: (ZChatConversation c) => c.id,
+            groupExpansion: expansion,
+            groupHeaderBuilder: (BuildContext _, Object? key, int count) =>
+                Text('groupe-$key'),
+            groupActionsBuilder:
+                (BuildContext _, ZChatConversationGroup group) =>
+                    <ZChatGroupAction>[
+                      ZChatGroupAction(
+                        icon: const SizedBox(width: 16, height: 16),
+                        label: 'Créer',
+                        onInvoke: (_) {},
+                      ),
+                    ],
+          ),
+        ),
+        find.text('groupe-a'),
+      );
+      expect(on.label, 'groupe-a');
+      semantics.dispose();
+    });
+
+    testWidgets('barre de sélection et page suivante', (
+      WidgetTester tester,
+    ) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final ZChatConversationSelection selection = ZChatConversationSelection()
+        ..begin('a');
+      addTearDown(selection.dispose);
+      final Widget list = SizedBox(
+        height: 400,
+        child: ZChatConversationList(
+          items: <ZChatConversation>[_conv()],
+          selection: selection,
+          onRetireSelected: (_) {},
+          hasMore: true,
+          autoLoadMore: false,
+          onLoadMore: () {},
+        ),
+      );
+      for (final String key in <String>[
+        kZChatLabelRetireSelected,
+        kZChatLabelExitSelection,
+        kZChatLabelLoadMore,
+      ]) {
+        final SemanticsData on = await _focusedOn(
+          tester,
+          list,
+          find.text(_fb(key)),
+        );
+        expect(on.label, _fb(key));
+      }
+      semantics.dispose();
+    });
+
+    testWidgets('action en ligne d\'une conversation', (
+      WidgetTester tester,
+    ) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final SemanticsData on = await _focusedOn(
+        tester,
+        ZChatConversationTile(
+          conversation: _conv(),
+          now: _now,
+          onTap: (_) {},
+          actions: <ZChatConversationAction>[
+            ZChatConversationAction(
+              labelKey: kZChatLabelExportPdf,
+              onInvoke: (_) {},
+            ),
+          ],
+        ),
+        find.text(_fb(kZChatLabelExportPdf)),
+      );
+      expect(on.label, _fb(kZChatLabelExportPdf));
+      semantics.dispose();
+    });
+
+    testWidgets('entrée de palette', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final SemanticsData on = await _focusedOn(
+        tester,
+        ZTransformPaletteBar(
+          palette: ZTransformPalette(<ZTransformPaletteEntry>[
+            const ZTransformPaletteEntry(artifactKey: 'note', label: 'Note'),
+          ]),
+          onSelect: (ZTransformPaletteEntry _) async {},
+        ),
+        find.text('Note'),
+      );
+      expect(on.label, 'Note');
+      semantics.dispose();
+    });
+
+    testWidgets('candidat de mention', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final TextEditingController field = TextEditingController();
+      addTearDown(field.dispose);
+      final ZChatComposerAffordanceController panel =
+          ZChatComposerAffordanceController(
+            composer: field,
+            onCandidate: (_, _) {},
+            triggers: <ZChatMentionTrigger>[
+              ZChatMentionTrigger(character: '@', sourceKey: 'f'),
+            ],
+            sources: ZChatMentionSources(<String, ZChatMentionSource>{
+              'f': _Mentions(),
+            }),
+          );
+      addTearDown(panel.dispose);
+      await _pump(tester, ZChatComposerAffordanceOverlay(controller: panel));
+      field.value = const TextEditingValue(
+        text: '@x',
+        selection: TextSelection.collapsed(offset: 2),
+      );
+      await tester.pumpAndSettle();
+      expect(await _tabTo(tester, find.text('Zéro')), isTrue);
+      expect(_focused(tester).map((SemanticsData d) => d.label), <String>[
+        'Zéro',
+      ]);
+      semantics.dispose();
+    });
+
+    testWidgets('export du notebook', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final FakeStreamPort stream = FakeStreamPort();
+      addTearDown(stream.closeAll);
+      final ZChatInMemoryTranscript transcript = ZChatInMemoryTranscript();
+      addTearDown(transcript.dispose);
+      await _pump(
+        tester,
+        ZChatNotebookScreen(
+          streamPort: stream,
+          transcript: transcript,
+          conversationId: 'c1',
+          cursorColor: const Color(0xFF000000),
+          exportPort: _Export(),
+        ),
+      );
+      expect(
+        await _tabTo(tester, find.text(_fb(kZChatLabelExportPdf))),
+        isTrue,
+      );
+      expect(_focused(tester).map((SemanticsData d) => d.label), <String>[
+        _fb(kZChatLabelExportPdf),
+      ]);
+      semantics.dispose();
+    });
+
+    testWidgets('tuile de conversation', (WidgetTester tester) async {
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      final SemanticsData on = await _focusedOn(
+        tester,
+        ZChatConversationTile(
+          conversation: _conv(),
+          now: _now,
+          onTap: (_) {},
+          actions: <ZChatConversationAction>[
+            ZChatConversationAction(
+              labelKey: kZChatLabelExportPdf,
+              onInvoke: (_) {},
+            ),
+          ],
+        ),
+        find.text('Alpha'),
+      );
+      expect(on.label, startsWith('Alpha'));
+      expect(on.label, isNot(contains(_fb(kZChatLabelExportPdf))));
+      expect(on.hasAction(SemanticsAction.tap), isTrue);
+      semantics.dispose();
+    });
+  });
+
+  group('Échap, menu fermé : la touche reste à l\'hôte', () {
+    Future<void> expectDialogClosed(
+      WidgetTester tester,
+      Widget child,
+      Finder target,
+    ) async {
+      await _pump(
+        tester,
+        Builder(
+          builder: (BuildContext context) => TextButton(
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (BuildContext context) => Dialog(child: child),
+            ),
+            child: const Text('ouvrir le dialogue'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('ouvrir le dialogue'));
+      await tester.pumpAndSettle();
+      expect(await _tabTo(tester, target), isTrue);
+      await _key(tester, LogicalKeyboardKey.escape);
+      expect(find.byType(Dialog), findsNothing);
+    }
+
+    testWidgets('écoute d\'Échap sans fermeture à faire', (
+      WidgetTester tester,
+    ) async {
+      await expectDialogClosed(
+        tester,
+        ZChatEscapeScope(
+          onEscape: null,
+          child: ZChatCaptureAction(label: 'Copier', onTap: () {}),
+        ),
+        find.text('Copier'),
+      );
+    });
+
+    testWidgets('sélecteur d\'effort', (WidgetTester tester) async {
+      final ZChatSettingsController settings = ZChatSettingsController();
+      addTearDown(settings.dispose);
+      await expectDialogClosed(
+        tester,
+        ZChatComposerEffortSelector(controller: settings),
+        find.text(_fb(kZChatLabelResponseLength)),
+      );
+    });
+
+    testWidgets('« Ajouter »', (WidgetTester tester) async {
+      await expectDialogClosed(
+        tester,
+        ZChatComposerPickerTrigger(
+          actions: <ZChatComposerPickerAction>[
+            ZChatComposerPickerAction(label: 'Photo', onTap: () {}),
+          ],
+        ),
+        find.text(_fb(kZChatLabelAttachmentPickers)),
+      );
+    });
+
+    testWidgets('sélecteur de modèle', (WidgetTester tester) async {
+      await expectDialogClosed(
+        tester,
+        ZChatComposerModelSelector(
+          options: const <ZChatModelOption>[
+            ZChatModelOption(id: 'mini', label: 'Mini'),
+          ],
+          activeId: 'mini',
+          onSelect: (_) {},
+        ),
+        find.text('Mini'),
+      );
+    });
+
+    testWidgets('actions repliées d\'une conversation', (
+      WidgetTester tester,
+    ) async {
+      await expectDialogClosed(
+        tester,
+        SizedBox(
+          width: 300,
+          child: ZChatConversationTile(
+            conversation: _conv(),
+            now: _now,
+            onTap: (_) {},
+            actions: <ZChatConversationAction>[
+              ZChatConversationAction(
+                labelKey: kZChatLabelExportPdf,
+                onInvoke: (_) {},
+              ),
+            ],
+          ),
+        ),
+        find.text(_fb(kZChatLabelConversationActions)),
+      );
+    });
   });
 }

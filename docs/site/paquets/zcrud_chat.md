@@ -315,6 +315,17 @@ champ de saisie, Entrée garde son rôle (voir
 [Le composer par défaut](#composer)). Les zones « toucher à côté » qui ferment
 un menu ne sont pas focalisables : Échap fait le même travail.
 
+Dans un message replié, le parcours s'arrête à la coupe : un renvoi ou un bouton
+caché sous « Afficher plus », même à moitié, s'atteint une fois le message
+déplié.
+
+Pour un lecteur d'écran, chaque commande porte son propre nom. Le corps d'une
+réponse reste annoncé d'un seul tenant, et ses renvois `[n]` sont des boutons à
+part. Les boutons d'un bloc rendu par votre `ZChatRenderer` restent couverts par
+ce résumé : pour les annoncer, posez
+`ZChatAccessibleTextScope(announce: false, …)` et assurez l'annonce dans votre
+rendu.
+
 Les widgets que vous fournissez (`menuBuilder`, `actionsMenuBuilder`,
 `triggerBuilder`, `headerBuilder`, `groupHeaderBuilder`, `sourceItemBuilder`…)
 portent leur propre cible clavier : un bouton Material ou un

@@ -27,6 +27,7 @@ import 'package:zcrud_core/zcrud_core.dart';
 
 import '../render/z_chat_render_request.dart';
 import '../render/z_chat_renderer_scope.dart';
+import 'z_chat_citations.dart';
 import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 
@@ -40,12 +41,27 @@ class ZChatBlockView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Sous le résumé d'une tuile, un bloc est déjà dit : il se tait, sauf les
+    // renvois d'un bloc de texte du rendu neutre.
+    final bool muted = ZChatSummarizedScope.mutedOf(context);
     // Chaîne totale : `null` signifie rendu neutre — y compris quand le
     // renderer de l'hôte lève (invariant AD-10 ; l'exception est relayée à
     // `FlutterError`, cf. `zResolveChatBlock`).
     final Widget? fromHost = zResolveChatBlock(context, request);
-    if (fromHost != null) return fromHost;
-    return _ZNeutralBlock(request: request);
+    // `excluding` plutôt qu'un enrobage conditionnel : la forme de l'arbre ne
+    // change pas quand un renvoi arrive, le rendu de l'hôte garde son état.
+    if (fromHost != null) {
+      // Les commandes d'un rendu d'hôte coupé par un repli sortent aussi du
+      // parcours clavier.
+      return ExcludeSemantics(
+        excluding: muted,
+        child: ZChatClipFocusGate(child: fromHost),
+      );
+    }
+    return ExcludeSemantics(
+      excluding: muted && request.block is! ZTextBlock,
+      child: _ZNeutralBlock(request: request),
+    );
   }
 }
 
@@ -193,7 +209,10 @@ class _ZNeutralBlock extends StatelessWidget {
     void Function(int index)? onCitation,
   }) {
     if (onCitation == null || !value.contains('[')) {
-      return Text(value, textAlign: TextAlign.start);
+      return ExcludeSemantics(
+        excluding: ZChatSummarizedScope.mutedOf(context),
+        child: Text(value, textAlign: TextAlign.start),
+      );
     }
     return _ZCitedText(value: value, onCitation: onCitation);
   }
@@ -340,8 +359,6 @@ class _ZNeutralTable extends StatelessWidget {
   }
 }
 
-final RegExp _kCitation = RegExp(r'\[(\d+)\]');
-
 /// Texte dont les renvois `[n]` sont des liens de ligne.
 ///
 /// Le renvoi est un widget dans la ligne, pas une cible de 48 dp : une
@@ -354,30 +371,38 @@ class _ZCitedText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool muted = ZChatSummarizedScope.mutedOf(context);
+    InlineSpan plain(String text) =>
+        muted ? ZChatMutedSpan(text) : TextSpan(text: text);
     final List<InlineSpan> spans = <InlineSpan>[];
     int cursor = 0;
-    for (final RegExpMatch match in _kCitation.allMatches(value)) {
+    for (final RegExpMatch match in kZChatCitationPattern.allMatches(value)) {
       if (match.start > cursor) {
-        spans.add(TextSpan(text: value.substring(cursor, match.start)));
+        spans.add(plain(value.substring(cursor, match.start)));
       }
       final int? index = int.tryParse(match.group(1)!);
       final String label = match.group(0)!;
       if (index == null) {
-        spans.add(TextSpan(text: label));
+        spans.add(plain(label));
       } else {
         final int cited = index;
         spans.add(
           WidgetSpan(
             alignment: PlaceholderAlignment.baseline,
             baseline: TextBaseline.alphabetic,
-            child: ZChatFocusTarget(
-              onActivate: () => onCitation(cited),
-              child: Semantics(
-                button: true,
-                label: label,
-                child: GestureDetector(
+            // Un renvoi sous la coupe d'un message replié sort du parcours.
+            child: ZChatClipFocusGate(
+              child: ZChatFocusTarget(
+                onActivate: () => onCitation(cited),
+                child: Semantics(
+                  button: true,
+                  label: label,
+                  excludeSemantics: true,
                   onTap: () => onCitation(cited),
-                  child: Text(label, textAlign: TextAlign.start),
+                  child: GestureDetector(
+                    onTap: () => onCitation(cited),
+                    child: Text(label, textAlign: TextAlign.start),
+                  ),
                 ),
               ),
             ),
@@ -387,7 +412,7 @@ class _ZCitedText extends StatelessWidget {
       cursor = match.end;
     }
     if (cursor < value.length) {
-      spans.add(TextSpan(text: value.substring(cursor)));
+      spans.add(plain(value.substring(cursor)));
     }
     return Text.rich(TextSpan(children: spans), textAlign: TextAlign.start);
   }

@@ -488,6 +488,7 @@ class _ZActionButton extends StatelessWidget {
         excludeSemantics: icon != null,
         onTap: () => _invoke(context),
         child: GestureDetector(
+          excludeFromSemantics: true,
           behavior: HitTestBehavior.opaque,
           onTap: () => _invoke(context),
           child: ConstrainedBox(

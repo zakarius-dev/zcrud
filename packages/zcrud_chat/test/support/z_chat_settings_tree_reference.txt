@@ -17,49 +17,51 @@ ZChatSettingsSheet
                         Flexible
                           _ZChatSettingsAction
                             ZChatFocusTarget
-                              FocusableActionDetector
-                                Actions
-                                  _ActionsScope
-                                    MouseRegion
-                                      Focus
-                                        _FocusInheritedScope
-                                          Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                            KeyedSubtree
-                                              ListenableBuilder
-                                                CustomPaint
-                                                  Semantics sem[label=Réinitialiser sel=null btn=true en=null cont=false]
-                                                    GestureDetector
-                                                      RawGestureDetector
-                                                        _GestureSemantics
-                                                          Listener
-                                                            ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                              Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                Padding p=EdgeInsetsDirectional(8.0, 0.0, 8.0, 0.0)
-                                                                  Text text=Réinitialiser
-                                                                    RichText rich=Réinitialiser w=FontWeight.w400 d=TextDecoration.none i=null
+                              Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                FocusableActionDetector
+                                  Actions
+                                    _ActionsScope
+                                      MouseRegion
+                                        Focus
+                                          _FocusInheritedScope
+                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                              KeyedSubtree
+                                                ListenableBuilder
+                                                  CustomPaint
+                                                    Semantics sem[label=Réinitialiser sel=null btn=true en=null cont=false]
+                                                      GestureDetector
+                                                        RawGestureDetector
+                                                          _GestureSemantics
+                                                            Listener
+                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                  Padding p=EdgeInsetsDirectional(8.0, 0.0, 8.0, 0.0)
+                                                                    Text text=Réinitialiser
+                                                                      RichText rich=Réinitialiser w=FontWeight.w400 d=TextDecoration.none i=null
                         Flexible
                           _ZChatSettingsAction
                             ZChatFocusTarget
-                              FocusableActionDetector
-                                Actions
-                                  _ActionsScope
-                                    MouseRegion
-                                      Focus
-                                        _FocusInheritedScope
-                                          Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                            KeyedSubtree
-                                              ListenableBuilder
-                                                CustomPaint
-                                                  Semantics sem[label=Fermer sel=null btn=true en=null cont=false]
-                                                    GestureDetector
-                                                      RawGestureDetector
-                                                        _GestureSemantics
-                                                          Listener
-                                                            ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                              Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                Padding p=EdgeInsetsDirectional(8.0, 0.0, 8.0, 0.0)
-                                                                  Text text=Fermer
-                                                                    RichText rich=Fermer w=FontWeight.w400 d=TextDecoration.none i=null
+                              Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                FocusableActionDetector
+                                  Actions
+                                    _ActionsScope
+                                      MouseRegion
+                                        Focus
+                                          _FocusInheritedScope
+                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                              KeyedSubtree
+                                                ListenableBuilder
+                                                  CustomPaint
+                                                    Semantics sem[label=Fermer sel=null btn=true en=null cont=false]
+                                                      GestureDetector
+                                                        RawGestureDetector
+                                                          _GestureSemantics
+                                                            Listener
+                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                  Padding p=EdgeInsetsDirectional(8.0, 0.0, 8.0, 0.0)
+                                                                    Text text=Fermer
+                                                                      RichText rich=Fermer w=FontWeight.w400 d=TextDecoration.none i=null
                     SizedBox sz=nullx8.0
                     ValueListenableBuilder<String?>
                       _ZChatSettingsGroup
@@ -72,46 +74,48 @@ ZChatSettingsSheet
                             Wrap sp=8.0/8.0
                               _ZChatSettingsOption
                                 ZChatFocusTarget
-                                  FocusableActionDetector
-                                    Actions
-                                      _ActionsScope
-                                        MouseRegion
-                                          Focus
-                                            _FocusInheritedScope
-                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                                KeyedSubtree
-                                                  ListenableBuilder
-                                                    CustomPaint
-                                                      Semantics sem[label=Aucun sel=true btn=true en=null cont=false]
-                                                        GestureDetector
-                                                          RawGestureDetector
-                                                            _GestureSemantics
-                                                              Listener
-                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                    Text text=Aucun
-                                                                      RichText rich=Aucun w=FontWeight.w700 d=TextDecoration.underline i=null
+                                  Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                    FocusableActionDetector
+                                      Actions
+                                        _ActionsScope
+                                          MouseRegion
+                                            Focus
+                                              _FocusInheritedScope
+                                                Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                  KeyedSubtree
+                                                    ListenableBuilder
+                                                      CustomPaint
+                                                        Semantics sem[label=Aucun sel=true btn=true en=null cont=false]
+                                                          GestureDetector
+                                                            RawGestureDetector
+                                                              _GestureSemantics
+                                                                Listener
+                                                                  ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                    Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                      Text text=Aucun
+                                                                        RichText rich=Aucun w=FontWeight.w700 d=TextDecoration.underline i=null
                               _ZChatSettingsOption
                                 ZChatFocusTarget
-                                  FocusableActionDetector
-                                    Actions
-                                      _ActionsScope
-                                        MouseRegion
-                                          Focus
-                                            _FocusInheritedScope
-                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                                KeyedSubtree
-                                                  ListenableBuilder
-                                                    CustomPaint
-                                                      Semantics sem[label=Préréglage Un sel=false btn=true en=null cont=false]
-                                                        GestureDetector
-                                                          RawGestureDetector
-                                                            _GestureSemantics
-                                                              Listener
-                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                    Text text=Préréglage Un
-                                                                      RichText rich=Préréglage Un w=FontWeight.w400 d=TextDecoration.none i=null
+                                  Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                    FocusableActionDetector
+                                      Actions
+                                        _ActionsScope
+                                          MouseRegion
+                                            Focus
+                                              _FocusInheritedScope
+                                                Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                  KeyedSubtree
+                                                    ListenableBuilder
+                                                      CustomPaint
+                                                        Semantics sem[label=Préréglage Un sel=false btn=true en=null cont=false]
+                                                          GestureDetector
+                                                            RawGestureDetector
+                                                              _GestureSemantics
+                                                                Listener
+                                                                  ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                    Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                      Text text=Préréglage Un
+                                                                        RichText rich=Préréglage Un w=FontWeight.w400 d=TextDecoration.none i=null
                     SizedBox sz=nullx8.0
                     _ZChatSettingsGroup
                       Semantics sem[label=Longueur de réponse sel=null btn=null en=null cont=true]
@@ -123,88 +127,92 @@ ZChatSettingsSheet
                           Wrap sp=8.0/8.0
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Automatique sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Automatique
-                                                                    RichText rich=Automatique w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Automatique sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Automatique
+                                                                      RichText rich=Automatique w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Concise sel=true btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Concise
-                                                                    RichText rich=Concise w=FontWeight.w700 d=TextDecoration.underline i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Concise sel=true btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Concise
+                                                                      RichText rich=Concise w=FontWeight.w700 d=TextDecoration.underline i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Standard sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Standard
-                                                                    RichText rich=Standard w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Standard sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Standard
+                                                                      RichText rich=Standard w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Détaillée sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Détaillée
-                                                                    RichText rich=Détaillée w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Détaillée sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Détaillée
+                                                                      RichText rich=Détaillée w=FontWeight.w400 d=TextDecoration.none i=null
                     SizedBox sz=nullx8.0
                     _ZChatSettingsGroup
                       Semantics sem[label=Régénération sel=null btn=null en=null cont=true]
@@ -216,88 +224,92 @@ ZChatSettingsSheet
                           Wrap sp=8.0/8.0
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Automatique sel=true btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Automatique
-                                                                    RichText rich=Automatique w=FontWeight.w700 d=TextDecoration.underline i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Automatique sel=true btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Automatique
+                                                                      RichText rich=Automatique w=FontWeight.w700 d=TextDecoration.underline i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Plus court sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Plus court
-                                                                    RichText rich=Plus court w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Plus court sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Plus court
+                                                                      RichText rich=Plus court w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Tel quel sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Tel quel
-                                                                    RichText rich=Tel quel w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Tel quel sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Tel quel
+                                                                      RichText rich=Tel quel w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Plus long sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Plus long
-                                                                    RichText rich=Plus long w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Plus long sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Plus long
+                                                                      RichText rich=Plus long w=FontWeight.w400 d=TextDecoration.none i=null
                     SizedBox sz=nullx8.0
                     _ZChatSettingsGroup
                       Semantics sem[label=Budget de calcul sel=null btn=null en=null cont=true]
@@ -309,130 +321,136 @@ ZChatSettingsSheet
                           Wrap sp=8.0/8.0
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Automatique sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Automatique
-                                                                    RichText rich=Automatique w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Automatique sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Automatique
+                                                                      RichText rich=Automatique w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Niveau 1 sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Niveau 1
-                                                                    RichText rich=Niveau 1 w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Niveau 1 sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Niveau 1
+                                                                      RichText rich=Niveau 1 w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Niveau 2 sel=true btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Niveau 2
-                                                                    RichText rich=Niveau 2 w=FontWeight.w700 d=TextDecoration.underline i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Niveau 2 sel=true btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Niveau 2
+                                                                      RichText rich=Niveau 2 w=FontWeight.w700 d=TextDecoration.underline i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Niveau 3 sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Niveau 3
-                                                                    RichText rich=Niveau 3 w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Niveau 3 sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Niveau 3
+                                                                      RichText rich=Niveau 3 w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Niveau 4 sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Niveau 4
-                                                                    RichText rich=Niveau 4 w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Niveau 4 sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Niveau 4
+                                                                      RichText rich=Niveau 4 w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Niveau 5 sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Niveau 5
-                                                                    RichText rich=Niveau 5 w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Niveau 5 sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Niveau 5
+                                                                      RichText rich=Niveau 5 w=FontWeight.w400 d=TextDecoration.none i=null
                           ExcludeSemantics
                             Row
                               Flexible
@@ -455,46 +473,48 @@ ZChatSettingsSheet
                           Wrap sp=8.0/8.0
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Automatique sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Automatique
-                                                                    RichText rich=Automatique w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Automatique sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Automatique
+                                                                      RichText rich=Automatique w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Afficher le raisonnement sel=true btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Afficher le raisonnement
-                                                                    RichText rich=Afficher le raisonnement w=FontWeight.w700 d=TextDecoration.underline i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Afficher le raisonnement sel=true btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Afficher le raisonnement
+                                                                      RichText rich=Afficher le raisonnement w=FontWeight.w700 d=TextDecoration.underline i=null
                     SizedBox sz=nullx8.0
                     ZChatSettingsCapabilityTile
                       Semantics sem[label=Capacités sel=null btn=null en=null cont=true]
@@ -506,46 +526,48 @@ ZChatSettingsSheet
                           Wrap sp=8.0/8.0
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Recherche web sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Recherche web
-                                                                    RichText rich=Recherche web w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Recherche web sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Recherche web
+                                                                      RichText rich=Recherche web w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Capacité hôte sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Capacité hôte
-                                                                    RichText rich=Capacité hôte w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Capacité hôte sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Capacité hôte
+                                                                      RichText rich=Capacité hôte w=FontWeight.w400 d=TextDecoration.none i=null
                     SizedBox sz=nullx8.0
                     _ZChatSettingsGroup
                       Semantics sem[label=Portée documentaire sel=null btn=null en=null cont=true]
@@ -557,112 +579,117 @@ ZChatSettingsSheet
                           Wrap sp=8.0/8.0
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Tous les corpus sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Tous les corpus
-                                                                    RichText rich=Tous les corpus w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Tous les corpus sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Tous les corpus
+                                                                      RichText rich=Tous les corpus w=FontWeight.w400 d=TextDecoration.none i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Alpha sel=true btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Alpha
-                                                                    RichText rich=Alpha w=FontWeight.w700 d=TextDecoration.underline i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Alpha sel=true btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Alpha
+                                                                      RichText rich=Alpha w=FontWeight.w700 d=TextDecoration.underline i=null
                             _ZChatSettingsOption
                               ZChatFocusTarget
-                                FocusableActionDetector
-                                  Actions
-                                    _ActionsScope
-                                      MouseRegion
-                                        Focus
-                                          _FocusInheritedScope
-                                            Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                              KeyedSubtree
-                                                ListenableBuilder
-                                                  CustomPaint
-                                                    Semantics sem[label=Bêta sel=false btn=true en=null cont=false]
-                                                      GestureDetector
-                                                        RawGestureDetector
-                                                          _GestureSemantics
-                                                            Listener
-                                                              ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                  Text text=Bêta
-                                                                    RichText rich=Bêta w=FontWeight.w400 d=TextDecoration.none i=null
+                                Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                  FocusableActionDetector
+                                    Actions
+                                      _ActionsScope
+                                        MouseRegion
+                                          Focus
+                                            _FocusInheritedScope
+                                              Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                KeyedSubtree
+                                                  ListenableBuilder
+                                                    CustomPaint
+                                                      Semantics sem[label=Bêta sel=false btn=true en=null cont=false]
+                                                        GestureDetector
+                                                          RawGestureDetector
+                                                            _GestureSemantics
+                                                              Listener
+                                                                ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                  Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                    Text text=Bêta
+                                                                      RichText rich=Bêta w=FontWeight.w400 d=TextDecoration.none i=null
                           Column
                             Padding p=EdgeInsetsDirectional(16.0, 8.0, 0.0, 0.0)
                               Wrap sp=8.0/8.0
                                 _ZChatSettingsOption
                                   ZChatFocusTarget
-                                    FocusableActionDetector
-                                      Actions
-                                        _ActionsScope
-                                          MouseRegion
-                                            Focus
-                                              _FocusInheritedScope
-                                                Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                                  KeyedSubtree
-                                                    ListenableBuilder
-                                                      CustomPaint
-                                                        Semantics sem[label=Tous les corpus sel=false btn=true en=null cont=false]
-                                                          GestureDetector
-                                                            RawGestureDetector
-                                                              _GestureSemantics
-                                                                Listener
-                                                                  ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                    Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                      Text text=Tous les corpus
-                                                                        RichText rich=Tous les corpus w=FontWeight.w400 d=TextDecoration.none i=null
+                                    Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                      FocusableActionDetector
+                                        Actions
+                                          _ActionsScope
+                                            MouseRegion
+                                              Focus
+                                                _FocusInheritedScope
+                                                  Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                    KeyedSubtree
+                                                      ListenableBuilder
+                                                        CustomPaint
+                                                          Semantics sem[label=Tous les corpus sel=false btn=true en=null cont=false]
+                                                            GestureDetector
+                                                              RawGestureDetector
+                                                                _GestureSemantics
+                                                                  Listener
+                                                                    ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                      Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                        Text text=Tous les corpus
+                                                                          RichText rich=Tous les corpus w=FontWeight.w400 d=TextDecoration.none i=null
                                 _ZChatSettingsOption
                                   ZChatFocusTarget
-                                    FocusableActionDetector
-                                      Actions
-                                        _ActionsScope
-                                          MouseRegion
-                                            Focus
-                                              _FocusInheritedScope
-                                                Semantics sem[label=null sel=null btn=null en=null cont=false]
-                                                  KeyedSubtree
-                                                    ListenableBuilder
-                                                      CustomPaint
-                                                        Semantics sem[label=Alpha-Un sel=true btn=true en=null cont=false]
-                                                          GestureDetector
-                                                            RawGestureDetector
-                                                              _GestureSemantics
-                                                                Listener
-                                                                  ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
-                                                                    Align a=AlignmentDirectional.center wf=1.0 hf=1.0
-                                                                      Text text=Alpha-Un
-                                                                        RichText rich=Alpha-Un w=FontWeight.w700 d=TextDecoration.underline i=null
+                                    Semantics sem[label=null sel=null btn=null en=null cont=true]
+                                      FocusableActionDetector
+                                        Actions
+                                          _ActionsScope
+                                            MouseRegion
+                                              Focus
+                                                _FocusInheritedScope
+                                                  Semantics sem[label=null sel=null btn=null en=null cont=false]
+                                                    KeyedSubtree
+                                                      ListenableBuilder
+                                                        CustomPaint
+                                                          Semantics sem[label=Alpha-Un sel=true btn=true en=null cont=false]
+                                                            GestureDetector
+                                                              RawGestureDetector
+                                                                _GestureSemantics
+                                                                  Listener
+                                                                    ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)
+                                                                      Align a=AlignmentDirectional.center wf=1.0 hf=1.0
+                                                                        Text text=Alpha-Un
+                                                                          RichText rich=Alpha-Un w=FontWeight.w700 d=TextDecoration.underline i=null
                                 _ZChatSettingsOption
                                   Semantics sem[label=Alpha-Deux sel=null btn=true en=false cont=false]
                                     ConstrainedBox c=BoxConstraints(48.0<=w<=Infinity, 48.0<=h<=Infinity)

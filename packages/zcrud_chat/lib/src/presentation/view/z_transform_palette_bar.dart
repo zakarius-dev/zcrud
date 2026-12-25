@@ -337,7 +337,11 @@ class _ZPaletteEntryState extends State<_ZPaletteEntry> {
       child: Semantics(
         button: true,
         enabled: tappable,
-        label: entry.label,
+        // Le libellé peint par défaut nomme déjà l'entrée ; un rendu d'hôte
+        // peut n'avoir aucun texte.
+        label: widget.entryBuilder == null && widget.entryStateBuilder == null
+            ? null
+            : entry.label,
         hint: widget.locked
             ? zChatLabel(context, kZChatLabelPaletteLocked)
             : null,

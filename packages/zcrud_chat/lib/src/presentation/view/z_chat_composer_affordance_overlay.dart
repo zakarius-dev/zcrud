@@ -125,8 +125,9 @@ class _ZChatAffordanceLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Widget? custom = itemBuilder?.call(context, entry, isSelected);
     final Widget corps =
-        itemBuilder?.call(context, entry, isSelected) ??
+        custom ??
         Column(
           mainAxisSize: MainAxisSize.min,
           // Invariant AD-13 : alignement directionnel.
@@ -145,7 +146,9 @@ class _ZChatAffordanceLine extends StatelessWidget {
         button: true,
         enabled: entry.isEnabled,
         selected: isSelected,
-        label: entry.label ?? entry.key,
+        // Le rendu neutre se nomme par ses textes ; un rendu d'hôte peut n'en
+        // avoir aucun.
+        label: custom == null ? null : entry.label ?? entry.key,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: entry.isEnabled ? onTap : null,

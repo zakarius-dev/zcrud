@@ -374,9 +374,10 @@ List<String> _typesUnderAssembled(WidgetTester tester) => <String>[
 
 /// L'arbre de l'écran assemblé SANS porteur — relevé littéral.
 // Les commandes (envoi, raisonnement, web, effort) portent chacune la cible
-// clavier du chat (`ZChatFocusTarget`), et l'effort son écoute d'Échap : seuls
-// ces ajouts distinguent ce relevé de celui d'avant le porteur. L'envoi, sans
-// saisie, est désactivé — d'où l'absence d'`Actions` sous sa cible.
+// clavier du chat (`ZChatFocusTarget`) et son nœud sémantique propre, et
+// l'effort son écoute d'Échap : seuls ces ajouts distinguent ce relevé de celui
+// d'avant le porteur. L'envoi, sans saisie, est désactivé — d'où l'absence
+// d'`Actions` sous sa cible.
 const List<String> _kInertTree = <String>[
   'ZChatComposerSurface',
   'ZChatComposer',
@@ -479,6 +480,7 @@ const List<String> _kInertTree = <String>[
   'ValueListenableBuilder<ZChatGenerationSettings>',
   '_ZChatComposerBandTarget',
   'ZChatFocusTarget',
+  'Semantics',
   'FocusableActionDetector',
   'Actions',
   '_ActionsScope',
@@ -503,6 +505,7 @@ const List<String> _kInertTree = <String>[
   'ValueListenableBuilder<ZChatGenerationSettings>',
   '_ZChatComposerBandTarget',
   'ZChatFocusTarget',
+  'Semantics',
   'FocusableActionDetector',
   'Actions',
   '_ActionsScope',
@@ -536,6 +539,7 @@ const List<String> _kInertTree = <String>[
   'ValueListenableBuilder<ZChatGenerationSettings>',
   'ValueListenableBuilder<bool>',
   'ZChatFocusTarget',
+  'Semantics',
   'FocusableActionDetector',
   'Actions',
   '_ActionsScope',

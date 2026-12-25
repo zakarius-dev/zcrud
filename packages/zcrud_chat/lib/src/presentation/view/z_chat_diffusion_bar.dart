@@ -109,6 +109,8 @@ class _ZDiffusionAction extends StatelessWidget {
         button: true,
         onTap: onTap,
         child: GestureDetector(
+          // La sémantique du geste séparerait le nom du nœud focalisé.
+          excludeFromSemantics: true,
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: ConstrainedBox(
