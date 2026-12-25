@@ -165,7 +165,8 @@ registre.
 - **Dates.** Elles sont écrites en ISO-8601. `timestampFields:
   $NoteTimestampFields`, produit par
   [`zcrud_generator`](./zcrud_generator.md), écrit les champs choisis en
-  `Timestamp`. À la lecture, les deux formes arrivent en ISO-8601 à `fromMap`.
+  `Timestamp`, élément par élément pour une liste de dates. À la lecture, les deux
+  formes arrivent en ISO-8601 à `fromMap`.
 - **Filtres.** `ZFilterOp.contains` cherche un élément dans un champ liste, pas
   un morceau de texte. Un filtre combiné à un tri exige un index composite, à
   déclarer dans votre projet Firebase.

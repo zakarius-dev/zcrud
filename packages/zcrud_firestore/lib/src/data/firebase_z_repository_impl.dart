@@ -305,7 +305,8 @@ class FirebaseZRepositoryImpl<T extends ZEntity> extends ZRepository<T>
   final String? _legacyDeletedKey;
 
   /// Clés persistées (corps d'entité) à encoder en `Timestamp` Firestore natif
-  /// plutôt qu'en String ISO-8601. Fourni par l'artefact
+  /// plutôt qu'en String ISO-8601 — une liste de dates est encodée élément par
+  /// élément. Fourni par l'artefact
   /// généré neutre `$XxxTimestampFields` (`Set<String>`), câblé app-side. Vide par
   /// défaut ⇒ comportement historique **inchangé** (tout en ISO-8601).
   ///
@@ -540,18 +541,28 @@ class FirebaseZRepositoryImpl<T extends ZEntity> extends ZRepository<T>
   }
 
   /// Remplace, pour chaque clé de [_timestampFields] (jamais `ZSyncMeta`), une
-  /// String ISO-8601 **non nulle parsable** par `Timestamp.fromDate(...UTC)`.
-  /// Valeur `null` ⇒ reste `null` ; valeur non-String / non parsable ⇒ **laissée
-  /// inchangée** (défensif AD-10, jamais de `throw`).
+  /// String ISO-8601 **non nulle parsable** par `Timestamp.fromDate(...UTC)` —
+  /// pour une liste, élément par élément. Valeur `null` ⇒ reste `null` ; valeur
+  /// non-String / non parsable ⇒ **laissée inchangée** (défensif AD-10, jamais
+  /// de `throw`).
   void _applyTimestampHints(Map<String, dynamic> map) {
     if (_timestampFields.isEmpty) return;
     for (final key in _timestampFields) {
       final value = map[key];
-      if (value is String && value.isNotEmpty) {
-        final parsed = DateTime.tryParse(value);
-        if (parsed != null) map[key] = Timestamp.fromDate(parsed.toUtc());
+      if (value is List) {
+        // Nouvelle liste : celle du corps peut être celle de l'entité.
+        map[key] = value.map<Object?>(_toTimestamp).toList();
+      } else if (value is String) {
+        map[key] = _toTimestamp(value);
       }
     }
+  }
+
+  /// `Timestamp` natif d'une String ISO-8601 parsable ; [value] sinon.
+  static Object? _toTimestamp(Object? value) {
+    if (value is! String || value.isEmpty) return value;
+    final parsed = DateTime.tryParse(value);
+    return parsed == null ? value : Timestamp.fromDate(parsed.toUtc());
   }
 
   /// Décodage **DÉFENSIF** (AD-10) : `fromMapSafe` s'il existe, sinon enveloppe
