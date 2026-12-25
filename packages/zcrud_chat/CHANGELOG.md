@@ -3,6 +3,22 @@
 Toutes les modifications notables de `zcrud_chat` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.1.0
+
+### Ajouté
+
+- `ZChatNotebookScreen.confirmRemoveSource` : confirmation demandée avant de retirer une source du panneau. `null` (défaut) : le retrait reste immédiat.
+
+### Corrigé
+
+- `ZChatArtifactBar` au clavier : chaque artefact actionnable et chaque entrée de menu s'atteignent par Tab, s'activent par Entrée ou Espace et portent un anneau à la couleur de focus du thème. Ouvert au clavier, le menu prend le focus ; Échap le ferme et rend le focus au glyphe. Au toucher et à la souris, le rendu ne change pas.
+
+### Adaptation
+
+- Une application qui doublait les artefacts de boutons pour le clavier peut les retirer.
+- Un menu ouvert à la souris prend le focus (sans rien cercler) : Échap le ferme. Au toucher, le focus n'est pas déplacé.
+- Une application qui montait son propre `ZNotebookSourcesPanel` dans `headerBuilder` pour obtenir la confirmation peut passer à `sourcesPort` et `confirmRemoveSource` ; garder les deux afficherait deux panneaux.
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

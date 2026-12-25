@@ -203,9 +203,12 @@ Widget menuDArtefact(
 `ZChatNotebookView` et `ZChatNotebookScreen` prennent ces trois paramètres.
 `ZChatArtifactBar.slot` les nomme `menuBuilder`, `menuCrossAxisCount` et `menuAnchor`.
 
-Les glyphes répondent au toucher, à la souris et aux lecteurs d'écran, mais **ne prennent
-pas le focus clavier**. Sur bureau et sur le Web, proposez aussi ces verbes par vos propres
-boutons, dans `actionsBuilder`.
+Les glyphes répondent au toucher, à la souris, au clavier et aux lecteurs d'écran. Au
+clavier, chaque glyphe qui porte un verbe et chaque entrée de menu s'atteignent par Tab,
+s'activent par Entrée ou Espace et sont cerclés. Le menu ouvert au clavier place le focus sur
+sa première entrée (sur « annuler » pour une question posée en place) ; Échap le ferme et
+rend le focus au glyphe. Avec `artifactMenuBuilder`, les entrées portent leur propre focus :
+utilisez des boutons, pas un simple détecteur de gestes.
 
 ### Confirmation d'un verbe destructeur
 

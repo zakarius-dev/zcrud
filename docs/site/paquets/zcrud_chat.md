@@ -151,7 +151,7 @@ Trois surfaces apparaissent quand vous les déclarez :
 
 | Surface | À déclarer |
 |---|---|
-| Panneau des sources rattachées, avec leur état d'ingestion | `sourcesPort`, et `onAttachSource` pour le bouton d'ajout |
+| Panneau des sources rattachées, avec leur état d'ingestion | `sourcesPort`, puis `onAttachSource` pour le bouton d'ajout et `confirmRemoveSource` pour confirmer un retrait |
 | Barre de transformations sur tout le carnet | `transformPalette` **et** `artifactScopeId` |
 | Bouton d'export PDF | `exportPort` |
 
@@ -161,11 +161,10 @@ Quatre défauts à connaître avant de livrer :
   avec l'écran ;
 - sans `generationPort`, créer et régénérer un artefact sont refusés ;
 - sans `confirmArtifactVerb`, tout verbe destructeur d'artefact est refusé ;
-- le panneau des sources retire une source **sans demander confirmation**.
-  Pour en demander une, montez vous-même `ZNotebookSourcesPanel` avec
-  `confirmRemove`, dans `headerBuilder`. Ses états de chargement, vide et
-  d'échec se remplacent aussi à ce niveau (`loadingBuilder`, `emptyBuilder`,
-  `failureBuilder`).
+- sans `confirmRemoveSource`, le panneau des sources retire une source **sans
+  demander confirmation**. Pour remplacer ses états de chargement, vide et
+  d'échec (`loadingBuilder`, `emptyBuilder`, `failureBuilder`), montez
+  vous-même `ZNotebookSourcesPanel` dans `headerBuilder`, sans `sourcesPort`.
 
 Pour générer un artefact sur un dossier sans ouvrir de fil, utilisez
 `ZChatScopeGeneration`.

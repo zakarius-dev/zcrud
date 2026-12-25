@@ -231,6 +231,7 @@ class ZChatNotebookScreen extends StatefulWidget {
     this.onCitationTap,
     this.sourcesPort,
     this.onAttachSource,
+    this.confirmRemoveSource,
     this.artifactScopeId,
     this.transformPalette,
     this.onLockedTransform,
@@ -497,6 +498,11 @@ class ZChatNotebookScreen extends StatefulWidget {
   /// Sélecteur de rattachement. `null` : le panneau ne propose pas l'ajout.
   final Future<void> Function()? onAttachSource;
 
+  /// Confirmation demandée avant de retirer une source du panneau :
+  /// `true` retire, `false` ou une erreur du rappel annule. `null` : le
+  /// retrait est immédiat. Sans [sourcesPort], sans effet.
+  final Future<bool> Function(ZNotebookSource source)? confirmRemoveSource;
+
   /// Conteneur des artefacts qui ne sont pas rattachés à un message.
   /// `null` : pas de barre de portée.
   final String? artifactScopeId;
@@ -634,6 +640,7 @@ class _ZChatNotebookScreenState extends State<ZChatNotebookScreen> {
         ZNotebookSourcesPanel(
           port: widget.sourcesPort!,
           onAttach: widget.onAttachSource,
+          confirmRemove: widget.confirmRemoveSource,
         ),
       if (widget.artifactScopeId != null && widget.transformPalette != null)
         ZTransformPaletteBar(
