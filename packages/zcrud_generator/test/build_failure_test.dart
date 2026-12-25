@@ -71,6 +71,35 @@ class BadType {
     );
   });
 
+  test('liste de listes → InvalidGenerationSourceError (le code émis ne '
+      'compilerait pas)', () async {
+    const src = '''
+import 'package:zcrud_annotations/zcrud_annotations.dart';
+
+$_model()
+class Grid {
+  const Grid({this.rows = const <List<int>>[]});
+
+  factory Grid.fromMap(Map<String, dynamic> map) => _\$GridFromMap(map);
+
+  $_field()
+  final List<List<int>> rows;
+}
+
+Grid _\$GridFromMap(Map<String, dynamic> map) => const Grid();
+''';
+    await expectLater(
+      _emitFirstModel(src),
+      throwsA(
+        isA<InvalidGenerationSourceError>().having(
+          (e) => e.message,
+          'message',
+          allOf(contains('Liste de listes'), contains('rows')),
+        ),
+      ),
+    );
+  });
+
   test('collision de clé persistée → InvalidGenerationSourceError', () {
     const src = '''
 import 'package:zcrud_annotations/zcrud_annotations.dart';

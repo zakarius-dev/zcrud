@@ -78,13 +78,17 @@ Pour une classe `Atelier` :
 Les autres types ne passent pas : `Set`, `Duration`, `Uri`, `dynamic`, une liste de
 listes. Les clés d'une `Map` sont des `String` ou un enum.
 
-Quatre cas demandent une précision :
+Les éléments d'une liste se lisent et s'écrivent comme le champ simple du même type :
+une `List<double>` accepte un entier, une `List<DateTime>` est écrite en textes
+ISO-8601 et relue. Un élément illisible est écarté sans faire lever la lecture. Dans
+une `List<T?>`, un `null` enregistré reste à sa place ; seule `List<Map<K, V>?>` est
+refusée.
 
-- **Liste de dates.** N'annotez ni `List<DateTime>` ni `List<ZDateRange>` : le code
-  généré ne convertit pas leurs éléments, et les relit comme une liste vide. Gardez
-  une `List<String>` au format ISO-8601.
-- **Liste de décimaux.** Préférez `List<num>` : une `List<double>` écarte à la
-  lecture les valeurs entières.
+Trois cas demandent une précision :
+
+- **Liste de nombres ou de dates.** Le formulaire n'a pas de saisie multiple pour ces
+  types : écartez un tel champ des champs édités, ou saisissez-le avec votre propre
+  champ.
 - **Un seul sous-modèle.** `subItems` édite une liste. Pour un champ
   `Intervenant?`, ajoutez `type: EditionFieldType.dynamicItem`.
 - **Liste de maps.** `dynamicItem` édite une seule map. Pour un champ

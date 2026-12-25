@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_study_kernel` sont documentées
 dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.1.0
+
+### Corrigé
+
+- Un ordre, un compte ou une série de jours enregistrés en `NaN` ou infini retombent sur la valeur de repli, au lieu de faire lever la lecture (code généré régénéré).
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

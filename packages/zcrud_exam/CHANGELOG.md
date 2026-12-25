@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_exam` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.1.0
+
+### Corrigé
+
+- `reminder_days_before` se lit élément par élément comme un champ entier : un seuil écrit en texte (`'3'`) ou en décimal (`3.0`) est gardé au lieu d'être écarté (code généré régénéré).
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture
