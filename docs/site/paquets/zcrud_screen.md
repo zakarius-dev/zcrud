@@ -117,24 +117,44 @@ aucune route n'est fermée ni rouverte, l'état du formulaire de l'application
 survit, seul le titre change. Un formulaire applicatif lit
 `ZCrudEditionScope.readOnlyOf(context)` pour se rendre lui-même en lecture.
 
-## Enregistrer et fermer : ce que le formulaire dérivé ne fait pas {#formulaire-derive}
+## Enregistrer et fermer : ce que garantit le formulaire dérivé {#formulaire-derive}
 
-Le formulaire dérivé du registre couvre le cas simple. Deux protections restent
-à la charge de l'application :
+Sans rien déclarer de plus, le formulaire dérivé du registre protège la donnée et
+la saisie.
 
-- **Il n'exécute pas les validateurs au moment d'enregistrer.** Un message
-  d'erreur s'affiche sous un champ que l'usager a touché, mais « Enregistrer »
-  écrit la saisie sans la vérifier, champ requis vide compris. Seule une saisie
-  illisible, comme « 1.2.3 » dans un nombre, l'arrête.
-- **Il se ferme sans question.** « Annuler », le retour, un appui sur le voile
-  ou un glissement de la feuille abandonnent la saisie en cours.
+**Il n'enregistre qu'une saisie valide.** Tant qu'un champ que l'usager voit et
+peut corriger enfreint ses validateurs, « Enregistrer » affiche les messages sous
+les champs et n'écrit rien. Une saisie illisible, comme « 1.2.3 » dans un nombre,
+l'arrête aussi. `beforeSubmit` n'est appelé qu'après cette vérification.
 
-Un `editionBuilder` apporte les deux : `ZEditionSubmitController` valide tous les
-champs visibles, affiche les erreurs et n'enregistre qu'une saisie valide ;
-`ZDiscardChangesGuard`, branché sur `hasUnsavedChanges`, demande confirmation
-avant de fermer. La recette complète est dans le
-[cookbook](../guides/cookbook.md#formulaire-valide). Pour une seule règle métier,
-une exception levée dans `beforeSubmit` suffit.
+Ne retiennent jamais l'enregistrement, faute de pouvoir être corrigés :
+
+- un champ masqué (condition, dérivation ou type `hidden`) ;
+- un champ en lecture seule, déclaré ou dérivé ;
+- un type servi par le `ZWidgetRegistry` sans builder enregistré (géographie,
+  téléphone, markdown…), ou un type non rendu (`stepper`) ;
+- un champ fichier sans `ZcrudScope.filePicker` ;
+- une sous-liste compacte vide à laquelle aucune ligne ne peut être ajoutée : ses
+  droits viennent du `ZcrudScope`, pas de l'`acl` de l'écran.
+
+**Il ne perd pas une saisie sans le demander.** « Annuler », le retour, un appui
+sur le voile, la touche Échap ou le glissement d'une feuille demandent
+confirmation quand une saisie n'est pas enregistrée. Sans changement, et après un
+enregistrement réussi, aucune question n'est posée. Les trois libellés
+(`discardChanges`, `discard`, `keepEditing`) se remplacent par les libellés du
+`ZcrudScope`.
+
+Le glissement d'une feuille n'est consulté que chez un présentateur qui le
+déclare (`ZGuardedSheetDrag`), comme le présentateur par défaut. Chez un autre
+qui permet de le régler (`ZImplicitDismissControl`, dont `ZGetFormPresenter` de
+`zcrud_get`), il est coupé sur un formulaire qui peut être édité. Un présentateur
+qui n'offre aucun de ces deux ports garde la charge de son geste.
+
+Une règle que les validateurs des champs n'expriment pas se vérifie dans
+`beforeSubmit` : une exception levée retient l'enregistrement. Un `editionBuilder`
+remplace tout le formulaire, protections comprises ; la recette pour les rendre
+à un formulaire applicatif est dans le
+[cookbook](../guides/cookbook.md#formulaire-valide).
 
 ## Retoucher les valeurs avant l'enregistrement {#before-submit}
 
@@ -167,6 +187,9 @@ ZCrudScreen<Dossier>(
   duplication.
 - **Un seul site pour les trois chemins** : création, édition et duplication
   passent tous par lui. Il n'y a pas de quatrième chemin à couvrir.
+- **Il n'est appelé qu'une fois les champs validés.** Un champ que seul le
+  crochet remplit se déclare `readOnly` ou `hidden` : éditable et obligatoire, il
+  retiendrait la saisie avant que le crochet ne soit appelé.
 - **La map rendue remplace `values` telle quelle** sur le chemin
   d'enregistrement : ce qu'on y recopie est persisté avec l'entité.
 - **Une exception échoue proprement** : l'enregistrement emprunte le canal

@@ -1056,6 +1056,15 @@ Le formulaire est présenté via `presentEdition` : le mode (`page`/`sheet`/
 un formulaire applicatif complet — la présentation et la voie de sauvegarde
 restent assemblées.
 
+Le formulaire **dérivé** n'enregistre pas tant qu'un champ visible et modifiable
+enfreint ses validateurs (les messages s'affichent sous les champs), et demande
+confirmation avant d'abandonner une saisie non enregistrée (bouton, retour,
+voile, Échap, glissement de la feuille). Un champ masqué, en lecture seule ou
+impossible à saisir (type de registre sans builder, fichier sans
+`ZcrudScope.filePicker`, sous-liste compacte vide sans droit d'ajout) ne retient
+pas l'enregistrement. Ces deux protections sont à votre charge sous un
+`editionBuilder`.
+
 ### Duplication et titres à trois états
 
 Le geste **« dupliquer »** est une action de ligne câblée d'office : il ouvre

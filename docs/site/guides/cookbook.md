@@ -561,10 +561,10 @@ Cinq points à ne pas manquer :
   entier un écran de consultation ;
 - **`ZListQueryPolicy(pageSize: …)`** borne la liste à sa première page : l'écran ne charge
   pas les suivantes. Ne le déclarez que si cette borne est voulue ;
-- **le formulaire dérivé enregistre sans exécuter les validateurs** ; seule une saisie
-  illisible (« 1.2.3 » dans un nombre) l'arrête. Quand la saisie doit être valide pour
-  partir, voyez
-  [Valider avant d'enregistrer](#formulaire-valide).
+- **le formulaire dérivé n'enregistre qu'une saisie valide** et demande confirmation avant
+  d'abandonner une saisie ; la [fiche du paquet](../paquets/zcrud_screen.md#formulaire-derive)
+  dit quels champs retiennent l'enregistrement. Pour dessiner le formulaire vous-même en
+  gardant ces protections, voyez [Valider avant d'enregistrer](#formulaire-valide).
 
 Tout le reste se déclare de la même façon sur le même widget : corbeille (`trash`,
 `trashPolicy`), droits par ligne (`rowAcl`), sélection multiple (`selection`), export
@@ -598,6 +598,8 @@ ZCrudScreen<Dossier>(
 );
 ```
 
+- le crochet n'est appelé qu'une fois les champs validés ; un champ que lui seul remplit
+  se déclare `readOnly` ou `hidden` ;
 - la map rendue **remplace** les valeurs telles quelles sur le chemin d'enregistrement ;
 - une exception levée dans le crochet **annule l'enregistrement** : rien n'est écrit, le
   formulaire reste ouvert et affiche le `toString()` de l'objet levé. C'est donc aussi la
@@ -608,7 +610,8 @@ ZCrudScreen<Dossier>(
 ## Valider avant d'enregistrer et retenir la fermeture {#formulaire-valide}
 
 Un contact sans nom ne doit pas partir, et une saisie en cours ne doit pas disparaître sur un
-geste de retour.
+geste de retour. Le formulaire dérivé de `ZCrudScreen` l'assure sans code ; cette recette
+sert quand vous dessinez le formulaire vous-même.
 
 `editionBuilder` remplace le formulaire dérivé de `ZCrudScreen` par le vôtre.
 `ZEditionSubmitController` valide tous les champs visibles, montre les erreurs et n'appelle
@@ -717,7 +720,8 @@ Widget buildValidatedContactsScreen(
   affiche alors le message, et ignore un second appui pendant l'envoi ;
 - **la garde écoute `hasUnsavedChanges`**, qui compte aussi une saisie pas encore écrite dans
   le contrôleur. Elle intercepte le retour, un appui hors de la surface et le glissement
-  d'une feuille ;
+  d'une feuille — sauf chez un présentateur dont la feuille se ferme sans la consulter,
+  comme celle de `ZGetFormPresenter` ;
 - **un bouton « Annuler » appelle `Navigator.maybePop`** : `pop` ferme sans consulter la
   garde ;
 - **`zNormalizeFormValues`** rend des nombres convertis et des dates en ISO-8601, sans les

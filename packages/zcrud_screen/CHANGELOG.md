@@ -3,6 +3,18 @@
 Toutes les modifications notables de `zcrud_screen` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.1.0
+
+### Modifié
+
+- Le formulaire dérivé de `ZCrudScreen` n'enregistre plus tant qu'un champ visible et modifiable enfreint ses validateurs : les messages s'affichent sous les champs, et `beforeSubmit` n'est pas appelé. Une fiche ancienne dont un champ exigé est vide demande donc de le remplir. Un champ que seul `beforeSubmit` remplit se déclare `readOnly` ou `hidden`.
+- Ce formulaire demande confirmation avant d'abandonner une saisie non enregistrée : « Annuler », retour, voile, Échap, glissement d'une feuille. Chez un présentateur dont le glissement ne consulte pas le garde (`ZGetFormPresenter`), ce glissement est coupé sur un formulaire qui peut être édité.
+
+### Corrigé
+
+- En présentation `page`, le formulaire dérivé s'affiche : il levait « No Material widget found ».
+- Fermer le formulaire dérivé pendant un enregistrement ne referme plus l'écran quand l'écriture s'achève.
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

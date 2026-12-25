@@ -42,7 +42,16 @@ import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:material_ui/material_ui.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_navigation/zcrud_navigation.dart'
-    show ZFormWeight, ZPresentationPolicy, presentEdition;
+    show
+        ZEditionPresentation,
+        ZFormPresenter,
+        ZFormPresenterScope,
+        ZFormWeight,
+        ZGuardedSheetDrag,
+        ZImplicitDismissControl,
+        ZPresentationPolicy,
+        ZSheetFrameSpec,
+        presentEdition;
 import 'package:zcrud_ui_kit/zcrud_ui_kit.dart'
     show
         ZAppBarAction,
@@ -120,6 +129,10 @@ typedef ZCrudItemBuilder<T> =
 
 /// Transformation de la map de valeurs, appliquée avant sa reconstruction en
 /// entité (`decode` du registre).
+///
+/// Elle n'est appelée qu'une fois la saisie valide : tant qu'un champ que
+/// l'usager voit et peut corriger est invalide, le formulaire l'affiche et
+/// rien ne se passe. Ce qu'elle ajoute ou remplace n'est pas revalidé.
 ///
 /// [values] est la map complète destinée à la reconstruction : les valeurs
 /// initiales encodées, recouvertes par la saisie normalisée du formulaire.
@@ -270,6 +283,17 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
 
   /// Schéma des champs du formulaire dérivé. `null` ⇒ dérivé du registre
   /// (champs `isId` exclus). Ignoré si [editionBuilder] est fourni.
+  ///
+  /// Ce formulaire n'enregistre pas tant qu'un champ visible et modifiable
+  /// enfreint ses validateurs : les messages s'affichent sous les champs.
+  /// Ne retiennent pas l'enregistrement un champ masqué (condition,
+  /// dérivation ou type `hidden`), en lecture seule, ou que l'application ne
+  /// permet pas de saisir (type servi par le `ZWidgetRegistry` sans builder,
+  /// fichier sans `ZcrudScope.filePicker`, sous-liste compacte vide sans droit
+  /// d'ajout). Le fermer avec une saisie non enregistrée demande
+  /// confirmation. Chez un présentateur qui sait couper le glissement de sa
+  /// feuille sans le soumettre au garde (`ZImplicitDismissControl` sans
+  /// `ZGuardedSheetDrag`), ce glissement est coupé.
   final List<ZFieldSpec>? formFields;
 
   /// Projection `T → cellules` (indexées par `field.name`). `null` ⇒ dérivée
@@ -771,10 +795,13 @@ class ZCrudScreen<T extends ZEntity> extends StatefulWidget {
   /// Transformation de la map saisie dans le formulaire dérivé, appliquée
   /// **avant** sa reconstruction en entité.
   ///
-  /// Le formulaire dérivé n'exécute pas les validateurs des champs à
-  /// l'enregistrement : une exception levée ici retient l'enregistrement et
-  /// s'affiche dans le formulaire. Pour valider champ par champ, fournir un
-  /// [editionBuilder].
+  /// Le formulaire dérivé valide les champs avant d'appeler cette
+  /// transformation : elle reçoit les valeurs d'une saisie valide. Une règle
+  /// que les validateurs des champs n'expriment pas se vérifie ici — une
+  /// exception levée retient l'enregistrement et s'affiche dans le formulaire.
+  /// Un champ que seule cette transformation remplit doit être déclaré
+  /// `readOnly` (ou `hidden`) : éditable et obligatoire, il retiendrait la
+  /// saisie avant qu'elle ne soit appelée.
   ///
   /// Couvre **tous** les chemins d'enregistrement du formulaire dérivé —
   /// création, duplication, édition (cf. [ZCrudBeforeSubmit]). Absente, la
@@ -1835,6 +1862,11 @@ class _ZCrudScreenState<T extends ZEntity> extends State<ZCrudScreen<T>>
       context,
       policy: widget.policy,
       formWeight: widget.formWeight,
+      // Le glissement d'une feuille se règle à l'ouverture : une fiche qui peut
+      // devenir éditable est donc présentée comme un formulaire éditable.
+      presenter: readOnly && !canEdit
+          ? null
+          : _guardedSheetDrag(ZFormPresenterScope.of(context)),
       builder: (ctx) => _ZCrudEditionSurface(
         initialReadOnly: readOnly,
         canEdit: canEdit,
@@ -4840,10 +4872,83 @@ class _ZCrudDefaultTile extends StatelessWidget {
   }
 }
 
+/// Présentateur d'une surface d'édition qui peut perdre une saisie.
+///
+/// Le glissement d'une feuille ne consulte le garde d'abandon que chez un
+/// présentateur qui le déclare (`ZGuardedSheetDrag`). Chez un autre, il ferme
+/// sans rien demander : il est alors coupé. La barrière et le retour passent
+/// par le garde dans les deux cas.
+ZFormPresenter _guardedSheetDrag(ZFormPresenter delegate) {
+  // Un présentateur sans contrôle du glissement ne se règle pas : il est
+  // rendu tel quel.
+  if (delegate is! ZImplicitDismissControl) return delegate;
+  if (delegate is ZGuardedSheetDrag &&
+      (delegate as ZGuardedSheetDrag).guardsSheetDrag) {
+    return delegate;
+  }
+  return _ZNoSheetDragPresenter(delegate);
+}
+
+/// [delegate], sans le glissement qui fermerait une feuille.
+class _ZNoSheetDragPresenter
+    implements ZFormPresenter, ZImplicitDismissControl {
+  const _ZNoSheetDragPresenter(this.delegate);
+
+  final ZFormPresenter delegate;
+
+  @override
+  Future<R?> present<R>(
+    BuildContext context, {
+    required WidgetBuilder builder,
+    required ZEditionPresentation mode,
+    double? maxWidth,
+    double? maxHeight,
+    bool useSafeArea = true,
+    bool barrierDismissible = true,
+  }) => delegate.present<R>(
+    context,
+    builder: builder,
+    mode: mode,
+    maxWidth: maxWidth,
+    maxHeight: maxHeight,
+    useSafeArea: useSafeArea,
+    barrierDismissible: barrierDismissible,
+  );
+
+  @override
+  Future<R?> presentWithDismissControl<R>(
+    BuildContext context, {
+    required WidgetBuilder builder,
+    required ZEditionPresentation mode,
+    double? maxWidth,
+    double? maxHeight,
+    bool useSafeArea = true,
+    bool barrierDismissible = true,
+    bool allowImplicitDismiss = true,
+    bool isDismissible = true,
+    ZSheetFrameSpec? sheetFrame,
+  }) => (delegate as ZImplicitDismissControl).presentWithDismissControl<R>(
+    context,
+    builder: builder,
+    mode: mode,
+    maxWidth: maxWidth,
+    maxHeight: maxHeight,
+    useSafeArea: useSafeArea,
+    barrierDismissible: barrierDismissible,
+    allowImplicitDismiss: false,
+    isDismissible: isDismissible,
+    sheetFrame: sheetFrame,
+  );
+}
+
 /// Formulaire d'édition **dérivé** : possède son `ZFormController` (cycle
 /// create/dispose — AD-2), rend un `DynamicEdition` sur les specs dérivées et
 /// un pied enregistrer/annuler. L'échec de persistance est affiché **dans**
 /// la surface (`Semantics` liveRegion), jamais levé (AD-10).
+///
+/// « Enregistrer » n'écrit que si les champs que l'usager voit et peut
+/// corriger sont valides ; fermer avec une saisie non enregistrée demande
+/// confirmation.
 ///
 /// En mode lecture ([readOnly]), c'est **le même formulaire, les mêmes
 /// champs** : seul le rendu change (`DynamicEdition.readOnly`, qui force
@@ -4883,6 +4988,9 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
   final ValueNotifier<String?> _error = ValueNotifier<String?>(null);
   final ValueNotifier<bool> _busy = ValueNotifier<bool>(false);
 
+  /// La question d'abandon est affichée.
+  bool _asking = false;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -4891,10 +4999,73 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
     super.dispose();
   }
 
+  /// Le champ peut-il refuser l'enregistrement ? Seulement si l'usager peut le
+  /// corriger : refuser pour un autre rendrait la fiche impossible à
+  /// enregistrer. La visibilité (condition, dérivation) se lit à part.
+  bool _canBeCorrected(ZFieldSpec field) {
+    if (field.readOnly) return false;
+    if (field.derivedFrom?.readOnly != null &&
+        _controller.valueOf(ZDerivationChannels.readOnlyKey(field.name)) ==
+            true) {
+      return false;
+    }
+    // Mêmes ports que ceux que lisent les champs montés : sans eux, le champ
+    // n'est qu'un repli inerte (ou, pour un fichier, des boutons grisés).
+    final scope = ZcrudScope.maybeOf(context);
+    bool served() {
+      final registry = scope?.widgetRegistry;
+      final kind = field.widgetKind;
+      return (kind != null && registry?.tryBuilderFor(kind) != null) ||
+          registry?.tryBuilderFor(field.type.name) != null;
+    }
+
+    // Une sous-liste vide à laquelle aucune ligne ne peut être ajoutée. Seul le
+    // rendu compact soumet l'ajout aux droits, avec la résolution reprise ici.
+    bool canFill() {
+      final value = _controller.valueOf(field.name);
+      if (value is Iterable && value.isNotEmpty) return true;
+      final config = field.config;
+      if (config is ZSubListConfig &&
+          config.displayMode != ZSubListDisplayMode.compact) {
+        return true;
+      }
+      final ZAcl acl =
+          scope?.subListSeamRegistry?.resolve(field)?.acl ??
+          scope?.acl ??
+          const ZDenyAllAcl();
+      return acl.can(
+        ZCrudAction.create,
+        collectionId: config is ZSubListConfig ? config.aclCollectionId : null,
+      );
+    }
+
+    return switch (familyOf(field.type)) {
+      EditionFamily.hidden || EditionFamily.unsupported => false,
+      EditionFamily.registryOrFallback || EditionFamily.freeWidget => served(),
+      EditionFamily.file => scope?.filePicker != null,
+      EditionFamily.subList => canFill(),
+      _ => true,
+    };
+  }
+
+  /// Les erreurs qui retiennent l'enregistrement, par nom de champ.
+  Map<String, String> _blockingErrors() {
+    final visible = _controller.visibleFields.value.toSet();
+    return zValidateFormFields(
+      fields: <ZFieldSpec>[
+        for (final field in widget.fields)
+          if (visible.contains(field.name) && _canBeCorrected(field)) field,
+      ],
+      controller: _controller,
+    );
+  }
+
   Future<void> _submit() async {
     if (_busy.value) return;
     _error.value = null;
-    if (!_controller.commitPendingInputs()) {
+    // Les saisies affichées sont d'abord écrites, puis jugées.
+    final written = _controller.commitPendingInputs();
+    if (!written || _blockingErrors().isNotEmpty) {
       _controller.revealErrors();
       return;
     }
@@ -4915,14 +5086,52 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
     if (!mounted) return;
     _busy.value = false;
     if (failure == null) {
-      Navigator.of(context).pop();
+      _closeSaved();
     } else {
       _error.value = failure.message;
     }
   }
 
+  /// Ferme la surface après un enregistrement réussi, sans rien demander.
+  void _closeSaved() {
+    // La question posée pendant l'envoi n'a plus d'objet. Elle est sur le
+    // navigateur racine (`showDialog`).
+    if (_asking) Navigator.of(context, rootNavigator: true).pop(false);
+    // Une surface déjà refermée pendant l'envoi est encore montée le temps de
+    // sa transition : un second `pop` emporterait l'écran.
+    final route = ModalRoute.of(context);
+    if (route == null || route.isActive) Navigator.of(context).pop();
+  }
+
+  /// La question posée avant d'abandonner une saisie.
+  Future<bool> _confirmDiscard() async {
+    _asking = true;
+    final discard = await showZConfirmDialog(
+      context,
+      message: label(context, 'discardChanges'),
+      confirmLabel: label(context, 'discard'),
+      cancelLabel: label(context, 'keepEditing'),
+      tone: ZConfirmTone.destructive,
+    );
+    _asking = false;
+    return discard;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final form = ZDiscardGuard(
+      controller: _controller,
+      // En consultation, rien n'a été saisi : aucune question.
+      onConfirmDiscard: widget.readOnly ? null : _confirmDiscard,
+      child: _buildForm(context),
+    );
+    // Une page nue n'a pas de `Material`, sans lequel les champs ne se montent
+    // pas ; une feuille et un dialogue en apportent un.
+    if (context.findAncestorWidgetOfExactType<Material>() != null) return form;
+    return Scaffold(body: SafeArea(child: form));
+  }
+
+  Widget _buildForm(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsetsDirectional.all(16),
@@ -5003,7 +5212,8 @@ class _ZCrudEditionFormState extends State<_ZCrudEditionForm> {
                   key: widget.readOnly
                       ? const ValueKey('zCrudFormClose')
                       : const ValueKey('zCrudFormCancel'),
-                  onPressed: () => Navigator.of(context).pop(),
+                  // `maybePop` : `pop` fermerait sans consulter le garde.
+                  onPressed: () => Navigator.of(context).maybePop(),
                   child: Text(
                     label(context, widget.readOnly ? 'close' : 'cancel'),
                   ),

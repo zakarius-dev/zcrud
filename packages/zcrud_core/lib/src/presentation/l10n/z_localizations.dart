@@ -82,6 +82,11 @@ const _enLabels = <String, String>{
   'dateRangeTooShort': 'The period must cover at least',
   'daysInclusive': 'days (both bounds included)',
   'close': 'Close',
+  // Question posée avant d'abandonner une saisie non enregistrée, et ses deux
+  // réponses.
+  'discardChanges': 'Discard your unsaved changes?',
+  'discard': 'Discard',
+  'keepEditing': 'Keep editing',
   'back': 'Back',
   'reset': 'Reset',
   // Croix d'effacement (date non requise).
@@ -272,6 +277,10 @@ const _frLabels = <String, String>{
   'dateRangeTooShort': 'La période doit couvrir au moins',
   'daysInclusive': 'jours (bornes incluses)',
   'close': 'Fermer',
+  // Cf. commentaires de la table `en`.
+  'discardChanges': 'Abandonner les modifications non enregistrées ?',
+  'discard': 'Abandonner',
+  'keepEditing': 'Continuer l\'édition',
   'back': 'Retour',
   'reset': 'Réinitialiser',
   // Croix d'effacement (date non requise).

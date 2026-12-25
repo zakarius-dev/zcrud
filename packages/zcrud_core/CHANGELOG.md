@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_core` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.1.0
+
+### Ajouté
+
+- Libellés `discardChanges`, `discard` et `keepEditing` (français, anglais) : la question posée avant d'abandonner une saisie.
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture
