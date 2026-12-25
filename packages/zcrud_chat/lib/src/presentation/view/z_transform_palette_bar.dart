@@ -13,6 +13,7 @@ import 'package:flutter/widgets.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart';
 
@@ -327,18 +328,12 @@ class _ZPaletteEntryState extends State<_ZPaletteEntry> {
   Widget build(BuildContext context) {
     final ZTransformPaletteEntry entry = widget.entry;
     final bool tappable = widget.tappable;
-    return FocusableActionDetector(
-      enabled: tappable,
-      onShowFocusHighlight: (bool on) => _set(focused: on),
-      onShowHoverHighlight: (bool on) => _set(hovered: on),
-      actions: <Type, Action<Intent>>{
-        ActivateIntent: CallbackAction<ActivateIntent>(
-          onInvoke: (ActivateIntent intent) {
-            widget.onActivate();
-            return null;
-          },
-        ),
-      },
+    return ZChatFocusTarget(
+      onActivate: tappable ? widget.onActivate : null,
+      // L'entrée peint son propre anneau, ou laisse un rendu à états le faire.
+      paintFocusRing: false,
+      onFocusHighlight: (bool on) => _set(focused: on),
+      onHoverHighlight: (bool on) => _set(hovered: on),
       child: Semantics(
         button: true,
         enabled: tappable,

@@ -385,7 +385,14 @@ void main() {
         expect(node, findsOneWidget);
         expect(
           tester.getSemantics(node),
-          matchesSemantics(label: 'S', isButton: true, hasTapAction: true),
+          matchesSemantics(
+            label: 'S',
+            isButton: true,
+            hasTapAction: true,
+            // Le geste est aussi atteint au clavier.
+            isFocusable: true,
+            hasFocusAction: true,
+          ),
           reason: '🔴 le geste n\'est pas un BOUTON annoncé : il est muet '
               'pour un lecteur d\'écran (AD-13)',
         );

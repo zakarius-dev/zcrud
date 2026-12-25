@@ -11,12 +11,17 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 
 ### Corrigé
 
-- `ZChatArtifactBar` au clavier : chaque artefact actionnable et chaque entrée de menu s'atteignent par Tab, s'activent par Entrée ou Espace et portent un anneau à la couleur de focus du thème. Ouvert au clavier, le menu prend le focus ; Échap le ferme et rend le focus au glyphe. Au toucher et à la souris, le rendu ne change pas.
+- Clavier : toutes les commandes du chat s'atteignent par Tab, s'activent par Entrée ou Espace (web compris) et portent, au clavier seulement, un anneau à la couleur de focus du thème — envoi, artefacts, palette de transformation, sources, étapes de travail, capture, diffusion, sélecteur de modèle, rangée du composeur (dont « Ajouter » et le réglage de longueur), candidats de saisie, citations, feuille de réglages, export, pièces jointes, « Afficher plus », tuiles et liste de conversations. Une commande désactivée n'est pas focalisable. L'appui long d'une conversation s'obtient par Maj+Entrée, la touche de menu ou Maj+F10.
+- Menus au clavier : ouvert au clavier, un menu porte le focus sur sa première entrée ; Échap le ferme et rend le focus au déclencheur. Sur la feuille de réglages, Échap appelle `onClose`.
+- Au toucher et à la souris, le rendu et les gestes ne changent pas ; la souris montre le curseur de clic.
 
 ### Adaptation
 
-- Une application qui doublait les artefacts de boutons pour le clavier peut les retirer.
-- Un menu ouvert à la souris prend le focus (sans rien cercler) : Échap le ferme. Au toucher, le focus n'est pas déplacé.
+- Une application qui doublait des commandes du chat pour le clavier (bouton superposé, `Focus` ou `Shortcuts` autour) peut retirer ces doublons : ils ajouteraient un second arrêt de tabulation.
+- Les widgets fournis par l'application (`menuBuilder`, `triggerBuilder`, `actionsMenuBuilder`, `headerBuilder`, `groupHeaderBuilder`, `sourceItemBuilder`…) portent leur propre cible clavier.
+- Un menu ouvert à la souris prend le focus sans rien cercler : Échap le ferme. Au toucher, les menus d'artefacts, de longueur de réponse et `actionsMenuBuilder` ne déplacent pas le focus.
+- Une feuille de réglages avec `onClose` consomme désormais Échap.
+- La sémantique des commandes du chat annonce le focus : un test qui compare un de ces nœuds par `matchesSemantics` ajoute `isFocusable: true` et `hasFocusAction: true`.
 - Une application qui montait son propre `ZNotebookSourcesPanel` dans `headerBuilder` pour obtenir la confirmation peut passer à `sourcesPort` et `confirmRemoveSource` ; garder les deux afficherait deux panneaux.
 
 ## 4.0.0 — 2026-12-24

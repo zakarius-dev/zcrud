@@ -321,6 +321,9 @@ void main() {
           isButton: true,
           hasSelectedState: true,
           hasTapAction: true,
+          // La tuile est atteinte au clavier.
+          isFocusable: true,
+          hasFocusAction: true,
           label: fb(kZChatLabelCapabilityWebSearch),
         ),
         reason: '🔴 un `webSearch: true` préchargé n\'est pas montré '

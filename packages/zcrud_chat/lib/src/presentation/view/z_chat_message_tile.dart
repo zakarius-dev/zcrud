@@ -29,6 +29,7 @@ import '../render/z_chat_accessible_text_scope.dart';
 import '../render/z_chat_render_request.dart';
 import '../render/z_chat_seam_failure.dart';
 import 'z_chat_block_view.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_tile_shell.dart';
 
@@ -917,13 +918,16 @@ class _ZToggleButton extends StatelessWidget {
               ),
             ),
           );
-    final Widget interactive = Semantics(
-      button: true,
-      onTap: onToggle,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    final Widget interactive = ZChatFocusTarget(
+      onActivate: onToggle,
+      child: Semantics(
+        button: true,
         onTap: onToggle,
-        child: target,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onToggle,
+          child: target,
+        ),
       ),
     );
     // L'alignement est posé AU-DESSUS du geste, jamais au-dessous : la zone

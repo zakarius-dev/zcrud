@@ -72,6 +72,7 @@ import 'z_chat_composer_chrome.dart';
 import 'z_chat_composer_keys.dart';
 import 'z_chat_composer_model_selector.dart';
 import 'z_chat_composer_slots.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart';
 import 'z_chat_notebook_skin.dart';
@@ -928,26 +929,31 @@ class _ZNotebookExportButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String label = zChatLabel(context, kZChatLabelExportPdf);
-    return Semantics(
-      button: true,
-      label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          final String markdown = messages.value
-              .map((ZChatMessage message) => message.content)
-              .where((String text) => text.isNotEmpty)
-              .join('\n\n');
-          unawaited(port.exportPdf(markdown: markdown));
-        },
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(label, textAlign: TextAlign.start),
+    void export() {
+      final String markdown = messages.value
+          .map((ZChatMessage message) => message.content)
+          .where((String text) => text.isNotEmpty)
+          .join('\n\n');
+      unawaited(port.exportPdf(markdown: markdown));
+    }
+
+    return ZChatFocusTarget(
+      onActivate: export,
+      child: Semantics(
+        button: true,
+        label: label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: export,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(label, textAlign: TextAlign.start),
+            ),
           ),
         ),
       ),

@@ -27,6 +27,7 @@ import 'package:zcrud_core/zcrud_core.dart';
 
 import '../render/z_chat_render_request.dart';
 import '../render/z_chat_renderer_scope.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 
 /// Rend un bloc : seam de l'hôte d'abord, rendu neutre ensuite.
@@ -369,12 +370,15 @@ class _ZCitedText extends StatelessWidget {
           WidgetSpan(
             alignment: PlaceholderAlignment.baseline,
             baseline: TextBaseline.alphabetic,
-            child: Semantics(
-              button: true,
-              label: label,
-              child: GestureDetector(
-                onTap: () => onCitation(cited),
-                child: Text(label, textAlign: TextAlign.start),
+            child: ZChatFocusTarget(
+              onActivate: () => onCitation(cited),
+              child: Semantics(
+                button: true,
+                label: label,
+                child: GestureDetector(
+                  onTap: () => onCitation(cited),
+                  child: Text(label, textAlign: TextAlign.start),
+                ),
               ),
             ),
           ),

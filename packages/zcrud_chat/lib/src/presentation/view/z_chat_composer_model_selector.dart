@@ -36,6 +36,7 @@ import 'package:flutter/widgets.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import 'z_chat_composer.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_menu_chrome.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
@@ -305,33 +306,46 @@ class _ZChatComposerModelSelectorState
 
   final LayerLink _link = LayerLink();
 
-  /// Nœud de focus du menu, qu'il soit celui du socle ou celui de l'hôte.
-  final FocusNode _menuFocus = FocusNode();
+  /// Le parcours clavier du menu, qu'il soit celui du socle ou celui de
+  /// l'hôte.
+  final ZChatMenuFocus _menu = ZChatMenuFocus();
+
+  /// Le déclencheur par défaut.
+  final FocusNode _triggerFocus = FocusNode();
+
+  /// Observe un déclencheur d'hôte : jamais focalisable lui-même.
+  final FocusNode _hostTriggerFocus = FocusNode();
 
   @override
   void dispose() {
-    _menuFocus.dispose();
+    _menu.dispose();
+    _triggerFocus.dispose();
+    _hostTriggerFocus.dispose();
     _open.dispose();
     super.dispose();
   }
 
   void _toggle() {
-    final bool opening = !_open.value;
-    _portal.toggle();
-    _open.value = opening;
-    // `autofocus` ne prend pas le focus à un champ déjà focalisé — or le
-    // sélecteur vit dans une zone de saisie. La demande est donc explicite,
-    // une fois le menu monté : c'est elle qui donne Échap au menu et rend le
-    // focus au champ à la fermeture.
-    if (opening) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _open.value) _menuFocus.requestFocus();
-      });
+    if (_open.value) {
+      _close();
+      return;
     }
+    _portal.show();
+    _open.value = true;
+    // `autofocus` ne prend pas le focus à un champ déjà focalisé — or le
+    // sélecteur vit dans une zone de saisie. La demande est donc explicite, au
+    // doigt compris : c'est elle qui donne Échap au menu et rend le focus au
+    // champ à la fermeture.
+    _menu.open(
+      widget.triggerBuilder != null ? _hostTriggerFocus : _triggerFocus,
+      stillOpen: () => mounted && _open.value,
+      takeOnTouch: true,
+    );
   }
 
   void _close() {
     if (_open.value) {
+      _menu.close();
       _portal.hide();
       _open.value = false;
     }
@@ -442,43 +456,55 @@ class _ZChatComposerModelSelectorState
     final ZChatModelTriggerBuilder? override = widget.triggerBuilder;
     if (override != null) {
       // Règle des trois cas : rendre `null` ⇒ affordance absente (AD-4) —
-      // un `SizedBox.shrink` serait une cible fantôme.
-      return override(context, active, open, _toggle) ??
-          const SizedBox.shrink();
+      // un `SizedBox.shrink` serait une cible fantôme. Le nœud posé autour
+      // n'est pas focalisable : il dit seulement si le focus est dans le
+      // déclencheur d'hôte, qui porte sa propre cible.
+      return Focus(
+        focusNode: _hostTriggerFocus,
+        canRequestFocus: false,
+        skipTraversal: true,
+        includeSemantics: false,
+        child:
+            override(context, active, open, _toggle) ?? const SizedBox.shrink(),
+      );
     }
     final String resolved = active == null
         ? zChatLabel(context, kZChatLabelModelSelector)
         : _optionLabel(context, active);
     final Widget? icon = active?.icon;
-    return Semantics(
-      button: true,
-      expanded: open,
-      label: zChatLabel(context, kZChatLabelModelSelector),
-      value: active == null ? null : _optionLabel(context, active),
-      excludeSemantics: true,
-      onTap: _toggle,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      focusNode: _triggerFocus,
+      onActivate: _toggle,
+      child: Semantics(
+        button: true,
+        expanded: open,
+        label: zChatLabel(context, kZChatLabelModelSelector),
+        value: active == null ? null : _optionLabel(context, active),
+        excludeSemantics: true,
         onTap: _toggle,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // Invariant AD-13 : alignement directionnel.
-            alignment: AlignmentDirectional.center,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                if (icon != null) ...<Widget>[
-                  ExcludeSemantics(child: icon),
-                  const SizedBox(width: kZChatSettingsReferenceMarkGap),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _toggle,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // Invariant AD-13 : alignement directionnel.
+              alignment: AlignmentDirectional.center,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (icon != null) ...<Widget>[
+                    ExcludeSemantics(child: icon),
+                    const SizedBox(width: kZChatSettingsReferenceMarkGap),
+                  ],
+                  Text(resolved, textAlign: TextAlign.start),
                 ],
-                Text(resolved, textAlign: TextAlign.start),
-              ],
+              ),
             ),
           ),
         ),
@@ -488,10 +514,10 @@ class _ZChatComposerModelSelectorState
 
   Widget _overlay(BuildContext context) {
     final ZChatModelMenuBuilder? override = widget.menuBuilder;
-    // Le MÊME nœud de focus entoure le menu du socle et celui de l'hôte : un
+    // La MÊME portée de focus entoure le menu du socle et celui de l'hôte : un
     // menu d'hôte reçoit donc le focus à l'ouverture, sans avoir à le prendre.
-    final Widget menu = Focus(
-      focusNode: _menuFocus,
+    final Widget menu = FocusScope(
+      node: _menu.scope,
       child: override != null
           ? override(context, widget.options, widget.activeId, _select, _close)
           : _defaultMenu(context),
@@ -584,100 +610,103 @@ class _ZChatComposerModelSelectorState
     // secondaire, puis l'état verrouillé. Tous absents ⇒ nœud inchangé.
     final List<String> spoken = <String>[?described, ?caption, ?lockedLabel];
     final VoidCallback? activate = inert ? null : () => _select(option.id);
-    return Semantics(
-      button: true,
-      selected: selected,
-      // Seule une option verrouillée renseigne `enabled` : les autres gardent
-      // exactement le nœud d'avant.
-      enabled: locked ? !inert : null,
-      label: resolved,
-      value: spoken.isEmpty ? null : spoken.join('\n'),
-      excludeSemantics: true,
-      onTap: activate,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: activate,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        // Seule une option verrouillée renseigne `enabled` : les autres gardent
+        // exactement le nœud d'avant.
+        enabled: locked ? !inert : null,
+        label: resolved,
+        value: spoken.isEmpty ? null : spoken.join('\n'),
+        excludeSemantics: true,
         onTap: activate,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            heightFactor: 1,
-            child: Row(
-              children: <Widget>[
-                if (icon != null) ...<Widget>[
-                  ExcludeSemantics(child: icon),
-                  SizedBox(width: gap),
-                ],
-                Expanded(
-                  child: described == null && caption == null
-                      ? Text(
-                          resolved,
-                          style: selected ? styles.chosen : styles.plain,
-                          textAlign: TextAlign.start,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        )
-                      : Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              resolved,
-                              style: selected ? styles.chosen : styles.plain,
-                              textAlign: TextAlign.start,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            if (described != null)
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: activate,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              heightFactor: 1,
+              child: Row(
+                children: <Widget>[
+                  if (icon != null) ...<Widget>[
+                    ExcludeSemantics(child: icon),
+                    SizedBox(width: gap),
+                  ],
+                  Expanded(
+                    child: described == null && caption == null
+                        ? Text(
+                            resolved,
+                            style: selected ? styles.chosen : styles.plain,
+                            textAlign: TextAlign.start,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        : Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
                               Text(
-                                described,
-                                style: styles.plain,
+                                resolved,
+                                style: selected ? styles.chosen : styles.plain,
                                 textAlign: TextAlign.start,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                            // Sa propre ligne et son propre style : elle ne
-                            // partage ni la troncature ni l'emphase de la
-                            // description.
-                            if (caption != null)
-                              Text(
-                                caption,
-                                style: styles.caption,
-                                textAlign: TextAlign.start,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                          ],
-                        ),
-                ),
-                if (locked) ...<Widget>[
-                  SizedBox(width: gap),
-                  // Décorative : l'état est annoncé par la valeur du nœud.
-                  ExcludeSemantics(
-                    child:
-                        widget.lockedMark ??
-                        Text(
-                          lockedLabel!,
-                          style: styles.caption,
-                          textAlign: TextAlign.start,
-                        ),
+                              if (described != null)
+                                Text(
+                                  described,
+                                  style: styles.plain,
+                                  textAlign: TextAlign.start,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              // Sa propre ligne et son propre style : elle ne
+                              // partage ni la troncature ni l'emphase de la
+                              // description.
+                              if (caption != null)
+                                Text(
+                                  caption,
+                                  style: styles.caption,
+                                  textAlign: TextAlign.start,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                            ],
+                          ),
                   ),
+                  if (locked) ...<Widget>[
+                    SizedBox(width: gap),
+                    // Décorative : l'état est annoncé par la valeur du nœud.
+                    ExcludeSemantics(
+                      child:
+                          widget.lockedMark ??
+                          Text(
+                            lockedLabel!,
+                            style: styles.caption,
+                            textAlign: TextAlign.start,
+                          ),
+                    ),
+                  ],
+                  if (badge != null) ...<Widget>[
+                    SizedBox(width: gap),
+                    // Décoratif : la description est déjà annoncée par la
+                    // valeur sémantique, l'état par `selected`.
+                    ExcludeSemantics(child: badge),
+                  ],
+                  if (selected && mark != null) ...<Widget>[
+                    SizedBox(width: gap),
+                    // Décorative : l'état est déjà annoncé par `selected`.
+                    ExcludeSemantics(child: mark),
+                  ],
                 ],
-                if (badge != null) ...<Widget>[
-                  SizedBox(width: gap),
-                  // Décoratif : la description est déjà annoncée par la
-                  // valeur sémantique, l'état par `selected`.
-                  ExcludeSemantics(child: badge),
-                ],
-                if (selected && mark != null) ...<Widget>[
-                  SizedBox(width: gap),
-                  // Décorative : l'état est déjà annoncé par `selected`.
-                  ExcludeSemantics(child: mark),
-                ],
-              ],
+              ),
             ),
           ),
         ),

@@ -33,6 +33,7 @@ import 'package:zcrud_core/zcrud_core.dart';
 import '../attachment/z_chat_attachment_controller.dart';
 import '../attachment/z_pending_attachment.dart';
 import 'z_chat_composer_reference.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
 
@@ -248,28 +249,31 @@ class _ZChipAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String label = zChatLabel(context, labelKey);
-    return Semantics(
-      // `container` explicite : sans lui, l'annotation FUSIONNE dans le nœud
-      // du parent au lieu d'être un nœud de bouton à elle. Deux affordances
-      // voisines sur la même vignette deviendraient alors un seul nœud
-      // ambigu pour un lecteur d'écran.
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      // Nœud propre : sans lui, l'annotation FUSIONNE dans le nœud du parent au
+      // lieu d'être un nœud de bouton à elle. Deux affordances voisines sur la
+      // même vignette deviendraient alors un seul nœud ambigu pour un lecteur
+      // d'écran.
       container: true,
-      button: true,
-      label: label,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Semantics(
+        button: true,
+        label: label,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: ZChatComposerReference.attachmentRemoveTargetSize,
-            minWidth: ZChatComposerReference.attachmentRemoveTargetSize,
-          ),
-          child: Align(
-            // Invariant AD-13 : alignement directionnel.
-            alignment: AlignmentDirectional.center,
-            child: Text(label, textAlign: TextAlign.start),
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: ZChatComposerReference.attachmentRemoveTargetSize,
+              minWidth: ZChatComposerReference.attachmentRemoveTargetSize,
+            ),
+            child: Align(
+              // Invariant AD-13 : alignement directionnel.
+              alignment: AlignmentDirectional.center,
+              child: Text(label, textAlign: TextAlign.start),
+            ),
           ),
         ),
       ),
@@ -285,25 +289,28 @@ class _ZRemoveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      onTap: onRemove,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onRemove,
+      child: Semantics(
+        button: true,
         onTap: onRemove,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            // La valeur de référence, elle-même au plancher : une cible de
-            // retrait compacte est inexprimable des deux côtés.
-            minHeight: ZChatComposerReference.attachmentRemoveTargetSize,
-            minWidth: ZChatComposerReference.attachmentRemoveTargetSize,
-          ),
-          child: Align(
-            // Invariant AD-13 : alignement directionnel.
-            alignment: AlignmentDirectional.center,
-            child: Text(
-              zChatLabel(context, kZChatLabelRemoveAttachment),
-              textAlign: TextAlign.start,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onRemove,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              // La valeur de référence, elle-même au plancher : une cible de
+              // retrait compacte est inexprimable des deux côtés.
+              minHeight: ZChatComposerReference.attachmentRemoveTargetSize,
+              minWidth: ZChatComposerReference.attachmentRemoveTargetSize,
+            ),
+            child: Align(
+              // Invariant AD-13 : alignement directionnel.
+              alignment: AlignmentDirectional.center,
+              child: Text(
+                zChatLabel(context, kZChatLabelRemoveAttachment),
+                textAlign: TextAlign.start,
+              ),
             ),
           ),
         ),

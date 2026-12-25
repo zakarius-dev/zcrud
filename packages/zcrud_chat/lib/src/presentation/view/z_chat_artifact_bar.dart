@@ -176,6 +176,7 @@ import 'package:zcrud_core/zcrud_core.dart';
 
 import '../render/z_chat_seam_failure.dart';
 import 'z_chat_artifact_spec.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart'
     show ZChatMessageSlotBuilder, kZChatMinTapTarget;
@@ -787,7 +788,7 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
             _overlay(context, actions),
         child: CompositedTransformTarget(
           link: _link,
-          child: _ZChatFocusTarget(
+          child: ZChatFocusTarget(
             focusNode: _focus,
             onActivate: activate,
             child: ValueListenableBuilder<bool>(
@@ -1232,7 +1233,7 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
   }) {
     final Color? tint = _readableAccent(context, accent);
     final TextStyle base = DefaultTextStyle.of(context).style;
-    return _ZChatFocusTarget(
+    return ZChatFocusTarget(
       onActivate: onTap,
       child: Semantics(
         button: true,
@@ -1346,7 +1347,7 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
   }) {
     final Color? tint = _readableAccent(context, accent);
     final TextStyle base = DefaultTextStyle.of(context).style;
-    return _ZChatFocusTarget(
+    return ZChatFocusTarget(
       focusNode: focusNode,
       onActivate: onTap,
       child: Semantics(
@@ -1392,104 +1393,6 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
       ),
     );
   }
-}
-
-/// Cible clavier d'une commande de la barre : atteinte par Tab, activée par
-/// Entrée ou Espace, cerclée quand le clavier s'y pose. Au pointeur, elle ne
-/// prend pas le focus et ne peint rien.
-class _ZChatFocusTarget extends StatefulWidget {
-  const _ZChatFocusTarget({
-    required this.onActivate,
-    required this.child,
-    this.focusNode,
-  });
-
-  final VoidCallback onActivate;
-  final Widget child;
-  final FocusNode? focusNode;
-
-  @override
-  State<_ZChatFocusTarget> createState() => _ZChatFocusTargetState();
-}
-
-class _ZChatFocusTargetState extends State<_ZChatFocusTarget> {
-  final ValueNotifier<bool> _highlight = ValueNotifier<bool>(false);
-
-  /// Entrée et Espace ; sur le web, Entrée passe par `ButtonActivateIntent`.
-  late final Map<Type, Action<Intent>> _actions = <Type, Action<Intent>>{
-    ActivateIntent: CallbackAction<ActivateIntent>(
-      onInvoke: (ActivateIntent intent) {
-        widget.onActivate();
-        return null;
-      },
-    ),
-    ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
-      onInvoke: (ButtonActivateIntent intent) {
-        widget.onActivate();
-        return null;
-      },
-    ),
-  };
-
-  @override
-  void dispose() {
-    _highlight.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final ZcrudTheme theme = ZcrudTheme.of(context);
-    final _ZChatFocusRing ring = _ZChatFocusRing(
-      color: theme.focusColorOf(context),
-      width: theme.inputFocusedBorderWidth,
-      radius: theme.radiusS,
-    );
-    return FocusableActionDetector(
-      focusNode: widget.focusNode,
-      onShowFocusHighlight: (bool on) => _highlight.value = on,
-      actions: _actions,
-      child: ValueListenableBuilder<bool>(
-        valueListenable: _highlight,
-        // Toujours présent : poser l'anneau ne recrée pas le sous-arbre (une
-        // animation d'occupation continue).
-        builder: (BuildContext context, bool on, Widget? child) =>
-            CustomPaint(foregroundPainter: on ? ring : null, child: child),
-        child: widget.child,
-      ),
-    );
-  }
-}
-
-/// L'anneau de focus, peint au premier plan DANS la boîte de la cible : il ne
-/// déplace rien.
-class _ZChatFocusRing extends CustomPainter {
-  const _ZChatFocusRing({
-    required this.color,
-    required this.width,
-    required this.radius,
-  });
-
-  final Color color;
-  final double width;
-  final Radius radius;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, radius).deflate(width / 2),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width
-        ..color = color,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_ZChatFocusRing oldDelegate) =>
-      oldDelegate.color != color ||
-      oldDelegate.width != width ||
-      oldDelegate.radius != radius;
 }
 
 /// La place mesurée autour du glyphe, en dp, dans le repère de l'overlay.

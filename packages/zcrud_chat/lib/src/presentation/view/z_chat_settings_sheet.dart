@@ -159,6 +159,7 @@ import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../settings/z_chat_settings_controller.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
 import 'z_chat_settings_entry.dart';
@@ -497,6 +498,13 @@ class ZChatSettingsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final VoidCallback? close = onClose;
+    if (close == null) return _sheet(context);
+    // Échap depuis une commande de la feuille la referme, comme « Fermer ».
+    return ZChatEscapeScope(onEscape: close, child: _sheet(context));
+  }
+
+  Widget _sheet(BuildContext context) {
     final double gap = resolveGap(context);
     return Semantics(
       container: true,
@@ -1385,28 +1393,31 @@ class _ZChatSettingsAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String resolved = zChatLabel(context, labelKey);
-    return Semantics(
-      button: true,
-      label: resolved,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
+        label: resolved,
+        excludeSemantics: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: kZChatMinTapTarget,
-            minWidth: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // AD-13 : alignement DIRECTIONNEL.
-            alignment: AlignmentDirectional.center,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Padding(
-              // Le dégagement, directionnellement symétrique.
-              padding: EdgeInsetsDirectional.symmetric(horizontal: inset),
-              child: Text(resolved, textAlign: TextAlign.start),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: kZChatMinTapTarget,
+              minWidth: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // AD-13 : alignement DIRECTIONNEL.
+              alignment: AlignmentDirectional.center,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Padding(
+                // Le dégagement, directionnellement symétrique.
+                padding: EdgeInsetsDirectional.symmetric(horizontal: inset),
+                child: Text(resolved, textAlign: TextAlign.start),
+              ),
             ),
           ),
         ),
@@ -1687,50 +1698,53 @@ class _ZChatSettingsOption extends StatelessWidget {
         ),
       );
     }
-    return Semantics(
-      button: true,
-      // L'ÉTAT, dans l'arbre sémantique — jamais porté par la seule couleur,
-      // qui ferait annoncer à un lecteur d'écran des boutons indiscernables.
-      selected: selected,
-      // Le libellé est porté ICI, et les descendants sont exclus.
-      //
-      // Sans cela, le groupe parent étant en `explicitChildNodes`, le `Text`
-      // deviendrait un nœud SÉPARÉ — si bien que le nœud portant `selected`
-      // n'aurait aucun libellé et que le nœud portant le libellé n'aurait
-      // aucun état. Un lecteur d'écran annoncerait donc des boutons
-      // indiscernables **et** des textes muets. Regrouper les deux sur un
-      // seul nœud est la seule forme qui annonce « Concise, choisie ».
-      label: resolved,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
+        // L'ÉTAT, dans l'arbre sémantique — jamais porté par la seule couleur,
+        // qui ferait annoncer à un lecteur d'écran des boutons indiscernables.
+        selected: selected,
+        // Le libellé est porté ICI, et les descendants sont exclus.
+        //
+        // Sans cela, le groupe parent étant en `explicitChildNodes`, le `Text`
+        // deviendrait un nœud SÉPARÉ — si bien que le nœud portant `selected`
+        // n'aurait aucun libellé et que le nœud portant le libellé n'aurait
+        // aucun état. Un lecteur d'écran annoncerait donc des boutons
+        // indiscernables **et** des textes muets. Regrouper les deux sur un
+        // seul nœud est la seule forme qui annonce « Concise, choisie ».
+        label: resolved,
+        excludeSemantics: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: kZChatMinTapTarget,
-            minWidth: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // AD-13 : alignement DIRECTIONNEL.
-            alignment: AlignmentDirectional.center,
-            // Ici les facteurs ne sont PAS inertes : le parent est un `Wrap`,
-            // ses enfants reçoivent la contrainte de LARGEUR de la ligne.
-            // Sans `widthFactor`, `Align` l'occuperait entièrement et une
-            // garde « ≥ 48 dp » passerait pour la mauvaise raison — la boîte
-            // mesurerait la largeur de la ligne, pas celle du contenu.
-            widthFactor: 1,
-            heightFactor: 1,
-            child: _withMark(
-              Text(
-                resolved,
-                // Le style est posé EXPLICITEMENT sur les deux états : c'est
-                // ce qui rend la différence vérifiable sur le
-                // `RenderParagraph`, et non « présente quelque part dans
-                // l'arbre ».
-                style: selected ? styles.chosen : styles.plain,
-                // AD-13 : jamais `TextAlign.left`.
-                textAlign: TextAlign.start,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: kZChatMinTapTarget,
+              minWidth: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // AD-13 : alignement DIRECTIONNEL.
+              alignment: AlignmentDirectional.center,
+              // Ici les facteurs ne sont PAS inertes : le parent est un `Wrap`,
+              // ses enfants reçoivent la contrainte de LARGEUR de la ligne.
+              // Sans `widthFactor`, `Align` l'occuperait entièrement et une
+              // garde « ≥ 48 dp » passerait pour la mauvaise raison — la boîte
+              // mesurerait la largeur de la ligne, pas celle du contenu.
+              widthFactor: 1,
+              heightFactor: 1,
+              child: _withMark(
+                Text(
+                  resolved,
+                  // Le style est posé EXPLICITEMENT sur les deux états : c'est
+                  // ce qui rend la différence vérifiable sur le
+                  // `RenderParagraph`, et non « présente quelque part dans
+                  // l'arbre ».
+                  style: selected ? styles.chosen : styles.plain,
+                  // AD-13 : jamais `TextAlign.left`.
+                  textAlign: TextAlign.start,
+                ),
               ),
             ),
           ),
@@ -1839,32 +1853,35 @@ class _ZChatSettingsToggleTile extends StatelessWidget {
           emphasis?.decoration ?? kZChatSettingsReferenceSelectedDecoration,
     );
     void toggle() => onChanged(!value);
-    return Semantics(
-      // L'état par le drapeau `toggled` (lecteur d'écran) ET par le texte
-      // d'état stylé (vue) — deux canaux, aucun chromatique.
-      button: true,
-      toggled: value,
-      label: subtitle == null ? title : '$title\n$subtitle',
-      value: state,
-      excludeSemantics: true,
-      onTap: toggle,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: toggle,
+      child: Semantics(
+        // L'état par le drapeau `toggled` (lecteur d'écran) ET par le texte
+        // d'état stylé (vue) — deux canaux, aucun chromatique.
+        button: true,
+        toggled: value,
+        label: subtitle == null ? title : '$title\n$subtitle',
+        value: state,
+        excludeSemantics: true,
         onTap: toggle,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: kZChatMinTapTarget),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: _ZChatSettingsTileBody(title: title, subtitle: subtitle),
-              ),
-              SizedBox(width: gap),
-              Text(
-                state,
-                style: value ? styles.chosen : styles.plain,
-                textAlign: TextAlign.start,
-              ),
-            ],
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: toggle,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kZChatMinTapTarget),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: _ZChatSettingsTileBody(title: title, subtitle: subtitle),
+                ),
+                SizedBox(width: gap),
+                Text(
+                  state,
+                  style: value ? styles.chosen : styles.plain,
+                  textAlign: TextAlign.start,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1895,32 +1912,35 @@ class _ZChatSettingsNavigationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget? end = trailing;
-    return Semantics(
-      button: true,
-      label: subtitle == null ? title : '$title\n$subtitle',
-      value: value,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
+        label: subtitle == null ? title : '$title\n$subtitle',
+        value: value,
+        excludeSemantics: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: kZChatMinTapTarget),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: _ZChatSettingsTileBody(
-                  title: title,
-                  subtitle: subtitle,
-                  value: value,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kZChatMinTapTarget),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: _ZChatSettingsTileBody(
+                    title: title,
+                    subtitle: subtitle,
+                    value: value,
+                  ),
                 ),
-              ),
-              if (end != null) ...<Widget>[
-                SizedBox(width: gap),
-                // Décoratif (le chevron) : l'affordance est déjà annoncée.
-                ExcludeSemantics(child: end),
+                if (end != null) ...<Widget>[
+                  SizedBox(width: gap),
+                  // Décoratif (le chevron) : l'affordance est déjà annoncée.
+                  ExcludeSemantics(child: end),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -2015,29 +2035,32 @@ class _ZChatSettingsStepTarget extends StatelessWidget {
     final Widget face = glyph == null
         ? Text(resolved, textAlign: TextAlign.start)
         : glyph!;
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      label: resolved,
-      excludeSemantics: true,
-      onTap: enabled ? onTap : null,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: enabled ? onTap : null,
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        label: resolved,
+        excludeSemantics: true,
         onTap: enabled ? onTap : null,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: kZChatMinTapTarget,
-            minWidth: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // AD-13 : alignement DIRECTIONNEL. Facteurs posés : sous un `Row`
-            // parent la boîte épouse déjà son enfant, mais la défense vaut si
-            // cette cible est un jour posée sous des contraintes de largeur
-            // héritées d'un autre parent (`Wrap`, notamment).
-            alignment: AlignmentDirectional.center,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: face,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: enabled ? onTap : null,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: kZChatMinTapTarget,
+              minWidth: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // AD-13 : alignement DIRECTIONNEL. Facteurs posés : sous un `Row`
+              // parent la boîte épouse déjà son enfant, mais la défense vaut si
+              // cette cible est un jour posée sous des contraintes de largeur
+              // héritées d'un autre parent (`Wrap`, notamment).
+              alignment: AlignmentDirectional.center,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: face,
+            ),
           ),
         ),
       ),

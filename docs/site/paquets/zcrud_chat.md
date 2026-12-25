@@ -62,9 +62,10 @@ déclencheur d'outils et le bouton d'envoi. Quatre comportements à connaître :
   compact, le badge **remplace** le libellé dès que le compte est non nul.
 - **Les pièces jointes en attente** sont rendues en rangée, chaque cible de
   retrait à 48 dp ([AD-13](../concepts/invariants.md#ad-13)).
-- **Les menus prennent le focus** à l'ouverture (`+`, choix du modèle).
-  Échap les ferme et rend le focus au déclencheur, y compris quand
-  l'application fournit son propre menu.
+- **Les menus prennent le focus** à l'ouverture (`+`, choix du modèle,
+  longueur de réponse). Échap les ferme et rend le focus au déclencheur, y
+  compris quand l'application fournit son propre menu (voir
+  [Au clavier](#clavier)).
 
 Il s'appuie sur `ZChatComposer`, le cadre à créneaux. Descendez à ce niveau
 pour rappeler les messages envoyés avec la flèche haut (`history`), proposer
@@ -293,6 +294,33 @@ contrat complet sont décrits dans
 résolution de l'accent, replis fermants, comportement sous « Réduire les
 animations », coquille de tuile (`ZChatTileShell`) et actions par groupe de la
 liste de conversations.
+
+## Au clavier {#clavier}
+
+Toutes les commandes du chat se pilotent au clavier, sans rien déclarer :
+envoi, artefacts, transformations, sources, étapes de travail, capture,
+diffusion, rangée du composeur, candidats de saisie, citations, feuille de
+réglages, export, pièces jointes, tuiles et liste de conversations.
+
+| Touche | Effet |
+|---|---|
+| Tab, Maj+Tab | Parcourt les commandes dans l'ordre de lecture. Une commande désactivée est sautée. |
+| Entrée ou Espace | Active la commande, Web compris. |
+| Maj+Entrée, touche de menu ou Maj+F10 | L'équivalent de l'appui long d'une conversation. |
+| Échap | Ferme le menu ouvert et rend le focus au déclencheur ; sur la feuille de réglages, appelle `onClose`. |
+
+L'anneau de focus, à la couleur de focus du thème, n'apparaît qu'au clavier.
+Au toucher et à la souris, rien ne change, hormis le curseur de clic. Dans le
+champ de saisie, Entrée garde son rôle (voir
+[Le composer par défaut](#composer)). Les zones « toucher à côté » qui ferment
+un menu ne sont pas focalisables : Échap fait le même travail.
+
+Les widgets que vous fournissez (`menuBuilder`, `actionsMenuBuilder`,
+`triggerBuilder`, `headerBuilder`, `groupHeaderBuilder`, `sourceItemBuilder`…)
+portent leur propre cible clavier : un bouton Material ou un
+`FocusableActionDetector` suffit. N'enveloppez pas une commande du socle dans un
+`Focus` ou un bouton : elle est déjà atteignable, vous ajouteriez un second
+arrêt de tabulation.
 
 ## Types clés
 

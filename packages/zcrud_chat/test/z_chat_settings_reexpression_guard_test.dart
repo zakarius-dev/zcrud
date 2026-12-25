@@ -45,6 +45,11 @@ import 'support/z_chat_render_harness.dart';
 /// (Flexible + Padding autour des actions ; Flexible autour des trois
 /// repères), aucun libellé, style ni nœud sémantique ne bouge.
 ///
+/// Régénéré pour la cible clavier des commandes : les commandes de la feuille
+/// portent `ZChatFocusTarget` et la feuille son écoute d'Échap. Le diff a été
+/// vérifié : en retirant ces widgets-là (et la sémantique de focus qu'ils
+/// posent), l'arbre est, ligne pour ligne, celui d'avant.
+///
 /// ⚠️ Chemin RELATIF au dossier du package : c'est la convention du dépôt
 /// (`flutter test` DOIT être lancé depuis `packages/zcrud_chat`, jamais depuis
 /// la racine — cf. CLAUDE.md, mesuré le 2026-08-01).

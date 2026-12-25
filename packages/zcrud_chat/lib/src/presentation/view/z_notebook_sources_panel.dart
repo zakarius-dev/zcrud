@@ -13,6 +13,7 @@ import 'package:flutter/widgets.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_core/domain.dart';
 
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart';
 
@@ -444,20 +445,24 @@ class _ZSourceButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      child: GestureDetector(
-        onTap: () => unawaited(onTap()),
-        behavior: HitTestBehavior.opaque,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(label, textAlign: TextAlign.start),
+    void activate() => unawaited(onTap());
+    return ZChatFocusTarget(
+      onActivate: activate,
+      child: Semantics(
+        button: true,
+        label: label,
+        child: GestureDetector(
+          onTap: activate,
+          behavior: HitTestBehavior.opaque,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(label, textAlign: TextAlign.start),
+            ),
           ),
         ),
       ),
