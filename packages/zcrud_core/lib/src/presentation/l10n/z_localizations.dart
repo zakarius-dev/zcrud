@@ -87,6 +87,11 @@ const _enLabels = <String, String>{
   'discardChanges': 'Discard your unsaved changes?',
   'discard': 'Discard',
   'keepEditing': 'Keep editing',
+  // Refus d'enregistrer : ce qui retient l'envoi, désigné champ par champ.
+  // `{list}`, `{row}`, `{path}`, `{field}` et `{error}` sont remplacés.
+  'fixBeforeSaving': 'Please correct before saving:',
+  'errorInRow': '{list}, row {row}',
+  'errorInField': '{path}: {field} ({error})',
   'back': 'Back',
   'reset': 'Reset',
   // Croix d'effacement (date non requise).
@@ -281,6 +286,10 @@ const _frLabels = <String, String>{
   'discardChanges': 'Abandonner les modifications non enregistrées ?',
   'discard': 'Abandonner',
   'keepEditing': 'Continuer l\'édition',
+  // Cf. commentaires de la table `en`.
+  'fixBeforeSaving': 'À corriger avant d\'enregistrer :',
+  'errorInRow': '{list}, ligne {row}',
+  'errorInField': '{path} : {field} ({error})',
   'back': 'Retour',
   'reset': 'Réinitialiser',
   // Croix d'effacement (date non requise).

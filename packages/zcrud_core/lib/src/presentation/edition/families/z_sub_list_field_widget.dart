@@ -209,6 +209,7 @@ class ZSubListFieldWidget extends StatefulWidget {
     required this.field,
     required this.initialValue,
     required this.onChanged,
+    this.onNormalized,
     this.setPendingInput,
     this.itemFieldBuilder,
     this.acl,
@@ -229,6 +230,13 @@ class ZSubListFieldWidget extends StatefulWidget {
   /// Notifié avec la `List<Map<String, dynamic>>` agrégée à chaque mutation
   /// (structurelle OU valeur d'un sous-champ) — branché sur `setValue` parent.
   final ValueChanged<List<Map<String, dynamic>>> onChanged;
+
+  /// Notifié avec la liste agrégée quand le widget la republie **sans saisie** :
+  /// un sous-schéma dérivé ([ZSubListSeams.subSchemaResolver]) a changé la forme
+  /// des lignes. Appelé hors construction de l'arbre — à brancher sur
+  /// `ZFormController.normalizeValue`, pour qu'un formulaire intact le reste.
+  /// `null` (défaut) ⇒ [onChanged].
+  final ValueChanged<List<Map<String, dynamic>>>? onNormalized;
 
   /// Relaie au formulaire parent les saisies affichées et pas encore écrites des
   /// sous-champs (mode `inline`) : le fermer demande confirmation, l'enregistrer
@@ -543,8 +551,17 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
     // La donnée agrégée peut avoir changé de FORME (une clé passée de tranche à
     // résidu garde sa valeur, mais l'ordre d'émission suit le nouveau schéma) :
     // republier est la seule façon de ne pas laisser le parent sur une vue
-    // périmée. Hors voie de rebuild, comme toute agrégation.
-    _syncToParent();
+    // périmée.
+    //
+    // Deux précautions. HORS construction : `didChangeDependencies` passe ici
+    // pendant la trame, où écrire réveillerait des widgets en cours de
+    // construction (`markNeedsBuild called during build`), et laisserait une
+    // garde de fermeture sur son ancien état. Et comme une RÉÉCRITURE, pas une
+    // saisie : personne n'a rien tapé, un formulaire intact le reste.
+    zRunOutsideBuild(() {
+      if (!mounted) return;
+      (widget.onNormalized ?? widget.onChanged)(_aggregate());
+    });
   }
 
   /// Deux jeux de specs décrivent-ils le **même** sous-schéma ? (`ZFieldSpec`
@@ -835,23 +852,25 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
 
   /// Agrège l'état imbriqué en `List<Map>` et écrit la tranche parente. Appelé
   /// depuis un handler d'évènement (listener/bouton), JAMAIS pendant un `build`.
-  void _syncToParent() {
-    widget.onChanged(<Map<String, dynamic>>[
-      // Un item soft-deleted est EXCLU de l'agrégation parent (retiré des
-      // données) mais conservé localement pour restauration.
-      for (final item in _items)
-        if (!item.deleted)
-          <String, dynamic>{
-            // Le résidu hors schéma de la GRAINE DE CET ITEM (apparié par
-            // identité — il voyage avec l'item à travers réordonnancement,
-            // retrait et soft-delete) est réémis EN PREMIER : les tranches
-            // écrites ensuite priment TOUJOURS, donc un champ déclaré effacé
-            // reste effacé (`null`) et ne ressuscite pas.
-            ...item.unmapped,
-            for (final f in _itemFields) f.name: item.controller.valueOf(f.name),
-          },
-    ]);
-  }
+  void _syncToParent() => widget.onChanged(_aggregate());
+
+  /// La `List<Map>` que la tranche parente doit porter.
+  List<Map<String, dynamic>> _aggregate() => <Map<String, dynamic>>[
+        // Un item soft-deleted est EXCLU de l'agrégation parent (retiré des
+        // données) mais conservé localement pour restauration.
+        for (final item in _items)
+          if (!item.deleted)
+            <String, dynamic>{
+              // Le résidu hors schéma de la GRAINE DE CET ITEM (apparié par
+              // identité — il voyage avec l'item à travers réordonnancement,
+              // retrait et soft-delete) est réémis EN PREMIER : les tranches
+              // écrites ensuite priment TOUJOURS, donc un champ déclaré effacé
+              // reste effacé (`null`) et ne ressuscite pas.
+              ...item.unmapped,
+              for (final f in _itemFields)
+                f.name: item.controller.valueOf(f.name),
+            },
+      ];
 
   /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite »,
   /// et le message de celle qui ne peut pas l'être.

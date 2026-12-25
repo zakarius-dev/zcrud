@@ -122,20 +122,47 @@ survit, seul le titre change. Un formulaire applicatif lit
 Sans rien déclarer de plus, le formulaire dérivé du registre protège la donnée et
 la saisie.
 
-**Il n'enregistre qu'une saisie valide.** Tant qu'un champ que l'usager voit et
-peut corriger enfreint ses validateurs, « Enregistrer » affiche les messages sous
-les champs et n'écrit rien. Une saisie illisible, comme « 1.2.3 » dans un nombre,
-l'arrête aussi. `beforeSubmit` n'est appelé qu'après cette vérification.
+**Il n'enregistre qu'une saisie valide.** Tant qu'une valeur que l'usager peut
+corriger est invalide, « Enregistrer » n'écrit rien : les champs fautifs
+affichent leur erreur, le premier est amené à l'écran, et un message près des
+boutons nomme ce qui retient l'envoi (cinq entrées au plus, le reste est
+compté). `beforeSubmit` n'est appelé qu'après cette vérification.
 
-Ne retiennent jamais l'enregistrement, faute de pouvoir être corrigés :
+Sont vérifiés :
+
+- les validateurs des champs visibles, comparaisons entre champs comprises ;
+- toute saisie illisible, comme « 1.2.3 » dans un nombre ;
+- les sous-champs de chaque ligne d'une sous-liste et d'un `dynamicItem`, à toute
+  profondeur : leurs validateurs, leurs conditions évaluées sur la ligne, et le
+  sous-schéma résolu (`subSchemaResolver`, `itemFieldsResolver`). Les sous-champs
+  en lecture seule, `hidden` ou non rendus sont écartés.
+
+Une ligne se désigne par son champ, son rang parmi les lignes conservées, le
+sous-champ et son erreur (« Lignes, ligne 2 : Libellé (obligatoire) ») : en
+dehors de ce message, la ligne n'affiche pas son erreur d'elle-même. La boîte
+d'édition d'une ligne accepte une valeur invalide ; c'est l'enregistrement de la
+fiche qui la refuse.
+
+Ne retiennent pas l'enregistrement, faute de pouvoir être corrigés :
 
 - un champ masqué (condition, dérivation ou type `hidden`) ;
-- un champ en lecture seule, déclaré ou dérivé ;
+- un champ en lecture seule, déclaré ou dérivé. La lecture seule dérivée ne
+  s'applique pas aux sous-listes ni au `dynamicItem`, qui restent modifiables et
+  vérifiés ;
 - un type servi par le `ZWidgetRegistry` sans builder enregistré (géographie,
   téléphone, markdown…), ou un type non rendu (`stepper`) ;
 - un champ fichier sans `ZcrudScope.filePicker` ;
-- une sous-liste compacte vide à laquelle aucune ligne ne peut être ajoutée : ses
-  droits viennent du `ZcrudScope`, pas de l'`acl` de l'écran.
+- une sous-liste compacte vide à laquelle aucune ligne ne peut être ajoutée ;
+- en mode compact, une ligne inchangée qu'aucun droit ne permet de modifier ni de
+  supprimer.
+
+Les droits sur les lignes viennent du `ZcrudScope` (ou des seams du champ), pas
+de l'`acl` de l'écran. Et ce que l'usager a lui-même changé depuis l'ouverture
+reste exigé : une ligne retirée sans droit d'en ajouter, ou un fichier retiré
+sans sélecteur, retient l'enregistrement.
+
+Un formulaire que vous dessinez vous-même juge les champs avec
+`zValidateFormFields`, et les sous-champs avec `zValidateSubFields`.
 
 **Il ne perd pas une saisie sans le demander.** « Annuler », le retour, un appui
 sur le voile, la touche Échap ou le glissement d'une feuille demandent

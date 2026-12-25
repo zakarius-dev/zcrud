@@ -615,7 +615,8 @@ sert quand vous dessinez le formulaire vous-même.
 
 `editionBuilder` remplace le formulaire dérivé de `ZCrudScreen` par le vôtre.
 `ZEditionSubmitController` valide tous les champs visibles, montre les erreurs et n'appelle
-`onSubmit` que si tout est valide ; `ZDiscardChangesGuard` demande confirmation avant de
+`onSubmit` que si tout est valide — les sous-champs des sous-listes n'en font pas partie,
+`zValidateSubFields` les juge ; `ZDiscardChangesGuard` demande confirmation avant de
 fermer un formulaire modifié. `Contact` et `contactFields` viennent de la recette
 [Afficher une liste avec recherche, tri et pagination](#liste-recherche-tri) :
 

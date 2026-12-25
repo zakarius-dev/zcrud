@@ -8,6 +8,13 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 ### Ajouté
 
 - Libellés `discardChanges`, `discard` et `keepEditing` (français, anglais) : la question posée avant d'abandonner une saisie.
+- `zValidateSubFields` : validation des sous-champs des sous-listes et des items dynamiques, que `zValidateFormFields` ne juge pas. Elle rend des `ZSubFieldError` désignant champ, ligne et sous-champ. `zIsSameValue` compare deux valeurs de champ en profondeur. `zValidateFormFields` est inchangée.
+- Libellés `fixBeforeSaving`, `errorInRow` et `errorInField` (français, anglais) : ce qui retient un enregistrement.
+- `ZSubListFieldWidget.onNormalized` : la liste republiée sans saisie, à brancher sur `ZFormController.normalizeValue`.
+
+### Corrigé
+
+- Une sous-liste à sous-schéma dérivé (`subSchemaResolver`) n'écrit plus sa valeur pendant la construction de l'arbre (`markNeedsBuild called during build`), et cette republication ne marque plus le formulaire comme modifié.
 
 ## 4.0.0 — 2026-12-24
 

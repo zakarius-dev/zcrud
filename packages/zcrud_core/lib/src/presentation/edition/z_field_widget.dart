@@ -618,7 +618,7 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
     // `reseedRevision` (re-clé) — jamais pendant une frappe (le canal ne
     // change que sur reset/reseed).
     if (_family == EditionFamily.subList) {
-      return _withCollectionError(_reseedable((context, write) {
+      return _withCollectionError(_reseedable((context, write, normalize) {
         widget.onBuild?.call();
         // ACL de ligne : l'ACL du `ZcrudScope` ambiant gouverne les actions
         // d'item du mode compact, avec ou sans `aclCollectionId` déclaré (ce
@@ -639,12 +639,13 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
           // et la sous-liste n'y écrit jamais — l'agrégation reste `onChanged`.
           parentController: widget.controller,
           onChanged: write,
+          onNormalized: normalize,
           setPendingInput: _setPendingInput,
         );
       }));
     }
     if (_family == EditionFamily.dynamicItem) {
-      return _withCollectionError(_reseedable((context, write) {
+      return _withCollectionError(_reseedable((context, write, _) {
         widget.onBuild?.call();
         return ZDynamicItemFieldWidget(
           field: widget.field,
@@ -766,12 +767,17 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
   /// (reset/reseed), le sous-arbre est re-clé ⇒ re-lit `valueOf`. Le canal
   /// ne change JAMAIS sur une frappe (invariant AD-2 préservé).
   ///
-  /// [builder] reçoit la voie d'écriture de la tranche, valable pour CETTE
-  /// révision : un sous-arbre remplacé par un rechargement n'écrit plus. Ses
-  /// champs se vident en se démontant, et leur agrégat, bâti sur l'ancien
-  /// contenu, écraserait les valeurs rechargées.
+  /// [builder] reçoit les voies d'écriture de la tranche — la saisie et la
+  /// réécriture sans saisie —, valables pour CETTE révision : un sous-arbre
+  /// remplacé par un rechargement n'écrit plus. Ses champs se vident en se
+  /// démontant, et leur agrégat, bâti sur l'ancien contenu, écraserait les
+  /// valeurs rechargées.
   Widget _reseedable(
-    Widget Function(BuildContext context, ValueChanged<Object?> write) builder,
+    Widget Function(
+      BuildContext context,
+      ValueChanged<Object?> write,
+      ValueChanged<Object?> normalize,
+    ) builder,
   ) =>
       ValueListenableBuilder<int>(
         valueListenable: widget.controller.reseedRevision,
@@ -780,6 +786,9 @@ class _ZFieldWidgetState extends State<ZFieldWidget>
           child: builder(context, (value) {
             if (widget.controller.reseedRevision.value != rev) return;
             widget.controller.setValue(widget.field.name, value);
+          }, (value) {
+            if (widget.controller.reseedRevision.value != rev) return;
+            widget.controller.normalizeValue(widget.field.name, value);
           }),
         ),
       );

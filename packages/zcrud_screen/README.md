@@ -1056,14 +1056,15 @@ Le formulaire est présenté via `presentEdition` : le mode (`page`/`sheet`/
 un formulaire applicatif complet — la présentation et la voie de sauvegarde
 restent assemblées.
 
-Le formulaire **dérivé** n'enregistre pas tant qu'un champ visible et modifiable
-enfreint ses validateurs (les messages s'affichent sous les champs), et demande
-confirmation avant d'abandonner une saisie non enregistrée (bouton, retour,
-voile, Échap, glissement de la feuille). Un champ masqué, en lecture seule ou
-impossible à saisir (type de registre sans builder, fichier sans
-`ZcrudScope.filePicker`, sous-liste compacte vide sans droit d'ajout) ne retient
-pas l'enregistrement. Ces deux protections sont à votre charge sous un
-`editionBuilder`.
+Le formulaire **dérivé** n'enregistre pas tant qu'une valeur que l'usager peut
+corriger est invalide, sous-champs des sous-listes et des `dynamicItem`
+compris : les champs fautifs affichent leur erreur, et un message près des
+boutons nomme ce qui retient l'envoi. Il demande aussi confirmation avant
+d'abandonner une saisie non enregistrée (bouton, retour, voile, Échap,
+glissement de la feuille). Ce qui est masqué, en lecture seule ou impossible à
+saisir ne retient pas l'enregistrement — le détail est dans la
+[fiche du paquet](../../docs/site/paquets/zcrud_screen.md#formulaire-derive).
+Ces deux protections sont à votre charge sous un `editionBuilder`.
 
 ### Duplication et titres à trois états
 

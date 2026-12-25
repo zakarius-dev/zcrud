@@ -139,6 +139,9 @@ export 'src/presentation/edition/z_select_presenter.dart';
 export 'src/presentation/edition/z_step_partition.dart';
 export 'src/presentation/edition/z_stepper_config.dart';
 export 'src/presentation/edition/z_stepper_edition.dart';
+// Validation ADDITIVE des sous-champs des sous-listes et items dynamiques
+// (`zValidateSubFields`), que la validation agrégée de premier niveau ignore.
+export 'src/presentation/edition/z_sub_field_validation.dart';
 // Canal déclaratif des **seams de présentation** des sous-listes et des items
 // dynamiques (invariant AD-4) : `ZSubListSeamRegistry` (instanciable,
 // chaînable, jamais un singleton statique) + `ZSubListSeams` et ses signatures.
