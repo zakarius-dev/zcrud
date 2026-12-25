@@ -2,6 +2,18 @@
 
 All notable changes to `zcrud_firestore` are documented in this file.
 
+## 4.1.0
+
+### Corrigé
+
+- `ZOfflineFirstBoxRepository` : une modification ou une suppression dont l'envoi avait échoué ne partait plus jamais. La fusion (écoute et `sync()`) envoie désormais toute entrée locale strictement plus récente que son document distant, tombstone compris, avec sa date locale. L'écoute n'envoie pas deux fois une version acceptée et ne retente un refus qu'à un changement du serveur ; `sync()` envoie à chaque appel.
+- `ZOfflineFirstBoxRepository` ne boucle plus sur une création refusée par les règles.
+
+### Changé
+
+- `ZOfflineFirstBoxRepository` n'envoie plus rien d'après un instantané servi par le cache de Firestore, rattrapage des entrées absentes compris.
+- Un document distant sans `updated_at` lisible, face à une entrée locale datée, est désormais réécrit par l'entrée locale.
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

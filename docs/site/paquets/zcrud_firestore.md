@@ -121,6 +121,14 @@ registre.
 - **Un échec distant ne rend pas d'erreur.** L'écriture réussit dès que le store
   local a écrit, et `sync()` rend `Right(unit)` même si Firestore refuse l'accès.
   Seul `logger` le signale : branchez-le.
+- **Une écriture non parvenue repart.** À chaque fusion (écoute temps réel ou
+  `sync()`), `ZOfflineFirstBoxRepository` envoie les entrées locales strictement
+  plus récentes que leur document, suppressions comprises, et les entrées vivantes
+  absentes du distant. Il n'envoie rien d'après le cache de Firestore. Un envoi
+  refusé est retenté à chaque `sync()`. N'ajoutez pas de renvoi manuel.
+- **Tenez `updated_at` partout.** Le même dépôt tient un document sans
+  `updated_at` pour le plus ancien : une application qui écrit dans la même
+  collection doit dater ses écritures, sans quoi elles peuvent être réécrites.
 - **Comparez les entités par valeur.** Écrivez `==` et `hashCode`, comme
   ci-dessus : le code généré ne les fournit pas. Sans eux, chaque `sync()` de
   `ZOfflineFirstRepository` renvoie tout le contenu local vers Firestore.

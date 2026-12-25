@@ -2,8 +2,9 @@
 /// implémentation du **point d'extension `persist`** du Template Method
 /// `ZStudyRepository<T>` — store local **autoritaire**, Firestore
 /// **fire-and-forget**, merge **Last-Write-Wins sur `updated_at` HORS-ENTITÉ**,
-/// filtrage `hasPendingWrites` des échos locaux, upload de rattrapage local-only,
-/// chemins résolus par [ZFirestorePathResolver] (flat / nested / global).
+/// filtrage `hasPendingWrites` des échos locaux, renvoi à la fusion des écritures
+/// non parvenues, chemins résolus par [ZFirestorePathResolver] (flat / nested /
+/// global).
 ///
 /// Cette base factorise, en une seule implémentation, le motif offline-first
 /// répété par une quinzaine de dépôts quasi identiques dans les applications
@@ -61,7 +62,7 @@ library;
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show mapEquals, visibleForTesting;
 import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study_kernel/zcrud_study_kernel.dart';
 
@@ -75,6 +76,16 @@ typedef ZOfflineFirstBoxLog =
     void Function(String message, {Object? error, StackTrace? stackTrace});
 
 void _noopLog(String message, {Object? error, StackTrace? stackTrace}) {}
+
+/// Envoi décidé par une fusion : la version locale partie, et le rang de la vue
+/// serveur à ce moment-là.
+class _ZResend {
+  _ZResend(this.version, this.serverRank);
+
+  final DateTime? version;
+  final int serverRank;
+  bool failed = false;
+}
 
 /// Base offline-first bi-topologie pour l'agrégat [T].
 ///
@@ -90,7 +101,38 @@ void _noopLog(String message, {Object? error, StackTrace? stackTrace}) {}
 /// - [isConnected] : couture de connectivité optionnelle (court-circuit `sync`) ;
 /// - [logger] : journal neutre optionnel ;
 /// - [autoListen] : démarre le listener temps réel à la construction (défaut
-///   `true` ; `false` pour piloter la synchro à la main / en test).
+///   `true` ; `false` pour piloter la synchro à la main / en test) ;
+/// - [isForeign] : entrée qu'une fusion ne doit pas envoyer. Par défaut, celle
+///   dont le corps porte un propriétaire (`user_id`, `userId`, `owner_id` ou
+///   `ownerId`) différent de [userId].
+///
+/// ## Renvoi des écritures non parvenues
+///
+/// Chaque fusion — écoute temps réel ou [sync] — envoie au distant ce que le
+/// local a de plus à jour :
+///
+/// - une entrée **strictement plus récente** que son document distant,
+///   suppression comprise ;
+/// - une entrée **vivante absente** du distant.
+///
+/// L'arbitrage porte sur `updated_at` : absente ou illisible, une date est la
+/// plus ancienne, et à date égale rien n'est écrit. La date envoyée est celle de
+/// l'entrée locale, et le document distant est remplacé en entier. Une
+/// application qui écrit dans la même collection doit donc tenir `updated_at`,
+/// sans quoi sa modification peut être réécrite.
+///
+/// Rien n'est envoyé :
+///
+/// - d'après un instantané servi par le cache de Firestore ;
+/// - sur un document qui porte des écritures en attente ;
+/// - sur un document distant illisible ;
+/// - pour une entrée d'un autre propriétaire (voir [isForeign]).
+///
+/// Un envoi refusé est silencieux (signalé à [logger]). Chaque appel à [sync]
+/// envoie tout ce qui reste plus récent. L'écoute, elle, n'envoie pas deux fois
+/// une version acceptée — un serveur qui réécrit `updated_at` ne la fait donc
+/// pas boucler — et ne retente une version refusée que lorsque le serveur apporte
+/// un changement.
 ///
 /// **Recherche déléguée** : ce dépôt rend le snapshot local **complet** et ne
 /// traduit aucun `ZDataRequest` (recherche comprise). Il le **déclare** par le
@@ -153,6 +195,13 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _listenerSub;
   bool _disposed = false;
+
+  /// Dernier envoi décidé par une fusion, par `id`.
+  final Map<String, _ZResend> _resends = <String, _ZResend>{};
+
+  /// Dates du dernier instantané serveur vu par l'écoute, et son rang.
+  Map<String, DateTime?> _serverView = const <String, DateTime?>{};
+  int _serverRank = 0;
 
   // ───────────────────────── Chemins (résolveur bi-topologie) ────────────────
 
@@ -410,11 +459,12 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   }
 
   /// Pousse une [entry] (méta **verbatim** — jamais `now()`) au Firestore résolu —
-  /// voie d'**upload de rattrapage** (local-only) et de propagation de tombstone.
-  Future<void> _bestEffortPushEntry(ZSyncEntry<T> entry) async {
+  /// voie du **renvoi** par la fusion et de la propagation d'un tombstone. Rend
+  /// `true` ssi l'écriture a abouti.
+  Future<bool> _bestEffortPushEntry(ZSyncEntry<T> entry) async {
     final id = entry.entity.id;
-    if (id == null) return;
-    await _bestEffortSet(
+    if (id == null) return false;
+    return _bestEffortSet(
       docId: id,
       map: _cloudMap(
         entity: entry.entity,
@@ -425,6 +475,41 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
       collectionIdOverride: null,
       label: 'catch-up→push (id=$id)',
     );
+  }
+
+  /// Envoie [entry] depuis une fusion, sauf si elle appartient à un autre
+  /// compte. Depuis l'écoute, une même version locale n'est envoyée qu'une fois ;
+  /// après un échec, elle repart quand la vue serveur a changé.
+  void _resend(ZSyncEntry<T> entry, {required bool fromListener}) {
+    final id = entry.id;
+    if (id == null || _ownedBySomeoneElse(entry.entity)) return;
+    final previous = _resends[id];
+    // Sans cette retenue, l'écoute boucle : un envoi refusé par les règles rend
+    // la vue d'avant, et un serveur qui réécrit `updated_at` avec une date plus
+    // ancienne rend le local « plus récent » à chaque écho.
+    if (fromListener &&
+        previous != null &&
+        previous.version == entry.updatedAt &&
+        !(previous.failed && previous.serverRank != _serverRank)) {
+      return;
+    }
+    final attempt = _ZResend(entry.updatedAt, _serverRank);
+    _resends[id] = attempt;
+    unawaited(
+      _bestEffortPushEntry(entry).then((sent) => attempt.failed = !sent),
+    );
+  }
+
+  /// Compare les dates d'un instantané serveur à celles du précédent. Le retour
+  /// arrière d'un envoi refusé rend la vue d'avant : il ne relance rien.
+  void _noteServerView(List<MapEntry<String, Map<String, dynamic>>> docs) {
+    final view = <String, DateTime?>{
+      for (final doc in docs)
+        doc.key: _timeFromRaw(doc.value[ZSyncMeta.kUpdatedAt]),
+    };
+    if (mapEquals(view, _serverView)) return;
+    _serverView = view;
+    _serverRank++;
   }
 
   /// Propage un **tombstone** pour [id] en **AWAITANT** le push et en
@@ -486,28 +571,34 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
 
   /// Écriture distante **best-effort** unique : résout le chemin, `set` le doc ;
   /// tout échec (chemin `Left`, `FirebaseException`, exception) est **loggé** puis
-  /// **avalé** (AD-9/AD-11) — le local reste autoritaire.
-  Future<void> _bestEffortSet({
+  /// **avalé** (AD-9/AD-11) — le local reste autoritaire. Rend `true` ssi
+  /// l'écriture a abouti.
+  Future<bool> _bestEffortSet({
     required String docId,
     required Map<String, dynamic> map,
     required String? collectionIdOverride,
     required String label,
   }) async {
     final pathRes = _collectionPath(collectionIdOverride: collectionIdOverride);
-    await pathRes.fold(
-      (failure) async => _log(
-        'propagation distante best-effort abandonnée ($label) : chemin non '
-        'résolu — ${failure.message}',
-      ),
+    return pathRes.fold(
+      (failure) async {
+        _log(
+          'propagation distante best-effort abandonnée ($label) : chemin non '
+          'résolu — ${failure.message}',
+        );
+        return false;
+      },
       (path) async {
         try {
           await _collection(path).doc(docId).set(map);
+          return true;
         } on Object catch (e, s) {
           _log(
             'propagation distante best-effort échouée ($label)',
             error: e,
             stackTrace: s,
           );
+          return false;
         }
       },
     );
@@ -632,21 +723,30 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
 
   // ───────────────────────── Merge LWW + listener ──────────────────
 
-  /// Merge **Last-Write-Wins** cloud→local des [cloudDocs] (`id → corps cloud`).
+  /// Merge **Last-Write-Wins** des [cloudDocs] (`id → corps cloud`) avec le
+  /// local.
   ///
   /// Pour chaque doc : décodage **contextualisé + défensif** ([_decodeCloud]) ;
   /// comparaison de `updated_at` **hors-entité** — cloud (`_timeFromRaw`) vs local
   /// (`ZSyncEntry.updatedAt`, méta) ; **adoption** (`local.applyMerged`, verbatim
   /// sans `now()`) **ssi** le cloud est **STRICTEMENT plus récent** OU le local est
-  /// absent. Un cloud **sans** horodatage n'écrase **jamais** un local présent.
-  /// PUIS **upload de rattrapage** des locaux **non supprimés** absents du cloud.
+  /// absent ; **renvoi** du local ([_resend]) **ssi** il est **STRICTEMENT plus
+  /// récent**. Un cloud **sans** horodatage n'écrase **jamais** un local présent,
+  /// et perd contre un local daté. Les locaux **non supprimés** absents du cloud
+  /// partent aussi.
+  ///
+  /// [fromCache] et [pendingIds] (documents portant des écritures en attente)
+  /// suspendent les envois, jamais les adoptions.
   ///
   /// Une panne LOCALE (`syncEntries`/`applyMerged` → `Left`) est une **vraie
   /// erreur** propagée (`Left`) ; le cloud reste best-effort (docs corrompus
-  /// écartés).
+  /// ni adoptés ni réécrits).
   Future<ZResult<Unit>> _mergeSnapshotWithLocal(
-    List<MapEntry<String, Map<String, dynamic>>> cloudDocs,
-  ) async {
+    List<MapEntry<String, Map<String, dynamic>>> cloudDocs, {
+    required bool fromListener,
+    required bool fromCache,
+    Set<String> pendingIds = const <String>{},
+  }) async {
     final localRes = await _local.syncEntries();
     final localEntries = localRes.fold<List<ZSyncEntry<T>>?>(
       (_) => null,
@@ -663,7 +763,14 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
         if (e.id != null) e.id!: e,
     };
     final cloudIds = <String>{};
+    final adoptions = <ZSyncEntry<T>>[];
+    // Un instantané du cache n'établit ni l'absence ni la date d'un document.
+    final maySend = !fromCache;
+    if (fromListener && maySend) _noteServerView(cloudDocs);
 
+    // Décisions et envois se font d'un seul tenant, sans attente depuis la
+    // lecture locale : une purge intercalée ferait repartir une version périmée.
+    // Les adoptions, elles, sont appliquées ensuite.
     for (final doc in cloudDocs) {
       final id = doc.key;
       cloudIds.add(id);
@@ -686,29 +793,35 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
       // Adopter SSI local absent OU cloud STRICTEMENT plus récent. La clé
       // est TOUJOURS hors-entité (méta) — jamais un `T.updatedAt`. Attention :
       // inverser `isAfter` ferait adopter un cloud plus ANCIEN (régression LWW).
-      final adopt =
-          localEntry == null ||
+      if (localEntry == null ||
           (cloudTime != null &&
-              (localTime == null || cloudTime.isAfter(localTime)));
-      if (adopt) {
-        final applied = await _local.applyMerged(
-          ZSyncEntry<T>(entity: entity, meta: cloudMeta),
-        );
-        final failed = applied.fold<ZFailure?>((f) => f, (_) => null);
-        if (failed != null) return Left<ZFailure, Unit>(failed);
+              (localTime == null || cloudTime.isAfter(localTime)))) {
+        adoptions.add(ZSyncEntry<T>(entity: entity, meta: cloudMeta));
+      } else if (maySend &&
+          localTime != null &&
+          (cloudTime == null || localTime.isAfter(cloudTime)) &&
+          !pendingIds.contains(id)) {
+        // Même arbitrage que `ZLwwResolver` (`null` = le plus ancien). À date
+        // égale rien ne part : le résolveur renverrait aussi deux corps
+        // différents, donc à chaque fusion une entité sans `==`.
+        _resend(localEntry, fromListener: fromListener);
       }
     }
 
-    // Upload de rattrapage : entrées local-only, NON supprimées, absentes du cloud.
-    // Best-effort (fire-and-forget).
-    for (final e in localEntries) {
-      final id = e.id;
-      if (id != null &&
-          !e.isDeleted &&
-          !cloudIds.contains(id) &&
-          !_ownedBySomeoneElse(e.entity)) {
-        unawaited(_bestEffortPushEntry(e));
+    // Entrées absentes du cloud : seules les non supprimées partent.
+    if (maySend) {
+      for (final e in localEntries) {
+        final id = e.id;
+        if (id != null && !e.isDeleted && !cloudIds.contains(id)) {
+          _resend(e, fromListener: fromListener);
+        }
       }
+    }
+
+    for (final entry in adoptions) {
+      final applied = await _local.applyMerged(entry);
+      final failed = applied.fold<ZFailure?>((f) => f, (_) => null);
+      if (failed != null) return Left<ZFailure, Unit>(failed);
     }
     return Right<ZFailure, Unit>(unit);
   }
@@ -766,14 +879,20 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   ZFirestorePathResolver get resolver => _resolver;
 
   /// Signature **NEUTRE** (`id → corps`) : aucun type Firestore n'y transite
-  /// (AD-5) — le listener extrait les `snap.docs` avant l'appel.
+  /// (AD-5) — le listener extrait les `snap.docs` avant l'appel. Un instantané
+  /// [isFromCache] est adopté, mais rien n'est envoyé d'après lui.
   @visibleForTesting
   Future<void> handleCloudSnapshot(
     List<MapEntry<String, Map<String, dynamic>>> cloudDocs, {
     required bool hasPendingWrites,
+    bool isFromCache = false,
   }) async {
     if (hasPendingWrites) return; // Sans ce skip, l'écho local re-merge.
-    final res = await _mergeSnapshotWithLocal(cloudDocs);
+    final res = await _mergeSnapshotWithLocal(
+      cloudDocs,
+      fromListener: true,
+      fromCache: isFromCache,
+    );
     res.leftMap((f) => _log('merge listener : panne locale — ${f.message}'));
   }
 
@@ -800,6 +919,7 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
                         for (final d in snap.docs) MapEntry(d.id, d.data()),
                       ],
                       hasPendingWrites: snap.metadata.hasPendingWrites,
+                      isFromCache: snap.metadata.isFromCache,
                     ),
                   );
                 },
@@ -823,7 +943,10 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   // ───────────────────────── sync() best-effort one-shot ───────────────
 
   /// Synchronise **une fois** : pull du snapshot serveur au chemin résolu → merge
-  /// LWW cloud→local + upload de rattrapage local-only → `Right(unit)`.
+  /// LWW cloud→local et envoi de ce que le local a de plus à jour (voir « Renvoi
+  /// des écritures non parvenues ») → `Right(unit)`. Les envois ne sont pas
+  /// attendus. Une réponse servie par le cache de Firestore est adoptée, mais
+  /// rien n'est envoyé d'après elle.
   ///
   /// **`Right(unit)` si déconnecté / panne distante** (AD-9) : `isConnected==false`
   /// court-circuite ; une `FirebaseException` (ou un chemin non résolu) est
@@ -849,11 +972,20 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
       },
       (path) async {
         final List<MapEntry<String, Map<String, dynamic>>> docs;
+        final bool fromCache;
+        final Set<String> pendingIds;
         try {
           final snap = await _collection(path).get();
           docs = <MapEntry<String, Map<String, dynamic>>>[
             for (final d in snap.docs) MapEntry(d.id, d.data()),
           ];
+          fromCache = snap.metadata.isFromCache;
+          // Un horodatage serveur en attente se lit `null` : sans cette mise à
+          // l'écart, le local passerait devant la suppression en cours d'envoi.
+          pendingIds = <String>{
+            for (final d in snap.docs)
+              if (d.metadata.hasPendingWrites) d.id,
+          };
         } on FirebaseException catch (e, s) {
           _log(
             'sync: pull distant en échec, assimilé offline → Right(unit) '
@@ -872,7 +1004,12 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
           return Right<ZFailure, Unit>(unit);
         }
         // Panne LOCALE de merge → Left (vraie erreur) ; sinon Right(unit).
-        return _mergeSnapshotWithLocal(docs);
+        return _mergeSnapshotWithLocal(
+          docs,
+          fromListener: false,
+          fromCache: fromCache,
+          pendingIds: pendingIds,
+        );
       },
     );
   }
