@@ -805,8 +805,10 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   /// n'écrase **jamais** un local présent et n'est **jamais** réécrit par lui.
   /// Les locaux **non supprimés** absents du cloud partent aussi.
   ///
-  /// [fromCache] et [pendingIds] (documents portant des écritures en attente)
-  /// suspendent les envois et les confirmations, jamais les adoptions.
+  /// [fromCache] suspend les envois et les confirmations, jamais les adoptions.
+  /// [pendingIds] (documents portant des écritures en attente) les suspend aussi,
+  /// et suspend l'adoption d'une entrée non confirmée : le document n'est alors
+  /// que l'écho de sa propre écriture.
   ///
   /// Une panne LOCALE (`syncEntries`/`applyMerged` → `Left`) est une **vraie
   /// erreur** propagée (`Left`) ; le cloud reste best-effort (docs corrompus
@@ -836,7 +838,7 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
         if (e.id != null) e.id!: e,
     };
     final cloudIds = <String>{};
-    final adoptions = <ZSyncEntry<T>>[];
+    final adoptions = <String, ZSyncEntry<T>>{};
     // Écritures que le serveur montre : leur marque est à lever.
     final shown = <String, String>{};
     // Un instantané du cache n'établit ni l'absence ni la date d'un document.
@@ -869,10 +871,13 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
       // est TOUJOURS hors-entité (méta) — jamais un `T.updatedAt`. Attention :
       // inverser `isAfter` ferait adopter un cloud plus ANCIEN (régression LWW).
       final mark = marks[id];
+      // Écho de l'envoi en attente, daté de l'envoi donc « plus récent » :
+      // l'adopter lèverait la marque avant que le serveur ait rien accepté.
+      if (mark != null && pendingIds.contains(id)) continue;
       if (localEntry == null ||
           (cloudTime != null &&
               (localTime == null || cloudTime.isAfter(localTime)))) {
-        adoptions.add(ZSyncEntry<T>(entity: entity, meta: cloudMeta));
+        adoptions[id] = ZSyncEntry<T>(entity: entity, meta: cloudMeta);
       } else if (maySend &&
           mark != null &&
           localTime != null &&
@@ -901,13 +906,17 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
       }
     }
 
-    for (final seen in shown.entries) {
-      await _confirmSent(seen.key, seen.value);
-    }
-    for (final entry in adoptions) {
-      final applied = await _local.applyMerged(entry);
+    // Les adoptions d'abord : chaque attente entre la lecture locale et leur
+    // application élargit la fenêtre où une version plus récente serait écrasée.
+    for (final adoption in adoptions.entries) {
+      // Réécrite depuis la lecture : la fusion suivante la réexaminera.
+      if (await _unsentMarkOf(adoption.key) != marks[adoption.key]) continue;
+      final applied = await _local.applyMerged(adoption.value);
       final failed = applied.fold<ZFailure?>((f) => f, (_) => null);
       if (failed != null) return Left<ZFailure, Unit>(failed);
+    }
+    for (final seen in shown.entries) {
+      await _confirmSent(seen.key, seen.value);
     }
     return Right<ZFailure, Unit>(unit);
   }

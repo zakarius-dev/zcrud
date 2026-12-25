@@ -105,6 +105,18 @@ class _Interleaving extends ZNonOwningLocalStore<_Note> {
 
   Future<void> Function()? beforeMarks;
 
+  /// Exécuté une fois, juste après la lecture des entrées par une fusion.
+  Future<void> Function()? afterEntries;
+
+  @override
+  Future<ZResult<List<ZSyncEntry<_Note>>>> syncEntries() async {
+    final res = await super.syncEntries();
+    final hook = afterEntries;
+    afterEntries = null;
+    if (hook != null) await hook();
+    return res;
+  }
+
   Future<void> _interleave() async {
     final hook = beforeMarks;
     beforeMarks = null;
@@ -834,6 +846,82 @@ void main() {
       await _settle(db);
 
       expect(decoded, lessThan(10));
+    });
+  });
+
+  group('une fusion n\'efface jamais une écriture non confirmée', () {
+    test('sync() avant l\'accusé : l\'écho ne lève pas la marque, et un envoi '
+        'refusé repart', () async {
+      final local = await openLocal();
+      final repo = open(local);
+      await db.seed('a', 'ancien', at: _old);
+      db.reject = true;
+      await repo.save(const _Note(id: 'a', title: 'modifié'));
+      await _settle(db);
+
+      // Le client montre son écriture en attente, datée de l'envoi.
+      await db.seed('a', 'modifié', at: _later);
+      db.pending.add('a');
+      await sync(repo);
+      expect(await _marked(local), <String>{'a'});
+
+      // Le serveur l'a refusée : le client revient à l'ancienne version.
+      db.pending.clear();
+      await db.seed('a', 'ancien', at: _old);
+      db.reject = false;
+      await sync(repo);
+      expect((await db.read('a'))!['title'], 'modifié');
+      expect(await _marked(local), isEmpty);
+    });
+
+    test('une saisie faite pendant la fusion n\'est pas écrasée', () async {
+      final hive = await openLocal();
+      final store = _Interleaving(hive);
+      final repo = open(store);
+      await db.seed('a', 'distant', at: _later);
+      final newer = _later.add(const Duration(minutes: 1));
+      store.afterEntries = () => write(hive, 'a', 'saisie', newer);
+
+      await sync(repo);
+      expect((await hive.getById('a')).getOrElse(() => fail('a')).title, 'saisie');
+      expect(await _marked(hive), <String>{'a'});
+
+      await sync(repo);
+      expect((await db.read('a'))!['title'], 'saisie');
+      expect(await _marked(hive), isEmpty);
+    });
+
+    test('deux instantanés rapprochés : le local finit sur le plus récent',
+        () async {
+      final local = await openLocal();
+      await local.applyMerged(_entry('x', 'x0', _old));
+      // `y` : écrite ici, le serveur la montre à la même date (marque à lever).
+      await write(local, 'y', 'y', _new);
+      final repo = open(local);
+      MapEntry<String, Map<String, dynamic>> doc(
+        String id,
+        String title,
+        DateTime at,
+      ) => MapEntry(id, <String, dynamic>{
+        'id': id,
+        'title': title,
+        'updated_at': at.toIso8601String(),
+        'is_deleted': false,
+      });
+
+      final first = repo.handleCloudSnapshot(<MapEntry<String, Map<String, dynamic>>>[
+        doc('x', 'x1', _new),
+        doc('y', 'y', _new),
+      ], hasPendingWrites: false);
+      final second = repo.handleCloudSnapshot(<MapEntry<String, Map<String, dynamic>>>[
+        doc('x', 'x2', _later),
+        doc('y', 'y', _new),
+      ], hasPendingWrites: false);
+      await first;
+      await second;
+      await _settle(db);
+
+      expect((await local.getById('x')).getOrElse(() => fail('x')).title, 'x2');
     });
   });
 
