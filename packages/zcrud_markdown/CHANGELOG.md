@@ -3,6 +3,14 @@
 Toutes les modifications notables de `zcrud_markdown` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.0.1 — 2026-12-25
+
+### Corrigé
+
+- Dialogue de lien : il présente tout le texte du lien et n'en remplace que la partie retouchée. Le texte mis en forme et les images liées ne sont plus effacés.
+- Une adresse collée sur une sélection reste entière au lieu d'être tronquée.
+- Une espace ou une ponctuation tapée après un lien n'en change plus l'adresse.
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

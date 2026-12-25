@@ -8,7 +8,7 @@
 # émet `toMap`/`fromMap`/`copyWith` + `ZFieldSpec[]` + `register(ZcrudRegistry)`.
 name: zcrud_generator
 description: "build_runner code generator for zcrud: (de)serialization, ZFieldSpec[] and registry from @ZcrudModel-annotated models."
-version: 4.0.0
+version: 4.0.1
 publish_to: none
 resolution: workspace
 
@@ -30,8 +30,8 @@ environment:
 # `ZcrudRegistry` référencés par le code émis).
 # Toolchain codegen (autorisée ICI SEULEMENT — AD-1) : analyzer/build/source_gen.
 dependencies:
-  zcrud_core: ^4.0.0
-  zcrud_annotations: ^4.0.0
+  zcrud_core: ^4.0.1
+  zcrud_annotations: ^4.0.1
   # Ce workspace résout le HAUT de la fenêtre (analyzer 14.8, build 5.0,
   # source_gen 4.3) ; le bas (13.3 / 4.0.11 / 4.2.4) est éprouvé par la même
   # suite. Il reste ouvert pour l'hôte que retient un autre générateur :

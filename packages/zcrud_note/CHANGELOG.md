@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_note` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.0.1 — 2026-12-25
+
+### Corrigé
+
+- L'éditeur de note, qui édite avec `zcrud_markdown`, ne perd plus le texte mis en forme d'un lien retouché dans le dialogue, ni le début d'une adresse collée sur une sélection.
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

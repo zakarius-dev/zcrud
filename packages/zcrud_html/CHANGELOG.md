@@ -3,6 +3,21 @@
 Toutes les modifications notables de `zcrud_html` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.0.1 — 2026-12-25
+
+### Corrigé
+
+- Dialogue de lien : il présente tout le texte du lien et n'en remplace que la partie retouchée. Il ne montrait que le premier morceau et remplaçait tout le lien : le texte mis en forme et les images liées étaient effacés.
+- Une adresse collée sur une sélection reste entière au lieu d'être tronquée.
+- Une espace ou une ponctuation tapée après un lien n'en change plus l'adresse.
+- Un tableau ou une image mis dans un bloc de code sont enregistrés : ils disparaissaient.
+- Insertion d'un filet ou d'un bloc, collage de plusieurs lignes : la ligne coupée garde son titre, sa puce ou son conteneur, et une liste ou un conteneur ne se coupe plus en deux.
+- Coller plusieurs lignes ou une liste sur une ligne vide ou en fin de document n'ajoute plus de ligne vide derrière.
+
+### Modifié
+
+- Au milieu ou à la fin d'une ligne non vide, la ligne garde son format : le premier paragraphe collé s'y joint. Coller un titre au milieu d'un paragraphe ne le transforme plus en titre. En début de ligne ou sur une ligne vide, le texte collé garde le sien.
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

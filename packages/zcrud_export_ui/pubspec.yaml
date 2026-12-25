@@ -33,7 +33,7 @@
 # UNIQUEMENT (graphe acyclique). AD-12 : ZÉRO clé/secret committé.
 name: zcrud_export_ui
 description: "Platform export destinations for zcrud: PDF preview / print / share (printing) and the concrete LaTeX rasterizer (flutter_math_fork) implementing the pure ZLatexRasterizer port, all behind a neutral Uint8List API."
-version: 4.0.0
+version: 4.0.1
 publish_to: none
 resolution: workspace
 
@@ -63,8 +63,8 @@ dependencies:
   # Copie corrigée du dépôt (`third_party/flutter_math_fork/ZCRUD.md`) : la borne exige
   # `+zcrud.1`, absente de pub.dev, pour qu'un hôte sans override échoue.
   flutter_math_fork: ">=0.7.4+zcrud.1 <0.7.5"
-  zcrud_core: ^4.0.0
-  zcrud_export: ^4.0.0
+  zcrud_core: ^4.0.1
+  zcrud_export: ^4.0.1
   material_ui: ^1.14.0
 
 dev_dependencies:

@@ -33,7 +33,7 @@
 # LWW et le soft-delete vivent HORS-ENTITÉ (`ZSyncMeta`, AD-16/AD-19).
 name: zcrud_note
 description: "Smart note domain for zcrud: ZSmartNote with TYPED content (neutral Delta ops, never an ambiguous String) and an optional ZNoteAudio extension slot. Pure Dart, no Flutter, no Quill, no Firebase."
-version: 4.0.0
+version: 4.0.1
 publish_to: none
 resolution: workspace
 
@@ -84,9 +84,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  zcrud_core: ^4.0.0
-  zcrud_annotations: ^4.0.0
-  zcrud_markdown: ^4.0.0
+  zcrud_core: ^4.0.1
+  zcrud_annotations: ^4.0.1
+  zcrud_markdown: ^4.0.1
   material_ui: ^1.14.0
 
 # Toolchain codegen CONFINÉE en dev (AD-1/AD-3) — le builder `zcrud_model`
@@ -100,7 +100,7 @@ dependencies:
 # ré-exporte `package:test` (`test`/`group`/`expect`) ⇒ les suites de domaine
 # existantes n'ont RIEN à changer.
 dev_dependencies:
-  zcrud_generator: ^4.0.0
+  zcrud_generator: ^4.0.1
   build_runner: ^2.17.2
   flutter_test:
     sdk: flutter
