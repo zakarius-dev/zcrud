@@ -259,6 +259,31 @@ Berth _\$BerthFromMap(Map<String, dynamic> map) =>
       expect(out, isNot(contains('GeoShape')));
     });
 
+    test('CONTRE-TÉMOIN : une liste de listes NON annotée reste ignorée (rien '
+        'n\'est émis pour elle)', () async {
+      const src = '''
+import 'package:zcrud_annotations/zcrud_annotations.dart';
+
+$_model(kind: 'berth')
+class Berth {
+  const Berth({required this.title, this.cache = const <List<int>>[]});
+
+  factory Berth.fromMap(Map<String, dynamic> map) => _\$BerthFromMap(map);
+
+  $_field()
+  final String title;
+
+  final List<List<int>> cache;
+}
+
+Berth _\$BerthFromMap(Map<String, dynamic> map) =>
+    Berth(title: map['title'] is String ? map['title'] as String : '');
+''';
+      final out = await _emitFirstModelText(src);
+      expect(out, contains("'title': this.title,"));
+      expect(out, isNot(contains('cache')));
+    });
+
     test('CONTRE-TÉMOIN : un champ non annoté de type SÉRIALISABLE reste '
         'ignoré en silence (contrat inchangé)', () async {
       const src = '''

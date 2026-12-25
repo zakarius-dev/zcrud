@@ -1232,17 +1232,6 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
           element: field,
         );
       }
-      // Une liste de listes produirait un `.g.dart` qui ne compile pas : le
-      // build échoue ici, avec un remède (AD-3).
-      if (arg.isDartCoreList) {
-        throw InvalidGenerationSourceError(
-          'Liste de listes non supportée sur ${field.name} '
-          '("${type.getDisplayString()}"). Remède : porter la liste intérieure '
-          'dans un sous-modèle `@ZcrudModel`, ou déclarer une '
-          '`Map<String, List<…>>`.',
-          element: field,
-        );
-      }
       final (elemCat, _, elemInferred, _, _) = _classify(field, arg);
       if (elemCat == _Cat.mapType) {
         // `List<Map<K, V>?>` reste REFUSÉE : le décodage d'une liste filtre ses
@@ -1346,6 +1335,19 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
   /// helpers de décodage, même forme persistée. Un élément illisible est écarté
   /// (AD-10). Si `E` est nullable, un `null` déclaré reste à sa place.
   _Codec _listCodec(FieldElement field, DartType element) {
+    // Une liste de listes produirait un `.g.dart` qui ne compile pas : le
+    // build échoue ici, avec un remède (AD-3). Ici et non dans [_classify],
+    // qui juge aussi les champs NON annotés : ceux-là ne sont pas émis et ne
+    // doivent pas devenir fautifs.
+    if (element.isDartCoreList) {
+      throw InvalidGenerationSourceError(
+        'Liste de listes non supportée sur ${field.name} '
+        '("${field.type.getDisplayString()}"). Remède : porter la liste '
+        'intérieure dans un sous-modèle `@ZcrudModel`, ou déclarer une '
+        '`Map<String, List<…>>`.',
+        element: field,
+      );
+    }
     final (category, _, _, _, _) = _classify(field, element);
     final nullable = element.nullabilitySuffix == NullabilitySuffix.question;
     final name = _typeName(element);

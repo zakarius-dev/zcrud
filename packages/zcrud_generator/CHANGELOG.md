@@ -11,12 +11,13 @@ All notable changes to `zcrud_generator` are documented in this file.
 - Dans une `List<T?>`, un `null` déclaré reste à sa place. Les listes d'enums et de sous-modèles à éléments nullables compilent.
 - Un entier enregistré en `NaN` ou infini est traité comme illisible, au lieu de faire lever `fromMap` (champ, liste ou valeur de map).
 - Une plage `ZDateRange` déjà typée est relue telle quelle par un champ simple, au lieu d'être écartée.
-- Une liste de listes fait échouer le build avec un message, au lieu de produire un code qui ne compile pas.
+- Une liste de listes annotée fait échouer le build avec un message, au lieu de produire un code qui ne compile pas.
 
 ### À vérifier dans l'application
 
 - Après régénération, retirez les conversions ajoutées autour de `toMap()` : les éléments d'une liste de dates sont des textes, ceux d'une liste de plages des maps. Un code qui les lisait comme des `DateTime` ou des `ZDateRange` lève désormais.
 - Une application qui écrit `toMap()` elle-même dans Firestore y enregistre des textes là où Firestore recevait des `DateTime` (stockés en `Timestamp`). `zcrud_firestore` relit les deux formes ; une requête serveur sur ces listes, non.
+- Sans `persistAs: timestamp`, une date en heure locale d'une liste est écrite sans fuseau, comme celle d'un champ simple : relue sur un appareil d'un autre fuseau, elle désigne un autre instant. Pour garder l'instant exact, écrire la date en UTC ou déclarer le champ `persistAs: timestamp`.
 
 ## 4.0.0 — 2026-12-24
 
