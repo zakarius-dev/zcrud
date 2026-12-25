@@ -67,6 +67,7 @@ import 'package:zcrud_core/zcrud_core.dart';
 import 'package:zcrud_study_kernel/zcrud_study_kernel.dart';
 
 import 'z_firestore_path_resolver.dart';
+import 'z_unsent_writes_store.dart';
 
 /// Journal minimal **neutre** (aucune dépendance backend). Un échec distant
 /// best-effort, un document corrompu ou une erreur de listener est **loggé** ici
@@ -108,31 +109,44 @@ class _ZResend {
 ///
 /// ## Renvoi des écritures non parvenues
 ///
-/// Chaque fusion — écoute temps réel ou [sync] — envoie au distant ce que le
-/// local a de plus à jour :
+/// Chaque fusion — écoute temps réel ou [sync] — envoie au distant :
 ///
 /// - une entrée **strictement plus récente** que son document distant,
-///   suppression comprise ;
+///   suppression comprise, **si sa dernière écriture locale n'a pas été
+///   confirmée** par le serveur ;
 /// - une entrée **vivante absente** du distant.
 ///
-/// L'arbitrage porte sur `updated_at` : absente ou illisible, une date est la
-/// plus ancienne, et à date égale rien n'est écrit. La date envoyée est celle de
-/// l'entrée locale, et le document distant est remplacé en entier. Une
-/// application qui écrit dans la même collection doit donc tenir `updated_at`,
-/// sans quoi sa modification peut être réécrite.
+/// Savoir ce qui n'est pas confirmé demande un store local qui implémente
+/// [ZUnsentWritesStore] : `HiveZLocalStore` et les stores de ce paquet qui
+/// l'enveloppent. Avec un autre store, seules les entrées absentes partent. Une
+/// entrée sans marque — écrite par `applyMerged`, ou enregistrée avant que le
+/// store ne tienne ces marques — n'est pas renvoyée si son document existe : la
+/// réenregistrer l'envoie.
+///
+/// La marque est levée quand un envoi aboutit (enregistrement, suppression,
+/// restauration ou renvoi), quand le serveur montre la même date que le local,
+/// ou quand le local adopte la version du serveur. Une écriture faite pendant un
+/// envoi garde sa marque.
+///
+/// L'arbitrage porte sur `updated_at`, et à date égale rien n'est écrit. La date
+/// envoyée est celle de l'entrée locale, et le document distant est remplacé en
+/// entier. Une application qui écrit dans la même collection doit donc tenir
+/// `updated_at`, sans quoi un envoi en attente peut réécrire sa modification.
+///
+/// Rien n'est envoyé ni confirmé :
+///
+/// - d'après un instantané servi par le cache de Firestore ;
+/// - d'après un document qui porte des écritures en attente.
 ///
 /// Rien n'est envoyé :
 ///
-/// - d'après un instantané servi par le cache de Firestore ;
-/// - sur un document qui porte des écritures en attente ;
-/// - sur un document distant illisible ;
+/// - sur un document distant illisible, ou sans `updated_at` lisible ;
 /// - pour une entrée d'un autre propriétaire (voir [isForeign]).
 ///
 /// Un envoi refusé est silencieux (signalé à [logger]). Chaque appel à [sync]
-/// envoie tout ce qui reste plus récent. L'écoute, elle, n'envoie pas deux fois
-/// une version acceptée — un serveur qui réécrit `updated_at` ne la fait donc
-/// pas boucler — et ne retente une version refusée que lorsque le serveur apporte
-/// un changement.
+/// retente tout ce qui reste à envoyer. L'écoute, elle, n'envoie pas deux fois
+/// une version acceptée et ne retente une version refusée que lorsque le serveur
+/// apporte un changement.
 ///
 /// **Recherche déléguée** : ce dépôt rend le snapshot local **complet** et ne
 /// traduit aucun `ZDataRequest` (recherche comprise). Il le **déclare** par le
@@ -441,20 +455,51 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
 
   /// Pousse [saved] (matérialisé) au Firestore résolu avec une méta **fraîche**
   /// (`updated_at=now`, `is_deleted:false`) — best-effort (échec loggé + avalé).
+  /// Un envoi abouti lève la marque de l'écriture envoyée.
   Future<void> _bestEffortPushFresh(T saved, {String? collectionId}) async {
     final id = saved.id;
     if (id == null) return; // défensif : put a matérialisé l'id
+    // La date est celle de l'appel, prise avant tout `await` : une suppression
+    // faite entre-temps reste plus récente que ce qui part ici.
     final iso = _clock().toIso8601String();
-    await _bestEffortSet(
+    // La marque est lue AVANT le contenu envoyé : une écriture intercalée en
+    // pose une autre, que la confirmation laisse alors en place.
+    final mark = (await _unsentMarks())[id];
+    final current = mark == null
+        ? null
+        : (await _local.getById(id)).fold<T?>((_) => null, (value) => value);
+    final sent = await _bestEffortSet(
       docId: id,
       map: _cloudMap(
-        entity: saved,
+        entity: current ?? saved,
         id: id,
         isoUpdatedAt: iso,
         isDeleted: false,
       ),
       collectionIdOverride: collectionId,
       label: 'persist→push (id=$id)',
+    );
+    // Contenu non relu (supprimé entre-temps) : rien n'est confirmé.
+    if (sent && mark != null && current != null) await _confirmSent(id, mark);
+  }
+
+  /// Les marques des écritures locales non confirmées ; aucune quand le store ne
+  /// les suit pas, ou ne peut pas les lire.
+  Future<Map<String, String>> _unsentMarks() async {
+    final res = await zUnsentMarksOf(_local);
+    return res.fold((failure) {
+      _log('écritures non confirmées illisibles : ${failure.message}');
+      return const <String, String>{};
+    }, (marks) => marks);
+  }
+
+  /// Lève la marque [mark] de [id] : cette écriture est au serveur.
+  Future<void> _confirmSent(String id, String mark) async {
+    final res = await zConfirmSentOn(_local, id, mark);
+    res.leftMap(
+      (failure) => _log(
+        'écriture envoyée non confirmée (id=$id) : ${failure.message}',
+      ),
     );
   }
 
@@ -479,8 +524,13 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
 
   /// Envoie [entry] depuis une fusion, sauf si elle appartient à un autre
   /// compte. Depuis l'écoute, une même version locale n'est envoyée qu'une fois ;
-  /// après un échec, elle repart quand la vue serveur a changé.
-  void _resend(ZSyncEntry<T> entry, {required bool fromListener}) {
+  /// après un échec, elle repart quand la vue serveur a changé. Un envoi abouti
+  /// lève la marque [mark], lue avant [entry].
+  void _resend(
+    ZSyncEntry<T> entry, {
+    required String? mark,
+    required bool fromListener,
+  }) {
     final id = entry.id;
     if (id == null || _ownedBySomeoneElse(entry.entity)) return;
     final previous = _resends[id];
@@ -496,7 +546,10 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
     final attempt = _ZResend(entry.updatedAt, _serverRank);
     _resends[id] = attempt;
     unawaited(
-      _bestEffortPushEntry(entry).then((sent) => attempt.failed = !sent),
+      _bestEffortPushEntry(entry).then((sent) async {
+        attempt.failed = !sent;
+        if (sent && mark != null) await _confirmSent(id, mark);
+      }),
     );
   }
 
@@ -520,6 +573,7 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   /// une **résurrection** au prochain `sync()`. Le succès est donc la condition
   /// de la purge.
   Future<bool> _propagateTombstoneAwaited(String id) async {
+    final mark = (await _unsentMarks())[id]; // avant le contenu envoyé
     final entries = await _local.syncEntries();
     return entries.fold((_) async => false, (list) async {
       for (final e in list) {
@@ -527,7 +581,7 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
         final entity = e.entity;
         final entityId = entity.id;
         if (entityId == null) return false;
-        return _setReportingSuccess(
+        final sent = await _setReportingSuccess(
           docId: entityId,
           map: _cloudMap(
             entity: entity,
@@ -537,6 +591,9 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
           ),
           label: 'purge→tombstone (id=$id)',
         );
+        // La purge peut encore échouer : l'entrée restante n'est plus à envoyer.
+        if (sent && mark != null) await _confirmSent(id, mark);
+        return sent;
       }
       return false; // entrée introuvable : rien à propager, donc rien à purger
     });
@@ -708,13 +765,15 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
 
   /// Relit l'entrée locale [id] (méta incluse) puis la pousse **verbatim** au
   /// distant (best-effort) — propage un soft-delete (tombstone) ou un restore sans
-  /// dériver la méta vers `now()`.
+  /// dériver la méta vers `now()`. Un envoi abouti lève la marque de l'écriture.
   Future<void> _bestEffortPropagateFromLocal(String id, String label) async {
+    final mark = (await _unsentMarks())[id]; // avant le contenu envoyé
     final entries = await _local.syncEntries();
     await entries.fold((_) async {}, (list) async {
       for (final e in list) {
         if (e.id == id) {
-          await _bestEffortPushEntry(e);
+          final sent = await _bestEffortPushEntry(e);
+          if (sent && mark != null) await _confirmSent(id, mark);
           return;
         }
       }
@@ -730,13 +789,14 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   /// comparaison de `updated_at` **hors-entité** — cloud (`_timeFromRaw`) vs local
   /// (`ZSyncEntry.updatedAt`, méta) ; **adoption** (`local.applyMerged`, verbatim
   /// sans `now()`) **ssi** le cloud est **STRICTEMENT plus récent** OU le local est
-  /// absent ; **renvoi** du local ([_resend]) **ssi** il est **STRICTEMENT plus
-  /// récent**. Un cloud **sans** horodatage n'écrase **jamais** un local présent,
-  /// et perd contre un local daté. Les locaux **non supprimés** absents du cloud
-  /// partent aussi.
+  /// absent ; **renvoi** du local ([_resend]) **ssi** il est **marqué non
+  /// confirmé** et **STRICTEMENT plus récent** ; même date et marque : le serveur
+  /// montre la version locale, la marque est levée. Un cloud **sans** horodatage
+  /// n'écrase **jamais** un local présent et n'est **jamais** réécrit par lui.
+  /// Les locaux **non supprimés** absents du cloud partent aussi.
   ///
   /// [fromCache] et [pendingIds] (documents portant des écritures en attente)
-  /// suspendent les envois, jamais les adoptions.
+  /// suspendent les envois et les confirmations, jamais les adoptions.
   ///
   /// Une panne LOCALE (`syncEntries`/`applyMerged` → `Left`) est une **vraie
   /// erreur** propagée (`Left`) ; le cloud reste best-effort (docs corrompus
@@ -747,6 +807,9 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
     required bool fromCache,
     Set<String> pendingIds = const <String>{},
   }) async {
+    // Les marques AVANT les entrées : une écriture intercalée en pose une autre,
+    // qu'un envoi parti d'ici laisse alors en place.
+    final marks = await _unsentMarks();
     final localRes = await _local.syncEntries();
     final localEntries = localRes.fold<List<ZSyncEntry<T>>?>(
       (_) => null,
@@ -764,6 +827,8 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
     };
     final cloudIds = <String>{};
     final adoptions = <ZSyncEntry<T>>[];
+    // Écritures que le serveur montre : leur marque est à lever.
+    final shown = <String, String>{};
     // Un instantané du cache n'établit ni l'absence ni la date d'un document.
     final maySend = !fromCache;
     if (fromListener && maySend) _noteServerView(cloudDocs);
@@ -793,18 +858,26 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
       // Adopter SSI local absent OU cloud STRICTEMENT plus récent. La clé
       // est TOUJOURS hors-entité (méta) — jamais un `T.updatedAt`. Attention :
       // inverser `isAfter` ferait adopter un cloud plus ANCIEN (régression LWW).
+      final mark = marks[id];
       if (localEntry == null ||
           (cloudTime != null &&
               (localTime == null || cloudTime.isAfter(localTime)))) {
         adoptions.add(ZSyncEntry<T>(entity: entity, meta: cloudMeta));
       } else if (maySend &&
+          mark != null &&
           localTime != null &&
-          (cloudTime == null || localTime.isAfter(cloudTime)) &&
+          // Un document sans date lisible n'est jamais réécrit : rien ne dit
+          // qu'il est plus ancien.
+          cloudTime != null &&
           !pendingIds.contains(id)) {
-        // Même arbitrage que `ZLwwResolver` (`null` = le plus ancien). À date
-        // égale rien ne part : le résolveur renverrait aussi deux corps
-        // différents, donc à chaque fusion une entité sans `==`.
-        _resend(localEntry, fromListener: fromListener);
+        // Deux bornes : sans la marque, un appareil à l'horloge en avance
+        // réécrirait ce qu'un autre a modifié après son envoi ; à date égale
+        // rien ne part, sinon une entité sans `==` repartirait à chaque fusion.
+        if (localTime.isAfter(cloudTime)) {
+          _resend(localEntry, mark: mark, fromListener: fromListener);
+        } else {
+          shown[id] = mark;
+        }
       }
     }
 
@@ -813,11 +886,14 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
       for (final e in localEntries) {
         final id = e.id;
         if (id != null && !e.isDeleted && !cloudIds.contains(id)) {
-          _resend(e, fromListener: fromListener);
+          _resend(e, mark: marks[id], fromListener: fromListener);
         }
       }
     }
 
+    for (final seen in shown.entries) {
+      await _confirmSent(seen.key, seen.value);
+    }
     for (final entry in adoptions) {
       final applied = await _local.applyMerged(entry);
       final failed = applied.fold<ZFailure?>((f) => f, (_) => null);
@@ -880,7 +956,7 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
 
   /// Signature **NEUTRE** (`id → corps`) : aucun type Firestore n'y transite
   /// (AD-5) — le listener extrait les `snap.docs` avant l'appel. Un instantané
-  /// [isFromCache] est adopté, mais rien n'est envoyé d'après lui.
+  /// [isFromCache] est adopté, mais rien n'est envoyé ni confirmé d'après lui.
   @visibleForTesting
   Future<void> handleCloudSnapshot(
     List<MapEntry<String, Map<String, dynamic>>> cloudDocs, {
@@ -943,10 +1019,10 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   // ───────────────────────── sync() best-effort one-shot ───────────────
 
   /// Synchronise **une fois** : pull du snapshot serveur au chemin résolu → merge
-  /// LWW cloud→local et envoi de ce que le local a de plus à jour (voir « Renvoi
-  /// des écritures non parvenues ») → `Right(unit)`. Les envois ne sont pas
+  /// LWW cloud→local et envoi de ce qui n'est pas parti (voir « Renvoi des
+  /// écritures non parvenues ») → `Right(unit)`. Les envois ne sont pas
   /// attendus. Une réponse servie par le cache de Firestore est adoptée, mais
-  /// rien n'est envoyé d'après elle.
+  /// rien n'est envoyé ni confirmé d'après elle.
   ///
   /// **`Right(unit)` si déconnecté / panne distante** (AD-9) : `isConnected==false`
   /// court-circuite ; une `FirebaseException` (ou un chemin non résolu) est

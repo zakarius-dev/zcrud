@@ -87,3 +87,7 @@ export 'src/data/z_study_structure_firestore_repositories.dart';
 // aucun gestionnaire d'état/`firebase_auth`/`connectivity_plus` — invariant
 // AD-15).
 export 'src/data/z_study_sync_orchestrator.dart';
+// Capacité facultative d'un store local : suivre les écritures que le serveur
+// n'a pas confirmées (`ZUnsentWritesStore`). Les relais internes ne sont pas
+// exportés.
+export 'src/data/z_unsent_writes_store.dart' show ZUnsentWritesStore;

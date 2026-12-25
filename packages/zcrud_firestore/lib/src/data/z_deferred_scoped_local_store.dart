@@ -9,6 +9,9 @@
 ///
 /// [dispose] ferme les box que ce store a ouvertes. Il ne faut pas lui
 /// passer un store partagé : le dépôt qui reçoit ce store appelle [dispose].
+///
+/// Quand le store ouvert implémente [ZUnsentWritesStore], sa capacité est
+/// relayée pour le scope courant. Sans scope, aucune marque n'est rapportée.
 library;
 
 import 'dart:async';
@@ -18,9 +21,11 @@ import 'package:hive/hive.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import 'hive_z_local_store.dart';
+import 'z_unsent_writes_store.dart';
 
 /// Ouvre une box cloisonnée à la demande.
-class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
+class ZDeferredScopedLocalStore<T extends ZEntity>
+    implements ZLocalStore<T>, ZUnsentWritesStore {
   /// [scope] est lu à chaque opération. [open] doit rendre un store que
   /// cette instance possède (elle le fermera).
   // Le paramètre public s'appelle `open` ; le champ reste privé.
@@ -346,6 +351,18 @@ class ZDeferredScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
     () => const Left<ZFailure, Unit>(
       ZDomainFailure('signed out: refusing to open the unscoped box'),
     ),
+  );
+
+  @override
+  Future<ZResult<Map<String, String>>> unsentMarks() => _withStore(
+    (ZLocalStore<T> store) => zUnsentMarksOf(store),
+    () => Right<ZFailure, Map<String, String>>(<String, String>{}),
+  );
+
+  @override
+  Future<ZResult<Unit>> confirmSent(String id, String mark) => _withStore(
+    (ZLocalStore<T> store) => zConfirmSentOn(store, id, mark),
+    () => const Right<ZFailure, Unit>(unit),
   );
 
   @override

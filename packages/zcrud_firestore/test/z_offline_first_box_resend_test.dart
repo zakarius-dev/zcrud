@@ -1,17 +1,20 @@
-// Renvoi par `ZOfflineFirstBoxRepository` des écritures non parvenues.
+// Renvoi par `ZOfflineFirstBoxRepository` des écritures non parvenues, et marque
+// d'envoi (`ZUnsentWritesStore`) tenue par les stores locaux.
 //
 // Backend : `fake_cloud_firestore` enveloppé d'un enregistreur (il compte les
-// `set` du dépôt, les refuse à la demande, sert des instantanés « cache » ou
-// « en attente ») + `HiveZLocalStore` réel. Tout passe par le câblage public
-// (`sync()`, écoute, `handleCloudSnapshot`).
+// `set` du dépôt, les refuse ou les retient à la demande, sert des instantanés
+// « cache » ou « en attente ») + `HiveZLocalStore` réel. Tout passe par le
+// câblage public (`save`, `sync()`, écoute, `handleCloudSnapshot`).
 //
 // Les scénarios de boucle plafonnent les réactions simulées (`_maxReactions`) :
 // une boucle y rougit par assertion au lieu de figer la suite.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:zcrud_core/zcrud_core.dart';
@@ -33,19 +36,104 @@ class _Note extends ZEntity {
   Map<String, dynamic> toMap() => <String, dynamic>{'id': id, 'title': title};
 }
 
+/// Entité qui garde dans `extra` toute clé qu'elle ne connaît pas.
+class _Loose extends ZEntity {
+  const _Loose({this.id, required this.extra});
+
+  @override
+  final String? id;
+  final Map<String, dynamic> extra;
+
+  static _Loose fromMap(Map<String, dynamic> map) => _Loose(
+    id: map['id'] as String?,
+    extra: <String, dynamic>{
+      for (final e in map.entries)
+        if (e.key != 'id' && e.key != 'updated_at' && e.key != 'is_deleted')
+          e.key: e.value,
+    },
+  );
+
+  Map<String, dynamic> toMap() => <String, dynamic>{'id': id, ...extra};
+}
+
+/// Un store écrit par une application : le port seul, sans suivi des envois.
+class _PlainStore implements ZLocalStore<_Note> {
+  _PlainStore(this.inner);
+
+  final ZLocalStore<_Note> inner;
+
+  @override
+  Stream<List<_Note>> watchAll() => inner.watchAll();
+  @override
+  Future<ZResult<List<_Note>>> getAll() => inner.getAll();
+  @override
+  Future<ZResult<_Note>> getById(String id) => inner.getById(id);
+  @override
+  Future<ZResult<_Note>> put(_Note item) => inner.put(item);
+  @override
+  Future<ZResult<_Note>> putMerged(_Note item) => inner.putMerged(item);
+  @override
+  Future<ZResult<Unit>> softDelete(String id) => inner.softDelete(id);
+  @override
+  Future<ZResult<Unit>> restore(String id) => inner.restore(id);
+  @override
+  Future<ZResult<List<ZSyncEntry<_Note>>>> syncEntries() => inner.syncEntries();
+  @override
+  Future<ZResult<Unit>> applyMerged(ZSyncEntry<_Note> entry) =>
+      inner.applyMerged(entry);
+  @override
+  Future<ZResult<Unit>> purge(String id) => inner.purge(id);
+  @override
+  Future<ZResult<Unit>> clear() => inner.clear();
+  @override
+  void dispose() => inner.dispose();
+}
+
+/// Store dont la purge échoue.
+class _PurgeRefused extends ZNonOwningLocalStore<_Note> {
+  _PurgeRefused(super.inner);
+
+  @override
+  Future<ZResult<Unit>> purge(String id) async =>
+      const Left<ZFailure, Unit>(ZCacheFailure('purge refusée'));
+}
+
+/// Store qui exécute [beforeMarks] au moment où le dépôt lit les marques : une
+/// écriture de l'application s'intercale entre la marque et le contenu.
+class _Interleaving extends ZNonOwningLocalStore<_Note> {
+  _Interleaving(super.inner);
+
+  Future<void> Function()? beforeMarks;
+
+  @override
+  Future<ZResult<Map<String, String>>> unsentMarks() async {
+    final hook = beforeMarks;
+    beforeMarks = null;
+    if (hook != null) await hook();
+    return super.unsentMarks();
+  }
+}
+
 typedef _Docs = List<MapEntry<String, Map<String, dynamic>>>;
 
 const int _maxReactions = 20;
+const String _markKey = '_zcrud_unsent';
 
 /// Firestore enregistreur.
 class _Firestore extends FakeFirebaseFirestore {
   /// `id` de chaque `set` demandé par le dépôt, refusé ou non.
   final List<String> writes = <String>[];
 
+  /// Corps de chaque `set` demandé.
+  final List<Map<String, dynamic>> sent = <Map<String, dynamic>>[];
+
   /// `set` dont l'issue n'est pas encore rendue au dépôt.
   int inFlight = 0;
 
   bool reject = false;
+
+  /// Retient le prochain `set` jusqu'à sa résolution.
+  Completer<void>? hold;
 
   /// `true` : la réaction au refus passe AVANT que l'échec ne soit rendu.
   bool reactBeforeFailing = false;
@@ -128,16 +216,25 @@ class _Doc implements DocumentReference<Map<String, dynamic>> {
   @override
   Future<void> set(Map<String, dynamic> data, [SetOptions? options]) async {
     db.writes.add(inner.id);
+    db.sent.add(Map<String, dynamic>.of(data));
+    final reject = db.reject;
+    final hold = db.hold;
+    db.hold = null;
     db.inFlight++;
     try {
-      await _apply(data, options);
+      if (hold != null) await hold.future;
+      await _apply(data, options, reject);
     } finally {
       db.inFlight--;
     }
   }
 
-  Future<void> _apply(Map<String, dynamic> data, SetOptions? options) async {
-    if (db.reject) {
+  Future<void> _apply(
+    Map<String, dynamic> data,
+    SetOptions? options,
+    bool reject,
+  ) async {
+    if (reject) {
       final react = db.onReject;
       if (react != null && db._reactions++ < _maxReactions) {
         if (db.reactBeforeFailing) {
@@ -217,6 +314,7 @@ class _Metadata implements SnapshotMetadata {
 
 final DateTime _old = DateTime.utc(2020);
 final DateTime _new = DateTime.utc(2026, 6, 1, 12, 0, 0, 123, 456);
+final DateTime _later = _new.add(const Duration(minutes: 1));
 
 ZSyncEntry<_Note> _entry(
   String id,
@@ -239,15 +337,36 @@ Future<void> _settle(_Firestore db) async {
   }
 }
 
+/// Laisse partir les envois sans attendre ceux qui sont retenus.
+Future<void> _tick() =>
+    Future<void>.delayed(const Duration(milliseconds: 40));
+
+/// Les `id` que [store] tient pour non confirmés.
+Future<Set<String>> _marked(Object store) async =>
+    (await (store as ZUnsentWritesStore).unsentMarks())
+        .getOrElse(() => fail('unsentMarks'))
+        .keys
+        .toSet();
+
+Future<String> _markOf(ZUnsentWritesStore store, String id) async =>
+    (await store.unsentMarks()).getOrElse(() => fail('unsentMarks'))[id]!;
+
+Map<String, dynamic> _record(String box, String id) =>
+    jsonDecode(Hive.box<dynamic>(box).get(id) as String)
+        as Map<String, dynamic>;
+
 void main() {
   late Directory tmp;
   late _Firestore db;
+  // Horloge partagée par les stores et les dépôts de l'essai.
+  late DateTime now;
   var boxSeq = 0;
 
   setUp(() {
     tmp = Directory.systemTemp.createTempSync('offline_first_resend_test');
     Hive.init(tmp.path);
     db = _Firestore();
+    now = _new;
   });
 
   tearDown(() async {
@@ -255,15 +374,22 @@ void main() {
     if (tmp.existsSync()) tmp.deleteSync(recursive: true);
   });
 
-  Future<HiveZLocalStore<_Note>> openLocal() async => HiveZLocalStore<_Note>(
-    box: await Hive.openBox<dynamic>('resend_${boxSeq++}'),
-    kind: 'note',
-    fromMap: _Note.fromMap,
-    toMap: (n) => n.toMap(),
-  );
+  Future<HiveZLocalStore<_Note>> openLocal([String? box]) async =>
+      HiveZLocalStore<_Note>(
+        box: await Hive.openBox<dynamic>(box ?? 'resend_${boxSeq++}'),
+        kind: 'note',
+        fromMap: _Note.fromMap,
+        toMap: (n) => n.toMap(),
+        clock: () => now,
+      );
+
+  ZFirestorePathResolver resolver() =>
+      ZFirestorePathResolver(<String, ZFirestorePathRule>{
+        'note': const ZFirestorePathRule.flatTopLevel(collection: 'notes'),
+      });
 
   ZOfflineFirstBoxRepository<_Note> open(
-    HiveZLocalStore<_Note> local, {
+    ZLocalStore<_Note> local, {
     bool autoListen = false,
     String? userId,
     Map<String, dynamic> Function(_Note)? encode,
@@ -271,22 +397,38 @@ void main() {
     final repo = ZOfflineFirstBoxRepository<_Note>(
       local: local,
       firestore: db,
-      resolver: ZFirestorePathResolver(<String, ZFirestorePathRule>{
-        'note': const ZFirestorePathRule.flatTopLevel(collection: 'notes'),
-      }),
+      resolver: resolver(),
       kind: 'note',
       decode: _Note.fromMap,
       encode: encode ?? (n) => n.toMap(),
       userId: userId,
+      clock: () => now,
       autoListen: autoListen,
     );
     addTearDown(repo.dispose);
     return repo;
   }
 
+  /// Une écriture locale datée [at], jamais envoyée.
+  Future<void> write(
+    ZLocalStore<_Note> local,
+    String id,
+    String title, [
+    DateTime? at,
+  ]) async {
+    now = at ?? _new;
+    expect((await local.put(_Note(id: id, title: title))).isRight(), isTrue);
+  }
+
   /// Un instantané confirmé par le serveur, tel que l'écoute le reçoit.
-  Future<void> echo(ZOfflineFirstBoxRepository<_Note> repo) async =>
-      repo.handleCloudSnapshot(await db.view(), hasPendingWrites: false);
+  Future<void> echo(
+    ZOfflineFirstBoxRepository<_Note> repo, {
+    bool fromCache = false,
+  }) async => repo.handleCloudSnapshot(
+    await db.view(),
+    hasPendingWrites: false,
+    isFromCache: fromCache,
+  );
 
   /// Le même, suivi de l'attente des envois.
   Future<void> snapshot(ZOfflineFirstBoxRepository<_Note> repo) async {
@@ -299,9 +441,30 @@ void main() {
     await _settle(db);
   }
 
-  group('renvoi d\'une version locale plus récente', () {
+  /// Une sauvegarde refusée par le serveur puis un `sync` : elle part une fois.
+  Future<void> resendsThrough(
+    ZLocalStore<_Note> store, {
+    String id = 'a',
+  }) async {
+    final repo = open(store);
+    await db.seed(id, 'ancien', at: _old);
+    db.reject = true;
+    expect((await repo.save(_Note(id: id, title: 'modifié'))).isRight(), isTrue);
+    await _settle(db);
+    expect(await _marked(store), <String>{id});
+
+    db.reject = false;
+    await sync(repo);
+    expect((await db.read(id))!['title'], 'modifié');
+    expect(await _marked(store), isEmpty);
+    await sync(repo);
+    expect(db.writes, <String>[id, id]);
+  }
+
+  group('renvoi d\'une écriture non parvenue', () {
     test('une modification dont l\'envoi a échoué part au sync suivant', () async {
-      final repo = open(await openLocal());
+      final local = await openLocal();
+      final repo = open(local);
       await db.seed('a', 'ancien', at: _old);
 
       db.reject = true; // l'envoi de la sauvegarde échoue
@@ -311,11 +474,16 @@ void main() {
       );
       await _settle(db);
       expect((await db.read('a'))!['title'], 'ancien');
+      expect(await _marked(local), <String>{'a'});
 
       db.reject = false;
       await sync(repo);
 
       expect((await db.read('a'))!['title'], 'modifié');
+      expect(db.writes, <String>['a', 'a']);
+      expect(await _marked(local), isEmpty);
+      await sync(repo);
+      await snapshot(repo);
       expect(db.writes, <String>['a', 'a']);
     });
 
@@ -329,18 +497,62 @@ void main() {
       expect((await repo.softDelete('a')).isRight(), isTrue);
       await _settle(db);
       expect((await db.read('a'))!['is_deleted'], isFalse);
+      expect(await _marked(local), <String>{'a'});
 
       db.reject = false;
       await sync(repo);
 
       expect((await db.read('a'))!['is_deleted'], isTrue);
+      expect(await _marked(local), isEmpty);
+    });
+
+    test('une restauration dont l\'envoi a échoué part aussi', () async {
+      final local = await openLocal();
+      final repo = open(local);
+      await db.seed('a', 'vivant', at: _old);
+      await sync(repo);
+      expect((await repo.softDelete('a')).isRight(), isTrue);
+      await _settle(db);
+
+      db.reject = true;
+      now = _later;
+      expect((await repo.restore('a')).isRight(), isTrue);
+      await _settle(db);
+      expect((await db.read('a'))!['is_deleted'], isTrue);
+
+      db.reject = false;
+      await sync(repo);
+
+      expect((await db.read('a'))!['is_deleted'], isFalse);
+      expect(await _marked(local), isEmpty);
+    });
+
+    test('une écriture préservante (saveMerging) non parvenue part aussi', () async {
+      final local = await openLocal();
+      final repo = open(local);
+      await db.seed('a', 'ancien', at: _old);
+
+      db.reject = true;
+      expect(
+        (await repo.saveMerging(const _Note(id: 'a', title: 'modifié')))
+            .isRight(),
+        isTrue,
+      );
+      await _settle(db);
+      expect(await _marked(local), <String>{'a'});
+
+      db.reject = false;
+      await sync(repo);
+
+      expect((await db.read('a'))!['title'], 'modifié');
     });
 
     test('l\'écoute renvoie aussi, avec la date locale telle quelle', () async {
       final local = await openLocal();
       final repo = open(local);
       await db.seed('a', 'ancien', at: _old);
-      await local.applyMerged(_entry('a', 'récent', _new));
+      await write(local, 'a', 'récent');
+      now = _later; // le renvoi ne réestampille pas
 
       await snapshot(repo);
 
@@ -348,10 +560,12 @@ void main() {
       expect(doc['title'], 'récent');
       expect(doc['updated_at'], _new.toIso8601String());
       expect(db.writes, <String>['a']);
+      expect(await _marked(local), isEmpty);
     });
 
     test('la purge abandonnée propage son tombstone au sync suivant', () async {
-      final repo = open(await openLocal());
+      final local = await openLocal();
+      final repo = open(local);
       await db.seed('a', 'vivant', at: _old);
       await sync(repo);
 
@@ -363,7 +577,47 @@ void main() {
       await sync(repo);
 
       expect((await db.read('a'))!['is_deleted'], isTrue);
+      expect(await _marked(local), isEmpty);
     });
+
+    test('un tombstone parti n\'est plus marqué si la purge échoue', () async {
+      final local = await openLocal();
+      final repo = open(_PurgeRefused(local));
+      await db.seed('a', 'vivant', at: _old);
+      await sync(repo);
+
+      expect((await repo.purgeLocalPropagatingTombstone('a')).isLeft(), isTrue);
+
+      expect((await db.read('a'))!['is_deleted'], isTrue);
+      expect(await _marked(local), isEmpty);
+    });
+
+    test(
+      'après un redémarrage : un seul renvoi, la marque levée, puis plus rien',
+      () async {
+        final before = await openLocal('redemarrage');
+        final first = open(before);
+        await db.seed('a', 'ancien', at: _old);
+        db.reject = true;
+        await first.save(const _Note(id: 'a', title: 'modifié'));
+        await _settle(db);
+        first.dispose();
+        await Hive.box<dynamic>('redemarrage').close();
+        db.reject = false;
+
+        final local = await openLocal('redemarrage');
+        final repo = open(local);
+        await sync(repo);
+
+        expect((await db.read('a'))!['title'], 'modifié');
+        expect(db.writes, <String>['a', 'a']);
+        expect(await _marked(local), isEmpty);
+        await sync(repo);
+        open(local, autoListen: true);
+        await _settle(db);
+        expect(db.writes, <String>['a', 'a']);
+      },
+    );
 
     test('une entrée d\'un autre compte n\'est pas renvoyée', () async {
       final local = await openLocal();
@@ -377,7 +631,7 @@ void main() {
       );
       for (final id in <String>['autre', 'mien']) {
         await db.seed(id, 'ancien', at: _old);
-        await local.applyMerged(_entry(id, 'récent', _new));
+        await write(local, id, 'récent');
       }
 
       await sync(repo);
@@ -385,22 +639,51 @@ void main() {
 
       expect(db.writes, <String>['mien']);
     });
+  });
 
+  group('rien par-dessus le serveur', () {
     test(
-      'un distant sans updated_at est le plus ancien ; deux dates absentes : rien',
+      'horloge en avance : après un envoi réussi, la modification d\'un autre '
+      'appareil reste',
       () async {
         final local = await openLocal();
         final repo = open(local);
-        await db.seed('datee', 'distant');
-        await db.seed('sans', 'distant');
-        await local.applyMerged(_entry('datee', 'local', _new));
-        await local.applyMerged(_entry('sans', 'local', null));
+        await db.seed('a', 'ancien', at: _old);
+        now = DateTime.utc(2030); // l'appareil A avance
+        await repo.save(const _Note(id: 'a', title: 'de A'));
+        await _settle(db);
+        expect((await db.read('a'))!['title'], 'de A');
+        expect(await _marked(local), isEmpty);
 
+        // L'appareil B, à l'heure, modifie ensuite le même document.
+        await db.seed('a', 'de B', at: _new);
         await sync(repo);
+        await snapshot(repo);
+        open(local, autoListen: true);
+        await _settle(db);
 
-        expect(db.writes, <String>['datee']);
+        expect((await db.read('a'))!['title'], 'de B');
+        expect(db.writes, <String>['a']);
       },
     );
+
+    test('un document sans updated_at lisible n\'est jamais réécrit', () async {
+      final local = await openLocal();
+      final repo = open(local);
+      await db.seed('sans', 'distant');
+      await db.seed('illisible', 'distant', at: 'hier soir');
+      await write(local, 'sans', 'local');
+      await write(local, 'illisible', 'local');
+
+      await sync(repo);
+      await snapshot(repo);
+      open(local, autoListen: true);
+      await _settle(db);
+
+      expect(db.writes, isEmpty);
+      expect((await db.read('sans'))!['title'], 'distant');
+      expect(await _marked(local), <String>{'sans', 'illisible'});
+    });
 
     test('un document distant illisible n\'est pas réécrit', () async {
       final local = await openLocal();
@@ -410,8 +693,77 @@ void main() {
         'updated_at': _old.toIso8601String(),
         'is_deleted': false,
       });
-      await local.applyMerged(_entry('a', 'local', _new));
+      await write(local, 'a', 'local');
 
+      await sync(repo);
+      await snapshot(repo);
+
+      expect(db.writes, isEmpty);
+    });
+
+    test(
+      'une boîte existante sans marque : aucun renvoi ; réenregistrer envoie',
+      () async {
+        final box = await Hive.openBox<dynamic>('existante');
+        for (final id in <String>['a', 'b']) {
+          await box.put(
+            id,
+            jsonEncode(<String, dynamic>{
+              'id': id,
+              'title': 'local',
+              'updated_at': _new.toIso8601String(),
+              'is_deleted': id == 'b',
+            }),
+          );
+          await db.seed(id, 'distant', at: _old);
+        }
+        final local = await openLocal('existante');
+        final repo = open(local);
+
+        await sync(repo);
+        await snapshot(repo);
+
+        expect(db.writes, isEmpty);
+        expect(await _marked(local), isEmpty);
+
+        now = _later;
+        await repo.save(const _Note(id: 'a', title: 'local'));
+        await _settle(db);
+        expect((await db.read('a'))!['title'], 'local');
+      },
+    );
+
+    test(
+      'un store sans la capacité : aucun renvoi des plus récentes ; les '
+      'absentes partent',
+      () async {
+        final hive = await openLocal();
+        final repo = open(_PlainStore(hive));
+        await db.seed('a', 'ancien', at: _old);
+        db.reject = true;
+        await repo.save(const _Note(id: 'a', title: 'modifié'));
+        await _settle(db);
+        db.reject = false;
+        await write(hive, 'x', 'neuf');
+
+        await sync(repo);
+        await snapshot(repo);
+
+        expect(db.writes, <String>['a', 'x']);
+        expect((await db.read('a'))!['title'], 'ancien');
+      },
+    );
+
+    test('la version adoptée du serveur n\'est plus marquée', () async {
+      final local = await openLocal();
+      final repo = open(local);
+      await write(local, 'a', 'local', _old);
+      await db.seed('a', 'serveur', at: _new);
+      await sync(repo);
+      expect(await _marked(local), isEmpty);
+
+      // Le serveur revient à une date plus ancienne : rien à y renvoyer.
+      await db.seed('a', 'restauré', at: _old);
       await sync(repo);
       await snapshot(repo);
 
@@ -419,11 +771,213 @@ void main() {
     });
   });
 
+  group('levée de la marque', () {
+    test('écho à date égale : marque levée sans envoi', () async {
+      final local = await openLocal();
+      final repo = open(local);
+      await write(local, 'a', 'local');
+      await db.seed('a', 'local', at: _new);
+
+      await snapshot(repo);
+
+      expect(db.writes, isEmpty);
+      expect(await _marked(local), isEmpty);
+    });
+
+    test(
+      'écho à date égale venu du cache ou en attente : la marque reste',
+      () async {
+        final local = await openLocal();
+        final repo = open(local);
+        await write(local, 'a', 'local');
+        await db.seed('a', 'local', at: _new);
+
+        db.fromCache = true;
+        await sync(repo);
+        await echo(repo, fromCache: true);
+        expect(await _marked(local), <String>{'a'});
+
+        db.fromCache = false;
+        db.pending.add('a');
+        await sync(repo);
+        await repo.handleCloudSnapshot(await db.view(), hasPendingWrites: true);
+        expect(await _marked(local), <String>{'a'});
+
+        db.pending.clear();
+        await sync(repo);
+        expect(await _marked(local), isEmpty);
+        expect(db.writes, isEmpty);
+      },
+    );
+
+    test(
+      'modification pendant un envoi en vol : la marque reste, la suite part',
+      () async {
+        final local = await openLocal();
+        final repo = open(local);
+        final held = db.hold = Completer<void>();
+        await repo.save(const _Note(id: 'a', title: 'v1')); // retenu
+        await _tick();
+        expect(db.writes, <String>['a']);
+
+        db.reject = true;
+        now = _later;
+        await repo.save(const _Note(id: 'a', title: 'v2')); // refusé
+        await _tick();
+        held.complete();
+        await _settle(db);
+
+        expect((await db.read('a'))!['title'], 'v1');
+        expect(await _marked(local), <String>{'a'});
+        db.reject = false;
+        await sync(repo);
+        expect((await db.read('a'))!['title'], 'v2');
+        expect(await _marked(local), isEmpty);
+      },
+    );
+
+    test('modification pendant un renvoi en vol : la marque reste', () async {
+      final local = await openLocal();
+      final repo = open(local);
+      await db.seed('a', 'ancien', at: _old);
+      await write(local, 'a', 'v1');
+      final held = db.hold = Completer<void>();
+      expect((await repo.sync()).isRight(), isTrue); // renvoi retenu
+      await _tick();
+
+      db.reject = true;
+      now = _later;
+      await repo.save(const _Note(id: 'a', title: 'v2'));
+      await _tick();
+      held.complete();
+      await _settle(db);
+
+      expect((await db.read('a'))!['title'], 'v1');
+      expect(await _marked(local), <String>{'a'});
+      db.reject = false;
+      await sync(repo);
+      expect((await db.read('a'))!['title'], 'v2');
+    });
+
+    // Une écriture intercalée entre la lecture de la marque et celle du contenu :
+    // la marque lue est la sienne, le contenu envoyé doit l'être aussi.
+    test('écriture intercalée à l\'enregistrement : rien n\'est perdu', () async {
+      final hive = await openLocal();
+      final store = _Interleaving(hive);
+      final repo = open(store);
+      store.beforeMarks = () => write(hive, 'a', 'v2', _later);
+
+      await repo.save(const _Note(id: 'a', title: 'v1'));
+      await _settle(db);
+
+      expect((await db.read('a'))!['title'], 'v2');
+      expect(await _marked(hive), isEmpty);
+    });
+
+    test(
+      'suppression intercalée à l\'enregistrement : elle part au sync suivant',
+      () async {
+        final hive = await openLocal();
+        final store = _Interleaving(hive);
+        final repo = open(store);
+        store.beforeMarks = () async {
+          now = _later;
+          await hive.softDelete('a');
+        };
+
+        await repo.save(const _Note(id: 'a', title: 'v1'));
+        await _settle(db);
+        expect((await db.read('a'))!['is_deleted'], isFalse);
+
+        await sync(repo);
+        expect((await db.read('a'))!['is_deleted'], isTrue);
+        expect(await _marked(hive), isEmpty);
+      },
+    );
+
+    test('écriture intercalée à la suppression : rien n\'est perdu', () async {
+      final hive = await openLocal();
+      final store = _Interleaving(hive);
+      final repo = open(store);
+      await db.seed('a', 'vivant', at: _old);
+      await sync(repo);
+      store.beforeMarks = () => write(hive, 'a', 'v2', _later);
+
+      await repo.softDelete('a');
+      await _settle(db);
+
+      expect((await db.read('a'))!['title'], 'v2');
+      expect((await db.read('a'))!['is_deleted'], isFalse);
+      expect(await _marked(hive), isEmpty);
+    });
+
+    test('écriture intercalée à la fusion : rien n\'est perdu', () async {
+      final hive = await openLocal();
+      final store = _Interleaving(hive);
+      final repo = open(store);
+      await db.seed('a', 'ancien', at: _old);
+      await write(hive, 'a', 'v1');
+      store.beforeMarks = () => write(hive, 'a', 'v2', _later);
+
+      await sync(repo);
+
+      expect((await db.read('a'))!['title'], 'v2');
+      expect(await _marked(hive), isEmpty);
+    });
+
+    test(
+      'confirmSent : une marque périmée ne lève rien ; la levée ne touche ni '
+      'updated_at ni is_deleted',
+      () async {
+        final local = await openLocal('confirme');
+        await write(local, 'a', 'v1');
+        final stale = await _markOf(local, 'a');
+        await write(local, 'a', 'v2'); // même date, autre écriture
+
+        expect((await local.confirmSent('a', stale)).isRight(), isTrue);
+        expect(await _marked(local), <String>{'a'});
+
+        await write(local, 'mort', 'supprimée');
+        await local.softDelete('mort');
+        now = _later; // une levée qui réestampillerait se verrait
+        for (final id in <String>['a', 'mort']) {
+          final before = _record('confirme', id);
+          final mark = await _markOf(local, id);
+          expect((await local.confirmSent(id, mark)).isRight(), isTrue);
+          expect(_record('confirme', id), before..remove(_markKey));
+        }
+        expect(await _marked(local), isEmpty);
+        expect((await local.confirmSent('absent', stale)).isRight(), isTrue);
+      },
+    );
+
+    test('la levée d\'une marque ne réémet pas watchAll', () async {
+      final local = await openLocal();
+      final seen = <List<String>>[];
+      final sub = local.watchAll().listen(
+        (list) => seen.add(<String>[for (final n in list) n.title]),
+      );
+      addTearDown(sub.cancel);
+      await _tick();
+      await write(local, 'a', 'v1');
+      await _tick();
+
+      await local.confirmSent('a', await _markOf(local, 'a'));
+      await _tick();
+      expect(seen, <List<String>>[<String>[], <String>['v1']]);
+
+      await local.softDelete('a');
+      await _tick();
+      expect(seen.last, isEmpty);
+      expect(seen, hasLength(3));
+    });
+  });
+
   group('aucune boucle', () {
     test('aller-retour complet par l\'écoute : un seul envoi', () async {
       final local = await openLocal();
       await db.seed('a', 'ancien', at: _old);
-      await local.applyMerged(_entry('a', 'récent', _new));
+      await write(local, 'a', 'récent');
 
       open(local, autoListen: true);
       await _settle(db);
@@ -439,7 +993,7 @@ void main() {
       final local = await openLocal();
       final repo = open(local);
       await db.seed('a', 'ancien', at: _old);
-      await local.applyMerged(_entry('a', 'récent', _new));
+      await write(local, 'a', 'récent');
 
       await sync(repo);
       await sync(repo);
@@ -464,38 +1018,34 @@ void main() {
       };
       for (final form in forms.entries) {
         await db.seed(form.key, 'distant', at: form.value);
-        await local.applyMerged(_entry(form.key, 'local', _new));
+        await write(local, form.key, 'local');
       }
 
       await sync(repo);
       await snapshot(repo);
 
       expect(db.writes, isEmpty);
+      expect(await _marked(local), isEmpty);
     });
 
-    test(
-      'serveur qui réécrit updated_at : un seul envoi depuis l\'écoute',
-      () async {
-        final local = await openLocal();
-        await db.seed('a', 'ancien', at: _old);
-        await local.applyMerged(_entry('a', 'récent', _new));
-        // Une fonction serveur convertit la date en `Timestamp` tronqué à la
-        // milliseconde : le local redevient « plus récent » à chaque écho.
-        db.onAccept = (id) => db.server().doc(id).set(<String, dynamic>{
-          'updated_at': Timestamp.fromMillisecondsSinceEpoch(
-            _new.millisecondsSinceEpoch,
-          ),
-        }, SetOptions(merge: true));
+    test('serveur qui réécrit updated_at : un seul envoi', () async {
+      final local = await openLocal();
+      await db.seed('a', 'ancien', at: _old);
+      await write(local, 'a', 'récent');
+      // Une fonction serveur convertit la date en `Timestamp` tronqué à la
+      // milliseconde : le local redevient « plus récent » à chaque écho.
+      db.onAccept = (id) => db.server().doc(id).set(<String, dynamic>{
+        'updated_at': Timestamp.fromMillisecondsSinceEpoch(
+          _new.millisecondsSinceEpoch,
+        ),
+      }, SetOptions(merge: true));
 
-        final repo = open(local, autoListen: true);
-        await _settle(db);
-        expect(db.writes, <String>['a']);
+      final repo = open(local, autoListen: true);
+      await _settle(db);
+      await sync(repo);
 
-        // `sync()` est un appel explicite : il renvoie, une fois.
-        await sync(repo);
-        expect(db.writes, <String>['a', 'a']);
-      },
-    );
+      expect(db.writes, <String>['a']);
+    });
 
     test(
       'envoi refusé : le retour arrière ne relance pas ; un changement du '
@@ -504,7 +1054,7 @@ void main() {
         final local = await openLocal();
         final repo = open(local);
         await db.seed('a', 'ancien', at: _old);
-        await local.applyMerged(_entry('a', 'récent', _new));
+        await write(local, 'a', 'récent');
         db.reject = true;
         db.onReject = () => echo(repo);
 
@@ -521,6 +1071,7 @@ void main() {
 
         db.reject = false;
         await sync(repo);
+        await sync(repo);
         expect(db.writes, <String>['a', 'a', 'a', 'a']);
         expect((await db.read('a'))!['title'], 'récent');
       },
@@ -530,7 +1081,7 @@ void main() {
       final local = await openLocal();
       final repo = open(local);
       await db.seed('a', 'ancien', at: _old);
-      await local.applyMerged(_entry('a', 'récent', _new));
+      await write(local, 'a', 'récent');
       db
         ..reject = true
         ..reactBeforeFailing = true
@@ -547,7 +1098,7 @@ void main() {
     test('création refusée (absente du distant) : pas de boucle', () async {
       final local = await openLocal();
       final repo = open(local);
-      await local.applyMerged(_entry('x', 'neuf', _new));
+      await write(local, 'x', 'neuf');
       db.reject = true;
       db.onReject = () => echo(repo);
 
@@ -562,7 +1113,7 @@ void main() {
       for (final id in <String>['a', 'b']) {
         await db.seed(id, 'ancien', at: _old);
       }
-      await local.applyMerged(_entry('a', 'récent', _new));
+      await write(local, 'a', 'récent');
       db.reject = true;
       db.onReject = () => echo(repo);
 
@@ -580,8 +1131,8 @@ void main() {
       final local = await openLocal();
       final repo = open(local);
       await db.seed('a', 'ancien', at: _old);
-      await local.applyMerged(_entry('a', 'récent', _new));
-      await local.applyMerged(_entry('x', 'neuf', _new));
+      await write(local, 'a', 'récent');
+      await write(local, 'x', 'neuf');
       db.fromCache = true;
 
       await sync(repo);
@@ -594,8 +1145,8 @@ void main() {
       () async {
         final local = await openLocal();
         await db.seed('a', 'ancien', at: _old);
-        await local.applyMerged(_entry('a', 'récent', _new));
-        await local.applyMerged(_entry('x', 'neuf', _new));
+        await write(local, 'a', 'récent');
+        await write(local, 'x', 'neuf');
         db.fromCache = true;
 
         open(local, autoListen: true);
@@ -615,16 +1166,10 @@ void main() {
       () async {
         final local = await openLocal();
         final repo = open(local);
-        // Suppression en cours d'envoi : l'horodatage serveur se lit `null`.
-        await db.server().doc('a').set(<String, dynamic>{
-          'id': 'a',
-          'title': 'supprimé',
-          'updated_at': null,
-          'is_deleted': true,
-        });
+        await db.seed('a', 'en cours d\'envoi', at: _old);
         await db.seed('b', 'ancien', at: _old);
-        await local.applyMerged(_entry('a', 'vivant', _new));
-        await local.applyMerged(_entry('b', 'récent', _new));
+        await write(local, 'a', 'récent');
+        await write(local, 'b', 'récent');
         db.pending.add('a');
 
         await sync(repo);
@@ -632,5 +1177,164 @@ void main() {
         expect(db.writes, <String>['b']);
       },
     );
+  });
+
+  group('stores enveloppes : la capacité est relayée', () {
+    test('vue non propriétaire', () async {
+      await resendsThrough(ZNonOwningLocalStore<_Note>(await openLocal()));
+    });
+
+    test('limité à un dossier : seules ses marques', () async {
+      final hive = await openLocal();
+      final folder = ZFolderScopedLocalStore<_Note>(
+        inner: hive,
+        folderId: 'f',
+        folderIdOf: (n) => n.id!.split('-').first,
+      );
+      await write(hive, 'g-x', 'ailleurs');
+      expect(await _marked(folder), isEmpty);
+
+      await resendsThrough(folder, id: 'f-a');
+
+      expect(await _marked(hive), <String>{'g-x'});
+    });
+
+    test('ouverture différée', () async {
+      final scope = ValueNotifier<String?>('u1');
+      addTearDown(scope.dispose);
+      final store = ZDeferredScopedLocalStore<_Note>(
+        kind: 'differe',
+        scope: scope,
+        open: (s) => openLocal('differe_$s'),
+      );
+
+      await resendsThrough(store);
+
+      await write(store, 'b', 'non envoyée');
+      expect(await _marked(store), <String>{'b'});
+      scope.value = null;
+      expect(await _marked(store), isEmpty);
+    });
+
+    test('autour d\'un store sans la capacité : aucune marque', () async {
+      final hive = await openLocal();
+      final plain = _PlainStore(hive);
+      await write(hive, 'f-a', 'x');
+      final scope = ValueNotifier<String?>('u2');
+      addTearDown(scope.dispose);
+      final wrappers = <ZUnsentWritesStore>[
+        ZNonOwningLocalStore<_Note>(plain),
+        ZFolderScopedLocalStore<_Note>(
+          inner: plain,
+          folderId: 'f',
+          folderIdOf: (n) => n.id!.split('-').first,
+        ),
+        ZDeferredScopedLocalStore<_Note>(
+          kind: 'sans',
+          scope: scope,
+          open: (_) async => plain,
+        ),
+      ];
+
+      final mark = await _markOf(hive, 'f-a');
+      for (final wrapper in wrappers) {
+        expect(await _marked(wrapper), isEmpty);
+        expect((await wrapper.confirmSent('f-a', mark)).isRight(), isTrue);
+      }
+      expect(await _marked(hive), <String>{'f-a'});
+    });
+  });
+
+  group('la marque reste dans l\'enregistrement local', () {
+    test(
+      'absente de l\'entité relue (extra compris), de syncEntries et du '
+      'document envoyé',
+      () async {
+        final box = await Hive.openBox<dynamic>('libre');
+        final local = HiveZLocalStore<_Loose>(
+          box: box,
+          kind: 'note',
+          fromMap: _Loose.fromMap,
+          toMap: (n) => n.toMap(),
+          clock: () => now,
+        );
+        final repo = ZOfflineFirstBoxRepository<_Loose>(
+          local: local,
+          firestore: db,
+          resolver: resolver(),
+          kind: 'note',
+          decode: _Loose.fromMap,
+          encode: (n) => n.toMap(),
+          clock: () => now,
+          autoListen: false,
+        );
+        addTearDown(repo.dispose);
+        await db.seed('a', 'ancien', at: _old);
+        const extra = <String, dynamic>{'title': 't'};
+
+        db.reject = true;
+        final saved = await repo.save(const _Loose(id: 'a', extra: extra));
+        await _settle(db);
+        // La marque est bien là : ce qui suit ne passe pas à vide.
+        expect(_record('libre', 'a'), contains(_markKey));
+        expect(saved.getOrElse(() => fail('save')).extra, extra);
+        final entry = (await local.syncEntries())
+            .getOrElse(() => fail('syncEntries'))
+            .single;
+        expect(entry.entity.extra, extra);
+        expect(
+          (await local.getById('a')).getOrElse(() => fail('getById')).extra,
+          extra,
+        );
+        expect((await local.watchAll().first).single.extra, extra);
+
+        db.reject = false;
+        expect((await repo.sync()).isRight(), isTrue);
+        await _settle(db);
+
+        expect(db.sent, hasLength(2));
+        for (final body in db.sent) {
+          expect(body, isNot(contains(_markKey)));
+        }
+        expect(await db.read('a'), isNot(contains(_markKey)));
+      },
+    );
+
+    test('la migration vers la box d\'un compte conserve les marques', () async {
+      final source = await HiveZLocalStore.openBox<_Note>(
+        kind: 'mig',
+        fromMap: _Note.fromMap,
+        toMap: (n) => n.toMap(),
+        clock: () => now,
+      );
+      await write(source, 'a', 'hors ligne');
+      await source.applyMerged(_entry('b', 'du serveur', _new));
+      expect(await _marked(source), <String>{'a'});
+
+      final report = await HiveZLocalStore.adoptUnscopedReport<_Note>(
+        kind: 'mig',
+        scope: 'u1',
+        isMine: (_) => true,
+        fromMap: _Note.fromMap,
+        toMap: (n) => n.toMap(),
+      );
+      expect(report.getOrElse(() => fail('adopt')).moved, 2);
+
+      final target = await HiveZLocalStore.openBox<_Note>(
+        kind: 'mig',
+        scope: 'u1',
+        fromMap: _Note.fromMap,
+        toMap: (n) => n.toMap(),
+        clock: () => now,
+      );
+      expect(await _marked(target), <String>{'a'});
+
+      await db.seed('a', 'ancien', at: _old);
+      await db.seed('b', 'ancien', at: _old);
+      await sync(open(target));
+
+      expect(db.writes, <String>['a']);
+      expect((await db.read('a'))!['title'], 'hors ligne');
+    });
   });
 }

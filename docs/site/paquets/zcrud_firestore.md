@@ -121,14 +121,22 @@ registre.
 - **Un échec distant ne rend pas d'erreur.** L'écriture réussit dès que le store
   local a écrit, et `sync()` rend `Right(unit)` même si Firestore refuse l'accès.
   Seul `logger` le signale : branchez-le.
-- **Une écriture non parvenue repart.** À chaque fusion (écoute temps réel ou
-  `sync()`), `ZOfflineFirstBoxRepository` envoie les entrées locales strictement
-  plus récentes que leur document, suppressions comprises, et les entrées vivantes
-  absentes du distant. Il n'envoie rien d'après le cache de Firestore. Un envoi
-  refusé est retenté à chaque `sync()`. N'ajoutez pas de renvoi manuel.
-- **Tenez `updated_at` partout.** Le même dépôt tient un document sans
-  `updated_at` pour le plus ancien : une application qui écrit dans la même
-  collection doit dater ses écritures, sans quoi elles peuvent être réécrites.
+- **Une écriture non parvenue repart.** `HiveZLocalStore` retient les écritures
+  que le serveur n'a pas confirmées. À chaque fusion (écoute temps réel ou
+  `sync()`), `ZOfflineFirstBoxRepository` renvoie celles qui sont strictement plus
+  récentes que leur document, suppressions comprises, ainsi que les entrées
+  vivantes absentes du distant. Il n'envoie rien d'après le cache de Firestore. Un
+  envoi refusé est retenté à chaque `sync()`. N'ajoutez pas de renvoi manuel.
+- **Les entrées écrites avant la 4.1.0 ne sont pas retenues.** Celles qui existent
+  déjà côté distant ne repartent pas. Pour en envoyer une, réenregistrez-la.
+- **Votre propre store local** doit implémenter `ZUnsentWritesStore` pour que ses
+  modifications et suppressions repartent. Sans elle, seules les entrées absentes
+  du distant sont envoyées.
+- **Tenez `updated_at` partout.** Une application qui écrit dans la même collection
+  doit dater ses écritures, sans quoi une écriture en attente sur l'appareil peut
+  les remplacer. `ZOfflineFirstBoxRepository` ne réécrit jamais un document sans
+  `updated_at` lisible ; `ZOfflineFirstRepository`, lui, le tient pour le plus
+  ancien.
 - **Comparez les entités par valeur.** Écrivez `==` et `hashCode`, comme
   ci-dessus : le code généré ne les fournit pas. Sans eux, chaque `sync()` de
   `ZOfflineFirstRepository` renvoie tout le contenu local vers Firestore.
@@ -172,6 +180,7 @@ registre.
 | `ZDeletionSemantics` | Sémantique de lecture du drapeau `is_deleted` (`strict` / `absentMeansAlive`). |
 | `HiveZLocalStore<T>` / `FirestoreZRemoteStore<T>` | Stores offline-first local et distant. |
 | `ZDeferredScopedLocalStore<T>` | Store local ouvert au premier usage, pour le compte courant. |
+| `ZUnsentWritesStore` | Capacité facultative d'un store local : les écritures que le serveur n'a pas confirmées. |
 | `ZNonOwningLocalStore<T>` / `ZFolderScopedLocalStore<T>` | Vues d'un store partagé, sans droit de le fermer : entière, ou limitée à un dossier. |
 | `ZOfflineFirstRepository<T>` / `ZOfflineFirstBoxRepository<T>` | Dépôts composites à merge Last-Write-Wins ; le second écoute Firestore en temps réel et résout ses chemins. |
 | `buildUserScopedStudyRepository` / `buildFolderScopedStudyRepository` | Fabriques du second : collection à la racine, ou sous un dossier. |

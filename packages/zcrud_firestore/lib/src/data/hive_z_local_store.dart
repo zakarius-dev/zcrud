@@ -44,6 +44,8 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:hive/hive.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
+import 'z_unsent_writes_store.dart';
+
 /// Journal minimal **neutre** de l'adaptateur (type public sans dépendance
 /// Hive). Une entrée non décodable ou une erreur de flux est **loggée** ici puis
 /// écartée (invariant AD-10) — jamais avalée silencieusement. Miroir de
@@ -99,7 +101,16 @@ class ZAdoptUnscopedReport {
 /// (`fromMapSafe`, ex. `ZModelAdapter.fromMapSafe`), un [ZLocalStoreLog]
 /// optionnel, une fabrique d'`id` opaque optionnelle (matérialisation de
 /// l'éphémère, AD-14).
-class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
+///
+/// ## Écritures non confirmées
+///
+/// Le store implémente [ZUnsentWritesStore] : [put], [putMerged], [softDelete] et
+/// [restore] marquent l'entrée ; [applyMerged] lève la marque ; [purge] et
+/// [clear] l'emportent avec l'entrée. La marque est rangée dans l'enregistrement
+/// sous la clé réservée `_zcrud_unsent` : ni l'entité relue (`extra` compris), ni
+/// `updated_at`/`is_deleted`, ni un document envoyé ne la voient.
+class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T>
+    implements ZUnsentWritesStore {
   /// Construit l'adaptateur à partir d'une [Box] déjà ouverte (couture DI —
   /// injectée en test ; fournie par [openBox] en prod).
   HiveZLocalStore({
@@ -179,9 +190,10 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
   ///
   /// [isMine] doit rendre faux lorsqu'aucun propriétaire n'est établi :
   /// adopter une entrée sans preuve la donnerait au compte courant. La
-  /// preuve qui vit dans une autre box n'est pas touchée. L'écriture passe
-  /// par [applyMerged] : `updated_at` n'est pas réestampillé. Les entrées
-  /// refusées restent dans la box d'origine.
+  /// preuve qui vit dans une autre box n'est pas touchée. L'entrée est reprise
+  /// telle quelle : `updated_at` n'est pas réestampillé, et une écriture non
+  /// confirmée ([ZUnsentWritesStore]) reste à envoyer. Les entrées refusées
+  /// restent dans la box d'origine.
   ///
   /// Une entrée du compte que la box [scope] porte déjà, à une date au moins
   /// aussi récente, n'est pas recopiée : ce doublon dépassé est **retiré** de
@@ -325,7 +337,11 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
           superseded++;
           continue;
         }
-        final ZResult<Unit> written = await target.applyMerged(entry);
+        final ZResult<Unit> written = await target._writeEntry(
+          entry,
+          // La marque suit l'entrée : ce qui n'était pas parti reste à envoyer.
+          mark: id == null ? null : source._markOf(id),
+        );
         final ZFailure? failure = written.fold(
           (ZFailure f) => f,
           (Unit _) => null,
@@ -390,6 +406,9 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
   /// Clé logique d'identité écrite dans le corps (invariant clé↔corps).
   static const String _kId = 'id';
 
+  /// Clé réservée de l'enregistrement : marque d'une écriture non confirmée.
+  static const String _kUnsent = '_zcrud_unsent';
+
   static final Random _random = Random();
 
   /// Fabrique d'`id` opaque par défaut (matérialisation de l'éphémère, AD-14) —
@@ -399,6 +418,13 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
     final rand = _random.nextInt(0x7fffffff).toRadixString(36);
     return '$now-$rand';
   }
+
+  // Unique par écriture : c'est ce qui distingue la version envoyée de celle
+  // écrite pendant l'envoi, même quand les deux portent la même date.
+  static String _newMark() => _defaultIdFactory();
+
+  // Écritures qui ne font que lever une marque, par clé : les flux les ignorent.
+  final Map<Object?, String> _markOnlyWrites = <Object?, String>{};
 
   final List<StreamController<List<T>>> _controllers =
       <StreamController<List<T>>>[];
@@ -430,7 +456,8 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
   // ───────────────────────── (Dé)codage ─────────────────────────────────────
 
   /// Encode [value] + fusionne les métadonnées `ZSyncMeta` (updated_at ISO-8601,
-  /// is_deleted=false) + écrit **toujours** le corps `id` (invariant clé↔corps).
+  /// is_deleted=false) + écrit **toujours** le corps `id` (invariant clé↔corps) +
+  /// pose une nouvelle marque d'écriture non confirmée.
   /// Jamais de `DateTime`/`Timestamp` brut (AD-5) : ISO-8601.
   ///
   /// **`put` RESSUSCITE un soft-deleté (cohérent avec [_encode] ci-dessus) :**
@@ -445,6 +472,7 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
     final meta = ZSyncMeta(updatedAt: _clock(), isDeleted: false).toJson();
     map[_kUpdatedAt] = meta[_kUpdatedAt];
     map[_kIsDeleted] = false;
+    map[_kUnsent] = _newMark();
     return map;
   }
 
@@ -479,7 +507,12 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
   /// Décodage **DÉFENSIF** (AD-10) : `fromMapSafe` s'il existe, sinon enveloppe
   /// locale de `fromMap`. Une map non décodable (champ manquant, enum inconnu,
   /// type inattendu) → `null` (écarté + loggé), jamais de `throw`.
-  T? _decodeEntity(String id, Map<String, dynamic> map) {
+  T? _decodeEntity(String id, Map<String, dynamic> stored) {
+    // La marque appartient à l'enregistrement : un `fromMap` qui garde les clés
+    // inconnues (`extra`) l'emporterait avec l'entité, jusqu'au serveur.
+    final map = stored.containsKey(_kUnsent)
+        ? (Map<String, dynamic>.of(stored)..remove(_kUnsent))
+        : stored;
     final safe = _fromMapSafe;
     if (safe != null) {
       final decoded = safe(map);
@@ -567,7 +600,10 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
         try {
           controller.add(_snapshot()); // seed immédiat
           sub = _box.watch().listen(
-            (_) {
+            (event) {
+              // La levée d'une marque ne change rien de ce que le flux rend.
+              final markOnly = _markOnlyWrites[event.key];
+              if (markOnly != null && identical(markOnly, event.value)) return;
               // Une exception DANS le callback (ex. `_snapshot()` sur box
               // fermée en cours de flux) est routée vers le canal d'erreur —
               // miroir du `onError` — au lieu de devenir une erreur asynchrone
@@ -689,7 +725,15 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
   /// porte **toujours** son `id` (invariant clé↔corps). Écrire une [entry]
   /// `isDeleted:true` **propage un tombstone**. `box.watch()` réémet le flux.
   @override
-  Future<ZResult<Unit>> applyMerged(ZSyncEntry<T> entry) => _guard(() async {
+  Future<ZResult<Unit>> applyMerged(ZSyncEntry<T> entry) =>
+      _writeEntry(entry, mark: null);
+
+  /// Écrit [entry] et sa méta verbatim, avec la marque [mark] (`null` : la
+  /// version vient du serveur, rien à envoyer).
+  Future<ZResult<Unit>> _writeEntry(
+    ZSyncEntry<T> entry, {
+    required String? mark,
+  }) => _guard(() async {
     final id = entry.entity.id;
     if (id == null) {
       return Left<ZFailure, Unit>(
@@ -704,8 +748,48 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
     final meta = entry.meta.toJson();
     map[_kUpdatedAt] = meta[_kUpdatedAt]; // verbatim (peut être null)
     map[_kIsDeleted] = entry.meta.isDeleted; // verbatim (tombstone possible)
+    map.remove(_kUnsent);
+    if (mark != null) map[_kUnsent] = mark;
     await _box.put(id, jsonEncode(map));
     return Right<ZFailure, Unit>(unit);
+  });
+
+  // ───────────────────────── Envois non confirmés ────────────────────────
+
+  String? _markOf(String id) {
+    final mark = _rawMap(id, _box.get(id))?[_kUnsent];
+    return mark is String ? mark : null;
+  }
+
+  @override
+  Future<ZResult<Map<String, String>>> unsentMarks() => _guard(() async {
+    final marks = <String, String>{};
+    for (final key in _box.keys) {
+      final stored = _box.get(key);
+      // Seules les entrées qui citent la clé sont décodées.
+      if (stored is! String || !stored.contains(_kUnsent)) continue;
+      final id = key.toString();
+      final mark = _rawMap(id, stored)?[_kUnsent];
+      if (mark is String) marks[id] = mark;
+    }
+    return Right<ZFailure, Map<String, String>>(marks);
+  });
+
+  @override
+  Future<ZResult<Unit>> confirmSent(String id, String mark) => _guard(() async {
+    if (!_box.containsKey(id)) return const Right<ZFailure, Unit>(unit);
+    final map = _rawMap(id, _box.get(id));
+    // Réécrite depuis la lecture de [mark] : sa nouvelle marque reste.
+    if (map == null || map[_kUnsent] != mark) {
+      return const Right<ZFailure, Unit>(unit);
+    }
+    map.remove(_kUnsent);
+    final next = jsonEncode(map);
+    _markOnlyWrites[id] = next;
+    await _box.put(id, next);
+    // Les événements sont partis avant que l'écriture ne rende la main.
+    if (identical(_markOnlyWrites[id], next)) _markOnlyWrites.remove(id);
+    return const Right<ZFailure, Unit>(unit);
   });
 
   // ───────────────────────── Écritures ─────────────────────────────
@@ -786,8 +870,8 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
   });
 
   /// Bascule `is_deleted` **hors-entité** (aucun champ métier touché), réécrit
-  /// `updated_at` (ISO-8601). `id` absent → `Left(ZNotFoundFailure)`. **Jamais**
-  /// de `box.delete` (soft-delete par drapeau — la propagation distante est
+  /// `updated_at` (ISO-8601) et marque l'écriture comme non confirmée. `id`
+  /// absent → `Left(ZNotFoundFailure)`. **Jamais** de `box.delete` (soft-delete par drapeau — la propagation distante est
   /// portée par la couche de synchronisation offline-first).
   Future<ZResult<Unit>> _setDeletedFlag(String id, {required bool deleted}) =>
       _guard(() async {
@@ -804,6 +888,7 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T> {
         }
         map[_kIsDeleted] = deleted;
         map[_kUpdatedAt] = _clock().toIso8601String();
+        map[_kUnsent] = _newMark();
         await _box.put(id, jsonEncode(map));
         return Right<ZFailure, Unit>(unit);
       });
