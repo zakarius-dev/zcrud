@@ -144,6 +144,12 @@ class ZFolderScopedLocalStore<T extends ZEntity>
     );
   }
 
+  // Sans contrôle d'appartenance : le dépôt ne lit la marque que d'une entrée
+  // qu'il vient d'écrire par cette vue, et le contrôle décoderait toute la box
+  // (`getById` ne rend pas les tombstones).
+  @override
+  Future<ZResult<String?>> unsentMarkOf(String id) => zUnsentMarkOf(inner, id);
+
   /// Relayé tel quel : la marque désigne une écriture précise.
   @override
   Future<ZResult<Unit>> confirmSent(String id, String mark) =>

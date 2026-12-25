@@ -62,6 +62,9 @@ class ZNonOwningLocalStore<T extends ZEntity>
   Future<ZResult<Map<String, String>>> unsentMarks() => zUnsentMarksOf(inner);
 
   @override
+  Future<ZResult<String?>> unsentMarkOf(String id) => zUnsentMarkOf(inner, id);
+
+  @override
   Future<ZResult<Unit>> confirmSent(String id, String mark) =>
       zConfirmSentOn(inner, id, mark);
 

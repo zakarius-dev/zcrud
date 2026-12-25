@@ -360,6 +360,12 @@ class ZDeferredScopedLocalStore<T extends ZEntity>
   );
 
   @override
+  Future<ZResult<String?>> unsentMarkOf(String id) => _withStore(
+    (ZLocalStore<T> store) => zUnsentMarkOf(store, id),
+    () => const Right<ZFailure, String?>(null),
+  );
+
+  @override
   Future<ZResult<Unit>> confirmSent(String id, String mark) => _withStore(
     (ZLocalStore<T> store) => zConfirmSentOn(store, id, mark),
     () => const Right<ZFailure, Unit>(unit),

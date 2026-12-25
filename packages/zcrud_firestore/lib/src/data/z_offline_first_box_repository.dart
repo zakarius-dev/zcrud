@@ -464,7 +464,7 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
     final iso = _clock().toIso8601String();
     // La marque est lue AVANT le contenu envoyé : une écriture intercalée en
     // pose une autre, que la confirmation laisse alors en place.
-    final mark = (await _unsentMarks())[id];
+    final mark = await _unsentMarkOf(id);
     final current = mark == null
         ? null
         : (await _local.getById(id)).fold<T?>((_) => null, (value) => value);
@@ -491,6 +491,16 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
       _log('écritures non confirmées illisibles : ${failure.message}');
       return const <String, String>{};
     }, (marks) => marks);
+  }
+
+  /// La marque de [id] seule : le coût d'un enregistrement ne doit pas croître
+  /// avec la taille de la box.
+  Future<String?> _unsentMarkOf(String id) async {
+    final res = await zUnsentMarkOf(_local, id);
+    return res.fold((failure) {
+      _log('écritures non confirmées illisibles : ${failure.message}');
+      return null;
+    }, (mark) => mark);
   }
 
   /// Lève la marque [mark] de [id] : cette écriture est au serveur.
@@ -573,7 +583,7 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   /// une **résurrection** au prochain `sync()`. Le succès est donc la condition
   /// de la purge.
   Future<bool> _propagateTombstoneAwaited(String id) async {
-    final mark = (await _unsentMarks())[id]; // avant le contenu envoyé
+    final mark = await _unsentMarkOf(id); // avant le contenu envoyé
     final entries = await _local.syncEntries();
     return entries.fold((_) async => false, (list) async {
       for (final e in list) {
@@ -767,7 +777,7 @@ class ZOfflineFirstBoxRepository<T extends ZEntity> extends ZStudyRepository<T>
   /// distant (best-effort) — propage un soft-delete (tombstone) ou un restore sans
   /// dériver la méta vers `now()`. Un envoi abouti lève la marque de l'écriture.
   Future<void> _bestEffortPropagateFromLocal(String id, String label) async {
-    final mark = (await _unsentMarks())[id]; // avant le contenu envoyé
+    final mark = await _unsentMarkOf(id); // avant le contenu envoyé
     final entries = await _local.syncEntries();
     await entries.fold((_) async {}, (list) async {
       for (final e in list) {

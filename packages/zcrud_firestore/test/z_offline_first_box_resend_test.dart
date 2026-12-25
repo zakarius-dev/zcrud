@@ -105,11 +105,34 @@ class _Interleaving extends ZNonOwningLocalStore<_Note> {
 
   Future<void> Function()? beforeMarks;
 
-  @override
-  Future<ZResult<Map<String, String>>> unsentMarks() async {
+  Future<void> _interleave() async {
     final hook = beforeMarks;
     beforeMarks = null;
     if (hook != null) await hook();
+  }
+
+  @override
+  Future<ZResult<Map<String, String>>> unsentMarks() async {
+    await _interleave();
+    return super.unsentMarks();
+  }
+
+  @override
+  Future<ZResult<String?>> unsentMarkOf(String id) async {
+    await _interleave();
+    return super.unsentMarkOf(id);
+  }
+}
+
+/// Store qui compte les lectures de toutes les marques.
+class _Counting extends ZNonOwningLocalStore<_Note> {
+  _Counting(super.inner);
+
+  int allMarksReads = 0;
+
+  @override
+  Future<ZResult<Map<String, String>>> unsentMarks() {
+    allMarksReads++;
     return super.unsentMarks();
   }
 }
@@ -768,6 +791,49 @@ void main() {
       await snapshot(repo);
 
       expect(db.writes, isEmpty);
+    });
+  });
+
+  group('un enregistrement ne relit pas toute la box', () {
+    test('il lit la marque du seul id écrit', () async {
+      final store = _Counting(await openLocal());
+      final repo = open(store);
+
+      await repo.save(const _Note(id: 'a', title: 'v1'));
+      await _settle(db);
+
+      expect(store.allMarksReads, 0);
+      expect(await _marked(store), isEmpty);
+    });
+
+    test('par une vue « dossier », les fiches décodées ne croissent pas avec la '
+        'box', () async {
+      var decoded = 0;
+      final hive = HiveZLocalStore<_Note>(
+        box: await Hive.openBox<dynamic>('cout_${boxSeq++}'),
+        kind: 'note',
+        fromMap: (map) {
+          decoded++;
+          return _Note.fromMap(map);
+        },
+        toMap: (n) => n.toMap(),
+        clock: () => now,
+      );
+      final folder = ZFolderScopedLocalStore<_Note>(
+        inner: hive,
+        folderId: 'f',
+        folderIdOf: (n) => n.id!.split('-').first,
+      );
+      for (var i = 0; i < 40; i++) {
+        await write(hive, 'f-$i', 'titre');
+      }
+      final repo = open(folder);
+      decoded = 0;
+
+      await repo.save(const _Note(id: 'f-neuf', title: 'v1'));
+      await _settle(db);
+
+      expect(decoded, lessThan(10));
     });
   });
 

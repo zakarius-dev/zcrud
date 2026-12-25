@@ -31,6 +31,13 @@ abstract interface class ZUnsentWritesStore {
   /// confirmée, par `id`, tombstones compris.
   Future<ZResult<Map<String, String>>> unsentMarks();
 
+  /// La marque de l'entrée [id], tombstone compris, ou `null` si elle n'en porte
+  /// pas ou n'existe pas.
+  ///
+  /// Lecture ciblée, à implémenter sans parcourir les autres entrées : le dépôt
+  /// l'appelle à chaque enregistrement.
+  Future<ZResult<String?>> unsentMarkOf(String id);
+
   /// Lève la marque de [id] **si elle vaut encore** [mark].
   ///
   /// Une entrée réécrite depuis la lecture de [mark] garde sa nouvelle marque.
@@ -46,6 +53,13 @@ Future<ZResult<Map<String, String>>> zUnsentMarksOf(Object store) =>
     : Future<ZResult<Map<String, String>>>.value(
         Right<ZFailure, Map<String, String>>(<String, String>{}),
       );
+
+/// La marque de [id] ; aucune si [store] ne suit pas les envois. Relais interne,
+/// non exporté par le baril.
+Future<ZResult<String?>> zUnsentMarkOf(Object store, String id) =>
+    store is ZUnsentWritesStore
+    ? store.unsentMarkOf(id)
+    : Future<ZResult<String?>>.value(const Right<ZFailure, String?>(null));
 
 /// Relaie [ZUnsentWritesStore.confirmSent] ; sans effet sur un store qui ne suit
 /// pas les envois. Relais interne, non exporté par le baril.

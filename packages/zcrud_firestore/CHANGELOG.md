@@ -6,7 +6,7 @@ All notable changes to `zcrud_firestore` are documented in this file.
 
 ### Ajouté
 
-- `ZUnsentWritesStore` : capacité facultative d'un store local, qui suit les écritures que le serveur n'a pas confirmées (`unsentMarks`, `confirmSent`). `HiveZLocalStore` l'implémente ; `ZFolderScopedLocalStore`, `ZNonOwningLocalStore` et `ZDeferredScopedLocalStore` la relaient quand le store enveloppé l'a.
+- `ZUnsentWritesStore` : capacité facultative d'un store local, qui suit les écritures que le serveur n'a pas confirmées (`unsentMarks`, `unsentMarkOf`, `confirmSent`). `HiveZLocalStore` l'implémente ; `ZFolderScopedLocalStore`, `ZNonOwningLocalStore` et `ZDeferredScopedLocalStore` la relaient quand le store enveloppé l'a.
 
 ### Corrigé
 

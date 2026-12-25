@@ -776,6 +776,10 @@ class HiveZLocalStore<T extends ZEntity> extends ZLocalStore<T>
   });
 
   @override
+  Future<ZResult<String?>> unsentMarkOf(String id) =>
+      _guard(() async => Right<ZFailure, String?>(_markOf(id)));
+
+  @override
   Future<ZResult<Unit>> confirmSent(String id, String mark) => _guard(() async {
     if (!_box.containsKey(id)) return const Right<ZFailure, Unit>(unit);
     final map = _rawMap(id, _box.get(id));
