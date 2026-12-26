@@ -104,6 +104,9 @@ export 'src/presentation/edition/z_read_mode_scope.dart';
 // Les helpers de formatage/politique (`zReadOnlyValueOf`/`zReadModeCardable`)
 // restent privés au paquet.
 export 'src/presentation/edition/z_read_only_field_card.dart';
+// Ce qu'un refus d'enregistrement exige et comment il le dit : partagé par la
+// boîte d'ajout d'une ligne et par les formulaires assemblés.
+export 'src/presentation/edition/z_refusal.dart';
 // Grille responsive 12 colonnes du moteur d'édition (invariant AD-13) :
 // descripteur de span par breakpoint `ZResponsiveSpan`, seuils `ZBreakpoint`/
 // `ZResponsiveBreakpoints`, widget de disposition directionnel `ZResponsiveGrid`.
@@ -143,9 +146,6 @@ export 'src/presentation/edition/z_stepper_edition.dart';
 // (`zValidateSubFields`), que la validation agrégée de premier niveau ignore.
 export 'src/presentation/edition/z_sub_field_validation.dart'
     hide zValidateNewSubRow, zNewSubRowSchema;
-// Ce qu'un refus d'enregistrement exige et comment il le dit : partagé par la
-// boîte d'ajout d'une ligne et par les formulaires assemblés.
-export 'src/presentation/edition/z_refusal.dart';
 // Canal déclaratif des **seams de présentation** des sous-listes et des items
 // dynamiques (invariant AD-4) : `ZSubListSeamRegistry` (instanciable,
 // chaînable, jamais un singleton statique) + `ZSubListSeams` et ses signatures.
