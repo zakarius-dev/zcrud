@@ -2,6 +2,32 @@
 
 All notable changes to `zcrud_firestore` are documented in this file.
 
+## 4.1.0 — 2026-12-26
+
+### Ajouté
+
+- `ZUnsentWritesStore` : capacité facultative d'un store local, qui suit les écritures que le serveur n'a pas confirmées (`unsentMarks`, `unsentMarkOf`, `confirmSent`). `HiveZLocalStore` l'implémente ; `ZFolderScopedLocalStore`, `ZNonOwningLocalStore` et `ZDeferredScopedLocalStore` la relaient quand le store enveloppé l'a.
+
+### Corrigé
+
+- `ZOfflineFirstBoxRepository` : une modification ou une suppression dont l'envoi avait échoué ne partait plus jamais. La fusion (écoute et `sync()`) renvoie désormais une entrée locale non confirmée et strictement plus récente que son document distant, tombstone compris, avec sa date locale. Elle ne réécrit ni un document distant sans `updated_at` lisible, ni le document qu'un autre appareil a modifié après un envoi abouti. L'écoute n'envoie pas deux fois une version acceptée et ne retente un refus qu'à un changement du serveur ; `sync()` retente à chaque appel.
+- `ZOfflineFirstBoxRepository` ne boucle plus sur une création refusée par les règles.
+- `timestampFields` encode aussi une liste de dates, élément par élément, en `Timestamp`.
+
+### Changé
+
+- `ZOfflineFirstBoxRepository` n'envoie plus rien d'après un instantané servi par le cache de Firestore, rattrapage des entrées absentes compris.
+- `HiveZLocalStore` range la marque d'envoi dans l'enregistrement, sous la clé réservée `_zcrud_unsent`. Ni l'entité relue (`extra` compris), ni un document envoyé ne la portent.
+
+### Données existantes et stores écrits par l'application
+
+- Les entrées enregistrées avant cette version n'ont pas de marque : celles dont le document existe ne sont pas renvoyées. Les réenregistrer les envoie.
+- Un `ZLocalStore` qui n'implémente pas `ZUnsentWritesStore` ne voit renvoyées que les entrées vivantes absentes du distant, comme auparavant.
+
+### À vérifier dans l'application
+
+- Avec `zcrud_generator` 4.1.0, une `List<DateTime>` est écrite en textes ISO-8601, comme un champ date. Jusqu'ici ses éléments partaient en `DateTime` et Firestore les stockait en `Timestamp`. Pour garder ce format sur disque (requêtes serveur, autres lecteurs), déclarez le champ `persistAs: ZPersistAs.timestamp` et passez `$XxxTimestampFields` au repository. Les documents déjà écrits sont relus dans les deux formats.
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

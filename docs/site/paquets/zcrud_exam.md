@@ -57,9 +57,11 @@ explicite, jamais un `DateTime.now()` implicite.
   planificateur. Ni elle ni `reminderRecurrence` n'apparaissent dans un
   formulaire généré ; `ZExamEditor` édite l'heure, et les jours de la semaine si
   vous passez `showWeeklyReminders: true`.
-- **`reminder_time` doit être une chaîne ou absente.** Une heure illisible
-  (`'99:99'`) devient `null`, mais `ZExam.fromMap` lève une erreur si la clé
-  porte un nombre ou une map. Convertissez ces données avant la lecture.
+- **Une heure de rappel illisible devient `null`.** `reminder_time` attend une
+  chaîne `'HH:mm'` : une autre forme (nombre, map) ou une heure hors bornes
+  (`'99:99'`) est ignorée à la lecture, et `toMap()` n'écrit alors pas la clé.
+  Si vos données portent une autre forme, convertissez-les avant la lecture pour
+  ne pas les perdre à la réécriture.
 
 ## Types clés
 

@@ -3,6 +3,18 @@
 Toutes les modifications notables de `zcrud_exam` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.1.0 — 2026-12-26
+
+### Corrigé
+
+- `ZExam.fromMap` ne lève plus quand `reminder_time` n'est pas une chaîne
+  (nombre, booléen, map, liste) : l'heure est alors absente (`null`) et le reste
+  de l'examen est lu. `toMap()` omet la clé, la valeur écartée n'est donc pas
+  réécrite.
+- `ZReminderRecurrence.fromJsonSafe` écarte un seuil ou un jour non fini (NaN,
+  infini) au lieu de lever.
+- `reminder_days_before` se lit élément par élément comme un champ entier : un seuil écrit en texte (`'3'`) ou en décimal (`3.0`) est gardé au lieu d'être écarté (code généré régénéré).
+
 ## 4.0.0 — 2026-12-24
 
 ### Rupture

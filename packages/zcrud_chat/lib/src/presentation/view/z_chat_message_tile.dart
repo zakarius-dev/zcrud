@@ -29,6 +29,8 @@ import '../render/z_chat_accessible_text_scope.dart';
 import '../render/z_chat_render_request.dart';
 import '../render/z_chat_seam_failure.dart';
 import 'z_chat_block_view.dart';
+import 'z_chat_citations.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_tile_shell.dart';
 
@@ -671,11 +673,15 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            _ZCollapsibleContent(
-              expanded: expanded,
-              collapsedMaxHeight: maxHeight,
-              onOverflowChanged: (bool value) => _overflowed.value = value,
-              child: child!,
+            // Autour de tout le contenu repliable : chaque commande que la
+            // coupe cache sort du clavier, d'où qu'elle vienne.
+            ZChatClipFocusGate(
+              child: _ZCollapsibleContent(
+                expanded: expanded,
+                collapsedMaxHeight: maxHeight,
+                onOverflowChanged: (bool value) => _overflowed.value = value,
+                child: child!,
+              ),
             ),
             ValueListenableBuilder<bool>(
               valueListenable: _overflowed,
@@ -721,6 +727,10 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
   /// Un hôte dont les blocs sont interactifs coupe l'annonce par
   /// `ZChatAccessibleTextScope(announce: false)`.
   ///
+  /// Seule exception : les renvois `[n]`. Ils restent des boutons à part,
+  /// sous le nœud du résumé, pendant que le texte se tait — sans quoi un
+  /// renvoi focalisé au clavier serait muet pour un lecteur d'écran.
+  ///
   /// Un résumé vide signifie aucun nœud : on n'insère pas un conteneur muet.
   Widget _announced(
     BuildContext context,
@@ -728,18 +738,24 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
     List<ZContentBlock>? blocks,
   }) {
     if (!ZChatAccessibleTextScope.announceOf(context)) return child;
+    // Seuls les blocs RENDUS sous ce nœud sont annoncés : un détail replié ne
+    // se lit pas.
+    final List<ZContentBlock> rendered = blocks ?? widget.message.contentBlocks;
     final String summary = zChatAccessibleTextOf(
-      // Seuls les blocs RENDUS sous ce nœud sont annoncés : un détail replié
-      // ne se lit pas.
-      blocks ?? widget.message.contentBlocks,
+      rendered,
       resolver: (ZContentBlock b) => _resolve(context, b),
     );
     if (summary.trim().isEmpty) return child;
+    final bool cites =
+        widget.onCitationTap != null && rendered.any(zChatHasCitation);
     return Semantics(
       container: true,
+      // Avec des renvois, les enfants gardent leurs nœuds ; le texte, lui,
+      // se tait (`ZChatSummarizedScope`).
+      explicitChildNodes: cites,
+      excludeSemantics: !cites,
       label: summary,
-      excludeSemantics: true,
-      child: child,
+      child: ZChatSummarizedScope(muted: cites, child: child),
     );
   }
 
@@ -917,13 +933,18 @@ class _ZToggleButton extends StatelessWidget {
               ),
             ),
           );
-    final Widget interactive = Semantics(
-      button: true,
-      onTap: onToggle,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    final Widget interactive = ZChatFocusTarget(
+      onActivate: onToggle,
+      child: Semantics(
+        button: true,
         onTap: onToggle,
-        child: target,
+        child: GestureDetector(
+          // La sémantique du geste séparerait le nom du nœud focalisé.
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.opaque,
+          onTap: onToggle,
+          child: target,
+        ),
       ),
     );
     // L'alignement est posé AU-DESSUS du geste, jamais au-dessous : la zone
@@ -1013,13 +1034,14 @@ class _ZCollapsibleContent extends SingleChildRenderObjectWidget {
 }
 
 /// Mesure la hauteur **réelle** du contenu, la borne quand replié, et signale le
-/// dépassement.
+/// dépassement. Ce qu'elle coupe sort aussi du parcours clavier
+/// ([ZChatClipBox]).
 ///
 /// Pourquoi un `RenderObject` plutôt qu'un `ConstrainedBox` : la contrainte
 /// seule ne dit pas s'il y avait quelque chose à déplier. Un « Afficher plus »
 /// posé au jugé sur un message d'une ligne est un geste sans effet — une
 /// promesse de dépli qui ne se vérifie jamais.
-class _ZRenderCollapsible extends RenderProxyBox {
+class _ZRenderCollapsible extends RenderProxyBox implements ZChatClipBox {
   // `prefer_initializing_formals` est inapplicable ici (même arbitrage que
   // `ZChatController`) : un paramètre nommé ne peut pas s'appeler `_expanded`
   // — les formels privés sont interdits en Dart — et rendre ces champs publics
@@ -1048,6 +1070,16 @@ class _ZRenderCollapsible extends RenderProxyBox {
     if (_collapsedMaxHeight == value) return;
     _collapsedMaxHeight = value;
     markNeedsLayout();
+  }
+
+  // La même condition que la peinture : coupé si le contenu dépasse la boîte.
+  @override
+  double? get clippedHeight {
+    final RenderBox? child = this.child;
+    if (child == null || !hasSize || !child.hasSize) return null;
+    return child.size.height > size.height + _kOverflowEpsilon
+        ? size.height
+        : null;
   }
 
   /// Rappel de dépassement. Non `final` : il est ré-injecté à chaque `build`.

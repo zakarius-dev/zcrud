@@ -36,6 +36,7 @@ import '../conversation/z_chat_conversation_selection.dart';
 import '../conversation/z_chat_group_expansion.dart';
 import 'z_chat_conversation_actions.dart';
 import 'z_chat_conversation_tile.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
 
@@ -584,20 +585,25 @@ class _ZGroupHeader extends StatelessWidget {
     final ZChatGroupExpansion? expansion = list.groupExpansion;
     final Widget header = expansion == null
         ? built
-        : Semantics(
-            button: true,
-            expanded: expansion.isExpanded(groupKey),
-            onTap: () => expansion.toggle(groupKey),
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
+        : ZChatFocusTarget(
+            onActivate: () => expansion.toggle(groupKey),
+            child: Semantics(
+              button: true,
+              expanded: expansion.isExpanded(groupKey),
               onTap: () => expansion.toggle(groupKey),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: kZChatMinTapTarget,
-                ),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: built,
+              child: GestureDetector(
+                // La sémantique du geste séparerait le nom du nœud focalisé.
+                excludeFromSemantics: true,
+                behavior: HitTestBehavior.opaque,
+                onTap: () => expansion.toggle(groupKey),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: kZChatMinTapTarget,
+                  ),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: built,
+                  ),
                 ),
               ),
             ),
@@ -636,29 +642,16 @@ class _ZGroupActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget button = Semantics(
+    final Widget button = ZChatFocusTarget(
+      onActivate: _invoke,
+      // Nœud propre : le focus et l'annonce tiennent sur le même.
       container: true,
-      button: true,
-      label: action.label,
-      tooltip: action.tooltip,
-      onTap: _invoke,
-      excludeSemantics: true,
-      child: FocusableActionDetector(
-        mouseCursor: SystemMouseCursors.click,
-        actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(
-            onInvoke: (ActivateIntent intent) {
-              _invoke();
-              return null;
-            },
-          ),
-          ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
-            onInvoke: (ButtonActivateIntent intent) {
-              _invoke();
-              return null;
-            },
-          ),
-        },
+      child: Semantics(
+        button: true,
+        label: action.label,
+        tooltip: action.tooltip,
+        onTap: _invoke,
+        excludeSemantics: true,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _invoke,
@@ -753,22 +746,26 @@ class _ZBarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: kZChatMinTapTarget,
-            minWidth: kZChatMinTapTarget,
-          ),
-          child: Align(
-            alignment: AlignmentDirectional.center,
-            child: Text(
-              zChatLabel(context, labelKey),
-              textAlign: TextAlign.start,
+        child: GestureDetector(
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: kZChatMinTapTarget,
+              minWidth: kZChatMinTapTarget,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.center,
+              child: Text(
+                zChatLabel(context, labelKey),
+                textAlign: TextAlign.start,
+              ),
             ),
           ),
         ),
@@ -809,19 +806,23 @@ class _ZLoadMoreRowState extends State<_ZLoadMoreRow> {
   Widget build(BuildContext context) {
     final VoidCallback? load = widget.onLoadMore;
     if (load == null) return const SizedBox.shrink();
-    return Semantics(
-      button: true,
-      onTap: load,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: load,
+      child: Semantics(
+        button: true,
         onTap: load,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: kZChatMinTapTarget),
-          child: Align(
-            alignment: AlignmentDirectional.center,
-            child: Text(
-              zChatLabel(context, kZChatLabelLoadMore),
-              textAlign: TextAlign.start,
+        child: GestureDetector(
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.opaque,
+          onTap: load,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kZChatMinTapTarget),
+            child: Align(
+              alignment: AlignmentDirectional.center,
+              child: Text(
+                zChatLabel(context, kZChatLabelLoadMore),
+                textAlign: TextAlign.start,
+              ),
             ),
           ),
         ),

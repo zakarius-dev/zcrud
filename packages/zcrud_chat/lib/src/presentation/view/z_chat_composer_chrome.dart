@@ -45,6 +45,7 @@ import 'package:zcrud_core/zcrud_core.dart';
 
 import 'z_chat_composer.dart';
 import 'z_chat_composer_reference.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
 
@@ -513,41 +514,53 @@ Widget _zChatSendTargetBody(
     // La tranche granulaire : elle ne signale qu'aux transitions
     // vide ↔ non vide — jamais à chaque frappe (invariant AD-2).
     valueListenable: enabled,
-    builder: (BuildContext context, bool canSend, Widget? glyph) => Semantics(
-      button: true,
-      enabled: canSend,
-      label: zChatLabel(context, state.labelKey),
-      excludeSemantics: true,
-      onTap: onSubmit,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        // Le refus d'une saisie vide reste celui de `send()` — `submit` est
-        // sans effet dans ce cas, jamais un second garde-fou divergent.
-        onTap: onSubmit,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            minWidth: style.sendTargetSize,
-            minHeight: style.sendTargetSize,
-          ),
-          child: Align(
-            // Invariant AD-13 : alignement directionnel.
-            alignment: AlignmentDirectional.center,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Padding(
-              padding: ZChatComposerReference.sendPadding,
-              child: AnimatedScale(
-                scale: canSend ? style.sendScaleActive : style.sendScaleIdle,
-                duration: reduceMotion
-                    ? Duration.zero
-                    : style.sendScaleDuration,
-                child: glyph,
+    builder: (BuildContext context, bool canSend, Widget? glyph) =>
+        ZChatFocusTarget(
+          // Rien à envoyer : la cible sort du parcours clavier. Au pointeur, le
+          // geste reste posé, `send()` refusant seul la saisie vide.
+          onActivate: canSend ? onSubmit : null,
+          // Le nœud « envoyer » reste porté par la racine de la cible : un essai
+          // d'hôte le lit par `getSemantics(find.byType(…SendTarget))`.
+          container: true,
+          child: Semantics(
+            button: true,
+            enabled: canSend,
+            label: zChatLabel(context, state.labelKey),
+            excludeSemantics: true,
+            onTap: onSubmit,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              // Le refus d'une saisie vide reste celui de `send()` — `submit`
+              // est sans effet dans ce cas, jamais un second garde-fou
+              // divergent.
+              onTap: onSubmit,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: style.sendTargetSize,
+                  minHeight: style.sendTargetSize,
+                ),
+                child: Align(
+                  // Invariant AD-13 : alignement directionnel.
+                  alignment: AlignmentDirectional.center,
+                  widthFactor: 1,
+                  heightFactor: 1,
+                  child: Padding(
+                    padding: ZChatComposerReference.sendPadding,
+                    child: AnimatedScale(
+                      scale: canSend
+                          ? style.sendScaleActive
+                          : style.sendScaleIdle,
+                      duration: reduceMotion
+                          ? Duration.zero
+                          : style.sendScaleDuration,
+                      child: glyph,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
         ),
-      ),
-    ),
     // Construit UNE fois : la transition d'échelle ne reconstruit pas le
     // glyphe de l'hôte.
     child: child,

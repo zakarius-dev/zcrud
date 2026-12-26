@@ -72,6 +72,7 @@ import 'z_chat_composer_chrome.dart';
 import 'z_chat_composer_keys.dart';
 import 'z_chat_composer_model_selector.dart';
 import 'z_chat_composer_slots.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart';
 import 'z_chat_notebook_skin.dart';
@@ -231,6 +232,7 @@ class ZChatNotebookScreen extends StatefulWidget {
     this.onCitationTap,
     this.sourcesPort,
     this.onAttachSource,
+    this.confirmRemoveSource,
     this.artifactScopeId,
     this.transformPalette,
     this.onLockedTransform,
@@ -497,6 +499,11 @@ class ZChatNotebookScreen extends StatefulWidget {
   /// Sélecteur de rattachement. `null` : le panneau ne propose pas l'ajout.
   final Future<void> Function()? onAttachSource;
 
+  /// Confirmation demandée avant de retirer une source du panneau :
+  /// `true` retire, `false` ou une erreur du rappel annule. `null` : le
+  /// retrait est immédiat. Sans [sourcesPort], sans effet.
+  final Future<bool> Function(ZNotebookSource source)? confirmRemoveSource;
+
   /// Conteneur des artefacts qui ne sont pas rattachés à un message.
   /// `null` : pas de barre de portée.
   final String? artifactScopeId;
@@ -634,6 +641,7 @@ class _ZChatNotebookScreenState extends State<ZChatNotebookScreen> {
         ZNotebookSourcesPanel(
           port: widget.sourcesPort!,
           onAttach: widget.onAttachSource,
+          confirmRemove: widget.confirmRemoveSource,
         ),
       if (widget.artifactScopeId != null && widget.transformPalette != null)
         ZTransformPaletteBar(
@@ -921,26 +929,33 @@ class _ZNotebookExportButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String label = zChatLabel(context, kZChatLabelExportPdf);
-    return Semantics(
-      button: true,
-      label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          final String markdown = messages.value
-              .map((ZChatMessage message) => message.content)
-              .where((String text) => text.isNotEmpty)
-              .join('\n\n');
-          unawaited(port.exportPdf(markdown: markdown));
-        },
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(label, textAlign: TextAlign.start),
+    void export() {
+      final String markdown = messages.value
+          .map((ZChatMessage message) => message.content)
+          .where((String text) => text.isNotEmpty)
+          .join('\n\n');
+      unawaited(port.exportPdf(markdown: markdown));
+    }
+
+    return ZChatFocusTarget(
+      onActivate: export,
+      child: Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        onTap: export,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: export,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(label, textAlign: TextAlign.start),
+            ),
           ),
         ),
       ),

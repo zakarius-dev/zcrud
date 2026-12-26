@@ -189,6 +189,22 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('rien n\'y est atteint au clavier', (tester) async {
+      final FocusNode inside = FocusNode();
+      addTearDown(inside.dispose);
+      await tester.pumpWidget(harness(
+        ZChatObscuredPreview(
+          child: Focus(
+            focusNode: inside,
+            child: const Text('contenu secret', textAlign: TextAlign.start),
+          ),
+        ),
+      ));
+      inside.requestFocus();
+      await tester.pump();
+      expect(inside.hasFocus, isFalse);
+    });
+
     testWidgets('sans `semanticLabel` : muet', (tester) async {
       final SemanticsHandle handle = tester.ensureSemantics();
       await tester.pumpWidget(harness(

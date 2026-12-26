@@ -586,17 +586,27 @@ class ZFormController extends ChangeNotifier {
     _updateUnsavedChanges();
   }
 
-  /// **Réinitialise** le formulaire à sa baseline courante : restaure la
-  /// valeur baseline de chaque tranche, efface l'état *dirty*, la révélation et
-  /// les retraits de fichiers en attente ([removedFilesOf]),
-  /// puis incrémente [reseedRevision] pour re-amorcer les widgets bufferisés
-  /// **hors focus**. Une saisie en cours (champ focalisé) n'est pas écrasée : le
-  /// re-amorçage est différé à la perte de focus par le widget.
+  /// **Réinitialise** le formulaire à sa baseline courante : chaque tranche
+  /// reprend sa valeur baseline, et l'état *dirty*, la révélation et les retraits
+  /// de fichiers en attente ([removedFilesOf]) sont effacés. [reseedRevision] est
+  /// notifiée **deux fois** : avant la restauration, pour fermer les écritures
+  /// des sous-arbres remplacés ; après, pour que ses abonnés lisent l'état
+  /// restauré. Les widgets bufferisés se re-amorcent **hors focus** sur la valeur
+  /// restaurée.
+  /// Une saisie en cours (champ focalisé) n'est pas écrasée : le re-amorçage est
+  /// différé à la perte de focus par le widget.
   ///
   /// Les saisies affichées et pas encore écrites sont **abandonnées**, même
   /// pendant la frappe : chaque champ concerné remet son affichage sur la valeur
   /// restaurée (`ZPendingInput.discard`), puis leurs signaux sont oubliés.
   void reset() {
+    // La révision passe AVANT la restauration. Une sous-liste encore montée
+    // relit son sous-schéma quand une tranche sœur change : pendant la boucle,
+    // elle réécrirait son agrégat d'avant la remise à zéro sur la baseline
+    // restaurée. Ses voies d'écriture (`_reseedable`, z_field_widget.dart)
+    // rejettent toute écriture dont la révision n'est plus la courante : elles
+    // doivent la voir avant la première valeur qui bouge.
+    _reseedRevision.value = _reseedRevision.value + 1;
     for (final entry in _slices.entries) {
       // Options, bornes et lecture seule dérivées suivent leurs sources.
       if (ZDerivationChannels.isDerivedChannel(entry.key)) continue;
@@ -616,13 +626,16 @@ class ZFormController extends ChangeNotifier {
     }
     _updatePendingInputs();
     _reveal.value = 0;
+    // Seconde notification, après la restauration : un abonné lit l'état restauré.
     _reseedRevision.value = _reseedRevision.value + 1;
   }
 
   /// **Recharge** des valeurs EXTERNES autoritaires : écrit
   /// [values] dans les tranches, **re-définit la baseline** sur ces valeurs
-  /// (⇒ non-dirty), puis incrémente [reseedRevision] pour re-amorcer les widgets
-  /// bufferisés hors focus. Sert le chargement asynchrone d'un enregistrement.
+  /// (⇒ non-dirty), puis re-amorce les widgets bufferisés hors focus.
+  /// [reseedRevision] est notifiée **deux fois** : avant les écritures, pour
+  /// fermer celles de l'ancien contenu ; après, pour que ses abonnés lisent
+  /// l'état final. Sert le chargement asynchrone d'un enregistrement.
   /// Les retraits de fichiers en attente ([removedFilesOf]) sont effacés : ils
   /// portaient sur l'état remplacé.
   ///
@@ -635,6 +648,12 @@ class ZFormController extends ChangeNotifier {
   /// serveur : une valeur rechargée est tenue pour enregistrée
   /// ([markPristine]).
   void reseed(Map<String, Object?> values) {
+    // Première notification AVANT les écritures, comme dans [reset] : les voies
+    // d'écriture de l'ancien contenu se ferment, et une sous-liste encore montée
+    // qui relit son sous-schéma sur une tranche sœur ne réécrit plus sa saisie
+    // d'avant le chargement. La seconde, en fin de méthode, publie l'état final :
+    // la baseline a changé, et les conditions `persisted` la relisent.
+    _reseedRevision.value = _reseedRevision.value + 1;
     values.forEach((name, value) {
       _slice(name).value = value;
       _baseline[name] = value;

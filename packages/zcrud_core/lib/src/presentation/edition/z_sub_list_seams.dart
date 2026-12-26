@@ -343,8 +343,10 @@ typedef ZSubItemTransformer = Map<String, dynamic> Function(
 );
 
 /// Calcule la **liste des sous-champs à rendre** d'un `dynamicItem` à partir de
-/// son état courant. Défensif : le résultat est **intersecté** avec les
-/// `itemFields` de la config (aucune tranche orpheline, invariants AD-10/AD-2).
+/// son état courant. Il est rappelé à chaque saisie dans l'item, et le champ ne
+/// se reconstruit que si la liste change. Défensif : le résultat est
+/// **intersecté** avec les `itemFields` de la config (aucune tranche orpheline,
+/// invariants AD-10/AD-2).
 typedef ZSubItemFieldsResolver = List<ZFieldSpec> Function(
   Map<String, dynamic> state,
 );
@@ -375,7 +377,11 @@ typedef ZSubItemFieldsResolver = List<ZFieldSpec> Function(
 ///   résolveur la lit (il le peut : la lecture rend la liste d'items agrégée).
 ///   S'abonner à sa propre tranche ferait re-résoudre le schéma à **chaque
 ///   agrégation d'item** — donc à chaque frappe dans un sous-champ, ce que ce
-///   canal existe précisément pour éviter.
+///   canal existe précisément pour éviter ;
+/// - **des erreurs révélées** (`ZFormController.revealErrors`, qu'appelle un
+///   enregistrement refusé) **relisent le schéma** sur l'état courant : un
+///   sous-champ que la validation exige est alors à l'écran, même si sa
+///   dépendance n'est pas suivie.
 ///
 /// ## Ce que le socle garantit quand le schéma CHANGE
 ///

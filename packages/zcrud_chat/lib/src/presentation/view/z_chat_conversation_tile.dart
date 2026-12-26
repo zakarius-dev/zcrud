@@ -36,6 +36,7 @@ import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import 'z_chat_conversation_actions.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_highlight.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_menu_chrome.dart';
@@ -305,16 +306,26 @@ class ZChatConversationTile extends StatelessWidget {
     // posé sur le texte seulement : la pastille (décorative) est exclue à
     // part, et les actions sont des frères, donc leur sémantique de bouton
     // reste intacte.
-    final Widget announced = Semantics(
-      container: true,
-      selected: isSelected,
-      label: _semanticLabel(context, time, shown),
-      excludeSemantics: true,
-      onTap: onTap == null ? null : () => onTap!(conversation),
-      onLongPress: onLongPress == null
+    // Cette zone est aussi la cible clavier de la ligne : Entrée l'ouvre,
+    // Maj+Entrée (ou la touche de menu) fait l'appui long. Le geste au pointeur
+    // reste posé sur la ligne entière, actions comprises.
+    final Widget announced = ZChatFocusTarget(
+      onActivate: onTap == null ? null : () => onTap!(conversation),
+      onSecondaryActivate: onLongPress == null
           ? null
           : () => onLongPress!(conversation),
-      child: body,
+      // Nœud propre : le focus et l'annonce tiennent sur le même.
+      container: true,
+      child: Semantics(
+        selected: isSelected,
+        label: _semanticLabel(context, time, shown),
+        excludeSemantics: true,
+        onTap: onTap == null ? null : () => onTap!(conversation),
+        onLongPress: onLongPress == null
+            ? null
+            : () => onLongPress!(conversation),
+        child: body,
+      ),
     );
 
     return LayoutBuilder(
@@ -469,24 +480,28 @@ class _ZActionButton extends StatelessWidget {
     final Widget? icon = action.iconBuilder?.call(context);
     final String name = zChatLabel(context, action.labelKey);
     final Widget face = _face(context, icon, name);
-    return Semantics(
-      button: true,
-      label: icon == null ? null : name,
-      excludeSemantics: icon != null,
-      onTap: () => _invoke(context),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: () => _invoke(context),
+      child: Semantics(
+        button: true,
+        label: icon == null ? null : name,
+        excludeSemantics: icon != null,
         onTap: () => _invoke(context),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: kZChatMinTapTarget,
-            minWidth: kZChatMinTapTarget,
-          ),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: face,
+        child: GestureDetector(
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _invoke(context),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: kZChatMinTapTarget,
+              minWidth: kZChatMinTapTarget,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: face,
+            ),
           ),
         ),
       ),
@@ -562,29 +577,37 @@ class _ZActionMenuState extends State<_ZActionMenu> {
   final ValueNotifier<bool> _open = ValueNotifier<bool>(false);
   final OverlayPortalController _portal = OverlayPortalController();
   final LayerLink _link = LayerLink();
-  final FocusNode _focus = FocusNode();
+  final FocusNode _triggerFocus = FocusNode();
+  final ZChatMenuFocus _menu = ZChatMenuFocus();
 
   @override
   void dispose() {
     _open.dispose();
-    _focus.dispose();
+    _menu.dispose();
+    _triggerFocus.dispose();
     super.dispose();
   }
 
   void _close() {
     if (!_open.value) return;
+    _menu.close();
     _portal.hide();
     _open.value = false;
   }
 
   void _toggle() {
     if (_open.value) {
-      _portal.hide();
-      _open.value = false;
+      _close();
     } else {
       _portal.show();
       _open.value = true;
-      _focus.requestFocus();
+      // Le menu du socle prend le focus au doigt aussi ; un menu d'hôte, au
+      // clavier et à la souris seulement.
+      _menu.open(
+        _triggerFocus,
+        stillOpen: () => mounted && _open.value,
+        takeOnTouch: widget.menuBuilder == null,
+      );
     }
   }
 
@@ -601,11 +624,11 @@ class _ZActionMenuState extends State<_ZActionMenu> {
         overlayChildBuilder: (BuildContext context) {
           final Widget Function(BuildContext context, VoidCallback close)?
           custom = widget.menuBuilder;
-          final Widget menu = custom != null
-              ? custom(context, _close)
-              : ZChatMenuSurface(
-                  child: Focus(
-                    focusNode: _focus,
+          final Widget menu = FocusScope(
+            node: _menu.scope,
+            child: custom != null
+                ? custom(context, _close)
+                : ZChatMenuSurface(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -621,7 +644,7 @@ class _ZActionMenuState extends State<_ZActionMenu> {
                       ],
                     ),
                   ),
-                );
+          );
           return Stack(
             children: <Widget>[
               Positioned.fill(
@@ -645,28 +668,34 @@ class _ZActionMenuState extends State<_ZActionMenu> {
           link: _link,
           child: ValueListenableBuilder<bool>(
             valueListenable: _open,
-            builder: (BuildContext context, bool open, Widget? _) => Semantics(
-              button: true,
-              expanded: open,
-              label: label,
-              excludeSemantics: true,
-              onTap: _toggle,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _toggle,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: kZChatMinTapTarget,
-                    minWidth: kZChatMinTapTarget,
-                  ),
-                  child: Align(
-                    alignment: AlignmentDirectional.center,
-                    child:
-                        widget.glyph ?? Text(label, textAlign: TextAlign.start),
+            builder: (BuildContext context, bool open, Widget? _) =>
+                ZChatFocusTarget(
+                  focusNode: _triggerFocus,
+                  onActivate: _toggle,
+                  child: Semantics(
+                    button: true,
+                    expanded: open,
+                    label: label,
+                    excludeSemantics: true,
+                    onTap: _toggle,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _toggle,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minHeight: kZChatMinTapTarget,
+                          minWidth: kZChatMinTapTarget,
+                        ),
+                        child: Align(
+                          alignment: AlignmentDirectional.center,
+                          child:
+                              widget.glyph ??
+                              Text(label, textAlign: TextAlign.start),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
           ),
         ),
       ),

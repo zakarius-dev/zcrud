@@ -24,6 +24,7 @@ import 'package:flutter/widgets.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../capture/z_chat_capture_controller.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
 
@@ -117,29 +118,32 @@ class ZChatCaptureAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: kZChatMinTapTarget,
-            minWidth: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // Invariant AD-13 : alignement directionnel.
-            alignment: AlignmentDirectional.center,
-            // Les facteurs : la cible est bornée par le haut.
-            widthFactor: 1.0,
-            heightFactor: 1.0,
-            child: Padding(
-              // Invariant AD-13 : marge directionnelle.
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: 8),
-              child: Text(label, textAlign: TextAlign.start),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: kZChatMinTapTarget,
+              minWidth: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // Invariant AD-13 : alignement directionnel.
+              alignment: AlignmentDirectional.center,
+              // Les facteurs : la cible est bornée par le haut.
+              widthFactor: 1.0,
+              heightFactor: 1.0,
+              child: Padding(
+                // Invariant AD-13 : marge directionnelle.
+                padding: const EdgeInsetsDirectional.symmetric(horizontal: 8),
+                child: Text(label, textAlign: TextAlign.start),
+              ),
             ),
           ),
         ),

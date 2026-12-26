@@ -112,7 +112,8 @@ class _ZUndefined {
 int? _$asInt(Object? v) {
   if (v is int) return v;
   if (v is String) return int.tryParse(v);
-  if (v is num) return v.toInt();
+  // `toInt()` lève sur NaN et sur l'infini : valeur illisible (AD-10).
+  if (v is num) return v.isFinite ? v.toInt() : null;
   return null;
 }
 
@@ -134,11 +135,13 @@ DateTime? _$asDateTime(Object? v) {
   return null;
 }
 
-/// Décode défensivement une plage `ZDateRange` (AD-10) : délègue à
-/// `ZDateRange.fromJsonSafe` — `null` sur TOUTE anomalie (non-map, clé absente,
-/// valeur non-`String`, date non-ISO, `start > end`), jamais de throw. Le parent
-/// survit toujours (champ corrompu → `null`).
-ZDateRange? _$asDateRange(Object? v) => ZDateRange.fromJsonSafe(v);
+/// Décode défensivement une plage `ZDateRange` (AD-10) : une plage déjà typée
+/// est rendue telle quelle ; sinon délègue à `ZDateRange.fromJsonSafe` — `null`
+/// sur TOUTE anomalie (non-map, clé absente, valeur non-`String`, date non-ISO,
+/// `start > end`), jamais de throw. Le parent survit toujours (champ corrompu →
+/// `null`).
+ZDateRange? _$asDateRange(Object? v) =>
+    v is ZDateRange ? v : ZDateRange.fromJsonSafe(v);
 
 T? _$enumFromName<T extends Enum>(List<T> values, Object? name) {
   if (name is! String) return null;
@@ -187,7 +190,10 @@ ZExam _$ZExamFromMap(Map<String, dynamic> map) => ZExam(
       ? map['reminder_enabled'] as bool
       : false,
   reminderDaysBefore: map['reminder_days_before'] is List
-      ? (map['reminder_days_before'] as List).whereType<int>().toList()
+      ? (map['reminder_days_before'] as List)
+            .map(_$asInt)
+            .whereType<int>()
+            .toList()
       : const <int>[],
 );
 

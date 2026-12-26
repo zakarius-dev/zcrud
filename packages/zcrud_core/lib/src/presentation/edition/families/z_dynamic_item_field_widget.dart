@@ -38,6 +38,7 @@
 /// AD-10). Priorité : paramètre du constructeur > seam du registre > défaut.
 library;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/edition/z_field_spec.dart';
@@ -53,7 +54,8 @@ import '../z_sub_list_seams.dart';
 import 'z_sub_list_field_widget.dart' show ZSubItemFieldBuilder;
 
 /// **Seam de champs dynamiques** : calcule la **liste des sous-champs à
-/// RENDRE** à partir de l'état COURANT de l'item (`Map`). Vit en couche
+/// RENDRE** à partir de l'état COURANT de l'item (`Map`). Il est rappelé à
+/// chaque saisie ; le champ ne se reconstruit que si la liste rendue change. Vit en couche
 /// présentation (jamais une closure dans le domaine — invariants AD-3/AD-14,
 /// garde `domain_purity_test`). Défensif (invariant AD-10) : le résultat est
 /// **intersecté** avec `itemFields` de la config (par `name`) — un champ hors
@@ -130,6 +132,11 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
   /// n'est peuplé **que** depuis la graine du parent : un item **ajouté** n'a
   /// pas de graine, son comportement est inchangé.
   Map<String, dynamic> _unmapped = const <String, dynamic>{};
+
+  /// Résolveur et sous-champs du dernier rendu : la saisie s'y compare, sans
+  /// relire le scope hors construction.
+  ZDynamicItemFieldsResolver? _resolver;
+  List<ZFieldSpec> _shown = const <ZFieldSpec>[];
 
   @override
   void initState() {
@@ -248,9 +255,10 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
     ];
   }
 
-  List<ZFieldSpec> _renderFields(ZFormController controller) {
-    // Priorité : paramètre du constructeur > seam du registre > config.
-    final resolver = widget.fieldsResolver ?? _seams?.itemFieldsResolver;
+  List<ZFieldSpec> _renderFields(
+    ZFormController controller,
+    ZDynamicItemFieldsResolver? resolver,
+  ) {
     if (resolver == null) return _itemFields;
     final known = <String>{for (final f in _itemFields) f.name};
     List<ZFieldSpec> resolved;
@@ -315,6 +323,19 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
             ..._unmapped,
             for (final f in _itemFields) f.name: controller.valueOf(f.name),
           });
+    _refreshFields();
+  }
+
+  /// La saisie peut changer les sous-champs à rendre : ce widget, et lui seul,
+  /// se reconstruit alors. La validation les résout sur l'état courant : un
+  /// sous-champ exigé doit être à l'écran.
+  void _refreshFields() {
+    final controller = _controller;
+    if (!mounted || controller == null || _resolver == null) return;
+    if (listEquals(_renderFields(controller, _resolver), _shown)) return;
+    zRunOutsideBuild(() {
+      if (mounted) setState(() {});
+    });
   }
 
   /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite »,
@@ -390,6 +411,11 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
     );
     final readOnly = widget.field.readOnly;
     final controller = _controller;
+    // Priorité : paramètre du constructeur > seam du registre > config.
+    _resolver = widget.fieldsResolver ?? _seams?.itemFieldsResolver;
+    _shown = controller == null
+        ? const <ZFieldSpec>[]
+        : _renderFields(controller, _resolver);
 
     return Semantics(
       container: true,
@@ -422,11 +448,19 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            // Sous-champs dynamiques (seam) évalués au build
-                            // STRUCTUREL du conteneur (invariant AD-2 préservé).
-                            for (final f in _renderFields(controller))
+                            // Sous-champs dynamiques (seam) : reconstruits
+                            // seulement quand leur liste change (invariant
+                            // AD-2), jamais à chaque frappe.
+                            // Le type et la lecture seule sont arrêtés au montage
+                            // du sous-champ (famille, fiche ou saisie) : la clé
+                            // les porte, pour qu'un résolveur qui les change sous
+                            // le même nom remonte ce sous-champ. Sa valeur, dans le
+                            // sous-contrôleur, ne bouge pas.
+                            for (final f in _shown)
                               KeyedSubtree(
-                                key: ValueKey<String>('$_itemId/${f.name}'),
+                                key: ValueKey<String>(
+                                  '$_itemId/${f.name}/${f.type.name}/${f.readOnly}',
+                                ),
                                 child: _buildItemField(controller, f),
                               ),
                           ],

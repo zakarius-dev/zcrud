@@ -583,6 +583,44 @@ void main() {
       expect(_aggregated(controller).single['a'], 'frappe-123');
     });
 
+    testWidgets(
+        'des erreurs révélées relisent le sous-schéma : ce qui est exigé est à '
+        'l\'écran', (tester) async {
+      _useTallSurface(tester);
+      final controller = _controllerWith(
+        const <Map<String, dynamic>>[
+          <String, dynamic>{'a': '', 'b': ''},
+        ],
+      );
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(_nominal(
+        _sousListe(mode: ZSubListDisplayMode.inline),
+        controller: controller,
+        // Le schéma dépend des lignes elles-mêmes : la tranche n'est pas
+        // abonnée, la frappe ne le relance donc pas.
+        registry: _registry(ZSubListSeams(
+          subSchemaResolver: (parent) {
+            final items = parent('items');
+            final etendu = items is List &&
+                items.any((item) => item is Map && item['a'] == 'c');
+            return etendu ? _etendu : _base;
+          },
+        )),
+      ));
+      await tester.pump();
+
+      await _saisirDans(tester, 'A', 'c');
+      expect(find.widgetWithText(TextFormField, 'C'), findsNothing);
+
+      controller.revealErrors();
+      await tester.pump();
+
+      expect(find.widgetWithText(TextFormField, 'C'), findsOneWidget);
+      expect(find.text('c'), findsOneWidget, reason: 'saisie gardée');
+      expect(_aggregated(controller).single, containsPair('a', 'c'));
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('AD-10 : un résolveur qui LÈVE replie sur le schéma déclaré',
         (tester) async {
       _useTallSurface(tester);
@@ -608,6 +646,52 @@ void main() {
       expect(find.widgetWithText(TextFormField, 'A'), findsOneWidget);
       expect(find.widgetWithText(TextFormField, 'B'), findsOneWidget);
       expect(find.widgetWithText(TextFormField, 'C'), findsNothing);
+    });
+
+    testWidgets(
+        'à l\'ouverture, la republication attend la fin de la construction et '
+        'ne marque rien', (tester) async {
+      _useTallSurface(tester);
+      final controller = _controllerWith(
+        const <Map<String, dynamic>>[
+          <String, dynamic>{'a': 'A1', 'b': 'B1'},
+        ],
+        extra: const <String, Object?>{'etat': 'plein'},
+      );
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(MaterialApp(
+        home: ZcrudScope(
+          acl: const ZAllowAllAcl(),
+          subListSeamRegistry: _registry(schemaSeams()),
+          child: Scaffold(
+            body: Column(
+              children: <Widget>[
+                // Comme une garde de fermeture : elle écoute l'état de saisie
+                // AU-DESSUS du formulaire, et ne peut pas être réveillée
+                // pendant la construction de celui-ci.
+                ValueListenableBuilder<bool>(
+                  valueListenable: controller.hasUnsavedChanges,
+                  builder: (context, unsaved, _) => Text('$unsaved'),
+                ),
+                Expanded(
+                  child: DynamicEdition(
+                    controller: controller,
+                    fields: <ZFieldSpec>[_pilote, _sousListe()],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ));
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      // La forme dérivée est bien republiée…
+      expect(_aggregated(controller).single, containsPair('c', null));
+      // … sans que personne ait rien saisi.
+      expect(controller.hasUnsavedChanges.value, isFalse);
+      expect(controller.isTouched('items'), isFalse);
     });
   });
 

@@ -74,6 +74,7 @@ import '../z_chat_controller.dart';
 import 'z_chat_composer.dart';
 import 'z_chat_composer_chrome.dart';
 import 'z_chat_composer_reference.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_menu_chrome.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
@@ -378,30 +379,36 @@ class _ZChatComposerPickerTriggerState
   final OverlayPortalController _portal = OverlayPortalController();
   final ValueNotifier<bool> _open = ValueNotifier<bool>(false);
   final LayerLink _link = LayerLink();
-  final FocusNode _menuFocus = FocusNode();
+  final FocusNode _triggerFocus = FocusNode();
+  final ZChatMenuFocus _menu = ZChatMenuFocus();
 
   @override
   void dispose() {
-    _menuFocus.dispose();
+    _menu.dispose();
+    _triggerFocus.dispose();
     _open.dispose();
     super.dispose();
   }
 
   void _toggle() {
-    final bool opening = !_open.value;
-    _portal.toggle();
-    _open.value = opening;
-    // `autofocus` ne prend pas le focus à un champ déjà focalisé. Le menu
-    // vit dans la zone de saisie : la demande est explicite.
-    if (opening) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _open.value) _menuFocus.requestFocus();
-      });
+    if (_open.value) {
+      _close();
+      return;
     }
+    _portal.show();
+    _open.value = true;
+    // `autofocus` ne prend pas le focus à un champ déjà focalisé. Le menu
+    // vit dans la zone de saisie : la demande est explicite, au doigt compris.
+    _menu.open(
+      _triggerFocus,
+      stillOpen: () => mounted && _open.value,
+      takeOnTouch: true,
+    );
   }
 
   void _close() {
     if (_open.value) {
+      _menu.close();
       _portal.hide();
       _open.value = false;
     }
@@ -430,33 +437,38 @@ class _ZChatComposerPickerTriggerState
           link: _link,
           child: ValueListenableBuilder<bool>(
             valueListenable: _open,
-            builder: (BuildContext context, bool open, Widget? _) => Semantics(
-              button: true,
-              enabled: widget.enabled,
-              expanded: open && widget.enabled,
-              label: resolved,
-              excludeSemantics: true,
-              onTap: widget.enabled ? _toggle : null,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: widget.enabled ? _toggle : null,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: kZChatMinTapTarget,
-                    minHeight: kZChatMinTapTarget,
-                  ),
-                  child: Align(
-                    // AD-13 : alignement DIRECTIONNEL.
-                    alignment: AlignmentDirectional.center,
-                    widthFactor: 1,
-                    heightFactor: 1,
-                    child:
-                        widget.glyph ??
-                        Text(resolved, textAlign: TextAlign.start),
+            builder: (BuildContext context, bool open, Widget? _) =>
+                ZChatFocusTarget(
+                  focusNode: _triggerFocus,
+                  onActivate: widget.enabled ? _toggle : null,
+                  child: Semantics(
+                    button: true,
+                    enabled: widget.enabled,
+                    expanded: open && widget.enabled,
+                    label: resolved,
+                    excludeSemantics: true,
+                    onTap: widget.enabled ? _toggle : null,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: widget.enabled ? _toggle : null,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minWidth: kZChatMinTapTarget,
+                          minHeight: kZChatMinTapTarget,
+                        ),
+                        child: Align(
+                          // AD-13 : alignement DIRECTIONNEL.
+                          alignment: AlignmentDirectional.center,
+                          widthFactor: 1,
+                          heightFactor: 1,
+                          child:
+                              widget.glyph ??
+                              Text(resolved, textAlign: TextAlign.start),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
           ),
         ),
       ),
@@ -489,10 +501,10 @@ class _ZChatComposerPickerTriggerState
           targetAnchor: AlignmentDirectional.topStart.resolve(direction),
           followerAnchor: AlignmentDirectional.bottomStart.resolve(direction),
           child:
-              // Le MÊME nœud de focus entoure le menu du socle et celui de
+              // La MÊME portée de focus entoure le menu du socle et celui de
               // l'hôte : un menu d'hôte reçoit le focus à l'ouverture.
-              Focus(
-                focusNode: _menuFocus,
+              FocusScope(
+                node: _menu.scope,
                 child:
                     widget.menuBuilder?.call(context, _close) ??
                     ZChatMenuSurface(
@@ -527,39 +539,42 @@ class _ZChatComposerPickerTriggerState
   ) {
     final String resolved = _labelOf(context, action);
     final Widget? icon = action.icon;
-    return Semantics(
-      button: true,
-      label: resolved,
-      excludeSemantics: true,
-      onTap: () => _run(action),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: () => _run(action),
+      child: Semantics(
+        button: true,
+        label: resolved,
+        excludeSemantics: true,
         onTap: () => _run(action),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // AD-13 : alignement DIRECTIONNEL.
-            alignment: AlignmentDirectional.centerStart,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Row(
-              children: <Widget>[
-                if (icon != null) ...<Widget>[
-                  ExcludeSemantics(child: icon),
-                  SizedBox(width: gap),
-                ],
-                Flexible(
-                  child: Text(
-                    resolved,
-                    textAlign: TextAlign.start,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _run(action),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // AD-13 : alignement DIRECTIONNEL.
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Row(
+                children: <Widget>[
+                  if (icon != null) ...<Widget>[
+                    ExcludeSemantics(child: icon),
+                    SizedBox(width: gap),
+                  ],
+                  Flexible(
+                    child: Text(
+                      resolved,
+                      textAlign: TextAlign.start,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -619,42 +634,46 @@ class _ZChatComposerBandTarget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      toggled: toggled,
-      enabled: enabled,
-      value: semanticsValue,
-      liveRegion: liveRegion,
-      label: semanticsLabel,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      // Une pièce inerte (`onTap` nul) sort aussi du parcours clavier.
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
+        toggled: toggled,
+        enabled: enabled,
+        value: semanticsValue,
+        liveRegion: liveRegion,
+        label: semanticsLabel,
+        excludeSemantics: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            // Écrêtage au plancher : une demande plus basse que
-            // `kZChatMinTapTarget` est inexprimable (invariant AD-13).
-            minWidth: math.max(minTarget, kZChatMinTapTarget),
-            minHeight: math.max(minTarget, kZChatMinTapTarget),
-          ),
-          child: Align(
-            // AD-13 : alignement DIRECTIONNEL.
-            alignment: AlignmentDirectional.center,
-            widthFactor: 1,
-            heightFactor: 1,
-            // Un glyphe d'hôte est opaque : seule une enveloppe de premier
-            // plan peut le teinter — et c'est la primitive du socle qui le
-            // fait, jamais un `IconTheme` coloré posé ici.
-            child: foreground == null
-                ? Row(mainAxisSize: MainAxisSize.min, children: children)
-                : ZForegroundOverride(
-                    color: foreground!,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: children,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              // Écrêtage au plancher : une demande plus basse que
+              // `kZChatMinTapTarget` est inexprimable (invariant AD-13).
+              minWidth: math.max(minTarget, kZChatMinTapTarget),
+              minHeight: math.max(minTarget, kZChatMinTapTarget),
+            ),
+            child: Align(
+              // AD-13 : alignement DIRECTIONNEL.
+              alignment: AlignmentDirectional.center,
+              widthFactor: 1,
+              heightFactor: 1,
+              // Un glyphe d'hôte est opaque : seule une enveloppe de premier
+              // plan peut le teinter — et c'est la primitive du socle qui le
+              // fait, jamais un `IconTheme` coloré posé ici.
+              child: foreground == null
+                  ? Row(mainAxisSize: MainAxisSize.min, children: children)
+                  : ZForegroundOverride(
+                      color: foreground!,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: children,
+                      ),
                     ),
-                  ),
+            ),
           ),
         ),
       ),
@@ -1036,20 +1055,31 @@ class _ZChatComposerEffortSelectorState
   final OverlayPortalController _portal = OverlayPortalController();
   final ValueNotifier<bool> _open = ValueNotifier<bool>(false);
   final LayerLink _link = LayerLink();
+  final FocusNode _triggerFocus = FocusNode();
+  final ZChatMenuFocus _menu = ZChatMenuFocus();
 
   @override
   void dispose() {
+    _menu.dispose();
+    _triggerFocus.dispose();
     _open.dispose();
     super.dispose();
   }
 
   void _toggle() {
-    _portal.toggle();
-    _open.value = !_open.value;
+    if (_open.value) {
+      _close();
+      return;
+    }
+    _portal.show();
+    _open.value = true;
+    // Au doigt, le focus ne bouge pas : la saisie garde son clavier virtuel.
+    _menu.open(_triggerFocus, stillOpen: () => mounted && _open.value);
   }
 
   void _close() {
     if (_open.value) {
+      _menu.close();
       _portal.hide();
       _open.value = false;
     }
@@ -1071,24 +1101,31 @@ class _ZChatComposerEffortSelectorState
 
   @override
   Widget build(BuildContext context) {
-    return OverlayPortal(
-      controller: _portal,
-      overlayChildBuilder: _overlay,
-      child: CompositedTransformTarget(
-        link: _link,
-        child: ValueListenableBuilder<ZChatGenerationSettings>(
-          // La tranche des réglages, et elle seule.
-          valueListenable: widget.controller.settings,
-          builder:
-              (
-                BuildContext context,
-                ZChatGenerationSettings settings,
-                Widget? _,
-              ) => ValueListenableBuilder<bool>(
-                valueListenable: _open,
-                builder: (BuildContext context, bool open, Widget? _) =>
-                    _trigger(context, settings.responseLength, open),
-              ),
+    // Échap ferme le menu ouvert, depuis le déclencheur comme depuis une
+    // entrée ; menu fermé, rien n'est intercepté.
+    return ValueListenableBuilder<bool>(
+      valueListenable: _open,
+      builder: (BuildContext context, bool open, Widget? child) =>
+          ZChatEscapeScope(onEscape: open ? _close : null, child: child!),
+      child: OverlayPortal(
+        controller: _portal,
+        overlayChildBuilder: _overlay,
+        child: CompositedTransformTarget(
+          link: _link,
+          child: ValueListenableBuilder<ZChatGenerationSettings>(
+            // La tranche des réglages, et elle seule.
+            valueListenable: widget.controller.settings,
+            builder:
+                (
+                  BuildContext context,
+                  ZChatGenerationSettings settings,
+                  Widget? _,
+                ) => ValueListenableBuilder<bool>(
+                  valueListenable: _open,
+                  builder: (BuildContext context, bool open, Widget? _) =>
+                      _trigger(context, settings.responseLength, open),
+                ),
+          ),
         ),
       ),
     );
@@ -1112,34 +1149,38 @@ class _ZChatComposerEffortSelectorState
       hasGlyph: face != null,
       stateful: active != null,
     );
-    return Semantics(
-      button: true,
-      expanded: open,
-      label: group,
-      value: active == null ? null : resolved,
-      excludeSemantics: true,
-      onTap: _toggle,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      focusNode: _triggerFocus,
+      onActivate: _toggle,
+      child: Semantics(
+        button: true,
+        expanded: open,
+        label: group,
+        value: active == null ? null : resolved,
+        excludeSemantics: true,
         onTap: _toggle,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // AD-13 : alignement DIRECTIONNEL.
-            alignment: AlignmentDirectional.center,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                if (face != null) ExcludeSemantics(child: face),
-                if (face != null && labelVisible)
-                  const SizedBox(width: kZChatSettingsReferenceMarkGap),
-                if (labelVisible) Text(resolved, textAlign: TextAlign.start),
-              ],
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _toggle,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // AD-13 : alignement DIRECTIONNEL.
+              alignment: AlignmentDirectional.center,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (face != null) ExcludeSemantics(child: face),
+                  if (face != null && labelVisible)
+                    const SizedBox(width: kZChatSettingsReferenceMarkGap),
+                  if (labelVisible) Text(resolved, textAlign: TextAlign.start),
+                ],
+              ),
             ),
           ),
         ),
@@ -1174,33 +1215,36 @@ class _ZChatComposerEffortSelectorState
             // `topStart` — qui serait hors écran.
             child: Align(
               alignment: AlignmentDirectional.bottomEnd.resolve(direction),
-              child: Semantics(
-                container: true,
-                explicitChildNodes: true,
-                label: zChatLabel(context, kZChatLabelResponseLength),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    _item(
-                      context,
-                      zChatLabel(context, kZChatLabelSettingAuto),
-                      selected: settings.responseLength == null,
-                      onTap: () => _select(null),
-                      gap: gap,
-                      styles: styles,
-                    ),
-                    for (final ZChatResponseLength length
-                        in ZChatResponseLength.values)
+              child: FocusScope(
+                node: _menu.scope,
+                child: Semantics(
+                  container: true,
+                  explicitChildNodes: true,
+                  label: zChatLabel(context, kZChatLabelResponseLength),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
                       _item(
                         context,
-                        zChatLabel(context, _labels[length]!),
-                        selected: settings.responseLength == length,
-                        onTap: () => _select(length),
+                        zChatLabel(context, kZChatLabelSettingAuto),
+                        selected: settings.responseLength == null,
+                        onTap: () => _select(null),
                         gap: gap,
                         styles: styles,
                       ),
-                  ],
+                      for (final ZChatResponseLength length
+                          in ZChatResponseLength.values)
+                        _item(
+                          context,
+                          zChatLabel(context, _labels[length]!),
+                          selected: settings.responseLength == length,
+                          onTap: () => _select(length),
+                          gap: gap,
+                          styles: styles,
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -1219,39 +1263,42 @@ class _ZChatComposerEffortSelectorState
     required ({TextStyle plain, TextStyle chosen}) styles,
   }) {
     final Widget? mark = widget.selectionMark;
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: resolved,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: resolved,
+        excludeSemantics: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // AD-13 : alignement DIRECTIONNEL.
-            alignment: AlignmentDirectional.centerStart,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  resolved,
-                  // L'état par le STYLE — jamais la seule couleur.
-                  style: selected ? styles.chosen : styles.plain,
-                  textAlign: TextAlign.start,
-                ),
-                if (selected && mark != null) ...<Widget>[
-                  SizedBox(width: gap),
-                  ExcludeSemantics(child: mark),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // AD-13 : alignement DIRECTIONNEL.
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    resolved,
+                    // L'état par le STYLE — jamais la seule couleur.
+                    style: selected ? styles.chosen : styles.plain,
+                    textAlign: TextAlign.start,
+                  ),
+                  if (selected && mark != null) ...<Widget>[
+                    SizedBox(width: gap),
+                    ExcludeSemantics(child: mark),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

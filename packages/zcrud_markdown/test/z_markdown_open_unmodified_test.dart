@@ -1,6 +1,7 @@
 /// Ouvrir un texte riche ne le modifie pas, et ne le perd pas : le champ le
 /// convertit en Delta à l'ouverture, un Delta sans saut final est lu en entier,
-/// et une valeur illisible reste dans le formulaire tant que rien n'est tapé.
+/// et une valeur illisible reste dans le formulaire tant que rien n'est tapé. Un
+/// chargement posé juste après la première image reste en place.
 @TestOn('vm')
 library;
 
@@ -15,13 +16,38 @@ const ZFieldSpec _notes = ZFieldSpec(
 
 enum _Voie { ctx, controller }
 
+/// Charge une fiche dès la première image rendue, comme un cache immédiat.
+class _ChargeAussitot extends StatefulWidget {
+  const _ChargeAussitot(
+      {required this.form, required this.valeur, required this.child});
+  final ZFormController form;
+  final Object valeur;
+  final Widget child;
+  @override
+  State<_ChargeAussitot> createState() => _ChargeAussitotState();
+}
+
+class _ChargeAussitotState extends State<_ChargeAussitot> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.form.reseed(<String, Object?>{'notes': widget.valeur});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 QuillController _quill(WidgetTester tester) =>
     tester.widget<QuillEditor>(find.byType(QuillEditor).first).controller;
 
 String _vu(WidgetTester tester) => _quill(tester).document.toPlainText();
 
 Future<ZFormController> _ouvrir(
-    WidgetTester tester, _Voie voie, Object? valeur, ZCodec? codec) async {
+    WidgetTester tester, _Voie voie, Object? valeur, ZCodec? codec,
+    {Object? chargement}) async {
   tester.view.devicePixelRatio = 1.0;
   tester.view.physicalSize = const Size(800, 1000);
   addTearDown(tester.view.reset);
@@ -30,16 +56,19 @@ Future<ZFormController> _ouvrir(
   addTearDown(form.dispose);
   final ZWidgetRegistry registre = ZWidgetRegistry();
   registerZMarkdownFields(registre, codec: codec);
+  final Widget champ = switch (voie) {
+    _Voie.ctx =>
+      DynamicEdition(controller: form, fields: const <ZFieldSpec>[_notes]),
+    _Voie.controller =>
+      ZMarkdownField(controller: form, field: _notes, codec: codec),
+  };
   await tester.pumpWidget(ZcrudScope(
     widgetRegistry: registre,
     child: MaterialApp(
       home: Scaffold(
-        body: switch (voie) {
-          _Voie.ctx => DynamicEdition(
-              controller: form, fields: const <ZFieldSpec>[_notes]),
-          _Voie.controller =>
-            ZMarkdownField(controller: form, field: _notes, codec: codec),
-        },
+        body: chargement == null
+            ? champ
+            : _ChargeAussitot(form: form, valeur: chargement, child: champ),
       ),
     ),
   ));
@@ -77,6 +106,18 @@ void main() {
         expect(form.hasUnsavedChanges.value, isFalse);
       });
     }
+
+    testWidgets('voie ${voie.name} : un chargement posé juste après la '
+        'première image n’est pas remplacé par la conversion d’ouverture',
+        (WidgetTester tester) async {
+      final ZFormController form = await _ouvrir(
+          tester, voie, 'ancien', const ZMarkdownCodec(),
+          chargement: 'serveur');
+      expect(_vu(tester), contains('serveur'));
+      expect(form.valueOf('notes'), 'serveur');
+      expect(form.baselineValueOf('notes'), 'serveur');
+      expect(form.hasUnsavedChanges.value, isFalse);
+    });
 
     testWidgets('voie ${voie.name} : une valeur illisible n’est écrasée que par '
         'une saisie', (WidgetTester tester) async {

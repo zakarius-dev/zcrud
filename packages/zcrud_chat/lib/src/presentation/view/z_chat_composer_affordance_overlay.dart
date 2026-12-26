@@ -25,6 +25,7 @@ library;
 import 'package:flutter/widgets.dart';
 
 import 'z_chat_composer_affordance.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
 
@@ -72,28 +73,33 @@ class ZChatComposerAffordanceOverlay extends StatelessWidget {
         if (!state.isOpen || state.entries.isEmpty) {
           return const SizedBox.shrink();
         }
-        return Semantics(
-          container: true,
-          explicitChildNodes: true,
-          label: zChatLabel(context, kZChatLabelAffordanceCandidates),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: maxHeight),
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: state.entries.length,
-              itemBuilder: (BuildContext context, int index) {
-                final ZChatComposerAffordanceEntry e = state.entries[index];
-                return _ZChatAffordanceLine(
-                  key: targetKey(e.key),
-                  entry: e,
-                  isSelected: index == state.selectedIndex,
-                  onTap: () {
-                    controller.select(index);
-                    controller.commit();
-                  },
-                  itemBuilder: itemBuilder,
-                );
-              },
+        // Échap depuis un candidat ferme sans rien retenir ; le focus revient
+        // au champ quand la ligne quitte l'arbre.
+        return ZChatEscapeScope(
+          onEscape: controller.dismiss,
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            label: zChatLabel(context, kZChatLabelAffordanceCandidates),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxHeight),
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: state.entries.length,
+                itemBuilder: (BuildContext context, int index) {
+                  final ZChatComposerAffordanceEntry e = state.entries[index];
+                  return _ZChatAffordanceLine(
+                    key: targetKey(e.key),
+                    entry: e,
+                    isSelected: index == state.selectedIndex,
+                    onTap: () {
+                      controller.select(index);
+                      controller.commit();
+                    },
+                    itemBuilder: itemBuilder,
+                  );
+                },
+              ),
             ),
           ),
         );
@@ -119,8 +125,9 @@ class _ZChatAffordanceLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Widget? custom = itemBuilder?.call(context, entry, isSelected);
     final Widget corps =
-        itemBuilder?.call(context, entry, isSelected) ??
+        custom ??
         Column(
           mainAxisSize: MainAxisSize.min,
           // Invariant AD-13 : alignement directionnel.
@@ -133,23 +140,28 @@ class _ZChatAffordanceLine extends StatelessWidget {
               Text(entry.sublabel!, textAlign: TextAlign.start),
           ],
         );
-    return Semantics(
-      button: true,
-      enabled: entry.isEnabled,
-      selected: isSelected,
-      label: entry.label ?? entry.key,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: entry.isEnabled ? onTap : null,
-        child: ConstrainedBox(
-          // La cible est portée par CETTE boîte — celle qui reçoit le geste —
-          // et non par le texte qu'elle contient.
-          constraints: const BoxConstraints(minHeight: kZChatMinTapTarget),
-          child: Align(
-            // Invariant AD-13 : alignement directionnel.
-            alignment: AlignmentDirectional.centerStart,
-            heightFactor: 1,
-            child: corps,
+    return ZChatFocusTarget(
+      onActivate: entry.isEnabled ? onTap : null,
+      child: Semantics(
+        button: true,
+        enabled: entry.isEnabled,
+        selected: isSelected,
+        // Le rendu neutre se nomme par ses textes ; un rendu d'hôte peut n'en
+        // avoir aucun.
+        label: custom == null ? null : entry.label ?? entry.key,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: entry.isEnabled ? onTap : null,
+          child: ConstrainedBox(
+            // La cible est portée par CETTE boîte — celle qui reçoit le geste —
+            // et non par le texte qu'elle contient.
+            constraints: const BoxConstraints(minHeight: kZChatMinTapTarget),
+            child: Align(
+              // Invariant AD-13 : alignement directionnel.
+              alignment: AlignmentDirectional.centerStart,
+              heightFactor: 1,
+              child: corps,
+            ),
           ),
         ),
       ),

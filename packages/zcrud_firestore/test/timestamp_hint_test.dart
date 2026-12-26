@@ -75,7 +75,101 @@ Future<Map<String, dynamic>> _rawDoc(FakeFirebaseFirestore fs, String id) async 
   return snap.data() ?? <String, dynamic>{};
 }
 
+/// Entité à LISTE de dates, sérialisées en Strings ISO-8601 (comme le code
+/// généré).
+class _Agenda extends ZEntity {
+  const _Agenda({this.id, this.sessions = const <DateTime>[]});
+
+  @override
+  final String? id;
+  final List<DateTime> sessions;
+
+  static _Agenda fromMap(Map<String, dynamic> map) => _Agenda(
+        id: map['id'] as String?,
+        sessions: <DateTime>[
+          for (final e in (map['sessions'] as List<dynamic>?) ?? <dynamic>[])
+            if (e is String && DateTime.tryParse(e) != null) DateTime.parse(e),
+        ],
+      );
+
+  Map<String, dynamic> toMap() => <String, dynamic>{
+        if (id != null) 'id': id,
+        'sessions': sessions.map((d) => d.toIso8601String()).toList(),
+      };
+}
+
+FirebaseZRepositoryImpl<_Agenda> _agendas(
+  FakeFirebaseFirestore fs, {
+  Set<String> timestampFields = const <String>{'sessions'},
+  Map<String, dynamic> Function(_Agenda)? toMap,
+}) =>
+    FirebaseZRepositoryImpl<_Agenda>(
+      firestore: fs,
+      collectionPath: 'agendas',
+      kind: 'agenda',
+      fromMap: _Agenda.fromMap,
+      toMap: toMap ?? (a) => a.toMap(),
+      timestampFields: timestampFields,
+    );
+
+Future<List<Object?>> _rawSessions(FakeFirebaseFirestore fs, String id) async {
+  final snap = await fs.collection('agendas').doc(id).get();
+  return (snap.data()!['sessions'] as List<dynamic>).cast<Object?>();
+}
+
 void main() {
+  group('hint timestamp sur une LISTE de dates', () {
+    final a = DateTime.utc(2026, 7, 9, 10, 30);
+    final b = DateTime.utc(2026, 8, 1);
+
+    test('chaque élément est écrit en Timestamp natif et relu à l\'identique',
+        () async {
+      final fs = FakeFirebaseFirestore();
+      final repo = _agendas(fs);
+
+      await repo.save(_Agenda(id: 'a1', sessions: <DateTime>[a, b]));
+
+      final stored = await _rawSessions(fs, 'a1');
+      expect(stored, everyElement(isA<Timestamp>()));
+      expect(
+        stored.map((e) => (e! as Timestamp).toDate().toUtc()).toList(),
+        <DateTime>[a, b],
+      );
+      final got = await repo.getById('a1');
+      got.fold(
+        (_) => fail('gauche'),
+        (e) => expect(e.sessions, <DateTime>[a, b]),
+      );
+    });
+
+    test('un élément non parsable ou `null` reste tel quel', () async {
+      final fs = FakeFirebaseFirestore();
+      final repo = _agendas(
+        fs,
+        toMap: (e) => <String, dynamic>{
+          'id': e.id,
+          'sessions': <Object?>['pas une date', null, a.toIso8601String()],
+        },
+      );
+
+      await repo.save(const _Agenda(id: 'a2'));
+
+      final stored = await _rawSessions(fs, 'a2');
+      expect(stored[0], 'pas une date');
+      expect(stored[1], isNull);
+      expect(stored[2], isA<Timestamp>());
+    });
+
+    test('SANS hint, la liste reste en Strings ISO', () async {
+      final fs = FakeFirebaseFirestore();
+      final repo = _agendas(fs, timestampFields: const <String>{});
+
+      await repo.save(_Agenda(id: 'a3', sessions: <DateTime>[a]));
+
+      expect(await _rawSessions(fs, 'a3'), <String>[a.toIso8601String()]);
+    });
+  });
+
   group('DP-11 — hint timestamp (AC4/AC5/AC6/AC7/AC8)', () {
     test('AC4 — save écrit un Timestamp natif sur disque pour la clé hintée',
         () async {

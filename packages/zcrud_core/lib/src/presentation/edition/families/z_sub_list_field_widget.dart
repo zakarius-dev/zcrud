@@ -146,6 +146,7 @@
 ///   tranche du champ lui-même est ignorée : elle appartient à l'agrégation.
 library;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/semantics.dart'
     show CustomSemanticsAction, SemanticsService;
 import 'package:material_ui/material_ui.dart';
@@ -170,7 +171,9 @@ import '../edition_field_family.dart';
 import '../z_field_widget.dart';
 import '../z_read_mode_scope.dart';
 import '../z_read_only_value.dart';
+import '../z_refusal.dart';
 import '../z_select_choices_resolver.dart';
+import '../z_sub_field_validation.dart';
 import '../z_sub_list_seams.dart';
 import '../z_value_emptiness.dart';
 
@@ -187,6 +190,10 @@ typedef ZSubItemFieldBuilder = Widget Function(
 );
 
 /// Champ d'édition d'une **sous-liste** d'items (`List<Map>` en tranche parente).
+///
+/// En mode compact, une ligne ajoutée qui ne pourra plus être ni modifiée ni
+/// supprimée est vérifiée par la boîte d'ajout : invalide, elle n'est pas
+/// acceptée, et le refus est montré dans la boîte.
 class ZSubListFieldWidget extends StatefulWidget {
   /// Construit le champ sous-liste pour [field], valeur initiale [initialValue]
   /// (`List<Map>` ou `null`), agrégeant vers la tranche parente via [onChanged].
@@ -209,6 +216,7 @@ class ZSubListFieldWidget extends StatefulWidget {
     required this.field,
     required this.initialValue,
     required this.onChanged,
+    this.onNormalized,
     this.setPendingInput,
     this.itemFieldBuilder,
     this.acl,
@@ -229,6 +237,13 @@ class ZSubListFieldWidget extends StatefulWidget {
   /// Notifié avec la `List<Map<String, dynamic>>` agrégée à chaque mutation
   /// (structurelle OU valeur d'un sous-champ) — branché sur `setValue` parent.
   final ValueChanged<List<Map<String, dynamic>>> onChanged;
+
+  /// Notifié avec la liste agrégée quand le widget la republie **sans saisie** :
+  /// un sous-schéma dérivé ([ZSubListSeams.subSchemaResolver]) a changé la forme
+  /// des lignes. Appelé hors construction de l'arbre — à brancher sur
+  /// `ZFormController.normalizeValue`, pour qu'un formulaire intact le reste.
+  /// `null` (défaut) ⇒ [onChanged].
+  final ValueChanged<List<Map<String, dynamic>>>? onNormalized;
 
   /// Relaie au formulaire parent les saisies affichées et pas encore écrites des
   /// sous-champs (mode `inline`) : le fermer demande confirmation, l'enregistrer
@@ -375,6 +390,7 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
     // `initState`. C'est ici — et seulement ici — que les résolveurs dérivés
     // sont installés, et ré-installés si le registre injecté change.
     _installParentSubscription();
+    _watchReveal();
     final resolved = _resolveSchema();
     if (resolved != null && !_sameFields(resolved, _itemFields)) {
       _applySchema(resolved);
@@ -384,6 +400,7 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
   @override
   void dispose() {
     _dropParentSubscription();
+    _dropReveals();
     // Les sous-champs, démontés avant ce widget, écrivent leur saisie en attente
     // après la trame : l'agrégation doit encore être branchée à ce moment-là.
     zRunOutsideBuild(() {
@@ -405,6 +422,12 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
   /// que les deux résolveurs ont lus lors de l'appel traçant. Jamais toutes les
   /// tranches du parent : c'est là que se joue l'invariant AD-2.
   final Map<String, VoidCallback> _parentSubs = <String, VoidCallback>{};
+
+  /// Signaux des erreurs révélées du formulaire parent et de ceux qui
+  /// l'entourent, écoutés quand le sous-schéma est dérivé, avec l'écouteur qui
+  /// les suit.
+  final Map<ValueListenable<int>, VoidCallback> _reveals =
+      <ValueListenable<int>, VoidCallback>{};
 
   /// Exécute [run] en **traçant** les noms de tranches parentes lues.
   ///
@@ -472,6 +495,44 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
       parent.fieldListenable(name).addListener(listener);
       _parentSubs[name] = listener;
     }
+  }
+
+  /// Un enregistrement refusé révèle les erreurs : le sous-schéma est alors relu
+  /// sur l'état courant, pour que tout sous-champ exigé soit à l'écran.
+  // Un résolveur qui lit sa propre tranche n'est pas relancé à la frappe (et
+  // ses dépendances sont figées au montage) : sans cette relecture, le refus
+  // pourrait nommer un champ jamais affiché. Les formulaires englobants sont
+  // écoutés aussi : une sous-liste imbriquée est jugée sur la ligne qui la
+  // porte, mais c'est la fiche qui est révélée.
+  void _watchReveal() {
+    _dropReveals();
+    if (_seams?.subSchemaResolver == null) return;
+    final sources = <ValueListenable<int>>[];
+    final parent = widget.parentController;
+    if (parent != null) sources.add(parent.reveal);
+    context.visitAncestorElements((element) {
+      final ancestor = element.widget;
+      if (ancestor is ZFieldWidget) sources.add(ancestor.controller.reveal);
+      return true;
+    });
+    for (final reveal in sources) {
+      if (_reveals.containsKey(reveal)) continue;
+      void listener() {
+        // Une remise à zéro (`reset`) ramène le compteur à 0 : elle n'a rien à
+        // faire relire. Relire ici reconstruirait le schéma sur les lignes
+        // encore à l'écran — celles d'avant la remise — et réécrirait leur
+        // agrégat sur la baseline qu'elle vient de restaurer.
+        if (reveal.value > 0) _onParentChanged();
+      }
+
+      reveal.addListener(listener);
+      _reveals[reveal] = listener;
+    }
+  }
+
+  void _dropReveals() {
+    _reveals.forEach((reveal, listener) => reveal.removeListener(listener));
+    _reveals.clear();
   }
 
   void _dropParentSubscription() {
@@ -543,8 +604,17 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
     // La donnée agrégée peut avoir changé de FORME (une clé passée de tranche à
     // résidu garde sa valeur, mais l'ordre d'émission suit le nouveau schéma) :
     // republier est la seule façon de ne pas laisser le parent sur une vue
-    // périmée. Hors voie de rebuild, comme toute agrégation.
-    _syncToParent();
+    // périmée.
+    //
+    // Deux précautions. HORS construction : `didChangeDependencies` passe ici
+    // pendant la trame, où écrire réveillerait des widgets en cours de
+    // construction (`markNeedsBuild called during build`), et laisserait une
+    // garde de fermeture sur son ancien état. Et comme une RÉÉCRITURE, pas une
+    // saisie : personne n'a rien tapé, un formulaire intact le reste.
+    zRunOutsideBuild(() {
+      if (!mounted) return;
+      (widget.onNormalized ?? widget.onChanged)(_aggregate());
+    });
   }
 
   /// Deux jeux de specs décrivent-ils le **même** sous-schéma ? (`ZFieldSpec`
@@ -835,23 +905,25 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
 
   /// Agrège l'état imbriqué en `List<Map>` et écrit la tranche parente. Appelé
   /// depuis un handler d'évènement (listener/bouton), JAMAIS pendant un `build`.
-  void _syncToParent() {
-    widget.onChanged(<Map<String, dynamic>>[
-      // Un item soft-deleted est EXCLU de l'agrégation parent (retiré des
-      // données) mais conservé localement pour restauration.
-      for (final item in _items)
-        if (!item.deleted)
-          <String, dynamic>{
-            // Le résidu hors schéma de la GRAINE DE CET ITEM (apparié par
-            // identité — il voyage avec l'item à travers réordonnancement,
-            // retrait et soft-delete) est réémis EN PREMIER : les tranches
-            // écrites ensuite priment TOUJOURS, donc un champ déclaré effacé
-            // reste effacé (`null`) et ne ressuscite pas.
-            ...item.unmapped,
-            for (final f in _itemFields) f.name: item.controller.valueOf(f.name),
-          },
-    ]);
-  }
+  void _syncToParent() => widget.onChanged(_aggregate());
+
+  /// La `List<Map>` que la tranche parente doit porter.
+  List<Map<String, dynamic>> _aggregate() => <Map<String, dynamic>>[
+        // Un item soft-deleted est EXCLU de l'agrégation parent (retiré des
+        // données) mais conservé localement pour restauration.
+        for (final item in _items)
+          if (!item.deleted)
+            <String, dynamic>{
+              // Le résidu hors schéma de la GRAINE DE CET ITEM (apparié par
+              // identité — il voyage avec l'item à travers réordonnancement,
+              // retrait et soft-delete) est réémis EN PREMIER : les tranches
+              // écrites ensuite priment TOUJOURS, donc un champ déclaré effacé
+              // reste effacé (`null`) et ne ressuscite pas.
+              ...item.unmapped,
+              for (final f in _itemFields)
+                f.name: item.controller.valueOf(f.name),
+            },
+      ];
 
   /// Relaie au parent « un sous-champ affiche une saisie pas encore écrite »,
   /// et le message de celle qui ne peut pas l'être.
@@ -926,6 +998,60 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
       if (!item.deleted) count++;
     }
     return count;
+  }
+
+  /// Droits des lignes en mode compact : le paramètre du champ, sinon les
+  /// seams, sinon l'ACL du scope ; sans aucun, tout est refusé.
+  // Le seam s'intercale AVANT le scope : une ACL déclarée pour CE champ est
+  // plus spécifique que celle de l'écran.
+  ZAcl get _rights =>
+      widget.acl ??
+      _seams?.acl ??
+      ZcrudScope.maybeOf(context)?.acl ??
+      const ZDenyAllAcl();
+
+  /// La ligne qu'on ajoute ne pourra plus être ni modifiée ni supprimée. Seul
+  /// le mode compact soumet ces gestes aux droits et à la configuration.
+  bool get _addedRowIsFinal {
+    if (_displayMode != ZSubListDisplayMode.compact) return false;
+    final rights = _rights;
+    final cid = widget.collectionId;
+    return !(_showEditAction &&
+            rights.can(ZCrudAction.update, collectionId: cid)) &&
+        !(_showDeleteAction &&
+            rights.can(ZCrudAction.delete, collectionId: cid));
+  }
+
+  /// Ce qui interdit d'accepter [row] comme ligne définitive : les règles de
+  /// l'enregistrement de la fiche.
+  List<ZSubFieldError> _newRowErrors(Map<String, dynamic> row) {
+    if (!mounted) return const <ZSubFieldError>[];
+    final scope = ZcrudScope.maybeOf(context);
+    return zValidateNewSubRow(
+      field: widget.field,
+      shown: _itemFields,
+      row: row,
+      rows: _aggregate(),
+      parent: widget.parentController?.valueOf,
+      seams: scope?.subListSeamRegistry,
+      acl: scope?.acl,
+      canCorrect: (field, line) => zCanFillField(field, line, scope: scope),
+    );
+  }
+
+  /// Le sous-schéma que [_newRowErrors] juge pour [row] : le même calcul. La
+  /// boîte d'ajout s'en sert pour montrer les champs qu'un refus réclame.
+  List<ZFieldSpec> _newRowSchema(Map<String, dynamic> row) {
+    if (!mounted) return _itemFields;
+    final scope = ZcrudScope.maybeOf(context);
+    return zNewSubRowSchema(
+      field: widget.field,
+      shown: _itemFields,
+      row: row,
+      rows: _aggregate(),
+      parent: widget.parentController?.valueOf,
+      seams: scope?.subListSeamRegistry,
+    );
   }
 
   /// **La lecture seule DESCEND dans les sous-champs.**
@@ -1015,9 +1141,14 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
             extraActions:
                 _extraActions(context, _items[i], i, readOnly: readOnly),
             fields: <Widget>[
+              // Type et lecture seule arrêtés au montage (voir l'item dynamique) :
+              // la clé les porte pour qu'un sous-schéma qui les change remonte le
+              // sous-champ, dont la valeur reste dans le sous-contrôleur.
               for (final f in _itemFields)
                 KeyedSubtree(
-                  key: ValueKey<String>('${_items[i].id}/${f.name}'),
+                  key: ValueKey<String>(
+                    '${_items[i].id}/${f.name}/${f.type.name}/${f.readOnly}',
+                  ),
                   child: _buildItemField(_items[i], f),
                 ),
             ],
@@ -2010,6 +2141,9 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
   Future<Map<String, dynamic>?> _showItemForm(
     Map<String, dynamic> initial, {
     required bool readOnly,
+    List<ZSubFieldError> Function(Map<String, dynamic> row)? check,
+    List<ZFieldSpec> Function(Map<String, dynamic> row)? schemaOf,
+    List<ZSubFieldError> initialErrors = const <ZSubFieldError>[],
   }) async {
     // Forme héritée de la surface, relevée ICI (sous le scope) : la route du
     // formulaire naîtra hors de cet arbre et ne l'hériterait pas.
@@ -2032,6 +2166,9 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
             readOnly: readOnly,
             presentation: presentation,
             itemFieldBuilder: widget.itemFieldBuilder,
+            check: check,
+            schemaOf: schemaOf,
+            initialErrors: initialErrors,
           ),
         );
 
@@ -2271,14 +2408,52 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
       ..._defaultNewItem,
       ...?template?.defaults,
     };
+    // Une ligne que rien ne permettra plus de corriger ni de retirer est jugée
+    // AVANT d'être acceptée : sinon l'enregistrement de la fiche la refuserait
+    // sans issue.
+    final unmapped = _unmappedOf(seed);
+    final List<ZSubFieldError> Function(Map<String, dynamic>)? check =
+        _addedRowIsFinal
+            ? (values) => _newRowErrors(
+                  <String, dynamic>{...unmapped, ...values},
+                )
+            : null;
+    // La boîte puise dans le sous-schéma qui juge la ligne : un champ réclamé
+    // au refus est celui qu'elle montre.
+    final List<ZFieldSpec> Function(Map<String, dynamic>)? schemaOf =
+        check == null
+            ? null
+            : (values) => _newRowSchema(
+                  <String, dynamic>{...unmapped, ...values},
+                );
+    Map<String, dynamic>? result;
     // Gabarit **sans saisie** (`opensForm: false`) : la graine EST la donnée
     // proposée. C'est le geste du menu d'ajout legacy, qui appelait le crochet
     // sans ouvrir quoi que ce soit.
-    final Map<String, dynamic>? result = template != null && !template.opensForm
-        ? <String, dynamic>{
-            for (final f in _itemFields) f.name: seed[f.name],
-          }
-        : await _showItemForm(seed, readOnly: false);
+    if (template != null && !template.opensForm) {
+      result = <String, dynamic>{
+        for (final f in _itemFields) f.name: seed[f.name],
+      };
+      // Sans crochet, la graine EST la ligne : invalide, elle passe par la
+      // boîte pour être complétée. Avec un crochet, c'est lui qui la remplit.
+      final errors = _crudHook == null ? check?.call(result) : null;
+      if (errors != null && errors.isNotEmpty) {
+        result = await _showItemForm(
+          seed,
+          readOnly: false,
+          check: check,
+          schemaOf: schemaOf,
+          initialErrors: errors,
+        );
+      }
+    } else {
+      result = await _showItemForm(
+        seed,
+        readOnly: false,
+        check: check,
+        schemaOf: schemaOf,
+      );
+    }
     if (!mounted || result == null) return;
     // Résidu de la GRAINE : les clés hors sous-schéma que l'hôte a déclarées et
     // que le formulaire ne pouvait pas rendre. Écrit AVANT le résultat saisi :
@@ -2769,14 +2944,7 @@ class _ZSubListFieldWidgetState extends State<ZSubListFieldWidget> {
     final readOnly = widget.field.readOnly;
     final cid = widget.collectionId;
     final seams = _seams;
-    // Priorité : paramètre du champ > seam du registre > ACL du scope ambiant
-    // > refus. Le seam s'intercale AVANT le scope : une ACL déclarée pour CE
-    // champ est plus spécifique que celle de l'écran, et un hôte qui n'en
-    // déclare pas retrouve exactement la chaîne d'avant.
-    final ZAcl acl = widget.acl ??
-        seams?.acl ??
-        ZcrudScope.maybeOf(context)?.acl ??
-        const ZDenyAllAcl();
+    final acl = _rights;
     final canCreate =
         !readOnly && acl.can(ZCrudAction.create, collectionId: cid);
     // Montré = PERMIS (ACL) ET PRÉFÉRÉ (config) — la conjonction, dans cet
@@ -3646,7 +3814,22 @@ class _ZSubItemForm extends StatefulWidget {
     required this.readOnly,
     required this.presentation,
     this.itemFieldBuilder,
+    this.check,
+    this.schemaOf,
+    this.initialErrors = const <ZSubFieldError>[],
   });
+
+  /// Juge la ligne avant que la boîte ne la rende ; `null` : rien n'est exigé
+  /// ici.
+  final List<ZSubFieldError> Function(Map<String, dynamic> row)? check;
+
+  /// Le sous-schéma que [check] juge pour une ligne. Au refus, la boîte y
+  /// ajoute les champs qu'il réclame et qu'elle ne rend pas encore ; `null` :
+  /// elle ne montre que ses `itemFields`.
+  final List<ZFieldSpec> Function(Map<String, dynamic> row)? schemaOf;
+
+  /// Ce qui est déjà en défaut à l'ouverture, montré d'emblée.
+  final List<ZSubFieldError> initialErrors;
 
   final String title;
   final List<ZFieldSpec> itemFields;
@@ -3664,20 +3847,62 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
   /// conteneur : taper ici n'affecte le parent qu'à **Enregistrer**.
   late final ZFormController _controller;
 
+  /// Ce qui retient la ligne, sous forme de message près des boutons.
+  late final ValueNotifier<List<ZSubFieldError>> _refused;
+
+  /// Champs rendus : ceux de l'ouverture, puis ceux qu'un refus a fait
+  /// apparaître (voir [_adopt]). Ils ne quittent jamais la liste.
+  late List<ZFieldSpec> _shown;
+
   @override
   void initState() {
     super.initState();
+    _shown = widget.itemFields;
     _controller = ZFormController(
       initialValues: <String, Object?>{
-        for (final f in widget.itemFields) f.name: widget.initial[f.name],
+        for (final f in _shown) f.name: widget.initial[f.name],
       },
-      visibleFields: <String>[for (final f in widget.itemFields) f.name],
+      visibleFields: <String>[for (final f in _shown) f.name],
     );
+    _refused = ValueNotifier<List<ZSubFieldError>>(widget.initialErrors);
+    if (widget.initialErrors.isNotEmpty) {
+      // Une ligne d'entrée déjà refusée peut réclamer un champ que la boîte ne
+      // rend pas : il est montré d'emblée, comme il le serait au refus.
+      _adopt(<String, dynamic>{
+        for (final f in _shown) f.name: widget.initial[f.name],
+      });
+      _controller.revealErrors();
+    }
+  }
+
+  /// Montre les champs que le sous-schéma de [row] réclame et que la boîte ne
+  /// rend pas encore, sans toucher à ce qui est saisi. Rend `true` si un champ
+  /// a été ajouté.
+  bool _adopt(Map<String, dynamic> row) {
+    // Sans cela, un refus qui nomme un champ absent de l'écran n'a aucune
+    // sortie : la ligne ne peut plus être complétée.
+    final fresh = widget.schemaOf?.call(row);
+    if (fresh == null) return false;
+    final known = <String>{for (final f in _shown) f.name};
+    final added = <ZFieldSpec>[
+      for (final f in fresh)
+        if (known.add(f.name)) f,
+    ];
+    if (added.isEmpty) return false;
+    // Valeur d'ouverture : celle que l'hôte a donnée pour ce nom. Un champ
+    // amorcé reste pristine (un défaut appliqué n'est pas une saisie).
+    for (final f in added) {
+      _controller.seedDefaultValue(f.name, widget.initial[f.name]);
+    }
+    _shown = <ZFieldSpec>[..._shown, ...added];
+    _controller.setVisibleFields(<String>[for (final f in _shown) f.name]);
+    return true;
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _refused.dispose();
     super.dispose();
   }
 
@@ -3700,10 +3925,55 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
       _controller.revealErrors();
       return;
     }
-    Navigator.of(context).pop(<String, dynamic>{
-      for (final f in widget.itemFields) f.name: _controller.valueOf(f.name),
-    });
+    final row = <String, dynamic>{
+      for (final f in _shown) f.name: _controller.valueOf(f.name),
+    };
+    final errors =
+        widget.check?.call(row) ?? const <ZSubFieldError>[];
+    if (errors.isNotEmpty) {
+      // Les champs que ce refus réclame paraissent avant lui : celui qui le
+      // nomme doit être à l'écran pour être corrigé.
+      if (_adopt(row)) setState(() {});
+      _controller.revealErrors();
+      // Le clavier fermé rend sa hauteur aux champs : le refus se lit avec eux.
+      FocusManager.instance.primaryFocus?.unfocus();
+      _refused.value = errors;
+      return;
+    }
+    Navigator.of(context).pop(row);
   }
+
+  /// Le message de refus, hauteur bornée : il défile au lieu de chasser les
+  /// champs ou les boutons d'un petit écran.
+  Widget _refusal() => ValueListenableBuilder<List<ZSubFieldError>>(
+        valueListenable: _refused,
+        builder: (context, errors, _) {
+          if (errors.isEmpty) return const SizedBox.shrink();
+          final theme = Theme.of(context);
+          return Padding(
+            padding: const EdgeInsetsDirectional.symmetric(vertical: 8),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 96),
+              child: SingleChildScrollView(
+                primary: false,
+                child: Semantics(
+                  liveRegion: true,
+                  container: true,
+                  child: Text(
+                    zRefusalMessage(context, <String>[
+                      for (final error in errors)
+                        zDescribeSubFieldError(context, error),
+                    ]),
+                    textAlign: TextAlign.start,
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: theme.colorScheme.error),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      );
 
   void _cancel() => Navigator.of(context).pop();
 
@@ -3732,7 +4002,7 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
   /// trois formes — la changer aurait rebattu l'identité des sous-champs chez
   /// tout hôte existant, pour un gain nul.
   List<Widget> get _fields => <Widget>[
-        for (final f in widget.itemFields)
+        for (final f in _shown)
           KeyedSubtree(
             key: ValueKey<String>('dialog/${f.name}'),
             child: _buildField(f),
@@ -3783,6 +4053,9 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
         children: _fields,
       ),
     );
+    final Widget content = _nestsStructuralFamily(_shown)
+        ? SizedBox(width: double.maxFinite, child: body)
+        : body;
     return AlertDialog(
       title: Text(widget.title),
       // `AlertDialog` dimensionne son contenu à sa largeur INTRINSÈQUE. Une
@@ -3793,9 +4066,13 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
       // intrinsèque — le dialogue prend alors toute la largeur qui lui est
       // permise. Réservé aux formulaires qui emboîtent une famille
       // structurelle : un formulaire plat garde sa largeur d'avant.
-      content: _nestsStructuralFamily(widget.itemFields)
-          ? SizedBox(width: double.maxFinite, child: body)
-          : body,
+      content: widget.check == null
+          ? content
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[Flexible(child: content), _refusal()],
+            ),
       actions: <Widget>[
         _cancelButton(context),
         if (!widget.readOnly) _saveButton(context),
@@ -3840,6 +4117,12 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
                   ),
                 ),
               ),
+              if (widget.check != null)
+                Padding(
+                  padding:
+                      const EdgeInsetsDirectional.symmetric(horizontal: 16),
+                  child: _refusal(),
+                ),
               Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 8, 8),
                 child: Row(
@@ -3871,16 +4154,29 @@ class _ZSubItemFormState extends State<_ZSubItemForm> {
           if (!widget.readOnly) _saveButton(context, styled: true),
         ],
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: _fields,
-          ),
-        ),
+      body: SafeArea(child: _pageBody()),
+    );
+  }
+
+  Widget _pageBody() {
+    final fields = SingleChildScrollView(
+      padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: _fields,
       ),
+    );
+    if (widget.check == null) return fields;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
+          child: _refusal(),
+        ),
+        Expanded(child: fields),
+      ],
     );
   }
 }

@@ -35,7 +35,16 @@
 /// un libellé d'affichage — au lieu du nom technique attendu par le décodeur),
 /// **`toMap()`/`copyWith()` hérité en membre d'INSTANCE sans application du
 /// mixin `_$XxxZcrud`** (l'extension émise serait alors sémantiquement morte —
-/// un membre d'extension ne surcharge jamais un membre d'instance hérité).
+/// un membre d'extension ne surcharge jamais un membre d'instance hérité),
+/// **liste de listes**.
+///
+/// ## Listes
+///
+/// Chaque élément d'une `List<T>` suit la lecture et l'écriture du champ simple
+/// `T` : un entier est accepté dans une `List<double>`, une date ISO-8601 dans
+/// une `List<DateTime>`, qui est réécrite en ISO-8601. Un élément illisible est
+/// écarté (invariant AD-10). Dans une `List<T?>`, un `null` déclaré reste à sa
+/// place.
 ///
 /// ## Ce que le `toMap()` émis met dans la map — et ce qu'il n'y met pas
 ///
@@ -259,9 +268,17 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
       ..writeln()
       ..writeln(_emitTimestampFields(className, fields));
 
-    // Deux fragments : les helpers PARTAGÉS (dédupliqués par source_gen quand
-    // plusieurs modèles vivent dans la même bibliothèque) + le code du modèle.
-    return <String>[_sharedHelpers, buffer.toString().trim()];
+    // Les helpers PARTAGÉS (dédupliqués par source_gen quand plusieurs modèles
+    // vivent dans la même bibliothèque), le lecteur de listes à éléments
+    // nullables pour les seules bibliothèques qui l'appellent, puis le code du
+    // modèle.
+    return <String>[
+      _sharedHelpers,
+      if (fields.any((f) =>
+          f.listCodec?.decode.startsWith(_nullableListReader) ?? false))
+        _nullableListHelper,
+      buffer.toString().trim(),
+    ];
   }
 
   // --------------------------------------------------------------------------
@@ -1154,6 +1171,11 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
 
     final (category, elementTypeName, inferred, mapCodecs, elementCodec) =
         _classify(field, type);
+    final listCodec = switch (category) {
+      _Cat.listScalar || _Cat.listEnum || _Cat.listModel =>
+        _listCodec(field, (type as InterfaceType).typeArguments.first),
+      _ => null,
+    };
 
     // Type de champ : explicite (@ZcrudField.type) sinon inféré.
     final explicitType = reader != null && !reader.read('type').isNull
@@ -1186,6 +1208,7 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
       persistAsTimestamp: persistAsTimestamp,
       mapCodecs: mapCodecs,
       elementCodec: elementCodec,
+      listCodec: listCodec,
     );
   }
 
@@ -1246,7 +1269,12 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
         _Cat.subModel => _Cat.listModel,
         _ => _Cat.listScalar,
       };
-      return (listCat, _typeName(arg), elemInferred, null, null);
+      // Le `?` de l'élément est gardé : la liste de repli doit pouvoir recevoir
+      // un `null` comme une liste lue.
+      final elementName = arg.nullabilitySuffix == NullabilitySuffix.question
+          ? '${_typeName(arg)}?'
+          : _typeName(arg);
+      return (listCat, elementName, elemInferred, null, null);
     }
     // Dictionnaires homogènes : Map<K, V>.
     if (type.isDartCoreMap && type is InterfaceType) {
@@ -1292,6 +1320,72 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
       '${field.name} : ni scalaire supporté, ni enum, ni `Map`, ni @ZcrudModel '
       'annoté. Annoter le type cible avec @ZcrudModel, ou en changer.',
       element: field,
+    );
+  }
+
+  // --------------------------------------------------------------------------
+  // List<E> — codec de la liste, élément par élément.
+  // --------------------------------------------------------------------------
+
+  /// Codec d'une `List<E>` de scalaires, d'enums ou de sous-modèles :
+  /// `decode` s'applique à une source déjà reconnue `List`, `encode` à la
+  /// liste du champ.
+  ///
+  /// Chaque élément suit la lecture et l'écriture du champ SIMPLE `E` : mêmes
+  /// helpers de décodage, même forme persistée. Un élément illisible est écarté
+  /// (AD-10). Si `E` est nullable, un `null` déclaré reste à sa place.
+  _Codec _listCodec(FieldElement field, DartType element) {
+    // Une liste de listes produirait un `.g.dart` qui ne compile pas : le
+    // build échoue ici, avec un remède (AD-3). Ici et non dans [_classify],
+    // qui juge aussi les champs NON annotés : ceux-là ne sont pas émis et ne
+    // doivent pas devenir fautifs.
+    if (element.isDartCoreList) {
+      throw InvalidGenerationSourceError(
+        'Liste de listes non supportée sur ${field.name} '
+        '("${field.type.getDisplayString()}"). Remède : porter la liste '
+        'intérieure dans un sous-modèle `@ZcrudModel`, ou déclarer une '
+        '`Map<String, List<…>>`.',
+        element: field,
+      );
+    }
+    final (category, _, _, _, _) = _classify(field, element);
+    final nullable = element.nullabilitySuffix == NullabilitySuffix.question;
+    final name = _typeName(element);
+    // `E? Function(Object?)` qui lit UN élément ; `null` quand le seul filtrage
+    // par type suffit (`String`, `bool`).
+    final read = switch (category) {
+      _Cat.intType => '_\$asInt',
+      _Cat.doubleType => '_\$asDouble',
+      _Cat.numType => '_\$asNum',
+      _Cat.dateTimeType => '_\$asDateTime',
+      _Cat.dateRangeType => '_\$asDateRange',
+      _Cat.enumType => '(e) => _\$enumFromName($name.values, e)',
+      _Cat.subModel => '(e) => _\$decodeModel(e, $name.fromMap)',
+      _ => null,
+    };
+    // Écriture d'UN élément ; `null` quand la valeur Dart est déjà la forme
+    // persistée (la liste part alors telle quelle).
+    final write = switch (category) {
+      _Cat.dateTimeType => 'toIso8601String()',
+      _Cat.dateRangeType => 'toJson()',
+      _Cat.enumType => 'name',
+      _Cat.subModel => 'toMap()',
+      _ => null,
+    };
+    final q = nullable ? '?' : '';
+    final String decode;
+    if (read == null) {
+      decode = '(# as List).whereType<$name$q>().toList()';
+    } else if (nullable) {
+      decode = '$_nullableListReader(# as List, $read)';
+    } else {
+      decode = '(# as List).map($read).whereType<$name>().toList()';
+    }
+    return _Codec(
+      typeStr: 'List<${element.getDisplayString()}>',
+      cond: '# is List',
+      decode: decode,
+      encode: write == null ? '#' : '#.map((e) => e$q.$write).toList()',
     );
   }
 
@@ -1559,20 +1653,11 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
         // qui throw retombent sur le repli — le parent survit toujours.
         return orDef('_\$decodeModel($m, $t.fromMap)');
       case _Cat.listScalar:
-        final t = f.elementTypeName;
-        return '$m is List ? ($m as List).whereType<$t>().toList() : $def';
       case _Cat.listEnum:
-        final t = f.elementTypeName;
-        return '$m is List ? ($m as List)'
-            '.map((e) => _\$enumFromName($t.values, e))'
-            '.whereType<$t>().toList() : $def';
       case _Cat.listModel:
-        final t = f.elementTypeName;
-        // Chaque élément décodé DÉFENSIVEMENT (AD-10) ; élément corrompu
-        // (non-map, clés non-`String`, throw) → `null`, filtré via `whereType`.
-        return '$m is List ? ($m as List)'
-            '.map((e) => _\$decodeModel(e, $t.fromMap))'
-            '.whereType<$t>().toList() : $def';
+        // Lecture élément par élément ([_listCodec]) : un élément illisible est
+        // écarté, la liste survit, le parent ne lève jamais (AD-10).
+        return '$m is List ? ${f.listCodec!.decodeOf(m)} : $def';
       case _Cat.listMap:
         final c = f.elementCodec!;
         final t = f.elementTypeName;
@@ -2000,7 +2085,6 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
       case _Cat.doubleType:
       case _Cat.numType:
       case _Cat.boolType:
-      case _Cat.listScalar:
         return v;
       case _Cat.dateTimeType:
         return '$v$q.toIso8601String()';
@@ -2010,10 +2094,11 @@ class ZcrudModelGenerator extends GeneratorForAnnotation<ZcrudModel> {
         return '$v$q.name';
       case _Cat.subModel:
         return '$v$q.toMap()';
+      case _Cat.listScalar:
       case _Cat.listEnum:
-        return '$v$q.map((e) => e.name).toList()';
       case _Cat.listModel:
-        return '$v$q.map((e) => e.toMap()).toList()';
+        final c = f.listCodec!;
+        return c.encode == '#' ? v : c.encodeOf('$v$q');
       case _Cat.listMap:
         // Chaque élément réencodé par son codec de map : clés `String` à tous
         // les niveaux, quelle que soit la clé Dart.
@@ -2532,7 +2617,8 @@ class _ZUndefined {
 int? _\$asInt(Object? v) {
   if (v is int) return v;
   if (v is String) return int.tryParse(v);
-  if (v is num) return v.toInt();
+  // `toInt()` lève sur NaN et sur l'infini : valeur illisible (AD-10).
+  if (v is num) return v.isFinite ? v.toInt() : null;
   return null;
 }
 
@@ -2554,11 +2640,13 @@ DateTime? _\$asDateTime(Object? v) {
   return null;
 }
 
-/// Décode défensivement une plage `ZDateRange` (AD-10) : délègue à
-/// `ZDateRange.fromJsonSafe` — `null` sur TOUTE anomalie (non-map, clé absente,
-/// valeur non-`String`, date non-ISO, `start > end`), jamais de throw. Le parent
-/// survit toujours (champ corrompu → `null`).
-ZDateRange? _\$asDateRange(Object? v) => ZDateRange.fromJsonSafe(v);
+/// Décode défensivement une plage `ZDateRange` (AD-10) : une plage déjà typée
+/// est rendue telle quelle ; sinon délègue à `ZDateRange.fromJsonSafe` — `null`
+/// sur TOUTE anomalie (non-map, clé absente, valeur non-`String`, date non-ISO,
+/// `start > end`), jamais de throw. Le parent survit toujours (champ corrompu →
+/// `null`).
+ZDateRange? _\$asDateRange(Object? v) =>
+    v is ZDateRange ? v : ZDateRange.fromJsonSafe(v);
 
 T? _\$enumFromName<T extends Enum>(List<T> values, Object? name) {
   if (name is! String) return null;
@@ -2598,6 +2686,30 @@ T? _\$decodeModel<T>(Object? v, T Function(Map<String, dynamic>) fromMap) {
   } catch (_) {
     return null;
   }
+}''';
+
+/// Nom du lecteur de [_nullableListHelper].
+const _nullableListReader = '_\$asNullableList';
+
+/// Helper émis dans les seules bibliothèques qui ont une liste à éléments
+/// nullables à lire un par un (hors `String` et `bool`, filtrés par type).
+const _nullableListHelper = '''
+/// Lit une liste à éléments NULLABLES (AD-10) : un `null` déclaré reste à sa
+/// place, un élément illisible est écarté.
+List<T?> _\$asNullableList<T extends Object>(
+  List<Object?> values,
+  T? Function(Object? value) read,
+) {
+  final result = <T?>[];
+  for (final value in values) {
+    if (value == null) {
+      result.add(null);
+      continue;
+    }
+    final element = read(value);
+    if (element != null) result.add(element);
+  }
+  return result;
 }''';
 
 /// Catégorie de (dé)sérialisation d'un champ.
@@ -2679,6 +2791,7 @@ class _Field {
     required this.persistAsTimestamp,
     this.mapCodecs,
     this.elementCodec,
+    this.listCodec,
   });
 
   final String dartName;
@@ -2704,4 +2817,8 @@ class _Field {
   /// `_Cat.listMap`. [elementTypeName] porte alors le type de l'élément écrit
   /// en toutes lettres (`Map<String, int>`), pas un simple nom de classe.
   final _Codec? elementCodec;
+
+  /// Codec de la LISTE — non nul si et seulement si [category] vaut
+  /// `_Cat.listScalar`, `_Cat.listEnum` ou `_Cat.listModel`.
+  final _Codec? listCodec;
 }

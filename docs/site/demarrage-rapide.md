@@ -22,13 +22,13 @@ en dépendance, et de `zcrud_generator` + `build_runner` en dev-dépendance :
 ```yaml
 dependencies:
   zcrud_core:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.1, path: packages/zcrud_core }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.1.0, path: packages/zcrud_core }
   zcrud_annotations:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.1, path: packages/zcrud_annotations }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.1.0, path: packages/zcrud_annotations }
 
 dev_dependencies:
   zcrud_generator:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.1, path: packages/zcrud_generator }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.1.0, path: packages/zcrud_generator }
   build_runner: ^2.4.0
 
 # OBLIGATOIRE : zcrud_annotations et zcrud_generator exigent zcrud_core, que pub
@@ -36,9 +36,9 @@ dev_dependencies:
 # avec ceux qu'il entraîne : le tableau de la recette de consommation les donne.
 dependency_overrides:
   zcrud_core:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.1, path: packages/zcrud_core }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.1.0, path: packages/zcrud_core }
   zcrud_annotations:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.1, path: packages/zcrud_annotations }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.1.0, path: packages/zcrud_annotations }
 ```
 
 zcrud se dessine avec `package:material_ui`, le Material publié hors du SDK : ajoutez-le

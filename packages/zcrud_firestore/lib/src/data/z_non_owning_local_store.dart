@@ -1,5 +1,7 @@
 import 'package:zcrud_core/zcrud_core.dart';
 
+import 'z_unsent_writes_store.dart';
+
 /// Vue **non propriétaire** d'un store local : elle fait tout ce que fait le
 /// store qu'elle enveloppe, sauf le fermer.
 ///
@@ -17,7 +19,11 @@ import 'package:zcrud_core/zcrud_core.dart';
 /// repoA.dispose();   // le store reste ouvert pour repoB
 /// store.dispose();   // fermeture réelle, une fois
 /// ```
-class ZNonOwningLocalStore<T extends ZEntity> implements ZLocalStore<T> {
+///
+/// Quand le store enveloppé implémente [ZUnsentWritesStore], sa capacité est
+/// relayée.
+class ZNonOwningLocalStore<T extends ZEntity>
+    implements ZLocalStore<T>, ZUnsentWritesStore {
   /// Enveloppe [inner], dont la fermeture reste à la charge de l'appelant.
   const ZNonOwningLocalStore(this.inner);
 
@@ -51,6 +57,16 @@ class ZNonOwningLocalStore<T extends ZEntity> implements ZLocalStore<T> {
   @override
   Future<ZResult<Unit>> applyMerged(ZSyncEntry<T> entry) =>
       inner.applyMerged(entry);
+
+  @override
+  Future<ZResult<Map<String, String>>> unsentMarks() => zUnsentMarksOf(inner);
+
+  @override
+  Future<ZResult<String?>> unsentMarkOf(String id) => zUnsentMarkOf(inner, id);
+
+  @override
+  Future<ZResult<Unit>> confirmSent(String id, String mark) =>
+      zConfirmSentOn(inner, id, mark);
 
   @override
   Future<ZResult<Unit>> purge(String id) => inner.purge(id);

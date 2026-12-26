@@ -74,13 +74,7 @@ class ZReminderRecurrence {
         // chaîne numérique aussi. Tout le reste est écarté sans faire
         // échouer l'ensemble — un seuil corrompu ne doit pas effacer les
         // autres.
-        final v = e is int
-            ? e
-            : e is num
-                ? e.toInt()
-                : e is String
-                    ? int.tryParse(e)
-                    : null;
+        final v = _asIntOrNull(e);
         if (v != null && v >= 0) days.add(v);
       }
     }
@@ -88,13 +82,7 @@ class ZReminderRecurrence {
     final rawW = json['weekdays'];
     if (rawW is List) {
       for (final e in rawW) {
-        final v = e is int
-            ? e
-            : e is num
-                ? e.toInt()
-                : e is String
-                    ? int.tryParse(e)
-                    : null;
+        final v = _asIntOrNull(e);
         // Hors [1,7] ⇒ écarté : `DateTime.weekday` ne rend jamais autre
         // chose, donc une telle valeur ne pourrait jamais correspondre.
         if (v != null && v >= 1 && v <= 7) wd.add(v);
@@ -170,6 +158,16 @@ class ZReminderRecurrence {
   @override
   String toString() =>
       'ZReminderRecurrence(daysBefore: $daysBefore, weekdays: $weekdays)';
+}
+
+/// Entier lu d'une valeur persistée, ou `null` si elle est inexploitable.
+///
+/// `toInt()` lève sur NaN et l'infini, qu'une base de documents sait stocker :
+/// ils sont écartés comme le reste, sans exception (invariant AD-10).
+int? _asIntOrNull(Object? v) {
+  if (v is num) return v.isFinite ? v.toInt() : null;
+  if (v is String) return int.tryParse(v);
+  return null;
 }
 
 /// Nombre de jours calendaires séparant `now` de `due`, à minuit local.

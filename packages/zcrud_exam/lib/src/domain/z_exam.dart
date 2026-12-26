@@ -106,8 +106,10 @@ class ZExam extends ZEntity with ZExtensible {
   /// `folder_id`/`title` absents → `''` ; `date` illisible → `null` ;
   /// `reminder_enabled` absent → `false` ; `reminder_days_before` illisible →
   /// `const []`), puis câble les canaux hors schéma :
-  /// - [reminderTime] via [ZReminderTime.parse] — une valeur invalide comme
-  ///   `'99:99'` rend `null`, jamais une exception ;
+  /// - [reminderTime] via [ZReminderTime.parse] — une valeur qui n'est pas une
+  ///   chaîne (nombre, booléen, map, liste) ou une heure invalide comme
+  ///   `'99:99'` rend `null`, jamais une exception ; la valeur écartée n'est pas
+  ///   conservée et [toMap] omet alors la clé ;
   /// - [extension] via [extensionParser] (repli `null`, [ZExtension.guard]) ;
   /// - [extra] = les clés non réservées de la map (round-trip préservé).
   factory ZExam.fromMap(
@@ -115,6 +117,7 @@ class ZExam extends ZEntity with ZExtensible {
     ZExamExtensionParser? extensionParser,
   }) {
     final base = _$ZExamFromMap(map);
+    final Object? reminderTime = map[kReminderTimeKey];
     return ZExam(
       id: base.id,
       folderId: base.folderId,
@@ -123,8 +126,10 @@ class ZExam extends ZEntity with ZExtensible {
       reminderEnabled: base.reminderEnabled,
       reminderDaysBefore: base.reminderDaysBefore,
       // Canal hors schéma — décodé à la main, défensivement (invariant
-      // AD-10).
-      reminderTime: ZReminderTime.parse(map[kReminderTimeKey] as String?),
+      // AD-10). Test de type, jamais un cast : `as String?` lève sur un nombre
+      // ou une map et rend l'examen entier illisible.
+      reminderTime: ZReminderTime.parse(
+          reminderTime is String ? reminderTime : null),
       // Canal hors schéma — décodé à la main, défensivement (invariant
       // AD-10).
       reminderRecurrence:

@@ -117,24 +117,79 @@ aucune route n'est fermée ni rouverte, l'état du formulaire de l'application
 survit, seul le titre change. Un formulaire applicatif lit
 `ZCrudEditionScope.readOnlyOf(context)` pour se rendre lui-même en lecture.
 
-## Enregistrer et fermer : ce que le formulaire dérivé ne fait pas {#formulaire-derive}
+## Enregistrer et fermer : ce que garantit le formulaire dérivé {#formulaire-derive}
 
-Le formulaire dérivé du registre couvre le cas simple. Deux protections restent
-à la charge de l'application :
+Sans rien déclarer de plus, le formulaire dérivé du registre protège la donnée et
+la saisie.
 
-- **Il n'exécute pas les validateurs au moment d'enregistrer.** Un message
-  d'erreur s'affiche sous un champ que l'usager a touché, mais « Enregistrer »
-  écrit la saisie sans la vérifier, champ requis vide compris. Seule une saisie
-  illisible, comme « 1.2.3 » dans un nombre, l'arrête.
-- **Il se ferme sans question.** « Annuler », le retour, un appui sur le voile
-  ou un glissement de la feuille abandonnent la saisie en cours.
+**Il n'enregistre qu'une saisie valide.** Tant qu'une valeur que l'usager peut
+corriger est invalide, « Enregistrer » n'écrit rien : les champs fautifs
+affichent leur erreur, le premier est amené à l'écran, et un message près des
+boutons nomme ce qui retient l'envoi (cinq entrées au plus, le reste est
+compté). `beforeSubmit` n'est appelé qu'après cette vérification.
 
-Un `editionBuilder` apporte les deux : `ZEditionSubmitController` valide tous les
-champs visibles, affiche les erreurs et n'enregistre qu'une saisie valide ;
-`ZDiscardChangesGuard`, branché sur `hasUnsavedChanges`, demande confirmation
-avant de fermer. La recette complète est dans le
-[cookbook](../guides/cookbook.md#formulaire-valide). Pour une seule règle métier,
-une exception levée dans `beforeSubmit` suffit.
+Sont vérifiés :
+
+- les validateurs des champs visibles, comparaisons entre champs comprises ;
+- toute saisie illisible, comme « 1.2.3 » dans un nombre ;
+- les sous-champs de chaque ligne d'une sous-liste et d'un `dynamicItem`, à toute
+  profondeur : leurs validateurs, leurs conditions évaluées sur la ligne, et le
+  sous-schéma résolu (`subSchemaResolver`, `itemFieldsResolver`). Les sous-champs
+  en lecture seule, `hidden` ou non rendus sont écartés.
+
+Une ligne se désigne par son champ, son rang parmi les lignes conservées, le
+sous-champ et son erreur (« Lignes, ligne 2 : Libellé (obligatoire) ») : en
+dehors de ce message, la ligne n'affiche pas son erreur d'elle-même. La boîte
+d'une ligne accepte une valeur invalide ; c'est l'enregistrement de la fiche qui
+la refuse.
+
+Une exception : en mode compact, quand une ligne ajoutée ne pourra plus être ni
+modifiée ni supprimée (droits ou actions masquées), la boîte d'ajout la vérifie
+avec les mêmes règles avant de l'accepter, et montre le refus, avec les champs
+qu'il réclame et qu'elle ne rendait pas. Un gabarit sans
+formulaire (`opensForm: false`) dont les valeurs sont alors invalides ouvre la
+boîte pour les compléter, sauf si `onCrud` est déclaré : c'est lui qui remplit la
+ligne. Un sous-champ que seul `onCrud` remplit se déclare `readOnly` ou `hidden`.
+
+Ne retiennent pas l'enregistrement, faute de pouvoir être corrigés :
+
+- un champ masqué (condition, dérivation ou type `hidden`) ;
+- un champ en lecture seule, déclaré ou dérivé. La lecture seule dérivée ne
+  s'applique pas aux sous-listes ni au `dynamicItem`, qui restent modifiables et
+  vérifiés ;
+- un type servi par le `ZWidgetRegistry` sans builder enregistré (géographie,
+  téléphone, markdown…), ou un type non rendu (`stepper`) ;
+- un champ fichier sans `ZcrudScope.filePicker` ;
+- une sous-liste compacte vide à laquelle aucune ligne ne peut être ajoutée ;
+- en mode compact, une ligne inchangée qui ne peut pas être modifiée (droit refusé
+  ou action de modification non affichée) — pouvoir la supprimer n'y change rien.
+
+Les droits sur les lignes viennent du `ZcrudScope` (ou des seams du champ), pas
+de l'`acl` de l'écran. Et ce que l'usager a lui-même changé depuis l'ouverture
+reste exigé : une ligne retirée sans droit d'en ajouter, ou un fichier retiré
+sans sélecteur, retient l'enregistrement.
+
+Un formulaire que vous dessinez vous-même juge les champs avec
+`zValidateFormFields`, et les sous-champs avec `zValidateSubFields`.
+
+**Il ne perd pas une saisie sans le demander.** « Annuler », le retour, un appui
+sur le voile, la touche Échap ou le glissement d'une feuille demandent
+confirmation quand une saisie n'est pas enregistrée. Sans changement, et après un
+enregistrement réussi, aucune question n'est posée. Les trois libellés
+(`discardChanges`, `discard`, `keepEditing`) se remplacent par les libellés du
+`ZcrudScope`.
+
+Le glissement d'une feuille n'est consulté que chez un présentateur qui le
+déclare (`ZGuardedSheetDrag`), comme le présentateur par défaut. Chez un autre
+qui permet de le régler (`ZImplicitDismissControl`, dont `ZGetFormPresenter` de
+`zcrud_get`), il est coupé sur un formulaire qui peut être édité. Un présentateur
+qui n'offre aucun de ces deux ports garde la charge de son geste.
+
+Une règle que les validateurs des champs n'expriment pas se vérifie dans
+`beforeSubmit` : une exception levée retient l'enregistrement. Un `editionBuilder`
+remplace tout le formulaire, protections comprises ; la recette pour les rendre
+à un formulaire applicatif est dans le
+[cookbook](../guides/cookbook.md#formulaire-valide).
 
 ## Retoucher les valeurs avant l'enregistrement {#before-submit}
 
@@ -167,6 +222,9 @@ ZCrudScreen<Dossier>(
   duplication.
 - **Un seul site pour les trois chemins** : création, édition et duplication
   passent tous par lui. Il n'y a pas de quatrième chemin à couvrir.
+- **Il n'est appelé qu'une fois les champs validés.** Un champ que seul le
+  crochet remplit se déclare `readOnly` ou `hidden` : éditable et obligatoire, il
+  retiendrait la saisie avant que le crochet ne soit appelé.
 - **La map rendue remplace `values` telle quelle** sur le chemin
   d'enregistrement : ce qu'on y recopie est persisté avec l'entité.
 - **Une exception échoue proprement** : l'enregistrement emprunte le canal

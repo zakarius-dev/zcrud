@@ -147,6 +147,19 @@
 /// sont visibles, le menu est la seule forme possible et le mode est sans
 /// effet.
 ///
+/// ## Au clavier (invariant AD-13)
+///
+/// Chaque artefact actionnable et chaque entrée de son menu sont atteints par
+/// Tab, activés par Entrée ou Espace, et cerclés quand le focus s'y pose ; un
+/// indicateur sans verbe n'est pas une cible. Ouvert au clavier, le menu place
+/// le focus sur sa première entrée — sur « annuler » pour une confirmation en
+/// place —, Tab boucle à l'intérieur, Échap le ferme et rend le focus au
+/// glyphe, et un verbe choisi le lui rend aussi.
+///
+/// Un toucher ou un clic ne donne le focus à aucune cible, donc ne cercle
+/// rien. Un menu ouvert à la souris se ferme aussi par Échap ; au doigt, le
+/// focus n'est pas déplacé : un champ en cours de saisie le garde.
+///
 /// ## Additif strict
 ///
 /// Le cycle n'est monté que si la spec **déclare** une lecture `busy`. Un hôte
@@ -156,12 +169,14 @@ library;
 
 import 'dart:async';
 
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
 import 'package:zcrud_chat_kernel/zcrud_chat_kernel.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../render/z_chat_seam_failure.dart';
 import 'z_chat_artifact_spec.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart'
     show ZChatMessageSlotBuilder, kZChatMinTapTarget;
@@ -192,6 +207,11 @@ const int kZChatArtifactMenuCrossAxisCount = 3;
 ///   `ZChatArtifactAction.onSelected`, ni à rejouer la confirmation — une
 ///   présentation injectée ne peut donc pas diverger du comportement du socle,
 ///   ni contourner la question posée avant un effet destructeur.
+///
+/// **Au clavier**, la barre donne le focus à la première cible focalisable du
+/// rendu à l'ouverture, et le ferme à Échap. Les entrées portent leur propre
+/// focus — un bouton l'a déjà ; une entrée faite d'un seul détecteur de gestes
+/// n'est pas atteignable au clavier.
 ///
 /// Un rappel qui **lève** ne casse jamais l'écran : l'exception est relayée à
 /// `FlutterError.onError` et le menu du socle prend le relais (AD-10).
@@ -461,6 +481,9 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
   /// Créés une fois, jamais au rebuild (invariant AD-2).
   final OverlayPortalController _portal = OverlayPortalController();
   final LayerLink _link = LayerLink();
+  final FocusNode _focus = FocusNode();
+  final FocusScopeNode _menuScope = FocusScopeNode();
+  final FocusNode _cancelFocus = FocusNode();
 
   /// Tranche locale « menu ouvert » — jamais un `setState` d'échelle tuile.
   final ValueNotifier<bool> _open = ValueNotifier<bool>(false);
@@ -478,24 +501,80 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
 
   @override
   void dispose() {
+    _focus.dispose();
+    _menuScope.dispose();
+    _cancelFocus.dispose();
     _open.dispose();
     _pending.dispose();
     super.dispose();
   }
 
+  // Le clavier mène-t-il le parcours ? Il l'a fait quand le glyphe, ou une
+  // entrée du portail, a le focus : un geste au pointeur ne le donne jamais
+  // (à la souris, seul le portail lui-même le reçoit).
+  bool get _byKeyboard =>
+      _focus.hasPrimaryFocus ||
+      (_menuScope.hasFocus && !_menuScope.hasPrimaryFocus);
+
   void _toggle() {
-    _portal.toggle();
-    _open.value = !_open.value;
+    if (_open.value) {
+      _close();
+    } else {
+      _show();
+    }
   }
 
-  void _close() {
+  /// Ouvre le portail, ou y porte le focus quand son contenu change.
+  void _show() {
+    // Lu AVANT que l'entrée focalisée ne quitte l'arbre.
+    final bool keyboard = _byKeyboard;
+    if (!_open.value) {
+      _portal.show();
+      _open.value = true;
+    }
+    // Au doigt, le focus ne bouge pas : un champ en cours de saisie garde son
+    // clavier virtuel.
+    if (!keyboard &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.touch) {
+      return;
+    }
+    // Après le cadre qui monte le contenu.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_open.value) return;
+      // Une question destructrice ou coûteuse : « annuler » d'abord, pour
+      // qu'une seconde pression d'Entrée ne lance rien.
+      if (keyboard && _pending.value != null) {
+        _cancelFocus.requestFocus();
+        return;
+      }
+      // Le portail seul d'abord : Échap agit, rien n'est cerclé.
+      _menuScope.requestFocus();
+      if (!keyboard) return;
+      // L'`autofocus` d'un rendu injecté s'applique dans la micro-tâche qui
+      // suit ce cadre, et est abandonné si une entrée a déjà le focus : la
+      // première n'est prise qu'à défaut, après elle.
+      scheduleMicrotask(() {
+        if (mounted && _open.value && _menuScope.focusedChild == null) {
+          _menuScope.nextFocus();
+        }
+      });
+    });
+  }
+
+  /// Ferme le portail. Le focus revient au glyphe quand le clavier menait le
+  /// parcours, ou sur Échap ([restoreFocus]) ; sinon rien n'est déplacé.
+  void _close({bool restoreFocus = false}) {
+    final bool back = restoreFocus || _byKeyboard;
     _pendingActivation = false;
     _pending.value = null;
     if (_open.value) {
       _portal.hide();
       _open.value = false;
+      if (back) _focus.requestFocus();
     }
   }
+
+  void _dismiss() => _close(restoreFocus: true);
 
   /// Un verbe a été choisi. Destructeur ⇒ confirmation AVANT tout effet.
   Future<void> _select(ZChatArtifactAction action) async {
@@ -516,12 +595,9 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
       _pending.value = action;
       // Verbe exécuté au clic (activation `direct`) : aucun menu n'est
       // ouvert quand la sélection arrive, le portail doit donc être monté
-      // ICI pour que la question soit posée. Depuis un menu, `_open` est
-      // déjà vrai — rien ne bouge.
-      if (!_open.value) {
-        _portal.show();
-        _open.value = true;
-      }
+      // ICI pour que la question soit posée. Depuis un menu, il l'est déjà :
+      // seul le focus suit la question.
+      _show();
       return;
     }
     _close();
@@ -557,10 +633,7 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
       // surface stylée). Seuls le message et les libellés diffèrent.
       _pendingActivation = true;
       _pending.value = action;
-      if (!_open.value) {
-        _portal.show();
-        _open.value = true;
-      }
+      _show();
       return;
     }
     // L'hôte a fourni sa couture de confirmation : elle vaut pour la question
@@ -697,30 +770,48 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
         : spec.activation == ZChatArtifactActivation.confirm
         ? () => unawaited(_confirmActivation(sole))
         : () => unawaited(_select(sole));
-    return OverlayPortal(
-      controller: _portal,
-      overlayChildBuilder: (BuildContext context) => _overlay(context, actions),
-      child: CompositedTransformTarget(
-        link: _link,
-        child: ValueListenableBuilder<bool>(
-          valueListenable: _open,
-          builder: (BuildContext context, bool open, Widget? child) =>
-              Semantics(
-                button: true,
-                expanded: sole == null ? open : null,
-                label: spec.label,
-                value: value,
-                excludeSemantics: true,
-                onTap: activate,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: activate,
-                  child: child,
-                ),
-              ),
-          // Le glyphe est passé en `child` : ouvrir le menu ne le reconstruit
-          // pas (invariant AD-2).
-          child: glyph,
+    return ValueListenableBuilder<bool>(
+      valueListenable: _open,
+      // Échap ferme le menu ouvert, depuis le glyphe comme depuis une entrée ;
+      // menu fermé, rien n'est intercepté (un dialogue garde son Échap).
+      builder: (BuildContext context, bool open, Widget? child) =>
+          CallbackShortcuts(
+            bindings: <ShortcutActivator, VoidCallback>{
+              if (open)
+                const SingleActivator(LogicalKeyboardKey.escape): _dismiss,
+            },
+            child: child!,
+          ),
+      child: OverlayPortal(
+        controller: _portal,
+        overlayChildBuilder: (BuildContext context) =>
+            _overlay(context, actions),
+        child: CompositedTransformTarget(
+          link: _link,
+          child: ZChatFocusTarget(
+            focusNode: _focus,
+            onActivate: activate,
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _open,
+              builder: (BuildContext context, bool open, Widget? child) =>
+                  Semantics(
+                    button: true,
+                    expanded: sole == null ? open : null,
+                    label: spec.label,
+                    value: value,
+                    excludeSemantics: true,
+                    onTap: activate,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: activate,
+                      child: child,
+                    ),
+                  ),
+              // Le glyphe est passé en `child` : ouvrir le menu ne le
+              // reconstruit pas (invariant AD-2).
+              child: glyph,
+            ),
+          ),
         ),
       ),
     );
@@ -903,13 +994,16 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
   /// Le portail : toile de fermeture + menu ancré sur le bouton.
   Widget _overlay(BuildContext context, List<ZChatArtifactAction> actions) {
     final TextDirection direction = Directionality.of(context);
-    final Widget content = ValueListenableBuilder<ZChatArtifactAction?>(
-      valueListenable: _pending,
-      builder:
-          (BuildContext context, ZChatArtifactAction? pending, Widget? _) =>
-              pending == null
-              ? _menu(context, actions)
-              : _confirmation(context, pending),
+    final Widget content = FocusScope(
+      node: _menuScope,
+      child: ValueListenableBuilder<ZChatArtifactAction?>(
+        valueListenable: _pending,
+        builder:
+            (BuildContext context, ZChatArtifactAction? pending, Widget? _) =>
+                pending == null
+                ? _menu(context, actions)
+                : _confirmation(context, pending),
+      ),
     );
     // Les deux ancrages FIXES restent un pur jeu d'ancres sur le suiveur —
     // `below` est, à l'octet, l'ancrage historique. Le mode adaptatif seul
@@ -1139,38 +1233,41 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
   }) {
     final Color? tint = _readableAccent(context, accent);
     final TextStyle base = DefaultTextStyle.of(context).style;
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
         onTap: onTap,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            if (icon != null) ...<Widget>[
-              ExcludeSemantics(
-                child: Icon(
-                  icon,
-                  size: ZChatNotebookReference.perMessageActionIconSize,
-                  color: tint,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              if (icon != null) ...<Widget>[
+                ExcludeSemantics(
+                  child: Icon(
+                    icon,
+                    size: ZChatNotebookReference.perMessageActionIconSize,
+                    color: tint,
+                  ),
+                ),
+                SizedBox(height: ZcrudTheme.of(context).gapS),
+              ],
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: tint == null ? base : base.copyWith(color: tint),
                 ),
               ),
-              SizedBox(height: ZcrudTheme.of(context).gapS),
             ],
-            Flexible(
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: tint == null ? base : base.copyWith(color: tint),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -1231,6 +1328,7 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
             icon: null,
             accent: null,
             onTap: _close,
+            focusNode: _cancelFocus,
           ),
         ],
       ),
@@ -1245,45 +1343,50 @@ class _ZChatArtifactButtonState extends State<_ZChatArtifactButton> {
     required IconData? icon,
     required Color? accent,
     required VoidCallback onTap,
+    FocusNode? focusNode,
   }) {
     final Color? tint = _readableAccent(context, accent);
     final TextStyle base = DefaultTextStyle.of(context).style;
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      focusNode: focusNode,
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: kZChatMinTapTarget,
-            minHeight: kZChatMinTapTarget,
-          ),
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                if (icon != null) ...<Widget>[
-                  ExcludeSemantics(
-                    child: Icon(
-                      icon,
-                      size: ZChatNotebookReference.perMessageActionIconSize,
-                      color: tint,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kZChatMinTapTarget,
+              minHeight: kZChatMinTapTarget,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (icon != null) ...<Widget>[
+                    ExcludeSemantics(
+                      child: Icon(
+                        icon,
+                        size: ZChatNotebookReference.perMessageActionIconSize,
+                        color: tint,
+                      ),
                     ),
+                    SizedBox(width: ZcrudTheme.of(context).gapS),
+                  ],
+                  Text(
+                    label,
+                    textAlign: TextAlign.start,
+                    style: tint == null ? base : base.copyWith(color: tint),
                   ),
-                  SizedBox(width: ZcrudTheme.of(context).gapS),
                 ],
-                Text(
-                  label,
-                  textAlign: TextAlign.start,
-                  style: tint == null ? base : base.copyWith(color: tint),
-                ),
-              ],
+              ),
             ),
           ),
         ),

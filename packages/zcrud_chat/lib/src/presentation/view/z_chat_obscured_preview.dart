@@ -10,8 +10,8 @@ import 'package:flutter/widgets.dart';
 const double kZChatObscuredPreviewSigma = 6;
 
 /// Rend [child] **flouté et inerte** : on en devine la forme, on ne peut ni
-/// le lire, ni le sélectionner, ni l'activer, et un lecteur d'écran ne
-/// l'énonce pas.
+/// le lire, ni le sélectionner, ni l'activer (toucher, souris ou clavier), et
+/// un lecteur d'écran ne l'énonce pas.
 ///
 /// C'est un gabarit — la silhouette d'une réponse que l'utilisateur n'a pas
 /// encore — et non une façon de cacher une vraie réponse : ce qui est passé
@@ -42,11 +42,13 @@ class ZChatObscuredPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget obscured = ExcludeSemantics(
-      child: IgnorePointer(
-        child: SelectionContainer.disabled(
-          child: ImageFiltered(
-            imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
-            child: child,
+      child: ExcludeFocus(
+        child: IgnorePointer(
+          child: SelectionContainer.disabled(
+            child: ImageFiltered(
+              imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+              child: child,
+            ),
           ),
         ),
       ),

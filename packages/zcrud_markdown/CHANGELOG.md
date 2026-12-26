@@ -3,6 +3,12 @@
 Toutes les modifications notables de `zcrud_markdown` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## 4.1.0 — 2026-12-26
+
+### Corrigé
+
+- Une fiche chargée juste après la première image (`ZFormController.reseed` posé depuis un rappel de fin d'image) n'est plus remplacée par l'ancienne valeur : la conversion faite à l'ouverture du champ n'est écrite que si la valeur lue à l'ouverture est toujours celle du formulaire. Auparavant, le texte chargé était perdu et le formulaire se disait non modifié.
+
 ## 4.0.1 — 2026-12-25
 
 ### Corrigé

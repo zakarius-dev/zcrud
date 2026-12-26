@@ -1056,6 +1056,16 @@ Le formulaire est présenté via `presentEdition` : le mode (`page`/`sheet`/
 un formulaire applicatif complet — la présentation et la voie de sauvegarde
 restent assemblées.
 
+Le formulaire **dérivé** n'enregistre pas tant qu'une valeur que l'usager peut
+corriger est invalide, sous-champs des sous-listes et des `dynamicItem`
+compris : les champs fautifs affichent leur erreur, et un message près des
+boutons nomme ce qui retient l'envoi. Il demande aussi confirmation avant
+d'abandonner une saisie non enregistrée (bouton, retour, voile, Échap,
+glissement de la feuille). Ce qui est masqué, en lecture seule ou impossible à
+saisir ne retient pas l'enregistrement — le détail est dans la
+[fiche du paquet](../../docs/site/paquets/zcrud_screen.md#formulaire-derive).
+Ces deux protections sont à votre charge sous un `editionBuilder`.
+
 ### Duplication et titres à trois états
 
 Le geste **« dupliquer »** est une action de ligne câblée d'office : il ouvre

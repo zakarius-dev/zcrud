@@ -247,6 +247,11 @@ class ZSubListConfig extends ZFieldConfig {
   /// [showViewAction] : montré = permis (ACL) ET préféré. L'action
   /// « restaurer » d'une ligne soft-deleted n'est **pas** gouvernée par cette
   /// préférence (sans elle, la ligne serait un cul-de-sac).
+  ///
+  /// Quand ni « modifier » ni « supprimer » ne sont offerts (droits ou
+  /// préférences), une ligne ajoutée est définitive : la boîte d'ajout la
+  /// vérifie avec les règles de `zValidateSubFields` et ne l'accepte que
+  /// valide.
   final bool showDeleteAction;
 
   /// Liste **ordonnée** des `name` de sous-champs affichés comme colonnes/
@@ -646,6 +651,11 @@ class ZSubListItemTemplate {
   ///
   /// Sans effet sur le bouton `+` simple (aucun gabarit n'est choisi) : lui
   /// ouvre toujours le formulaire.
+  ///
+  /// Une exception : si la ligne serait définitive (voir
+  /// `ZSubListConfig.showDeleteAction`), que les valeurs du gabarit sont
+  /// invalides et qu'aucun `onCrud` n'est déclaré pour les compléter, la boîte
+  /// s'ouvre pour les faire saisir.
   final bool opensForm;
 
   @override

@@ -28,6 +28,7 @@ import 'package:flutter/widgets.dart';
 import 'package:zcrud_core/zcrud_core.dart';
 
 import '../diffusion/z_chat_diffusion_service.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart' show kZChatMinTapTarget;
 
@@ -102,31 +103,36 @@ class _ZDiffusionAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return ZChatFocusTarget(
+      onActivate: onTap,
+      child: Semantics(
+        button: true,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: kZChatMinTapTarget,
-            minWidth: kZChatMinTapTarget,
-          ),
-          child: Align(
-            // Invariant AD-13 : alignement directionnel.
-            alignment: AlignmentDirectional.center,
-            // Sans `widthFactor`/`heightFactor`, `Align` occuperait toute la
-            // contrainte disponible plutôt que d'épouser son libellé — la
-            // cible mesurerait alors la hauteur de son parent au lieu de sa
-            // taille réelle, et le plancher de 48 dp ne serait plus la
-            // contrainte réellement active.
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Text(
-              zChatLabel(context, labelKey),
-              // Invariant AD-13 : jamais `TextAlign.left`.
-              textAlign: TextAlign.start,
+        child: GestureDetector(
+          // La sémantique du geste séparerait le nom du nœud focalisé.
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: kZChatMinTapTarget,
+              minWidth: kZChatMinTapTarget,
+            ),
+            child: Align(
+              // Invariant AD-13 : alignement directionnel.
+              alignment: AlignmentDirectional.center,
+              // Sans `widthFactor`/`heightFactor`, `Align` occuperait toute la
+              // contrainte disponible plutôt que d'épouser son libellé — la
+              // cible mesurerait alors la hauteur de son parent au lieu de sa
+              // taille réelle, et le plancher de 48 dp ne serait plus la
+              // contrainte réellement active.
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Text(
+                zChatLabel(context, labelKey),
+                // Invariant AD-13 : jamais `TextAlign.left`.
+                textAlign: TextAlign.start,
+              ),
             ),
           ),
         ),

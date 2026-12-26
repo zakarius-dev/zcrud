@@ -12,6 +12,7 @@ import 'package:zcrud_core/zcrud_core.dart';
 import '../z_chat_controller.dart';
 import '../z_chat_stream_progress.dart';
 import '../z_chat_work_step.dart';
+import 'z_chat_focus_target.dart';
 import 'z_chat_labels.dart';
 import 'z_chat_message_tile.dart'
     show ZChatMessageSlotBuilder, kZChatMinTapTarget;
@@ -197,25 +198,28 @@ class _ZChatWorkStepListState extends State<ZChatWorkStepList> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Semantics(
-            button: true,
-            expanded: expanded,
-            label: title,
-            excludeSemantics: true,
-            onTap: () => _expanded.value = !expanded,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
+          ZChatFocusTarget(
+            onActivate: () => _expanded.value = !expanded,
+            child: Semantics(
+              button: true,
+              expanded: expanded,
+              label: title,
+              excludeSemantics: true,
               onTap: () => _expanded.value = !expanded,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minWidth: kZChatMinTapTarget,
-                  minHeight: kZChatMinTapTarget,
-                ),
-                child: Align(
-                  // AD-13 : alignement DIRECTIONNEL.
-                  alignment: AlignmentDirectional.centerStart,
-                  heightFactor: 1,
-                  child: Text(title, textAlign: TextAlign.start),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _expanded.value = !expanded,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minWidth: kZChatMinTapTarget,
+                    minHeight: kZChatMinTapTarget,
+                  ),
+                  child: Align(
+                    // AD-13 : alignement DIRECTIONNEL.
+                    alignment: AlignmentDirectional.centerStart,
+                    heightFactor: 1,
+                    child: Text(title, textAlign: TextAlign.start),
+                  ),
                 ),
               ),
             ),

@@ -62,9 +62,10 @@ déclencheur d'outils et le bouton d'envoi. Quatre comportements à connaître :
   compact, le badge **remplace** le libellé dès que le compte est non nul.
 - **Les pièces jointes en attente** sont rendues en rangée, chaque cible de
   retrait à 48 dp ([AD-13](../concepts/invariants.md#ad-13)).
-- **Les menus prennent le focus** à l'ouverture (`+`, choix du modèle).
-  Échap les ferme et rend le focus au déclencheur, y compris quand
-  l'application fournit son propre menu.
+- **Les menus prennent le focus** à l'ouverture (`+`, choix du modèle,
+  longueur de réponse). Échap les ferme et rend le focus au déclencheur, y
+  compris quand l'application fournit son propre menu (voir
+  [Au clavier](#clavier)).
 
 Il s'appuie sur `ZChatComposer`, le cadre à créneaux. Descendez à ce niveau
 pour rappeler les messages envoyés avec la flèche haut (`history`), proposer
@@ -151,7 +152,7 @@ Trois surfaces apparaissent quand vous les déclarez :
 
 | Surface | À déclarer |
 |---|---|
-| Panneau des sources rattachées, avec leur état d'ingestion | `sourcesPort`, et `onAttachSource` pour le bouton d'ajout |
+| Panneau des sources rattachées, avec leur état d'ingestion | `sourcesPort`, puis `onAttachSource` pour le bouton d'ajout et `confirmRemoveSource` pour confirmer un retrait |
 | Barre de transformations sur tout le carnet | `transformPalette` **et** `artifactScopeId` |
 | Bouton d'export PDF | `exportPort` |
 
@@ -161,11 +162,10 @@ Quatre défauts à connaître avant de livrer :
   avec l'écran ;
 - sans `generationPort`, créer et régénérer un artefact sont refusés ;
 - sans `confirmArtifactVerb`, tout verbe destructeur d'artefact est refusé ;
-- le panneau des sources retire une source **sans demander confirmation**.
-  Pour en demander une, montez vous-même `ZNotebookSourcesPanel` avec
-  `confirmRemove`, dans `headerBuilder`. Ses états de chargement, vide et
-  d'échec se remplacent aussi à ce niveau (`loadingBuilder`, `emptyBuilder`,
-  `failureBuilder`).
+- sans `confirmRemoveSource`, le panneau des sources retire une source **sans
+  demander confirmation**. Pour remplacer ses états de chargement, vide et
+  d'échec (`loadingBuilder`, `emptyBuilder`, `failureBuilder`), montez
+  vous-même `ZNotebookSourcesPanel` dans `headerBuilder`, sans `sourcesPort`.
 
 Pour générer un artefact sur un dossier sans ouvrir de fil, utilisez
 `ZChatScopeGeneration`.
@@ -294,6 +294,48 @@ contrat complet sont décrits dans
 résolution de l'accent, replis fermants, comportement sous « Réduire les
 animations », coquille de tuile (`ZChatTileShell`) et actions par groupe de la
 liste de conversations.
+
+## Au clavier {#clavier}
+
+Toutes les commandes du chat se pilotent au clavier, sans rien déclarer :
+envoi, artefacts, transformations, sources, étapes de travail, capture,
+diffusion, rangée du composeur, candidats de saisie, citations, feuille de
+réglages, export, pièces jointes, tuiles et liste de conversations.
+
+| Touche | Effet |
+|---|---|
+| Tab, Maj+Tab | Parcourt les commandes dans l'ordre de lecture. Une commande désactivée est sautée. |
+| Entrée ou Espace | Active la commande, Web compris. |
+| Maj+Entrée, touche de menu ou Maj+F10 | L'équivalent de l'appui long d'une conversation. |
+| Échap | Ferme le menu ouvert et rend le focus au déclencheur ; sur la feuille de réglages, appelle `onClose`. |
+
+L'anneau de focus, à la couleur de focus du thème, n'apparaît qu'au clavier.
+Au toucher et à la souris, rien ne change, hormis le curseur de clic. Dans le
+champ de saisie, Entrée garde son rôle (voir
+[Le composer par défaut](#composer)). Les zones « toucher à côté » qui ferment
+un menu ne sont pas focalisables : Échap fait le même travail.
+
+Le contenu d'un `ZChatObscuredPreview` n'est pas atteint au clavier.
+
+Dans un message replié, chaque commande est jugée sur elle-même, y compris dans
+un bloc rendu par votre `ZChatRenderer` : entièrement visible, elle s'atteint et
+s'active ; cachée sous « Afficher plus », même à moitié, elle s'atteint une fois
+le message déplié, et celle qui avait le focus au moment du repli ne s'active
+plus. Un champ de saisie garde ses touches.
+
+Pour un lecteur d'écran, chaque commande porte son propre nom. Le corps d'une
+réponse reste annoncé d'un seul tenant, et ses renvois `[n]` sont des boutons à
+part. Les boutons d'un bloc rendu par votre `ZChatRenderer` restent couverts par
+ce résumé : pour les annoncer, posez
+`ZChatAccessibleTextScope(announce: false, …)` et assurez l'annonce dans votre
+rendu.
+
+Les widgets que vous fournissez (`menuBuilder`, `actionsMenuBuilder`,
+`triggerBuilder`, `headerBuilder`, `groupHeaderBuilder`, `sourceItemBuilder`…)
+portent leur propre cible clavier : un bouton Material ou un
+`FocusableActionDetector` suffit. N'enveloppez pas une commande du socle dans un
+`Focus` ou un bouton : elle est déjà atteignable, vous ajouteriez un second
+arrêt de tabulation.
 
 ## Types clés
 

@@ -6,12 +6,18 @@
 /// interne. [applyMerged] reste délégué : c'est la voie du merge, qui doit
 /// pouvoir déposer l'entrée gagnante. [clear] ne vide que ce dossier.
 /// [dispose] ne libère pas le store interne, qui peut servir d'autres dossiers.
+///
+/// Quand le store interne implémente [ZUnsentWritesStore], sa capacité est
+/// relayée : [unsentMarks] ne rapporte que les entrées de ce dossier.
 library;
 
 import 'package:zcrud_core/zcrud_core.dart';
 
+import 'z_unsent_writes_store.dart';
+
 /// Filtre un [ZLocalStore] partagé sur l'identité d'un dossier.
-class ZFolderScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
+class ZFolderScopedLocalStore<T extends ZEntity>
+    implements ZLocalStore<T>, ZUnsentWritesStore {
   /// [folderIdOf] extrait le dossier d'une entité. Une exception est lue
   /// comme « hors dossier » : l'entité n'est pas exposée.
   ZFolderScopedLocalStore({
@@ -122,6 +128,32 @@ class ZFolderScopedLocalStore<T extends ZEntity> implements ZLocalStore<T> {
   @override
   Future<ZResult<Unit>> applyMerged(ZSyncEntry<T> entry) =>
       inner.applyMerged(entry);
+
+  /// Les marques des entrées de ce dossier.
+  @override
+  Future<ZResult<Map<String, String>>> unsentMarks() async {
+    final ZResult<Map<String, String>> raw = await zUnsentMarksOf(inner);
+    final Map<String, String> all = raw.getOrElse(() => <String, String>{});
+    if (all.isEmpty) return raw;
+    final ZResult<List<ZSyncEntry<T>>> entries = await syncEntries();
+    return entries.map(
+      (List<ZSyncEntry<T>> mine) => <String, String>{
+        for (final ZSyncEntry<T> entry in mine)
+          if (all[entry.id] case final String mark) entry.id!: mark,
+      },
+    );
+  }
+
+  // Sans contrôle d'appartenance : le dépôt ne lit la marque que d'une entrée
+  // qu'il vient d'écrire par cette vue, et le contrôle décoderait toute la box
+  // (`getById` ne rend pas les tombstones).
+  @override
+  Future<ZResult<String?>> unsentMarkOf(String id) => zUnsentMarkOf(inner, id);
+
+  /// Relayé tel quel : la marque désigne une écriture précise.
+  @override
+  Future<ZResult<Unit>> confirmSent(String id, String mark) =>
+      zConfirmSentOn(inner, id, mark);
 
   @override
   Future<ZResult<Unit>> purge(String id) async {
