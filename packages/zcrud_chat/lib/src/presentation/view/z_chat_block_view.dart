@@ -51,12 +51,7 @@ class ZChatBlockView extends StatelessWidget {
     // `excluding` plutôt qu'un enrobage conditionnel : la forme de l'arbre ne
     // change pas quand un renvoi arrive, le rendu de l'hôte garde son état.
     if (fromHost != null) {
-      // Les commandes d'un rendu d'hôte coupé par un repli sortent aussi du
-      // parcours clavier.
-      return ExcludeSemantics(
-        excluding: muted,
-        child: ZChatClipFocusGate(child: fromHost),
-      );
+      return ExcludeSemantics(excluding: muted, child: fromHost);
     }
     return ExcludeSemantics(
       excluding: muted && request.block is! ZTextBlock,
@@ -390,19 +385,16 @@ class _ZCitedText extends StatelessWidget {
           WidgetSpan(
             alignment: PlaceholderAlignment.baseline,
             baseline: TextBaseline.alphabetic,
-            // Un renvoi sous la coupe d'un message replié sort du parcours.
-            child: ZChatClipFocusGate(
-              child: ZChatFocusTarget(
-                onActivate: () => onCitation(cited),
-                child: Semantics(
-                  button: true,
-                  label: label,
-                  excludeSemantics: true,
+            child: ZChatFocusTarget(
+              onActivate: () => onCitation(cited),
+              child: Semantics(
+                button: true,
+                label: label,
+                excludeSemantics: true,
+                onTap: () => onCitation(cited),
+                child: GestureDetector(
                   onTap: () => onCitation(cited),
-                  child: GestureDetector(
-                    onTap: () => onCitation(cited),
-                    child: Text(label, textAlign: TextAlign.start),
-                  ),
+                  child: Text(label, textAlign: TextAlign.start),
                 ),
               ),
             ),

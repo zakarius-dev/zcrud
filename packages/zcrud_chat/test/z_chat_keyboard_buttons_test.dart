@@ -119,6 +119,43 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpAndSettle();
 }
 
+const List<LogicalKeyboardKey> _arrows = <LogicalKeyboardKey>[
+  LogicalKeyboardKey.arrowDown,
+  LogicalKeyboardKey.arrowRight,
+  LogicalKeyboardKey.arrowUp,
+  LogicalKeyboardKey.arrowLeft,
+];
+
+/// Depuis chacun des [starts], aucune flèche répétée ne mène à [target].
+Future<void> _expectNoArrowTo(
+  WidgetTester tester,
+  Finder target,
+  List<Finder> starts,
+) async {
+  expect(target, findsWidgets);
+  for (final Finder start in starts) {
+    for (final LogicalKeyboardKey arrow in _arrows) {
+      expect(await _tabTo(tester, start), isTrue, reason: '$start');
+      for (int i = 0; i < 4; i++) {
+        await _key(tester, arrow);
+        expect(_on(tester, target), isFalse, reason: '$arrow depuis $start');
+      }
+    }
+  }
+}
+
+/// Un long parcours à Maj+Tab ne se pose jamais sur [target].
+Future<void> _expectNeverReachedBackwards(
+  WidgetTester tester,
+  Finder target,
+) async {
+  expect(target, findsWidgets);
+  for (int i = 0; i < 25; i++) {
+    await _key(tester, LogicalKeyboardKey.tab, shift: true);
+    expect(_on(tester, target), isFalse, reason: 'Maj+tabulation $i');
+  }
+}
+
 // ── Le lecteur d'écran ───────────────────────────────────────────────────────
 
 /// Les nœuds sémantiques qui portent le focus.
@@ -223,6 +260,42 @@ class _ButtonRenderer extends ZChatRenderer {
     return TextButton(onPressed: () {}, child: const Text('Action d\'hôte'));
   }
 }
+
+/// Rend les blocs `riche…` comme un rendu d'application : une commande en tête,
+/// le texte, une commande au pied ; [wrap] les enveloppe.
+class _RichRenderer extends ZChatRenderer {
+  const _RichRenderer(this.log, {this.footNode, this.wrap});
+
+  final List<String> log;
+  final FocusNode? footNode;
+  final Widget Function(Widget commands)? wrap;
+
+  @override
+  Widget? buildBlock(BuildContext context, ZChatBlockRenderRequest request) {
+    final ZContentBlock block = request.block;
+    if (block is! ZTextBlock || !block.text.startsWith('riche')) return null;
+    final Widget commands = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        TextButton(
+          onPressed: () => log.add('tête'),
+          child: const Text('Copier'),
+        ),
+        Text(block.text),
+        TextButton(
+          focusNode: footNode,
+          onPressed: () => log.add('pied'),
+          child: const Text('Pied'),
+        ),
+      ],
+    );
+    return wrap?.call(commands) ?? commands;
+  }
+}
+
+/// Un bloc d'application plus haut que la hauteur repliée.
+final ZTextBlock _rich = ZTextBlock(text: 'riche\n${longText(20).text}');
 
 /// Une tuile repliée dont l'hôte tient le dépli.
 class _ControlledTile extends StatefulWidget {
@@ -1340,6 +1413,443 @@ void main() {
       );
       await _key(tester, LogicalKeyboardKey.enter);
       expect(await _tabTo(tester, detail), isTrue);
+    });
+
+    testWidgets('bouton de détail visible, détail coupé : il reste atteint', (
+      WidgetTester tester,
+    ) async {
+      final List<int> cited = <int>[];
+      await _pump(
+        tester,
+        SingleChildScrollView(
+          child: ZChatMessageTile(
+            message: assistant(<ZContentBlock>[
+              const ZTextBlock(text: 'résumé'),
+              _cited,
+            ]),
+            summaryDetail: ZChatSummaryDetail(
+              summaryBlockOf: (ZChatMessage m) => 0,
+            ),
+            collapsedMaxHeight: 100,
+            onCitationTap: cited.add,
+          ),
+        ),
+      );
+      expect(
+        await _tabTo(tester, find.text(_fb(kZChatLabelShowDetail))),
+        isTrue,
+      );
+      await _key(tester, LogicalKeyboardKey.enter);
+      // Le détail dépasse : la tuile le coupe sous son premier renvoi.
+      expect(find.text(_fb(kZChatLabelShowMore)), findsOneWidget);
+      await _expectNeverReached(tester, find.text('[2]'));
+      await _expectButton(tester, find.text('[1]'), () => cited.length);
+      expect(
+        await _tabTo(tester, find.text(_fb(kZChatLabelHideDetail))),
+        isTrue,
+      );
+    });
+
+    for (final (String name, Widget Function(Widget)? wrap)
+        in <(String, Widget Function(Widget)?)>[
+          ('nu', null),
+          (
+            'sous son propre groupe de parcours',
+            (Widget w) => FocusTraversalGroup(child: w),
+          ),
+        ]) {
+      testWidgets('rendu d\'application coupé, $name : la commande visible '
+          's\'active, celle sous la coupe n\'est jamais atteinte ; dépliées, '
+          'les deux', (WidgetTester tester) async {
+        final List<String> log = <String>[];
+        Widget screen() => harness(
+          SingleChildScrollView(
+            child: Column(
+              children: <Widget>[
+                TextButton(onPressed: () {}, child: const Text('Avant')),
+                ZChatMessageTile(
+                  message: assistant(<ZContentBlock>[_rich]),
+                  collapsedMaxHeight: 100,
+                ),
+                TextButton(onPressed: () {}, child: const Text('Après')),
+              ],
+            ),
+          ),
+          renderer: _RichRenderer(log, wrap: wrap),
+        );
+        await tester.pumpWidget(screen());
+        await tester.pumpAndSettle();
+        final Finder head = find.text('Copier');
+        final Finder foot = find.text('Pied');
+        final Finder more = find.text(_fb(kZChatLabelShowMore));
+
+        expect(await _tabTo(tester, head), isTrue, reason: 'atteinte au Tab');
+        await _key(tester, LogicalKeyboardKey.enter);
+        await _key(tester, LogicalKeyboardKey.space);
+        expect(log, <String>['tête', 'tête']);
+
+        await _expectNeverReached(tester, foot);
+        await _expectNeverReachedBackwards(tester, foot);
+        await _expectNoArrowTo(tester, foot, <Finder>[
+          find.text('Avant'),
+          head,
+          more,
+          find.text('Après'),
+        ]);
+        // Reconstruite : les nœuds de l'application repartent à neuf.
+        await tester.pumpWidget(screen());
+        await _expectNeverReached(tester, foot);
+
+        expect(await _tabTo(tester, more), isTrue);
+        await _key(tester, LogicalKeyboardKey.enter);
+        log.clear();
+        expect(await _tabTo(tester, head), isTrue);
+        await _key(tester, LogicalKeyboardKey.enter);
+        expect(await _tabTo(tester, foot), isTrue, reason: 'dépliée');
+        await _key(tester, LogicalKeyboardKey.enter);
+        expect(log, <String>['tête', 'pied']);
+      });
+    }
+
+    testWidgets('rendu d\'application entièrement sous la coupe : rien n\'est '
+        'atteint', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        harness(
+          SingleChildScrollView(
+            child: ZChatMessageTile(
+              message: assistant(<ZContentBlock>[
+                longText(20),
+                const ZTextBlock(text: 'riche'),
+              ]),
+              collapsedMaxHeight: 100,
+            ),
+          ),
+          renderer: _RichRenderer(<String>[]),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final String label in <String>['Copier', 'Pied']) {
+        await _expectNeverReached(tester, find.text(label));
+        await _expectNeverReachedBackwards(tester, find.text(label));
+        await _expectNoArrowTo(tester, find.text(label), <Finder>[
+          find.text(_fb(kZChatLabelShowMore)),
+        ]);
+      }
+    });
+
+    testWidgets('repli pendant qu\'une commande d\'application a le focus : '
+        'aucune touche ne l\'actionne', (WidgetTester tester) async {
+      final List<String> log = <String>[];
+      final Set<LogicalKeyboardKey> activations = <LogicalKeyboardKey>{
+        LogicalKeyboardKey.enter,
+        LogicalKeyboardKey.numpadEnter,
+        LogicalKeyboardKey.space,
+        LogicalKeyboardKey.select,
+        LogicalKeyboardKey.gameButtonA,
+        LogicalKeyboardKey.contextMenu,
+        LogicalKeyboardKey.f10,
+      };
+      late ZToggleController expand;
+      await tester.pumpWidget(
+        harness(
+          _ControlledTile(
+            block: _rich,
+            onCite: (_) {},
+            onController: (ZToggleController c) => expand = c,
+          ),
+          // Le rendu écoute aussi les touches lui-même.
+          renderer: _RichRenderer(
+            log,
+            wrap: (Widget w) => Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
+              onKeyEvent: (FocusNode node, KeyEvent event) {
+                if (event is KeyDownEvent &&
+                    activations.contains(event.logicalKey)) {
+                  log.add('entendue ${event.logicalKey.keyLabel}');
+                }
+                return KeyEventResult.ignored;
+              },
+              child: w,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final Finder foot = find.text('Pied');
+      expand.set();
+      await tester.pumpAndSettle();
+      expect(await _tabTo(tester, foot), isTrue);
+      expand.clear();
+      await tester.pumpAndSettle();
+      expect(_on(tester, foot), isTrue, reason: 'focus resté');
+
+      for (final LogicalKeyboardKey key in activations) {
+        await _key(tester, key, shift: key == LogicalKeyboardKey.f10);
+      }
+      await _key(tester, LogicalKeyboardKey.enter, shift: true);
+      expect(log, isEmpty);
+
+      // Partie vers le haut, la flèche basse n'y revient pas.
+      await _key(tester, LogicalKeyboardKey.arrowUp);
+      expect(_on(tester, foot), isFalse);
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      expect(_on(tester, foot), isFalse, reason: 'historique des flèches');
+      await _expectNeverReached(tester, foot);
+    });
+
+    testWidgets('repli : les flèches ne remontent pas leur historique sous la '
+        'coupe', (WidgetTester tester) async {
+      late ZToggleController expand;
+      await _pump(
+        tester,
+        _ControlledTile(
+          block: _cited,
+          onCite: (_) {},
+          onController: (ZToggleController c) => expand = c,
+        ),
+      );
+      expand.set();
+      await tester.pumpAndSettle();
+      expect(await _tabTo(tester, find.text('[1]')), isTrue);
+      for (final String label in <String>['[2]', _fb(kZChatLabelShowLess)]) {
+        await _key(tester, LogicalKeyboardKey.arrowDown);
+        expect(_on(tester, find.text(label)), isTrue, reason: label);
+      }
+      expand.clear();
+      await tester.pumpAndSettle();
+      for (int i = 0; i < 3; i++) {
+        await _key(tester, LogicalKeyboardKey.arrowUp);
+        expect(_on(tester, find.text('[2]')), isFalse, reason: 'montée $i');
+        expect(_on(tester, find.text('[3]')), isFalse, reason: 'montée $i');
+      }
+    });
+
+    testWidgets('message replié à côté : une portée voisine garde son '
+        'historique de flèches', (WidgetTester tester) async {
+      await _pump(
+        tester,
+        SingleChildScrollView(
+          child: Column(
+            children: <Widget>[
+              ZChatMessageTile(
+                message: assistant(<ZContentBlock>[_cited]),
+                collapsedMaxHeight: 100,
+                onCitationTap: (_) {},
+              ),
+              FocusScope(
+                child: Column(
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        TextButton(onPressed: () {}, child: const Text('A')),
+                        TextButton(onPressed: () {}, child: const Text('B')),
+                      ],
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: TextButton(
+                        onPressed: () {},
+                        child: const Text('Large'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      Focus.of(tester.element(find.text('A'))).requestFocus();
+      await tester.pumpAndSettle();
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      expect(_on(tester, find.text('Large')), isTrue);
+      // La flèche retour revient d'où l'on vient, non sur la plus proche (B).
+      await _key(tester, LogicalKeyboardKey.arrowUp);
+      expect(_on(tester, find.text('A')), isTrue);
+    });
+
+    testWidgets('portée de focus d\'un rendu d\'application : le Tab n\'y '
+        'rentre pas sur la commande passée sous la coupe', (
+      WidgetTester tester,
+    ) async {
+      final FocusScopeNode scope = FocusScopeNode(
+        traversalEdgeBehavior: TraversalEdgeBehavior.parentScope,
+      );
+      addTearDown(scope.dispose);
+      final List<String> log = <String>[];
+      late ZToggleController expand;
+      await tester.pumpWidget(
+        harness(
+          _ControlledTile(
+            block: _rich,
+            onCite: (_) {},
+            onController: (ZToggleController c) => expand = c,
+          ),
+          renderer: _RichRenderer(
+            log,
+            wrap: (Widget w) => FocusScope(node: scope, child: w),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final Finder foot = find.text('Pied');
+      expand.set();
+      await tester.pumpAndSettle();
+      // Le Tab va jusqu'au pied, puis le focus part ailleurs (un clic dans un
+      // champ, une demande de l'application) : la portée s'en souvient.
+      expect(await _tabTo(tester, foot), isTrue);
+      Focus.of(
+        tester.element(find.text(_fb(kZChatLabelShowLess))),
+      ).requestFocus();
+      await tester.pumpAndSettle();
+      expect(scope.hasFocus, isFalse);
+      expect(scope.focusedChild, isNotNull, reason: 'mémoire gardée');
+      expand.clear();
+      await tester.pumpAndSettle();
+
+      await _expectNeverReached(tester, foot);
+      await _expectNeverReachedBackwards(tester, foot);
+      await _expectNoArrowTo(tester, foot, <Finder>[
+        find.text(_fb(kZChatLabelShowMore)),
+      ]);
+      expect(await _tabTo(tester, find.text('Copier')), isTrue);
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(log, <String>['tête']);
+    });
+
+    testWidgets('portée de focus entièrement sous la coupe : le Tab n\'y entre '
+        'pas', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        harness(
+          SingleChildScrollView(
+            child: Column(
+              children: <Widget>[
+                ZChatMessageTile(
+                  message: assistant(<ZContentBlock>[
+                    longText(20),
+                    const ZTextBlock(text: 'riche'),
+                  ]),
+                  collapsedMaxHeight: 100,
+                ),
+                TextButton(onPressed: () {}, child: const Text('Après')),
+              ],
+            ),
+          ),
+          renderer: _RichRenderer(
+            <String>[],
+            wrap: (Widget w) => FocusScope(child: w),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      int after = 0;
+      for (int i = 0; i < 12; i++) {
+        await _key(tester, LogicalKeyboardKey.tab);
+        if (_on(tester, find.text('Après'))) after++;
+      }
+      // Deux arrêts par tour : « Afficher plus » et « Après ».
+      expect(after, 6);
+    });
+
+    testWidgets('un champ de saisie sous la coupe garde ses touches, et les '
+        'raccourcis à modificateur passent', (WidgetTester tester) async {
+      final FocusNode field = FocusNode();
+      addTearDown(field.dispose);
+      final List<String> log = <String>[];
+      await tester.pumpWidget(
+        harness(
+          CallbackShortcuts(
+            bindings: <ShortcutActivator, VoidCallback>{
+              const SingleActivator(LogicalKeyboardKey.enter): () =>
+                  log.add('Entrée'),
+              const SingleActivator(
+                LogicalKeyboardKey.enter,
+                control: true,
+              ): () => log.add('Ctrl+Entrée'),
+            },
+            child: SingleChildScrollView(
+              child: ZChatMessageTile(
+                message: assistant(<ZContentBlock>[_rich]),
+                collapsedMaxHeight: 100,
+              ),
+            ),
+          ),
+          renderer: _RichRenderer(
+            log,
+            wrap: (Widget w) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[w, TextField(focusNode: field)],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Sur une commande coupée : Entrée ne va nulle part, Ctrl+Entrée reste
+      // à l'application.
+      final FocusNode foot = Focus.of(tester.element(find.text('Pied')));
+      foot.requestFocus();
+      await tester.pumpAndSettle();
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(log, isEmpty);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await _key(tester, LogicalKeyboardKey.enter);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      expect(log, <String>['Ctrl+Entrée']);
+
+      // Dans le champ, coupé lui aussi, Entrée arrive.
+      log.clear();
+      field.requestFocus();
+      await tester.pumpAndSettle();
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(log, <String>['Entrée']);
+    });
+
+    testWidgets('un nœud de l\'application sorti du parcours y revient quand '
+        'il quitte la tuile', (WidgetTester tester) async {
+      final FocusNode mine = FocusNode();
+      addTearDown(mine.dispose);
+      Widget screen(List<ZContentBlock>? blocks, {required bool elsewhere}) =>
+          harness(
+            SingleChildScrollView(
+              child: Column(
+                children: <Widget>[
+                  if (blocks != null)
+                    ZChatMessageTile(
+                      message: assistant(blocks),
+                      collapsedMaxHeight: 100,
+                    ),
+                  if (elsewhere)
+                    TextButton(
+                      key: const ValueKey<String>('ailleurs'),
+                      focusNode: mine,
+                      onPressed: () {},
+                      child: const Text('Ailleurs'),
+                    ),
+                ],
+              ),
+            ),
+            renderer: _RichRenderer(<String>[], footNode: mine),
+          );
+      // Il quitte le contenu de la tuile, puis la tuile elle-même s'en va.
+      for (final List<ZContentBlock>? then in <List<ZContentBlock>?>[
+        <ZContentBlock>[longText(20)],
+        null,
+      ]) {
+        await tester.pumpWidget(screen(<ZContentBlock>[_rich], elsewhere: false));
+        await tester.pumpAndSettle();
+        await _key(tester, LogicalKeyboardKey.tab);
+        expect(mine.skipTraversal, isTrue, reason: 'coupé');
+        await tester.pumpWidget(screen(then, elsewhere: true));
+        await tester.pumpAndSettle();
+        expect(
+          await _tabTo(tester, find.text('Ailleurs')),
+          isTrue,
+          reason: '$then',
+        );
+        await tester.pumpWidget(const SizedBox());
+      }
     });
   });
 

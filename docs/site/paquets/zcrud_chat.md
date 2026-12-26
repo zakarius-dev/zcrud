@@ -317,9 +317,11 @@ un menu ne sont pas focalisables : Échap fait le même travail.
 
 Le contenu d'un `ZChatObscuredPreview` n'est pas atteint au clavier.
 
-Dans un message replié, le parcours s'arrête à la coupe : un renvoi ou un bouton
-caché sous « Afficher plus », même à moitié, s'atteint une fois le message
-déplié.
+Dans un message replié, chaque commande est jugée sur elle-même, y compris dans
+un bloc rendu par votre `ZChatRenderer` : entièrement visible, elle s'atteint et
+s'active ; cachée sous « Afficher plus », même à moitié, elle s'atteint une fois
+le message déplié, et celle qui avait le focus au moment du repli ne s'active
+plus. Un champ de saisie garde ses touches.
 
 Pour un lecteur d'écran, chaque commande porte son propre nom. Le corps d'une
 réponse reste annoncé d'un seul tenant, et ses renvois `[n]` sont des boutons à

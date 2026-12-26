@@ -196,8 +196,14 @@ bool zChatIsClippedAway(RenderObject? box) {
   return false;
 }
 
-/// Retire du parcours clavier ce que [child] contient quand il est coupé par un
-/// contenu replié ([zChatIsClippedAway]) : ni Tab ni les flèches ne s'y posent.
+/// Tient hors du clavier les commandes qu'un contenu replié [child] cache.
+///
+/// Chaque commande est jugée sur sa propre boîte ([zChatIsClippedAway]),
+/// qu'elle vienne du chat ou d'un rendu fourni par l'application : entièrement
+/// visible, elle se parcourt et s'active ; sous la coupe, même à moitié, ni
+/// Tab ni les flèches ne s'y posent, et si elle avait le focus au moment du
+/// repli, ni Entrée, ni Espace, ni la touche de menu contextuel ne l'actionnent.
+/// Un champ de saisie garde ses touches.
 ///
 /// L'arbre sémantique, le pointeur et le focus demandé par programme ne
 /// changent pas.
@@ -205,7 +211,7 @@ class ZChatClipFocusGate extends StatefulWidget {
   /// Enveloppe [child].
   const ZChatClipFocusGate({required this.child, super.key});
 
-  /// Le sous-arbre gardé.
+  /// Le contenu repliable.
   final Widget child;
 
   @override
@@ -213,31 +219,102 @@ class ZChatClipFocusGate extends StatefulWidget {
 }
 
 class _ZChatClipFocusGateState extends State<ZChatClipFocusGate> {
-  // La coupe est lue à l'instant du parcours : elle suit le dépli, la largeur
-  // et le défilement sans rien reconstruire.
-  late final _ZChatClipNode _node = _ZChatClipNode(_clipped);
+  // Ses descendants sont les nœuds de focus du contenu.
+  final FocusNode _node = FocusNode();
 
-  // Un élément désactivé ne rend pas son objet de rendu.
-  bool _active = true;
+  // Les nœuds que la barrière a sortis du parcours : eux seuls y sont rendus.
+  final Set<FocusNode> _held = <FocusNode>{};
 
-  bool _clipped() => _active && zChatIsClippedAway(context.findRenderObject());
-
+  // Les nœuds d'un rendu d'hôte ne sont pas les nôtres : la barrière ne peut
+  // que poser leur `skipTraversal`, et le fait à l'arrivée d'une touche, avant
+  // que le parcours ne le lise. La coupe suit ainsi le dépli, la largeur et le
+  // défilement sans rien reconstruire. Le reposer après chaque cadre bouclerait
+  // avec un hôte qui se reconstruit quand son nœud change, puisqu'une
+  // reconstruction l'efface.
   @override
-  void activate() {
-    super.activate();
-    _active = true;
-  }
-
-  @override
-  void deactivate() {
-    _active = false;
-    super.deactivate();
+  void initState() {
+    super.initState();
+    FocusManager.instance.addEarlyKeyEventHandler(_beforeKey);
   }
 
   @override
   void dispose() {
+    FocusManager.instance.removeEarlyKeyEventHandler(_beforeKey);
+    // Un nœud détenu par l'hôte survit à la tuile.
+    for (final FocusNode node in _held) {
+      node.skipTraversal = false;
+    }
     _node.dispose();
     super.dispose();
+  }
+
+  KeyEventResult _beforeKey(KeyEvent event) {
+    final bool cut = _holdBackCut();
+    final FocusNode? focused = FocusManager.instance.primaryFocus;
+    if (!cut || focused == null) return KeyEventResult.ignored;
+    // L'historique des flèches ramène sur un nœud sans lire ses drapeaux. Seule
+    // la portée qui contient le contenu, ou qu'il contient, perd le sien.
+    final FocusScopeNode? scope = focused.nearestScope;
+    if (scope != null &&
+        _arrowKeys.contains(event.logicalKey) &&
+        (_node.ancestors.contains(scope) || scope.ancestors.contains(_node))) {
+      FocusTraversalGroup.maybeOfNode(focused)?.invalidateScopeData(scope);
+    }
+    // Une commande coupée qui avait déjà le focus : la touche s'arrête ici,
+    // avant que le rendu de l'hôte ou l'application ne l'entendent.
+    return _activates(event) && _isCut(focused) && !_isTextEntry(focused)
+        ? KeyEventResult.handled
+        : KeyEventResult.ignored;
+  }
+
+  // Sort du parcours les nœuds coupés et y rend les autres ; vrai quand il en
+  // reste un de coupé.
+  bool _holdBackCut() {
+    final List<FocusNode> inside = _node.descendants.toList();
+    _held.removeWhere((FocusNode node) {
+      if (inside.contains(node)) return false;
+      node.skipTraversal = false;
+      return true;
+    });
+    bool cut = false;
+    // `descendants` range les enfants avant leur parent : une portée est jugée
+    // après son contenu.
+    for (final FocusNode node in inside) {
+      if (!node.canRequestFocus) continue;
+      // Une portée ne sort que si plus rien n'y reste atteignable : coupée en
+      // partie, elle reste le chemin de ses commandes visibles.
+      final bool hidden = node is FocusScopeNode
+          ? node.traversalDescendants.isEmpty &&
+                (_isCut(node) || node.descendants.any(_isCut))
+          : _isCut(node);
+      if (hidden) {
+        cut = true;
+        if (!node.skipTraversal) {
+          node.skipTraversal = true;
+          _held.add(node);
+        }
+        continue;
+      }
+      if (_held.remove(node)) node.skipTraversal = false;
+      if (node is FocusScopeNode) _repoint(node);
+    }
+    return cut;
+  }
+
+  // Le parcours entre dans une portée par le dernier nœud qu'elle a focalisé,
+  // sorti du parcours ou non : sa mémoire est ramenée sur une commande
+  // atteignable, sans que le focus bouge.
+  void _repoint(FocusScopeNode scope) {
+    if (scope.hasFocus) return;
+    final FocusNode? last = scope.focusedChild;
+    final FocusNode? back = FocusManager.instance.primaryFocus;
+    if (last == null || back == null || !_isCut(last)) return;
+    for (final FocusNode reachable in scope.traversalDescendants) {
+      // La demande la plus récente l'emporte : le focus reste où il est.
+      reachable.requestFocus();
+      back is FocusScopeNode ? back.requestScopeFocus() : back.requestFocus();
+      return;
+    }
   }
 
   @override
@@ -245,23 +322,49 @@ class _ZChatClipFocusGateState extends State<ZChatClipFocusGate> {
     focusNode: _node,
     canRequestFocus: false,
     skipTraversal: true,
-    // Explicite : omis, `Focus` recopie dans le nœud la valeur LUE par le
-    // getter à chaque reconstruction, et une barrière reconstruite pendant le
-    // repli le resterait après le dépli.
-    descendantsAreTraversable: true,
     includeSemantics: false,
     child: widget.child,
   );
 }
 
-class _ZChatClipNode extends FocusNode {
-  _ZChatClipNode(this._clipped);
+bool _isCut(FocusNode node) {
+  final BuildContext? context = node.context;
+  return context != null &&
+      context.mounted &&
+      zChatIsClippedAway(context.findRenderObject());
+}
 
-  final bool Function() _clipped;
+// Dans un champ de saisie, Entrée et Espace écrivent.
+bool _isTextEntry(FocusNode node) =>
+    node.context?.findAncestorStateOfType<EditableTextState>() != null;
 
-  @override
-  bool get descendantsAreTraversable =>
-      super.descendantsAreTraversable && !_clipped();
+final Set<LogicalKeyboardKey> _arrowKeys = <LogicalKeyboardKey>{
+  LogicalKeyboardKey.arrowUp,
+  LogicalKeyboardKey.arrowDown,
+  LogicalKeyboardKey.arrowLeft,
+  LogicalKeyboardKey.arrowRight,
+};
+
+final Set<LogicalKeyboardKey> _activationKeys = <LogicalKeyboardKey>{
+  LogicalKeyboardKey.enter,
+  LogicalKeyboardKey.numpadEnter,
+  LogicalKeyboardKey.space,
+  LogicalKeyboardKey.select,
+  LogicalKeyboardKey.gameButtonA,
+  LogicalKeyboardKey.contextMenu,
+};
+
+// Avec Ctrl, Cmd ou Alt, la touche est un raccourci de l'application : il reste
+// à sa portée.
+bool _activates(KeyEvent event) {
+  final HardwareKeyboard keyboard = HardwareKeyboard.instance;
+  if (keyboard.isControlPressed ||
+      keyboard.isMetaPressed ||
+      keyboard.isAltPressed) {
+    return false;
+  }
+  return _activationKeys.contains(event.logicalKey) ||
+      (event.logicalKey == LogicalKeyboardKey.f10 && keyboard.isShiftPressed);
 }
 
 /// Le geste secondaire au clavier.

@@ -629,17 +629,15 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
         children: <Widget>[
           child!,
           // Hors du nœud d'annonce du résumé : sa sémantique de bouton reste
-          // intacte. La barrière : le repli par hauteur peut le couper.
-          ZChatClipFocusGate(
-            child: _ZToggleButton(
-              expanded: shown,
-              label: shown
-                  ? (presentation.hideDetailLabel ??
-                        zChatLabel(context, kZChatLabelHideDetail))
-                  : (presentation.detailLabel ??
-                        zChatLabel(context, kZChatLabelShowDetail)),
-              onToggle: () => _detail.value = !_detail.value,
-            ),
+          // intacte.
+          _ZToggleButton(
+            expanded: shown,
+            label: shown
+                ? (presentation.hideDetailLabel ??
+                      zChatLabel(context, kZChatLabelHideDetail))
+                : (presentation.detailLabel ??
+                      zChatLabel(context, kZChatLabelShowDetail)),
+            onToggle: () => _detail.value = !_detail.value,
           ),
           // Replié : les autres blocs ne sont PAS montés — ni espacement, ni
           // nœud sémantique.
@@ -675,11 +673,15 @@ class _ZChatMessageTileState extends State<ZChatMessageTile> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            _ZCollapsibleContent(
-              expanded: expanded,
-              collapsedMaxHeight: maxHeight,
-              onOverflowChanged: (bool value) => _overflowed.value = value,
-              child: child!,
+            // Autour de tout le contenu repliable : chaque commande que la
+            // coupe cache sort du clavier, d'où qu'elle vienne.
+            ZChatClipFocusGate(
+              child: _ZCollapsibleContent(
+                expanded: expanded,
+                collapsedMaxHeight: maxHeight,
+                onOverflowChanged: (bool value) => _overflowed.value = value,
+                child: child!,
+              ),
             ),
             ValueListenableBuilder<bool>(
               valueListenable: _overflowed,
