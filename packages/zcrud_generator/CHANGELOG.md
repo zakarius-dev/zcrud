@@ -2,7 +2,7 @@
 
 All notable changes to `zcrud_generator` are documented in this file.
 
-## 4.1.0
+## 4.1.0 — 2026-12-26
 
 ### Corrigé
 

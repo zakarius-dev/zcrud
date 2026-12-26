@@ -3,7 +3,7 @@
 Toutes les modifications notables de `zcrud_note` sont documentées dans ce
 fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## 4.1.0
+## 4.1.0 — 2026-12-26
 
 - Code généré régénéré, sans changement de comportement.
 

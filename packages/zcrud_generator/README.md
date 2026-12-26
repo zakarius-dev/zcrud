@@ -44,7 +44,7 @@ les arêtes inter-`zcrud_*`. Déclarez-le en `dev_dependency`, aux côtés de
 dev_dependencies:
   build_runner: ^2.5.0
   zcrud_generator:
-    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.0.1, path: packages/zcrud_generator }
+    git: { url: git@github.com:zakarius-dev/zcrud.git, ref: v4.1.0, path: packages/zcrud_generator }
 ```
 
 ```bash
