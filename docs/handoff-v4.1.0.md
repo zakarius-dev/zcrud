@@ -177,4 +177,15 @@ Rien à faire, sauf si une application comptait sur cette exception.
 
 ## Vérification
 
-_À compléter par les résultats du dernier balayage._
+Rejouée le 2026-12-26 sous Flutter 3.50.4 :
+
+- `melos run generate` : RC=0, aucun fichier généré modifié.
+- `melos run analyze` : RC=0 sur tout le dépôt, sans erreur ni avertissement.
+- `flutter test --no-pub` depuis le dossier de chaque paquet : 41 verts, 16 349 essais, aucun
+  sauté. `example` : 197.
+- `zcrud_generator`, par `dart test` : 238 verts.
+- `melos run verify` : RC=0. `scripts/ci/prove_gates.dart` : 69 sur 69.
+- Une application neuve qui prend les 42 paquets et les copies `third_party/` en dépendances
+  git résout et s'analyse sans problème.
+
+Les applications hôtes n'ont pas été rejouées.
