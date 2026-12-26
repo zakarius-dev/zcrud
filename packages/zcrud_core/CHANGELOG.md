@@ -21,6 +21,9 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 
 - Une sous-liste à sous-schéma dérivé (`subSchemaResolver`) n'écrit plus sa valeur pendant la construction de l'arbre (`markNeedsBuild called during build`), et cette republication ne marque plus le formulaire comme modifié.
 - Un `dynamicItem` dont les sous-champs dépendent de la saisie (`itemFieldsResolver`) les met à jour à chaque frappe, sans perdre le focus ni les autres saisies. Une sous-liste à sous-schéma dérivé relit son schéma quand les erreurs sont révélées : ce qu'un refus nomme est à l'écran.
+- Un sous-champ de ligne (sous-liste ou `dynamicItem`) dont le type ou la lecture seule change sous le même nom est rendu dans son nouvel état : un champ déverrouillé redevient une saisie qui garde sa valeur, un type changé s'affiche dans le nouveau type. Auparavant un champ déverrouillé restait une fiche, et un champ exigé ne pouvait plus être rempli.
+- La boîte d'ajout d'une ligne montre les champs qu'un refus réclame, même lorsque son formulaire ne les rendait pas, y compris à l'ouverture d'un gabarit dont la graine est refusée. Auparavant ces champs restaient absents, et la ligne ne pouvait plus être ajoutée.
+- `ZFormController.reset()` après un refus rend la valeur d'ouverture d'une sous-liste dont le sous-schéma lit ses propres lignes : la relecture ne réécrit plus l'agrégat d'avant la remise à zéro. Auparavant la saisie restait à l'écran.
 
 ## 4.0.0 — 2026-12-24
 

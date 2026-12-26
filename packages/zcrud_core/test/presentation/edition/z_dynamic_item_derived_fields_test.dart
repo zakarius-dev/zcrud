@@ -141,7 +141,10 @@ void main() {
     expect(_editable(tester, 'Champ A').readOnly, isFalse);
     await tester.enterText(_input('Genre'), 'verrou');
     await tester.pumpAndSettle();
-    expect(_editable(tester, 'Champ A').readOnly, isTrue);
+    // Verrouillé, le champ est une fiche — comme il le serait à l'ouverture dans
+    // le même état : un champ `readOnly` ne garde pas de zone de saisie.
+    expect(_input('Champ A'), findsNothing);
+    expect(find.text('Champ A'), findsOneWidget);
   });
 
   testWidgets('le conteneur ne se reconstruit que si les sous-champs changent', (

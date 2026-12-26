@@ -103,6 +103,14 @@ List<Object?> _rows(ZFormController controller) =>
 /// Le formulaire d'une ligne est ouvert.
 Finder get _form => find.text('Save');
 
+/// Texte saisi dans le champ dont le libellé est [label].
+String _texte(WidgetTester tester, String label) => tester
+    .widget<EditableText>(
+      find.descendant(of: _input(label), matching: find.byType(EditableText)),
+    )
+    .controller
+    .text;
+
 void main() {
   for (final presentation in ZSubItemFormPresentation.values) {
     testWidgets('${presentation.name} : la ligne invalide est refusée à l\'ajout', (
@@ -246,16 +254,71 @@ void main() {
     await tester.enterText(_input('Libellé'), 'lot');
     await _save(tester);
 
-    // La ligne « lot » exigerait un numéro que la boîte ne montre pas : elle
-    // n'entre pas, et le refus le nomme.
+    // La ligne « lot » exige un numéro : elle n'entre pas, et le refus le
+    // nomme. La boîte montre alors ce champ, sans quoi la ligne ne pourrait
+    // plus entrer : le refus nommerait un champ absent de l'écran.
+    // Ce qui est déjà saisi reste à l'écran.
     expect(_rows(controller), isEmpty);
     expect(
       find.text('$_refus\nLignes, row 1: Numéro (numéro requis)'),
       findsOneWidget,
     );
-    await tester.enterText(_input('Libellé'), 'une');
+    expect(_texte(tester, 'Libellé'), 'lot');
+    expect(_input('Numéro'), findsOneWidget);
+    await tester.enterText(_input('Numéro'), '12');
+    await _save(tester);
+    expect(_form, findsNothing);
+    expect(_rows(controller), <Object?>[
+      <String, Object?>{'libelle': 'lot', 'numero': '12'},
+    ]);
+  });
+
+  testWidgets('motif exigé à partir de la deuxième ligne : la boîte le montre '
+      'au refus', (tester) async {
+    const motif = ZFieldSpec(
+      name: 'motif',
+      type: EditionFieldType.text,
+      label: 'Motif',
+      validators: <ZValidatorSpec>[
+        ZValidatorSpec.required(errorText: 'motif requis'),
+      ],
+    );
+    final seams = ZSubListSeamRegistry()
+      ..register(
+        'lignes',
+        ZSubListSeams(
+          subSchemaResolver: (parent) {
+            final rows = parent('lignes');
+            return <ZFieldSpec>[
+              _libelle,
+              if (rows is List && rows.length >= 2) motif,
+            ];
+          },
+        ),
+      );
+    final controller = await _pump(tester, _lignes(), seams: seams);
+    await _add(tester);
+    await tester.enterText(_input('Libellé'), 'a');
     await _save(tester);
     expect(_rows(controller), hasLength(1));
+
+    // La deuxième ligne fait naître `motif` : la boîte, ouverte avant, ne le
+    // montrait pas. Le refus le nomme, et il doit être à l'écran.
+    await _add(tester);
+    await tester.enterText(_input('Libellé'), 'b');
+    await _save(tester);
+    expect(_rows(controller), hasLength(1));
+    expect(
+      find.text('$_refus\nLignes, row 2: Motif (motif requis)'),
+      findsOneWidget,
+    );
+    await tester.enterText(_input('Motif'), 'x');
+    await _save(tester);
+    expect(_form, findsNothing);
+    expect(_rows(controller), <Object?>[
+      <String, Object?>{'libelle': 'a'},
+      <String, Object?>{'libelle': 'b', 'motif': 'x'},
+    ]);
   });
 
   group('gabarit sans formulaire', () {
@@ -295,6 +358,50 @@ void main() {
       await pick(tester, 'rempli');
       expect(_form, findsNothing);
       expect(_rows(controller), hasLength(2));
+    });
+
+    testWidgets('graine refusée pour un champ que la boîte ne rend pas : il paraît à l\'ouverture', (
+      tester,
+    ) async {
+      const lot = ZSubListItemTemplate(
+        labelKey: 'lot',
+        opensForm: false,
+        defaults: <String, Object?>{'libelle': 'lot'},
+      );
+      // Le sous-schéma exige Numéro dès qu'une ligne « lot » est dans la liste,
+      // candidate comprise : au montage, aucune ligne n'en porte — la boîte ne
+      // rend que Libellé. C'est le refus de la graine qui le réclame.
+      final seams = ZSubListSeamRegistry()
+        ..register(
+          'lignes',
+          ZSubListSeams(
+            subSchemaResolver: (parent) {
+              final rows = parent('lignes');
+              return <ZFieldSpec>[
+                _libelle,
+                if (rows is List &&
+                    rows.any((r) => r is Map && r['libelle'] == 'lot'))
+                  _numero,
+              ];
+            },
+          ),
+        );
+      final controller = await _pump(
+        tester,
+        _lignes(templates: const <ZSubListItemTemplate>[lot]),
+        seams: seams,
+      );
+      await pick(tester, 'lot');
+
+      // Le refus nomme Numéro, que la boîte ne rendait pas : elle le montre
+      // d'emblée, sans quoi la graine ne pourrait pas être complétée.
+      expect(_input('Numéro'), findsOneWidget);
+      expect(_rows(controller), isEmpty);
+      await tester.enterText(_input('Numéro'), '12');
+      await _save(tester);
+      expect(_rows(controller), <Object?>[
+        <String, Object?>{'libelle': 'lot', 'numero': '12'},
+      ]);
     });
 
     testWidgets('graine invalide mais corrigible : ajoutée comme avant', (

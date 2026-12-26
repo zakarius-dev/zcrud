@@ -145,7 +145,8 @@ la refuse.
 
 Une exception : en mode compact, quand une ligne ajoutée ne pourra plus être ni
 modifiée ni supprimée (droits ou actions masquées), la boîte d'ajout la vérifie
-avec les mêmes règles avant de l'accepter, et montre le refus. Un gabarit sans
+avec les mêmes règles avant de l'accepter, et montre le refus, avec les champs
+qu'il réclame et qu'elle ne rendait pas. Un gabarit sans
 formulaire (`opensForm: false`) dont les valeurs sont alors invalides ouvre la
 boîte pour les compléter, sauf si `onCrud` est déclaré : c'est lui qui remplit la
 ligne. Un sous-champ que seul `onCrud` remplit se déclare `readOnly` ou `hidden`.

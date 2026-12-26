@@ -133,20 +133,43 @@ List<ZSubFieldError> zValidateNewSubRow({
   final validation = _SubFieldValidation(seams, acl, canCorrect);
   // Le sous-schéma est relu AVEC la ligne parmi les autres : c'est l'état sur
   // lequel l'enregistrement la jugera.
-  final schema = parent == null
-      ? shown
-      : _SubFieldValidation._schema(
-          seams?.resolve(field),
-          (name) => name == field.name
-              ? <Map<String, dynamic>>[...rows, row]
-              : parent(name),
-          shown,
-        );
+  final schema = zNewSubRowSchema(
+    field: field,
+    shown: shown,
+    row: row,
+    rows: rows,
+    parent: parent,
+    seams: seams,
+  );
   validation._row(schema, row, null, <ZSubFieldStep>[
     ZSubFieldStep(field, row: rows.length),
   ]);
   return validation.errors;
 }
+
+/// Sous-schéma d'une ligne neuve, tel que [zValidateNewSubRow] le juge : relu
+/// avec la ligne parmi les [rows]. Sans [parent], rien ne se relit : c'est
+/// [shown].
+///
+/// La boîte d'ajout s'en sert pour montrer, au refus, les champs que ce
+/// sous-schéma réclame et qu'elle n'affichait pas.
+List<ZFieldSpec> zNewSubRowSchema({
+  required ZFieldSpec field,
+  required List<ZFieldSpec> shown,
+  required Map<String, dynamic> row,
+  required List<Map<String, dynamic>> rows,
+  ZValueOf? parent,
+  ZSubListSeamRegistry? seams,
+}) =>
+    parent == null
+        ? shown
+        : _SubFieldValidation._schema(
+            seams?.resolve(field),
+            (name) => name == field.name
+                ? <Map<String, dynamic>>[...rows, row]
+                : parent(name),
+            shown,
+          );
 
 /// Parcours d'un jeu de collections, avec les mêmes règles à chaque profondeur.
 class _SubFieldValidation {

@@ -451,9 +451,16 @@ class _ZDynamicItemFieldWidgetState extends State<ZDynamicItemFieldWidget> {
                             // Sous-champs dynamiques (seam) : reconstruits
                             // seulement quand leur liste change (invariant
                             // AD-2), jamais à chaque frappe.
+                            // Le type et la lecture seule sont arrêtés au montage
+                            // du sous-champ (famille, fiche ou saisie) : la clé
+                            // les porte, pour qu'un résolveur qui les change sous
+                            // le même nom remonte ce sous-champ. Sa valeur, dans le
+                            // sous-contrôleur, ne bouge pas.
                             for (final f in _shown)
                               KeyedSubtree(
-                                key: ValueKey<String>('$_itemId/${f.name}'),
+                                key: ValueKey<String>(
+                                  '$_itemId/${f.name}/${f.type.name}/${f.readOnly}',
+                                ),
                                 child: _buildItemField(controller, f),
                               ),
                           ],

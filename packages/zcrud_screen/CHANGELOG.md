@@ -15,6 +15,8 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - En présentation `page`, le formulaire dérivé s'affiche : il levait « No Material widget found ».
 - Ouvrir une fiche dont une sous-liste a un sous-schéma dérivé ne lève plus d'exception (`markNeedsBuild called during build`) et ne passe plus pour une saisie (correction de `zcrud_core`).
 - Fermer le formulaire dérivé pendant un enregistrement ne referme plus l'écran quand l'écriture s'achève.
+- Dans le formulaire dérivé, un sous-champ de ligne dont le type ou la lecture seule change sous le même nom est rendu dans son nouvel état : un champ déverrouillé redevient une saisie qui garde sa valeur.
+- Dans le formulaire dérivé, la boîte d'ajout d'une ligne montre les champs qu'un refus réclame, même lorsqu'elle ne les rendait pas : une ligne ne reste plus sans issue.
 
 ## 4.0.0 — 2026-12-24
 
