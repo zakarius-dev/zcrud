@@ -16,6 +16,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 ### Modifié
 
 - En mode compact, la boîte d'ajout d'une ligne qui ne pourra plus être ni modifiée ni supprimée la vérifie avec les règles de `zValidateSubFields` et ne l'accepte que valide. Un gabarit `opensForm: false` aux valeurs alors invalides ouvre la boîte pour les compléter, sauf si `onCrud` est déclaré. Un sous-champ que seul `onCrud` remplit se déclare `readOnly` ou `hidden`.
+- `ZFormController.reset()` et `reseed()` notifient `reseedRevision` **deux fois** : une fois avant les écritures, une fois après l'état final. Un abonné qui lit les valeurs à sa dernière notification voit l'état restauré ou rechargé. Auparavant chacun notifiait une fois, après l'écriture des valeurs.
 
 ### Corrigé
 
@@ -24,6 +25,7 @@ fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 - Un sous-champ de ligne (sous-liste ou `dynamicItem`) dont le type ou la lecture seule change sous le même nom est rendu dans son nouvel état : un champ déverrouillé redevient une saisie qui garde sa valeur, un type changé s'affiche dans le nouveau type. Auparavant un champ déverrouillé restait une fiche, et un champ exigé ne pouvait plus être rempli.
 - La boîte d'ajout d'une ligne montre les champs qu'un refus réclame, même lorsque son formulaire ne les rendait pas, y compris à l'ouverture d'un gabarit dont la graine est refusée. Auparavant ces champs restaient absents, et la ligne ne pouvait plus être ajoutée.
 - `ZFormController.reset()` après un refus rend la valeur d'ouverture d'une sous-liste dont le sous-schéma lit ses propres lignes ou une autre tranche du formulaire : la relecture ne réécrit plus l'agrégat d'avant la remise à zéro. Auparavant la saisie restait à l'écran et partait au prochain enregistrement.
+- `ZFormController.reseed()` (chargement d'un enregistrement) : une sous-liste dont le sous-schéma lit une tranche sœur ne réécrit plus sa saisie d'avant le chargement. Auparavant cette saisie revenait dans la valeur.
 
 ## 4.0.0 — 2026-12-24
 

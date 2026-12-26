@@ -22,14 +22,30 @@ Widget _oneField(ZFormController c) => MaterialApp(
     );
 
 void main() {
-  test('reset/reseed incrémentent reseedRevision', () {
+  test('reset/reseed notifient reseedRevision deux fois : avant les écritures, puis après', () {
     final c = ZFormController(initialValues: <String, Object?>{'a': 'init'});
     addTearDown(c.dispose);
     final r0 = c.reseedRevision.value;
     c.reset();
-    expect(c.reseedRevision.value, r0 + 1);
-    c.reseed(<String, Object?>{'a': 'x'});
     expect(c.reseedRevision.value, r0 + 2);
+    c.reseed(<String, Object?>{'a': 'x'});
+    expect(c.reseedRevision.value, r0 + 4);
+  });
+
+  test('la dernière notification de reseedRevision lit l\'état final (reset, reseed)', () {
+    final c = ZFormController(initialValues: <String, Object?>{'a': 'init'});
+    addTearDown(c.dispose);
+    final lues = <Object?>[];
+    void lire() => lues.add(c.valueOf('a'));
+    c.reseedRevision.addListener(lire);
+    addTearDown(() => c.reseedRevision.removeListener(lire));
+
+    c.setValue('a', 'modif');
+    c.reset();
+    expect(lues.last, 'init');
+
+    c.reseed(<String, Object?>{'a': 'x'});
+    expect(lues.last, 'x');
   });
 
   testWidgets('AC13 — champ NON focalisé : reset re-amorce le buffer sur la baseline',

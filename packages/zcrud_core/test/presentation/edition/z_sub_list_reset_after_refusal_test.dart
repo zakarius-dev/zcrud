@@ -179,4 +179,48 @@ void main() {
     expect(_texte(tester, 'Libellé'), 'a');
     expect(tester.takeException(), isNull);
   });
+
+  // Chargement d'un enregistrement (`reseed`) : `lignes` est rechargée AVANT sa
+  // tranche sœur, dont le changement fait relire le sous-schéma de la sous-liste
+  // encore montée. Sa saisie d'avant le chargement ne doit pas revenir.
+  testWidgets('reseed() (chargement) : la relecture de la tranche sœur ne '
+      'réécrit pas la saisie d\'avant le chargement', (tester) async {
+    final controller = await _pump(
+      tester,
+      initial: <String, Object?>{
+        'lignes': <Object?>[
+          <String, Object?>{'libelle': 'a'},
+        ],
+        'nature': 'x',
+      },
+      seams: const ZSubListSeams(subSchemaResolver: _selonNature),
+      autres: const <ZFieldSpec>[_nature],
+    );
+
+    await tester.enterText(_input('Libellé'), 'b');
+    await tester.pumpAndSettle();
+    controller.commitPendingInputs();
+    await tester.pumpAndSettle();
+    expect(controller.valueOf('lignes'), <Object?>[
+      <String, Object?>{'libelle': 'b'},
+    ], reason: 'précondition : la saisie est écrite dans la valeur');
+
+    // `nature` passe à « lot » : le sous-schéma gagne `numero`, donc la relecture
+    // se déclenche pendant le chargement.
+    controller.reseed(<String, Object?>{
+      'lignes': <Object?>[
+        <String, Object?>{'libelle': 'serveur'},
+      ],
+      'nature': 'lot',
+    });
+    await tester.pumpAndSettle();
+
+    final lignes = controller.valueOf('lignes')! as List<Object?>;
+    expect((lignes.single! as Map<String, Object?>)['libelle'], 'serveur',
+        reason: 'la saisie abandonnée ne doit pas revenir');
+    expect(controller.baselineValueOf('lignes'), controller.valueOf('lignes'));
+    expect(controller.isDirty.value, isFalse);
+    expect(_texte(tester, 'Libellé'), 'serveur');
+    expect(tester.takeException(), isNull);
+  });
 }

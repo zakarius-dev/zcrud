@@ -586,11 +586,13 @@ class ZFormController extends ChangeNotifier {
     _updateUnsavedChanges();
   }
 
-  /// **Réinitialise** le formulaire à sa baseline courante. [reseedRevision] est
-  /// incrémentée **avant** que les valeurs ne soient restaurées ; chaque tranche
-  /// reprend ensuite sa valeur baseline, et l'état *dirty*, la révélation et les
-  /// retraits de fichiers en attente ([removedFilesOf]) sont effacés. Les
-  /// widgets bufferisés se re-amorcent **hors focus** sur la valeur restaurée.
+  /// **Réinitialise** le formulaire à sa baseline courante : chaque tranche
+  /// reprend sa valeur baseline, et l'état *dirty*, la révélation et les retraits
+  /// de fichiers en attente ([removedFilesOf]) sont effacés. [reseedRevision] est
+  /// notifiée **deux fois** : avant la restauration, pour fermer les écritures
+  /// des sous-arbres remplacés ; après, pour que ses abonnés lisent l'état
+  /// restauré. Les widgets bufferisés se re-amorcent **hors focus** sur la valeur
+  /// restaurée.
   /// Une saisie en cours (champ focalisé) n'est pas écrasée : le re-amorçage est
   /// différé à la perte de focus par le widget.
   ///
@@ -624,12 +626,16 @@ class ZFormController extends ChangeNotifier {
     }
     _updatePendingInputs();
     _reveal.value = 0;
+    // Seconde notification, après la restauration : un abonné lit l'état restauré.
+    _reseedRevision.value = _reseedRevision.value + 1;
   }
 
   /// **Recharge** des valeurs EXTERNES autoritaires : écrit
   /// [values] dans les tranches, **re-définit la baseline** sur ces valeurs
-  /// (⇒ non-dirty), puis incrémente [reseedRevision] pour re-amorcer les widgets
-  /// bufferisés hors focus. Sert le chargement asynchrone d'un enregistrement.
+  /// (⇒ non-dirty), puis re-amorce les widgets bufferisés hors focus.
+  /// [reseedRevision] est notifiée **deux fois** : avant les écritures, pour
+  /// fermer celles de l'ancien contenu ; après, pour que ses abonnés lisent
+  /// l'état final. Sert le chargement asynchrone d'un enregistrement.
   /// Les retraits de fichiers en attente ([removedFilesOf]) sont effacés : ils
   /// portaient sur l'état remplacé.
   ///
@@ -642,6 +648,12 @@ class ZFormController extends ChangeNotifier {
   /// serveur : une valeur rechargée est tenue pour enregistrée
   /// ([markPristine]).
   void reseed(Map<String, Object?> values) {
+    // Première notification AVANT les écritures, comme dans [reset] : les voies
+    // d'écriture de l'ancien contenu se ferment, et une sous-liste encore montée
+    // qui relit son sous-schéma sur une tranche sœur ne réécrit plus sa saisie
+    // d'avant le chargement. La seconde, en fin de méthode, publie l'état final :
+    // la baseline a changé, et les conditions `persisted` la relisent.
+    _reseedRevision.value = _reseedRevision.value + 1;
     values.forEach((name, value) {
       _slice(name).value = value;
       _baseline[name] = value;
