@@ -1,12 +1,17 @@
 # Handoff v4.1.0 — formulaire protégé, synchronisation hors ligne et défauts anciens
 
-Préparée le 2026-12-25.
+Préparée le 2026-12-26.
 
 ## Monter
 
 Passez `ref: v4.1.0` sur **toutes** les lignes `zcrud_*` et sur les copies `third_party/`,
 dans `dependencies` et `dependency_overrides`, puis régénérez votre code
 (`dart run build_runner build --delete-conflicting-outputs`).
+
+Vous venez de la 4.0.0 : lisez aussi le [handoff 4.0.1](handoff-v4.0.1.md) (quatre défauts de
+l'éditeur), dont le contenu est inclus. Deux de ces corrections sont dans la copie de
+`flutter_quill` : laissée sur `v4.0.0`, elle garde ces deux défauts, et `pub get` ne le signale
+pas.
 
 ## Formulaire de `ZCrudScreen`
 
@@ -36,9 +41,54 @@ appelez `zValidateSubFields`. Deux effets valent aussi pour lui : la boîte d'aj
 ligne invalide qu'on ne pourrait plus corriger, et les sous-champs d'un `dynamicItem` suivent
 la saisie.
 
-Limites : une ligne devenue invalide après son ajout, sans droit de la modifier, bloque
-encore l'enregistrement. La lecture seule dérivée ne s'applique ni aux sous-listes ni au
-`dynamicItem`.
+Limites :
+
+- Une ligne devenue invalide après son ajout, sans droit de la modifier, bloque encore
+  l'enregistrement.
+- La lecture seule dérivée ne s'applique ni aux sous-listes ni au `dynamicItem`.
+- Pour un sous-champ déjà affiché, un changement de **validateurs seuls** (sous-schéma dérivé)
+  n'est repris qu'à son prochain montage : son message peut dater. Le refus d'enregistrement,
+  lui, juge les règles en vigueur.
+
+## Sous-listes, `dynamicItem` et boîte d'ajout (tous les formulaires)
+
+Ces corrections valent aussi pour un formulaire que vous montez vous-même :
+
+- Ouvrir une fiche dont une sous-liste a un sous-schéma dérivé ne lève plus
+  `markNeedsBuild called during build` et ne passe plus pour une saisie.
+- Les sous-champs d'un `dynamicItem` qui dépendent de la saisie se mettent à jour à chaque
+  frappe. Un sous-champ dont le type ou la lecture seule change est rendu dans son nouvel état.
+- La boîte d'ajout montre les champs qu'un refus réclame.
+- `reset()` après un refus et `reseed()` ne laissent plus une sous-liste à sous-schéma dérivé
+  réécrire la saisie d'avant.
+
+**Si vous aviez compensé** l'un de ces défauts (formulaire recréé par une nouvelle clé après
+`reset()`, second `reset()`, remontage forcé d'un sous-champ), retirez la compensation.
+
+## `reset()` et `reseed()` : deux notifications de `reseedRevision`
+
+`ZFormController.reset()` et `reseed()` notifient `reseedRevision` **deux fois** : une fois avant
+les écritures, une fois quand l'état est final. Le compteur avance donc de 2 à chaque appel.
+
+À vérifier :
+
+- Un code qui comparait la nouvelle révision à « la précédente + 1 » ne le fait plus.
+- Un écouteur est appelé deux fois, la première avec les valeurs **encore anciennes** : il doit
+  le supporter, ou n'agir que sur l'état qu'il lit à la seconde. Auparavant chaque appel
+  notifiait une fois, après l'écriture.
+
+## Texte riche (`zcrud_markdown`)
+
+Une fiche chargée juste après la première image (`reseed()` posé depuis un rappel de fin d'image)
+n'est plus remplacée par l'ancienne valeur, donnée perdue et formulaire annoncé non modifié.
+Le défaut existait avant la 4.0.0 ; à partir de la 4.0.0, le formulaire s'annonçait en plus non
+modifié.
+
+- **Si vous aviez retardé le chargement** (délai, second rappel de fin d'image) pour
+  l'éviter, vous pouvez retirer le délai.
+- **Widget d'hôte qui convertit à l'ouverture** avec `ZFieldWidgetContext.normalizeValue` :
+  si la conversion s'écrit plus tard que sa lecture, comparez d'abord avec `liveValue`, sinon le
+  même écrasement reste possible.
 
 ## Synchronisation hors ligne (`zcrud_firestore`)
 
@@ -114,7 +164,17 @@ Limites :
 - Les boutons d'un rendu d'hôte restent muets pour un lecteur d'écran sous le résumé ; la fiche
   `zcrud_chat` indique comment les annoncer.
 
-## Examen (`zcrud_exam`)
+## Examen et nombres illisibles
 
-Une heure de rappel abîmée ne rend plus l'examen illisible : elle est absente, et `toMap()`
-ne la réécrit pas. Rien à faire.
+- `ZExam.fromMap` ne lève plus quand l'heure de rappel est abîmée : elle est absente et
+  `toMap()` ne la réécrit pas. `reminder_days_before` garde un seuil écrit en texte ou en
+  décimal. Un seuil ou un jour de récurrence non fini est écarté.
+- Un nombre enregistré en `NaN` ou infini (ordre, compte, série, intervalle, qualité, page,
+  taille, entiers d'un modèle) retombe sur la valeur de repli au lieu de faire lever la lecture
+  (`zcrud_study_kernel`, `zcrud_flashcard`, `zcrud_document`, `zcrud_generator`).
+
+Rien à faire, sauf si une application comptait sur cette exception.
+
+## Vérification
+
+_À compléter par les résultats du dernier balayage._
