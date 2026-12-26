@@ -211,6 +211,10 @@ class ZFieldWidgetContext {
   /// compte comme modifié : un éditeur qui convertit à l'ouverture ce qu'il
   /// reçoit (un texte Markdown en Delta) passe par ici, pas par [onChanged].
   ///
+  /// Une conversion écrite plus tard que sa lecture (après une image, après un
+  /// appel asynchrone) doit d'abord vérifier que [liveValue] est toujours la
+  /// valeur convertie : un chargement ou une remise à zéro a pu la remplacer.
+  ///
   /// `null` hors d'un formulaire et pour un ornement. Voir
   /// `ZFormController.normalizeValue`.
   final ValueChanged<Object?>? normalizeValue;

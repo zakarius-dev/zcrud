@@ -694,6 +694,11 @@ class _ZMarkdownFieldState extends State<ZMarkdownField>
     if (alreadyNeutral) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      // Un chargement a pu passer entre le montage et ce rappel : la conversion
+      // porte sur la valeur lue au montage, et l'écrire remettrait l'ancien
+      // texte à la place du nouveau, baseline comprise. La valeur chargée
+      // s'affiche par `_syncFromExternal` à la reconstruction suivante.
+      if (!identical(_readValue(), initial)) return;
       _write(neutralSeed, normalized: true);
     });
   }
