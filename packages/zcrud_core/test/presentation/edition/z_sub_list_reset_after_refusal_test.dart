@@ -133,11 +133,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  // RÉSIDUEL NON CORRIGÉ (désactivé ici, à réactiver avec sa correction) : la
-  // relecture déclenchée par la TRANCHE SŒUR du parent, pendant la boucle de
-  // remise à zéro, réécrit l'agrégat des lignes d'avant le reset. Le défaut ne
-  // dépend pas de l'écouteur de révélation : il est présent sans lui. Corriger
-  // exige un signal « remise à zéro en cours » du contrôleur, hors périmètre.
+  // La relecture vient de l'abonnement à la TRANCHE SŒUR du parent, qui se
+  // déclenche pendant la boucle de remise à zéro, et non de l'écouteur de
+  // révélation. Elle ne doit pas réécrire l'agrégat des lignes d'avant le reset.
   testWidgets('reset() après un refus rend la valeur d\'ouverture '
       '(le sous-schéma lit une tranche sœur)', (tester) async {
     final controller = await _pump(
@@ -166,15 +164,19 @@ void main() {
     controller.reset();
     await tester.pumpAndSettle();
 
+    // Le changement de `nature` a réécrit la baseline SANS saisie : une liste
+    // intacte prend la forme de son sous-schéma (`normalizeValue`), donc `numero`
+    // à null. Le reset restaure cet état propre ; la saisie abandonnée ('b') ne
+    // doit plus y figurer.
     expect(controller.valueOf('lignes'), <Object?>[
-      <String, Object?>{'libelle': 'a'},
+      <String, Object?>{'libelle': 'a', 'numero': null},
     ]);
     expect(controller.baselineValueOf('lignes'), <Object?>[
-      <String, Object?>{'libelle': 'a'},
+      <String, Object?>{'libelle': 'a', 'numero': null},
     ]);
     expect(controller.valueOf('nature'), 'x');
     expect(controller.isDirty.value, isFalse);
     expect(_texte(tester, 'Libellé'), 'a');
     expect(tester.takeException(), isNull);
-  }, skip: true);
+  });
 }

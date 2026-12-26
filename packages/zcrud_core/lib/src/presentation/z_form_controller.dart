@@ -586,17 +586,25 @@ class ZFormController extends ChangeNotifier {
     _updateUnsavedChanges();
   }
 
-  /// **Réinitialise** le formulaire à sa baseline courante : restaure la
-  /// valeur baseline de chaque tranche, efface l'état *dirty*, la révélation et
-  /// les retraits de fichiers en attente ([removedFilesOf]),
-  /// puis incrémente [reseedRevision] pour re-amorcer les widgets bufferisés
-  /// **hors focus**. Une saisie en cours (champ focalisé) n'est pas écrasée : le
-  /// re-amorçage est différé à la perte de focus par le widget.
+  /// **Réinitialise** le formulaire à sa baseline courante. [reseedRevision] est
+  /// incrémentée **avant** que les valeurs ne soient restaurées ; chaque tranche
+  /// reprend ensuite sa valeur baseline, et l'état *dirty*, la révélation et les
+  /// retraits de fichiers en attente ([removedFilesOf]) sont effacés. Les
+  /// widgets bufferisés se re-amorcent **hors focus** sur la valeur restaurée.
+  /// Une saisie en cours (champ focalisé) n'est pas écrasée : le re-amorçage est
+  /// différé à la perte de focus par le widget.
   ///
   /// Les saisies affichées et pas encore écrites sont **abandonnées**, même
   /// pendant la frappe : chaque champ concerné remet son affichage sur la valeur
   /// restaurée (`ZPendingInput.discard`), puis leurs signaux sont oubliés.
   void reset() {
+    // La révision passe AVANT la restauration. Une sous-liste encore montée
+    // relit son sous-schéma quand une tranche sœur change : pendant la boucle,
+    // elle réécrirait son agrégat d'avant la remise à zéro sur la baseline
+    // restaurée. Ses voies d'écriture (`_reseedable`, z_field_widget.dart)
+    // rejettent toute écriture dont la révision n'est plus la courante : elles
+    // doivent la voir avant la première valeur qui bouge.
+    _reseedRevision.value = _reseedRevision.value + 1;
     for (final entry in _slices.entries) {
       // Options, bornes et lecture seule dérivées suivent leurs sources.
       if (ZDerivationChannels.isDerivedChannel(entry.key)) continue;
@@ -616,7 +624,6 @@ class ZFormController extends ChangeNotifier {
     }
     _updatePendingInputs();
     _reveal.value = 0;
-    _reseedRevision.value = _reseedRevision.value + 1;
   }
 
   /// **Recharge** des valeurs EXTERNES autoritaires : écrit
